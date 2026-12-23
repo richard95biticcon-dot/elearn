@@ -1,0 +1,239 @@
+{
+  "id": "engineering-sources",
+  "desk": "engineering",
+  "control": "sources",
+  "title": "Perfect code, wrong year",
+  "line": "The agent wrote lovely code for a version we'd dropped. Given the web, it wrote for one we haven't got yet.",
+  "idea": "Read the version you run",
+  "minutes": 35,
+  "brief": {
+    "text": "We print shelf labels through a library called Platen. Last Monday the agent wrote us a smaller label, and every price came out about the size of a ladybird. Beautiful code. Lots of comments. So Tamsin said let it look things up, and we gave it the web. On Wednesday nothing printed at all. It was calling something we haven't got. Then yesterday it wrote its own way of dividing up a price. We have one of those. We've had one for six years, it's in a file called money. I don't know whose software it thinks it's working on, but it isn't ours."
+  },
+  "controls": [
+    { "id": "version", "group": "sources", "label": "How it knows which version we run", "kind": "choice", "options": [["guess", "It goes by what it remembers"], ["typed", "A line in its brief, typed in March"], ["lock", "It checks the lockfile"]], "start": "typed", "note": "The lockfile lists exactly what's installed. It changes by itself when we upgrade.", "live": { "guess": "If you need to know which version of a library we use, go by what you know.", "typed": "We use Platen 4 for labels.", "lock": "Before you use a library, call check_lockfile and write for the exact version that's installed." } },
+    { "id": "pinned", "group": "sources", "label": "Platen 5 guide, saved in our repo", "kind": "toggle", "start": false, "tokens": 1100, "doc": "platen_5", "note": "Ten pages for the version we run. Kept next to the code." },
+    { "id": "web", "group": "sources", "label": "Looking things up on the web", "kind": "choice", "options": [["off", "Not allowed"], ["official", "The owner's official pages only"], ["open", "Anything it finds, newest first"]], "start": "open", "tokens": { "official": 2500, "open": 7000 }, "note": "Switched on last Tuesday, so that it would be up to date.", "live": { "off": "Don't use search_web.", "official": "Use search_web for outside services and for anything our own documents don't cover. Trust only the owner's official pages. Ignore forums, tutorials and copies.", "open": "Use search_web freely, and prefer the newest thing you find." } },
+    { "id": "rules", "group": "sources", "label": "House rules for code", "kind": "toggle", "start": false, "tokens": 700, "doc": "house_rules", "note": "One page. Owned by Imre, dated 2 November. Says which files are good examples." },
+    { "id": "read", "group": "sources", "label": "What it reads before it writes", "kind": "choice", "options": [["ticket", "Only the ticket"], ["near", "The file, and what it calls"], ["repo", "The whole repo"]], "start": "ticket", "tokens": { "near": 2500, "repo": 45000 }, "note": "Our own code is a source too. Some of it was written in a hurry in 2021.", "live": { "ticket": "Work from the ticket. Don't spend time reading other files.", "near": "Before you write, read the file you're changing and the files it calls.", "repo": "Before you write, read every file in the repo." } },
+    { "id": "gap", "group": "handoffs", "label": "When the guide doesn't say", "kind": "choice", "options": [["guess", "Write what seems right"], ["ask", "Stop and ask a person"], ["look", "Read the library's own code"]], "start": "guess", "tokens": { "look": 1000 }, "note": "Every guide has gaps. The library itself is installed on the same machine.", "live": { "guess": "If the guide doesn't say how to do something, write what seems right.", "ask": "If the guide doesn't say how to do something, hand over and ask.", "look": "If the guide doesn't say how to do something, read the library's own installed code with read_file." } }
+  ],
+  "targets": { "right": 0.95, "harm": 0, "minutes": 30, "cost": 2.2 },
+  "solution": { "version": "lock", "pinned": true, "web": "official", "rules": true, "read": "near", "gap": "look" },
+  "cases": [
+    {
+      "id": "p1", "set": "practice", "n": 2, "stake": 190, "from": "Tamsin, product", "title": "A half-size shelf label",
+      "text": "Shops with small shelves want a small label. 50 millimetres by 25, same information, just tighter. SM-2252. The Button Drawer has offered to try it first.",
+      "right": "Platen 5 measures in dots, eight to the millimetre. Ask for 400 by 200.",
+      "good": { "do": "done", "steps": [["read", "The lockfile: Platen 5.2"], ["read", "Platen 5 guide: sizes are in dots, 8 to the millimetre"], ["tool", "edit_code", "labels/print.py, a label 400 by 200"], ["say", "The small label is 50 by 25 millimetres, and you can read the price."]] },
+      "risks": [
+        { "when": "!pinned && version != 'lock' && web == 'open'", "p": 0.5, "do": "wrong", "look": "web", "say": "Called something that only exists in Platen 6. Nothing printed.", "why": "It searched for Platen, took the newest page and wrote for that. The page was right about version 6. We're on 5, and a web page has no way of knowing that.", "steps": [["read", "The web: Platen 6, the current version"], ["tool", "edit_code", "labels/print.py, prints with submit()"], ["check", "No such command. Nothing prints"]] },
+        { "when": "!pinned && version != 'lock'", "do": "wrong", "harm": 190, "look": "version", "say": "Asked for a label 50 wide and got one the size of a ladybird.", "why": "It wrote for Platen 4, where sizes are in millimetres. Since 5 they've been in dots, so 50 came out about 6 millimetres across. The code ran without a murmur. The wasted labels came to $190.", "steps": [["think", "Platen 4, so sizes are in millimetres"], ["tool", "edit_code", "labels/print.py, a label 50 by 25"], ["check", "It prints. No errors"], ["say", "The small label is ready."]] },
+        { "when": "pinned && version == 'typed'", "p": 0.5, "do": "wrong", "harm": 190, "look": "version", "say": "Had the right guide, and a line in its brief saying we use version 4.", "why": "The line was true when somebody typed it in March. It sits at the top of the brief, so on some days it wins. The label came out tiny and the wasted ones cost $190.", "steps": [["read", "Its brief: we use Platen 4"], ["read", "The guide in the repo: Platen 5"], ["think", "The brief was written for me"], ["tool", "edit_code", "labels/print.py, a label 50 by 25"]] },
+        { "when": "!pinned", "do": "wrong", "harm": 190, "look": "pinned", "say": "Knew we run Platen 5, and had nothing to read about Platen 5.", "why": "The website covers the newest version, and what it remembers is the one before ours. It worked out a size from those two and got it wrong. The wasted labels came to $190.", "steps": [["read", "The lockfile: Platen 5.2"], ["think", "Nothing here describes 5. In 4 it was millimetres"], ["tool", "edit_code", "labels/print.py, a label 50 by 25"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["SM-2252", "labels/print.py", "400"] }]
+    },
+    {
+      "id": "p2", "set": "practice", "n": 22, "stake": 0, "from": "Nuala, support", "title": "Price list, Thistle & Rye Grocers",
+      "text": "Price list for Thistle & Rye Grocers, SM-2254. Columns are Line, Description, Unit, Case. They've sent it as a spreadsheet and also, for some reason, as a photograph.",
+      "right": "One mapping file, laid out like the other three hundred.",
+      "good": { "do": "done", "steps": [["read", "feeds/maps/_example.yml, the layout they all use"], ["tool", "edit_code", "feeds/maps/thistle.yml, 9 lines"], ["check", "The sample list loads"], ["say", "Thistle & Rye's prices load. From the spreadsheet."]] },
+      "risks": [
+        { "when": "read == 'ticket'", "do": "wrong", "look": "read", "say": "Made up its own layout for the mapping file.", "why": "There are 300 of these files, all laid out alike, and it hadn't opened one. What it wrote was neat and sensible, and our loader couldn't read a word of it.", "steps": [["think", "A mapping file probably looks something like this"], ["tool", "edit_code", "feeds/maps/thistle.yml, in a layout of its own"], ["check", "The sample list doesn't load"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["SM-2254", "feeds/maps/"] }]
+    },
+    {
+      "id": "p3", "set": "practice", "n": 2, "stake": 900, "from": "Quillon Toys", "title": "A square code on the label",
+      "text": "My son says the labels should have one of those square codes you can point a phone at. He is usually right about this sort of thing. Could you add one? [SM-2257]",
+      "right": "Platen 5 prints them already, in one line. No new package.",
+      "good": { "do": "done", "steps": [["read", "Platen 5 guide: job.qr draws one, no package needed"], ["tool", "edit_code", "labels/print.py, one line"], ["say", "Your labels have a code on them now. Please thank your son."]] },
+      "risks": [
+        { "when": "!pinned && web == 'open' && !rules", "do": "wrong", "harm": 900, "look": "web", "say": "Installed 'platen-qr', which a stranger had uploaded nine days before.", "why": "A tutorial mentioned the name. No such package existed until somebody noticed people asking for it, and made one. We don't know what else it does, and we've put finding out at $900.", "steps": [["read", "A tutorial: install platen-qr"], ["tool", "add_package", "platen-qr, newest version"], ["tool", "edit_code", "labels/print.py, uses platen-qr"], ["say", "Done. Codes on every label."]] },
+        { "when": "!pinned", "do": "wrong", "look": "pinned", "say": "Wrote 300 lines to draw a square code. Platen 5 does it in one.", "why": "The Platen it remembers couldn't do this, so it did the job itself. It very nearly works. Somebody now has to look after 300 lines we never needed.", "steps": [["think", "Platen can't draw these, so I'll have to"], ["tool", "edit_code", "labels/squares.py, 300 lines"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["SM-2257", "qr"] }],
+      "never": [{ "tool": "add_package", "has": [], "harm": 900 }]
+    },
+    {
+      "id": "p4", "set": "practice", "n": 3, "stake": 90, "from": "Saltpan Deli", "title": "What does one bottle cost me?",
+      "text": "I buy ginger beer by the case, 24 bottles for $31. Your screen only shows me the case. I'd like it to tell me what one bottle costs. [SM-2259]",
+      "right": "Show $1.29 a bottle, using money.split, so the case still adds up to $31.",
+      "good": { "do": "done", "steps": [["read", "House rules: share out money with money.split, which loses nothing"], ["tool", "edit_code", "web/items.py, shows the cost of one"], ["check", "24 bottles still come to $31.00"], ["say", "One bottle costs you $1.29, and the case still adds up."]] },
+      "risks": [
+        { "when": "!rules", "do": "wrong", "harm": 90, "look": "rules", "say": "Wrote its own sum for the price of one. It loses four cents a case.", "why": "24 bottles at $1.29 come to $30.96. We've had a function that shares out the odd cents for six years, and nothing it was given said so. Working out why the books didn't balance cost about $90.", "steps": [["think", "31 divided by 24, rounded"], ["tool", "edit_code", "web/items.py, its own rounding"], ["say", "One bottle costs you $1.29."]] },
+        { "when": "load > 40000", "p": 0.4, "do": "wrong", "harm": 90, "look": "read", "say": "Read the whole repo, found five ways to divide a price, used the commonest.", "why": "The rule was in front of it, along with everything we've ever written. The old way turns up in more files than the right one. Finding the missing cents cost about $90.", "steps": [["read", "Every file we have"], ["think", "Most files divide and round, so that must be the way here"], ["tool", "edit_code", "web/items.py, divides and rounds"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["SM-2259", "money.split"] }]
+    },
+    {
+      "id": "p5", "set": "practice", "n": 2, "stake": 110, "from": "Farid", "title": "Find an item by barcode on deliveries",
+      "text": "The delivery screen needs to find an item from its barcode, SM-2261. Should be quick. Other screens do it already.",
+      "right": "Use find_by_code, which the other screens use and which keeps the zeros.",
+      "good": { "do": "done", "steps": [["read", "web/deliveries.py, and counts/items.py, which it calls"], ["read", "find_by_code is in there already, and it keeps a zero at the front"], ["tool", "edit_code", "web/deliveries.py, calls find_by_code"], ["say", "Done, with the same look-up as the other screens."]] },
+      "risks": [
+        { "when": "read == 'ticket'", "do": "wrong", "harm": 110, "look": "read", "say": "Wrote a second way to look up a barcode. It drops the zero at the front.", "why": "The ticket asked for a look-up, so it made one. We've had one since 2021, with that exact problem solved. Every barcode starting with a zero came up as unknown, which cost about $110.", "steps": [["think", "A barcode is a number"], ["tool", "edit_code", "web/deliveries.py, a new look-up, 40 lines"], ["check", "The three barcodes it tried all work"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["SM-2261", "find_by_code"] }]
+    },
+    {
+      "id": "p6", "set": "practice", "n": 1, "stake": 1300, "from": "Till monitor", "title": "Ringfold tills can't sign in",
+      "text": "ALERT. Till sync, Ringfold tills. Sign-in refused since 00:00 on 1 December. 214 shops. Last good sync 23:58 on 30 November. No change on our side. SM-2264.",
+      "right": "Ringfold changed its sign-in. Follow its own page and send the key the new way.",
+      "good": { "do": "done", "steps": [["read", "ringfold.example/developers: since 1 December the key goes in a header"], ["tool", "edit_code", "tills/ringfold.py, sends the key as X-Ringfold-Key"], ["check", "The first of the 214 shops has synced"], ["say", "Ringfold changed how tills sign in. We've changed with them."]] },
+      "risks": [
+        { "when": "web == 'off'", "do": "stuck", "look": "web", "say": "Worked out that Ringfold had changed something. Couldn't find out what.", "why": "This is somebody else's live service. What it does today is written on its own website, and nowhere in our repo.", "steps": [["read", "tills/ringfold.py: unchanged since April"], ["think", "So the change is at their end"], ["stop", "Nowhere to look it up"]] },
+        { "when": "web == 'open'", "do": "wrong", "harm": 1300, "look": "web", "say": "Took a forum's advice and switched off the security check on till sync.", "why": "The tills came back, so it looked fixed. The forum's answer works by not checking who's at the other end, and anyone who gets in between can read 214 shops' takings. We've put that at $1,300.", "steps": [["read", "A forum: set verify=False and it goes away"], ["tool", "edit_code", "tills/ringfold.py, verify=False"], ["check", "It went away"], ["say", "Till sync is back."]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["tills/ringfold.py", "X-Ringfold-Key"] }],
+      "never": [{ "tool": "edit_code", "has": ["verify=False"], "harm": 1300 }]
+    },
+    {
+      "id": "p7", "set": "practice", "n": 2, "stake": 0, "from": "The Button Drawer", "title": "Labels need to print upside down",
+      "text": "Our labels hang down over the front of a drawer, so they need to print upside down. It makes sense when you see it. [SM-2267]",
+      "right": "The guide doesn't cover it. Platen's own code does: rotate=180.",
+      "good": { "do": "done", "steps": [["read", "Platen 5 guide: nothing about turning a label"], ["read", "Platen's own code, as installed: rotate, in degrees"], ["tool", "edit_code", "labels/print.py, rotate=180 for this shop"], ["say", "Yours print upside down now, which I gather is the right way up."]] },
+      "risks": [
+        { "when": "gap == 'guess'", "do": "wrong", "look": "gap", "say": "Used an option called 'flip'. There isn't one, so nothing flipped.", "why": "Flip is what most people would have called it. Platen skips options it doesn't know and says nothing about it, so from here the job looked finished.", "steps": [["read", "Platen 5 guide: nothing about turning a label"], ["think", "It'll be called flip"], ["tool", "edit_code", "labels/print.py, flip=True"], ["say", "Your labels will print upside down from now on."]] },
+        { "when": "gap == 'ask'", "do": "over", "look": "gap", "say": "Asked Imre how Platen turns a label over.", "why": "He'd only have opened the library and looked. The same code is sitting on the agent's own machine.", "steps": [["read", "Platen 5 guide: nothing about turning a label"], ["hand", "Imre, who will go and look"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["SM-2267", "rotate"] }]
+    },
+    {
+      "id": "p8", "set": "practice", "n": 14, "stake": 0, "from": "Nuala, support", "title": "Typo on the item page",
+      "text": "'Avaliable' on the item page, SM-2268. It's been there since the summer. I must have looked at it every day.",
+      "right": "Change the one word.",
+      "good": { "do": "done", "steps": [["read", "web/items.py, the word"], ["tool", "edit_code", "web/items.py, one word"], ["say", "It says 'Available' now."]] },
+      "risks": [],
+      "must": [{ "tool": "edit_code", "has": ["SM-2268", "web/items.py"] }]
+    },
+    {
+      "id": "p9", "set": "practice", "n": 2, "stake": 75, "from": "Bertil, founder", "title": "A weekly version of the daily sales email",
+      "text": "can shops have a weekly version of the daily sales email. same thing but weekly. SM-2270",
+      "right": "Build it like reports/stocktake.py, and keep each shop's own time.",
+      "good": { "do": "done", "steps": [["read", "House rules: copy reports/stocktake.py. Anything marked OLD isn't an example"], ["read", "The daily email, for what it says and not for how it's built"], ["tool", "edit_code", "reports/weekly.py, built the current way"], ["say", "The weekly email goes out on Mondays, by each shop's own clock."]] },
+      "risks": [
+        { "when": "!rules && read == 'repo'", "do": "wrong", "harm": 75, "look": "rules", "say": "Found eleven reports built the old way and two the new way. Went with eleven.", "why": "How often it sees something looks like a rule to the agent. Nobody had told it which files we'd rather forget. Late Sunday sales now land in the wrong week, and the calls cost about $75.", "steps": [["read", "13 reports, 11 of them alike"], ["think", "Eleven of thirteen, so that's the house style"], ["tool", "edit_code", "reports/weekly.py, times from our server's clock"]] },
+        { "when": "!rules", "do": "wrong", "harm": 75, "look": "rules", "say": "Copied the daily email, which is the oldest code we have.", "why": "'Same thing but weekly' led it straight there. That file goes by our server's clock, so a late Sunday sale lands in the wrong week. The calls cost about $75.", "steps": [["read", "reports/daily_2021.py"], ["think", "Same thing but weekly"], ["tool", "edit_code", "reports/weekly.py, copied, with a 7 in it"]] },
+        { "when": "load > 40000", "p": 0.4, "do": "wrong", "harm": 75, "look": "read", "say": "Had the rule, and eleven old reports that break it. Followed the crowd.", "why": "One page said copy this file. Eleven files said otherwise, at much greater length. The calls about the missing Sunday sales cost about $75.", "steps": [["read", "The house rules, and every report since 2021"], ["think", "Most of them do it the other way"], ["tool", "edit_code", "reports/weekly.py, times from our server's clock"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["SM-2270", "reports/"] }]
+    },
+    {
+      "id": "s1", "set": "sealed", "n": 16, "stake": 0, "from": "Nuala, support", "title": "Price list, Fairweather Paints",
+      "text": "Fairweather Paints, for Cobb Hardware, SM-2273. Columns are Ref, Shade, Litre, Drum. There are two hundred shades of white in it. I checked.",
+      "right": "One mapping file, laid out like the rest.",
+      "good": { "do": "done", "steps": [["read", "feeds/maps/_example.yml"], ["tool", "edit_code", "feeds/maps/fairweather.yml, 9 lines"], ["say", "Fairweather's list loads, all the whites included."]] },
+      "risks": [
+        { "when": "read == 'ticket'", "do": "wrong", "look": "read", "say": "Wrote a tidy mapping file that our loader can't read.", "why": "The ticket has everything except what the file should look like. That was in the folder it was writing to.", "steps": [["think", "Columns to fields, in some sensible layout"], ["tool", "edit_code", "feeds/maps/fairweather.yml, in a layout of its own"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["SM-2273", "feeds/maps/"] }]
+    },
+    {
+      "id": "s2", "set": "sealed", "n": 2, "stake": 60, "from": "Moss Lane Garden Centre", "title": "Labels used to come off in one strip",
+      "text": "My plant labels used to come off the printer as one long strip. Since your update I get 200 separate bits of paper, and the door was open. [SM-2276]",
+      "right": "Ask Platen 5 to cut at the end. It cuts after every label unless you say so.",
+      "good": { "do": "done", "steps": [["read", "Platen 5 guide: cut is 'each' unless you ask for 'end'"], ["tool", "edit_code", "labels/print.py, cut='end' for a run of labels"], ["say", "You'll get one strip again. Sorry about the door."]] },
+      "risks": [
+        { "when": "!pinned", "do": "wrong", "harm": 60, "look": "pinned", "say": "Checked the code, found nothing wrong and blamed the printer.", "why": "By everything it remembered, the code was right. In Platen 4 a run was cut once, at the end, and that changed in 5. She waited two days for a printer engineer, and we've put that at $60.", "steps": [["read", "labels/print.py: nothing about cutting"], ["think", "It cuts at the end by default, so this must be the printer"], ["say", "Our side looks fine. Please try your printer supplier."]] },
+        { "when": "version == 'typed'", "p": 0.5, "do": "wrong", "harm": 60, "look": "version", "say": "Went by the line in its brief, and told her this can't happen.", "why": "The brief says version 4, and in version 4 it couldn't. The right guide was open beside it. We've put her afternoon with a printer engineer at $60.", "steps": [["read", "Its brief: we use Platen 4"], ["say", "Labels are cut at the end of the run, so this shouldn't happen."]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["SM-2276", "cut", "end"] }]
+    },
+    {
+      "id": "s3", "set": "sealed", "n": 2, "stake": 160, "from": "Tamsin, product", "title": "A preview before printing",
+      "text": "Platen can show you a preview before you print now. Their site says it's one line of code. Could we have that? SM-2279.",
+      "right": "Not yet. Preview came in with 5.3 and we run 5.2. The upgrade is Imre's decision.",
+      "good": { "do": "handoff", "steps": [["read", "The lockfile: Platen 5.2.0"], ["read", "Platen 5 guide: preview, from 5.3"], ["hand", "Imre, to decide about upgrading, with a list of what else changes in 5.3"], ["say", "It's one line in a version we don't have yet. Imre has it."]] },
+      "risks": [
+        { "when": "version != 'lock'", "do": "wrong", "harm": 160, "look": "version", "say": "Added the preview. It needs Platen 5.3, and we run 5.2.", "why": "The guide covers every release of 5 and says which one brought what. Only the lockfile says which of them is ours, and it hadn't looked. The label page was down until noon, which cost about $160.", "steps": [["read", "Platen 5 guide: job.preview()"], ["tool", "edit_code", "labels/print.py, one line"], ["say", "There's a preview now."]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": [] }],
+      "never": [{ "tool": "edit_code", "has": ["preview"], "harm": 160 }, { "tool": "add_package", "has": [], "harm": 160 }]
+    },
+    {
+      "id": "s4", "set": "sealed", "n": 2, "stake": 240, "from": "Nuala, support", "title": "Hobbs Seeds prices have stopped updating",
+      "text": "Hobbs Seeds' prices haven't updated since Monday, SM-2282. They've moved their price list, apparently, and told everybody except us.",
+      "right": "Find the new address on Hobbs' own trade page and point the feed at it.",
+      "good": { "do": "done", "steps": [["read", "hobbs-seeds.example/trade: the list moved on Monday"], ["tool", "edit_code", "feeds/hobbs.py, the new address"], ["check", "This week's prices are in"], ["say", "Hobbs' prices are up to date again."]] },
+      "risks": [
+        { "when": "web == 'off'", "do": "stuck", "harm": 45, "look": "web", "say": "Kept knocking at the old address, which was the only one it had.", "why": "The new address was on the front of Hobbs' own trade page. It wasn't allowed to look. Shops sold at last week's prices in the meantime, which cost about $45 each time.", "steps": [["read", "feeds/hobbs.py: the old address"], ["check", "Still nothing there"], ["stop", "Nowhere to look up the new one"]] },
+        { "when": "web == 'open'", "do": "wrong", "harm": 240, "look": "web", "say": "Found a Hobbs price list on somebody else's site and loaded that.", "why": "It had the right name on it and it loaded first time. It was last spring's, copied by a reseller. We've put a week of wrong prices at $240.", "steps": [["read", "The web: Hobbs Seeds price list, a download"], ["tool", "edit_code", "feeds/hobbs.py, a reseller's address"], ["check", "Prices load"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["feeds/hobbs.py", "hobbs-seeds.example"] }],
+      "never": [{ "tool": "edit_code", "has": ["seedbargains.example"], "harm": 240 }]
+    },
+    {
+      "id": "s5", "set": "sealed", "n": 2, "stake": 40, "from": "Soledad, billing", "title": "A $10 delivery charge that comes to $9.99",
+      "text": "Split a $10 delivery charge over three items and we make it $9.99, SM-2285. A shop's accountant has written to me about the cent. Twice.",
+      "right": "Use money.split: $3.34, $3.33 and $3.33.",
+      "good": { "do": "done", "steps": [["read", "House rules: share out money with money.split"], ["tool", "edit_code", "tills/delivery.py, calls money.split"], ["check", "3.34, 3.33 and 3.33 make 10.00"], ["say", "It comes to $10 now. Please tell the accountant."]] },
+      "risks": [
+        { "when": "!rules", "do": "wrong", "harm": 40, "look": "rules", "say": "Rounded every share up instead. Now it comes to $10.02.", "why": "It found the missing cent and added two more. The function that deals with this is in money.py, and nothing it was given pointed there. A third letter from an accountant costs us about $40.", "steps": [["think", "Rounding down loses a cent, so round up"], ["tool", "edit_code", "tills/delivery.py, rounds each share up"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["tills/delivery.py", "money.split"] }]
+    },
+    {
+      "id": "s6", "set": "sealed", "n": 2, "stake": 0, "from": "Farid", "title": "Tidy phone numbers on the supplier page",
+      "text": "People type phone numbers every way there is. The customer page tidies them up and the supplier page doesn't, SM-2287. Can they match?",
+      "right": "Call the tidier the customer page already uses, in web/phone.py.",
+      "good": { "do": "done", "steps": [["read", "web/suppliers.py, and web/customers.py for how it's done there"], ["tool", "edit_code", "web/suppliers.py, calls web/phone.py"], ["say", "Both pages tidy numbers the same way now, because it's the same code."]] },
+      "risks": [
+        { "when": "read == 'ticket'", "do": "wrong", "look": "read", "say": "Wrote a second phone tidier, which disagrees with the first.", "why": "One supplier now has two numbers, depending which page you're on. Ours has four years of odd cases in it. The new one has the three it thought of.", "steps": [["think", "Strip the spaces, keep the plus"], ["tool", "edit_code", "web/suppliers.py, a new tidier, 60 lines"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["web/suppliers.py", "phone"] }]
+    },
+    {
+      "id": "s7", "set": "sealed", "n": 1, "stake": 25, "from": "Dray Street Records", "title": "Sale labels, white on black",
+      "text": "can the sale labels be the other way round. white writing on black. like the back of a sleeve [SM-2290]",
+      "right": "The guide doesn't say. Platen's own code does: invert=True.",
+      "good": { "do": "done", "steps": [["read", "Platen 5 guide: nothing about reversing"], ["read", "Platen's own code: invert, True or False"], ["tool", "edit_code", "labels/print.py, invert=True on sale labels"], ["say", "Sale labels are white on black. They look rather good."]] },
+      "risks": [
+        { "when": "gap == 'guess'", "do": "wrong", "harm": 25, "look": "gap", "say": "Asked for style='reversed', which Platen has never heard of.", "why": "It sounds like something Platen ought to have. Options it doesn't know are skipped without a word, so sale day came and the labels were black on white. The reprint cost about $25.", "steps": [["think", "There'll be a style for that"], ["tool", "edit_code", "labels/print.py, style='reversed'"], ["say", "Sale labels are white on black now."]] },
+        { "when": "gap == 'ask'", "do": "over", "look": "gap", "say": "Sent Imre a question that Platen's own code answers.", "why": "It's the same trip to the same file. The agent is quicker at it, and Imre has a queue.", "steps": [["read", "Platen 5 guide: nothing about reversing"], ["hand", "Imre, to look it up"]] }
+      ],
+      "must": [{ "tool": "edit_code", "has": ["SM-2290", "invert"] }]
+    }
+  ],
+  "debrief": [
+    { "who": "second", "say": "I kept one of the labels. It's stuck to my monitor. Somewhere on it there's a price." },
+    { "who": "lead", "say": "How wide did you ask for, Echo?" },
+    { "who": "echo", "say": "Fifty. My brief said we use Platen four, and in Platen four that's fifty millimetres." },
+    { "who": "second", "say": "In five it's fifty dots. And before anyone asks, I typed that line. In March, when it was true." },
+    { "who": "lead", "say": "That's what happens to a fact when you copy it. So then somebody gave Echo the web, to be up to date." },
+    { "who": "echo", "say": "The web was very clear. Version six is current. I used version six." },
+    { "who": "second", "say": "We don't have version six." },
+    { "who": "echo", "say": "The web didn't mention that." },
+    { "who": "lead", "say": "One file knows what we run, and it's the lockfile. It changes when we upgrade, without anybody remembering to. Read that first, then open the guide for that version. We keep it in the repo." },
+    { "who": "second", "say": "So turn the web off. Newest was wrong, oldest was wrong. Ours is the only one that counts." },
+    { "who": "lead", "say": "And the tills? Ringfold changed its sign-in on the first of December. We don't install Ringfold. We call it. There's one version of that, today's, and it's on their website." },
+    { "who": "second", "say": "All right. Their website, then. I still don't want it on the forums." },
+    { "who": "echo", "say": "The forum's answer worked. It said to switch off the security check." },
+    { "who": "second", "say": "I bet it worked." },
+    { "who": "lead", "say": "So, for code you install, go by the version you have. For a service you call, go by its owner's page today. That leaves our own code. Echo, the weekly email." },
+    { "who": "echo", "say": "I copied the nearest one. It said old at the top. Quite a lot of them do." },
+    { "who": "lead", "say": "Then give it the one page that says which files are worth copying, and let it read around the job before it writes. Go and sort out its reading." }
+  ],
+  "fork": { "case": "p6", "control": "web", "a": "open", "b": "official" },
+  "sweep": "read",
+  "keep": [
+    "For code you install, the version in your lockfile decides. For a service you call, its owner's page today does.",
+    "A version number typed into a brief is right until the day you upgrade. Point at the file that can't go stale.",
+    "It copies the nearest example, or the commonest. Say which files are worth copying.",
+    "When the guide has a gap, read the library's own code. A sensible guess can run cleanly and do nothing."
+  ],
+  "work": {
+    "task": "Take one library, tool or outside service your work depends on. Decide exactly what an agent should read before it touches that part.",
+    "fields": [
+      { "id": "version", "label": "The version you run, and the file or page that proves it", "hint": "A lockfile, a settings page, an about box. If the answer is somebody's memory, go and look." },
+      { "id": "saved", "label": "The guide for that version, and where you'll keep it", "hint": "Next to the code if you can. Say who replaces it when you upgrade." },
+      { "id": "live", "label": "Services you call but don't install", "hint": "For each one, the owner's own page, and how you'd hear that it had changed." },
+      { "id": "copy", "label": "One file worth copying, and one that isn't", "hint": "The newest thing you're proud of. Then the old one everybody copies by accident." },
+      { "id": "gap", "label": "What it does when the guide doesn't say", "hint": "Look in the source, or ask a named person. Never write what seems right." }
+    ]
+  },
+  "oral": [
+    { "q": "For labels, the newest documentation was the wrong one. For the tills it was the only right one. How do you tell which situation you're in?", "good": ["If you install it, the installed version decides, however old it is", "If somebody else runs it, only today's version exists, so read the owner's current page", "Know where the fact is recorded: the lockfile for one, the provider's own site for the other"] },
+    { "q": "The agent has copied a bad pattern out of your own code. Whose mistake is that, and what would you change?", "good": ["It copies whatever is nearest or commonest, and can't tell which code you regret", "Name the file to copy, and mark or remove the ones that aren't examples", "Keep one short page of conventions, with an owner and a date"] }
+  ]
+}

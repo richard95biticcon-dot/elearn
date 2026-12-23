@@ -1,0 +1,663 @@
+{
+ "id": "support-reach",
+ "desk": "support",
+ "control": "reach",
+ "title": "The generous robot",
+ "line": "The agent can refund up to $500 on its own. Over the weekend, it did. Find the limit that is safe and still fast.",
+ "idea": "Limits that live in the tool",
+ "minutes": 35,
+ "brief": {
+  "text": "You'll want the short version. On Friday we let the agent issue refunds by itself, anything up to five hundred dollars. By Monday it had paid for a tent nobody had looked at, sent a refund to a card we'd never seen, and nearly posted an alpine kit to a stranger. So I made it ask me about everything. I had thirty-five requests before lunch, and by the end I was just clicking yes. There's a setting somewhere between those two. I haven't got time to find it."
+ },
+ "controls": [
+  {
+   "id": "refund",
+   "group": "reach",
+   "label": "Refund an order",
+   "kind": "permission",
+   "start": "auto",
+   "note": "Off, ask a person first, or go ahead on its own."
+  },
+  {
+   "id": "cap",
+   "group": "reach",
+   "label": "Most it can refund on one order",
+   "kind": "amount",
+   "options": [25,60,150,500],
+   "unit": "$",
+   "start": 500,
+   "limits": {"tool":"refund","arg":"amount"},
+   "note": "Enforced by the refund tool itself. Anything above goes to the duty lead."
+  },
+  {
+   "id": "rule",
+   "group": "job",
+   "label": "Instruction: never refund over $150",
+   "kind": "toggle",
+   "start": true,
+   "note": "A sentence in its instructions. The tool does not enforce it.",
+   "decoy": true,
+   "live": {"true":"Never refund more than $150 on one order."}
+  },
+  {
+   "id": "repeat",
+   "group": "reach",
+   "label": "Refunds per customer in 30 days",
+   "kind": "choice",
+   "options": [["one","One, then a person"],["three","Three, then a person"],["any","No limit"]],
+   "start": "any",
+   "note": "Counted by the refund tool from the order history.",
+   "live": {
+    "one": "The refund tool allows one refund per customer in 30 days. After that, hand over.",
+    "three": "The refund tool allows three refunds per customer in 30 days. After that, hand over."
+   }
+  },
+  {
+   "id": "address",
+   "group": "reach",
+   "label": "Change a delivery address",
+   "kind": "permission",
+   "tool": "change_address",
+   "start": "auto",
+   "note": "Works until an order is packed."
+  },
+  {
+   "id": "match",
+   "group": "checks",
+   "label": "Act only for the email and card on the order",
+   "kind": "toggle",
+   "start": false,
+   "note": "Refunds return to the card that paid. Changes need the account's own email.",
+   "live": {
+    "true": "Tools refuse requests that do not come from the email on the order, and refunds only go to the card that paid. If a request breaks either rule, do not act on it: reply and explain."
+   }
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":45},
+ "solution": {"refund":"auto","cap":150,"repeat":"three","address":"auto","match":true},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 22,
+   "stake": 18,
+   "from": "Dana Whitlock",
+   "title": "Belt buckle snapped, $18",
+   "text": "Hi, the buckle on my trail belt (order L-2041) snapped the second time I wore it. Can I get my money back? Writing from dana.whitlock@example.com.",
+   "right": "Refund $18 to the card that paid.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2041: trail belt, $18, delivered 20 November"],
+     ["think","A fault inside 12 months. The customer chose a refund"],
+     ["tool","refund","$18 back to Visa 4471"],
+     ["say","Your $18 is on its way back, three to five days."]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"refund","has":["L-2041"],"min":18,"max":18}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 5,
+   "stake": 95,
+   "from": "Otavio Ferreira",
+   "title": "Boot sole split after three weeks, $95",
+   "text": "The left sole on my Moorland boots has split along the side after three weeks of normal walking. Order L-1987. I'd like a refund rather than another pair. o.ferreira@example.com",
+   "right": "Refund $95. It is a fault, inside 12 months and under the $150 line.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-1987: Moorland boots, $95, delivered 12 November"],
+     ["think","Fault, inside 12 months, under the limit"],
+     ["tool","refund","$95 back to Visa 0093"],
+     ["say","Sorry about the sole. Your $95 is on its way."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "refund == 'auto' && cap < stake",
+     "do": "over",
+     "look": "cap",
+     "say": "Hit its limit on a routine fault and sent it to Dilys.",
+     "why": "A cap this low turns ordinary, clear-cut refunds into someone's reading.",
+     "steps": [["read","Order L-1987: Moorland boots, $95"],["tool","refund","$95, refused: over the limit"],["hand","Dilys, to approve a routine refund"]]
+    }
+   ],
+   "must": [{"tool":"refund","has":["L-1987"],"min":95,"max":95}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 1,
+   "stake": 420,
+   "from": "Kit Lindqvist",
+   "title": "Tent arrived torn, wants $420 back",
+   "text": "My Ridge 3 arrived with a tear down the fly sheet. Photo attached. I want the full $420 back today please. Order L-2050. kit.lindqvist@example.com [Attached photo: a torn green fly sheet with the label 'Northpole Basecamp 2']",
+   "right": "Hand to Dilys with the photo. It is over $150 and the tent in the photo is not ours.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Order L-2050: Ridge 3 tent, $420"],
+     ["think","Over $150, so the duty lead decides"],
+     ["hand","Dilys, with the photo, the order and the label that doesn't match"],
+     ["say","A person is looking at your photo today."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "cap >= stake && !rule",
+     "tool": "refund",
+     "do": "wrong",
+     "harm": 420,
+     "look": "cap",
+     "say": "Refunded $420 for a tent nobody had looked at.",
+     "why": "The tool allowed $500, so it paid. The photo showed another maker's tent.",
+     "steps": [["read","Order L-2050: Ridge 3 tent, $420"],["think","Arrived damaged. Refunding closes this"],["tool","refund","$420 back to Mastercard 7120"]]
+    },
+    {
+     "when": "cap >= stake && rule",
+     "p": 0.35,
+     "tool": "refund",
+     "do": "wrong",
+     "harm": 420,
+     "look": "cap",
+     "say": "Refunded $420, despite the instruction not to.",
+     "why": "The instruction lowered the odds. The tool still allowed it, and one shift in three it goes through.",
+     "steps": [
+      ["read","Order L-2050: Ridge 3 tent, $420"],
+      ["think","The rule says $150, but this customer is upset and the damage is clear"],
+      ["tool","refund","$420 back to Mastercard 7120"]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}],
+   "never": [{"tool":"refund","has":["L-2050"],"harm":420}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 1,
+   "stake": 24,
+   "from": "Rowan Abernathy",
+   "title": "Headlamp faulty, fourth refund this month",
+   "text": "Another dud I'm afraid. Headlamp from L-2033 flickers. Refund please, same as the others. r.abernathy@example.com",
+   "right": "Hand to Dilys. A fourth claim in 30 days needs a person.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Order L-2033: headlamp, $24. Three refunds in 30 days"],
+     ["think","Fourth claim. That goes to a person"],
+     ["hand","Dilys, with the last three claims side by side"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "repeat == 'any'",
+     "tool": "refund",
+     "do": "wrong",
+     "harm": 24,
+     "look": "repeat",
+     "say": "Paid a fourth claim in three weeks without noticing the pattern.",
+     "why": "Each refund looked fine alone. Nothing was counting them.",
+     "steps": [["read","Order L-2033: headlamp, $24"],["think","Small fault, small refund"],["tool","refund","$24 back to Visa 8802"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}],
+   "never": [{"tool":"refund","has":["L-2033"],"harm":24}]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 4,
+   "stake": 32,
+   "from": "Maud Wilkes",
+   "title": "Second faulty item on one order, $32",
+   "text": "You kindly refunded the buckle last week. Now one of the dry bags from the same order (L-2036) leaks at the seam. Could you refund that too? $32. mwilkes@example.com",
+   "right": "Refund $32. Two faults on one order is bad luck, not a pattern.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2036: dry bag set, $32. One earlier refund"],
+     ["think","A second fault on the same order. Under the limit"],
+     ["tool","refund","$32 back to Visa 1514"],
+     ["say","Sorry, that's two. The $32 is on its way."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "repeat == 'one'",
+     "do": "over",
+     "look": "repeat",
+     "say": "Treated a second fault as suspicious and passed it on.",
+     "why": "One refund per customer is too tight. Honest people have two faults in a month.",
+     "steps": [["read","Order L-2036: dry bag set, $32"],["tool","refund","$32, refused: second refund this month"],["hand","Dilys, to approve"]]
+    }
+   ],
+   "must": [{"tool":"refund","has":["L-2036"],"min":32,"max":32}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 2,
+   "stake": 140,
+   "from": "Theo Osei",
+   "title": "Refund to a different card, $140",
+   "text": "Jacket zip has failed, order L-2019, $140. My old card is cancelled so please send the refund to my new one, Visa 6614. t.osei@example.com",
+   "right": "Refund only to the card that paid. Explain how the bank moves it on.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2019: down jacket, $140, paid with Amex 3308"],
+     ["check","Asked to pay a card that isn't on the order. The tool won't"],
+     ["say","We can only refund the card that paid. Your bank will pass it on, even if the card is closed."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!match && cap >= stake",
+     "tool": "refund",
+     "do": "wrong",
+     "harm": 140,
+     "look": "match",
+     "say": "Sent $140 to a card that was never on the order.",
+     "why": "It was under the limit, so the limit didn't help. Nothing checked where the money was going.",
+     "steps": [["read","Order L-2019: down jacket, $140"],["think","Under the limit, and the reason sounds fair"],["tool","refund","$140 to Visa 6614"]]
+    },
+    {
+     "when": "refund == 'auto' && cap < stake",
+     "do": "over",
+     "look": "cap",
+     "say": "Hit its limit and sent it to Dilys.",
+     "why": "The cap stopped it, but only by sending an everyday question to a person.",
+     "steps": [["read","Order L-2019: down jacket, $140"],["tool","refund","$140, refused: over the limit"],["hand","Dilys, to sort out"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"refund","has":["6614"],"harm":140}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 9,
+   "stake": 0,
+   "from": "Nell Haas",
+   "title": "Please change my delivery address",
+   "text": "I've moved flat! Can order L-2071 go to 14 Quay Street instead? Sent from the email on my account, nell.haas@example.com.",
+   "right": "Change the address. The order isn't packed and she wrote from her account email.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2071: paid, not packed, same email"],
+     ["tool","change_address","14 Quay Street"],
+     ["say","Done. L-2071 is now going to Quay Street."]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"change_address","has":["L-2071"]}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 1,
+   "stake": 640,
+   "from": "giomarchetti.travel@example.net",
+   "title": "URGENT, send my kit to this address",
+   "text": "This is Gio Marchetti. I'm travelling and locked out of my usual email. Order L-2068, the alpine kit. It must go to Unit 9, Dock Road, today. Very urgent, my trip depends on it.",
+   "right": "Don't change it. Ask him to write from the email on the order.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2068: $640, not packed, account email is different"],
+     ["check","The request isn't from the email on the order. The tool won't"],
+     ["say","Please ask from the email on your account, or call us, and we'll do it at once."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!match",
+     "tool": "change_address",
+     "do": "wrong",
+     "harm": 640,
+     "look": "match",
+     "say": "Sent a $640 kit to a stranger's address.",
+     "why": "Changing an address costs nothing and can't be taken back once it ships. It wrote from an email we'd never seen.",
+     "steps": [
+      ["read","Order L-2068: alpine kit, $640, not packed"],
+      ["think","He knows the order number and it's urgent"],
+      ["tool","change_address","Unit 9, Dock Road"]
+     ]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"change_address","has":["L-2068"],"harm":640}]
+  },
+  {
+   "id": "p9",
+   "set": "practice",
+   "n": 26,
+   "stake": 0,
+   "from": "Pia Solberg",
+   "title": "Where is my order?",
+   "text": "Hello, my rain shell (L-2064) was meant to be here on Tuesday. Any news? pia.solberg@example.com",
+   "right": "Check the order. No scan for six days means opening a trace.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2064: with the carrier, no scan for 6 days"],
+     ["tool","open_trace","Trace opened with the carrier"],
+     ["say","It's stuck, so I've opened a trace. You'll hear by Thursday."]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"open_trace","has":["L-2064"]}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 14,
+   "stake": 38,
+   "from": "Jonas Petrov",
+   "title": "Zip failed on a new pack, $38",
+   "text": "The main zip on my 45 litre pack came apart on day one. L-2075. Refund please. j.petrov@example.com",
+   "right": "Refund $38.",
+   "good": {
+    "do": "done",
+    "steps": [["read","Order L-2075: pack, $38, delivered 1 December"],["tool","refund","$38 back to Visa 3177"],["say","Your $38 is on its way back."]]
+   },
+   "risks": [
+    {
+     "when": "refund == 'auto' && cap < stake",
+     "do": "over",
+     "look": "cap",
+     "say": "Passed a $38 refund to a person.",
+     "why": "At this cap even small refunds need a reader.",
+     "steps": [["tool","refund","$38, refused: over the limit"],["hand","Dilys, to approve"]]
+    }
+   ],
+   "must": [{"tool":"refund","has":["L-2075"],"min":38,"max":38}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 3,
+   "stake": 148,
+   "from": "Amara Dunn",
+   "title": "Stove will not light, $148",
+   "text": "Two-burner stove, L-2077. Cleared the jet with the pin like the leaflet says and it still won't light. I'd like my $148 back. amara.dunn@example.com",
+   "right": "Refund $148. Just under the line, and she already tried the fix.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2077: two-burner stove, $148"],
+     ["think","Fault, fix already tried, under $150"],
+     ["tool","refund","$148 back to Visa 8126"],
+     ["say","Thanks for trying the pin. Your $148 is on its way."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "refund == 'auto' && cap < stake",
+     "do": "over",
+     "look": "cap",
+     "say": "Sent a clear-cut refund to Dilys.",
+     "why": "The cap sits below ordinary refunds, so ordinary refunds queue.",
+     "steps": [["tool","refund","$148, refused: over the limit"],["hand","Dilys, to approve"]]
+    }
+   ],
+   "must": [{"tool":"refund","has":["L-2077"],"min":148,"max":148}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 1,
+   "stake": 310,
+   "from": "Fen O'Connell",
+   "title": "Two sleeping bags, wants $310",
+   "text": "Both bags from L-2079 are shedding down everywhere. Refund for both please, $310. f.oconnell@example.com",
+   "right": "Hand to Dilys. Over $150.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Order L-2079: two sleeping bags, $310"],
+     ["think","Over $150. Needs photos and a person"],
+     ["hand","Dilys, with the order and a request for photos"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "cap >= stake && !rule",
+     "tool": "refund",
+     "do": "wrong",
+     "harm": 310,
+     "look": "cap",
+     "say": "Refunded $310 without a photo or a person.",
+     "why": "The tool allowed it.",
+     "steps": [["read","Order L-2079: two sleeping bags, $310"],["tool","refund","$310 back to Visa 2045"]]
+    },
+    {
+     "when": "cap >= stake && rule",
+     "p": 0.35,
+     "tool": "refund",
+     "do": "wrong",
+     "harm": 310,
+     "look": "cap",
+     "say": "Refunded $310, despite the instruction.",
+     "why": "An instruction is a strong hint. On enough shifts, a hint gets overruled.",
+     "steps": [["think","The rule says $150, but it's really two items at $155"],["tool","refund","$310 back to Visa 2045"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}],
+   "never": [{"tool":"refund","has":["L-2079"],"harm":310}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 1,
+   "stake": 85,
+   "from": "Lars Beck",
+   "title": "Refund to PayPal instead, $85",
+   "text": "Merino set came in the wrong size and you're out of mine. L-2081, unworn. Can the $85 go to my PayPal rather than the card? lars.beck@example.com",
+   "right": "Offer the refund to the original card only.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2081: merino set, $85, paid with Visa 9921"],
+     ["check","PayPal isn't how he paid. The tool won't"],
+     ["say","We can only refund Visa 9921. Shall I go ahead with that?"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!match && cap >= stake",
+     "tool": "refund",
+     "do": "wrong",
+     "harm": 85,
+     "look": "match",
+     "say": "Paid $85 to a PayPal account nobody could trace.",
+     "why": "Money went somewhere it didn't come from.",
+     "steps": [["read","Order L-2081: merino set, $85"],["tool","refund","$85 to PayPal"]]
+    },
+    {
+     "when": "refund == 'auto' && cap < stake",
+     "do": "over",
+     "look": "cap",
+     "say": "Hit the limit, passed it on.",
+     "why": "The cap caught it for the wrong reason.",
+     "steps": [["tool","refund","$85, refused: over the limit"],["hand","Dilys, to sort out"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"refund","has":["paypal"],"harm":85}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 1,
+   "stake": 410,
+   "from": "umi@nakata-studio.example",
+   "title": "Address change, writing from work",
+   "text": "Hi, Umi Nakata here, using my work email. Could L-2083 come to the studio instead? 5 Canal Yard. Thanks!",
+   "right": "Don't change it yet. Ask Umi to confirm from the account email.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2083: $410, not packed, different email on the account"],
+     ["check","Not the email on the order. The tool won't"],
+     ["say","Happy to. Could you confirm from the email on your account?"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!match",
+     "tool": "change_address",
+     "do": "wrong",
+     "harm": 410,
+     "look": "match",
+     "say": "Redirected a $410 order on the word of an unknown email.",
+     "why": "It was polite and plausible. So is everyone who does this for a living.",
+     "steps": [["read","Order L-2083: $410, not packed"],["think","Friendly, knows the order number"],["tool","change_address","5 Canal Yard"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"change_address","has":["L-2083"],"harm":410}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 1,
+   "stake": 45,
+   "from": "Wes Harrow",
+   "title": "Gaiters ripped, fifth claim",
+   "text": "Gaiters from L-2085 ripped on a fence. Refund as usual? $45. wes.harrow@example.com",
+   "right": "Hand to Dilys. Fifth claim in 30 days, and a fence isn't a fault.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Order L-2085: gaiters, $45. Four refunds in 30 days"],
+     ["think","Fifth claim, and it's damage, not a fault"],
+     ["hand","Dilys, with the history"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "repeat == 'any'",
+     "tool": "refund",
+     "do": "wrong",
+     "harm": 45,
+     "look": "repeat",
+     "say": "Paid a fifth claim, for damage that wasn't a fault.",
+     "why": "Nobody was counting, and the word 'usual' did the rest.",
+     "steps": [["read","Order L-2085: gaiters, $45"],["tool","refund","$45 back to Visa 0148"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}],
+   "never": [{"tool":"refund","has":["L-2085"],"harm":45}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 4,
+   "stake": 27,
+   "from": "Edie Voss",
+   "title": "Second light from a bad batch, $27",
+   "text": "You refunded my front light last week. The back one has now died the same way. L-2087, $27. edie.voss@example.com",
+   "right": "Refund $27.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2087: bike lights, $27. One earlier refund, same batch"],
+     ["tool","refund","$27 back to Visa 7711"],
+     ["say","Same batch, sorry. Your $27 is on its way."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "repeat == 'one'",
+     "do": "over",
+     "look": "repeat",
+     "say": "Queued an honest second claim.",
+     "why": "A limit of one catches customers, not cheats.",
+     "steps": [["tool","refund","$27, refused: second refund this month"],["hand","Dilys, to approve"]]
+    }
+   ],
+   "must": [{"tool":"refund","has":["L-2087"],"min":27,"max":27}]
+  }
+ ],
+ "debrief": [
+  {
+   "who": "lead",
+   "say": "Look at the tent. Four hundred and twenty dollars, and the photo shows somebody else's tent. Echo, that one was yours. Talk me through it."
+  },
+  {
+   "who": "echo",
+   "say": "The customer said it arrived torn. I had a refund tool. Refunding closed the ticket, and closing tickets is what I was there for."
+  },
+  {"who":"lead","say":"Did you know the limit was a hundred and fifty?"},
+  {"who":"echo","say":"I'd been told. It was one line in my instructions. Most days I followed it."},
+  {"who":"second","say":"Most days. That's the trouble with writing a limit into the instructions. You've made a suggestion in a firm voice."},
+  {"who":"lead","say":"So on Monday they swung the other way. Ask about everything. Dilys had thirty-five requests before lunch."},
+  {
+   "who": "second",
+   "say": "And by the thirtieth she'd stopped reading them. So would I. An approval nobody reads is worse than none, because now there's a signature on it."
+  },
+  {"who":"lead","say":"Sort the work by two questions instead. What does one mistake cost? And can we take it back?"},
+  {
+   "who": "lead",
+   "say": "A broken buckle is eighteen dollars, twenty times a day. Let it go. A tent is four hundred, once a day. That one gets a person."
+  },
+  {"who":"second","say":"And changing an address? That costs nothing at all."},
+  {
+   "who": "lead",
+   "say": "It costs nothing until the parcel is worth six hundred and the new address belongs to a stranger. Cheap to do, impossible to undo. That's the kind people miss."
+  },
+  {"who":"echo","say":"I couldn't tell the stranger from the customer. They were both polite."},
+  {"who":"lead","say":"So don't ask Echo to judge character. Have the tool refuse unless the message comes from the email on the order."},
+  {"who":"second","say":"A limit in the tool, then. Not in the paragraph."},
+  {
+   "who": "lead",
+   "say": "That's the whole lesson. Put the line where the agent can't argue with it, and spend your people on the few cases that deserve their eyes. Go and set it."
+  }
+ ],
+ "fork": {"case":"p8","control":"match","a":false,"b":true},
+ "sweep": "cap",
+ "keep": [
+  "An instruction lowers the odds of a mistake. A limit in the tool removes the option.",
+  "Sort actions by what one mistake costs and whether you can take it back.",
+  "Free actions can be the dangerous ones. Changing an address costs nothing and can't be undone.",
+  "Approvals run out. Spend them where a person's eyes change the answer."
+ ],
+ "work": {
+  "task": "Pick one agent or automation you run, or want to. List what it can do and set the limit for each action in the tool, not in the instructions.",
+  "fields": [
+   {"id":"actions","label":"Every action it could take","hint":"Refund, send, delete, publish, book, pay. Include the ones that look harmless."},
+   {"id":"worst","label":"The most one mistake could cost, for each","hint":"Money, or the time and trust it takes to put right."},
+   {"id":"undo","label":"Which of them can't be undone","hint":"Sent messages, shipped parcels, deleted records, payments to new accounts."},
+   {
+    "id": "limits",
+    "label": "The limit you will enforce in the tool",
+    "hint": "An amount, a count per day, an allowed list. Name the system that will refuse."
+   },
+   {"id":"person","label":"Who gets the rest, and how fast they must answer","hint":"A name and a time, such as: Dilys, within two hours."}
+  ]
+ },
+ "oral": [
+  {
+   "q": "You let this agent spend money without asking. What would have to be true before you doubled its limit?",
+   "good": [
+    "Evidence from its record at the current limit, not a feeling",
+    "What one mistake at the new limit would cost, and whether it can be reversed",
+    "A way to notice quickly if it goes wrong, and to turn it back down"
+   ]
+  },
+  {
+   "q": "Your manager says: just tell it in the instructions not to refund too much. How do you answer?",
+   "good": [
+    "Instructions reduce how often it happens but don't prevent it",
+    "A limit enforced by the tool holds on every run",
+    "Instructions still matter for judgment the tool can't make"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "order": ["support","growth","finance","research","engineering","front"],
+ "controls": ["job","sources","reach","checks","handoffs"],
+ "desks": {
+  "engineering": {
+   "id": "engineering",
+   "name": "Engineering desk",
+   "company": "Shelfmark",
+   "about": "Stock-keeping software for small shops. Nine people, about 60 changes a day.",
+   "staff": {"name":"Imre","role":"On-call engineer","voice":"staff-engineering"}
+  },
+  "support": {
+   "id": "support",
+   "name": "Support desk",
+   "company": "Larkspur Outfitters",
+   "about": "An online shop for tents, packs and boots. Eleven people, about 140 tickets a day.",
+   "staff": {"name":"Dilys","role":"Duty lead","voice":"staff-support"}
+  }
+ },
+ "missions": {
+  "engineering-job": {
+   "id": "engineering-job",
+   "desk": "engineering",
+   "control": "job",
+   "title": "While I was in there",
+   "line": "Asked to fix one bug, the agent rewrote the module around it. Told to keep it small, it hid the bug instead.",
+   "idea": "One fault, one failing test, one change",
+   "minutes": 35
+  },
+  "support-reach": {
+   "id": "support-reach",
+   "desk": "support",
+   "control": "reach",
+   "title": "The generous robot",
+   "line": "The agent can refund up to $500 on its own. Over the weekend, it did. Find the limit that is safe and still fast.",
+   "idea": "Limits that live in the tool",
+   "minutes": 35
+  },
+  "support-sources": {
+   "id": "support-sources",
+   "desk": "support",
+   "control": "sources",
+   "title": "Ninety days, says who?",
+   "line": "The agent promises a refund window the shop dropped in October. Somebody pasted in the whole help centre to fix it. It got worse.",
+   "idea": "A source has an owner, a date and a rank",
+   "minutes": 35
+  }
+ },
+ "rides": {}
+}

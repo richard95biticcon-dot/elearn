@@ -1,0 +1,26 @@
+{
+  "note": "Every voice here is synthetic. The instructors are characters, not people.",
+  "leads": [
+    { "id": "sierra", "name": "Sierra", "manner": "Calm and exact", "about": "Asks one question, then waits. Will not let you skip the part where you look at the evidence.", "line": "Show me the case where it went wrong. We'll start there, not with what you meant it to do.", "blend": "af_heart:0.7+af_sarah:0.3", "speed": 0.98, "british": false, "second": "b", "live": "airy" },
+    { "id": "victor", "name": "Victor", "manner": "Low and dry", "about": "Ran a night shift for years, or sounds like it. Suspicious of anything that worked the first time.", "line": "It passed once. So does a stopped clock. Run it again and then we'll talk.", "blend": "am_michael:0.55+am_fenrir:0.45", "speed": 0.98, "british": false, "second": "a", "live": "rounded" },
+    { "id": "juliet", "name": "Juliet", "manner": "Brisk and British", "about": "Gets to the point before you've sat down. Kind about mistakes, merciless about vague settings.", "line": "Right. Who can stop it, how quickly, and do they know that it's them? Good. Now we can begin.", "blend": "bf_emma:0.75+bf_isabella:0.25", "speed": 1.02, "british": true, "second": "b", "live": "glassy" },
+    { "id": "oscar", "name": "Oscar", "manner": "Warm, takes his time", "about": "Explains things by telling you about the time they went wrong. Never in a hurry, always finishes on the hour.", "line": "Every rule on this desk is there because of a particular Tuesday. Let me tell you about yours.", "blend": "bm_george:0.6+bm_fable:0.4", "speed": 1.0, "british": true, "second": "a", "live": "buttery" }
+  ],
+  "roles": {
+    "second-a": { "name": "Bravo", "manner": "The sceptic", "blend": "af_bella:0.65+af_kore:0.35", "speed": 1.03, "british": false, "live": "glassy" },
+    "second-b": { "name": "Bravo", "manner": "The sceptic", "blend": "am_puck:0.7+am_liam:0.3", "speed": 1.03, "british": false, "live": "buttery" },
+    "echo": { "name": "Echo", "manner": "The agent", "blend": "af_alloy:0.5+am_echo:0.5", "speed": 1.0, "british": false, "machine": true, "live": "airy" },
+    "examiner": { "name": "The examiner", "manner": "Neutral", "blend": "bf_isabella:0.55+af_aoede:0.45", "speed": 0.96, "british": true, "live": "rounded" }
+  },
+  "staff": {
+    "staff-support": { "blend": "bf_alice:0.45+bf_isabella:0.55", "speed": 1.05, "british": true },
+    "staff-growth": { "blend": "am_michael:0.4+am_eric:0.6", "speed": 1.06, "british": false },
+    "staff-finance": { "blend": "af_kore:0.6+af_nova:0.4", "speed": 1.0, "british": false },
+    "staff-research": { "blend": "bm_fable:0.6+am_onyx:0.4", "speed": 0.98, "british": true },
+    "staff-engineering": { "blend": "am_echo:0.4+am_puck:0.6", "speed": 1.05, "british": false },
+    "staff-front": { "blend": "af_aoede:0.7+af_sarah:0.3", "speed": 1.03, "british": false },
+    "staff-hotel": { "blend": "bm_george:0.35+bm_lewis:0.65", "speed": 1.0, "british": true },
+    "staff-claims": { "blend": "bf_emma:0.4+bf_lily:0.6", "speed": 1.0, "british": true },
+    "staff-grants": { "blend": "af_nova:0.5+bf_alice:0.5", "speed": 1.0, "british": true }
+  }
+}

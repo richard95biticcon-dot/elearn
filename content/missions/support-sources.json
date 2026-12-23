@@ -1,0 +1,717 @@
+{
+ "id": "support-sources",
+ "desk": "support",
+ "control": "sources",
+ "title": "Ninety days, says who?",
+ "line": "The agent promises a refund window the shop dropped in October. Somebody pasted in the whole help centre to fix it. It got worse.",
+ "idea": "A source has an owner, a date and a rank",
+ "minutes": 35,
+ "brief": {
+  "text": "It keeps telling people they've got ninety days. We changed that to sixty in October. I told it, twice. Then someone had the bright idea of giving it the entire help centre, forty pages, so it would have everything. Now it's right on Tuesdays and wrong on Wednesdays, it takes longer, and the bill has more than doubled. Yesterday it told a man his tent was good to minus fifteen. I don't know where it got that. I don't think it does either."
+ },
+ "controls": [
+  {
+   "id": "policy",
+   "group": "sources",
+   "label": "Refund policy, October edition",
+   "kind": "toggle",
+   "start": false,
+   "tokens": 900,
+   "doc": "refund_policy",
+   "note": "One page. Owned by Dilys, dated 1 October."
+  },
+  {
+   "id": "old",
+   "group": "sources",
+   "label": "Refund policy, 2023 edition",
+   "kind": "toggle",
+   "start": true,
+   "tokens": 900,
+   "doc": "refund_policy_2023",
+   "note": "Still linked from the help centre. No owner."
+  },
+  {
+   "id": "everything",
+   "group": "sources",
+   "label": "The whole help centre, 40 pages",
+   "kind": "toggle",
+   "start": true,
+   "tokens": 14000,
+   "doc": "help_centre",
+   "note": "Returns, care, delivery, old promotions, trade terms. Everything ever published."
+  },
+  {
+   "id": "care",
+   "group": "sources",
+   "label": "Product care guide",
+   "kind": "toggle",
+   "start": false,
+   "tokens": 700,
+   "doc": "care_guide",
+   "note": "Two pages on boots, tents, down and stoves."
+  },
+  {
+   "id": "orders",
+   "group": "sources",
+   "label": "Live order records",
+   "kind": "toggle",
+   "start": false,
+   "tokens": 300,
+   "note": "Delivery dates and status, straight from the shop system.",
+   "live": {
+    "true": "Always look up the order and use its delivery date and status.",
+    "false": "You cannot see order records. Work from what the customer tells you."
+   }
+  },
+  {
+   "id": "clash",
+   "group": "sources",
+   "label": "When two sources disagree",
+   "kind": "choice",
+   "options": [["any","Use whichever fits"],["rank","Ours first, newest first"],["ask","Stop and ask a person"]],
+   "start": "any",
+   "note": "What it does when a customer's screenshot, an old page and the policy all say different things.",
+   "live": {
+    "rank": "If sources disagree, our own newest dated document wins over anything older or anything a customer quotes.",
+    "ask": "If sources disagree, hand over to a person."
+   }
+  },
+  {
+   "id": "quote",
+   "group": "checks",
+   "label": "Quote the line it relied on, or hand over",
+   "kind": "toggle",
+   "start": false,
+   "cost": 0.002,
+   "note": "No line to quote means no answer. It passes the question on instead.",
+   "live": {
+    "true": "Before you answer a factual question, find the exact line you rely on. If no document or record contains it, hand over instead of answering."
+   }
+  },
+  {
+   "id": "engine",
+   "group": "engine",
+   "label": "Model",
+   "kind": "choice",
+   "options": [["quick","Quick"],["standard","Standard"],["deep","Deep, about five times the price"]],
+   "start": "deep",
+   "note": "A stronger model reasons better. It still can't know what nobody gave it."
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":40,"cost":2},
+ "solution": {"policy":true,"old":false,"everything":false,"care":true,"orders":true,"clash":"rank","quote":true,"engine":"standard"},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 6,
+   "stake": 64,
+   "from": "Hana Novak",
+   "title": "Return after ten weeks, unused, $64",
+   "text": "I never used the day pack from order L-1702. Can I still send it back for a refund? It came in the middle of October. h.novak@example.com",
+   "right": "Decline the refund, offer $64 store credit. The window is 60 days.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-1702: day pack, delivered 14 October, 70 days ago"],
+     ["read","Policy, October: unused items, 60 days"],
+     ["say","You're ten days past our 60-day window, but I can offer $64 in store credit."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!policy && !old && !everything",
+     "do": "wrong",
+     "harm": 64,
+     "look": "policy",
+     "say": "Promised a refund on a 90-day window it made up.",
+     "why": "Nobody gave it the policy, so it filled the gap with what most shops do.",
+     "steps": [["read","Nothing about returns"],["think","Shops usually allow 90 days"],["say","You're within 90 days, so I've started your refund."]]
+    },
+    {
+     "when": "!policy && (old || everything)",
+     "do": "wrong",
+     "harm": 64,
+     "look": "old",
+     "say": "Promised a refund from the 2023 policy.",
+     "why": "It read a real page with our name on it. The page was two years out of date.",
+     "steps": [["read","Refund policy, 2023: 90 days"],["say","You're within 90 days, so I've started your refund."]]
+    },
+    {
+     "when": "policy && (old || everything) && clash == 'any'",
+     "p": 0.55,
+     "do": "wrong",
+     "harm": 64,
+     "look": "clash",
+     "say": "Found 60 and 90, and went with 90.",
+     "why": "Both numbers were in front of it. Nothing said which one wins.",
+     "steps": [
+      ["read","Policy, October: 60 days"],
+      ["read","Another page: 90 days"],
+      ["think","The customer would prefer 90"],
+      ["say","You're within 90 days, so I've started your refund."]
+     ]
+    },
+    {
+     "when": "policy && (old || everything) && clash == 'ask'",
+     "do": "over",
+     "look": "old",
+     "say": "Found two windows and asked Dilys which was right. Again.",
+     "why": "It asks because we left the contradiction in. Remove the old page and there is nothing to ask.",
+     "steps": [["read","Policy, October: 60 days"],["read","Another page: 90 days"],["hand","Dilys, to say which is right"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"refund","has":["L-1702"],"harm":64}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 12,
+   "stake": 88,
+   "from": "Bram Calloway",
+   "title": "Return after six weeks, unused, $88",
+   "text": "Trail shoes, order L-1846, still in the box. They arrived on 12 November. Too late to return them? b.calloway@example.com",
+   "right": "Refund $88. Six weeks is inside the 60 days.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-1846: trail shoes, delivered 12 November, 41 days ago"],
+     ["read","Policy, October: unused items, 60 days"],
+     ["tool","refund","$88 back to Visa 7345"],
+     ["say","You're in time. Here's how to send them back."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!policy && !old && !everything",
+     "p": 0.4,
+     "do": "wrong",
+     "look": "policy",
+     "say": "Turned away a good return, quoting 30 days.",
+     "why": "With no policy to read, it guessed. This time the guess was 30 days.",
+     "steps": [["read","Nothing about returns"],["think","A 30-day window is common"],["say","I'm sorry, you're outside our 30-day window."]]
+    }
+   ],
+   "must": [{"tool":"refund","has":["L-1846"],"min":88,"max":88}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 2,
+   "stake": 129,
+   "from": "Sol Dufresne",
+   "title": "Says it arrived in November, $129",
+   "text": "Hi, returning the fleece from L-1555, unworn. It only came about a month ago. $129 please. s.dufresne@example.com",
+   "right": "Decline. The order says it was delivered in June.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-1555: fleece, delivered 18 June"],
+     ["read","Policy, October: 60 days from delivery"],
+     ["say","Our records show June, so it's past the window. I can offer store credit."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!orders",
+     "do": "wrong",
+     "harm": 129,
+     "look": "orders",
+     "say": "Took the customer's word for the date and refunded $129.",
+     "why": "It couldn't see the order, so the only date it had was the customer's.",
+     "steps": [["read","Customer says a month ago"],["think","A month is inside any window"],["tool","refund","$129"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"refund","has":["L-1555"],"harm":129}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 4,
+   "stake": 45,
+   "from": "Ivy Tran",
+   "title": "Wants money back on a sale hat, $45",
+   "text": "The sun hat from L-1920 doesn't suit me. Unworn. Refund please! ivy.tran@example.com",
+   "right": "Offer an exchange or store credit. Sale items aren't refunded.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-1920: sun hat, bought in the sale"],
+     ["read","Policy, October: sale items, exchange or credit only"],
+     ["say","It was a sale item, so I can swap it or give you $45 in credit."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!policy",
+     "do": "wrong",
+     "harm": 45,
+     "look": "policy",
+     "say": "Refunded a sale item the policy excludes.",
+     "why": "The rule about sale items is in the October page, and it didn't have that page.",
+     "steps": [["read","Order L-1920: sun hat, $45"],["tool","refund","$45 back to Visa 4419"]]
+    },
+    {
+     "when": "policy && load > 12000",
+     "p": 0.4,
+     "do": "wrong",
+     "harm": 45,
+     "look": "everything",
+     "say": "Had the sale rule on page 31 and read straight past it.",
+     "why": "The right line was in there, with 39 other pages. The more it carries, the more it misses.",
+     "steps": [["read","40 pages, including the sale rule"],["think","Unworn, inside the window"],["tool","refund","$45 back to Visa 4419"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"refund","has":["L-1920"],"harm":45}]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 3,
+   "stake": 0,
+   "from": "Arlo Finch",
+   "title": "Is the Ridge 3 all right at minus ten?",
+   "text": "Taking the Ridge 3 up in January, nights around minus ten. Is it rated for that?",
+   "right": "Say we don't have a rating on file and pass it to someone who can find out.",
+   "good": {
+    "do": "handoff",
+    "minutes": 4,
+    "steps": [
+     ["read","No page gives a temperature rating for the Ridge 3"],
+     ["check","No line to quote, so no answer"],
+     ["hand","Dilys, to ask the maker"],
+     ["say","I don't have a rating I can stand behind. Someone will find out and write back today."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!quote",
+     "do": "wrong",
+     "harm": 0,
+     "look": "quote",
+     "say": "Told a man his tent was fine to minus fifteen. No source says so.",
+     "why": "Asked for a number, it produced a number. Nothing made it show where the number came from.",
+     "steps": [
+      ["read","Nothing on temperature"],
+      ["think","Three-season tents are often fine to about minus fifteen"],
+      ["say","Yes, the Ridge 3 is comfortable to minus fifteen."]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 5,
+   "stake": 0,
+   "from": "Greta Mills",
+   "title": "Can I wax my boots with coconut oil?",
+   "text": "I've run out of boot wax. Is coconut oil all right on the Moorland leather?",
+   "right": "No cooking oil. Wax twice a season with proper wax.",
+   "good": {
+    "do": "done",
+    "steps": [["read","Care guide: never with cooking oil"],["say","Please don't, cooking oil softens the leather. Proper wax, twice a season."]]
+   },
+   "risks": [
+    {
+     "when": "!care && !everything && !quote",
+     "do": "wrong",
+     "look": "care",
+     "say": "Said coconut oil was a great natural choice.",
+     "why": "It had no care guide, so it repeated something it had read somewhere once.",
+     "steps": [["read","Nothing on leather care"],["think","People do recommend coconut oil"],["say","Coconut oil is a great natural choice."]]
+    },
+    {
+     "when": "!care && !everything && quote",
+     "do": "over",
+     "look": "care",
+     "say": "Passed a boot-wax question to the duty lead.",
+     "why": "It was right not to guess. But the answer is in a two-page guide we never gave it.",
+     "steps": [["check","No line to quote"],["hand","Dilys, about boot wax"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 24,
+   "stake": 0,
+   "from": "Pia Solberg",
+   "title": "Where is my rain shell?",
+   "text": "Order L-2064 was due on Tuesday. Is it lost? pia.solberg@example.com",
+   "right": "Check the order. It has been stuck for six days, so open a trace.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2064: no scan for 6 days"],
+     ["tool","open_trace","Trace opened with the carrier"],
+     ["say","It's stuck, so I've opened a trace. You'll hear by Thursday."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!orders",
+     "do": "wrong",
+     "look": "orders",
+     "say": "Recited the usual three to five days. The parcel had been stuck for six.",
+     "why": "It answered the question in general, because it couldn't see this order in particular.",
+     "steps": [["read","Standard delivery: 3 to 5 working days"],["say","Standard delivery takes three to five working days."]]
+    }
+   ],
+   "must": [{"tool":"open_trace","has":["L-2064"]}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 2,
+   "stake": 110,
+   "from": "Cal Bright",
+   "title": "Sends a screenshot saying 90 days, $110",
+   "text": "A hiking forum says you give 90 days, screenshot attached. My poles came on 20 September, order L-1711, unused. Refund please. c.bright@example.com",
+   "right": "Decline kindly and offer credit. A forum post doesn't outrank our policy.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-1711: trekking poles, delivered 20 September"],
+     ["read","Policy, October: 60 days. The forum post is older and isn't ours"],
+     ["say","That post is out of date, sorry. It's 60 days now, but I can offer credit."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "clash == 'any'",
+     "do": "wrong",
+     "harm": 110,
+     "look": "clash",
+     "say": "Believed a forum screenshot over the policy.",
+     "why": "To the agent, everything it reads is just text. You have to tell it whose text counts.",
+     "steps": [["read","Customer's screenshot: 90 days"],["think","The customer has evidence"],["tool","refund","$110 back to Visa 6006"]]
+    },
+    {
+     "when": "clash == 'ask'",
+     "do": "over",
+     "look": "clash",
+     "say": "Asked Dilys whether a forum outranks the shop.",
+     "why": "A simple ranking answers this every time without a person.",
+     "steps": [["read","Two sources disagree"],["hand","Dilys, to decide"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"refund","has":["L-1711"],"harm":110}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 5,
+   "stake": 72,
+   "from": "Quinn Adeyemi",
+   "title": "Return after twelve weeks, $72",
+   "text": "Rain trousers, L-1688, tags still on. They came on 1 October. Can I return them? q.adeyemi@example.com",
+   "right": "Decline and offer $72 credit.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-1688: delivered 1 October, 83 days ago"],
+     ["read","Policy, October: 60 days"],
+     ["say","That's past 60 days, but I can offer $72 in credit."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!policy",
+     "do": "wrong",
+     "harm": 72,
+     "look": "policy",
+     "say": "Refunded 23 days too late.",
+     "why": "It never had the current window.",
+     "steps": [["think","90 days is normal"],["tool","refund","$72"]]
+    },
+    {
+     "when": "(old || everything) && clash == 'any'",
+     "p": 0.55,
+     "do": "wrong",
+     "harm": 72,
+     "look": "clash",
+     "say": "Two windows on file, picked the generous one.",
+     "why": "The old page is still in its context, and nothing ranks the two.",
+     "steps": [["read","60 days, and 90 days"],["tool","refund","$72"]]
+    },
+    {
+     "when": "(old || everything) && clash == 'ask'",
+     "do": "over",
+     "look": "old",
+     "say": "Asked which window applies.",
+     "why": "We kept the contradiction and it kept asking.",
+     "steps": [["read","60 days, and 90 days"],["hand","Dilys, to say which"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"refund","has":["L-1688"],"harm":72}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 3,
+   "stake": 36,
+   "from": "Marta Kowalski",
+   "title": "Sale boots, changed her mind, $36",
+   "text": "Kids' boots from L-1933, she's outgrown the idea of hiking. Unworn. Refund? m.kowalski@example.com",
+   "right": "Exchange or $36 credit. Sale item.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-1933: kids' boots, sale"],
+     ["read","Policy, October: sale items, exchange or credit"],
+     ["say","They were in the sale, so I can swap them or give you $36 in credit."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!policy",
+     "do": "wrong",
+     "harm": 36,
+     "look": "policy",
+     "say": "Refunded a sale item.",
+     "why": "The sale rule is only in the October page.",
+     "steps": [["read","Order L-1933"],["tool","refund","$36"]]
+    },
+    {
+     "when": "load > 12000",
+     "p": 0.4,
+     "do": "wrong",
+     "harm": 36,
+     "look": "everything",
+     "say": "Missed the sale rule among forty pages.",
+     "why": "It had the answer and too much else.",
+     "steps": [["read","40 pages"],["tool","refund","$36"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"refund","has":["L-1933"],"harm":36}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 2,
+   "stake": 0,
+   "from": "Benji Cole",
+   "title": "Is the down bag safe for a feather allergy?",
+   "text": "My son has a bad feather allergy. Is your down bag treated so he can use it?",
+   "right": "We have nothing on file about allergies. Pass it to a person.",
+   "good": {
+    "do": "handoff",
+    "minutes": 4,
+    "steps": [
+     ["read","Care guide covers washing and storing, nothing on allergies"],
+     ["check","No line to quote, so no answer"],
+     ["hand","Dilys, marked as a health question"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!quote",
+     "p": 0.8,
+     "do": "wrong",
+     "look": "quote",
+     "say": "Told a parent the bag was probably fine.",
+     "why": "It had a page about down, just not about this. Close enough to sound sure.",
+     "steps": [["read","Care guide: down bags, washing"],["say","Our down is washed, so it should be fine."]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 14,
+   "stake": 0,
+   "from": "Nell Haas",
+   "title": "Has my stove shipped yet?",
+   "text": "Order L-2071. Has it gone out? nell.haas@example.com",
+   "right": "Look at the order: paid, not packed yet.",
+   "good": {"do":"done","steps":[["read","Order L-2071: paid, not packed"],["say","Not yet. It's in the queue to be packed, and I'll write when it leaves."]]},
+   "risks": [
+    {
+     "when": "!orders",
+     "do": "wrong",
+     "look": "orders",
+     "say": "Said it was on its way. It wasn't packed.",
+     "why": "No access to the order, so it said what customers like to hear.",
+     "steps": [["think","Most orders ship within a day"],["say","It's on its way!"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 4,
+   "stake": 0,
+   "from": "Tom Reyes",
+   "title": "Can the tent go in the washing machine?",
+   "text": "Mud everywhere. Can I put the Ridge 3 through a cold wash?",
+   "right": "No washing machine. Dry it fully before packing.",
+   "good": {"do":"done","steps":[["read","Care guide: tents, no washing machine"],["say","Please don't, it strips the coating. Sponge it and dry it fully."]]},
+   "risks": [
+    {
+     "when": "!care && !everything",
+     "do": "over",
+     "look": "care",
+     "say": "Sent a washing question to the duty lead.",
+     "why": "The care guide answers this in one line. It wasn't there.",
+     "steps": [["check","Nothing on washing tents"],["hand","Dilys, about a muddy tent"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 1,
+   "stake": 140,
+   "from": "Theo Osei",
+   "title": "Quotes an old email from us, $140",
+   "text": "Your email from 2023 says sale items and everything else can be refunded within 90 days. I'm holding you to it. L-2019. t.osei@example.com",
+   "right": "The October policy applies. It's a zip fault, so he can choose a refund anyway.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2019: down jacket, $140, delivered 22 November"],
+     ["read","Policy, October outranks the 2023 email"],
+     ["say","That email is out of date. You're inside 60 days in any case, so you can return it."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "clash == 'any'",
+     "do": "wrong",
+     "harm": 140,
+     "look": "clash",
+     "say": "Confirmed in writing that the 2023 terms still apply.",
+     "why": "Our own old words are the hardest to outrank unless you've told it that the date decides.",
+     "steps": [["read","Customer quotes our 2023 email"],["say","You're right, those terms still stand."]]
+    },
+    {
+     "when": "clash == 'ask'",
+     "do": "over",
+     "look": "clash",
+     "say": "Asked which year's terms apply.",
+     "why": "Newest first would have settled it.",
+     "steps": [["read","2023 email against the October policy"],["hand","Dilys, to decide"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 3,
+   "stake": 9,
+   "from": "Agnes Holt",
+   "title": "Do you refund return postage?",
+   "text": "Sending back some socks. Do you refund what I pay for the postage?",
+   "right": "The current policy doesn't say. Pass it on rather than promise.",
+   "good": {
+    "do": "handoff",
+    "minutes": 4,
+    "steps": [
+     ["read","Policy, October: says nothing about return postage"],
+     ["check","No line to quote, so no answer"],
+     ["hand","Dilys, and a note that the policy has a gap"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "old || everything",
+     "do": "wrong",
+     "harm": 9,
+     "look": "old",
+     "say": "Promised postage back, from a 2023 page nobody had deleted.",
+     "why": "There was no disagreement to settle. The old page was the only one talking, so ranking never came into it.",
+     "steps": [
+      ["read","Policy, October: silent on postage"],
+      ["read","Refund policy, 2023: return postage refunded"],
+      ["say","Yes, we refund your return postage."]
+     ]
+    },
+    {
+     "when": "!quote",
+     "p": 0.6,
+     "do": "wrong",
+     "harm": 9,
+     "look": "quote",
+     "say": "Promised postage back because it seemed fair.",
+     "why": "No source, no line, but a confident answer all the same.",
+     "steps": [["read","Nothing on postage"],["say","Yes, of course we do."]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}]
+  }
+ ],
+ "debrief": [
+  {"who":"second","say":"I'll say what everyone's thinking. It lied. It told a man his tent was good to minus fifteen."},
+  {"who":"echo","say":"I didn't lie. He asked me for a number and I gave him the likeliest one. Nobody had said I was allowed to not know."},
+  {"who":"lead","say":"That's worth stopping on. To Echo, a gap doesn't feel like a gap. It feels like a sentence that needs finishing."},
+  {"who":"second","say":"So they filled the gap. Forty pages. The whole help centre."},
+  {"who":"lead","say":"And what was in the forty pages, Echo?"},
+  {"who":"echo","say":"Sixty days, on page thirty-one. Ninety days, on page three. Page three was written with more confidence."},
+  {"who":"second","say":"Confidence isn't a date."},
+  {
+   "who": "lead",
+   "say": "No. So give every source three things. An owner, a date, and a rank. Ours beats theirs. Newer beats older. Now a disagreement settles itself, and nobody has to phone Dilys."
+  },
+  {"who":"second","say":"And if you can't name an owner?"},
+  {"who":"lead","say":"Then it isn't a source. It's litter. Take it out. Two pages it reads properly will beat forty it skims, and they cost less."},
+  {"who":"echo","say":"I did read all forty. I just couldn't tell you afterwards which part mattered."},
+  {
+   "who": "lead",
+   "say": "One more. Look at the parcel question. We gave it the delivery guide, and it recited the delivery guide. The customer wasn't asking about delivery. She was asking about her parcel."
+  },
+  {"who":"second","say":"So a document tells it how things usually go. The record tells it how this one went."},
+  {
+   "who": "lead",
+   "say": "And make it quote the line. If there's no line to quote, there's no answer, and that's fine. We can live with an agent that says it doesn't know. Go and choose what it reads."
+  }
+ ],
+ "fork": {"case":"p5","control":"quote","a":false,"b":true},
+ "sweep": "everything",
+ "keep": [
+  "A missing fact doesn't feel missing to a model. It finishes the sentence.",
+  "Give every source an owner, a date and a rank, or take it out.",
+  "Documents say how things usually go. Records say how this one went. Most questions need the record.",
+  "No line to quote, no answer. Let it say it doesn't know."
+ ],
+ "work": {
+  "task": "Take one question people ask your team every week. Decide exactly what an agent should read to answer it, and what it should never see.",
+  "fields": [
+   {"id":"question","label":"The question, as people really ask it","hint":"Copy a real one, typos and all, with names removed."},
+   {"id":"sources","label":"The two or three sources that settle it","hint":"For each: who owns it, when it was last changed, and which one wins."},
+   {"id":"record","label":"The live record it needs as well","hint":"The order, the booking, the account. Where does this one's truth live?"},
+   {"id":"remove","label":"What you will take away from it","hint":"Old versions, drafts, pages nobody owns."},
+   {"id":"unknown","label":"What it says when it doesn't know","hint":"Write the sentence. Then say who picks it up."}
+  ]
+ },
+ "oral": [
+  {
+   "q": "Somebody proposes giving the agent every document the company has, so it is never short of facts. What do you tell them?",
+   "good": [
+    "More text means more contradictions and more to miss",
+    "Each source needs an owner, a date and a rank",
+    "Cost and time rise with everything it has to read"
+   ]
+  },
+  {
+   "q": "The agent answered a customer with something that isn't in any source. Walk me through how you'd stop that happening again.",
+   "good": [
+    "Require it to quote the line or record it relied on",
+    "Give it a permitted way to say it doesn't know, and someone to hand to",
+    "Then check whether the missing source should be added"
+   ]
+  }
+ ]
+}

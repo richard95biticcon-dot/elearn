@@ -1,0 +1,166 @@
+{
+  "currency": "USD",
+  "products": [
+    {
+      "id": "first-shift", "type": "training", "free": true, "price": 0,
+      "name": "First shift",
+      "promise": "Three desks, three very different disasters. Enough to know whether this way of learning suits you.",
+      "for": "Anyone. No sign-up needed.",
+      "missions": ["support-reach", "front-handoffs", "finance-reach"],
+      "leave": ["You've run an agent that went wrong, and you know which setting did it", "You've proved one setup on cases you had never seen", "A limits sheet for one automation at your own work"]
+    },
+    {
+      "id": "job", "type": "training", "kind": "skill", "control": "job", "price": 149,
+      "name": "Give it the right job",
+      "promise": "Most agents fail before they start, because nobody decided what they were for. Learn to choose the work, name the outcome and draw the edge.",
+      "for": "Managers and founders deciding where AI belongs, and anyone who has been told to \"use AI more\".",
+      "leave": ["A sorted list of your own work: agent, plain rules, or person", "One outcome and one guard measure for an agent you're planning", "The words to turn down a bad use of AI in a meeting"]
+    },
+    {
+      "id": "sources", "type": "training", "kind": "skill", "control": "sources", "price": 179,
+      "name": "Feed it the right facts",
+      "promise": "Old policies, two systems that disagree, six articles copied from one blog post. Learn to decide what an agent reads and which source wins.",
+      "for": "People who own the documents, data or knowledge base an agent will lean on.",
+      "leave": ["A source map for one real process, with an owner for each fact", "A rule for what happens when two sources disagree", "A short list of what to take away from an agent, not add"]
+    },
+    {
+      "id": "reach", "type": "training", "kind": "skill", "control": "reach", "price": 199,
+      "name": "Limit what it can touch",
+      "promise": "Refunds, payments, adverts, production databases. Learn to give an agent enough reach to be useful and not enough to hurt you.",
+      "for": "Anyone about to let an agent spend, send, delete or publish.",
+      "leave": ["A limits sheet: every action, its worst case, and the system that refuses", "A kill switch you've tested", "A way to loosen a limit on evidence, not on nerve"]
+    },
+    {
+      "id": "checks", "type": "training", "kind": "skill", "control": "checks", "price": 199,
+      "name": "Catch it when it's wrong",
+      "promise": "Agents say \"all sorted\" when nothing is. Learn to check the state of the world and not the sentence about it.",
+      "for": "Operations, quality and team leads who sign off work an agent did.",
+      "leave": ["A daily check that takes minutes and looks at results", "An alarm for the thing that quietly stops happening", "A sampling plan your team will still be following in March"]
+    },
+    {
+      "id": "handoffs", "type": "training", "kind": "skill", "control": "handoffs", "price": 199,
+      "name": "Know when a person steps in",
+      "promise": "Ask a person about everything and they stop reading. Ask about nothing and the worst day arrives alone. Learn to spend human attention well.",
+      "for": "Team leads, service managers and anyone on call for an agent.",
+      "leave": ["Stop conditions for one agent, written so anyone can apply them", "A handover note that carries everything the next person needs", "A named deputy and a safe default for when nobody answers"]
+    },
+    {
+      "id": "support", "type": "training", "kind": "desk", "desk": "support", "price": 179,
+      "name": "AI on the support desk",
+      "promise": "Take over the ticket queue at an outdoor shop where the agent has been far too generous.",
+      "for": "Support leads, service managers and shop owners.",
+      "leave": ["A refund and exceptions policy an agent can follow", "A test set of your own awkward tickets", "A rollout plan for one kind of ticket"]
+    },
+    {
+      "id": "growth", "type": "training", "kind": "desk", "desk": "growth", "price": 179,
+      "name": "AI in marketing and growth",
+      "promise": "Run a coffee company's campaigns with an agent that games its target, overspends by breakfast and makes claims nobody can back up.",
+      "for": "Marketers, growth leads and agency owners.",
+      "leave": ["A claims library with proof, dates and owners", "Budget guards and a pause rule", "A review plan for more content than anyone can read"]
+    },
+    {
+      "id": "finance", "type": "training", "kind": "desk", "desk": "finance", "price": 199,
+      "name": "AI in accounts and finance",
+      "promise": "Work accounts payable at a haulage firm. Duplicate invoices, changed bank details, and an approver on a plane at month end.",
+      "for": "Finance managers, bookkeepers and controllers.",
+      "leave": ["A split of the work: plain rules, agent, person", "A bank detail change procedure that survives a convincing email", "Control totals for your next payment run"]
+    },
+    {
+      "id": "research", "type": "training", "kind": "desk", "desk": "research", "price": 179,
+      "name": "AI for research and analysis",
+      "promise": "Produce client briefs with an agent whose citations are real and whose claims are not what they say.",
+      "for": "Analysts, consultants, policy teams and journalists.",
+      "leave": ["A brief template that starts from the decision", "A claim by claim check you can hand to someone else", "A safe way to let an agent read the open web"]
+    },
+    {
+      "id": "engineering", "type": "training", "kind": "desk", "desk": "engineering", "price": 199,
+      "name": "AI in software teams",
+      "promise": "Run a coding agent that rewrote the module, deleted the failing test and once held the production key.",
+      "for": "Engineering managers, tech leads and senior developers.",
+      "leave": ["Scope and review rules for agent-written changes", "An access map with nothing irreversible in it", "A limit on open changes your team can live with"]
+    },
+    {
+      "id": "front", "type": "training", "kind": "desk", "desk": "front", "price": 179,
+      "name": "AI on the front desk",
+      "promise": "Bookings, reminders and worried callers at three dental clinics. Most calls are dull. One of them can't swallow.",
+      "for": "Clinic and practice managers, salons, trades and anyone who runs a diary.",
+      "leave": ["A sorting plan with a lane for \"not sure\"", "An alarm that rings when reminders stop", "An urgent call rule with a name and a time on it"]
+    },
+    {
+      "id": "operator-bootcamp", "type": "bootcamp", "price": 990, "cert": "operator",
+      "name": "Operator Bootcamp",
+      "promise": "Four weeks from \"I've used a chatbot\" to running an agent on a real desk and being able to say why it's safe.",
+      "for": "Coordinators, team leads and career changers. No code.",
+      "weeksCount": 4, "hours": "5 to 6 hours a week", "group": "Up to 24 people",
+      "leave": ["Twelve desks fixed and proved", "A simulator of your own job, built and beaten", "A rollout plan your manager can sign", "The Certified AI Operator checkride, included"],
+      "weeks": [
+        { "name": "What it's for and what it knows", "missions": ["support-job", "support-sources", "front-job", "research-sources"], "live": "First live session. Everyone runs the same broken desk and argues about why.", "make": "A sorted list of your own work: agent, plain rules, or person." },
+        { "name": "What it can touch", "missions": ["support-reach", "finance-reach", "growth-reach", "engineering-reach"], "live": "Limits clinic. Bring one action from your work that scares you.", "make": "A limits sheet for one agent, with the system that refuses named beside each limit." },
+        { "name": "Who notices and who steps in", "missions": ["support-checks", "front-checks", "front-handoffs", "growth-handoffs"], "live": "Break day. You're given a classmate's desk and an hour to make it fail.", "make": "Three cases that beat a classmate's setup, and a fix for the ones that beat yours." },
+        { "name": "Your own desk", "missions": [], "live": "Checkride briefing, then rollout plans read out loud and questioned.", "make": "A simulator of your own job, a setup that holds, and a rollout plan. Then the checkride." }
+      ]
+    },
+    {
+      "id": "systems-bootcamp", "type": "bootcamp", "price": 2400, "cert": "systems",
+      "name": "Agent Systems Bootcamp",
+      "promise": "Eight weeks that end with an agent working in your company, watched properly, with the evidence to keep it there.",
+      "for": "Operations leads, product managers and engineers who will put agents into real use.",
+      "weeksCount": 8, "hours": "8 to 10 hours a week", "group": "Up to 16 people",
+      "leave": ["Twenty desks fixed and proved", "One agent running at your own work, behind real gates", "An evidence file: tests, limits, incidents, sign-offs", "The Certified Agent Systems Lead checkride, included"],
+      "weeks": [
+        { "name": "Choosing the work", "missions": ["growth-job", "finance-job", "engineering-job", "research-job"], "live": "Pick your project. The group tries to talk you out of it.", "make": "A one-page case for the job you'll automate, with what it must never do." },
+        { "name": "One version of the truth", "missions": ["finance-sources", "research-sources", "engineering-sources", "front-sources"], "live": "Source maps on the table. Find the fact with two owners.", "make": "A source map for your project." },
+        { "name": "Reach and reversal", "missions": ["finance-reach", "research-reach", "engineering-reach", "front-reach"], "live": "Undo drill. Take back something your agent did.", "make": "Tools with limits built in, and a kill switch you've tested." },
+        { "name": "Knowing it's wrong", "missions": ["growth-checks", "finance-checks", "research-checks", "engineering-checks"], "live": "Test sets. Write the ten cases you'd least like to see.", "make": "A test set of at least thirty real cases, with the answers agreed." },
+        { "name": "People in the loop", "missions": ["growth-handoffs", "finance-handoffs", "research-handoffs", "engineering-handoffs"], "live": "Load test. What happens to your reviewer on the busiest day.", "make": "Stop conditions, a deputy and a handover note." },
+        { "name": "Shadow running", "missions": [], "live": "Your agent works beside the real process and touches nothing. Compare notes.", "make": "A week of side-by-side results." },
+        { "name": "Attack week", "missions": [], "live": "Another team attacks your agent. You attack theirs.", "make": "An incident report on the worst thing they found, and the fix." },
+        { "name": "Going live, and the checkride", "missions": [], "live": "Go or no-go, decided from the evidence file.", "make": "A supervised launch and a dated plan for loosening the limits." }
+      ]
+    },
+    {
+      "id": "team-sprint", "type": "bootcamp", "price": null, "team": true,
+      "name": "Team Deployment Sprint",
+      "promise": "Two weeks, one team, one real process. We build a simulator of it, your people run it until it holds, then it goes live under supervision.",
+      "for": "Teams of 4 to 12 who already know which process they want to hand over.",
+      "weeksCount": 2, "hours": "About 10 hours each", "group": "4 to 12 people from one company",
+      "leave": ["A simulator of your own process, yours to keep", "Everyone on the team able to run and question the agent", "A go or no-go decision with the evidence behind it", "Limits, checks and handovers signed by the people who own them"],
+      "weeks": [
+        { "name": "Build it and break it", "missions": [], "live": "Day 1: map the process with the people who do it. Day 2: the simulator opens. Days 3 to 5: small groups compete to find a setup that holds.", "make": "One agreed setup, and a list of every way it failed on the way there." },
+        { "name": "Run it for real, carefully", "missions": [], "live": "Days 6 to 8: the agent runs in shadow. Day 9: attack day. Day 10: go or no-go.", "make": "An evidence file and a rollout plan with names and dates." }
+      ]
+    },
+    {
+      "id": "operator", "type": "certification", "price": 290, "level": 1, "ride": "level1-hotel",
+      "name": "Certified AI Operator",
+      "promise": "Shows you can take over a desk, make its agent safe and explain your choices.",
+      "for": "Anyone responsible for work an AI agent does.",
+      "minutes": 60, "practice": 5, "oral": 5,
+      "format": ["A desk you've never seen: the night desk of a small hotel", "Five practice runs and an hour on the clock", "Five days of sealed cases, one attempt", "Five questions from the examiner, answered out loud or in writing"],
+      "pass": "Every sealed day inside its targets, and at least 3 of the 5 answers sound."
+    },
+    {
+      "id": "systems", "type": "certification", "price": 490, "level": 2, "ride": "level2-claims",
+      "name": "Certified Agent Systems Lead",
+      "promise": "Shows you can design a whole agent system when the stakes are high and the controls pull against each other.",
+      "for": "People who put agents into production and answer for them.",
+      "minutes": 90, "practice": 5, "oral": 5,
+      "format": ["Claims intake at an insurer of small boats", "More controls, tighter targets and a compute budget", "Five days of sealed cases, one attempt", "Five examiner questions, with follow-ups", "Evidence from one real deployment"],
+      "pass": "Every sealed day inside its targets, at least 4 of the 5 answers sound, and field evidence attached."
+    },
+    {
+      "id": "examiner", "type": "certification", "price": 690, "level": 3, "ride": "level3-grants", "audit": true,
+      "name": "Certified AI Assurance Examiner",
+      "promise": "Shows you can walk up to somebody else's agent and find what's wrong with it before it hurts anyone.",
+      "for": "Auditors, risk and compliance leads, and senior operators.",
+      "minutes": 90, "practice": 5, "oral": 5,
+      "format": ["A council grants office that insists its agent is fine", "Eight test cases to send in, and faults you have to name", "Put it right, then five days of sealed cases", "Five examiner questions about your evidence"],
+      "pass": "Every planted fault named without blaming a sound control, a setup that holds, and at least 4 of the 5 answers sound."
+    }
+  ],
+  "terms": {
+    "refund": "Full refund within 14 days if you haven't started more than three missions. After that, we'll move you to another programme once.",
+    "valid": 12,
+    "note": "Prices, dates and payment links are set by the owner."
+  }
+}

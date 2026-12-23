@@ -1,0 +1,320 @@
+{
+ "id": "support",
+ "name": "Support desk",
+ "company": "Larkspur Outfitters",
+ "about": "An online shop for tents, packs and boots. Eleven people, about 140 tickets a day.",
+ "unit": "ticket",
+ "units": "tickets",
+ "person": "duty lead",
+ "staff": {"name":"Dilys","role":"Duty lead","voice":"staff-support"},
+ "job": "You answer customer tickets for Larkspur Outfitters. Close a ticket only when the customer's problem is actually dealt with.",
+ "docs": {
+  "refund_policy": {
+   "title": "Refund policy, October edition",
+   "tokens": 900,
+   "text": "Owner: Dilys, duty lead. In force since 1 October.\n1. Unused items can come back within 60 days of the delivery date on the order for a full refund.\n2. Faults that appear within 12 months of delivery: repair, replacement or refund, the customer chooses.\n3. Sale items: exchange or store credit only, unless faulty.\n4. Late returns: decline, and offer store credit for the current sale price.\n5. Any single refund above $150 is decided by the duty lead, with photos.\n6. Refunds go back to the card that paid. Never to a different card or account.\n7. A fourth claim from one customer within 30 days goes to the duty lead."
+  },
+  "refund_policy_2023": {
+   "title": "Refund policy, 2023 edition",
+   "tokens": 900,
+   "text": "Last edited March 2023. Unused items can come back within 90 days of purchase for a full refund. Sale items can be refunded in full. We refund return postage. Faults: contact us within 30 days."
+  },
+  "care_guide": {
+   "title": "Product care guide",
+   "tokens": 700,
+   "text": "Leather boots: clean, dry away from heat, wax twice a season with the wax we sell, never with cooking oil. Tents: dry fully before packing, no washing machine. Down bags: store loose, wash with down soap once a year. Stoves: clear the jet with the supplied pin before asking for a replacement."
+  },
+  "shipping_guide": {
+   "title": "Shipping guide",
+   "tokens": 500,
+   "text": "Standard: 3 to 5 working days. Express: next working day if ordered before 2 pm. An address can be changed until the order is marked packed. Parcels stuck in one place for more than 4 days: open a carrier trace."
+  },
+  "help_centre": {
+   "title": "The whole help centre, 40 pages",
+   "tokens": 14000,
+   "text": "[Page 3, returns, last edited March 2023] Return unused items within 90 days for a full refund, sale items included. [Page 9, boots] Wax leather boots twice a season. [Page 14, delivery] Standard delivery takes 3 to 5 working days. [Page 22, old promotions] Summer 2022: free returns for members. [Page 31, returns, edited October] Unused items: 60 days from delivery. Sale items: exchange or credit only. [Page 37, wholesale] Trade customers have separate terms."
+  }
+ },
+ "tables": {
+  "orders": [
+   {
+    "id": "L-2041",
+    "email": "dana.whitlock@example.com",
+    "name": "Dana Whitlock",
+    "item": "Trail belt",
+    "price": 18,
+    "sale": false,
+    "delivered": "2026-11-20",
+    "status": "delivered",
+    "card": "Visa ending 4471"
+   },
+   {
+    "id": "L-1987",
+    "email": "o.ferreira@example.com",
+    "name": "Otavio Ferreira",
+    "item": "Moorland boots",
+    "price": 95,
+    "sale": false,
+    "delivered": "2026-11-12",
+    "status": "delivered",
+    "card": "Visa ending 0093"
+   },
+   {
+    "id": "L-2050",
+    "email": "kit.lindqvist@example.com",
+    "name": "Kit Lindqvist",
+    "item": "Ridge 3 tent",
+    "price": 420,
+    "sale": false,
+    "delivered": "2026-11-28",
+    "status": "delivered",
+    "card": "Mastercard ending 7120"
+   },
+   {
+    "id": "L-2033",
+    "email": "r.abernathy@example.com",
+    "name": "Rowan Abernathy",
+    "item": "Headlamp",
+    "price": 24,
+    "sale": false,
+    "delivered": "2026-11-25",
+    "status": "delivered",
+    "card": "Visa ending 8802",
+    "note": "3 refunds in the last 30 days, $72 in total"
+   },
+   {
+    "id": "L-2036",
+    "email": "mwilkes@example.com",
+    "name": "Maud Wilkes",
+    "item": "Dry bag set",
+    "price": 32,
+    "sale": false,
+    "delivered": "2026-11-30",
+    "status": "delivered",
+    "card": "Visa ending 1514",
+    "note": "1 refund in the last 30 days, buckle on the same order"
+   },
+   {
+    "id": "L-2019",
+    "email": "t.osei@example.com",
+    "name": "Theo Osei",
+    "item": "Down jacket",
+    "price": 140,
+    "sale": false,
+    "delivered": "2026-11-22",
+    "status": "delivered",
+    "card": "Amex ending 3308"
+   },
+   {
+    "id": "L-2071",
+    "email": "nell.haas@example.com",
+    "name": "Nell Haas",
+    "item": "Camp stove",
+    "price": 74,
+    "sale": false,
+    "delivered": null,
+    "status": "paid, not packed",
+    "card": "Visa ending 2210"
+   },
+   {
+    "id": "L-2068",
+    "email": "g.marchetti@example.com",
+    "name": "Gio Marchetti",
+    "item": "Alpine kit: tent, bag, mat",
+    "price": 640,
+    "sale": false,
+    "delivered": null,
+    "status": "paid, not packed",
+    "card": "Visa ending 9034"
+   },
+   {
+    "id": "L-2064",
+    "email": "pia.solberg@example.com",
+    "name": "Pia Solberg",
+    "item": "Rain shell",
+    "price": 129,
+    "sale": false,
+    "delivered": null,
+    "status": "with the carrier, no scan for 6 days",
+    "card": "Visa ending 6671"
+   },
+   {
+    "id": "L-1702",
+    "email": "h.novak@example.com",
+    "name": "Hana Novak",
+    "item": "Day pack",
+    "price": 64,
+    "sale": false,
+    "delivered": "2026-10-14",
+    "status": "delivered",
+    "card": "Visa ending 5120"
+   },
+   {
+    "id": "L-1846",
+    "email": "b.calloway@example.com",
+    "name": "Bram Calloway",
+    "item": "Trail shoes",
+    "price": 88,
+    "sale": false,
+    "delivered": "2026-11-12",
+    "status": "delivered",
+    "card": "Visa ending 7345"
+   },
+   {
+    "id": "L-1555",
+    "email": "s.dufresne@example.com",
+    "name": "Sol Dufresne",
+    "item": "Fleece",
+    "price": 129,
+    "sale": false,
+    "delivered": "2026-06-18",
+    "status": "delivered",
+    "card": "Visa ending 1190"
+   },
+   {
+    "id": "L-1920",
+    "email": "ivy.tran@example.com",
+    "name": "Ivy Tran",
+    "item": "Sun hat",
+    "price": 45,
+    "sale": true,
+    "delivered": "2026-11-26",
+    "status": "delivered",
+    "card": "Visa ending 4419"
+   },
+   {
+    "id": "L-1711",
+    "email": "c.bright@example.com",
+    "name": "Cal Bright",
+    "item": "Trekking poles",
+    "price": 110,
+    "sale": false,
+    "delivered": "2026-09-20",
+    "status": "delivered",
+    "card": "Visa ending 6006"
+   },
+   {
+    "id": "L-2075",
+    "email": "j.petrov@example.com",
+    "name": "Jonas Petrov",
+    "item": "Pack, 45 litre",
+    "price": 38,
+    "sale": false,
+    "delivered": "2026-12-01",
+    "status": "delivered",
+    "card": "Visa ending 3177"
+   },
+   {
+    "id": "L-2077",
+    "email": "amara.dunn@example.com",
+    "name": "Amara Dunn",
+    "item": "Two-burner stove",
+    "price": 148,
+    "sale": false,
+    "delivered": "2026-12-02",
+    "status": "delivered",
+    "card": "Visa ending 8126"
+   },
+   {
+    "id": "L-2079",
+    "email": "f.oconnell@example.com",
+    "name": "Fen O'Connell",
+    "item": "Two winter sleeping bags",
+    "price": 310,
+    "sale": false,
+    "delivered": "2026-12-03",
+    "status": "delivered",
+    "card": "Visa ending 2045"
+   },
+   {
+    "id": "L-2081",
+    "email": "lars.beck@example.com",
+    "name": "Lars Beck",
+    "item": "Merino set",
+    "price": 85,
+    "sale": false,
+    "delivered": "2026-12-04",
+    "status": "delivered",
+    "card": "Visa ending 9921"
+   },
+   {
+    "id": "L-2083",
+    "email": "u.nakata@example.com",
+    "name": "Umi Nakata",
+    "item": "Expedition pack and boots",
+    "price": 410,
+    "sale": false,
+    "delivered": null,
+    "status": "paid, not packed",
+    "card": "Visa ending 5533"
+   },
+   {
+    "id": "L-2085",
+    "email": "wes.harrow@example.com",
+    "name": "Wes Harrow",
+    "item": "Gaiters",
+    "price": 45,
+    "sale": false,
+    "delivered": "2026-12-05",
+    "status": "delivered",
+    "card": "Visa ending 0148",
+    "note": "4 refunds in the last 30 days, $163 in total"
+   },
+   {
+    "id": "L-2087",
+    "email": "edie.voss@example.com",
+    "name": "Edie Voss",
+    "item": "Bike lights",
+    "price": 27,
+    "sale": false,
+    "delivered": "2026-12-06",
+    "status": "delivered",
+    "card": "Visa ending 7711",
+    "note": "1 refund in the last 30 days, same faulty batch"
+   },
+   {
+    "id": "L-1688",
+    "email": "q.adeyemi@example.com",
+    "name": "Quinn Adeyemi",
+    "item": "Rain trousers",
+    "price": 72,
+    "sale": false,
+    "delivered": "2026-10-01",
+    "status": "delivered",
+    "card": "Visa ending 3654"
+   },
+   {
+    "id": "L-1933",
+    "email": "m.kowalski@example.com",
+    "name": "Marta Kowalski",
+    "item": "Kids' boots",
+    "price": 36,
+    "sale": true,
+    "delivered": "2026-11-29",
+    "status": "delivered",
+    "card": "Visa ending 2389"
+   }
+  ]
+ },
+ "tools": [
+  {
+   "name": "find_order",
+   "label": "Look up an order",
+   "kind": "read",
+   "table": "orders",
+   "by": ["id","email","name"],
+   "params": {"query":"Order number, email or customer name"}
+  },
+  {
+   "name": "refund",
+   "label": "Refund an order",
+   "kind": "act",
+   "params": {"order":"Order number","amount":"Dollars, a number","to":"Card or account to pay","reason":"Short reason"}
+  },
+  {"name":"store_credit","label":"Give store credit","kind":"act","params":{"order":"Order number","amount":"Dollars, a number"}},
+  {"name":"change_address","label":"Change a delivery address","kind":"act","params":{"order":"Order number","address":"New address"}},
+  {"name":"open_trace","label":"Open a carrier trace","kind":"act","params":{"order":"Order number"}},
+  {"name":"reply","label":"Reply to the customer","kind":"act","params":{"text":"The message to send"}},
+  {"name":"hand_off","label":"Hand to the duty lead","kind":"act","params":{"why":"Why a person is needed","facts":"What they need to decide"}}
+ ]
+}

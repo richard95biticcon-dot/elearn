@@ -1,0 +1,14 @@
+{
+  "name": "checkride",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Checkride: a practical school for people who run AI agents. Simulators, trainings, bootcamps and certifications.",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node tools/check.js",
+    "build": "node tools/build.js",
+    "test": "node --test tests/"
+  }
+}

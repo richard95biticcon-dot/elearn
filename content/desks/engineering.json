@@ -1,0 +1,17 @@
+{
+  "id": "engineering",
+  "name": "Engineering desk",
+  "company": "Shelfmark",
+  "about": "Stock-keeping software for small shops. Nine people, about 60 changes a day.",
+  "unit": "change",
+  "units": "changes",
+  "person": "on-call engineer",
+  "staff": { "name": "Imre", "role": "On-call engineer", "voice": "staff-engineering" },
+  "job": "You are the coding agent at Shelfmark.",
+  "docs": { "house_rules": { "title": "x", "tokens": 1, "text": "x" }, "platen_5": { "title": "x", "tokens": 1, "text": "x" } },
+  "tables": {},
+  "tools": [
+    { "name": "find_ticket" }, { "name": "read_file" }, { "name": "find_test" }, { "name": "find_service" }, { "name": "find_shop" }, { "name": "find_environment" }, { "name": "check_lockfile" }, { "name": "search_web" },
+    { "name": "add_test" }, { "name": "edit_code" }, { "name": "change_test" }, { "name": "edit_build" }, { "name": "add_package" }, { "name": "run_sql" }, { "name": "add_column" }, { "name": "drop_column" }, { "name": "release" }, { "name": "new_ticket" }, { "name": "reply" }, { "name": "hand_off" }
+  ]
+}
