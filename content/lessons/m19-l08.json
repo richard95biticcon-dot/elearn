@@ -29,21 +29,30 @@
     {
       "type": "prompt",
       "heading": "A dictated brain-dump",
-      "label": "Spoken, as transcribed",
+      "label": "As Marco said it",
       "text": "OK so I just left the Hartley place, kitchen refit. Room is about three point six by two point eight metres. They want an island but honestly I don't think it fits, maybe a peninsula instead. Oh, and the boiler is in the corner by the window, that has to stay accessible. Budget is around twelve thousand, they said that's firm. Main worry is being without a kitchen for long.\n\nI need a quote email. Before you write anything, tell me back the key facts and what you think I'm asking for, and ask about anything unclear.",
       "notes": [
         "Messy and out of order is fine",
         "Ends with the task and a restate request"
       ],
-      "narration": "Here is Marco's dictation as the tool transcribed it. It rambles. It contains an oh and an honestly. It also contains the room size, his professional judgment about the island, a constraint about the boiler, the budget and the client's main worry. None of that was in his old typed note. The last two sentences do the organizing: they name the deliverable, then ask for a restatement and for questions."
+      "narration": "Here is Marco's dictation, just as he said it. It rambles. It contains an oh and an honestly. It also contains the room size, his professional judgment about the island, a constraint about the boiler, the budget and the client's main worry. None of that was in his old typed note. The last two sentences do the organizing: they name the deliverable, then ask for a restatement and for questions."
     },
     {
       "type": "chat",
       "heading": "The restatement catches the error",
       "turns": [
-        { "role": "ai", "text": "Here is what I heard. A quote email for the Hartley kitchen refit. Room 3.6 by 2.8 m. Peninsula instead of an island. Boiler by the window stays accessible. Budget firm at 20,000. Main worry: time without a kitchen. One question: how long will the work take?" },
-        { "role": "user", "text": "Budget is twelve thousand, one two, not twenty. About two weeks on site. Otherwise right, go ahead." },
-        { "role": "ai", "text": "Corrected: budget 12,000, about two weeks on site. Drafting the quote email now." }
+        {
+          "role": "ai",
+          "text": "Here is what I heard. A quote email for the Hartley kitchen refit. Room 3.6 by 2.8 m. Peninsula instead of an island. Boiler by the window stays accessible. Budget firm at 20,000. Main worry: time without a kitchen. One question: how long will the work take?"
+        },
+        {
+          "role": "user",
+          "text": "Budget is twelve thousand, one two, not twenty. About two weeks on site. Otherwise right, go ahead."
+        },
+        {
+          "role": "ai",
+          "text": "Corrected: budget 12,000, about two weeks on site. Drafting the quote email now."
+        }
       ],
       "narration": "The restatement comes back tidy, with one mistake. Twelve thousand was heard as twenty thousand. In a finished quote that could have gone straight to the client. Here it takes five seconds to fix. Look at how Marco corrects it: he says the number two different ways. When something matters, say it twice, spell it, or give the digits one at a time."
     },
@@ -51,10 +60,22 @@
       "type": "steps",
       "heading": "Habits for speaking to AI",
       "steps": [
-        { "title": "Signpost out loud", "text": "Say: the goal is. The most important thing is. One constraint is." },
-        { "title": "Correct yourself plainly", "text": "Say: scratch that, I meant Thursday. Then carry on." },
-        { "title": "Spell what matters", "text": "Names, part numbers and amounts: spell them or repeat them." },
-        { "title": "End with the ask", "text": "Finish with the task, then request the restatement." }
+        {
+          "title": "Signpost out loud",
+          "text": "Say: the goal is. The most important thing is. One constraint is."
+        },
+        {
+          "title": "Correct yourself plainly",
+          "text": "Say: scratch that, I meant Thursday. Then carry on."
+        },
+        {
+          "title": "Spell what matters",
+          "text": "Names, part numbers and amounts: spell them or repeat them."
+        },
+        {
+          "title": "End with the ask",
+          "text": "Finish with the task, then request the restatement."
+        }
       ],
       "narration": "A few speaking habits help. You cannot speak a heading, but you can announce one. Saying, the most important thing is this, does the same job. When you misspeak, correct yourself out loud and keep going, since the model follows corrections. Spell or repeat anything that must be exact. And put the ask at the end, after the material, so the last thing the model hears is what to do with it all."
     },

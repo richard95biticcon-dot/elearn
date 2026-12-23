@@ -25,22 +25,54 @@
       "type": "steps",
       "heading": "The debugging routine",
       "steps": [
-        { "title": "Name the loser", "text": "State exactly which instruction is not being followed." },
-        { "title": "Find the winner", "text": "Ask what the output did instead, and which line asked for that." },
-        { "title": "Pick one fix", "text": "Reorder, reword, add precedence or delete." },
-        { "title": "Test both sides", "text": "Check the losing rule now holds and the winning rule still works." }
+        {
+          "title": "Name the loser",
+          "text": "State exactly which instruction is not being followed."
+        },
+        {
+          "title": "Find the winner",
+          "text": "Ask what the output did instead, and which line asked for that."
+        },
+        {
+          "title": "Pick one fix",
+          "text": "Reorder, reword, add precedence or delete."
+        },
+        {
+          "title": "Test both sides",
+          "text": "Check the losing rule now holds and the winning rule still works."
+        }
       ],
       "narration": "The routine has four moves. Name the loser: which instruction is not being followed. Then find the winner. Look at what the output did instead and ask which line in the prompt asked for that. It may be another instruction, an example, or the model's own habit. Choose one fix. Then test both sides, because a fix that rescues one rule can sink the other."
     },
     {
       "type": "table",
       "heading": "Match the fix to the cause",
-      "columns": ["What you find", "Fix", "In practice"],
+      "columns": [
+        "What you find",
+        "Fix",
+        "In practice"
+      ],
       "rows": [
-        ["Loser is buried in a long prompt", "Reorder", "Move it to the start or restate it at the end"],
-        ["Loser is vague, winner is specific", "Reword", "Give the loser a number or a concrete test"],
-        ["Both are wanted and truly clash", "Add precedence", "Say which wins and what the loser may still do"],
-        ["Winner is stale or unnecessary", "Delete", "Remove the rule or replace the example"]
+        [
+          "Loser is buried in a long prompt",
+          "Reorder",
+          "Move it to the start or restate it at the end"
+        ],
+        [
+          "Loser is vague, winner is specific",
+          "Reword",
+          "Give the loser a number or a concrete test"
+        ],
+        [
+          "Both are wanted and truly clash",
+          "Add precedence",
+          "Say which wins and what the loser may still do"
+        ],
+        [
+          "Winner is stale or unnecessary",
+          "Delete",
+          "Remove the rule or replace the example"
+        ]
       ],
       "narration": "Which fix depends on what you find. If the losing rule is buried in the middle of a long prompt, reorder. If it is vague and its rival is specific, reword it so it has something concrete to hold on to. If you want both and they truly clash, add precedence. And if the winning rule turns out to be stale, or an example is teaching the wrong thing, delete it. Deleting is often the best fix and the one people try last."
     },
@@ -62,10 +94,22 @@
       "type": "chat",
       "heading": "Test both sides",
       "turns": [
-        { "role": "user", "text": "Hola! Ayer yo ir al cine con mi hermana y vemos una película muy bueno." },
-        { "role": "ai", "text": "¡Qué bien! Una cosa: se dice \"fui al cine\". ¿Qué película vieron?" },
-        { "role": "user", "text": "Why is it fui and not iba? Explain in English please." },
-        { "role": "ai", "text": "Sure. \"Fui\" is the preterite, used for one completed action: a single trip to the cinema yesterday. \"Iba\" would describe a habit or a background action, like \"I used to go\". ¿Seguimos? ¿Qué película vieron?" }
+        {
+          "role": "user",
+          "text": "¡Hola! Ayer yo ir al cine con mi hermana y vemos una película muy bueno."
+        },
+        {
+          "role": "ai",
+          "text": "¡Qué bien! Una cosa: se dice \"fui al cine\". ¿Qué película vieron?"
+        },
+        {
+          "role": "user",
+          "text": "Why is it fui and not iba? Explain in English please."
+        },
+        {
+          "role": "ai",
+          "text": "Sure. \"Fui\" is the preterite, used for one completed action: a single trip to the cinema yesterday. \"Iba\" would describe a habit or a background action, like \"I used to go\". ¿Seguimos? ¿Qué película vieron?"
+        }
       ],
       "narration": "Now test both sides. In the first exchange, Tom makes three mistakes. The reply stays in Spanish, corrects one of them in a line, and asks a question to keep things moving. The losing rule now holds. In the second, he asks in English for an explanation and gets one, briefly, before the chat returns to Spanish. So the rule that used to win still works when it is wanted. Both checks pass."
     },

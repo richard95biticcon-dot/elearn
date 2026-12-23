@@ -18,26 +18,62 @@
     {
       "type": "table",
       "heading": "Match the task to a format",
-      "columns": ["If the task is...", "Reach for"],
+      "columns": [
+        "If the task is...",
+        "Reach for"
+      ],
       "rows": [
-        ["Common and easy to describe", "Zero-shot: just ask"],
-        ["A pattern or voice that is hard to describe", "Few-shot examples"],
-        ["Built on long or mixed material", "Material first, each piece in tags"],
-        ["Feeding a program", "A JSON output spec"],
-        ["Repeated with new inputs", "A template with slots"]
+        [
+          "Common and easy to describe",
+          "Zero-shot: just ask"
+        ],
+        [
+          "A pattern or voice that is hard to describe",
+          "Few-shot examples"
+        ],
+        [
+          "Built on long or mixed material",
+          "Material first, each piece in tags"
+        ],
+        [
+          "Feeding a program",
+          "A JSON output spec"
+        ],
+        [
+          "Repeated with new inputs",
+          "A template with slots"
+        ]
       ],
       "narration": "Here is the first half of the guide, about the task itself. If it is common and easy to describe, just ask. If it follows a pattern or voice you struggle to put into words, show examples. If it rests on long or mixed material, put the material first and tag each piece. If a program will read the output, specify JSON. If you will run it again with new inputs, make it a template."
     },
     {
       "type": "table",
       "heading": "Match your situation to a format",
-      "columns": ["If you...", "Reach for"],
+      "columns": [
+        "If you...",
+        "Reach for"
+      ],
       "rows": [
-        ["Have a long prompt with several sections", "Markdown headings or tags"],
-        ["Do not know what you want yet", "Multi-turn, then consolidate"],
-        ["Hold the material in your head", "Interview-me"],
-        ["Need to rehearse a conversation", "A role-play scenario"],
-        ["Must fix how the reply begins", "Format instruction, or prefill where supported"]
+        [
+          "Have a long prompt with several sections",
+          "Markdown headings or tags"
+        ],
+        [
+          "Do not know what you want yet",
+          "Multi-turn, then consolidate"
+        ],
+        [
+          "Hold the material in your head",
+          "Interview-me"
+        ],
+        [
+          "Need to rehearse a conversation",
+          "A role-play scenario"
+        ],
+        [
+          "Must fix how the reply begins",
+          "Format instruction, or prefill where supported"
+        ]
       ],
       "narration": "The second half is about your situation. A long prompt with several sections wants headings or tags. If you do not yet know what you want, explore over several turns, then consolidate. If the material is in your head, let the model interview you. To practice a conversation, set up a scenario. And if the reply must begin a certain way, say so exactly, or prefill where your platform allows it."
     },
@@ -46,7 +82,7 @@
       "heading": "Overbuilt versus fitted",
       "left": {
         "label": "Overbuilt",
-        "text": "<role>You are a world-class culinary linguist.</role>\n<task>Translate the input.</task>\n<input>Soup of the day</input>\n<output_format>{\"translation\": string}</output_format>\n<examples>[three examples]</examples>"
+        "text": "<role>You are a world-class culinary linguist.</role>\n<task>Translate the input into Italian.</task>\n<input>Soup of the day</input>\n<output_format>{\"translation\": string}</output_format>\n<examples>[three examples]</examples>"
       },
       "right": {
         "label": "Fitted",
@@ -71,10 +107,22 @@
       "type": "steps",
       "heading": "A thirty-second format check",
       "steps": [
-        { "title": "Picture the plain version", "text": "Would one clear paragraph do the job? Then send that." },
-        { "title": "Name the gap", "text": "A pattern, mixed material, machine output, repetition, or missing facts?" },
-        { "title": "Add the format that closes it", "text": "One gap, one addition. Do not add the rest for good measure." },
-        { "title": "Run it and read the result", "text": "Add more only if the output shows a new, specific problem." }
+        {
+          "title": "Picture the plain version",
+          "text": "Would one clear paragraph do the job? Then send that."
+        },
+        {
+          "title": "Name the gap",
+          "text": "A pattern, mixed material, machine output, repetition, or missing facts?"
+        },
+        {
+          "title": "Add the format that closes it",
+          "text": "One gap, one addition. Do not add the rest for good measure."
+        },
+        {
+          "title": "Run it and read the result",
+          "text": "Add more only if the output shows a new, specific problem."
+        }
       ],
       "narration": "Before a prompt that matters, run this check. Picture the plain version first. If a clear paragraph would do the job, send that. If not, name the gap: a pattern, mixed material, output for a machine, repetition, or facts you have not supplied. Add the one format that closes that gap. Then run it and read the result before adding anything else. The output tells you which problems you actually have."
     },
@@ -109,7 +157,7 @@
     {
       "q": "A shop owner needs to turn 300 pasted customer feedback forms into rows for a tracking sheet, in the same shape every time. Which combination fits?",
       "options": [
-        "A template with a slot for each form, plus a JSON output spec",
+        "A template with one slot for the form, plus a JSON output spec",
         "A role-play scenario with a pause word and a debrief",
         "A one-line zero-shot request typed fresh for each form",
         "An interview in which the AI questions the shop owner"

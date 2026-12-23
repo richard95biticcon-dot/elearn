@@ -14,7 +14,7 @@
       "heading": "Same facts, two orders",
       "left": {
         "label": "Scrambled",
-        "text": "Keep it under 90 words and don't sound defensive. Write a reply. Here's the review: \"Waited 6 days for a simple brake job and nobody called me. Two stars.\" I own Pedal Works, a bike repair shop, by the way. We were short one mechanic that week. I want this customer back."
+        "text": "Keep it under 90 words, warm, not defensive. Write a public reply that owns the delay and invites them to call me. Here's the review: \"Waited 6 days for a simple brake job and nobody called me. Two stars.\" I own Pedal Works, a bike repair shop, by the way. We were short one mechanic that week. I want to win this customer back."
       },
       "right": {
         "label": "Ordered",
@@ -28,10 +28,22 @@
       "heading": "A dependable order",
       "layout": "stack",
       "nodes": [
-        { "label": "1. Who and why", "sub": "Your situation and what the result is for" },
-        { "label": "2. Material", "sub": "The text, data or notes to work from" },
-        { "label": "3. Task", "sub": "What to do with that material" },
-        { "label": "4. Output format", "sub": "Length, shape and tone of the answer" }
+        {
+          "label": "1. Who and why",
+          "sub": "Your situation and what the result is for"
+        },
+        {
+          "label": "2. Material",
+          "sub": "The text, data or notes to work from"
+        },
+        {
+          "label": "3. Task",
+          "sub": "What to do with that material"
+        },
+        {
+          "label": "4. Output format",
+          "sub": "Length, shape and tone of the answer"
+        }
       ],
       "caption": "The top frames everything below it. The bottom is read last, right before the answer.",
       "narration": "Make this your default order. Start with who and why: your situation and what the result is for. Next comes the material, meaning whatever text, data or notes the model should work from. Then the task. Finish with the output format. Think of briefing a painter at your front door. You would say which house and why before handing over the color chart."
@@ -51,22 +63,51 @@
       "type": "anatomy",
       "heading": "The order, labeled",
       "parts": [
-        { "kind": "context", "label": "Who and why", "text": "I manage a 12-person design studio. We are moving from five office days a week to three, and some staff worry about losing their own desks." },
-        { "kind": "input", "label": "Material", "text": "Notes from the leadership meeting:\n- Starts 1 March\n- Office days: Tuesday to Thursday\n- Desks become shared, lockers provided\n- Home-office budget: 300 euros each" },
-        { "kind": "task", "text": "Write the announcement email to all staff. Lead with what changes and when, then address the desk worry directly." },
-        { "kind": "format", "text": "Under 200 words. Plain and friendly, no corporate language. End with who to ask about questions." }
+        {
+          "kind": "context",
+          "label": "Who and why",
+          "text": "I manage a 12-person design studio. We are moving from five office days a week to three, and some staff worry about losing their own desks."
+        },
+        {
+          "kind": "input",
+          "label": "Material",
+          "text": "Notes from the leadership meeting:\n- Starts 1 March\n- Office days: Tuesday to Thursday\n- Desks become shared, lockers provided\n- Home-office budget: 300 euros each"
+        },
+        {
+          "kind": "task",
+          "text": "Write the announcement email to all staff. Lead with what changes and when, then address the desk worry directly."
+        },
+        {
+          "kind": "format",
+          "text": "Under 200 words. Plain and friendly, no corporate language. End with who to ask about questions."
+        }
       ],
       "narration": "Here is the same order on a different job, with the parts labeled. The opening tells the model who is writing and what the staff are nervous about. The meeting notes come second, as raw material. The task arrives once the model has everything it needs to carry it out. The format closes the prompt. Notice how short the task line can be, because the lines above it have done the explaining."
     },
     {
       "type": "table",
       "heading": "How much does order matter?",
-      "columns": ["Situation", "What to do"],
+      "columns": [
+        "Situation",
+        "What to do"
+      ],
       "rows": [
-        ["A two-line request", "Any order works. Do not fuss."],
-        ["About a paragraph of material", "Use the four-part order as a habit"],
-        ["Pages of material", "Material high, task and format at the very end"],
-        ["A rule that must not be missed", "Keep it out of the middle: put it first or last"]
+        [
+          "A two-line request",
+          "Any order works. Do not fuss."
+        ],
+        [
+          "About a paragraph of material",
+          "Use the four-part order as a habit"
+        ],
+        [
+          "Pages of material",
+          "Material high, task and format at the very end"
+        ],
+        [
+          "A rule that must not be missed",
+          "Keep it out of the middle: put it first or last"
+        ]
       ],
       "narration": "You do not need to be strict about this everywhere. A two-line request works in any order. The habit starts to pay off at about a paragraph of material, and it matters most when you paste in pages, which the next lesson covers. One more use. If a prompt has a rule that must not be missed, check where it sits. If it is wedged between two blocks of background, move it to the start or the end."
     },

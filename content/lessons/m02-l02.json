@@ -18,19 +18,37 @@
     {
       "type": "compare",
       "heading": "Same request, two versions",
-      "left": { "label": "Vague", "text": "Write a blog post about coffee." },
-      "right": { "label": "Specific", "text": "Write a 600-word blog post for first-time home brewers explaining why grind size matters. Friendly, practical tone. Include one common mistake and how to fix it. End with a three-item shopping list under $50." },
-      "verdict": "Twenty extra seconds of writing saves three rounds of revision.",
+      "left": {
+        "label": "Vague",
+        "text": "Write a blog post about coffee."
+      },
+      "right": {
+        "label": "Specific",
+        "text": "Write a 600-word blog post for first-time home brewers explaining why grind size matters. Friendly, practical tone. Include one common mistake and how to fix it. End with a three-item shopping list under $50."
+      },
+      "verdict": "A little extra writing now can save several rounds of revision.",
       "narration": "Look at these two side by side. The first leaves every decision to chance: how long, for whom, about what part of coffee, in what voice. The second makes those decisions. It names the reader, the angle, the length, the tone and even how the post should end. Nothing here is clever. It is simply the information a human writer would ask you for before starting."
     },
     {
       "type": "steps",
       "heading": "Four questions that add specifics",
       "steps": [
-        { "title": "Who is it for?", "text": "Name the reader and what they already know." },
-        { "title": "What exactly?", "text": "Pick the angle, the scope and what to leave out." },
-        { "title": "How much?", "text": "Give a length, a count or a level of depth." },
-        { "title": "What for?", "text": "Say what the reader should do or decide afterward." }
+        {
+          "title": "Who is it for?",
+          "text": "Name the reader and what they already know."
+        },
+        {
+          "title": "What exactly?",
+          "text": "Pick the angle, the scope and what to leave out."
+        },
+        {
+          "title": "How much?",
+          "text": "Give a length, a count or a level of depth."
+        },
+        {
+          "title": "What for?",
+          "text": "Say what the reader should do or decide afterward."
+        }
       ],
       "narration": "You do not need to memorize a formula. Ask yourself four questions before you send. Who is this for? What exactly do I want covered? How much of it? And what is it for, meaning what happens after someone reads it? Answer each in a few words and put those words in the prompt. That alone moves most prompts from weak to solid."
     },
@@ -38,12 +56,24 @@
       "type": "anatomy",
       "heading": "Specifics, labeled",
       "parts": [
-        { "kind": "task", "text": "Plan a 3-day trip to Lisbon" },
-        { "kind": "context", "text": "for two adults in late October who like food markets and walking, and dislike museums." },
-        { "kind": "constraints", "text": "Budget: 150 euros a day excluding the hotel. No rental car." },
-        { "kind": "format", "text": "Give one morning, afternoon and evening idea per day, as a table." }
+        {
+          "kind": "task",
+          "text": "Plan a 3-day trip to Lisbon"
+        },
+        {
+          "kind": "context",
+          "text": "for two adults in late October who like food markets and walking, and dislike museums."
+        },
+        {
+          "kind": "constraints",
+          "text": "Budget: 150 euros a day excluding the hotel. No rental car."
+        },
+        {
+          "kind": "format",
+          "text": "Give one morning, afternoon and evening idea per day, as a table."
+        }
       ],
-      "narration": "Here is a second example with the pieces labeled. The task is short. Then comes context: who is travelling, when, and what they like. Then constraints: the budget and no car. Then the format. Notice that each piece answers one of the four questions. Read only the task line and you can imagine a hundred trips. Read all four and you can picture one."
+      "narration": "Here is a second example with the pieces labeled. The task is short. Then comes context: who is travelling, when, and what they like. Then constraints: the budget and no car. Then the format. Notice that each piece closes off choices the model would otherwise make for you. Read only the task line and you can imagine a hundred trips. Read all four and you can picture one."
     },
     {
       "type": "bullets",
@@ -60,10 +90,22 @@
       "type": "chat",
       "heading": "Missed a detail? Add it in the follow-up",
       "turns": [
-        { "role": "user", "text": "Draft a note asking my landlord to fix the heating." },
-        { "role": "ai", "text": "Dear Landlord, I am writing to request a repair to the heating system in my apartment..." },
-        { "role": "user", "text": "Make it firmer. It has been broken for 9 days, I emailed twice, and I need a repair date by Friday." },
-        { "role": "ai", "text": "This is my third request. The heating has been out for nine days. Please confirm a repair date by Friday..." }
+        {
+          "role": "user",
+          "text": "Draft a note asking my landlord to fix the heating."
+        },
+        {
+          "role": "ai",
+          "text": "Dear Landlord, I am writing to request a repair to the heating system in my apartment..."
+        },
+        {
+          "role": "user",
+          "text": "Make it firmer. It has been broken for 9 days, I emailed twice, and I need a repair date by Friday."
+        },
+        {
+          "role": "ai",
+          "text": "This is my third request. The heating has been out for nine days. Please confirm a repair date by Friday..."
+        }
       ],
       "narration": "And if you forget something, you have not failed. Specifics work just as well in a follow-up. Here the first draft comes back polite and generic. The follow-up adds three facts: nine days, two emails, a Friday deadline. The next draft is a different letter. Whenever an answer feels generic, ask which fact you know that the model does not, and add it."
     },

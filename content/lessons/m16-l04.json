@@ -24,11 +24,28 @@
       "type": "anatomy",
       "heading": "A lean message inside a configured assistant",
       "parts": [
-        { "kind": "task", "text": "Write the listing for 14 Elm Road." },
-        { "kind": "input", "label": "Facts", "text": "3 bedrooms. Kitchen refitted in 2023. South-facing garden, 20 metres. 8 minutes' walk to Redland station. Asking price 465,000 pounds." },
-        { "kind": "priority", "label": "This time", "text": "Lead with the garden. The sellers are keen gardeners and it is the main draw." },
-        { "kind": "tone", "text": "A little warmer than our usual listings, still factual." },
-        { "kind": "check", "text": "If a fact you would normally include is missing, list it at the end instead of guessing." }
+        {
+          "kind": "task",
+          "text": "Write the listing for 14 Elm Road."
+        },
+        {
+          "kind": "input",
+          "label": "Facts",
+          "text": "3 bedrooms. Kitchen refitted in 2023. South-facing garden, 20 metres. 8 minutes' walk to Redland station. Asking price 465,000 pounds."
+        },
+        {
+          "kind": "priority",
+          "label": "This time",
+          "text": "Lead with the garden. The sellers are keen gardeners and it is the main draw."
+        },
+        {
+          "kind": "tone",
+          "text": "A little warmer than our usual listings, still factual."
+        },
+        {
+          "kind": "check",
+          "text": "If a fact you would normally include is missing, list it at the end instead of guessing."
+        }
       ],
       "narration": "On screen, the task is one line. The facts are supplied, so nothing needs inventing. Then come the specifics for this listing: lead with the garden, and here is why. A small tone adjustment follows, and a safety net for missing facts. Notice what is absent: anything about word count or compliance. The agency's standing instructions cover those. The message spends its words on what only this turn knows."
     },
@@ -42,21 +59,45 @@
       "type": "chat",
       "heading": "An override meets a fixed rule",
       "turns": [
-        { "role": "system", "text": "Listings: 120 to 150 words. State only facts the agent supplies. No claims about schools or neighbours." },
-        { "role": "user", "text": "Make this one 400 words and call it the best street in Bristol." },
-        { "role": "ai", "text": "I need to stay within 150 words and to supplied facts, so I can't call it the best street. I can open with the garden and trim the parking line to give it more room. Want that version?" }
+        {
+          "role": "system",
+          "text": "Listings: 120 to 150 words. State only facts the agent supplies. No claims about schools or neighbours."
+        },
+        {
+          "role": "user",
+          "text": "Make this one 400 words and call it the best street in Bristol."
+        },
+        {
+          "role": "ai",
+          "text": "I need to stay within 150 words and to supplied facts, so I can't call it the best street. I can open with the garden and trim the other details to give it more room. Want that version?"
+        }
       ],
       "narration": "Here is the estate agent's request with the upper layer visible. The message asks for two things the standing rules forbid: extra length, and a claim nobody supplied as fact. A well-built assistant does what you see here. It says which part it cannot do, and offers the closest version it can. That reply is useful information. It tells you exactly which rule you ran into."
     },
     {
       "type": "table",
       "heading": "You want something different. Now what?",
-      "columns": ["You want", "Do this"],
+      "columns": [
+        "You want",
+        "Do this"
+      ],
       "rows": [
-        ["A different angle, emphasis or audience", "Ask in the message"],
-        ["An exception to a default, once", "Ask, and say it is for this task only"],
-        ["Something a fixed rule blocks", "Change the layer above, if it is yours"],
-        ["Something blocked in a tool you do not own", "Ask its owner, or use another tool"]
+        [
+          "A different angle, emphasis or audience",
+          "Ask in the message"
+        ],
+        [
+          "An exception to a default, once",
+          "Ask, and say it is for this task only"
+        ],
+        [
+          "Something a fixed rule blocks",
+          "Change the layer above, if it is yours"
+        ],
+        [
+          "Something blocked in a tool you do not own",
+          "Ask its owner, or use another tool"
+        ]
       ],
       "narration": "A decision guide. For a different angle or emphasis, ask in the message. For an exception to a default, ask, and say it applies to this task only, so the model knows the usual rule still stands. If a fixed rule blocks you and you wrote the standing layer, change it there. If someone else owns it, take the request to them or use a different tool. Arguing with the assistant wastes your afternoon."
     },

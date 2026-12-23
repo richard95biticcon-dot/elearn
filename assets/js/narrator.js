@@ -157,7 +157,7 @@ class ClaudeEngine {
     } catch { /* optional */ }
   }
   speak(sentences, startIndex, rate, hooks) {
-    this.stop();
+    // A new reading replaces the one in progress, so there is no need to stop first.
     const token = ++this.token;
     this.hooks = hooks;
     this.sentences = sentences;

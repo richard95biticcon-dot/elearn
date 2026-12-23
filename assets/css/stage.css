@@ -175,6 +175,7 @@
 .endcard-kicker { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; color: var(--st-mark); font-weight: 700; }
 .endcard h3 { font-size: clamp(1.2rem, 3.4cqw, 2.2rem); font-weight: 760; max-width: 22em; }
 .endcard-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
+.endcard-auto { display: flex; gap: 12px; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 0.86rem; color: var(--st-dim); margin: 4px 0 0; }
 .endcard .btn { border-color: #3a4a6d; background: #1a2744; color: #fff; }
 .endcard .btn.primary { background: var(--st-mark); border-color: var(--st-mark); color: #15130a; }
 
@@ -203,6 +204,7 @@
 .vm-opt small { display: block; color: var(--ink-2); font-size: 0.8rem; }
 .vm-select { display: grid; gap: 4px; font-size: 0.82rem; color: var(--ink-2); }
 .vm-select select { width: 100%; min-height: 38px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); padding: 0 8px; color: var(--ink); }
+.vm-auto { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px; }
 .vm-now { font-size: 0.8rem; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: 8px; }
 @media (max-width: 520px) { .pc-time { font-size: 0.74rem; margin-left: 4px; } .pc-btn { width: 36px; } .voice-menu { right: -40px; } }
 

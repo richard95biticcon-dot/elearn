@@ -20,10 +20,22 @@
       "heading": "Order content by how often it changes",
       "layout": "stack",
       "nodes": [
-        { "label": "Instructions and rules", "sub": "Identical on every request" },
-        { "label": "Reference material", "sub": "Brand guide, policies, long documents" },
-        { "label": "Examples", "sub": "The same set, in the same order" },
-        { "label": "This request's input", "sub": "Product details, user details, the question" }
+        {
+          "label": "Instructions and rules",
+          "sub": "Identical on every request"
+        },
+        {
+          "label": "Reference material",
+          "sub": "Brand guide, policies, long documents"
+        },
+        {
+          "label": "Examples",
+          "sub": "The same set, in the same order"
+        },
+        {
+          "label": "This request's input",
+          "sub": "Product details, user details, the question"
+        }
       ],
       "caption": "Everything before the first difference can be reused. Nothing after it can.",
       "narration": "The principle gives you one layout rule. Caching works on the prefix: the beginning of the prompt, up to the first place where it differs from the previous request. So order your content by how often it changes. What never changes goes at the top: instructions, reference material, examples. What changes with every request goes at the bottom. Conveniently, this is the order you already use for long documents: material first, question last."
@@ -45,13 +57,31 @@
     {
       "type": "table",
       "heading": "Common cache breakers",
-      "columns": ["Breaker", "Fix"],
+      "columns": [
+        "Breaker",
+        "Fix"
+      ],
       "rows": [
-        ["Date or time at the top", "Move it to the end, or drop it if unused"],
-        ["User name inside the instructions", "Put user details in the final section"],
-        ["Examples shuffled per request", "Keep one fixed order"],
-        ["Frequent small prompt edits", "Batch them. Each edit starts the cache over"],
-        ["Retrieved passages above stable text", "Place them after the stable block"]
+        [
+          "Date or time at the top",
+          "Move it to the end, or drop it if unused"
+        ],
+        [
+          "User name inside the instructions",
+          "Put user details in the final section"
+        ],
+        [
+          "Examples shuffled per request",
+          "Keep one fixed order"
+        ],
+        [
+          "Frequent small prompt edits",
+          "Batch them. An edit breaks the cache from that point on"
+        ],
+        [
+          "Retrieved passages above stable text",
+          "Place them after the stable block"
+        ]
       ],
       "narration": "Matching is exact, so small things break it. A date or time near the top. A user's name dropped into the instructions. Examples that are shuffled on each request. A system prompt that someone tweaks several times a day. Passages retrieved for one question and placed above the stable material. Each fix is the same move: push whatever varies toward the end, and freeze the order and wording of whatever does not."
     },
@@ -59,10 +89,22 @@
       "type": "steps",
       "heading": "Make a prompt cache-friendly",
       "steps": [
-        { "title": "Sort by stability", "text": "Label each section: never changes, sometimes changes, changes every request." },
-        { "title": "Freeze the prefix", "text": "Same wording and same order for the stable sections, every time." },
-        { "title": "Move variables to the end", "text": "Dates, names, retrieved text and the question go last." },
-        { "title": "Measure", "text": "Check your provider's usage report for tokens served from cache." }
+        {
+          "title": "Sort by stability",
+          "text": "Label each section: never changes, sometimes changes, changes every request."
+        },
+        {
+          "title": "Freeze the prefix",
+          "text": "Same wording and same order for the stable sections, every time."
+        },
+        {
+          "title": "Move variables to the end",
+          "text": "Dates, names, retrieved text and the question go last."
+        },
+        {
+          "title": "Measure",
+          "text": "Check your provider's usage report for tokens served from cache."
+        }
       ],
       "narration": "To apply this to a prompt you own, sort its sections by how often they change. Freeze the stable sections: same wording, same order, every request. Move every variable to the end. Then measure. Providers generally report how many input tokens were served from the cache, so you can see whether your layout is working instead of assuming it is."
     },

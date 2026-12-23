@@ -38,12 +38,24 @@
       "type": "steps",
       "heading": "Structuring a long prompt",
       "steps": [
-        { "title": "Sort before you format", "text": "Group every sentence by its job: task, background, rules, material." },
-        { "title": "One heading per job", "text": "Short plain names such as Task, Audience, Rules, Output format." },
-        { "title": "Bullets for parallel items", "text": "Rules and required elements, one idea per bullet." },
-        { "title": "Sentences where reasons matter", "text": "Reasons and trade-offs read better as prose than as fragments." }
+        {
+          "title": "Sort before you format",
+          "text": "Group every sentence by its job: task, background, rules, material."
+        },
+        {
+          "title": "One heading per job",
+          "text": "Short plain names such as Task, Audience, Rules, Output format."
+        },
+        {
+          "title": "Bullets for parallel items",
+          "text": "Rules and required elements, one idea per bullet."
+        },
+        {
+          "title": "Sentences where reasons matter",
+          "text": "Reasons and trade-offs read better as prose than as fragments."
+        }
       ],
-      "narration": "Here is the method. Sort first, then format: group your sentences by the job they do. Give each group a short, plain heading. Use bullets for things that are parallel, such as rules or required elements, one idea each. And keep full sentences where reasoning matters. A bullet that says British spelling is fine. A rule about not naming the guest's former employer needs a sentence with its reason, so the model can apply it sensibly."
+      "narration": "Here is the method. Sort first, then format: group your sentences by the job they do. Give each group a short, plain heading. Use bullets for things that are parallel, such as rules or required elements, one idea each. And keep full sentences where reasoning matters. A bullet that simply says British spelling works well. A rule about not naming the guest's former employer needs a sentence with its reason, so the model can apply it sensibly."
     },
     {
       "type": "bigidea",
@@ -66,12 +78,27 @@
     {
       "type": "table",
       "heading": "When Markdown earns its place",
-      "columns": ["Situation", "Use Markdown?"],
+      "columns": [
+        "Situation",
+        "Use Markdown?"
+      ],
       "rows": [
-        ["Two or three sentences", "No. Plain text is clearer"],
-        ["A long prompt with several kinds of content", "Yes. One heading per kind"],
-        ["Pasted material that has its own headings", "Careful. Tags separate it more safely"],
-        ["You want the answer as prose", "Yes, but state the output shape"]
+        [
+          "Two or three sentences",
+          "No. Plain text is clearer"
+        ],
+        [
+          "A long prompt with several kinds of content",
+          "Yes. One heading per kind"
+        ],
+        [
+          "Pasted material that has its own headings",
+          "Careful. Tags separate it more safely"
+        ],
+        [
+          "You want the answer as prose",
+          "Yes, but state the output shape"
+        ]
       ],
       "narration": "When should you bother? Not for two or three sentences, where a heading is only noise. Yes for longer prompts with several kinds of content. Take care when you paste in material that has headings of its own, such as an article or a report, because the model may struggle to tell your sections from the document's. The next lesson covers tags, which handle that case more cleanly."
     },

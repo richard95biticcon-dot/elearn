@@ -14,11 +14,26 @@
       "heading": "What an output spec covers",
       "layout": "hub",
       "nodes": [
-        { "label": "Output spec", "sub": "A small contract" },
-        { "label": "Structure", "sub": "Prose, list, table or a mix" },
-        { "label": "Sections", "sub": "Which parts, in which order" },
-        { "label": "Fields", "sub": "What each item must contain" },
-        { "label": "Length", "sub": "A limit per part or overall" }
+        {
+          "label": "Output spec",
+          "sub": "A small contract"
+        },
+        {
+          "label": "Structure",
+          "sub": "Prose, list, table or a mix"
+        },
+        {
+          "label": "Sections",
+          "sub": "Which parts, in which order"
+        },
+        {
+          "label": "Fields",
+          "sub": "What each item must contain"
+        },
+        {
+          "label": "Length",
+          "sub": "A limit per part or overall"
+        }
       ],
       "narration": "An output spec answers four questions about the result. Structure: is it prose, a list, a table, or a mix. Sections: which parts appear, and in what order. Fields: what every item must contain, for instance each term gets a definition. And length: a limit for each part or for the whole. Think of it as a small contract. You are telling the model what a delivered answer looks like, so both of you can tell whether it has been delivered."
     },
@@ -52,11 +67,29 @@
       "type": "anatomy",
       "heading": "A spec inside a different prompt",
       "parts": [
-        { "kind": "task", "text": "Write this week's status update for the website redesign from my notes." },
-        { "kind": "format", "label": "Sections", "text": "Use three sections in this order: Progress, Risks, Next week." },
-        { "kind": "format", "label": "Fields", "text": "Every risk gets an owner and a date. Every \"Next week\" item starts with a verb." },
-        { "kind": "format", "label": "Length", "text": "Keep the whole update under 150 words. No introduction and no sign-off." },
-        { "kind": "input", "text": "NOTES:\n(rough notes pasted here)" }
+        {
+          "kind": "task",
+          "text": "Write this week's status update for the website redesign from my notes."
+        },
+        {
+          "kind": "format",
+          "label": "Sections",
+          "text": "Use three sections in this order: Progress, Risks, Next week."
+        },
+        {
+          "kind": "format",
+          "label": "Fields",
+          "text": "Every risk gets an owner and a date. Every \"Next week\" item starts with a verb."
+        },
+        {
+          "kind": "format",
+          "label": "Length",
+          "text": "Keep the whole update under 150 words. No introduction and no sign-off."
+        },
+        {
+          "kind": "input",
+          "text": "NOTES:\n(rough notes pasted here)"
+        }
       ],
       "narration": "The same idea works anywhere. Here is a weekly status update with its spec labeled. Sections: progress, risks, next week, in that order. Fields: every risk needs an owner and a date, which is the detail people leave out when writing freely. Length: under one hundred fifty words, with no introduction and no sign-off. That last line matters. Models often add a friendly opener and a closing offer to help. If you do not want them, the spec is the place to say so."
     },
@@ -80,7 +113,7 @@
         "A skeleton shows the layout instead of describing it",
         "Tight spec for repeated work, loose while exploring"
       ],
-      "narration": "Here is the short version. If you do not choose the shape of the answer, the model will, and not the same way twice. A spec covers structure, sections, fields and length, written so you can check the result. A skeleton goes further and shows the layout to fill in. Keep the spec tight for anything you repeat, and loose while exploring. The exercise has you write a skeleton for something you produce every week."
+      "narration": "Here is the short version. If you do not choose the shape of the answer, the model will, and it may not choose the same way twice. A spec covers structure, sections, fields and length, written so you can check the result. A skeleton goes further and shows the layout to fill in. Keep the spec tight for anything you repeat, and loose while exploring. The exercise has you write a skeleton for something you produce every week."
     }
   ],
   "takeaways": [

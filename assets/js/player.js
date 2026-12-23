@@ -29,12 +29,13 @@ function buildTimeline(lesson) {
 }
 
 export class Player {
-  constructor({ lesson, info, startScene = 0, onComplete, onScene, endActions }) {
+  constructor({ lesson, info, startScene = 0, onComplete, onScene, endActions, onAutoNext }) {
     this.lesson = lesson;
     this.info = info;
     this.onComplete = onComplete || (() => {});
     this.onScene = onScene || (() => {});
     this.endActions = endActions || (() => []);
+    this.onAutoNext = onAutoNext || null; // called when autoplay moves to the next lesson
     this.timeline = buildTimeline(lesson);
     this.totalMs = this.timeline.reduce((a, s) => a + s.total, 0);
     this.i = clamp(startScene, 0, this.timeline.length - 1);
@@ -97,7 +98,7 @@ export class Player {
     this.time = h('span', { class: 'pc-time' }, '');
     this.rateBtn = h('button', { class: 'pc-btn pc-rate', type: 'button', 'aria-label': 'Playback speed', title: 'Playback speed', onclick: () => this.cycleRate() }, `${this.rate}×`);
     this.ccBtn = h('button', { class: 'pc-btn', type: 'button', 'aria-label': 'Captions', title: 'Captions (C)', 'aria-pressed': 'true', onclick: () => this.toggleCaptions() }, icon('cc', 22));
-    this.voiceBtn = h('button', { class: 'pc-btn', type: 'button', 'aria-label': 'Narration voice', title: 'Narration voice', 'aria-expanded': 'false', onclick: () => this.toggleVoiceMenu() }, icon('voice', 22));
+    this.voiceBtn = h('button', { class: 'pc-btn', type: 'button', 'aria-label': 'Narration voice', title: 'Narration and autoplay', 'aria-expanded': 'false', onclick: () => this.toggleVoiceMenu() }, icon('voice', 22));
     this.voiceMenu = h('div', { class: 'voice-menu', hidden: true });
     this.fullBtn = h('button', { class: 'pc-btn', type: 'button', 'aria-label': 'Full screen', title: 'Full screen (F)', onclick: () => this.toggleFull() }, icon('full', 22));
 
@@ -120,7 +121,8 @@ export class Player {
   // ---- rendering -------------------------------------------------------
 
   showScene(i, autoplay) {
-    this.engine.stop();
+    // When playing on, the next scene's narration replaces the current one.
+    if (!autoplay) this.engine.stop();
     this.speechToken++;
     this.i = clamp(i, 0, this.timeline.length - 1);
     this.t = 0;
@@ -280,6 +282,8 @@ export class Player {
 
   play() {
     if (this.playing) return;
+    clearInterval(this.autoTimer);
+    this.endCard.querySelector('.endcard-auto')?.remove();
     if (this.ended) {
       this.ended = false;
       this.endCard.hidden = true;
@@ -372,6 +376,23 @@ export class Player {
         h('button', { class: 'btn ghost', type: 'button', onclick: () => this.play() }, icon('replay', 18), 'Replay')));
     this.endCard.hidden = false;
     this.endCard.querySelector('button')?.focus();
+    if (this.onAutoNext && store.get().settings.autoplay) this.countdown();
+  }
+
+  // Autoplay: a short countdown on the end card, then on to the next lesson.
+  countdown() {
+    let left = 6;
+    const label = h('span', null, `Next lesson in ${left}`);
+    const stop = () => { clearInterval(this.autoTimer); this.autoTimer = null; note.remove(); };
+    const note = h('p', { class: 'endcard-auto' }, label, h('button', { class: 'btn small ghost', type: 'button', onclick: stop }, 'Cancel'));
+    this.endCard.append(note);
+    clearInterval(this.autoTimer);
+    this.autoTimer = setInterval(() => {
+      left--;
+      if (left > 0) { label.textContent = `Next lesson in ${left}`; return; }
+      stop();
+      this.onAutoNext();
+    }, 1000);
   }
 
   // ---- controls --------------------------------------------------------
@@ -399,7 +420,13 @@ export class Player {
     const open = force ?? this.voiceMenu.hidden;
     this.voiceMenu.hidden = !open;
     this.voiceBtn.setAttribute('aria-expanded', String(open));
-    if (open) this.renderVoiceMenu();
+    document.removeEventListener('pointerdown', this.onOutside, true);
+    if (open) {
+      this.renderVoiceMenu();
+      // Close when the viewer clicks anywhere outside the menu.
+      this.onOutside = (e) => { if (!e.target.closest || !e.target.closest('.voice-wrap')) this.toggleVoiceMenu(false); };
+      document.addEventListener('pointerdown', this.onOutside, true);
+    }
   }
 
   renderVoiceMenu() {
@@ -420,6 +447,9 @@ export class Player {
       option('browser', 'Browser voice', browser ? null : 'Not available on this device', !browser),
       option('off', 'Off', 'Captions only, timed like the narration', false),
       browser ? h('div', { class: 'vm-select' }, h('label', { for: 'pw-voice-select' }, 'Browser voice'), select) : null,
+      h('label', { class: 'vm-opt vm-auto' },
+        h('input', { type: 'checkbox', id: 'pw-autoplay', checked: Boolean(s.autoplay), onchange: (e) => store.setSetting('autoplay', e.target.checked) }),
+        h('span', null, h('strong', null, 'Autoplay'), h('small', null, 'Start the next lesson when this one ends'))),
       h('p', { class: 'vm-now' }, `Now: ${ENGINE_NAMES[this.playing ? this.engine.kind : createEngine(s.voice, s.voiceURI, this.blocked).kind]}`));
   }
 
@@ -453,6 +483,7 @@ export class Player {
 
   handleKey(e) {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape' && !this.voiceMenu.hidden) { this.toggleVoiceMenu(false); this.voiceBtn.focus(); return; }
     const t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (document.querySelector('.scrim, .palette')) return;
@@ -464,10 +495,11 @@ export class Player {
     else if (key === 'arrowleft') this.seekScene(this.t > 2500 ? this.i : this.i - 1);
     else if (key === 'c') this.toggleCaptions();
     else if (key === 'f') this.toggleFull();
-    else if (key === 'escape') this.toggleVoiceMenu(false);
   }
 
   destroy() {
+    document.removeEventListener('pointerdown', this.onOutside, true);
+    clearInterval(this.autoTimer);
     this.pause();
     this.engine.stop();
     this.speechToken++;

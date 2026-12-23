@@ -43,7 +43,7 @@ curriculum.modules.forEach((mod, mi) => {
     seconds += secs;
     if (L.template) library.push({ id: meta.id, module: mod.id, stage: stageOf[mod.id], lesson: meta.title, title: L.template.title, body: L.template.body });
     L.quiz.forEach((q, qi) => quizbank.push({ id: meta.id, i: qi, q: q.q, options: q.options, answer: q.answer, why: q.why }));
-    return { ...base, summary: L.summary, secs, scenes: L.scenes.length, tpl: Boolean(L.template), ready: true, keys: L.takeaways.join(' ') };
+    return { ...base, summary: L.summary, secs, scenes: L.scenes.length, tpl: Boolean(L.template), ready: true, take: L.takeaways };
   });
   // One lesson per line keeps the bundle readable and diffs small.
   writeFileSync(join(root, `content/modules/${mod.id}.json`), `{\n${Object.entries(bundle).map(([id, L]) => `${JSON.stringify(id)}:${JSON.stringify(L)}`).join(',\n')}\n}\n`);

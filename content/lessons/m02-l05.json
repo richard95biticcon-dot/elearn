@@ -18,21 +18,45 @@
     {
       "type": "compare",
       "heading": "One sentence changes the shape",
-      "left": { "label": "No format", "text": "Here are my notes on three used cars I test-drove.\n\n[notes pasted here]\n\nWhich one should I buy?" },
-      "right": { "label": "Format stated", "text": "Here are my notes on three used cars I test-drove.\n\n[notes pasted here]\n\nCompare them in a table: one row per car, with columns for price, mileage, known problems and how it felt to drive. Under the table, give your pick in one sentence and the main reason in a second." },
+      "left": {
+        "label": "No format",
+        "text": "Here are my notes on three used cars I test-drove.\n\n[notes pasted here]\n\nWhich one should I buy?"
+      },
+      "right": {
+        "label": "Format stated",
+        "text": "Here are my notes on three used cars I test-drove.\n\n[notes pasted here]\n\nCompare them in a table: one row per car, with columns for price, mileage, known problems and how it felt to drive. Under the table, give your pick in one sentence and the main reason in a second."
+      },
       "verdict": "Same notes, same decision. One answer you read, the other you scan.",
       "narration": "Look at what the right-hand version adds. It names a shape, a table. It says what the rows and columns are, so the comparison lines up with the way this buyer thinks about cars. And it says what follows the table: a pick in one sentence and the main reason in another. That is a complete format request: the shape, what goes inside it, and how much."
     },
     {
       "type": "table",
       "heading": "Match the shape to the job",
-      "columns": ["You want to", "Ask for"],
+      "columns": [
+        "You want to",
+        "Ask for"
+      ],
       "rows": [
-        ["Compare options", "A table: one row per option, columns you name"],
-        ["Do something in order", "Numbered steps, one action per step"],
-        ["Send it to someone", "A ready-to-send email with a subject line"],
-        ["Say it out loud", "A script in short spoken sentences, with a time limit"],
-        ["Get the gist", "Three to five bullets, one line each"]
+        [
+          "Compare options",
+          "A table: one row per option, columns you name"
+        ],
+        [
+          "Do something in order",
+          "Numbered steps, one action per step"
+        ],
+        [
+          "Send it to someone",
+          "A ready-to-send email with a subject line"
+        ],
+        [
+          "Say it out loud",
+          "A script in short spoken sentences, with a time limit"
+        ],
+        [
+          "Get the gist",
+          "Three to five bullets, one line each"
+        ]
       ],
       "narration": "A few shapes cover most everyday needs. Comparing options calls for a table. Anything done in sequence wants numbered steps. If the text is going to another person, ask for the finished thing, such as an email with a subject line, so you are not digging it out of a chatty reply. Words meant to be spoken need a script, because sentences written for the eye are awkward to say aloud. And for the gist, ask for a few one-line bullets."
     },
@@ -43,9 +67,9 @@
       "text": "Here is my to-do list and my calendar for tomorrow.\n\n[list and calendar pasted here]\n\nPlan my day. Use exactly this layout:\n\nMust do (3 at most):\nIf time allows:\nMove to another day:\nStart with: one task, and why",
       "notes": [
         "A skeleton is the most precise format request",
-        "Each line hints at how much belongs there"
+        "Limits sit next to the lines they govern"
       ],
-      "narration": "When you need precision, show the layout itself. The prompt on screen ends with a small skeleton: four labeled lines, each hinting at how much belongs there. The model fills in the blanks instead of inventing a structure. This suits anything you ask for regularly, because every answer comes back in the same shape. A skeleton is an example of the format, and models follow examples closely."
+      "narration": "When you need precision, show the layout itself. The prompt on screen ends with a small skeleton: four labeled lines, two of which also say how much belongs there. The model fills in the blanks instead of inventing a structure. This suits anything you ask for regularly, because every answer comes back in the same shape. A skeleton is an example of the format, and models follow examples closely."
     },
     {
       "type": "bullets",
@@ -62,10 +86,22 @@
       "type": "chat",
       "heading": "Wrong shape? Ask for a new one",
       "turns": [
-        { "role": "user", "text": "How do I move my newsletter to a new email service without losing subscribers?" },
-        { "role": "ai", "text": "Moving a newsletter takes some planning. First, you will want to export your subscriber list from your current provider, making sure to include any fields you rely on. Once that is done, it is a good idea to... (four more paragraphs)" },
-        { "role": "user", "text": "Same content as numbered steps. One action per step, eight steps at most." },
-        { "role": "ai", "text": "1. Export your subscriber list as a file.\n2. Open an account with the new service.\n3. Import the file and check that the subscriber count matches.\n4. Send a test issue to yourself.\n..." }
+        {
+          "role": "user",
+          "text": "How do I move my newsletter to a new email service without losing subscribers?"
+        },
+        {
+          "role": "ai",
+          "text": "Moving a newsletter takes some planning. First, you will want to export your subscriber list from your current provider, making sure to include any fields you rely on. Once that is done, it is a good idea to... (four more paragraphs)"
+        },
+        {
+          "role": "user",
+          "text": "Same content as numbered steps. One action per step, eight steps at most."
+        },
+        {
+          "role": "ai",
+          "text": "1. Export your subscriber list as a file.\n2. Open an account with the new service.\n3. Import the file and check that the subscriber count matches.\n4. Send a test issue to yourself.\n..."
+        }
       ],
       "narration": "If the shape turns out wrong, there is no need to start over. Ask for the same content in a new shape. Here a wall of text becomes numbered steps after one short follow-up. Reshaping usually goes quickly and well, because the content is already on the page and only its arrangement has to change. Do skim the new version to make sure nothing was dropped along the way."
     },

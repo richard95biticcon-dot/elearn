@@ -41,13 +41,25 @@
       "heading": "Dana's split: two prompts and a check",
       "layout": "flow",
       "nodes": [
-        { "label": "30 reviews", "sub": "Pasted once" },
-        { "label": "Prompt 1: read", "sub": "Themes, plus the complaints that need a reply" },
-        { "label": "Dana checks", "sub": "A quick look: is the list right?" },
-        { "label": "Prompt 2: reply", "sub": "One job: replies written from the checked list" }
+        {
+          "label": "30 reviews",
+          "sub": "Pasted once"
+        },
+        {
+          "label": "Prompt 1: read",
+          "sub": "Themes, plus the complaints that need a reply"
+        },
+        {
+          "label": "Dana checks",
+          "sub": "A quick look: is the list right?"
+        },
+        {
+          "label": "Prompt 2: reply",
+          "sub": "One job: replies written from the checked list"
+        }
       ],
       "caption": "Dana fixed these steps in advance. That makes it a workflow.",
-      "narration": "Here is the smallest split that fixes Dana's problem. Prompt one does the reading: the themes, plus a list of reviews that need a reply, with the specific complaint in each. Dana glances at that list. Prompt two then does one job, writing replies from the checked list. The social post and translation stay as quick follow-ups. She did not build five steps, because she did not need five."
+      "narration": "Here is the smallest split that fixes Dana's problem. Prompt one does the reading: the themes, plus a list of reviews that need a reply, with the specific complaint in each. Dana glances at that list. Prompt two then does one job, writing replies from the checked list. Menu ideas, the social post and translation stay as quick follow-ups. She did not build five steps, because she did not need five."
     },
     {
       "type": "prompt",
@@ -63,12 +75,32 @@
     {
       "type": "table",
       "heading": "Workflow or agent?",
-      "columns": ["Question", "Workflow", "Agent"],
+      "columns": [
+        "Question",
+        "Workflow",
+        "Agent"
+      ],
       "rows": [
-        ["Who decides the steps?", "You, in advance", "The model, as it goes"],
-        ["Best when", "The path is known and repeatable", "The path cannot be known ahead"],
-        ["What you get", "Predictable and easy to check", "Flexible and harder to predict"],
-        ["Covered in", "This module", "The next module"]
+        [
+          "Who decides the steps?",
+          "You, in advance",
+          "The model, as it goes"
+        ],
+        [
+          "Best when",
+          "The path is known and repeatable",
+          "The path cannot be known ahead"
+        ],
+        [
+          "What you get",
+          "Predictable and easy to check",
+          "Flexible and harder to predict"
+        ],
+        [
+          "Covered in",
+          "This module",
+          "The next module"
+        ]
       ],
       "narration": "When you decide the steps in advance, as Dana did, you have built a workflow. When the model chooses its own next step, sees the result and chooses again, that is an agent. Workflows are more predictable and easier to check. This module covers workflows, and agents come next. None of it needs code. Separate chats and copy and paste will do."
     },
@@ -76,10 +108,22 @@
       "type": "steps",
       "heading": "Before you add a second prompt",
       "steps": [
-        { "title": "Tidy the single prompt", "text": "Clear sections, specifics, an output format. Test it on real inputs." },
-        { "title": "Name the failure", "text": "Which job goes wrong, and how often? Write it down." },
-        { "title": "Split at the natural seam", "text": "Separate the job that fails from the jobs that work." },
-        { "title": "Compare both versions", "text": "Same inputs, side by side. Keep the split only if it clearly wins." }
+        {
+          "title": "Tidy the single prompt",
+          "text": "Clear sections, specifics, an output format. Test it on real inputs."
+        },
+        {
+          "title": "Name the failure",
+          "text": "Which job goes wrong, and how often? Write it down."
+        },
+        {
+          "title": "Split at the natural seam",
+          "text": "Separate the job that fails from the jobs that work."
+        },
+        {
+          "title": "Compare both versions",
+          "text": "Same inputs, side by side. Keep the split only if it clearly wins."
+        }
       ],
       "narration": "So here is the routine. Tidy the single prompt and test it on real inputs. If it still falls short, name the failure: which job goes wrong, and how often. Split at the natural seam, where one kind of work ends and another begins. Then run both versions on the same inputs. Keep the split only if it clearly wins."
     },

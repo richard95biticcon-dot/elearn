@@ -43,9 +43,18 @@
       "type": "chat",
       "heading": "Three sentences that change the build",
       "turns": [
-        { "role": "ai", "text": "Plan: add a date-recurrence library, add a recurrence column to the events table, rewrite CalendarView to expand repeats. 9 files. Question: if someone edits one occurrence, does the whole series change?" },
-        { "role": "user", "text": "No new library: weekly and monthly are simple enough to compute ourselves. Extend CalendarView, do not rewrite it. Editing one occurrence changes only that one. Revise the plan." },
-        { "role": "ai", "text": "Revised: no new dependency. CalendarView gets one helper function. Single edits are stored as exceptions to the series. 5 files. Ready when you approve." }
+        {
+          "role": "ai",
+          "text": "Plan: add a date-recurrence library, add a recurrence column to the events table, rewrite CalendarView to expand repeats. 9 files. Question: if someone edits one occurrence, does the whole series change?"
+        },
+        {
+          "role": "user",
+          "text": "No new library: weekly and monthly are simple enough to compute ourselves. Extend CalendarView, do not rewrite it. Editing one occurrence changes only that one, so revise the plan."
+        },
+        {
+          "role": "ai",
+          "text": "Revised: no new dependency. CalendarView gets one helper function. Single edits are stored as exceptions to the series. 5 files. Ready when you approve."
+        }
       ],
       "narration": "Here is a review in action. The first plan wants a new library and a rewrite of the calendar view, and it raises a good question about editing a single occurrence. The reply declines the library, narrows the rewrite to an extension and settles the question. The revised plan is nearly half the size. All of that took three sentences, typed before any code existed."
     },
@@ -53,23 +62,53 @@
       "type": "steps",
       "heading": "From plan to finished change",
       "steps": [
-        { "title": "Ask for a plan", "text": "No edits. Approach, files, additions, risks, tests, questions." },
-        { "title": "Review and revise", "text": "Push back until it is a plan you would sign off." },
-        { "title": "Approve explicitly", "text": "Say go. For a big job, have the plan saved to a file." },
-        { "title": "Build in stages", "text": "For larger work, pause for a check after each stage." },
-        { "title": "Compare result with plan", "text": "Anything changed that the plan did not mention needs a reason." }
+        {
+          "title": "Ask for a plan",
+          "text": "No edits. Approach, files, additions, risks, tests, questions."
+        },
+        {
+          "title": "Review and revise",
+          "text": "Push back until it is a plan you would sign off."
+        },
+        {
+          "title": "Approve explicitly",
+          "text": "Say go. For a big job, have the plan saved to a file."
+        },
+        {
+          "title": "Build in stages",
+          "text": "For larger work, pause for a check after each stage."
+        },
+        {
+          "title": "Compare result with plan",
+          "text": "Anything changed that the plan did not mention needs a reason."
+        }
       ],
       "narration": "The full sequence has five steps. Ask for the plan. Revise it until you would sign it. Approve it in so many words, and for a large job have it saved to a file so it survives a long session. Let the agent build, in stages if the work is big. Then use the plan as a yardstick: any file that changed without appearing in the plan deserves a question."
     },
     {
       "type": "table",
       "heading": "When is a plan worth it?",
-      "columns": ["Change", "Plan first?"],
+      "columns": [
+        "Change",
+        "Plan first?"
+      ],
       "rows": [
-        ["Typo, rename, one-line fix", "No. Just ask for it."],
-        ["One function with a clear spec", "Optional. A sentence on approach is enough."],
-        ["Several files or a new feature", "Yes. Review before any edit."],
-        ["Stored data, security or payments", "Yes, and have a second person read it."]
+        [
+          "Typo, rename, one-line fix",
+          "No. Just ask for it."
+        ],
+        [
+          "One function with a clear spec",
+          "Optional. A sentence on approach is enough."
+        ],
+        [
+          "Several files or a new feature",
+          "Yes. Review before any edit."
+        ],
+        [
+          "Stored data, security or payments",
+          "Yes, and have a second person read it."
+        ]
       ],
       "narration": "Planning is not free. It adds a round trip, and for a typo that is pure overhead. A rough guide: skip the plan for one-line changes, make it optional for a single well specified function, and insist on it once a change spans several files. For anything involving stored data, security or payments, have a second person read the plan as well. The bigger the cost of unwinding, the more a plan pays."
     },

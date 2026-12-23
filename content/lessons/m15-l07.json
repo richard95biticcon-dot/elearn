@@ -14,9 +14,18 @@
       "heading": "Where weight tends to fall in a long prompt",
       "layout": "stack",
       "nodes": [
-        { "label": "Start", "sub": "Strong: frames how everything after it is read" },
-        { "label": "Middle", "sub": "Weakest: fine for reference, risky for rules" },
-        { "label": "End", "sub": "Strong: the last thing read before answering" }
+        {
+          "label": "Start",
+          "sub": "Strong: frames how everything after it is read"
+        },
+        {
+          "label": "Middle",
+          "sub": "Weakest: fine for reference, risky for rules"
+        },
+        {
+          "label": "End",
+          "sub": "Strong: the last thing read before answering"
+        }
       ],
       "caption": "A tendency, not a law. It grows with prompt length and varies by model.",
       "narration": "Here is the pattern. In a long prompt, material at the start and at the end tends to get more weight than material in the middle. The start frames how everything after it is read. The end is the last thing the model takes in before it writes. The middle is where details are most likely to be underused. This is a tendency, not a law. It varies by model, and it grows as the prompt gets longer."
@@ -38,17 +47,33 @@
         "label": "Critical rule at the edges",
         "text": "1. Role, audience and the one hard rule: nothing marked internal or embargoed is published, because it can expose customers\n2. Changelog (300 entries)\n3. Glossary and style guide\n4. Examples of past notes\n5. Task: write the release notes\n6. Reminder: check every item against the hard rule before you finish"
       },
-      "verdict": "Nothing was added except one reminder. The rule moved to where it counts.",
+      "verdict": "The rule moved to where it counts, gained a reason, and returns once as a reminder.",
       "narration": "Compare two layouts of that release notes prompt. On the left, the rule about internal entries hides inside the formatting section, in the middle. On the right, it opens the prompt along with the role and the reason, and it returns as a one-line reminder at the very end, after the task. The long changelog and the reference material fill the middle, where they can be looked up when needed."
     },
     {
       "type": "table",
       "heading": "What goes where",
-      "columns": ["Position", "Put here", "Example"],
+      "columns": [
+        "Position",
+        "Put here",
+        "Example"
+      ],
       "rows": [
-        ["Start", "Purpose, audience, the one or two rules that must hold", "Never publish internal entries"],
-        ["Middle", "Long material and reference, clearly labeled", "Changelog, glossary, style guide"],
-        ["End", "The task, the output format, a short reminder", "Write the notes. Recheck the rule."]
+        [
+          "Start",
+          "Purpose, audience, the one or two rules that must hold",
+          "Never publish internal entries"
+        ],
+        [
+          "Middle",
+          "Long material and reference, clearly labeled",
+          "Changelog, glossary, style guide"
+        ],
+        [
+          "End",
+          "The task, the output format, a short reminder",
+          "Write the notes. Recheck the rule."
+        ]
       ],
       "narration": "As a working guide: open with the purpose, the audience and the one or two rules that must hold. Fill the middle with long material and reference, each block under a clear label or inside tags so the model can find it. Close with the task, the output format and a brief reminder of the critical rule. The middle is for things the model consults. The edges are for things it must obey."
     },

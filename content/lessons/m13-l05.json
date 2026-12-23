@@ -25,9 +25,18 @@
       "heading": "Three stages, three kinds of decision",
       "layout": "flow",
       "nodes": [
-        { "label": "Outline", "sub": "Agree the argument and the order" },
-        { "label": "Draft by section", "sub": "Add your material, one section at a time" },
-        { "label": "Edit pass", "sub": "Read the whole for repeats and flow" }
+        {
+          "label": "Outline",
+          "sub": "Agree the argument and the order"
+        },
+        {
+          "label": "Draft by section",
+          "sub": "Add your material, one section at a time"
+        },
+        {
+          "label": "Edit pass",
+          "sub": "Read the whole for repeats and flow"
+        }
       ],
       "caption": "Each stage is cheap to correct before the next one starts.",
       "narration": "The work splits into three stages. First an outline, where you agree what the piece argues and in what order. Then the draft, one section at a time, with you supplying the material. Then an edit pass over the assembled text. Each stage settles one kind of decision and gives the next a stable base."
@@ -48,8 +57,14 @@
       "type": "chat",
       "heading": "Fix the outline while it is ten lines long",
       "turns": [
-        { "role": "ai", "text": "1. Why we tried it (250)\n2. The first month went badly (300)\n3. Fixing meetings first (450)\n4. What we measured (350)\n5. What clients said (300)\n6. Would we do it again? (350)\nGap: no figures on output before and after." },
-        { "role": "user", "text": "Merge 1 and 2 and open with the bad first month. For section 4 I have numbers: projects delivered went from 31 to 33 across six months. Add a section on what it cost us. Then show the revised outline." }
+        {
+          "role": "ai",
+          "text": "1. Why we tried it (250)\n2. The first month went badly (300)\n3. Fixing meetings first (450)\n4. What we measured (350)\n5. What clients said (300)\n6. Would we do it again? (350)\nGap: no figures on output before and after."
+        },
+        {
+          "role": "user",
+          "text": "Merge 1 and 2 and open with the bad first month. For section 4 I have numbers: projects delivered went from 31 to 33 across six months. Add a section on what it cost us. Then show the revised outline."
+        }
       ],
       "narration": "The outline comes back and you edit it like a table of contents. Here the opening is reordered to start with the failure, a section on cost is added, and a gap is filled with real numbers. That took one message. The same changes to a finished draft would mean rewriting a third of it."
     },
@@ -57,7 +72,7 @@
       "type": "prompt",
       "heading": "Stage two: one section at a time",
       "label": "Prompt",
-      "text": "Draft section 3, Fixing meetings first, about 450 words.\n\nMaterial for this section:\n- We had 14 recurring meetings a week and cut to 5\n- Monday planning went from 90 minutes to 30, with a written agenda\n- Two people hated losing the Friday review, so we kept a 15-minute version\n\nUse only this material and the agreed outline. Where you need a fact I have not given, write [NEED: what is missing] and carry on. End so that it leads into section 4. Do not sum up the article.",
+      "text": "Draft section 2, Fixing meetings first, about 450 words.\n\nMaterial for this section:\n- We had 14 recurring meetings a week and cut to 5\n- Monday planning went from 90 minutes to 30, with a written agenda\n- Two people hated losing the Friday review, so we kept a 15-minute version\n\nUse only this material and the agreed outline. Where you need a fact I have not given, write [NEED: what is missing] and carry on. End so that it leads into section 3. Do not sum up the article.",
       "notes": [
         "Fresh material arrives with each section",
         "A visible marker replaces invented facts",
@@ -69,22 +84,49 @@
       "type": "steps",
       "heading": "Stage three: the edit pass",
       "steps": [
-        { "title": "Assemble", "text": "Put every section into one document and paste the whole piece." },
-        { "title": "Ask for a report first", "text": "Repeated points, weak transitions, promises the body does not keep." },
-        { "title": "Apply the fixes you accept", "text": "Name the points you agree with and have only those applied." },
-        { "title": "Write the intro last", "text": "Draft the opening and the title once the body is settled." }
+        {
+          "title": "Assemble",
+          "text": "Put every section into one document and paste the whole piece."
+        },
+        {
+          "title": "Ask for a report first",
+          "text": "Repeated points, weak transitions, promises the body does not keep."
+        },
+        {
+          "title": "Apply the fixes you accept",
+          "text": "Name the points you agree with and have only those applied."
+        },
+        {
+          "title": "Write the intro last",
+          "text": "Draft the opening and the title once the body is settled."
+        }
       ],
       "narration": "Sections written separately have seams. A point turns up twice, transitions are abrupt, and the introduction promises things the body no longer delivers. So finish with an edit pass. Paste the whole piece and ask for a report on repeats and transitions before any changes are made. Apply the fixes you agree with, and write the introduction last, once you know what the article says."
     },
     {
       "type": "table",
       "heading": "How much process does it need?",
-      "columns": ["Length", "Approach"],
+      "columns": [
+        "Length",
+        "Approach"
+      ],
       "rows": [
-        ["Under 400 words", "One prompt with a good brief"],
-        ["400 to 1,000 words", "Agree the outline, then draft in one go"],
-        ["Over 1,000 words", "Outline, section by section, edit pass"],
-        ["Any length, high stakes", "All three stages"]
+        [
+          "Under 400 words",
+          "One prompt with a good brief"
+        ],
+        [
+          "400 to 1,000 words",
+          "Agree the outline, then draft in one go"
+        ],
+        [
+          "Over 1,000 words",
+          "Outline, section by section, edit pass"
+        ],
+        [
+          "Any length, high stakes",
+          "All three stages"
+        ]
       ],
       "narration": "This takes more effort than one request, so scale it to the job. A short post needs a good brief and nothing more. Mid-length pieces often need only an agreed outline. The full sequence earns its place on long pieces, or whenever the result matters. Treat the thresholds on screen as starting points. Models differ in how well they hold a long draft together."
     },

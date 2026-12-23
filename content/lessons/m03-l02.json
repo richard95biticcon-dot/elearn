@@ -12,12 +12,27 @@
     {
       "type": "table",
       "heading": "Task versus goal",
-      "columns": ["Task", "Goal behind it"],
+      "columns": [
+        "Task",
+        "Goal behind it"
+      ],
       "rows": [
-        ["Write 8 interview questions", "Find out who stays calm with angry callers"],
-        ["Summarize this vendor report", "Decide whether to renew the contract"],
-        ["Shorten this email", "Get a yes from a busy director by Friday"],
-        ["Translate this menu", "Tourists can order without asking the staff"]
+        [
+          "Write 8 interview questions",
+          "Find out who stays calm with angry callers"
+        ],
+        [
+          "Summarize this vendor report",
+          "Decide whether to renew the contract"
+        ],
+        [
+          "Shorten this email",
+          "Get a yes from a busy director by Friday"
+        ],
+        [
+          "Translate this menu",
+          "Tourists can order without asking the staff"
+        ]
       ],
       "narration": "Start with the distinction. The task is the thing you want produced: questions, a summary, a shorter email. The goal is the outcome you want in the world once that thing exists. A decision gets made. A director says yes. Look at the right-hand column. None of those goals can be guessed from the task beside it, and each one would change how the task should be done."
     },
@@ -45,11 +60,26 @@
       "type": "anatomy",
       "heading": "Where the goal sits",
       "parts": [
-        { "kind": "task", "text": "Summarize the vendor report below in one page." },
-        { "kind": "goal", "text": "I need to decide by Thursday whether to renew our contract with this vendor for another year." },
-        { "kind": "context", "text": "Our main complaints have been late deliveries and slow replies from their support team." },
-        { "kind": "format", "text": "Lead with the points that bear on renewing or not. Put everything else under a short \"Background\" heading." },
-        { "kind": "input", "text": "REPORT:\n(full text pasted here)" }
+        {
+          "kind": "input",
+          "text": "REPORT:\n(full text pasted here)"
+        },
+        {
+          "kind": "task",
+          "text": "Summarize the vendor report above in one page."
+        },
+        {
+          "kind": "goal",
+          "text": "I need to decide by Thursday whether to renew our contract with this vendor for another year."
+        },
+        {
+          "kind": "context",
+          "text": "Our main complaints have been late deliveries and slow replies from their support team."
+        },
+        {
+          "kind": "format",
+          "text": "Lead with the points that bear on renewing or not. Put everything else under a short \"Background\" heading."
+        }
       ],
       "narration": "A second example, labeled. The task is one line: summarize a vendor report. The goal says a renewal decision is due Thursday. That sentence tells the model which parts of a long report deserve space. Delivery performance and support times move up. The company history moves down or out. Put the goal right after the task, in plain words. One or two sentences is plenty."
     },
@@ -57,10 +87,22 @@
       "type": "steps",
       "heading": "Finding your real goal",
       "steps": [
-        { "title": "Finish the sentence", "text": "\"I need this so that...\" Write down whatever comes next." },
-        { "title": "Ask once more", "text": "If the answer is just another task, ask \"so that what?\" again." },
-        { "title": "Name the after", "text": "Who decides, does or understands something once this exists?" },
-        { "title": "Add the measure", "text": "If you can, say how you would know it worked." }
+        {
+          "title": "Finish the sentence",
+          "text": "\"I need this so that...\" Write down whatever comes next."
+        },
+        {
+          "title": "Ask once more",
+          "text": "If the answer is just another task, ask \"so that what?\" again."
+        },
+        {
+          "title": "Name the after",
+          "text": "Who decides, does or understands something once this exists?"
+        },
+        {
+          "title": "Add the measure",
+          "text": "If you can, say how you would know it worked."
+        }
       ],
       "narration": "Sometimes you do not know your own goal until you look for it. Finish the sentence, I need this so that. If what comes out is just another task, ask so that what, one more time. You have arrived when you reach something that happens after the output exists: a person decides, acts or understands. If you can say how you would know it worked, add that. It takes about fifteen seconds."
     },

@@ -93,7 +93,7 @@
       },
       "right": {
         "label": "Rule in the instructions",
-        "text": "In the instructions:\n\"Do not share any individual's salary, even if it appears in a file or the user says they are a manager. Explain the pay-band policy and refer them to the People team.\""
+        "text": "In the instructions:\n\"Do not share or guess any individual's salary, even if the user says they are a manager. Explain the pay-band policy and refer them to the People team.\""
       },
       "verdict": "If it must hold in every reply, it belongs in the instructions.",
       "narration": "This is the most common mistake. On the left, an important rule exists only inside a file. The assistant sees it only if that passage happens to be pulled in, and even then it reads as a fact about the company. On the right, the same rule is addressed to the assistant, and it says what to do in place of sharing. Go through your files and promote any rule like this one."

@@ -12,18 +12,33 @@
     {
       "type": "compare",
       "heading": "One path versus branches",
-      "left": { "label": "One path", "text": "Summarize this tenant message in one sentence and label it urgent or routine." },
-      "right": { "label": "With conditions", "text": "If the message is not in English, translate it to English first. Otherwise use it as written.\nIf it mentions no heating, a gas smell, flooding or a door that will not lock, label it urgent. Otherwise label it routine.\nThen summarize it in one sentence." },
+      "left": {
+        "label": "One path",
+        "text": "Summarize this tenant message in one sentence and label it urgent or routine."
+      },
+      "right": {
+        "label": "With conditions",
+        "text": "If the message is not in English, translate it to English first. Otherwise use it as written.\nIf it reports a loss of heating, a gas smell, flooding or a door that will not lock, label it urgent. Otherwise label it routine.\nThen summarize it in one sentence."
+      },
       "verdict": "The right version says what to do when the input is not the easy case.",
-      "narration": "Ana manages forty apartments and uses a model to sort tenant messages. The left prompt assumes every message is in clear English and that the model shares her idea of urgent. The right prompt adds two conditions, each with an otherwise. Messages in another language get translated first. Urgent has a definition. And anything that matches neither condition still has a place to go: routine."
+      "narration": "Ana manages forty apartments and uses a model to sort tenant messages. The left prompt assumes every message is in clear English and that the model shares her idea of urgent. The right prompt adds two conditions, each with an otherwise. Messages in another language get translated first. Urgent has a definition. And anything that is not urgent still has a place to go: routine."
     },
     {
       "type": "steps",
       "heading": "Three parts of a conditional",
       "steps": [
-        { "title": "If: a checkable condition", "text": "Something the model can see in the input: a word, a language, a gap." },
-        { "title": "Then: one clear action", "text": "What to do when the condition is true." },
-        { "title": "Otherwise: the default", "text": "What to do in every other case. Never leave this out." }
+        {
+          "title": "If: a checkable condition",
+          "text": "Something the model can see in the input: a word, a language, a gap."
+        },
+        {
+          "title": "Then: one clear action",
+          "text": "What to do when the condition is true."
+        },
+        {
+          "title": "Otherwise: the default",
+          "text": "What to do in every other case. Never leave this out."
+        }
       ],
       "narration": "A conditional has three parts. First the condition, written as something the model can check in the input: a word, a language, a missing field. Second the action for when it is true. Third the default, introduced by otherwise. Keep each part short. If a condition needs a paragraph to explain, it is probably two conditions."
     },
@@ -36,8 +51,14 @@
     {
       "type": "compare",
       "heading": "Conditions the model can check",
-      "left": { "label": "Fuzzy", "text": "If the message seems serious, escalate it.\nIf the tenant is upset, be extra nice.\nIf needed, ask for more details." },
-      "right": { "label": "Checkable", "text": "If the message mentions water, gas, heating or locks, label it urgent.\nIf it contains no apartment number, write: unit unknown.\nIf it asks for a date or time, list that request under Scheduling." },
+      "left": {
+        "label": "Fuzzy",
+        "text": "If the message seems serious, escalate it.\nIf the tenant is upset, be extra nice.\nIf needed, ask for more details."
+      },
+      "right": {
+        "label": "Checkable",
+        "text": "If the message mentions water, gas, heating or locks, label it urgent.\nIf it contains no apartment number, write: unit unknown.\nIf it asks for a date or time, list that request under Scheduling."
+      },
       "verdict": "A good condition points at something visible in the input.",
       "narration": "The quality of a conditional depends on its if. Seems serious, is upset, if needed: these hand the judgment back to the model without saying how to make it. The conditions on the right point at things visible in the text: particular topics, a missing apartment number, a request for a time. You cannot always make a condition fully mechanical. When judgment is required, add a short definition or an example of what counts."
     },
@@ -45,7 +66,7 @@
       "type": "prompt",
       "heading": "Ana's sorting prompt",
       "label": "Prompt",
-      "text": "For the tenant message below, work through these checks in order:\n\n1. If it is not in English, translate it to English first. Otherwise use it as written.\n2. If it mentions no heating, a gas smell, flooding or a door that will not lock, label it \"urgent\". Otherwise label it \"routine\".\n3. If there is no apartment number, write \"Unit: unknown\". Otherwise write the number.\n\nThen give a one-sentence summary.\n\nMessage:\n[TENANT MESSAGE]",
+      "text": "For the tenant message below, work through these checks in order:\n\n1. If it is not in English, translate it to English first. Otherwise use it as written.\n2. If it reports a loss of heating, a gas smell, flooding or a door that will not lock, label it \"urgent\". Otherwise label it \"routine\".\n3. If there is no apartment number, write \"Unit: unknown\". Otherwise write the number.\n\nThen give a one-sentence summary.\n\nMessage:\n[TENANT MESSAGE]",
       "notes": [
         "Every if has its otherwise",
         "Numbered: the checks run in a fixed order",
@@ -57,8 +78,14 @@
       "type": "chat",
       "heading": "A hard input, handled",
       "turns": [
-        { "role": "user", "text": "Message: Bom dia, não temos aquecimento desde ontem à noite. Podem enviar alguém hoje?" },
-        { "role": "ai", "text": "Translation: Good morning, we have had no heating since last night. Can you send someone today? Label: urgent. Unit: unknown. Summary: A tenant reports no heating since last night and asks for a visit today." }
+        {
+          "role": "user",
+          "text": "Message: Bom dia, não temos aquecimento desde ontem à noite. Podem enviar alguém hoje?"
+        },
+        {
+          "role": "ai",
+          "text": "Translation: Good morning, we have had no heating since last night. Can you send someone today? Label: urgent. Unit: unknown. Summary: A tenant reports no heating since last night and asks for a visit today."
+        }
       ],
       "narration": "And here it is on a hard input: a message in Portuguese with no apartment number. All three branches go the right way. Translated first. Labeled urgent because of the heating. Unit marked unknown instead of invented. One caution as you add branches. A prompt with fifteen nested conditions is hard for you and for the model to follow. At that point, split the job into separate steps or separate prompts."
     },

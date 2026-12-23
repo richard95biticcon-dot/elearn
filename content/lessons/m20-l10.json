@@ -25,8 +25,14 @@
       "type": "chat",
       "heading": "Stage 2: the baseline",
       "turns": [
-        { "role": "user", "text": "Write a social post in a friendly brand voice about this update: Dish soap refills now ship in a letterbox-size pack. Same formula. Price drops from 9 pounds to 7. Out 3 March." },
-        { "role": "ai", "text": "Big news!!! We are THRILLED to announce our revolutionary new refill packs! 100% plastic-free and kinder to the planet. Grab yours today! #EcoFriendly #ZeroWaste #CleanLiving" }
+        {
+          "role": "user",
+          "text": "Write a social post in a friendly brand voice about this update: Dish soap refills now ship in a letterbox-size pack. Same formula. Price drops from 9 pounds to 7. Out 3 March."
+        },
+        {
+          "role": "ai",
+          "text": "Big news!!! We are THRILLED to announce our revolutionary new refill packs! 100% plastic-free and kinder to the planet. Grab yours today! #EcoFriendly #ZeroWaste #CleanLiving"
+        }
       ],
       "narration": "Stage two, the baseline. The voice is the default voice of the internet, as expected. Now look at the facts. The update never said plastic free. It never mentioned the planet. The model added claims that sound right for a refill brand, and one of them could get Sudsmith into trouble. Meanwhile the real news, a lower price and a pack that fits a letterbox, is missing."
     },
@@ -57,20 +63,41 @@
     {
       "type": "table",
       "heading": "Stage 5: edge cases",
-      "columns": ["Situation", "Rule"],
+      "columns": [
+        "Situation",
+        "Rule"
+      ],
       "rows": [
-        ["Update has no price or date", "Leave it out and list it under Missing"],
-        ["A green or health claim is tempting", "Use only claims that appear in the update"],
-        ["Bad news: a delay or a price rise", "Plain and direct. Drop the jokes."],
-        ["Update is one vague line", "Ask for details instead of padding"]
+        [
+          "Update has no price or date",
+          "Leave it out and list it under Missing"
+        ],
+        [
+          "A green or health claim is tempting",
+          "Use only claims that appear in the update"
+        ],
+        [
+          "Bad news: a delay or a price rise",
+          "Plain and direct. Drop the jokes."
+        ],
+        [
+          "Update is one vague line",
+          "Ask for details instead of padding"
+        ]
       ],
       "narration": "Stage five. Four situations, each foreseeable. If the update lacks a price or a date, leave it out and flag it. Green and health claims come only from the update, because those are the claims with consequences. Bad news changes the register: a price rise announced with a joke reads as contempt. And when the update is one vague line, the right output is a question back to Sam, not three posts of padding."
     },
     {
       "type": "compare",
       "heading": "Stage 6: the copycat problem",
-      "left": { "label": "Version 4, two short posts", "text": "We made the pack flatter. It now fits your letterbox. We are fine with this.\n\nWe made the price lower. It is now 7 pounds. We are fine with this." },
-      "right": { "label": "Version 5, two short posts", "text": "Refills now fit through your letterbox. No more cards from the courier. 7 pounds, down from 9.\n\nDish soap refills: flatter pack, same soap, 2 pounds cheaper. Out 3 March." },
+      "left": {
+        "label": "Version 4, two short posts",
+        "text": "We made the pack flatter. It now fits your letterbox. We are fine with this.\n\nWe made the price lower. It is now 7 pounds. We are fine with this."
+      },
+      "right": {
+        "label": "Version 5, two short posts",
+        "text": "Refills now fit through your letterbox. Same formula. 7 pounds, down from 9.\n\nDish soap refills: flatter pack, same soap, 2 pounds cheaper. Out 3 March."
+      },
       "verdict": "Examples are imitated closely. Vary them, and say what to vary.",
       "narration": "Stage six. Sam runs six past updates, including a price rise and a one-line update. Facts pass on all six. The voice sounds right, but most short posts reuse the skeleton of the first example, down to its closing line. Sam adds two more example posts with different shapes, and one instruction to vary sentence structure. Then all six again. The echo is gone and the facts still pass."
     },

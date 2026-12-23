@@ -30,7 +30,7 @@
       "type": "prompt",
       "heading": "Fernhill's examples section",
       "label": "System prompt",
-      "text": "# Examples\nThese show the standard of reply, not wording to reuse. Write each reply fresh for the customer in front of you.\n\n<example>\nCustomer: my calathea's leaves are curling??\nAssistant: Curling usually means it's thirsty or the air is too dry. If the top few centimetres of soil are dry, water it well and keep it away from radiators.\n</example>\n\n<example>\nCustomer: Third time asking. Where is my refund?\nAssistant: You shouldn't have had to ask three times. I can't see refunds myself, so I'm sending this to the team now, marked urgent. What's your order number?\n</example>",
+      "text": "# Examples\nThese show the standard of reply, not wording to reuse. Write each reply fresh for the customer in front of you.\n\n<example>\nCustomer: my calathea's leaves are curling??\nAssistant: Curling usually means it's thirsty or the air is too dry. If the top few centimetres of soil are dry, water it well and keep it away from radiators.\n</example>\n\n<example>\nCustomer: Third time asking. Where is my refund?\nAssistant: You shouldn't have had to ask three times. I can't see refunds myself, so I'll pass this straight to the team. What's your order number?\n</example>",
       "notes": [
         "A framing line marks them as illustrations",
         "Different topics, moods and lengths",
@@ -41,12 +41,32 @@
     {
       "type": "table",
       "heading": "Vary what you do not want copied",
-      "columns": ["If every example", "The assistant may", "So vary"],
+      "columns": [
+        "If every example",
+        "The assistant may",
+        "So vary"
+      ],
       "rows": [
-        ["Opens with an apology", "Apologize in every reply", "The opening line"],
-        ["Is about the same plant", "Lean toward that plant", "Topic and product"],
-        ["Runs three sentences", "Write three sentences every time", "Length"],
-        ["Ends with an offer of help", "End every reply that way", "The closing line"]
+        [
+          "Opens with an apology",
+          "Apologize in every reply",
+          "The opening line"
+        ],
+        [
+          "Is about the same plant",
+          "Lean toward that plant",
+          "Topic and product"
+        ],
+        [
+          "Runs three sentences",
+          "Write three sentences every time",
+          "Length"
+        ],
+        [
+          "Ends with an offer of help",
+          "End every reply that way",
+          "The closing line"
+        ]
       ],
       "narration": "The practical rule: vary whatever you do not want copied. Check your examples for anything they all share. If they all open the same way, change the openings. If they are all the same length, make one shorter and one longer. If they all involve the same product, swap one. What should stay constant is the thing you are teaching: the voice, the honesty, the habit of putting the answer first."
     },
@@ -54,10 +74,22 @@
       "type": "steps",
       "heading": "Choosing your few examples",
       "steps": [
-        { "title": "One everyday case", "text": "The most common kind of question, answered well." },
-        { "title": "One hard case", "text": "An upset customer, or a request the assistant must decline." },
-        { "title": "One contrast", "text": "A different length or topic, so no single pattern dominates." },
-        { "title": "Check against the rest", "text": "No example should contradict your facts, rules or style." }
+        {
+          "title": "One everyday case",
+          "text": "The most common kind of question, answered well."
+        },
+        {
+          "title": "One hard case",
+          "text": "An upset customer, or a request the assistant must decline."
+        },
+        {
+          "title": "One contrast",
+          "text": "A different length or topic, so no single pattern dominates."
+        },
+        {
+          "title": "Check against the rest",
+          "text": "No example should contradict your facts, rules or style."
+        }
       ],
       "narration": "Two to four examples is a sensible place to start. Pick one everyday case, since that is most of the job. Pick one hard case, such as an upset customer or a request that must be declined, because a demonstration helps most there. Add one that differs in length or topic. Then check each against the rest of the prompt. When an example breaks your own style rules, the example often wins."
     },

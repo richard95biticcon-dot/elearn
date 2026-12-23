@@ -14,11 +14,26 @@
       "heading": "What a scenario prompt needs",
       "layout": "hub",
       "nodes": [
-        { "label": "Practice scenario", "sub": "A rehearsal with feedback built in" },
-        { "label": "Scene", "sub": "Who the AI plays, who you are, the situation" },
-        { "label": "Rules", "sub": "Stay in character, one turn at a time, how hard to push" },
-        { "label": "Controls", "sub": "A word to pause for coaching, a word to end" },
-        { "label": "Debrief", "sub": "Feedback tied to what you actually said" }
+        {
+          "label": "Practice scenario",
+          "sub": "A rehearsal with feedback built in"
+        },
+        {
+          "label": "Scene",
+          "sub": "Who the AI plays, who you are, the situation"
+        },
+        {
+          "label": "Rules",
+          "sub": "Stay in character, one turn at a time, how hard to push"
+        },
+        {
+          "label": "Controls",
+          "sub": "A word to pause for coaching, a word to end"
+        },
+        {
+          "label": "Debrief",
+          "sub": "Feedback tied to what you actually said"
+        }
       ],
       "caption": "Scene, rules, controls, debrief.",
       "narration": "Four parts make a simulation work. The scene: who the model plays, who you are, and what the situation is. The rules: how the character behaves and how the exchange runs. The controls: how you step out of the scene and how it ends. And the debrief: what kind of feedback you want afterward. Leave one out and the role-play tends to go soft, run away with itself, or end in vague praise."
@@ -27,11 +42,31 @@
       "type": "anatomy",
       "heading": "The raise rehearsal, labeled",
       "parts": [
-        { "kind": "role", "label": "Scene: the AI", "text": "Play Dana, my manager at a logistics firm. Dana is fair but under pressure to keep costs flat this year." },
-        { "kind": "context", "label": "Scene: me", "text": "I am a senior analyst, three years in the role, about to ask for a 12 percent raise in our one-to-one." },
-        { "kind": "constraints", "label": "Rules", "text": "Stay in character. Speak only as Dana, one reply at a time, then wait for me. Push back as a real manager would: budget, timing, comparisons. Do not give in unless I make a strong case." },
-        { "kind": "steps", "label": "Controls", "text": "If I type PAUSE, step out of character, coach me on my last reply, then resume. If I type END, stop the scene." },
-        { "kind": "format", "label": "Debrief", "text": "After END, give three things I did well and three to improve, each quoting what I said, plus a better version of my weakest reply." }
+        {
+          "kind": "role",
+          "label": "Scene: the AI",
+          "text": "Play Dana, my manager at a logistics firm. Dana is fair but under pressure to keep costs flat this year."
+        },
+        {
+          "kind": "context",
+          "label": "Scene: me",
+          "text": "I am a senior analyst, three years in the role, about to ask for a 12 percent raise in our one-to-one."
+        },
+        {
+          "kind": "constraints",
+          "label": "Rules",
+          "text": "Stay in character. Speak only as Dana, one reply at a time, then wait for me. Push back as a real manager would: budget, timing, comparisons. Do not give in unless I make a strong case."
+        },
+        {
+          "kind": "steps",
+          "label": "Controls",
+          "text": "If I type PAUSE, step out of character, coach me on my last reply, then resume. If I type END, stop the scene."
+        },
+        {
+          "kind": "format",
+          "label": "Debrief",
+          "text": "After END, give three things I did well and three to improve, each quoting what I said, plus a better version of my weakest reply."
+        }
       ],
       "narration": "Here is the full prompt for the raise conversation, in labeled parts. The scene gives Dana a motive, pressure to keep costs flat, which is what makes her pushback believable. The rules say to speak only as Dana, one reply at a time, and to resist unless the case is strong. The controls define two words: one to pause for coaching, one to end. The debrief asks for feedback tied to quotes, so it cannot be generic."
     },
@@ -50,22 +85,54 @@
       "type": "chat",
       "heading": "In the scene, then out of it",
       "turns": [
-        { "role": "user", "text": "Dana, I'd like to talk about my salary. I think I deserve a raise because I've been here three years." },
-        { "role": "ai", "text": "I appreciate you raising it. Three years is solid, but tenure alone isn't something I can take to finance, and budgets are tight. What has changed in your role?" },
-        { "role": "user", "text": "PAUSE" },
-        { "role": "ai", "text": "Coach: you led with tenure, your weakest point. Lead with impact, such as the routing project and what it saved. Try that opening again. Back in character now." }
+        {
+          "role": "user",
+          "text": "Dana, I'd like to talk about my salary. I think I deserve a raise because I've been here three years."
+        },
+        {
+          "role": "ai",
+          "text": "I appreciate you raising it. Three years is solid, but tenure alone isn't something I can take to finance, and budgets are tight. What has changed in your role?"
+        },
+        {
+          "role": "user",
+          "text": "PAUSE"
+        },
+        {
+          "role": "ai",
+          "text": "Coach: you led with tenure, your weakest point. Lead with impact, such as a project you delivered and what it saved. Try that opening again. Back in character now."
+        }
       ],
       "narration": "Here it is in motion. The first attempt leads with time served, and Dana does what a real manager would: she declines that argument and asks what has changed. Then comes the pause word. The model steps out, names the weak point, suggests leading with impact, and goes back into character. That switch between playing and coaching is what turns a role-play into practice."
     },
     {
       "type": "table",
       "heading": "Same format, other scenes",
-      "columns": ["Scenario", "AI plays", "Useful rule"],
+      "columns": [
+        "Scenario",
+        "AI plays",
+        "Useful rule"
+      ],
       "rows": [
-        ["Job interview", "Hiring manager for the role", "Ask one question, then one follow-up on my answer"],
-        ["Difficult customer", "Customer with a specific complaint", "Stay upset until I acknowledge the problem"],
-        ["Negotiation", "The other party, with a hidden limit", "Do not reveal the limit unless I earn it"],
-        ["Language practice", "A shopkeeper in the target language", "Correct my mistakes only when I say PAUSE"]
+        [
+          "Job interview",
+          "Hiring manager for the role",
+          "Ask one question, then one follow-up on my answer"
+        ],
+        [
+          "Difficult customer",
+          "Customer with a specific complaint",
+          "Stay upset until I acknowledge the problem"
+        ],
+        [
+          "Negotiation",
+          "The other party, with a hidden limit",
+          "Do not reveal the limit unless I earn it"
+        ],
+        [
+          "Language practice",
+          "A shopkeeper in the target language",
+          "Correct my mistakes only when I say PAUSE"
+        ]
       ],
       "narration": "The same four parts carry over to other rehearsals. An interviewer who asks one question and then digs into your answer. A customer who stays upset until you acknowledge the problem. A supplier with a price limit they will not reveal easily. A shopkeeper who speaks only the language you are learning. In each case, the rule that defines how the character resists is what makes the practice worth your time."
     },

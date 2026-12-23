@@ -14,10 +14,22 @@
       "heading": "Three dials for any audience",
       "layout": "hub",
       "nodes": [
-        { "label": "The reader", "sub": "Who they are and what they need this for" },
-        { "label": "Jargon", "sub": "Avoid it, define it, or use it freely" },
-        { "label": "Assumed knowledge", "sub": "What you can skip because they know it" },
-        { "label": "Depth", "sub": "How far into the mechanism to go" }
+        {
+          "label": "The reader",
+          "sub": "Who they are and what they need this for"
+        },
+        {
+          "label": "Jargon",
+          "sub": "Avoid it, define it, or use it freely"
+        },
+        {
+          "label": "Assumed knowledge",
+          "sub": "What you can skip because they know it"
+        },
+        {
+          "label": "Depth",
+          "sub": "How far into the mechanism to go"
+        }
       ],
       "caption": "Reading level is three settings, not one.",
       "narration": "Reading level sounds like one setting. It is really three. Jargon: do you avoid technical terms, define them as you go, or use them freely? Assumed knowledge: what can you skip because this reader already knows it? And depth: how far into the how and why you go. A specialist wants all three turned up. A newcomer wants the reverse. An executive is the interesting case: plenty of background, yet little depth, because they need the decision and not the mechanism."
@@ -25,19 +37,45 @@
     {
       "type": "table",
       "heading": "One topic, three readers",
-      "columns": ["Reader", "Jargon", "Assume", "Depth"],
+      "columns": [
+        "Reader",
+        "Jargon",
+        "Assume",
+        "Depth"
+      ],
       "rows": [
-        ["Ten-year-old", "None. Everyday comparisons", "Knows what a fridge does", "One idea: it moves heat"],
-        ["Facilities director", "Business terms only", "Knows the buildings and budget", "Cost, risk, the decision"],
-        ["Heating engineer", "Full technical terms", "Knows the refrigeration cycle", "Sizing, defrost, edge cases"]
+        [
+          "Ten-year-old",
+          "None. Everyday comparisons",
+          "Knows what a fridge does",
+          "One idea: it moves heat"
+        ],
+        [
+          "Facilities director",
+          "Business terms only",
+          "Knows the buildings and budget",
+          "Cost, risk, the decision"
+        ],
+        [
+          "Heating engineer",
+          "Full technical terms",
+          "Knows the refrigeration cycle",
+          "Sizing, defrost, edge cases"
+        ]
       ],
       "narration": "Here are the settings for three readers. For a ten year old: no jargon, almost nothing assumed, and one idea, that a heat pump moves heat instead of making it. For a facilities director: business language, the buildings and budget taken as known, and depth only where it touches cost, risk and the decision. For a heating engineer: full vocabulary, the basic cycle assumed, and depth in the awkward details."
     },
     {
       "type": "compare",
       "heading": "A level word versus a described reader",
-      "left": { "label": "Level word", "text": "Explain how a heat pump works in simple terms." },
-      "right": { "label": "Described reader", "text": "Explain how a heat pump works to a ten-year-old who knows what a fridge does. No technical terms. Use one everyday comparison and stick with it. Stop once she understands that it moves heat from outside to inside instead of making heat. Four or five sentences." },
+      "left": {
+        "label": "Level word",
+        "text": "Explain how a heat pump works in simple terms."
+      },
+      "right": {
+        "label": "Described reader",
+        "text": "Explain how a heat pump works to a ten-year-old who knows what a fridge does. No technical terms. Use one everyday comparison and stick with it. Stop once she understands that it moves heat from outside to inside instead of making heat. Four or five sentences."
+      },
       "verdict": "Simple for whom? Describe the reader and say where to stop.",
       "narration": "A level word such as simple or advanced is relative: simple for a physics graduate is not simple for a child. The prompt on the right describes the reader, says what she already knows, sets the jargon rule and says where to stop. That stopping point matters, because models tend to keep going and tack the technical version on the end. An age works as shorthand, as long as you add what the reader already knows."
     },
@@ -57,12 +95,24 @@
       "type": "chat",
       "heading": "Tuning after the first draft",
       "turns": [
-        { "role": "user", "text": "She will not know what COP means, and paragraph two is more detail than she needs." },
-        { "role": "ai", "text": "Done. COP now reads \"heat delivered per unit of electricity used\", and paragraph two is one line on running cost." },
-        { "role": "user", "text": "Now a version for the installing engineer. Assume the refrigeration cycle, keep the abbreviations, add the sizing and defrost details from the note." },
-        { "role": "ai", "text": "Engineer version: basics removed, abbreviations kept, and two sections added on sizing and on defrost behavior at low outdoor temperatures." }
+        {
+          "role": "user",
+          "text": "She will not know what COP means, and paragraph two is more detail than she needs."
+        },
+        {
+          "role": "ai",
+          "text": "Done. COP now reads \"heat delivered per unit of electricity used\", and paragraph two is one line on running cost."
+        },
+        {
+          "role": "user",
+          "text": "Now a version for the installing engineer. Assume the refrigeration cycle, keep the abbreviations, add the sizing and defrost details from the note."
+        },
+        {
+          "role": "ai",
+          "text": "Engineer version: basics removed, abbreviations kept, and two sections added on sizing and on defrost behavior at low outdoor temperatures."
+        }
       ],
-      "narration": "After the first draft, the three dials tell you what to say. The first follow-up moves jargon and depth: one term she will not know, one paragraph deeper than she needs. The second switches reader entirely, raising assumed knowledge and adding depth. Because the dials have names, your feedback can be precise. Too technical is vague. She does not know this term is something a model can act on."
+      "narration": "After the first draft, the three dials tell you what to say. The first follow-up moves jargon and depth: one term she will not know, one paragraph deeper than she needs. The second switches reader entirely, raising assumed knowledge and adding depth. Because the dials have names, your feedback can be precise. Saying it is too technical is vague. Saying she does not know this term gives the model something to act on."
     },
     {
       "type": "bullets",

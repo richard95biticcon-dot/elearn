@@ -29,13 +29,31 @@
     {
       "type": "table",
       "heading": "Five symptoms of context rot",
-      "columns": ["Symptom", "What you see"],
+      "columns": [
+        "Symptom",
+        "What you see"
+      ],
       "rows": [
-        ["Forgotten details", "An early name, number or constraint goes missing"],
-        ["Stale instructions", "A rule you replaced comes back into force"],
-        ["Version mix-ups", "It edits or quotes a draft you discarded"],
-        ["Repetition", "Same phrases, or ideas you already turned down"],
-        ["Contradictions", "New output conflicts with what it said before"]
+        [
+          "Forgotten details",
+          "An early name, number or constraint goes missing"
+        ],
+        [
+          "Stale instructions",
+          "A rule you replaced comes back into force"
+        ],
+        [
+          "Version mix-ups",
+          "It edits or quotes a draft you discarded"
+        ],
+        [
+          "Repetition",
+          "Same phrases, or ideas you already turned down"
+        ],
+        [
+          "Contradictions",
+          "New output conflicts with what it said before"
+        ]
       ],
       "narration": "These are the symptoms. A name, number or constraint from early in the chat goes missing. A rule you replaced comes back into force. The model edits or quotes a draft you threw away. It repeats itself, or offers an idea you already turned down. Or it contradicts something it said earlier. One of these in a short chat is a slip. Several in a long chat is rot."
     },
@@ -43,11 +61,26 @@
       "type": "chat",
       "heading": "A correction that will not last",
       "turns": [
-        { "role": "user", "text": "Continue chapter six. Ines confronts the harbor master." },
-        { "role": "ai", "text": "Mara steps onto the dock and studies the harbor master. She says nothing, and waits." },
-        { "role": "user", "text": "Her name is Ines now. And past tense, as we agreed." },
-        { "role": "ai", "text": "Apologies. Ines stepped onto the dock and studied the harbor master. She said nothing, and waited." },
-        { "role": "user", "text": "Good. Next scene: the night ferry." }
+        {
+          "role": "user",
+          "text": "Continue chapter six. Ines confronts the harbor master."
+        },
+        {
+          "role": "ai",
+          "text": "Mara steps onto the dock and studies the harbor master. She says nothing, and waits."
+        },
+        {
+          "role": "user",
+          "text": "Her name is Ines now. And past tense, as we agreed."
+        },
+        {
+          "role": "ai",
+          "text": "Apologies. Ines stepped onto the dock and studied the harbor master. She said nothing, and waited."
+        },
+        {
+          "role": "user",
+          "text": "Good. Next scene: the night ferry."
+        }
       ],
       "narration": "Here it is happening. The author asks for the next scene, and the old name and the old tense come back. She corrects it, and the fix works. But look at what the exchange left behind. The faulty passage is still in the history, one more example of the old name and the old tense. Nothing was removed. A few scenes later, Mara may well return. Correcting inside a cluttered context treats the symptom and leaves the cause in place."
     },
@@ -55,9 +88,18 @@
       "type": "steps",
       "heading": "Correct, restate, reset",
       "steps": [
-        { "title": "Correct once", "text": "One slip in a short chat needs one clear correction." },
-        { "title": "Restate the current state", "text": "Same slip again? Post one message with the rules and facts that apply now." },
-        { "title": "Reset", "text": "Several symptoms, a long history or a new task? Start fresh with only what is current." }
+        {
+          "title": "Correct once",
+          "text": "One slip in a short chat needs one clear correction."
+        },
+        {
+          "title": "Restate the current state",
+          "text": "Same slip again? Post one message with the rules and facts that apply now."
+        },
+        {
+          "title": "Reset",
+          "text": "Several symptoms, a long history or a new task? Start fresh with only what is current."
+        }
       ],
       "narration": "So escalate in stages. One slip in a short chat deserves one clear correction. If the same slip returns, stop correcting piecemeal and restate the current state in a single message. If several symptoms show up in a long history, or the task has changed, start a fresh chat and bring only what is current. That can feel like throwing work away, but the decisions can travel with you. A later lesson covers that handoff."
     },
@@ -65,7 +107,7 @@
       "type": "prompt",
       "heading": "The restate message",
       "label": "Prompt",
-      "text": "Current state of the novel. This replaces anything earlier in our chat.\n\nCharacters: Ines Calder, detective. Tobias Wren, harbor master. The detective is always Ines; the name Mara is retired.\nStyle: past tense, third person, close on Ines.\nStory so far: the ledger was found in chapter four. The ferry fire has not happened yet.\nIgnore: every draft of chapter six before this message.\n\nConfirm in one line, then continue chapter six.",
+      "text": "Current state of the novel. This replaces anything earlier in our chat.\n\nCharacters: Ines Calder, detective. Tobias Wren, harbor master. The detective is always Ines; the name Mara is retired.\nStyle: past tense, third person, close on Ines.\nStory so far: the ledger was found in chapter four. The ferry fire has not happened yet.\nIgnore: every draft of chapter six before this message.\n\nConfirm in one line, then write chapter six afresh.",
       "notes": [
         "States what is current, in one place",
         "Names the old material to ignore",

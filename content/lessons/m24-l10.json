@@ -14,15 +14,33 @@
       "heading": "The loop",
       "layout": "cycle",
       "nodes": [
-        { "label": "Criteria", "sub": "What good means" },
-        { "label": "Test set", "sub": "Twenty cases to start" },
-        { "label": "Baseline", "sub": "Score the current prompt" },
-        { "label": "Change", "sub": "One thing" },
-        { "label": "Measure", "sub": "Full set, same grading" },
-        { "label": "Keep or revert", "sub": "Then the next change" }
+        {
+          "label": "Criteria",
+          "sub": "What good means"
+        },
+        {
+          "label": "Test set",
+          "sub": "Twenty cases to start"
+        },
+        {
+          "label": "Baseline",
+          "sub": "Score the current prompt"
+        },
+        {
+          "label": "Change",
+          "sub": "One thing"
+        },
+        {
+          "label": "Measure",
+          "sub": "Full set, same grading"
+        },
+        {
+          "label": "Keep or revert",
+          "sub": "Then the next change"
+        }
       ],
       "caption": "Criteria, test set and baseline are set up once. The last three steps repeat.",
-      "narration": "Here is the whole loop. Two steps happen once at the start: write the criteria and build the test set. Then score the prompt you have now, which gives you a baseline. After that the loop turns. Make one change. Run the full set with the same grading. If the score rose and nothing important broke, keep the change. If not, revert it. Each lesson in this module was one of these boxes."
+      "narration": "Here is the whole loop. Two steps happen once at the start: write the criteria and build the test set. Then score the prompt you have now, which gives you a baseline. After that the loop turns. Make one change. Run the full set with the same grading. If the score rose and nothing important broke, keep the change. If not, revert it. Each lesson in this module fits somewhere in this loop."
     },
     {
       "type": "prompt",
@@ -39,13 +57,43 @@
     {
       "type": "table",
       "heading": "The change log",
-      "columns": ["Version", "One change", "Result", "Decision"],
+      "columns": [
+        "Version",
+        "One change",
+        "Result",
+        "Decision"
+      ],
       "rows": [
-        ["v1", "None: the baseline", "11 of 20", "Starting point"],
-        ["v2", "Added one filled-in example record", "15 of 20", "Keep"],
-        ["v3", "Asked for more concise output", "14 of 20, 3 newly broken", "Revert"],
-        ["v4", "Missing detail: write Unknown", "18 of 20", "Keep"],
-        ["v5", "Length rule applies to the summary only", "19 of 20", "Keep and ship"]
+        [
+          "v1",
+          "None: the baseline",
+          "11 of 20",
+          "Starting point"
+        ],
+        [
+          "v2",
+          "Added one filled-in example record",
+          "15 of 20",
+          "Keep"
+        ],
+        [
+          "v3",
+          "Asked for more concise output",
+          "14 of 20, 3 newly broken",
+          "Revert"
+        ],
+        [
+          "v4",
+          "Missing detail: write Unknown",
+          "18 of 20",
+          "Keep"
+        ],
+        [
+          "v5",
+          "Length rule applies to the summary only",
+          "19 of 20",
+          "Re-run holds: keep and ship"
+        ]
       ],
       "narration": "And here is the loop running. Version two adds one example record and the score jumps to fifteen. Keep. Version three asks for more concise output. The score dips, and three records that used to pass now drop the next step. Revert. Version four tells the model what to write when information is missing: eighteen. Version five narrows the length rule: nineteen. Each decision was made on evidence, and even the reverted idea taught him something."
     },

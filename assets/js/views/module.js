@@ -2,7 +2,7 @@
 
 import * as data from '../data.js';
 import * as store from '../store.js';
-import { h, icon, fmtDuration, progressBar } from '../ui.js';
+import { h, icon, fmtDuration, progressBar, copyText } from '../ui.js';
 
 export function render(root, id, app) {
   const m = data.moduleMeta(id);
@@ -42,6 +42,15 @@ export function render(root, id, app) {
         h('span', { class: 'muted num' }, `${ids.length} lessons · ${fmtDuration(secs)} · ${done} complete`)),
       h('div', { style: { maxWidth: '420px', marginTop: '6px' } }, progressBar(done / Math.max(1, ids.length), 'Module progress'))),
     h('div', { class: 'lessonlist' }, rows),
+    h('details', { class: 'card sheet-notes' },
+      h('summary', null, h('strong', null, 'Module cheat sheet'), h('span', { class: 'muted' }, ` Every key takeaway from these ${ids.length} lessons on one page`)),
+      h('div', { class: 'row', style: { margin: '4px 0 14px' } },
+        h('button', { class: 'btn small', type: 'button', onclick: () => copyText(
+          `${m.title}: cheat sheet\n\n${m.lessons.filter((l) => l.ready).map((l) => `${l.n}. ${l.title}\n${(l.take || []).map((t) => `   - ${t}`).join('\n')}`).join('\n\n')}`,
+          'Cheat sheet copied') }, icon('copy', 16), 'Copy as text')),
+      m.lessons.filter((l) => l.ready).map((l) => h('div', { class: 'sheet-block' },
+        h('h3', null, h('a', { href: `#lesson-${l.id}` }, `${l.n}. ${l.title}`)),
+        h('ul', null, (l.take || []).map((t) => h('li', null, t)))))),
     h('div', { class: 'prevnext', style: { margin: '22px 0 40px' } },
       prevMod ? h('a', { class: 'card', href: `#module-${prevMod.id}` }, h('small', null, '← Previous module'), h('strong', null, prevMod.title)) : h('span'),
       nextMod ? h('a', { class: 'card', href: `#module-${nextMod.id}` }, h('small', null, 'Next module →'), h('strong', null, nextMod.title)) : h('span'))));

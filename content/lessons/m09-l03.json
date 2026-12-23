@@ -24,7 +24,7 @@
       },
       "right": {
         "label": "Varied on purpose",
-        "text": "Saturday long run: 8 am at the boathouse. 10 miles, easy pace, coffee after.\n\nNo track this Tuesday. The field is closed for resurfacing. Back next week at 7 pm.\n\nNew here? Thursday's beginner loop is 3 miles and nobody gets left behind. 6:30 pm, main gate."
+        "text": "Saturday long run: 8 am at the boathouse. 10 miles, easy pace, coffee after.\n\nNo track this Tuesday. The field is closed for resurfacing. Back next week at 7 pm.\n\nNew here? Thursday, 6:30 pm at the main gate: a 3-mile beginner loop, and nobody gets left behind."
       },
       "verdict": "Same voice, same facts-first habit. Different event, opening and length.",
       "narration": "Compare two sets of examples. On the left, they differ only in the mileage, so the model learns a form with one blank to fill. On the right, the event changes, the opening changes, the length changes, and one example is a cancellation. What stays the same is the voice and the habit of giving day, time and place early. Now the model can separate the club's style from any single announcement."
@@ -32,12 +32,27 @@
     {
       "type": "table",
       "heading": "Vary this, hold that",
-      "columns": ["Vary across examples", "Keep identical"],
+      "columns": [
+        "Vary across examples",
+        "Keep identical"
+      ],
       "rows": [
-        ["Topic and subject matter", "Layout and labels"],
-        ["Opening words and sentence shape", "Voice and reading level"],
-        ["Length, within your real range", "Rules every output must obey"],
-        ["Easy cases and awkward ones", "Level of detail"]
+        [
+          "Topic and subject matter",
+          "Layout and labels"
+        ],
+        [
+          "Opening words and sentence shape",
+          "Voice and reading level"
+        ],
+        [
+          "Length, within your real range",
+          "Rules every output must obey"
+        ],
+        [
+          "Easy cases and awkward ones",
+          "Level of detail"
+        ]
       ],
       "narration": "So before choosing examples, sort the features of your output into two piles. The first pile is what should differ from one output to the next: topic, opening, length within a sensible range, and how easy or awkward the case is. Make your examples differ on each of those. The second pile is what must never change: layout, voice, the rules. Make your examples identical there."
     },
@@ -45,10 +60,22 @@
       "type": "steps",
       "heading": "A one-minute copycat check",
       "steps": [
-        { "title": "Line up the openings", "text": "Read only the first five words of each example. Do they match?" },
-        { "title": "Compare the lengths", "text": "If all examples are nearly the same length, outputs will be too." },
-        { "title": "List the topics", "text": "One topic across every example will leak into new outputs." },
-        { "title": "Swap one out", "text": "Replace the most similar example with a different kind of case." }
+        {
+          "title": "Line up the openings",
+          "text": "Read only the first five words of each example. Do they match?"
+        },
+        {
+          "title": "Compare the lengths",
+          "text": "If all examples are nearly the same length, outputs will be too."
+        },
+        {
+          "title": "List the topics",
+          "text": "One topic across every example will leak into new outputs."
+        },
+        {
+          "title": "Swap one out",
+          "text": "Replace the most similar example with a different kind of case."
+        }
       ],
       "narration": "Here is a check that takes a minute. Read only the first few words of each example and see whether they match. Compare the lengths. List the topics. Wherever the examples line up and you did not mean them to, you have found a copycat risk. The fix is rarely more examples. Swap the most similar one for a different kind of case, so the set covers more ground at the same size."
     },
@@ -56,7 +83,7 @@
       "type": "prompt",
       "heading": "Say what is fixed and what is free",
       "label": "Prompt",
-      "text": "Write this week's announcement for the event below.\n\n<examples>\nSaturday long run: 8 am at the boathouse. 10 miles, easy pace, coffee after.\n\nNo track this Tuesday. The field is closed for resurfacing. Back next week at 7 pm.\n\nNew here? Thursday's beginner loop is 3 miles and nobody gets left behind. 6:30 pm, main gate.\n</examples>\n\nKeep from the examples: plain friendly voice, with day, time and place early.\nVary to suit the event: the opening, the length and the angle.\n\nEvent: Tuesday track session, 7 pm, six 400 m repeats, all paces welcome.",
+      "text": "Write this week's announcement for the event below.\n\n<examples>\nSaturday long run: 8 am at the boathouse. 10 miles, easy pace, coffee after.\n\nNo track this Tuesday. The field is closed for resurfacing. Back next week at 7 pm.\n\nNew here? Thursday, 6:30 pm at the main gate: a 3-mile beginner loop, and nobody gets left behind.\n</examples>\n\nKeep from the examples: plain friendly voice, with day, time and place early.\nVary to suit the event: the opening, the length and the angle.\n\nEvent: Tuesday track session, 7 pm, six 400 m repeats, all paces welcome.",
       "notes": [
         "Varied examples do most of the work",
         "Two lines name what to keep and what to vary"

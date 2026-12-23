@@ -12,17 +12,33 @@
     {
       "type": "bigidea",
       "text": "Clarity. Context. Examples. Structure. Iteration. Verification.",
-      "sub": "For a capable reader that knows only the page and can be fluently wrong.",
+      "sub": "For a capable reader that knows your situation only from the page and can be fluently wrong.",
       "narration": "These six outlast the tools because they come from the situation, and the situation is stable. You are writing for a reader that is highly capable, knows only its training and what is on the page, and can be confidently wrong. Clarity and context put the right things on the page. Examples and structure make the page easy to follow. Iteration and verification exist because a fluent answer is not always a right one."
     },
     {
       "type": "anatomy",
       "heading": "Four principles in one ordinary prompt",
       "parts": [
-        { "kind": "task", "label": "Clarity", "text": "Run a practice interview for the role below. Ask one question at a time, 6 in total, and wait for my answer before the next." },
-        { "kind": "context", "label": "Context", "text": "Role: operations coordinator at a regional food bank. I have 4 years in retail scheduling and no nonprofit experience. I tend to ramble under pressure." },
-        { "kind": "examples", "label": "Example", "text": "Give feedback in this shape: \"Strong: you gave a number. Fix: the story took too long to reach the point. Try: lead with the result.\"" },
-        { "kind": "format", "label": "Structure", "text": "After each answer: feedback in that three-part shape, 60 words at most. After question 6: my two biggest patterns and one drill to practice." }
+        {
+          "kind": "task",
+          "label": "Clarity",
+          "text": "Run a practice interview for the role below. Ask one question at a time, 6 in total, and wait for my answer before the next."
+        },
+        {
+          "kind": "context",
+          "label": "Context",
+          "text": "Role: operations coordinator at a regional food bank. I have 4 years in retail scheduling and no nonprofit experience. I tend to ramble under pressure."
+        },
+        {
+          "kind": "examples",
+          "label": "Example",
+          "text": "Give feedback in this shape: \"Strong: you gave a number. Fix: the story took too long to reach the point. Try: lead with the result.\""
+        },
+        {
+          "kind": "format",
+          "label": "Structure",
+          "text": "After each answer: feedback in that three-part shape, 60 words at most. After question 6: my two biggest patterns and one drill to practice."
+        }
       ],
       "narration": "Here is one ordinary prompt with four of the principles labeled. Someone is preparing for a job interview. Clarity comes first: one question at a time, six in total. Context is what the model could never guess: the role, the background, the habit of rambling. The example shows the exact shape of feedback wanted. Structure sets what happens after each answer and at the end. None of it is advanced, and all of it is deliberate."
     },
@@ -30,10 +46,22 @@
       "type": "chat",
       "heading": "Iteration and verification, same chat",
       "turns": [
-        { "role": "user", "text": "Your feedback is too gentle. Be as direct as a hiring manager on their sixth interview of the day." },
-        { "role": "ai", "text": "Understood. Question 4. Strong: a clear result. Fix: you described what the team did and never what you did. Try: start two sentences with \"I\"." },
-        { "role": "user", "text": "Earlier you said this food bank always asks about forklift certification. What is that based on?" },
-        { "role": "ai", "text": "Nothing you gave me. I cannot point to a source, so treat it as unverified. Check the job advert or ask the recruiter." }
+        {
+          "role": "user",
+          "text": "Your feedback is too gentle. Be as direct as a hiring manager on their sixth interview of the day."
+        },
+        {
+          "role": "ai",
+          "text": "Understood. Question 4. Strong: a clear result. Fix: you described what the team did and never what you did. Try: start two sentences with \"I\"."
+        },
+        {
+          "role": "user",
+          "text": "Earlier you said this food bank always asks about forklift certification. What is that based on?"
+        },
+        {
+          "role": "ai",
+          "text": "Nothing you gave me. I cannot point to a source, so treat it as unverified. Check the job advert or ask the recruiter."
+        }
       ],
       "narration": "The other two principles happen after you press send. In the first exchange the feedback is too soft, so the user says so, and the next round improves. That is iteration: your reaction is information the model needs. Then the user questions a confident statement about this employer, and it turns out to rest on nothing. That is verification. The more a claim matters, the less you take it on trust."
     },
@@ -42,12 +70,30 @@
       "heading": "Every advanced module is one of the six",
       "layout": "flow",
       "nodes": [
-        { "label": "Clarity", "sub": "Priority stacks, output contracts" },
-        { "label": "Context", "sub": "Context engineering, retrieval, memory" },
-        { "label": "Examples", "sub": "Few-shot sets, style cards" },
-        { "label": "Structure", "sub": "System prompts, chains, agents" },
-        { "label": "Iteration", "sub": "Debugging, versioning, buildouts" },
-        { "label": "Verification", "sub": "Evals, grounding, human checkpoints" }
+        {
+          "label": "Clarity",
+          "sub": "Priority stacks, output contracts"
+        },
+        {
+          "label": "Context",
+          "sub": "Context engineering, retrieval, memory"
+        },
+        {
+          "label": "Examples",
+          "sub": "Few-shot sets, style cards"
+        },
+        {
+          "label": "Structure",
+          "sub": "System prompts, chains, agents"
+        },
+        {
+          "label": "Iteration",
+          "sub": "Debugging, versioning, buildouts"
+        },
+        {
+          "label": "Verification",
+          "sub": "Evals, grounding, human checkpoints"
+        }
       ],
       "caption": "The first four shape what you send. The last two govern what you do with the reply.",
       "narration": "Every advanced module was one of the six, scaled up. Priority stacks and output contracts are clarity for hard cases. Context engineering and retrieval are context at scale. Few-shot sets and style cards are examples chosen with care. System prompts, chains and agents are structure across many steps. Debugging and buildouts are iteration with a record. Evals and human checkpoints are verification made systematic."
@@ -70,11 +116,26 @@
       "type": "steps",
       "heading": "What to practice next",
       "steps": [
-        { "title": "Finish the capstones", "text": "An assistant, a workflow and an eval suite that you built yourself." },
-        { "title": "Keep a failure log", "text": "Weekly: one prompt that failed, your diagnosis and the fix." },
-        { "title": "Grow your library slowly", "text": "Add only tested prompts. Document the ones other people use." },
-        { "title": "Teach one person", "text": "Make over one real prompt with them this month." },
-        { "title": "Re-test when things change", "text": "New model, tool or task: run your evals before you trust it." }
+        {
+          "title": "Finish the capstones",
+          "text": "An assistant, a workflow and an eval suite that you built yourself."
+        },
+        {
+          "title": "Keep a failure log",
+          "text": "Weekly: one prompt that failed, your diagnosis and the fix."
+        },
+        {
+          "title": "Grow your library slowly",
+          "text": "Add only tested prompts. Document the ones other people use."
+        },
+        {
+          "title": "Teach one person",
+          "text": "Make over one real prompt with them this month."
+        },
+        {
+          "title": "Re-test when things change",
+          "text": "New model, tool or task: run your evals before you trust it."
+        }
       ],
       "narration": "Now, what to practice. Finish the three capstones if you have not, since they are the closest thing here to real work. Once a week, write down one prompt that failed, your diagnosis and the fix. Let your library grow slowly, with tested prompts only. Teach one person. And when a model or tool changes, run your evals before you trust it."
     },
@@ -92,7 +153,7 @@
   ],
   "takeaways": [
     "Six principles carry the whole course: clarity, context, examples, structure, iteration and verification.",
-    "They last because they follow from the situation: a capable reader that knows only the page and can be wrong.",
+    "They last because they follow from the situation: a capable reader that knows your situation only from the page, and can be wrong.",
     "Advanced techniques are the same six principles applied at scale.",
     "Judge new advice by asking which principle it serves, then test it on your own task."
   ],

@@ -12,8 +12,14 @@
     {
       "type": "compare",
       "heading": "Summary versus synthesis",
-      "left": { "label": "Per-source summary", "text": "Traffic study: predicts minor delays at peak hours.\n\nBusiness letter: warns of lost parking and lower sales.\n\nCycling survey: riders feel unsafe on Harlow Street.\n\nNews article: reports a divided public meeting." },
-      "right": { "label": "Synthesis", "text": "Agree: 22 parking spaces would be removed (A, B, D).\n\nDisagree: effect on shop sales. B predicts a drop (B). A found no data either way (A).\n\nGap: no source counted how many people cycle on Harlow Street today." },
+      "left": {
+        "label": "Per-source summary",
+        "text": "Traffic study: predicts minor delays at peak hours.\n\nBusiness letter: warns of lost parking and lower sales.\n\nCycling survey: riders feel unsafe on Harlow Street.\n\nNews article: reports a divided public meeting."
+      },
+      "right": {
+        "label": "Synthesis",
+        "text": "Agree: 22 parking spaces would be removed (A, B, D).\n\nUnsettled: effect on shop sales. B predicts a drop (B). A found no data either way (A).\n\nGap: no source counted how many people cycle on Harlow Street today."
+      },
       "verdict": "Organize by question, not by document.",
       "narration": "Compare the two shapes. On the left, the output is organized by document. Each source is described alone, and they never meet. On the right, it is organized by question. What do they all accept? Where do they clash, and who says what? What has nobody measured? The letters in parentheses tie each statement to a source. That is synthesis: the sources are made to answer each other."
     },
@@ -31,10 +37,22 @@
       "type": "steps",
       "heading": "Set up the synthesis",
       "steps": [
-        { "title": "Label each source", "text": "Give every document an ID and wrap it in its own tags." },
-        { "title": "State your question", "text": "Say what you are trying to decide or understand." },
-        { "title": "Ask for three lists", "text": "Where they agree, where they disagree, what none of them covers." },
-        { "title": "Tie claims to IDs", "text": "Every statement carries the ID of the source it came from." }
+        {
+          "title": "Label each source",
+          "text": "Give every document an ID and wrap it in its own tags."
+        },
+        {
+          "title": "State your question",
+          "text": "Say what you are trying to decide or understand."
+        },
+        {
+          "title": "Ask for three lists",
+          "text": "Where they agree, where they disagree, what none of them covers."
+        },
+        {
+          "title": "Tie claims to IDs",
+          "text": "Every statement carries the ID of the source it came from."
+        }
       ],
       "narration": "The setup has four moves. Give every document a short label and fence it off, so the model can tell where one ends and the next begins. Put the documents first and your request after them. State the question you are trying to answer, because agreement on irrelevant points is noise. Then ask for agreements, disagreements and gaps, with a source label on every statement."
     },
@@ -53,14 +71,34 @@
     {
       "type": "table",
       "heading": "What comes back",
-      "columns": ["Point", "Who says what", "Status"],
-      "rows": [
-        ["Parking spaces removed", "22, according to A, B and D", "Agreed"],
-        ["Effect on shop sales", "B: sales will fall. A: no data.", "Disputed"],
-        ["Cyclist safety", "C: riders feel unsafe. A: 3 crashes in 5 years.", "Different measures"],
-        ["Current cyclist numbers", "No source", "Gap"]
+      "columns": [
+        "Point",
+        "Who says what",
+        "Status"
       ],
-      "narration": "The result looks something like this. One point is agreed by three sources. One is disputed, and you can see that one side predicts a loss while the other simply has no data, which is not the same as disagreeing. One looks like a conflict but is two different measures: how riders feel, and how many crashes were recorded. And one question has no source at all. That row tells Ravi what to find out next."
+      "rows": [
+        [
+          "Parking spaces removed",
+          "22, according to A, B and D",
+          "Agreed"
+        ],
+        [
+          "Effect on shop sales",
+          "B: sales will fall. A: no data.",
+          "Unsettled"
+        ],
+        [
+          "Cyclist safety",
+          "C: riders feel unsafe. A: 3 crashes in 5 years.",
+          "Different measures"
+        ],
+        [
+          "Current cyclist numbers",
+          "No source",
+          "Gap"
+        ]
+      ],
+      "narration": "The result looks something like this. One point is agreed by three sources. One is unsettled: one side predicts a loss while the other simply has no data, which is not the same as disagreeing. One looks like a conflict but is two different measures: how riders feel, and how many crashes were recorded. And one question has no source at all. That row tells Ravi what to find out next."
     },
     {
       "type": "bullets",

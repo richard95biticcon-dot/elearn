@@ -38,14 +38,37 @@
       "type": "anatomy",
       "heading": "The brief, labeled",
       "parts": [
-        { "kind": "task", "text": "Draft a message from me to my client Marcus, owner of Saltmarsh Ceramics." },
-        { "kind": "context", "label": "Situation", "text": "The shop launch moves from 14 March to 21 March. The payment provider approved the account a week late. Design, content and testing are on schedule." },
-        { "kind": "context", "label": "Relationship", "text": "Client for three years. First-name terms, direct and friendly. He dislikes surprises and long emails." },
-        { "kind": "goal", "label": "Outcome", "text": "He accepts the new date and chooses homepage option A or B by Thursday." },
-        { "kind": "format", "label": "Two lengths", "text": "Give two versions: a chat message under 50 words and an email under 120 words. List anything you had to assume." },
-        { "kind": "examples", "label": "My writing", "text": "Match the tone, sentence length and sign-off of this email I sent him last month. Do not reuse its content: (email pasted here)" }
+        {
+          "kind": "task",
+          "text": "Draft a message from me to my client Marcus, owner of Saltmarsh Ceramics."
+        },
+        {
+          "kind": "context",
+          "label": "Situation",
+          "text": "The shop launch moves from 14 March to 21 March. The payment provider approved the account a week late. Design, content and testing are on schedule."
+        },
+        {
+          "kind": "context",
+          "label": "Relationship",
+          "text": "Client for three years. First-name terms, direct and friendly. He dislikes surprises and long emails."
+        },
+        {
+          "kind": "goal",
+          "label": "Outcome",
+          "text": "He accepts the new date and chooses homepage option A or B by Thursday."
+        },
+        {
+          "kind": "format",
+          "label": "Two lengths",
+          "text": "Give two versions: a chat message under 50 words and an email under 120 words. List anything you had to assume."
+        },
+        {
+          "kind": "examples",
+          "label": "My writing",
+          "text": "Match the tone, sentence length and sign-off of this email I sent him last month. Do not reuse its content: (email pasted here)"
+        }
       ],
-      "narration": "Here is the full brief, labeled. Notice how plain it is. The situation is three facts. The relationship takes two sentences, including the useful detail that Marcus dislikes surprises. The outcome is one line, and it matters most, because it tells the model what the email is for. Last comes your pasted sample, with an instruction to match its tone and rhythm and leave its content alone. Without that clause, models tend to borrow phrases and topics along with the style."
+      "narration": "Here is the full brief, labeled. Notice how plain it is. The situation is three facts. The relationship takes three short sentences, including the useful detail that Marcus dislikes surprises. The outcome is one line, and it matters most, because it tells the model what the email is for. Last comes your pasted sample, with an instruction to match its tone and rhythm and leave its content alone. Without that clause, models tend to borrow phrases and topics along with the style."
     },
     {
       "type": "prompt",
@@ -61,12 +84,27 @@
     {
       "type": "table",
       "heading": "Same news, different reader",
-      "columns": ["Reader", "What changes"],
+      "columns": [
+        "Reader",
+        "What changes"
+      ],
       "rows": [
-        ["Client of three years", "Short and direct, clear ask, no formal apology"],
-        ["New client, first project", "More context, an apology, reassurance about what is on track"],
-        ["Your manager", "Cause, effect on other work, what you need from them"],
-        ["The project team", "New dates per person, no blame, where to send questions"]
+        [
+          "Client of three years",
+          "Short and direct, clear ask, no formal apology"
+        ],
+        [
+          "New client, first project",
+          "More context, an apology, reassurance about what is on track"
+        ],
+        [
+          "Your manager",
+          "Cause, effect on other work, what you need from them"
+        ],
+        [
+          "The project team",
+          "New dates per person, no blame, where to send questions"
+        ]
       ],
       "narration": "The relationship line deserves more care than it usually gets. The same delay, told to four different readers, is four different messages. A long-standing client wants it short and straight. A new client needs reassurance, because they have no history to judge you by. So when a draft feels off, check the relationship line first. One sentence about your history often fixes more than five instructions about tone."
     },

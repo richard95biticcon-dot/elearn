@@ -14,10 +14,22 @@
       "heading": "Separate contexts, short reports",
       "layout": "hub",
       "nodes": [
-        { "label": "Main agent", "sub": "Holds the goal and the whole conversation" },
-        { "label": "Subagent A", "sub": "Reads contract 1, returns a summary" },
-        { "label": "Subagent B", "sub": "Reads contract 2, returns a summary" },
-        { "label": "Subagent C", "sub": "Reads contract 3, returns a summary" }
+        {
+          "label": "Main agent",
+          "sub": "Holds the goal and the whole conversation"
+        },
+        {
+          "label": "Subagent A",
+          "sub": "Reads contract 1, returns a summary"
+        },
+        {
+          "label": "Subagent B",
+          "sub": "Reads contract 2, returns a summary"
+        },
+        {
+          "label": "Subagent C",
+          "sub": "Reads contract 3, returns a summary"
+        }
       ],
       "caption": "Each subagent starts with only its brief. Only its final report comes back.",
       "narration": "A subagent is a separate run of a model, with its own fresh context, started by the main agent to handle one piece of the work. It does the heavy reading and sends back a summary. That gives you two benefits. The main agent's context stays clear of ninety pages of contract text, and independent pieces can often run side by side. The price is the wall between them. Nothing crosses unless it is written in the brief going down or the report coming up."
@@ -32,11 +44,30 @@
       "type": "anatomy",
       "heading": "A delegation brief, labeled",
       "parts": [
-        { "kind": "goal", "label": "Purpose", "text": "We are deciding by 30 June whether to renew three supplier contracts." },
-        { "kind": "task", "text": "Read the attached Northgate Logistics contract. Find the renewal date, the notice period, price-change terms and any exit fees." },
-        { "kind": "context", "label": "Already known", "text": "We have the annual fee, so skip the pricing tables." },
-        { "kind": "constraints", "label": "Limits", "text": "Report what the text says. Do not interpret legal meaning or recommend a decision." },
-        { "kind": "format", "label": "Return", "text": "A table: term, what the contract says, clause number, exact quote. Then list anything unclear or not found." }
+        {
+          "kind": "goal",
+          "label": "Purpose",
+          "text": "We are deciding by 30 June whether to renew three supplier contracts."
+        },
+        {
+          "kind": "task",
+          "text": "Read the attached Northgate Logistics contract. Find the renewal date, the notice period, price-change terms and any exit fees."
+        },
+        {
+          "kind": "context",
+          "label": "Already known",
+          "text": "We have the annual fee, so skip the pricing tables."
+        },
+        {
+          "kind": "constraints",
+          "label": "Limits",
+          "text": "Report what the text says. Do not interpret legal meaning or recommend a decision."
+        },
+        {
+          "kind": "format",
+          "label": "Return",
+          "text": "A table: term, what the contract says, clause number, exact quote. Then list anything unclear or not found."
+        }
       ],
       "narration": "Here is a brief that passes the test. It opens with the purpose, so the subagent can judge what matters. It names the task and the four things to find. It says what is already known, so that work is not repeated. It sets limits: report the text, offer no legal opinion. And it specifies the return, a small table with clause numbers and quotes, plus a list of anything unclear."
     },
@@ -49,7 +80,7 @@
       },
       "right": {
         "label": "Specified report",
-        "text": "Renewal: automatic on 1 Sept, for 12 months (clause 14.2)\nNotice: 90 days, in writing (14.3)\nPrice changes: up to 5% a year (9.1)\nExit fee: not found\nUnclear: 14.3 does not say whether email counts as \"in writing\"."
+        "text": "Renewal: automatic on 1 Oct, for 12 months (clause 14.2)\nNotice: 90 days, in writing (14.3)\nPrice changes: up to 5% a year (9.1)\nExit fee: not found\nUnclear: 14.3 does not say whether email counts as \"in writing\"."
       },
       "verdict": "The main agent can only build on what the report contains. Ask for evidence, not impressions.",
       "narration": "What comes back deserves as much thought as what goes down. The main agent never sees the contract, only the report. A loose summary like the one on the left gives it nothing to verify or combine. The report on the right has the same fields for every contract, with clause numbers and an honest not found. Three reports in that shape can be laid side by side and checked."
@@ -57,12 +88,32 @@
     {
       "type": "table",
       "heading": "Delegate, or keep it in one place?",
-      "columns": ["Situation", "Delegate?", "Why"],
+      "columns": [
+        "Situation",
+        "Delegate?",
+        "Why"
+      ],
       "rows": [
-        ["Three long contracts, same questions", "Yes", "Independent, heavy reading, easy to specify"],
-        ["One quick lookup", "No", "Briefing costs more than doing it"],
-        ["Steps that depend on each other", "No", "Each step needs what the last one learned"],
-        ["Needs the nuance of the whole chat", "Rarely", "Too much context to pass down faithfully"]
+        [
+          "Three long contracts, same questions",
+          "Yes",
+          "Independent, heavy reading, easy to specify"
+        ],
+        [
+          "One quick lookup",
+          "No",
+          "Briefing costs more than doing it"
+        ],
+        [
+          "Steps that depend on each other",
+          "No",
+          "Each step needs what the last one learned"
+        ],
+        [
+          "Needs the nuance of the whole chat",
+          "Rarely",
+          "Too much context to pass down faithfully"
+        ]
       ],
       "narration": "Delegation is not free. Every subagent has to be briefed, uses its own share of time and tokens, and returns a compressed version of what it found, so some detail is lost. It pays when the pieces are independent, heavy on reading and easy to specify. It does not pay for a quick lookup, for steps that depend on each other, or for work that needs all the nuance of the conversation so far."
     },

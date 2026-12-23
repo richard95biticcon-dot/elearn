@@ -13,16 +13,28 @@
       "type": "bigidea",
       "text": "The most likely ideas come first. The interesting ones are further down the list.",
       "sub": "Your prompt has to push the model past its first page of answers.",
-      "narration": "A model produces the most probable response to your request, and in a brainstorm the most probable ideas are the most common ones. That is why the first five feel familiar. Less typical ideas are available, but you have to ask in a way that makes the typical ones off limits or not enough. There are three levers for that, and then a fourth move that turns a long list into a decision."
+      "narration": "A model tends toward the most likely response to your request, and in a brainstorm the most likely ideas are the most common ones. That is why the first five feel familiar. Less typical ideas are available, but you have to ask in a way that makes the typical ones off limits or not enough. There are three levers for that, and then a fourth move that turns a long list into a decision."
     },
     {
       "type": "steps",
       "heading": "Three levers to widen, one move to narrow",
       "steps": [
-        { "title": "Volume", "text": "Ask for 30, not 5. The later ideas cannot all be the usual ones." },
-        { "title": "Ban the obvious", "text": "Have the standard ideas listed first, then exclude them by name." },
-        { "title": "Force categories", "text": "Require ideas from several different kinds of approach." },
-        { "title": "Converge", "text": "Score against your own criteria and develop the top few." }
+        {
+          "title": "Volume",
+          "text": "Ask for 30, not 5. The later ideas cannot all be the usual ones."
+        },
+        {
+          "title": "Ban the obvious",
+          "text": "Have the standard ideas listed first, then exclude them by name."
+        },
+        {
+          "title": "Force categories",
+          "text": "Require ideas from several different kinds of approach."
+        },
+        {
+          "title": "Converge",
+          "text": "Score against your own criteria and develop the top few."
+        }
       ],
       "narration": "Here are the four moves. Ask for volume, because a list of thirty cannot be filled with the usual five. Ban the obvious ideas by name. Require ideas from different categories, so the list spreads out instead of clustering. Then converge: apply your criteria and narrow to a few worth developing. The first three widen the field on purpose, so expect a fair number of weak ideas. That is the price of range."
     },
@@ -117,7 +129,7 @@
         "A short prompt limits the model to three suggestions"
       ],
       "answer": 1,
-      "why": "A model returns the most probable response, and for a brainstorm that means the most commonly mentioned ideas. It did not research anything or infer a budget."
+      "why": "A model tends toward the most likely response, and for a brainstorm that means the most commonly mentioned ideas. It did not research anything or infer a budget."
     },
     {
       "q": "Which instruction is most likely to produce ideas that differ in kind, and not only in detail?",

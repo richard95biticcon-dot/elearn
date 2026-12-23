@@ -7,17 +7,29 @@
       "type": "title",
       "heading": "RAG for Prompters",
       "sub": "A search step picks the passages. Your prompt decides how they are used.",
-      "narration": "A company wants an assistant that answers customer questions from its help center: nine hundred articles on thermostats, sensors and billing. No prompt can sensibly hold all of them, and the model was never trained on them. The standard solution is retrieval-augmented generation, usually shortened to RAG. You may never build the search part yourself. The prompt around it, though, is exactly your kind of job."
+      "narration": "A company wants an assistant that answers customer questions from its help center: nine hundred articles on thermostats, sensors and billing. No prompt can sensibly hold all of them, and you cannot count on the model to know them. The standard solution is retrieval-augmented generation, usually shortened to RAG. You may never build the search part yourself. The prompt around it, though, is exactly your kind of job."
     },
     {
       "type": "diagram",
       "heading": "How RAG works",
       "layout": "flow",
       "nodes": [
-        { "label": "Question", "sub": "A user asks something" },
-        { "label": "Search", "sub": "Find the best-matching passages" },
-        { "label": "Insert", "sub": "Passages go into the prompt" },
-        { "label": "Generate", "sub": "The model answers from them" }
+        {
+          "label": "Question",
+          "sub": "A user asks something"
+        },
+        {
+          "label": "Search",
+          "sub": "Find the best-matching passages"
+        },
+        {
+          "label": "Insert",
+          "sub": "Passages go into the prompt"
+        },
+        {
+          "label": "Generate",
+          "sub": "The model answers from them"
+        }
       ],
       "caption": "The model sees only the passages the search step returned.",
       "narration": "The idea is simple. The help center is split into passages and stored. When a question arrives, a search step finds the passages that best match it, often by meaning and not only by keyword. The top few are inserted into the prompt, and the model writes its answer from them. Keep one fact in mind. The model never sees the knowledge base. It sees only the handful of passages the search returned."
@@ -57,12 +69,32 @@
     {
       "type": "table",
       "heading": "Wrong answer? Find which half failed",
-      "columns": ["Symptom", "Likely cause", "Where to fix"],
+      "columns": [
+        "Symptom",
+        "Likely cause",
+        "Where to fix"
+      ],
       "rows": [
-        ["Cannot find an answer you know exists", "Right passage not retrieved", "Search, not the prompt"],
-        ["Answers about the wrong product", "Near-miss passage used", "Metadata plus a relevance rule"],
-        ["Adds details found in no passage", "Gaps filled from memory", "Restrict to passages, allow not found"],
-        ["Gives outdated steps", "Old article still indexed", "Dates on passages, cleaner sources"]
+        [
+          "Cannot find an answer you know exists",
+          "Right passage not retrieved",
+          "Search, not the prompt"
+        ],
+        [
+          "Answers about the wrong product",
+          "Near-miss passage used",
+          "Metadata plus a relevance rule"
+        ],
+        [
+          "Adds details found in no passage",
+          "Gaps filled from memory",
+          "Restrict to passages, allow not found"
+        ],
+        [
+          "Gives outdated steps",
+          "Old article still indexed",
+          "Dates on passages, cleaner sources"
+        ]
       ],
       "narration": "When a RAG answer is wrong, split the problem in two. First look at the passages that were retrieved for that question. If the right article was not among them, no wording in your prompt could have produced the answer, and the fix belongs to search. If the right passage was there and the model ignored it, misapplied it or added details from memory, that is a prompt problem. The table shows where to start."
     },

@@ -30,16 +30,32 @@
         "The order only decides conflicts",
         "Two likely collisions spelled out"
       ],
-      "narration": "Here is her prompt, rebuilt. The four goals are still there, now numbered in priority order, each with a few words on what it means in this job. Below the list is the line that matters most: all four apply, and the order only decides conflicts. Then two likely collisions are spelled out, headline against accuracy and length against accuracy, each with the winner named and what to do about the loser."
+      "narration": "Here is her prompt, rebuilt. The four goals are still there, now numbered in priority order, each with a few words on what it means in this job. Below the list is the line that matters most: all four apply, and the order only decides conflicts. Then two likely collisions are spelled out, headline against accuracy and length against accuracy, each with the winner named."
     },
     {
       "type": "table",
       "heading": "Three ways to write precedence",
-      "columns": ["Pattern", "Looks like", "Best for"],
+      "columns": [
+        "Pattern",
+        "Looks like",
+        "Best for"
+      ],
       "rows": [
-        ["Chain", "Accuracy over neutrality over brevity", "A quick ranking of several goals"],
-        ["If-conflict", "If accuracy and brevity conflict, choose accuracy", "The one collision you expect most"],
-        ["Winner plus loser", "Choose accuracy, then tell me what ran long", "Knowing that a trade happened"]
+        [
+          "Chain",
+          "Accuracy over neutrality over brevity",
+          "A quick ranking of several goals"
+        ],
+        [
+          "If-conflict",
+          "If accuracy and brevity conflict, choose accuracy",
+          "The one collision you expect most"
+        ],
+        [
+          "Winner plus loser",
+          "Choose accuracy, then tell me what ran long",
+          "Knowing that a trade happened"
+        ]
       ],
       "narration": "There are three handy ways to phrase precedence. A chain ranks several goals in one line. An if-conflict sentence names one specific collision and its winner, and it is the most precise of the three. The third pattern adds what happens to the losing goal: go longer and tell me, or cut the detail and flag it. Use the chain for the overview and the if-conflict sentence for the collision you can already see coming."
     },
@@ -67,11 +83,26 @@
       "type": "steps",
       "heading": "Writing your ranking",
       "steps": [
-        { "title": "Name the goals", "text": "Three or four qualities you want, each with a few words on what it means here." },
-        { "title": "Find the likely collision", "text": "Which two will clash first in this particular task?" },
-        { "title": "Order them", "text": "Ask of each pair: if I can only have one, which?" },
-        { "title": "State the scope", "text": "Add: all goals apply, the order only decides conflicts." },
-        { "title": "Handle the loser", "text": "Say what to do about the goal that gave way: flag it, trim it or ask." }
+        {
+          "title": "Name the goals",
+          "text": "Three or four qualities you want, each with a few words on what it means here."
+        },
+        {
+          "title": "Find the likely collision",
+          "text": "Which two will clash first in this particular task?"
+        },
+        {
+          "title": "Order them",
+          "text": "Ask of each pair: if I can only have one, which?"
+        },
+        {
+          "title": "State the scope",
+          "text": "Add: all goals apply, the order only decides conflicts."
+        },
+        {
+          "title": "Handle the loser",
+          "text": "Say what to do about the goal that gave way: flag it, trim it or ask."
+        }
       ],
       "narration": "To write your own, name three or four goals and say briefly what each means in this task. Find the collision most likely to happen first. Order the goals by asking, pair by pair, which you would keep if you could only have one. Add the scope line, and say what should happen to the goal that loses. Keep the list short. A ranking of nine goals is a ranking nobody, human or model, can hold."
     },

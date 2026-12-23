@@ -33,10 +33,22 @@
       "type": "steps",
       "heading": "Four rules of packaging",
       "steps": [
-        { "title": "Same labels", "text": "Pick one pair of names, such as Original and Rewritten, and never change them." },
-        { "title": "Same order", "text": "Input first, output second, in every single example." },
-        { "title": "Same delimiters", "text": "Separate every example the same way: a tag, a blank line or a row of dashes." },
-        { "title": "A clear break", "text": "Say in words that the examples are over and the real input follows." }
+        {
+          "title": "Same labels",
+          "text": "Pick one pair of names, such as Original and Rewritten, and never change them."
+        },
+        {
+          "title": "Same order",
+          "text": "Input first, output second, in every single example."
+        },
+        {
+          "title": "Same delimiters",
+          "text": "Separate every example the same way: a tag, a blank line or a row of dashes."
+        },
+        {
+          "title": "A clear break",
+          "text": "Say in words that the examples are over and the real input follows."
+        }
       ],
       "narration": "Four rules cover it. Use the same labels in every example, so the model knows that each original is the same kind of thing. Keep the same order, input before output, every time. Separate the examples with the same delimiter, whether that is a tag, a blank line or a row of dashes. Then, before the real input, add a clear break: a sentence saying the examples are done and the next item is the one to work on."
     },
@@ -44,24 +56,62 @@
       "type": "anatomy",
       "heading": "The full prompt, with the break",
       "parts": [
-        { "kind": "task", "text": "Rewrite the resume bullet so it leads with the result. Keep every fact and add none." },
-        { "kind": "examples", "label": "Example 1", "text": "Original: In charge of Instagram, went from 2k to 9k followers\nRewritten: Grew Instagram from 2k to 9k followers\n---" },
-        { "kind": "examples", "label": "Example 2", "text": "Original: Managed 6 engineers, we did two product launches\nRewritten: Led 6 engineers through two product launches\n---" },
-        { "kind": "constraints", "label": "The break", "text": "The examples end here. Rewrite the bullet below and reply with the rewritten line only." },
-        { "kind": "input", "label": "Real input", "text": "Original: Helped customers, about 40 tickets a day" },
-        { "kind": "format", "label": "Open slot", "text": "Rewritten:" }
+        {
+          "kind": "task",
+          "text": "Rewrite the resume bullet so it opens with a strong verb. Keep every fact and add none."
+        },
+        {
+          "kind": "examples",
+          "label": "Example 1",
+          "text": "Original: In charge of Instagram, went from 2k to 9k followers\nRewritten: Grew Instagram from 2k to 9k followers\n---"
+        },
+        {
+          "kind": "examples",
+          "label": "Example 2",
+          "text": "Original: Managed 6 engineers, we did two product launches\nRewritten: Led 6 engineers through two product launches\n---"
+        },
+        {
+          "kind": "constraints",
+          "label": "The break",
+          "text": "The examples end here. Rewrite the bullet below and reply with the rewritten line only."
+        },
+        {
+          "kind": "input",
+          "label": "Real input",
+          "text": "Original: Helped customers, about 40 tickets a day"
+        },
+        {
+          "kind": "format",
+          "label": "Open slot",
+          "text": "Rewritten:"
+        }
       ],
       "narration": "Here is the full prompt, piece by piece. The task states the rule. Two examples follow in identical shape. Then the break, in plain words, which is what the opening story was missing. Then the real input, carrying the same label as the examples. The prompt ends with the output label left open, which invites the model to fill that slot and stop. If your inputs run to several lines, wrap each one in tags so the edges stay obvious."
     },
     {
       "type": "table",
       "heading": "Symptoms of sloppy packaging",
-      "columns": ["What you see", "Likely cause"],
+      "columns": [
+        "What you see",
+        "Likely cause"
+      ],
       "rows": [
-        ["It rewrites one of your examples", "No break before the real input"],
-        ["It carries on and invents more examples", "Nothing signals that the examples have ended"],
-        ["It wraps the answer in commentary", "No open output slot, no request for output only"],
-        ["The layout shifts between runs", "Examples disagree on labels or order"]
+        [
+          "It rewrites one of your examples",
+          "No break before the real input"
+        ],
+        [
+          "It carries on and invents more examples",
+          "Nothing signals that the examples have ended"
+        ],
+        [
+          "It wraps the answer in commentary",
+          "No open output slot, no request for output only"
+        ],
+        [
+          "The layout shifts between runs",
+          "Examples disagree on labels or order"
+        ]
       ],
       "narration": "When the packaging is off, the symptoms are recognizable. The model rewrites one of your examples instead of the new input. It carries on and invents more examples. It wraps the answer in commentary. Or the layout shifts from one run to the next. Each of these usually traces back to one of the four rules. So before you blame the model or pile on instructions, look at the packaging."
     },

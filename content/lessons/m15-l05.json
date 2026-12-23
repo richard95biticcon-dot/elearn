@@ -18,11 +18,27 @@
     {
       "type": "table",
       "heading": "Three defaults worth writing",
-      "columns": ["Default", "Answers the question", "Marta's version"],
+      "columns": [
+        "Default",
+        "Answers the question",
+        "Marta's version"
+      ],
       "rows": [
-        ["Action", "What do I do when unsure?", "File under Needs review, with a note"],
-        ["Format", "What shape if none is asked for?", "One row per receipt, five columns"],
-        ["Assumption", "What do I take as given?", "Euros, VAT included, this tax year"]
+        [
+          "Action",
+          "What do I do when unsure?",
+          "File under Needs review, with a note"
+        ],
+        [
+          "Format",
+          "What shape if none is asked for?",
+          "One row per receipt, five columns"
+        ],
+        [
+          "Assumption",
+          "What do I take as given?",
+          "Euros, VAT included, this tax year"
+        ]
       ],
       "narration": "Three defaults cover most gaps. A default action says what to do when the model is unsure. Marta's is to file the receipt under Needs review with a note, which costs her ten seconds and never corrupts her books. A default format fixes the shape of the output. A default assumption states what to take as given: here the currency, the tax treatment and the year."
     },
@@ -60,18 +76,33 @@
         "label": "Tie-breaker stated",
         "text": "Categories: Equipment, Travel, Software, Studio costs.\n\nIf two categories fit, decide by what the item is, not where it was bought.\n\nReceipt: airport shop, 64 euros, camera battery bought on the way to a shoot in Porto."
       },
-      "verdict": "Without the rule: a coin flip between Travel and Equipment. With it: Equipment, every time.",
+      "verdict": "Without the rule: a coin flip between Travel and Equipment. With it: a consistent Equipment.",
       "narration": "A tie-breaker handles a different gap. No rule is missing here. Two rules both apply: a camera battery bought at an airport is equipment and also a travel purchase. Without guidance the model picks one, and next month it may pick the other, which is worse than either choice made consistently. One sentence fixes it. Any sensible rule works, as long as it gives the same answer every time."
     },
     {
       "type": "steps",
       "heading": "Add defaults to any prompt",
       "steps": [
-        { "title": "Find the edge", "text": "Ask which inputs your rules do not cover, or check where past runs went wrong." },
-        { "title": "Write the default action", "text": "Name the safe move for unsure cases: flag, ask or leave blank." },
-        { "title": "Fix format and assumptions", "text": "State the shape of the output and what to take as given." },
-        { "title": "Add a tie-breaker", "text": "One rule for when two options fit equally well." },
-        { "title": "Make it visible", "text": "Ask the model to say when it used a default or an assumption." }
+        {
+          "title": "Find the edge",
+          "text": "Ask which inputs your rules do not cover, or check where past runs went wrong."
+        },
+        {
+          "title": "Write the default action",
+          "text": "Name the safe move for unsure cases: flag, ask or leave blank."
+        },
+        {
+          "title": "Fix format and assumptions",
+          "text": "State the shape of the output and what to take as given."
+        },
+        {
+          "title": "Add a tie-breaker",
+          "text": "One rule for when two options fit equally well."
+        },
+        {
+          "title": "Make it visible",
+          "text": "Ask the model to say when it used a default or an assumption."
+        }
       ],
       "narration": "To add defaults to your own prompt, start by finding the edge. Look at past outputs that surprised you, or ask what kind of input your rules do not cover. Write the safe action for those cases, state the format and the assumptions, and add one tie-breaker. You do not need a default for everything. Write them for the gaps you have seen or can clearly predict."
     },
@@ -91,7 +122,7 @@
     "When no instruction applies, the model falls back on its own defaults, often without saying so.",
     "Write three defaults: the action when unsure, the output format, and the assumptions to make.",
     "A good default action is the one that is cheapest to undo: flag, ask or leave blank.",
-    "A tie-breaker gives the same answer every time two options fit equally."
+    "A tie-breaker steers the model to the same answer whenever two options fit equally."
   ],
   "template": {
     "title": "Defaults block",

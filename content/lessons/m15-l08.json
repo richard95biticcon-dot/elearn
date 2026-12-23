@@ -40,11 +40,26 @@
       "type": "steps",
       "heading": "The emphasis audit",
       "steps": [
-        { "title": "Count the markers", "text": "Capitals, bold, exclamation marks, and words like critical, never, always." },
-        { "title": "Rank by damage", "text": "Which rules, if broken, cause real harm? Pick one or two." },
-        { "title": "Quiet the rest", "text": "Rewrite the others as plain sentences, with a reason where it helps." },
-        { "title": "Try structure first", "text": "Give the top items their own section before reaching for capitals." },
-        { "title": "Retest", "text": "Run a few past inputs and confirm nothing that worked has slipped." }
+        {
+          "title": "Count the markers",
+          "text": "Capitals, bold, exclamation marks, and words like critical, never, always."
+        },
+        {
+          "title": "Rank by damage",
+          "text": "Which rules, if broken, cause real harm? Pick one or two."
+        },
+        {
+          "title": "Quiet the rest",
+          "text": "Rewrite the others as plain sentences, with a reason where it helps."
+        },
+        {
+          "title": "Try structure first",
+          "text": "Give the top items their own section before reaching for capitals."
+        },
+        {
+          "title": "Retest",
+          "text": "Run a few past inputs and confirm nothing that worked has slipped."
+        }
       ],
       "narration": "The audit takes five minutes. Count every emphasis marker in the prompt: capitals, bold, exclamation marks, and loud words such as critical. Rank the rules by the damage a miss would do and choose the top one or two. Rewrite all the others as plain sentences, adding a reason where it helps. For the top items, try giving them their own section first, and add emphasis only if they still slip. Then rerun a few past inputs."
     },
@@ -57,7 +72,7 @@
       },
       "right": {
         "label": "After",
-        "text": "Two rules must hold:\n1. Quote guests only word for word from the transcript. A misquote damages their trust in us.\n2. Include the sponsor line exactly as written. The wording is contractual.\n\nStyle: under 200 words, warm tone, a timestamp for each topic. Describe part three without revealing how the story ends, so listeners still want to hear it."
+        "text": "Two rules must hold:\n1. Quote guests only word for word from the transcript. A misquote damages their trust.\n2. Include the sponsor line exactly. The wording is contractual.\n\nStyle: under 200 words, warm, a timestamp for each topic, three links at the end, never the word \"journey\". Describe part three without revealing the ending."
       },
       "verdict": "Zero capitals. The two rules that matter are now hard to miss.",
       "narration": "Here is the result. The two rules that matter have their own short section at the top, each with its reason. They are emphasized by position and by being set apart, without a single capital letter. Everything else became one calm paragraph of style guidance. The spoiler rule now says what to do, describe part three without revealing the ending, so the model has a target instead of a threat."
@@ -65,12 +80,32 @@
     {
       "type": "table",
       "heading": "When emphasis is worth spending",
-      "columns": ["Situation", "Spend emphasis?", "Do this"],
+      "columns": [
+        "Situation",
+        "Spend emphasis?",
+        "Do this"
+      ],
       "rows": [
-        ["Rule slips despite clear wording and good placement", "Yes, lightly", "One marker, such as the word Important"],
-        ["Rule is new and you fear it may slip", "Not yet", "State it plainly and test first"],
-        ["Rule is already followed", "No", "Leave it alone"],
-        ["Emphasized rule is being over-applied", "Remove it", "Calm wording plus the reason and scope"]
+        [
+          "Rule slips despite clear wording and good placement",
+          "Yes, lightly",
+          "One marker, such as the word Important"
+        ],
+        [
+          "Rule is new and you fear it may slip",
+          "Not yet",
+          "State it plainly and test first"
+        ],
+        [
+          "Rule is already followed",
+          "No",
+          "Leave it alone"
+        ],
+        [
+          "Emphasized rule is being over-applied",
+          "Remove it",
+          "Calm wording plus the reason and scope"
+        ]
       ],
       "narration": "When is emphasis worth it? When a rule keeps slipping even after you have worded it clearly and placed it well. Then one light marker is reasonable. Do not add emphasis in advance out of worry, and do not add it to rules that already work. If a stressed rule is being applied too widely, take the emphasis off and add the reason and the scope. How strongly models react to emphasis varies, so check on the model you use."
     },

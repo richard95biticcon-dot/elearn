@@ -14,9 +14,18 @@
       "heading": "Three layers of control",
       "layout": "stack",
       "nodes": [
-        { "label": "Permissions", "sub": "What the agent is able to do at all. Enforced by the tool." },
-        { "label": "Confirmation", "sub": "Allowed actions that still need your yes" },
-        { "label": "Stop conditions", "sub": "Situations where it must pause and ask" }
+        {
+          "label": "Permissions",
+          "sub": "What the agent is able to do at all. Enforced by the tool."
+        },
+        {
+          "label": "Confirmation",
+          "sub": "Allowed actions that still need your yes"
+        },
+        {
+          "label": "Stop conditions",
+          "sub": "Situations where it must pause and ask"
+        }
       ],
       "caption": "Permissions are locks. Prompt instructions are requests. Use both.",
       "narration": "Think in three layers. Permissions are the hard layer: the access you grant in the tool's settings. An agent with read-only access to your mail cannot delete anything, whatever it reads or decides. Confirmation is the middle layer: actions that are allowed only after you approve them. Stop conditions are the judgment layer, written in your brief. Permissions are enforced by software. Instructions in a prompt are followed by a model, usually, but not always."
@@ -24,12 +33,32 @@
     {
       "type": "table",
       "heading": "Sort actions by what they cost to undo",
-      "columns": ["Action", "Easy to undo?", "Rule"],
+      "columns": [
+        "Action",
+        "Easy to undo?",
+        "Rule"
+      ],
       "rows": [
-        ["Read, search, summarise", "Nothing to undo", "Allow"],
-        ["Draft a reply, add a label", "Yes, easily", "Allow, review afterwards"],
-        ["Archive or move messages", "Yes, with effort", "Allow in small batches"],
-        ["Send, delete, pay, share", "No, or not fully", "Confirm every time"]
+        [
+          "Read, search, summarise",
+          "Nothing to undo",
+          "Allow"
+        ],
+        [
+          "Draft a reply, add a label",
+          "Yes, easily",
+          "Allow, review afterwards"
+        ],
+        [
+          "Archive or move messages",
+          "Yes, with effort",
+          "Ask first, or allow small batches"
+        ],
+        [
+          "Send, delete, pay, share",
+          "No, or not fully",
+          "Confirm every time"
+        ]
       ],
       "narration": "To sort actions, ask what each one costs to undo. Reading costs nothing. A draft or a label is easy to reverse, so let the agent work and review afterwards. Sending, deleting, paying and anything that reaches other people cannot be fully recalled, so those get a confirmation every time. When you are unsure which row an action belongs in, put it in the stricter one."
     },
@@ -61,9 +90,18 @@
       "type": "chat",
       "heading": "A confirmation done well",
       "turns": [
-        { "role": "ai", "text": "I found 14 newsletters you have not opened in 6 months. I would like to unsubscribe from all 14 and archive 212 old issues. The list is below. Nothing has been changed yet. Shall I go ahead?" },
-        { "role": "user", "text": "Unsubscribe from all except Harbour Weekly. Archiving is fine." },
-        { "role": "ai", "text": "Done: 12 unsubscribed, 212 archived. Harbour Weekly left as it was. One unsubscribe failed (Tidewater Deals), so I left it alone and flagged it for you." }
+        {
+          "role": "ai",
+          "text": "I found 14 newsletters you have not opened in 6 months. I would like to unsubscribe from all 14 and archive 212 old issues. The list is below. Nothing has been changed yet. Shall I go ahead?"
+        },
+        {
+          "role": "user",
+          "text": "Unsubscribe from all except Harbour Weekly. Archiving is fine."
+        },
+        {
+          "role": "ai",
+          "text": "Done: 12 unsubscribed, 212 archived. Harbour Weekly left as it was. One unsubscribe failed (Tidewater Deals), so I left it alone and flagged it for you."
+        }
       ],
       "narration": "A good confirmation looks like this. The agent states the exact action, the number of items affected, and that nothing has changed yet. You can approve part of it. Afterwards it reports what was done, including the one item that failed, which it left alone instead of improvising. If your agent asks, shall I tidy things up, with no detail, send it back for specifics before you say yes."
     },

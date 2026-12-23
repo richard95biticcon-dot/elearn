@@ -80,7 +80,7 @@
         "Would the same addition help a capable human do the job?",
         "If yes, it will likely last. If no, test it before you trust it"
       ],
-      "narration": "Here is a quick filter for any tip. Check whether it tells the model something about the task, the context or the standard, and whether it would help a capable human do the job. Examples pass. So does naming your reader. A promised tip does not. Even sound techniques age: asking a model to think step by step adds little on models that already reason before answering."
+      "narration": "Here is a quick filter for any tip. Check whether it tells the model something about the task, the context or the standard, and whether it would help a capable human do the job. Giving examples passes this filter. So does naming your reader. A promised tip does not. Even sound techniques age: asking a model to think step by step adds little on models that already reason before answering."
     },
     {
       "type": "steps",

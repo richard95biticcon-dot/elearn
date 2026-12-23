@@ -62,7 +62,10 @@ export async function render(root, id, app) {
         h('span', { class: 'tick' }, store.isDone(l.id) ? icon('check', 13) : String(l.n)),
         h('span', null, l.title),
         h('span', { class: 'dur' }, l.secs ? `${Math.max(1, Math.round(l.secs / 60))}m` : '')))));
-    side.querySelector('.current')?.scrollIntoView({ block: 'nearest' });
+    // Bring the current lesson into view inside the list without scrolling the page.
+    const cur = side.querySelector('.current');
+    const list = side.querySelector('.side-list');
+    if (cur && list) list.scrollTop = Math.max(0, cur.offsetTop - list.offsetTop - 60);
   }
   renderSide();
 
@@ -117,6 +120,7 @@ export async function render(root, id, app) {
       const first = store.markWatched(id, meta.secs);
       return { first, xp: store.XP.watched };
     },
+    onAutoNext: nextReady ? () => { app.autostart = true; app.go(`lesson-${nextReady}`); } : null,
     endActions: () => [
       (store.lesson(id).quiz || 0) < 2 ? { label: 'Take the quiz', kind: 'primary', run: () => { selectTab('quiz'); tabsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } } : null,
       nextReady ? { label: 'Next lesson', kind: (store.lesson(id).quiz || 0) >= 2 ? 'primary' : '', run: () => app.go(`lesson-${nextReady}`) } : null,
@@ -124,6 +128,8 @@ export async function render(root, id, app) {
   });
   playerSlot.replaceWith(player.el);
   player.handleResize();
+  // Arrived here by autoplay from the previous lesson: start straight away.
+  if (app.autostart) { app.autostart = false; player.seekScene(0); player.play(); }
 
   // ---- status bar under the player ----
   const bar = h('div', { class: 'lesson-bar' });

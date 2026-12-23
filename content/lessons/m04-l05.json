@@ -42,10 +42,22 @@
       "type": "steps",
       "heading": "Four habits for tagged prompts",
       "steps": [
-        { "title": "Name tags for their content", "text": "contract, interview, style_guide. Plain words beat clever ones." },
-        { "title": "Keep names identical", "text": "One name per kind of content, spelled the same everywhere." },
-        { "title": "Refer to tags by name", "text": "For example: using the text inside <contract>, find every deadline." },
-        { "title": "Nest when content has levels", "text": "Several documents inside one parent tag, each with a label or number." }
+        {
+          "title": "Name tags for their content",
+          "text": "contract, interview, style_guide. Plain words beat clever ones."
+        },
+        {
+          "title": "Keep names identical",
+          "text": "One name per kind of content, spelled the same everywhere."
+        },
+        {
+          "title": "Refer to tags by name",
+          "text": "For example: using the text inside <contract>, find every deadline."
+        },
+        {
+          "title": "Nest when content has levels",
+          "text": "Several documents inside one parent tag, each with a label or number."
+        }
       ],
       "narration": "Four habits make this format work. Name each tag for what it contains. Keep those names identical everywhere. Refer to tags by name in your instructions, so you can say exactly which material to use for which part of the job. And nest when the content has levels: a parent tag for all the interviews, and a child tag for each one, with a label so you can point at member B without ambiguity."
     },
@@ -54,24 +66,39 @@
       "heading": "Pointing at content by name",
       "left": {
         "label": "Vague pointers",
-        "text": "Read the stuff above and tell me why people left. Keep in mind the company info I gave you. Also use the other document for the prices."
+        "text": "Read the stuff above and tell me why people left. Keep in mind the company info I gave you."
       },
       "right": {
         "label": "Named tags",
-        "text": "Using only the text inside <interviews>, list each reason members gave for cancelling.\n\nUse <background> only to understand our plans and prices.\n\nFor each reason, name the interview it came from, for example: member B."
+        "text": "Using only the text inside <interviews>, list each reason members gave for cancelling.\n\nUse <background> only to understand our business.\n\nFor each reason, name the interview it came from, for example: member B."
       },
       "verdict": "Named containers turn 'the stuff above' into something you can direct precisely.",
-      "narration": "This is the payoff. On the left, the instructions wave at the stuff above and the other document. On the right, each piece of content has a name, so each instruction can say which piece it applies to. Take the reasons from the interviews. Use the background only for prices. Cite the member. That precision is hard to get once a prompt holds more than one block of material."
+      "narration": "This is the payoff. On the left, the instructions wave at the stuff above and the other document. On the right, each piece of content has a name, so each instruction can say which piece it applies to. Take the reasons from the interviews. Use the background only to understand the business. Cite the member. That precision is hard to get once a prompt holds more than one block of material."
     },
     {
       "type": "table",
       "heading": "When tags earn their place",
-      "columns": ["Situation", "Tags?"],
+      "columns": [
+        "Situation",
+        "Tags?"
+      ],
       "rows": [
-        ["One short question", "No. Just ask"],
-        ["Instructions plus one pasted document", "Yes. Tag the document at least"],
-        ["Several documents or examples", "Yes. Nest them and label each one"],
-        ["Text from strangers: emails, web pages", "Yes, but tags are not a security barrier"]
+        [
+          "One short question",
+          "No. Just ask"
+        ],
+        [
+          "Instructions plus one pasted document",
+          "Yes. Tag the document at least"
+        ],
+        [
+          "Several documents or examples",
+          "Yes. Nest them and label each one"
+        ],
+        [
+          "Text from strangers: emails, web pages",
+          "Yes, but tags are not a security barrier"
+        ]
       ],
       "narration": "When are tags worth it? Not for a short question. Yes as soon as you mix instructions with pasted material, and especially with several documents. One honest limit. Tags make it clearer what is data and what is instruction, and that reduces mix-ups. They do not make hostile text harmless. If the material comes from strangers, tags are one layer of defense, and a later module covers the others."
     },

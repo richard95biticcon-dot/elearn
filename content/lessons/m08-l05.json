@@ -12,11 +12,27 @@
     {
       "type": "table",
       "heading": "Three forms, three signals",
-      "columns": ["Form", "What it signals", "Use it for"],
+      "columns": [
+        "Form",
+        "What it signals",
+        "Use it for"
+      ],
       "rows": [
-        ["Numbered steps", "Order matters. Do all of them.", "Procedures and sequences"],
-        ["Bullets", "Separate, equal, in any order", "Parallel rules and requirements"],
-        ["Prose", "Ideas linked by because, unless, more than", "Nuance, priorities, reasons"]
+        [
+          "Numbered steps",
+          "Order matters. Do all of them.",
+          "Procedures and sequences"
+        ],
+        [
+          "Bullets",
+          "Separate, equal, in any order",
+          "Parallel rules and requirements"
+        ],
+        [
+          "Prose",
+          "Ideas linked by because, unless, more than",
+          "Nuance, priorities, reasons"
+        ]
       ],
       "narration": "Here is the whole lesson in one table. Numbered steps are for sequences, where the second action depends on the first. Bullets are for parallel rules: independent requirements that all apply, in no particular order. Prose is for anything held together by connecting words such as because, unless and more than. Those words carry reasons, exceptions and priorities, and a list has nowhere to put them. Most real prompts need all three forms."
     },
@@ -24,7 +40,7 @@
       "type": "prompt",
       "heading": "One prompt, all three forms",
       "label": "Prompt",
-      "text": "Clean the registration list in the CSV above.\n\nSteps:\n1. Remove rows where the email is blank.\n2. Convert all dates to YYYY-MM-DD.\n3. Merge rows that are now exact duplicates.\n4. Sort by last name.\n\nRules:\n- Keep the original column order.\n- Never guess a missing value. Leave it empty.\n- Return CSV only, no commentary.\n\nThis list prints the name badges for Saturday, so a misspelled name is worse than a duplicate. If two rows look like the same person spelled differently, keep both and flag them. A wrong merge means someone arrives to no badge.",
+      "text": "Clean the registration list in the CSV above.\n\nSteps:\n1. Remove rows where the email is blank.\n2. Convert all dates to YYYY-MM-DD.\n3. Merge rows that are now exact duplicates.\n4. Sort by last name.\n\nRules:\n- Keep the original column order.\n- Never guess a missing value. Leave it empty.\n- Return CSV only, no commentary.\n\nThis list prints the name badges for Saturday, so a misspelled name is worse than a duplicate. If two rows look like the same person spelled differently, keep both and mark them in a new Flag column. A wrong merge means someone arrives to no badge.",
       "notes": [
         "A procedure: order matters, so it is numbered",
         "Standing rules: independent, so they are bullets",
@@ -41,7 +57,7 @@
       },
       "right": {
         "label": "Kept as prose",
-        "text": "This list prints the name badges for Saturday, so a misspelled name is worse than a duplicate. If two rows look like the same person spelled differently, keep both and flag them. A wrong merge means someone arrives to no badge."
+        "text": "This list prints the name badges for Saturday, so a misspelled name is worse than a duplicate. If two rows look like the same person spelled differently, keep both and mark them in a new Flag column. A wrong merge means someone arrives to no badge."
       },
       "verdict": "The bullets kept the topics and lost the priority, the condition and the reason.",
       "narration": "Now watch what happens when that paragraph is flattened into bullets. The same topics are there, and the list looks more organized. But read it as the model would. Remove duplicates and flag similar rows now sit side by side as equals, so which wins when they collide? The paragraph answered that: spelling beats merging, and here is why. The words that carried the priority, the condition and the reason had no place in a list, so they vanished."

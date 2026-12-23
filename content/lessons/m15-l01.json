@@ -23,11 +23,27 @@
     {
       "type": "table",
       "heading": "Three hidden conflicts",
-      "columns": ["Instruction", "Pulls against", "Where it bites"],
+      "columns": [
+        "Instruction",
+        "Pulls against",
+        "Where it bites"
+      ],
       "rows": [
-        ["Under 120 words", "Cover every open issue", "Three issues plus a delay will not fit"],
-        ["Upfront about the delay", "Positive and reassuring", "Does the bad news go first or last?"],
-        ["Friendly, like a colleague", "Professional and formal", "Every greeting and sign-off"]
+        [
+          "Under 120 words",
+          "Cover every open issue",
+          "Three issues plus a delay will not fit"
+        ],
+        [
+          "Upfront about the delay",
+          "Positive and reassuring",
+          "Does the bad news go first or last?"
+        ],
+        [
+          "Friendly, like a colleague",
+          "Professional and formal",
+          "Every greeting and sign-off"
+        ]
       ],
       "narration": "Pair them up and three tensions appear. The word limit fights the demand to cover every issue. Honesty about the delay fights the reassuring tone: does the slip go in the first line or the last? Friendly fights formal in every sentence. None is a flat contradiction. They only bite once the content gets tight, which is why they are easy to miss."
     },
@@ -54,12 +70,30 @@
       "heading": "What tips a silent decision",
       "layout": "hub",
       "nodes": [
-        { "label": "Unranked conflict", "sub": "Two instructions, one answer" },
-        { "label": "Position", "sub": "What came first or last" },
-        { "label": "Wording", "sub": "Which line sounds more forceful" },
-        { "label": "Specificity", "sub": "A number tends to beat an adjective" },
-        { "label": "Examples", "sub": "A sample can outweigh a rule" },
-        { "label": "Model habits", "sub": "Its usual length, tone and caution" }
+        {
+          "label": "Unranked conflict",
+          "sub": "Two instructions, one answer"
+        },
+        {
+          "label": "Position",
+          "sub": "What came first or last"
+        },
+        {
+          "label": "Wording",
+          "sub": "Which line sounds more forceful"
+        },
+        {
+          "label": "Specificity",
+          "sub": "A number tends to beat an adjective"
+        },
+        {
+          "label": "Examples",
+          "sub": "A sample can outweigh a rule"
+        },
+        {
+          "label": "Model habits",
+          "sub": "Its usual length, tone and caution"
+        }
       ],
       "caption": "None of these is a choice you made on purpose.",
       "narration": "So what decides the winner when you have not? Accidents, mostly. Which instruction sits first or last. Which is worded more forcefully. A precise limit, like a word count, tends to beat a soft word like thorough. An example can outweigh a rule. Underneath sit the model's own habits for length and tone. These differ by model and even by run, which is why results feel inconsistent."
@@ -68,10 +102,22 @@
       "type": "steps",
       "heading": "Find the conflicts before the model does",
       "steps": [
-        { "title": "List the instructions", "text": "One per line, including the ones hiding inside long sentences." },
-        { "title": "Pair them up", "text": "For each pair ask: could meeting one fully ever cost me the other?" },
-        { "title": "Pick the winner", "text": "For each real tension, decide which side you would give up first." },
-        { "title": "Write it down", "text": "Add one plain sentence to the prompt that states your choice." }
+        {
+          "title": "List the instructions",
+          "text": "One per line, including the ones hiding inside long sentences."
+        },
+        {
+          "title": "Pair them up",
+          "text": "For each pair ask: could meeting one fully ever cost me the other?"
+        },
+        {
+          "title": "Pick the winner",
+          "text": "For each real tension, decide which side you would give up first."
+        },
+        {
+          "title": "Write it down",
+          "text": "Add one plain sentence to the prompt that states your choice."
+        }
       ],
       "narration": "The fix starts with a short audit. List your instructions one per line. Pair them and ask one question of each pair: could meeting one fully ever cost me the other? Most pairs are harmless. For the few that are not, decide which you would give up first, and write that decision into the prompt as a plain sentence."
     },
@@ -87,7 +133,7 @@
         "text": "Lead with the new launch date, 17 March, and the reason. Then list all three open issues, one line each. Covering every issue matters more than the word count: aim for 120 words, go up to 180 if needed. Warm, plain tone. No spin about the delay."
       },
       "verdict": "One sentence of priority removes the guesswork.",
-      "narration": "Here is the client update again. On the left, the original tug of war. On the right, the same wishes with decisions attached. The delay leads. Every issue gets a line. One sentence says coverage matters more than the word limit, with a ceiling so the model knows how far it may go. Nothing was deleted. The instructions simply stopped competing."
+      "narration": "Here is the client update again. On the left, the original tug of war. On the right, the same wishes with decisions attached. The delay leads. Every issue gets a line. One sentence says coverage matters more than the word limit, with a ceiling so the model knows how far it may go. Nothing you needed was lost. The instructions simply stopped competing."
     },
     {
       "type": "recap",

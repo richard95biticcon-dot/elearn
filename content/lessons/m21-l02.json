@@ -14,11 +14,26 @@
       "heading": "The chain: four links",
       "layout": "flow",
       "nodes": [
-        { "label": "Notes", "sub": "Two messy pages" },
-        { "label": "1. Facts", "sub": "What the notes actually say" },
-        { "label": "2. Outline", "sub": "The order that suits this reader" },
-        { "label": "3. Draft", "sub": "Written from the outline only" },
-        { "label": "4. Edit", "sub": "Cut, check against the facts, polish" }
+        {
+          "label": "Notes",
+          "sub": "Two messy pages"
+        },
+        {
+          "label": "1. Facts",
+          "sub": "What the notes actually say"
+        },
+        {
+          "label": "2. Outline",
+          "sub": "The order that suits this reader"
+        },
+        {
+          "label": "3. Draft",
+          "sub": "Written from the outline only"
+        },
+        {
+          "label": "4. Edit",
+          "sub": "Cut, check against the facts, polish"
+        }
       ],
       "caption": "Each link gets one job, plus the checked output of the link before.",
       "narration": "This is prompt chaining. You break a task into a fixed sequence of steps, and each step's output becomes the next step's input. Our example: Priya is writing a seven hundred word piece for her neighbourhood newsletter about a new food-waste collection, from notes she took at a council briefing. Four links: facts, outline, draft, edit."
@@ -77,10 +92,22 @@
       "type": "steps",
       "heading": "Running a chain by hand",
       "steps": [
-        { "title": "Write the prompts once", "text": "One prompt per link, saved together as a set." },
-        { "title": "Run link one and read it", "text": "Correct the output yourself before it goes any further." },
-        { "title": "Pass on only what is needed", "text": "Paste the checked output into the next link, not the whole history." },
-        { "title": "Repeat to the end", "text": "If the result disappoints, find the link that caused it and tune that one." }
+        {
+          "title": "Write the prompts once",
+          "text": "One prompt per link, saved together as a set."
+        },
+        {
+          "title": "Run link one and read it",
+          "text": "Correct the output yourself before it goes any further."
+        },
+        {
+          "title": "Pass on only what is needed",
+          "text": "Paste the checked output into the next link, not the whole history."
+        },
+        {
+          "title": "Repeat to the end",
+          "text": "If the result disappoints, find the link that caused it and tune that one."
+        }
       ],
       "narration": "To run a chain by hand, write each link's prompt once and save them as a set. Run link one, read the output, correct it, then paste only what the next link needs. One conversation with a message per link works. Separate chats give you more control over what each link sees. A no-code automation tool does the same thing with the pasting done for you."
     },
@@ -122,12 +149,12 @@
       "q": "Your four-link chain produces an article with a wrong deadline in it. The fact list from link 1 shows the right date. Where should you look first?",
       "options": [
         "Link 1, since extraction is where facts enter the chain",
-        "Links 3 and 4, since the fact was right before drafting",
+        "Links 2 to 4, since the fact was still right after link 1",
         "The whole chain, which should become a single prompt",
         "The original notes, which probably held the wrong date"
       ],
       "answer": 1,
-      "why": "Intermediate outputs let you locate a failure. The fact list was correct, so the error entered during drafting or slipped past the edit."
+      "why": "Intermediate outputs let you locate a failure. The fact list was correct, so the error entered in a later link: the outline, the draft or the edit."
     },
     {
       "q": "Which task is the best fit for a prompt chain?",

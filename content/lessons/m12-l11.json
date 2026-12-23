@@ -25,35 +25,65 @@
         "v4 collides with the v3 word limit",
         "Rollback takes seconds"
       ],
-      "narration": "Here is the log Bea wishes she had kept. Four versions, each with three short lines: what changed, why, and what happened. Look at version four. A mission paragraph and a benefits list were added on top of a ninety word limit. The log makes the cause of the stiff, bloated messages obvious, and it makes the repair trivial: go back to version three. Without the log, that repair is an afternoon of guesswork."
+      "narration": "Here is the log Bea wishes she had kept. Four versions, and each change after the first draft has three short lines: what changed, why, and what happened. Look at version four. A mission paragraph and a benefits list were added on top of a ninety word limit. The log makes the cause of the stiff, bloated messages obvious, and it makes the repair trivial: go back to version three. Without the log, that repair is an afternoon of guesswork."
     },
     {
       "type": "steps",
       "heading": "What to record",
       "steps": [
-        { "title": "The full prompt text", "text": "Save the complete version. A description of an edit cannot be restored." },
-        { "title": "What changed", "text": "One line. If it needs a paragraph, you changed too much at once." },
-        { "title": "Why", "text": "The symptom you saw, or the result you were hoping for." },
-        { "title": "What happened", "text": "Better, worse or no difference, and on which test inputs." }
+        {
+          "title": "The full prompt text",
+          "text": "Save the complete version. A description of an edit cannot be restored."
+        },
+        {
+          "title": "What changed",
+          "text": "One line. If it needs a paragraph, you changed too much at once."
+        },
+        {
+          "title": "Why",
+          "text": "The symptom you saw, or the result you were hoping for."
+        },
+        {
+          "title": "What happened",
+          "text": "Better, worse or no difference, and on which test inputs."
+        }
       ],
       "narration": "Record four things. The full text of each version, because you cannot roll back to a description of an edit. What changed, in one line. If that line needs a paragraph, you probably changed too much at once. Why you changed it, meaning the symptom you saw. And what happened when you ran it. That last entry is the one people skip, and it is the one that makes the log worth reading later."
     },
     {
       "type": "compare",
       "heading": "A note that helps, and one that does not",
-      "left": { "label": "Vague note", "text": "v5: improved the prompt, works better now" },
-      "right": { "label": "Useful note", "text": "v5: moved the 90-word limit from the middle to the last line.\nWhy: 2 of 5 test messages ran over 120 words.\nResult: all 5 under 90. Tone unchanged.\nTested with: the same model as v4." },
+      "left": {
+        "label": "Vague note",
+        "text": "v5: improved the prompt, works better now"
+      },
+      "right": {
+        "label": "Useful note",
+        "text": "v5: moved the 90-word limit from the middle to the last line.\nWhy: 2 of 5 test messages ran over 120 words.\nResult: all 5 under 90. Tone unchanged.\nTested with: the same model as v4."
+      },
       "verdict": "Future you needs the change, the reason and the evidence.",
       "narration": "The quality of the note matters. The one on the left says the prompt was improved and works better. In two months that will tell you nothing. The one on the right names the exact edit, the symptom behind it and the result on five test messages. It also records the model. A prompt tuned on one model can behave differently on another, or after the model behind your tool is updated."
     },
     {
       "type": "table",
       "heading": "Where to keep it",
-      "columns": ["Situation", "A lightweight option"],
+      "columns": [
+        "Situation",
+        "A lightweight option"
+      ],
       "rows": [
-        ["A few personal prompts", "One document per prompt, newest version on top"],
-        ["A team's shared prompts", "A shared doc or sheet, with an owner for each prompt"],
-        ["Prompts inside software", "The code repository, with the note in the commit message"]
+        [
+          "A few personal prompts",
+          "One document per prompt, newest version on top"
+        ],
+        [
+          "A team's shared prompts",
+          "A shared doc or sheet, with an owner for each prompt"
+        ],
+        [
+          "Prompts inside software",
+          "The code repository, with the note in the commit message"
+        ]
       ],
       "narration": "Where should the log live? Wherever you will actually keep it up. For a handful of personal prompts, one document per prompt works, with the newest version on top. For a team, a shared document or spreadsheet with a named owner for each prompt. If your prompts live inside software, they belong in the same version control as the code. A plain text file you maintain beats a clever system you abandon."
     },

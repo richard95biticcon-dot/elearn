@@ -18,8 +18,14 @@
     {
       "type": "compare",
       "heading": "Same bug, two reports",
-      "left": { "label": "No evidence", "text": "My sales script is broken. It says something about a key error. How do I fix it?" },
-      "right": { "label": "Evidence", "text": "merge_sales.py fails on the March export. February's worked.\n\nError: KeyError: 'order_date'\n  File \"merge_sales.py\", line 14, in load\nLine 14: df['order_date'] = pd.to_datetime(df['order_date'])\nMarch file, first line: Order Date,Item,Qty,Total\n\nPython 3.11, pandas 2.1, macOS.\nExpected: one merged file. Got: the crash above." },
+      "left": {
+        "label": "No evidence",
+        "text": "My sales script is broken. It says something about a key error. How do I fix it?"
+      },
+      "right": {
+        "label": "Evidence",
+        "text": "merge_sales.py fails on the March export. February's worked.\n\nError: KeyError: 'order_date'\n  File \"merge_sales.py\", line 14, in load\nLine 14: df['order_date'] = pd.to_datetime(df['order_date'])\nMarch file, first line: Order Date,Item,Qty,Total\n\nPython 3.11, pandas 2.1, macOS.\nExpected: one merged file. Got: the crash above."
+      },
       "verdict": "With the evidence on screen, the cause is in plain sight: the column name changed.",
       "narration": "A bakery owner runs a small script that merges monthly sales files, and it fails on March. The report on the left gives the model nothing to work with. The one on the right includes the error, the failing line, the first line of the new file and the setup. Look closely and you can nearly solve it yourself: the script asks for a column by one name, and the March file spells it differently."
     },
@@ -27,11 +33,26 @@
       "type": "steps",
       "heading": "Five things to include",
       "steps": [
-        { "title": "The relevant code", "text": "The part that fails and what it calls. Not the whole project." },
-        { "title": "The full error text", "text": "Copied whole, including the lines that say where it happened." },
-        { "title": "The environment", "text": "Language and library versions, operating system, how you run it." },
-        { "title": "Expected and actual", "text": "What you thought would happen, and what happened instead." },
-        { "title": "What changed", "text": "What last worked, what you changed since, what you already tried." }
+        {
+          "title": "The relevant code",
+          "text": "The part that fails and what it calls. Not the whole project."
+        },
+        {
+          "title": "The full error text",
+          "text": "Copied whole, including the lines that say where it happened."
+        },
+        {
+          "title": "The environment",
+          "text": "Language and library versions, operating system, how you run it."
+        },
+        {
+          "title": "Expected and actual",
+          "text": "What you thought would happen, and what happened instead."
+        },
+        {
+          "title": "What changed",
+          "text": "What last worked, what you changed since, what you already tried."
+        }
       ],
       "narration": "A good report has five parts. The code involved. The complete error. Your environment, meaning versions, operating system and how you run the thing. What you expected next to what actually happened, because the model cannot know a result is wrong unless you say what right looks like. And what changed: the last time it worked, and what you have already tried, so you do not get the same suggestions back."
     },
@@ -39,7 +60,7 @@
       "type": "prompt",
       "heading": "Paste the error whole",
       "label": "Error text",
-      "text": "Traceback (most recent call last):\n  File \"merge_sales.py\", line 31, in <module>\n    main()\n  File \"merge_sales.py\", line 14, in load\n    df['order_date'] = pd.to_datetime(df['order_date'])\nKeyError: 'order_date'",
+      "text": "Traceback (most recent call last):\n  File \"merge_sales.py\", line 31, in <module>\n    main()\n  File \"merge_sales.py\", line 27, in main\n    frames = [load(p) for p in paths]\n  File \"merge_sales.py\", line 14, in load\n    df['order_date'] = pd.to_datetime(df['order_date'])\nKeyError: 'order_date'",
       "notes": [
         "Last line: what went wrong",
         "Lines above: where, and how it got there",
@@ -50,12 +71,27 @@
     {
       "type": "table",
       "heading": "Why the environment changes the answer",
-      "columns": ["Detail", "Why it matters"],
+      "columns": [
+        "Detail",
+        "Why it matters"
+      ],
       "rows": [
-        ["Language and library versions", "Functions are renamed or removed between releases"],
-        ["Operating system", "File paths, commands and permissions differ"],
-        ["How you run it", "Terminal, notebook, container and cloud behave differently"],
-        ["What changed recently", "The last thing you changed is the first suspect"]
+        [
+          "Language and library versions",
+          "Functions are renamed or removed between releases"
+        ],
+        [
+          "Operating system",
+          "File paths, commands and permissions differ"
+        ],
+        [
+          "How you run it",
+          "Terminal, notebook, container and cloud behave differently"
+        ],
+        [
+          "What changed recently",
+          "The last thing you changed is the first suspect"
+        ]
       ],
       "narration": "Versions feel like trivia until the model hands you code written for a release you do not have. Libraries rename and remove things over time, and a model's knowledge leans toward whatever was most common when it was trained. Tell it what you are running and it can match. You do not need to know your versions by heart. Ask the model which command prints them, run it, and paste the result."
     },

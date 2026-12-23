@@ -36,13 +36,37 @@
     {
       "type": "table",
       "heading": "Baseline versus spec: the bug list",
-      "columns": ["Criterion", "Baseline did", "Cost"],
+      "columns": [
+        "Criterion",
+        "Baseline did",
+        "Cost"
+      ],
       "rows": [
-        ["Quotes word for word", "No quotes at all", "High"],
-        ["Counts within 1", "Many, several, some", "High"],
-        ["Bugs and requests apart", "Mixed inside one theme", "Medium"],
-        ["Same headings weekly", "New headings on each run", "Medium"],
-        ["Under 400 words", "Passed: about 300", "None"]
+        [
+          "Quotes word for word",
+          "No quotes at all",
+          "High"
+        ],
+        [
+          "Counts within 1",
+          "Many, several, some",
+          "High"
+        ],
+        [
+          "Bugs and requests apart",
+          "Mixed inside one theme",
+          "Medium"
+        ],
+        [
+          "Same headings weekly",
+          "New headings on each run",
+          "Medium"
+        ],
+        [
+          "Under 400 words",
+          "Passed: well under",
+          "None"
+        ]
       ],
       "narration": "Turn that reading into a bug list. Go through the spec one criterion at a time and write down what the baseline did. Then rank the bugs by the cost you set in stage one. Dana ran the prompt three times, and the headings changed on every run. That is worth knowing. When output differs between runs of the same prompt, the prompt left that decision open. The differences point straight at what you have not yet specified."
     },
@@ -56,11 +80,26 @@
       "type": "steps",
       "heading": "How to run a baseline",
       "steps": [
-        { "title": "Use real input", "text": "A real past case at full size, mess included." },
-        { "title": "Run it three times", "text": "What changes between runs is what the prompt left open." },
-        { "title": "Read it against the spec", "text": "One criterion at a time. Note passes as well as failures." },
-        { "title": "Rank the bugs by cost", "text": "The spec's failure costs decide what gets fixed first." },
-        { "title": "Save it as version 1", "text": "Keep the prompt, the input and the output together." }
+        {
+          "title": "Use real input",
+          "text": "A real past case at full size, mess included."
+        },
+        {
+          "title": "Run it three times",
+          "text": "What changes between runs is what the prompt left open."
+        },
+        {
+          "title": "Read it against the spec",
+          "text": "One criterion at a time. Note passes as well as failures."
+        },
+        {
+          "title": "Rank the bugs by cost",
+          "text": "The spec's failure costs decide what gets fixed first."
+        },
+        {
+          "title": "Save it as version 1",
+          "text": "Keep the prompt, the input and the output together."
+        }
       ],
       "narration": "Here is the routine. Use a real input. Run the prompt three times, because one run can be lucky. Read the output against each criterion and write down passes as well as failures. Rank the bugs by cost. Then save the prompt, the input and the output together as version one. That saved baseline is what every later version has to beat. Without it, you will not know whether a longer prompt is a better one."
     },

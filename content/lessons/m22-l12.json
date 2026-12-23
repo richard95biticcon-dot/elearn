@@ -19,11 +19,26 @@
       "type": "steps",
       "heading": "How to read a transcript",
       "steps": [
-        { "title": "Start at the failure", "text": "State exactly what is wrong in the final result." },
-        { "title": "Walk backwards", "text": "At each step ask: was this reasonable, given what it had seen?" },
-        { "title": "Find the first wrong step", "text": "The earliest point where a fact or a choice went bad." },
-        { "title": "Name the cause", "text": "Brief, context, tool result or tool choice." },
-        { "title": "Fix the cause and rerun", "text": "Then confirm that the first wrong step now goes right." }
+        {
+          "title": "Start at the failure",
+          "text": "State exactly what is wrong in the final result."
+        },
+        {
+          "title": "Walk backwards",
+          "text": "At each step ask: was this reasonable, given what it had seen?"
+        },
+        {
+          "title": "Find the first wrong step",
+          "text": "The earliest point where a fact or a choice went bad."
+        },
+        {
+          "title": "Name the cause",
+          "text": "Brief, context, tool result or tool choice."
+        },
+        {
+          "title": "Fix the cause and rerun",
+          "text": "Then confirm that the first wrong step now goes right."
+        }
       ],
       "narration": "The method has five moves. Start at the failure and state exactly what is wrong. Walk backwards through the transcript. At each step ask one question: was this reasonable, given what the agent had seen so far? Keep going until you reach the earliest step where the answer is no, or where a bad fact first appears. Name the cause, fix it, and rerun to confirm that step now goes right."
     },
@@ -31,22 +46,54 @@
       "type": "chat",
       "heading": "The first wrong step",
       "turns": [
-        { "role": "user", "text": "Schedule 45-minute interviews with these five candidates next week, in Lena's free slots." },
-        { "role": "ai", "text": "Checking Lena's calendar for free slots next week." },
-        { "role": "tool", "text": "Free: Mon 13:00-15:00, Tue 09:00-11:00, Wed 14:00-16:00" },
-        { "role": "ai", "text": "Lena is free on Monday from 1 pm. Booking the first interview for Monday at 1 pm." }
+        {
+          "role": "user",
+          "text": "Schedule 45-minute interviews with these five candidates next week, in Lena's free slots."
+        },
+        {
+          "role": "ai",
+          "text": "Checking Lena's calendar for free slots next week."
+        },
+        {
+          "role": "tool",
+          "text": "Free: Mon 13:00-15:00, Tue 09:00-11:00, Wed 14:00-16:00"
+        },
+        {
+          "role": "ai",
+          "text": "Lena is free on Monday from 1 pm. Booking the first interview for Monday at 1 pm."
+        }
       ],
       "narration": "Here is the scheduling run, near its start. The agent picks the right tool, and the calendar returns free slots. Now look closely at that result: times with no time zone. The calendar system reported them in universal time, and Lena works one hour ahead of that. The agent read the first slot as one o'clock her time, a fair reading of an unlabeled number. Every later booking inherited the error."
     },
     {
       "type": "table",
       "heading": "Four causes, four fixes",
-      "columns": ["Cause", "Sign in the transcript", "Fix"],
+      "columns": [
+        "Cause",
+        "Sign in the transcript",
+        "Fix"
+      ],
       "rows": [
-        ["Bad brief", "It did what you said, not what you meant", "Rewrite the instruction"],
-        ["Missing context", "It guessed a fact it was never given", "Supply the fact, or a way to find it"],
-        ["Misleading tool result", "A result that was wrong, vague or unlabeled", "Fix the output, or explain how to read it"],
-        ["Wrong tool choice", "Right goal, wrong tool or wrong inputs", "Sharpen the tool descriptions"]
+        [
+          "Bad brief",
+          "It did what you said, not what you meant",
+          "Rewrite the instruction"
+        ],
+        [
+          "Missing context",
+          "It guessed a fact it was never given",
+          "Supply the fact, or a way to find it"
+        ],
+        [
+          "Misleading tool result",
+          "A result that was wrong, vague or unlabeled",
+          "Fix the output, or explain how to read it"
+        ],
+        [
+          "Wrong tool choice",
+          "Right goal, wrong tool or wrong inputs",
+          "Sharpen the tool descriptions"
+        ]
       ],
       "narration": "Nearly every first wrong step falls into one of four groups. A bad brief: the agent did what you wrote, and what you wrote was off. Missing context: it had to guess something you knew. A misleading tool result: the tool returned something wrong, vague or unlabeled. Or a wrong tool choice. Our case is the third, with a share of the second. The result had no time zone, and the brief never mentioned one."
     },
@@ -59,7 +106,7 @@
       },
       "right": {
         "label": "Cause fix",
-        "text": "Tool result now reads:\nFree (UTC): Mon 13:00-15:00\n\nBrief now says:\nLena works in Central European Time. Each candidate's time zone is in the sheet. State both local times in every invite."
+        "text": "Tool result now reads:\nFree (UTC): Mon 13:00-15:00\n\nBrief now says:\nLena works in Lagos, which is UTC+1 all year. Each candidate's time zone is in the sheet. State both local times in every invite."
       },
       "verdict": "The patch asks for care. The fix removes the ambiguity that caused the error.",
       "narration": "Two responses. The patch on the left demands care without supplying information. The agent was not careless. It lacked a fact, and no amount of double-checking produces a fact that is absent. The fix on the right labels the tool output and puts the time zones in the brief. If you cannot change the tool, explain in the brief how to read its output. Then rerun and look at that step again."

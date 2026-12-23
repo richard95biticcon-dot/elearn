@@ -20,10 +20,22 @@
       "heading": "The loop",
       "layout": "cycle",
       "nodes": [
-        { "label": "Draft", "sub": "Write the simplest prompt that could work" },
-        { "label": "Run", "sub": "Send it and get a real output" },
-        { "label": "Read", "sub": "Compare the output with what you needed" },
-        { "label": "Revise", "sub": "Change the prompt to close the gap" }
+        {
+          "label": "Draft",
+          "sub": "Write the simplest prompt that could work"
+        },
+        {
+          "label": "Run",
+          "sub": "Send it and get a real output"
+        },
+        {
+          "label": "Read",
+          "sub": "Compare the output with what you needed"
+        },
+        {
+          "label": "Revise",
+          "sub": "Change the prompt to close the gap"
+        }
       ],
       "caption": "Every lap should change something on purpose.",
       "narration": "Four steps, in a circle. Draft: write the simplest prompt that could plausibly work. Run: send it and get a real output, because you cannot judge a prompt by staring at it. Read: compare what came back with what you needed, and name the gap. Revise: change the prompt to close that gap. Then go around again. Everyday tasks often settle after a couple of laps. Prompts you plan to reuse deserve more."
@@ -32,26 +44,48 @@
       "type": "chat",
       "heading": "Lap one: run it, then read it",
       "turns": [
-        { "role": "user", "text": "Write a job ad for a barista." },
-        { "role": "ai", "text": "Join our dynamic team! We are seeking a passionate, customer-focused Barista to deliver exceptional beverage experiences in a fast-paced environment. Competitive pay. Apply today!" }
+        {
+          "role": "user",
+          "text": "Write a job ad for a barista."
+        },
+        {
+          "role": "ai",
+          "text": "Join our dynamic team! We are seeking a passionate, customer-focused Barista to deliver exceptional beverage experiences in a fast-paced environment. Competitive pay. Apply today!"
+        }
       ],
       "narration": "Here is Nora's first lap. The output is not broken. It is a fair answer to a seven word prompt. So read it for gaps. There is no café name, no hours and no pay, and the voice belongs to a large company. Each of those gaps is something the prompt never mentioned. The model filled every hole with the most typical choice, and it will do the same on every reroll."
     },
     {
       "type": "table",
       "heading": "Three laps on one job ad",
-      "columns": ["Lap", "What the read found", "What changed"],
-      "rows": [
-        ["1", "Sounds like a chain. No hours, no pay.", "Added the café, the hours, the pay and a plain voice"],
-        ["2", "Right facts, but 300 words. It is for a window sign.", "Added a 70-word limit and where it will hang"],
-        ["3", "Fits the sign. Nobody knows how to apply.", "Added a last line on how to apply"]
+      "columns": [
+        "Lap",
+        "What the read found",
+        "What changed"
       ],
-      "narration": "Follow her three laps. On the first read, the ad sounds like a chain and lacks the facts, so she adds them. On the second, the facts are right but the ad is far too long for a sign in the window, so she gives a length and says where it will hang. On the third it fits, but nobody is told how to apply. Each lap found one gap, and each revision closed it."
+      "rows": [
+        [
+          "1",
+          "Sounds like a chain. No hours, no pay.",
+          "Added the café, the hours, the pay and a plain voice"
+        ],
+        [
+          "2",
+          "Right facts, but 300 words. It is for a window sign.",
+          "Added a 70-word limit and where it will hang"
+        ],
+        [
+          "3",
+          "Fits the sign. Nobody knows how to apply.",
+          "Added a last line on how to apply"
+        ]
+      ],
+      "narration": "Follow her three laps. On the first read, the ad sounds like a chain and lacks the facts, so she adds them. On the second, the facts are right but the ad is far too long for a sign in the window, so she gives a length and says where it will hang. On the third it fits, but nobody is told how to apply. Each lap showed what was missing, and each revision closed it."
     },
     {
       "type": "prompt",
       "heading": "The prompt after three laps",
-      "label": "Prompt, version 3",
+      "label": "Prompt, version 4",
       "text": "Write a job ad for a weekend barista at Fern and Fig, a 20-seat neighborhood café.\n\nFacts: Saturdays and Sundays, 7am to 2pm. $18 an hour plus tips. Some espresso experience needed. We train on everything else.\n\nVoice: plain and warm, like a note from the owner.\n\nLength: under 70 words. It will be printed as a small sign for the window.\n\nEnd with how to apply: drop in any weekday after 2pm and ask for Nora.",
       "notes": [
         "Lap 1 added the facts and the voice",

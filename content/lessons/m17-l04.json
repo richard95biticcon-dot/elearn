@@ -33,7 +33,7 @@
       "type": "prompt",
       "heading": "Start with an index, not the files",
       "label": "Prompt",
-      "text": "I am writing a grant application to the Alder Foundation for Riverbend Literacy Project. Deadline: May 2.\n\nMaterial I have, not pasted yet:\nA. Funder guidelines, 12 pages\nB. Program report for last year, 30 pages\nC. Budget spreadsheet\nD. Board biographies\nE. Nine participant testimonials\nF. Last year's application, which was rejected\n\nWe will work in steps. Before each step, tell me which items you need and which parts. If something is missing, ask.\n\nStep 1: list what the funder requires. What do you need?",
+      "text": "I am writing a grant application to the Alder Foundation for Riverbend Literacy Project. Deadline: May 2.\n\nMaterial I have, not pasted yet:\nA. Funder guidelines, 12 pages\nB. Program report for last year, 30 pages\nC. Budget spreadsheet, 2 tabs\nD. Board biographies, 3 pages\nE. Nine participant testimonials\nF. Last year's application, 10 pages, which was rejected\n\nWe will work in steps. Before each step, tell me which items you need and which parts. If something is missing, ask.\n\nStep 1: list what the funder requires. What do you need?",
       "notes": [
         "One line per source: what it is, how long",
         "The rejected draft is labeled as rejected",
@@ -46,10 +46,22 @@
       "heading": "The loop for every step",
       "layout": "cycle",
       "nodes": [
-        { "label": "Name the step", "sub": "One output at a time" },
-        { "label": "Load what it needs", "sub": "The relevant source, or part of it" },
-        { "label": "Produce the output", "sub": "Extract, draft or check" },
-        { "label": "Keep the result", "sub": "Carry it forward, let the raw source go" }
+        {
+          "label": "Name the step",
+          "sub": "One output at a time"
+        },
+        {
+          "label": "Load what it needs",
+          "sub": "The relevant source, or part of it"
+        },
+        {
+          "label": "Produce the output",
+          "sub": "Extract, draft or check"
+        },
+        {
+          "label": "Keep the result",
+          "sub": "Carry it forward, let the raw source go"
+        }
       ],
       "caption": "The index stays in view. Raw material comes and goes.",
       "narration": "Each step then runs the same small loop. Name the step. Load what it needs. Produce the output. Keep the result and let the raw material go. After step one, what you carry forward is a short list of requirements, not twelve pages of guidelines. One practical note: in a single chat, anything you paste stays in the history. For large material, run each stage in its own chat and carry the result across."
@@ -57,12 +69,32 @@
     {
       "type": "table",
       "heading": "What to load, and when",
-      "columns": ["Load it", "When", "Grant example"],
+      "columns": [
+        "Load it",
+        "When",
+        "Grant example"
+      ],
       "rows": [
-        ["Up front", "Every step needs it", "Goal, deadline, requirements list"],
-        ["On demand", "One step needs it", "Budget, for the budget narrative"],
-        ["As a pointer", "It might be needed", "Board biographies: listed, not pasted"],
-        ["Not at all", "It would mislead", "Rejected draft, unless studying why it failed"]
+        [
+          "Up front",
+          "Every step needs it",
+          "Goal, deadline, requirements list"
+        ],
+        [
+          "On demand",
+          "One step needs it",
+          "Budget, for the budget narrative"
+        ],
+        [
+          "As a pointer",
+          "It might be needed",
+          "Board biographies: listed, not pasted"
+        ],
+        [
+          "Not at all",
+          "It would mislead",
+          "Rejected draft, unless studying why it failed"
+        ]
       ],
       "narration": "A simple sort helps. Some things belong up front because every step needs them: the goal, the deadline, the requirements. Some load on demand for a single step, as the budget does. Some stay as pointers: the model knows the board biographies exist and can ask. And a few should stay out unless you have a specific use for them, because they would mislead more than they help."
     },

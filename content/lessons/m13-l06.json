@@ -13,12 +13,34 @@
       "type": "anatomy",
       "heading": "The four-part copy brief",
       "parts": [
-        { "kind": "task", "text": "Write a paid social ad for Spoke Call." },
-        { "kind": "context", "label": "Product", "text": "Spoke Call is a mobile bike mechanic. We service your bike in your office car park while you work. A standard service costs 65 and is booked online." },
-        { "kind": "context", "label": "Audience", "text": "People who cycle to work in Leeds, own one bike, and keep putting off a service because a shop keeps the bike for two days." },
-        { "kind": "goal", "label": "Single message", "text": "Your bike gets serviced while you sit at your desk." },
-        { "kind": "format", "label": "Channel", "text": "Headline max 40 characters. Body max 125 characters. One call to action: Book a slot." },
-        { "kind": "constraints", "text": "Use only the facts above." }
+        {
+          "kind": "task",
+          "text": "Write a paid social ad for Spoke Call."
+        },
+        {
+          "kind": "context",
+          "label": "Product",
+          "text": "Spoke Call is a mobile bike mechanic. We service your bike in your office car park while you work. A standard service costs 65 and is booked online."
+        },
+        {
+          "kind": "context",
+          "label": "Audience",
+          "text": "People who cycle to work in Leeds, own one bike, and keep putting off a service because a shop keeps the bike for two days."
+        },
+        {
+          "kind": "goal",
+          "label": "Single message",
+          "text": "Your bike gets serviced while you sit at your desk."
+        },
+        {
+          "kind": "format",
+          "label": "Channel",
+          "text": "Headline max 40 characters. Body max 125 characters. One call to action: Book a slot."
+        },
+        {
+          "kind": "constraints",
+          "text": "Use only the facts above."
+        }
       ],
       "narration": "Start with the brief. It has four core parts. The product, in plain facts including the price. The audience, described by their situation and what holds them back, which is more useful than an age range. The channel, with its real limits. And the hardest line to write: the single message. One sentence, one promise. If you cannot choose, the model will try to fit every benefit into forty characters, and none of them will land."
     },
@@ -31,7 +53,7 @@
       },
       "right": {
         "label": "Five angles",
-        "text": "TIME: Serviced before you clock off.\nWORRY: That clicking will not fix itself.\nMONEY: A full service for 65. Booked in a minute.\nEASE: Lock it up. We do the rest.\nPRIDE: Ride home on a bike that feels new."
+        "text": "TIME: Serviced before you clock off.\nWORRY: That clicking will not fix itself.\nMONEY: A standard service for 65.\nEASE: Lock it up. We do the rest.\nPRIDE: Ride home on a bike that feels new."
       },
       "verdict": "Angles test reasons to care. Rewordings test nothing.",
       "narration": "Here is the difference between wording and angle. On the left, five versions shuffle adjectives around the same claim. Whichever wins, you learn nothing. On the right, each line argues from a different reason: time, a worry, money, effort, pride. Test those and the result tells you something about your customers. Models drift toward the left column because close paraphrases are the most likely way to vary a sentence. You have to ask for the right column by name."
@@ -51,13 +73,31 @@
     {
       "type": "table",
       "heading": "Angles worth asking for",
-      "columns": ["Angle", "The argument it makes"],
+      "columns": [
+        "Angle",
+        "The argument it makes"
+      ],
       "rows": [
-        ["Time", "You get hours back"],
-        ["Worry", "A risk or a hassle goes away"],
-        ["Money", "It costs less, or prevents a bigger cost later"],
-        ["Ease", "Almost no effort is needed from you"],
-        ["Belonging", "People like you already do this"]
+        [
+          "Time",
+          "You get hours back"
+        ],
+        [
+          "Worry",
+          "A risk or a hassle goes away"
+        ],
+        [
+          "Money",
+          "It costs less, or prevents a bigger cost later"
+        ],
+        [
+          "Ease",
+          "Almost no effort is needed from you"
+        ],
+        [
+          "Belonging",
+          "People like you already do this"
+        ]
       ],
       "narration": "You do not need a marketing background to choose angles. A handful cover most products: time, worry, money, ease and belonging. Not all will fit yours. If your service is not cheap, drop the money angle instead of forcing it. Be careful with belonging, the claim that people like the reader already buy from you. It needs real customers and real numbers. If you have them, put them in the brief."
     },
@@ -65,9 +105,18 @@
       "type": "chat",
       "heading": "Narrow, then go deeper",
       "turns": [
-        { "role": "user", "text": "The worry angle fits best. Give me 6 more headlines on that angle only, each built on a different specific worry a bike commuter has. Max 40 characters." },
-        { "role": "ai", "text": "1. Brakes squealing? We come to you.\n2. Do not find out on the hill home.\n3. That wobble is not going away.\n4. Winter is hard on a chain.\n5. Dark evenings need working lights.\n6. Skipping gears? Fixed by home time." },
-        { "role": "user", "text": "2 and 3 are closest to how I talk. Write body text for those two." }
+        {
+          "role": "user",
+          "text": "The worry angle fits best. Give me 6 more headlines on that angle only, each built on a different specific worry a bike commuter has. Max 40 characters."
+        },
+        {
+          "role": "ai",
+          "text": "1. Brakes squealing? We come to you.\n2. Do not find out on the hill home.\n3. That wobble is not going away.\n4. Winter is hard on a chain.\n5. Dark evenings need working lights.\n6. Skipping gears? Fixed by home time."
+        },
+        {
+          "role": "user",
+          "text": "2 and 3 are closest to how I talk. Write body text for those two."
+        }
       ],
       "narration": "Variations are the start of a conversation. Once one angle looks promising, ask for depth inside it. In this exchange, the follow-up requests six headlines on the worry angle, each built on a different specific worry. Same reason, different concrete detail. Then you pick the ones that sound like you. The model supplies range. Choosing stays with you, because you know the customers and it does not."
     },

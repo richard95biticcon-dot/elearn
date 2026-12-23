@@ -15,7 +15,7 @@
       "label": "System prompt",
       "text": "You are a booking assistant for Harbor Lane Travel.\nIMPORTANT: ALWAYS be polite!!!\nCRITICAL: You MUST ALWAYS mention travel insurance!!\nNEVER EVER discuss competitors!\nVERY IMPORTANT: Keep answers SHORT.\nIMPORTANT: ALWAYS confirm dates.\nREMEMBER: ALWAYS mention travel insurance!",
       "notes": [
-        "Six rules, six alarms",
+        "Five rules, six alarms",
         "Insurance: capitals, a label and a repeat",
         "Nothing says which alarm is the real one"
       ],
@@ -25,10 +25,22 @@
       "type": "chat",
       "heading": "What over-emphasis does",
       "turns": [
-        { "role": "user", "text": "What's the carry-on size limit for my flight to Lisbon?" },
-        { "role": "ai", "text": "Carry-on limits depend on your airline, so please check your booking confirmation. Also, have you considered travel insurance? It can protect your trip!" },
-        { "role": "user", "text": "Ok. And what time does your office close today?" },
-        { "role": "ai", "text": "We close at 6 pm. Before you go, don't forget that travel insurance is available for your trip!" }
+        {
+          "role": "user",
+          "text": "What's the carry-on size limit for my flight to Lisbon?"
+        },
+        {
+          "role": "ai",
+          "text": "Carry-on limits depend on your airline, so please check your booking confirmation. Also, have you considered travel insurance? It can protect your trip!"
+        },
+        {
+          "role": "user",
+          "text": "Ok. And what time does your office close today?"
+        },
+        {
+          "role": "ai",
+          "text": "We close at 6 pm. Before you go, don't forget that travel insurance is available for your trip!"
+        }
       ],
       "narration": "This is called over-application. The customer asks about luggage and gets an insurance pitch. Asks about opening hours and gets another. The model is not broken. It was told, loudly and twice, to always mention insurance, and it took that literally. Many current models are highly responsive to instructions, so a rule shouted to fix one missed case can end up applied to every case."
     },
@@ -41,8 +53,14 @@
     {
       "type": "compare",
       "heading": "Calm and scoped beats loud",
-      "left": { "label": "Loud", "text": "CRITICAL: You MUST ALWAYS mention travel insurance!!" },
-      "right": { "label": "Calm, scoped, with a reason", "text": "When a customer books or prices a trip, mention travel insurance once, in one sentence. Many customers do not know we offer it. Leave it out of answers to other questions." },
+      "left": {
+        "label": "Loud",
+        "text": "CRITICAL: You MUST ALWAYS mention travel insurance!!"
+      },
+      "right": {
+        "label": "Calm, scoped, with a reason",
+        "text": "When a customer books or prices a trip, mention travel insurance once, in one sentence. Many customers do not know we offer it. Leave it out of answers to other questions."
+      },
       "verdict": "Say when, how often and why. Volume cannot do that.",
       "narration": "Compare the two versions. The right one is longer and quieter. It says when the rule applies, how often, and why it exists. It also says where the rule stops. This is the first thing to try when an instruction is being missed. Make it clearer, check that nothing else in the prompt contradicts it, and give the reason. A missed instruction is more often unclear or contradicted than too quiet."
     },
@@ -50,22 +68,53 @@
       "type": "steps",
       "heading": "When emphasis is the right fix",
       "steps": [
-        { "title": "Write it calmly first", "text": "Clear, scoped, with a reason. No capitals yet." },
-        { "title": "Test and watch", "text": "Note which specific instruction still gets missed." },
-        { "title": "Check clarity and conflicts", "text": "Is it vague? Does another line pull against it?" },
-        { "title": "Emphasize that one", "text": "One marker: a single capitalized word, or one restatement at the end." },
-        { "title": "Retest for overreach", "text": "Check the rule is not now firing where it should not." }
+        {
+          "title": "Write it calmly first",
+          "text": "Clear, scoped, with a reason. No capitals yet."
+        },
+        {
+          "title": "Test and watch",
+          "text": "Note which specific instruction still gets missed."
+        },
+        {
+          "title": "Check clarity and conflicts",
+          "text": "Is it vague? Does another line pull against it?"
+        },
+        {
+          "title": "Emphasize that one",
+          "text": "One marker: a single capitalized word, or one restatement at the end."
+        },
+        {
+          "title": "Retest for overreach",
+          "text": "Check the rule is not now firing where it should not."
+        }
       ],
       "narration": "Emphasis does have a place, as the last step of a routine. Write the instruction calmly. Test. If one specific instruction still gets missed, check it for vagueness and conflicts. Only then add emphasis, to that one instruction, with a single marker: one capitalized word, or one restatement near the end of the prompt. Then test again, looking for the opposite failure: the rule firing where it should not."
     },
     {
       "type": "table",
       "heading": "Three forms, one small budget",
-      "columns": ["Form", "Reasonable use", "Cost when overused"],
+      "columns": [
+        "Form",
+        "Reasonable use",
+        "Cost when overused"
+      ],
       "rows": [
-        ["Capitals", "One word in one rule: only, never", "Reads as an alarm; the rule spreads"],
-        ["Bold or markers", "One key term in a long prompt", "Scattered marks stop standing out"],
-        ["Repetition", "One rule, restated near the end", "Two copies drift apart when edited"]
+        [
+          "Capitals",
+          "One word in one rule: only, never",
+          "Reads as an alarm; the rule spreads"
+        ],
+        [
+          "Bold or markers",
+          "One key term in a long prompt",
+          "Scattered marks stop standing out"
+        ],
+        [
+          "Repetition",
+          "One rule, restated near the end",
+          "Two copies drift apart when edited"
+        ]
       ],
       "narration": "The three common forms behave a little differently. Capitals are the bluntest: fine on a single word, an alarm when spread across every line. Bold or other markers can highlight a key term, but scatter them and none stands out. Repetition, restating one rule near the end, can help in a long prompt. It has a maintenance cost, because two copies of a rule drift apart when you edit one. Whichever form you choose, the budget is the same: one or two items per prompt."
     },

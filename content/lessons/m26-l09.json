@@ -43,22 +43,57 @@
       "type": "steps",
       "heading": "Review a prompt change like code",
       "steps": [
-        { "title": "State the intent", "text": "One sentence: which behavior should change, and which must not." },
-        { "title": "Show a small diff", "text": "One purpose per change. Large rewrites hide side effects." },
-        { "title": "Attach eval results", "text": "Scores before and after on the same test set, plus any new failures." },
-        { "title": "Get a second reader", "text": "Someone who did not write it checks for conflicts and overreach." },
-        { "title": "Merge, version, deploy", "text": "The version that ships is the version that was tested." }
+        {
+          "title": "State the intent",
+          "text": "One sentence: which behavior should change, and which must not."
+        },
+        {
+          "title": "Show a small diff",
+          "text": "One purpose per change. Large rewrites hide side effects."
+        },
+        {
+          "title": "Attach eval results",
+          "text": "Scores before and after on the same test set, plus any new failures."
+        },
+        {
+          "title": "Get a second reader",
+          "text": "Someone who did not write it checks for conflicts and overreach."
+        },
+        {
+          "title": "Merge, version, deploy",
+          "text": "The version that ships is the version that was tested."
+        }
       ],
       "narration": "Then review changes the way you review code. The author states the intent in one sentence. The change is small and has a single purpose. Eval results from before and after are attached. A second person reads it, looking for rules that now conflict and wording that reaches further than intended. Only then is it merged and given a version. A prompt reviewer does not need to code, only to read carefully."
     },
     {
       "type": "table",
       "heading": "Each version tied to its results",
-      "columns": ["Version", "Change", "Eval", "Model"],
+      "columns": [
+        "Version",
+        "Change",
+        "Eval",
+        "Model"
+      ],
       "rows": [
-        ["v14", "Baseline", "46 of 50 pass", "Pinned version A"],
-        ["v15", "Refund for any unhappy customer", "38 of 50 pass", "Pinned version A"],
-        ["v16", "Damaged, late or missing items", "48 of 50 pass", "Pinned version A"]
+        [
+          "v14",
+          "Baseline",
+          "46 of 50 pass",
+          "Pinned version A"
+        ],
+        [
+          "v15",
+          "Refund for any unhappy customer",
+          "38 of 50 pass",
+          "Pinned version A"
+        ],
+        [
+          "v16",
+          "Damaged, late or missing items",
+          "48 of 50 pass",
+          "Pinned version A"
+        ]
       ],
       "narration": "The piece people skip is tying each version to its results. A table like this answers the questions that matter during an incident: which version is live, what changed, how it scored and on which model. Here, version fifteen would never have shipped, because the eval dropped from forty-six passes to thirty-eight. And if a bad version does get out, rolling back means pointing production at the previous one."
     },
@@ -71,7 +106,7 @@
       },
       "right": {
         "label": "Useful",
-        "text": "Refunds: add missing items as a valid reason.\nWhy: 6 tickets last week where items were missing and the assistant offered only credit.\nEval: 46 to 48 of 50. Two new test cases added from those tickets.\nRisk checked: no change on the damaged or late cases."
+        "text": "Refunds: add missing items as a valid reason.\nWhy: 6 tickets last week where items were missing and the assistant offered only credit.\nEval: 46 to 48 of 50. Two of the 50 cases come from those tickets.\nRisk checked: no change on the damaged or late cases."
       },
       "verdict": "Months from now, the note is the only memory of why this line exists.",
       "narration": "The change note on the left tells a future teammate nothing. The one on the right says what changed, why, what the eval showed and what was checked for side effects. It takes two minutes to write. Months later, when someone wonders whether a line can be deleted, this note is the difference between knowing and guessing. Prompts collect mysterious lines quickly when nobody records the reasons."

@@ -12,11 +12,31 @@
     {
       "type": "table",
       "heading": "The three graders",
-      "columns": ["Grader", "Good at", "Weak at", "Cost"],
+      "columns": [
+        "Grader",
+        "Good at",
+        "Weak at",
+        "Cost"
+      ],
       "rows": [
-        ["Code or formula", "Exact, countable things", "Meaning and quality", "Fast, nearly free"],
-        ["Human", "Judgment and nuance", "Volume, staying consistent", "Slow, tiring"],
-        ["Model judge", "Fuzzy qualities at scale", "Can be wrong, needs a clear rubric", "Cheap, needs checking"]
+        [
+          "Code or formula",
+          "Exact, countable things",
+          "Meaning and quality",
+          "Fast, nearly free"
+        ],
+        [
+          "Human",
+          "Judgment and nuance",
+          "Volume, staying consistent",
+          "Slow, tiring"
+        ],
+        [
+          "Model judge",
+          "Fuzzy qualities at scale",
+          "Can be wrong, needs a clear rubric",
+          "Cheap, needs checking"
+        ]
       ],
       "narration": "Here they are side by side. Code checks, which include spreadsheet formulas, are fast and exact, but only see what can be counted or matched. A human grader understands meaning and catches what nobody thought to write down, but is slow and gets tired. A model judge is a second AI prompt that grades outputs against a rubric. It handles fuzzy qualities at volume, and it can be wrong, so it needs checking too."
     },
@@ -40,7 +60,7 @@
         "Each check returns TRUE or FALSE",
         "Some regional settings use ; instead of ,"
       ],
-      "narration": "On screen are four checks written as spreadsheet formulas, with one flashcard per row. One confirms the question ends in a question mark. One limits the length of the answer. One searches for a phrase Mei does not want. The last counts how many rows passed. Your AI assistant can write formulas like these if you describe the check in plain words. Each one gives a true or false answer, instantly, every time."
+      "narration": "On screen are four checks written as spreadsheet formulas, with one flashcard per row. One confirms the question ends in a question mark. One limits the length of the answer. One searches for a phrase Mei does not want. The last works out what share of the rows passed. Your AI assistant can write formulas like these if you describe the check in plain words. Each one gives a true or false answer, instantly, every time."
     },
     {
       "type": "bullets",
@@ -57,8 +77,14 @@
       "type": "chat",
       "heading": "A model judge at work",
       "turns": [
-        { "role": "user", "text": "Notes: Mitochondria release energy from glucose through respiration.\n\nCard: Q: What do mitochondria do? A: They store the cell's DNA.\n\nDoes the card's answer agree with the notes? Explain briefly, then write PASS or FAIL." },
-        { "role": "ai", "text": "The notes say mitochondria release energy through respiration. The card says they store the cell's DNA, which the notes do not support.\n\nFAIL" }
+        {
+          "role": "user",
+          "text": "Notes: Mitochondria release energy from glucose through respiration.\n\nCard: Q: What do mitochondria do? A: They store the cell's DNA.\n\nDoes the card's answer agree with the notes? Explain briefly, then write PASS or FAIL."
+        },
+        {
+          "role": "ai",
+          "text": "The notes say mitochondria release energy through respiration. The card says they store the cell's DNA, which the notes do not support.\n\nFAIL"
+        }
       ],
       "narration": "The third grader is a model. You give a second prompt the output, the source material and one question to answer, and it returns a verdict. On screen, a judge checks whether a flashcard answer agrees with the notes, and catches one that does not. A judge can read two hundred cards without tiring. It can also be wrong, so you compare it with your own grading. The next lesson covers how to write one well."
     },
@@ -66,9 +92,18 @@
       "type": "steps",
       "heading": "Choosing a grader for each criterion",
       "steps": [
-        { "title": "Can it be counted or matched?", "text": "Use a code check or a formula. Fast, exact and nearly free." },
-        { "title": "Needs judgment, many outputs?", "text": "Use a model judge, and spot-check its verdicts yourself." },
-        { "title": "High stakes or new territory?", "text": "Have a person grade, at least on a sample." }
+        {
+          "title": "Can it be counted or matched?",
+          "text": "Use a code check or a formula. Fast, exact and nearly free."
+        },
+        {
+          "title": "Needs judgment, many outputs?",
+          "text": "Use a model judge, and spot-check its verdicts yourself."
+        },
+        {
+          "title": "High stakes or new territory?",
+          "text": "Have a person grade, at least on a sample."
+        }
       ],
       "narration": "So for each criterion on your list, pick the cheapest grader that can truly measure it. If it can be counted or matched, use a formula. If it needs judgment and there are too many outputs to read, use a model judge and spot check it. If the stakes are high, or you do not yet know what good looks like, a person grades. Most real evals use all three, each on different criteria."
     },

@@ -25,12 +25,30 @@
       "heading": "Six layers of defense",
       "layout": "stack",
       "nodes": [
-        { "label": "Supply the source", "sub": "Paste the document, so the facts are in the prompt" },
-        { "label": "Restrict the answer to it", "sub": "Answer only from the text provided" },
-        { "label": "Ask for quotes", "sub": "Each claim comes with the sentence that supports it" },
-        { "label": "Allow \"not found\"", "sub": "An honest exit when the text is silent" },
-        { "label": "No source? Turn on search", "sub": "Let the tool look it up, and ask for links" },
-        { "label": "Verify what matters", "sub": "Check the claims you will act on" }
+        {
+          "label": "Supply the source",
+          "sub": "Paste the document, so the facts are in the prompt"
+        },
+        {
+          "label": "Restrict the answer to it",
+          "sub": "Answer only from the text provided"
+        },
+        {
+          "label": "Ask for quotes",
+          "sub": "Each claim comes with the sentence that supports it"
+        },
+        {
+          "label": "Allow \"not found\"",
+          "sub": "An honest exit when the text is silent"
+        },
+        {
+          "label": "No source? Turn on search",
+          "sub": "Let the tool look it up, and ask for links"
+        },
+        {
+          "label": "Verify what matters",
+          "sub": "Check the claims you will act on"
+        }
       ],
       "caption": "No single layer is enough. Use several.",
       "narration": "The fixes stack in layers. Supply the source, so the facts are in front of the model. Restrict the answer to that source. Ask for quotes, so each claim arrives with its evidence. Allow not found, so silence in the document does not get filled with a guess. If you have no document, use a tool with search and ask for links. And verify the claims you intend to act on."
@@ -38,8 +56,14 @@
     {
       "type": "compare",
       "heading": "Before and after",
-      "left": { "label": "Before", "text": "Does the warranty on my Norvik D40 dishwasher cover water damage to my floor?" },
-      "right": { "label": "After", "text": "<warranty>\n[full warranty text]\n</warranty>\n\nUsing only the warranty text above: does it cover water damage to my floor caused by a leak?\n\nQuote the exact sentence that supports each point. If the warranty does not address something, write \"Not found in the warranty\" instead of guessing." },
+      "left": {
+        "label": "Before",
+        "text": "Does the warranty on my Norvik D40 dishwasher cover water damage to my floor?"
+      },
+      "right": {
+        "label": "After",
+        "text": "<warranty>\n[full warranty text]\n</warranty>\n\nUsing only the warranty text above: does it cover water damage to my floor caused by a leak?\n\nQuote the exact sentence that supports each point. If the warranty does not address something, write \"Not found in the warranty\" instead of guessing."
+      },
       "verdict": "The source goes in first. The question, the limits and the exit follow.",
       "narration": "Look at the difference. The before prompt asks about a document the model does not have. The after prompt puts the full warranty text first, inside tags, with the question after it. Then come three short instructions: use only this text, quote the sentence behind each point, and write not found where the warranty is silent. Nothing in it tells the model to be accurate. It gives the model what it needs to be accurate."
     },
@@ -52,17 +76,32 @@
         "Each claim has a quote you can search for",
         "An honest gap instead of a guess"
       ],
-      "narration": "Here is the kind of answer that prompt produces. The floor is not covered after all. Each claim comes with a quoted sentence and a section, and one question gets an honest not found. Checking now takes seconds: search the warranty for each quoted sentence and confirm it is really there. A model can misquote, or stitch two sentences into one, so a quote speeds up verification and does not replace it."
+      "narration": "Here is the kind of answer that prompt produces. The floor is not covered after all. Each claim comes with a quoted sentence and a section, and one point gets an honest not found. Checking now takes seconds: search the warranty for each quoted sentence and confirm it is really there. A model can misquote, or stitch two sentences into one, so a quote speeds up verification and does not replace it."
     },
     {
       "type": "table",
       "heading": "No document to paste?",
-      "columns": ["Situation", "What to do"],
+      "columns": [
+        "Situation",
+        "What to do"
+      ],
       "rows": [
-        ["Public, current facts", "Use a tool with search and ask for links"],
-        ["It gives links or references", "Open them. Confirm they exist and say what is claimed."],
-        ["Names, numbers, dates, quotes", "Treat as unverified until checked"],
-        ["Money, health or legal stakes", "Go to the original source or a professional"]
+        [
+          "Public, current facts",
+          "Use a tool with search and ask for links"
+        ],
+        [
+          "It gives links or references",
+          "Open them. Confirm they exist and say what is claimed."
+        ],
+        [
+          "Names, numbers, dates, quotes",
+          "Treat as unverified until checked"
+        ],
+        [
+          "Money, health or legal stakes",
+          "Go to the original source or a professional"
+        ]
       ],
       "narration": "With no document to paste, use a tool that can search the web and ask it to link its sources. Then open the links. A reference can be real and still not say what the answer claims, and a model without search may produce references that do not exist at all. Treat names, numbers, dates and quotations as unverified until checked. When money, health or the law is involved, go to the original source."
     },

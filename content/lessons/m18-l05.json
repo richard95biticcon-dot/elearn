@@ -38,10 +38,26 @@
       "type": "anatomy",
       "heading": "One rule, four parts",
       "parts": [
-        { "kind": "context", "label": "Situation", "text": "When a customer asks for a refund or a replacement," },
-        { "kind": "task", "label": "What to do", "text": "explain the 30-day guarantee and ask for the order number and a photo of the plant." },
-        { "kind": "steps", "label": "Escalation", "text": "Then hand the case to the team, and tell the customer they will hear back within one working day." },
-        { "kind": "goal", "label": "Reason", "text": "Only staff can approve refunds, and a promise we later break is worse for the customer than a short wait." }
+        {
+          "kind": "context",
+          "label": "Situation",
+          "text": "When a customer asks for a refund or a replacement,"
+        },
+        {
+          "kind": "task",
+          "label": "What to do",
+          "text": "explain the 30-day guarantee and ask for the order number and a photo of the plant."
+        },
+        {
+          "kind": "steps",
+          "label": "Escalation",
+          "text": "Then hand the case to the team, and tell the customer they will hear back within one working day."
+        },
+        {
+          "kind": "goal",
+          "label": "Reason",
+          "text": "Only staff can approve refunds, and a promise we later break is worse for the customer than a short wait."
+        }
       ],
       "narration": "Here is the shape to copy. First the situation, so the assistant knows when the rule applies. Then the action, phrased as what to do. Then the escalation: who takes over, and what the customer is told. Last, the reason. The reason does real work. It tells the assistant what the rule protects, which lets it handle cases you did not spell out, such as a customer asking whether a refund is likely."
     },
@@ -61,17 +77,32 @@
         "One calm never, with its reason",
         "Handoff triggers are listed"
       ],
-      "narration": "Here is Fernhill's finished rules section: three rules and a list of handoff triggers. The word never appears once, in a calm sentence with its reason attached. The safety rule is firm, because some limits should be, and it still tells the assistant what to do. Keep hard limits few and plainly worded. And a limit that must hold every time, such as who can issue a refund, is also enforced outside the prompt."
+      "narration": "Here is Fernhill's finished rules section: three rules and a list of handoff triggers. Only one sentence uses the word never, and it is calm, with its reason attached. The safety rule is firm, because some limits should be, and it still tells the assistant what to do. Keep hard limits few and plainly worded. And a limit that must hold every time, such as who can issue a refund, is also enforced outside the prompt."
     },
     {
       "type": "steps",
       "heading": "Turning a never into a rule",
       "steps": [
-        { "title": "Name the situation", "text": "When does this come up? Write that first." },
-        { "title": "Say what to do", "text": "Describe the helpful action that is still allowed." },
-        { "title": "Add the exit", "text": "Who takes over, and what is the customer told?" },
-        { "title": "Give the reason", "text": "One clause on what the rule protects." },
-        { "title": "Lower the volume", "text": "Drop capitals and CRITICAL unless a test shows a rule being ignored." }
+        {
+          "title": "Name the situation",
+          "text": "When does this come up? Write that first."
+        },
+        {
+          "title": "Say what to do",
+          "text": "Describe the helpful action that is still allowed."
+        },
+        {
+          "title": "Add the exit",
+          "text": "Who takes over, and what is the customer told?"
+        },
+        {
+          "title": "Give the reason",
+          "text": "One clause on what the rule protects."
+        },
+        {
+          "title": "Lower the volume",
+          "text": "Drop capitals and CRITICAL unless a test shows a rule being ignored."
+        }
       ],
       "narration": "When you inherit a wall of nevers, convert one line at a time. Name the situation, describe what the assistant may still helpfully do, then add the exit and the reason. Then take out the capitals. If testing later shows one specific rule being ignored, add emphasis to that rule alone, and check it has not started spreading to its neighbors. Emphasis is a tool for a measured problem, not a default tone of voice."
     },

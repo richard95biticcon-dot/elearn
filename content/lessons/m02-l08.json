@@ -13,9 +13,18 @@
       "type": "chat",
       "heading": "The usual follow-up",
       "turns": [
-        { "role": "user", "text": "Write a short post inviting neighbours to volunteer at our community garden." },
-        { "role": "ai", "text": "Calling all green thumbs! Have you ever dreamed of growing your own tomatoes? Our wonderful community garden is looking for amazing volunteers just like you! No experience needed! ... (150 more words)" },
-        { "role": "user", "text": "Make it better." }
+        {
+          "role": "user",
+          "text": "Write a short post inviting neighbours to volunteer at our community garden."
+        },
+        {
+          "role": "ai",
+          "text": "Calling all green thumbs! Have you ever dreamed of growing your own tomatoes? Our wonderful community garden is looking for amazing volunteers just like you! No experience needed! ... (150 more words)"
+        },
+        {
+          "role": "user",
+          "text": "Make it better."
+        }
       ],
       "narration": "Here is the usual pattern. Someone asks for a post inviting neighbours to volunteer at a community garden. The draft is too long and far too excited. The reply is three words: make it better. Now the model has to guess what better means. Shorter? Funnier? More formal? It will pick a direction by itself, and it may well throw out the one line the writer liked."
     },
@@ -23,9 +32,18 @@
       "type": "steps",
       "heading": "Feedback like an editor",
       "steps": [
-        { "title": "Keep", "text": "Name what works, so it survives the rewrite." },
-        { "title": "Change", "text": "Say what should be different, and in which direction." },
-        { "title": "Missing", "text": "Add the facts or points the draft left out." }
+        {
+          "title": "Keep",
+          "text": "Name what works, so it survives the rewrite."
+        },
+        {
+          "title": "Change",
+          "text": "Say what should be different, and in which direction."
+        },
+        {
+          "title": "Missing",
+          "text": "Add the facts or points the draft left out."
+        }
       ],
       "narration": "An editor answers a draft with three kinds of note. Keep: name what is working, because a model asked to revise may rewrite everything, including the line you liked best. Change: say what should be different and in which direction, such as shorter, plainer or less formal. Missing: supply what the draft lacks, usually a fact only you have. The model rereads the whole conversation on each turn, so your notes build on the draft that is already there."
     },
@@ -33,19 +51,25 @@
       "type": "prompt",
       "heading": "The editor's follow-up",
       "label": "Follow-up",
-      "text": "Keep: the tomato question and the line \"no experience needed\".\n\nChange: cut it to half the length and drop the exclamation marks. Friendly, but calmer.\n\nMissing: we meet Saturdays 9 to 12, tools are provided, and people join by replying to the post.\n\nGive me the full revised post.",
+      "text": "Keep: the tomato question and the line \"no experience needed\".\n\nChange: cut it to under 50 words and drop the exclamation marks. Friendly, but calmer.\n\nMissing: we meet Saturdays 9 to 12, tools are provided, and people join by replying to the post.\n\nGive me the full revised post.",
       "notes": [
         "Keep protects what works",
         "Change gives a direction and an amount",
         "Missing adds facts only you have"
       ],
-      "narration": "Here are those notes as a real follow-up to the garden post. The keep line protects two specific things, one of them quoted word for word. The change line gives a direction and an amount: half the length, no exclamation marks, calmer. The missing line adds three facts the first prompt never mentioned. The last line asks for the full revised post, so the answer is ready to use. It took perhaps thirty seconds to write."
+      "narration": "Here are those notes as a real follow-up to the garden post. The keep line protects two specific things, one of them quoted word for word. The change line gives a direction and an amount: under fifty words, no exclamation marks, calmer. The missing line adds three facts the first prompt never mentioned. The last line asks for the full revised post, so the answer is ready to use. It took perhaps thirty seconds to write."
     },
     {
       "type": "compare",
       "heading": "Two second drafts",
-      "left": { "label": "After \"make it better\"", "text": "Attention, garden lovers! Are you ready to dig in and make a difference? Our fantastic community garden is searching for enthusiastic volunteers to join our growing family! ... (140 more words)" },
-      "right": { "label": "After keep, change, missing", "text": "Ever dreamed of growing your own tomatoes? The community garden needs a few more hands. No experience needed, and tools are provided. We meet Saturdays, 9 to 12. Reply to this post to join." },
+      "left": {
+        "label": "After \"make it better\"",
+        "text": "Attention, garden lovers! Are you ready to dig in and make a difference? Our fantastic community garden is searching for enthusiastic volunteers to join our growing family! ... (140 more words)"
+      },
+      "right": {
+        "label": "After keep, change, missing",
+        "text": "Ever dreamed of growing your own tomatoes? The community garden needs a few more hands. No experience needed, and tools are provided. We meet Saturdays, 9 to 12. Reply to this post to join."
+      },
       "verdict": "Vague feedback gets a different draft. Specific feedback gets a better one.",
       "narration": "And the results. After make it better, the second draft is as long and as breathless as the first, with new words. After the editor's notes, it is five short sentences. The tomato question survived, the exclamation marks are gone, and the day, the time and the way to join are all there. Vague feedback produced a different draft. Specific feedback produced a better one."
     },
@@ -63,11 +87,23 @@
     {
       "type": "table",
       "heading": "Follow up, rewrite or restart?",
-      "columns": ["Situation", "Best move"],
+      "columns": [
+        "Situation",
+        "Best move"
+      ],
       "rows": [
-        ["The draft is close and needs adjusting", "Follow up: keep, change, missing"],
-        ["The draft misread the whole task", "Fix your first prompt and run it again"],
-        ["You are making the same correction a third time", "Start a fresh chat"]
+        [
+          "The draft is close and needs adjusting",
+          "Follow up: keep, change, missing"
+        ],
+        [
+          "The draft misread the whole task",
+          "Fix your first prompt and run it again"
+        ],
+        [
+          "You are making the same correction a third time",
+          "Start a fresh chat"
+        ]
       ],
       "narration": "A follow-up is the right tool when the draft is close. When the draft has misread the whole task, piling on corrections is slow. Go back and fix your first prompt, since the misunderstanding started there. Many chat tools let you edit an earlier message and run it again. And if you find yourself making the same correction a third time, the conversation itself has become the problem. That is the subject of the next lesson."
     },

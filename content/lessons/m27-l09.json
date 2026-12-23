@@ -12,12 +12,27 @@
     {
       "type": "table",
       "heading": "What changes and what holds",
-      "columns": ["Changes often", "Holds steady"],
+      "columns": [
+        "Changes often",
+        "Holds steady"
+      ],
       "rows": [
-        ["Model names, limits and prices", "Clear tasks get better answers"],
-        ["Features and settings in each tool", "Models need the context only you have"],
-        ["Which phrasing habits suit a model", "Examples are imitated closely"],
-        ["How literally instructions are followed", "Outputs need checking before they matter"]
+        [
+          "Model names, limits and prices",
+          "Clear tasks get better answers"
+        ],
+        [
+          "Features and settings in each tool",
+          "Models need the context only you have"
+        ],
+        [
+          "Which phrasing habits suit a model",
+          "Examples are imitated closely"
+        ],
+        [
+          "How literally instructions are followed",
+          "Outputs need checking before they matter"
+        ]
       ],
       "narration": "Start by sorting the news into two columns. On the left are things that really do change: which models exist, what they cost, what a tool can do, and which phrasing habits suit a particular model. On the right are things that have held from one model generation to the next, because they come from the task itself: say what is wanted, supply what is not known, check the result. Most hype lives on the left."
     },
@@ -56,17 +71,32 @@
         "text": "\"On long contract summaries, putting the question after the document improved accuracy for us. Here are both prompts and twelve outputs.\"\n\nSpecific task. Visible evidence. Modest scope."
       },
       "verdict": "Specific, shown and modest beats universal, hidden and loud.",
-      "narration": "You can often judge a claim before testing it. Be wary of anything that promises a universal effect, names no task and no model, and shows no outputs. Magic phrases, tips and threats belong here, as the lesson on prompt myths explained. Give more credit to claims that are specific about the task, show their prompts and results, and admit limits. Even then, a claim is a hypothesis about your work until your own test says otherwise."
+      "narration": "You can often judge a claim before testing it. Be wary of anything that promises a universal effect, names no task and no model, and shows no outputs. Magic phrases, tipping and threats belong here, as the lesson on prompt myths explained. Give more credit to claims that are specific about the task, show their prompts and results, and admit limits. Even then, a claim is a hypothesis about your work until your own test says otherwise."
     },
     {
       "type": "steps",
       "heading": "When your model updates",
       "steps": [
-        { "title": "Read the release notes", "text": "Look for changed defaults, behavior and prompting advice." },
-        { "title": "Re-run your eval suite", "text": "Same test set, same criteria, new model. Compare by criterion." },
-        { "title": "Read what changed", "text": "Longer, shorter, more literal, more cautious? Name the shift." },
-        { "title": "Adjust, then simplify", "text": "Fix regressions. Try removing workarounds the new model may not need." },
-        { "title": "Record it", "text": "Add a history line to the prompt's page, with the date and the model." }
+        {
+          "title": "Read the release notes",
+          "text": "Look for changed defaults, behavior and prompting advice."
+        },
+        {
+          "title": "Re-run your eval suite",
+          "text": "Same test set, same criteria, new model. Compare by criterion."
+        },
+        {
+          "title": "Read what changed",
+          "text": "Longer, shorter, more literal, more cautious? Name the shift."
+        },
+        {
+          "title": "Adjust, then simplify",
+          "text": "Fix regressions. Try removing workarounds the new model may not need."
+        },
+        {
+          "title": "Record it",
+          "text": "Add a history line to the prompt's page, with the date and the model."
+        }
       ],
       "narration": "When a model you rely on changes, read the release notes, then re-run your eval suite from the third capstone. Compare by criterion and read the outputs that changed. The estate agent found her listings had become longer, and more literal about a rule she had once written in capitals. The fix was to calm that rule down. Updates sometimes let you delete old workarounds, so test a simpler prompt too."
     },

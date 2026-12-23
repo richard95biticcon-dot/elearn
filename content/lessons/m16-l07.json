@@ -27,11 +27,31 @@
       "type": "anatomy",
       "heading": "The pattern, labeled",
       "parts": [
-        { "kind": "constraints", "label": "Global rule", "text": "Use British spelling throughout the article." },
-        { "kind": "priority", "label": "Local override", "text": "Inside code blocks and inline code, leave every character exactly as written," },
-        { "kind": "context", "label": "Reason", "text": "because code with altered spelling stops working." },
-        { "kind": "constraints", "label": "Everywhere else", "text": "Outside code, including headings and image captions, the British rule applies." },
-        { "kind": "check", "label": "Fallback", "text": "If you cannot tell whether something is code, leave it unchanged and flag it." }
+        {
+          "kind": "constraints",
+          "label": "Global rule",
+          "text": "Use British spelling throughout the article."
+        },
+        {
+          "kind": "priority",
+          "label": "Local override",
+          "text": "Inside code blocks and inline code, leave every character exactly as written,"
+        },
+        {
+          "kind": "context",
+          "label": "Reason",
+          "text": "because code with altered spelling stops working."
+        },
+        {
+          "kind": "constraints",
+          "label": "Everywhere else",
+          "text": "Outside code, including headings and image captions, the British rule applies."
+        },
+        {
+          "kind": "check",
+          "label": "Fallback",
+          "text": "If you cannot tell whether something is code, leave it unchanged and flag it."
+        }
       ],
       "narration": "Here is the pattern in pieces. The global rule comes first, stated plainly. The override names its scope, inside code, and says what to do there: leave every character alone. The reason lets the model handle near cases, such as a file name in the middle of a sentence. One line confirms the rule elsewhere. A fallback covers cases where the model cannot tell which side of the line it is on."
     },
@@ -45,23 +65,53 @@
       "type": "steps",
       "heading": "Writing an override that holds",
       "steps": [
-        { "title": "State the general rule", "text": "One sentence, as the default for everything." },
-        { "title": "Name the scope", "text": "Where or when exactly does the exception apply?" },
-        { "title": "Say what to do there", "text": "Give the replacement behavior, not only what to stop doing." },
-        { "title": "Add the reason", "text": "A short because lets the model judge borderline cases." },
-        { "title": "Keep it adjacent", "text": "Place the exception directly after its rule, not a page later." }
+        {
+          "title": "State the general rule",
+          "text": "One sentence, as the default for everything."
+        },
+        {
+          "title": "Name the scope",
+          "text": "Where or when exactly does the exception apply?"
+        },
+        {
+          "title": "Say what to do there",
+          "text": "Give the replacement behavior, not only what to stop doing."
+        },
+        {
+          "title": "Add the reason",
+          "text": "A short because lets the model judge borderline cases."
+        },
+        {
+          "title": "Keep it adjacent",
+          "text": "Place the exception directly after its rule, not a page later."
+        }
       ],
       "narration": "To write one, start with the general rule as a single sentence. Name the scope of the exception as precisely as you can: a place, a content type, a situation. Say what should happen inside that scope. Add a short reason. Then keep the exception right next to its rule. Put the two a page apart, and the model can apply the rule at one point and the exception at another without connecting them."
     },
     {
       "type": "table",
       "heading": "The same pattern in other work",
-      "columns": ["Global rule", "Local override"],
+      "columns": [
+        "Global rule",
+        "Local override"
+      ],
       "rows": [
-        ["Support replies stay under 120 words", "Refund refusals: use the space needed to explain why"],
-        ["Use metric units", "Recipes from US sources: keep cups, add grams"],
-        ["Formal tone throughout", "In the sign-off: first names are fine"],
-        ["Cite a source for each figure", "Figures from the client's own data: label as internal"]
+        [
+          "Support replies stay under 120 words",
+          "Refund refusals: use the space needed to explain why"
+        ],
+        [
+          "Use metric units",
+          "Recipes from US sources: keep cups, add grams"
+        ],
+        [
+          "Formal tone throughout",
+          "In the sign-off: first names are fine"
+        ],
+        [
+          "Cite a source for each figure",
+          "Figures from the client's own data: label as internal"
+        ]
       ],
       "narration": "The pattern travels well beyond spelling. A support team caps replies at a hundred and twenty words, except when refusing a refund, where a short answer reads as a brush-off. A recipe site uses metric units, but keeps cups in recipes from American sources and adds grams. In each row the override has a clear edge. You could hand any of these to a new colleague and they would know when it applies."
     },
@@ -71,10 +121,10 @@
       "items": [
         "Many exceptions to one rule: the rule itself needs rewriting",
         "Two overrides that overlap need their own order",
-        "A local override cannot lift a rule set in a higher layer",
+        "Don't count on a local override to lift a higher-layer rule",
         "Specific generally wins. Test the cases you care about."
       ],
-      "narration": "Some warnings. If a rule collects five or six exceptions, the rule is wrong, so rewrite it. If two overrides can apply to the same spot, such as code inside a quote, say which one wins. An override also works only within its own layer: an exception written in a message does not lift a fixed rule in a system prompt above it. Finally, specific generally wins. That is a tendency, so test the cases that matter."
+      "narration": "Some warnings. If a rule collects five or six exceptions, the rule is wrong, so rewrite it. If two overrides can apply to the same spot, such as code inside a quote, say which one wins. An override also works only within its own layer: an exception written in a message cannot be relied on to lift a fixed rule in a system prompt above it. Finally, specific generally wins. That is a tendency, so test the cases that matter."
     },
     {
       "type": "recap",

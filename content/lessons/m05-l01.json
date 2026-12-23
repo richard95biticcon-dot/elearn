@@ -20,12 +20,29 @@
       "heading": "Every acronym draws from the same pantry",
       "layout": "hub",
       "nodes": [
-        { "label": "The ingredients" },
-        { "label": "Task", "sub": "What to make or do" },
-        { "label": "Context", "sub": "Situation, audience, purpose" },
-        { "label": "Role", "sub": "The viewpoint and focus to take" },
-        { "label": "Format", "sub": "Shape and length of the answer" },
-        { "label": "Examples and limits", "sub": "What good looks like, where the edges are" }
+        {
+          "label": "The ingredients"
+        },
+        {
+          "label": "Task",
+          "sub": "What to make or do"
+        },
+        {
+          "label": "Context",
+          "sub": "Situation, audience, purpose"
+        },
+        {
+          "label": "Role",
+          "sub": "The viewpoint and focus to take"
+        },
+        {
+          "label": "Format",
+          "sub": "Shape and length of the answer"
+        },
+        {
+          "label": "Examples and limits",
+          "sub": "What good looks like, where the edges are"
+        }
       ],
       "caption": "Frameworks differ in which ingredients they include and what they call them.",
       "narration": "Line the popular frameworks up and you notice they share a pantry. Nearly every letter in every acronym points to one of a handful of ingredients: the task, the context around it, a role, the format of the answer, and examples or limits. Frameworks differ mainly in which ingredients they include and what they call them. A framework is a way to carry those building blocks in your pocket."
@@ -42,7 +59,7 @@
         "text": "Write a toast for my parents' 40th wedding anniversary dinner. I'm their eldest daughter. About 2 minutes spoken. Include the time Dad drove four hours to bring Mum the reading glasses she forgot, and that they met at a pub quiz they lost. Warm, with one gentle joke. End by raising a glass to them both."
       },
       "verdict": "The right side follows no formula and will produce the better toast.",
-      "narration": "Compare these two. The left one follows a formula perfectly, and every slot holds something that tells the model nothing. The right one has no labels at all. It has the speaker, the length, two true stories and the mood. Any assistant will write a better toast from the right side, because it contains the facts a toast is made of. Filling a slot is not the same as informing the model."
+      "narration": "Compare these two. The left one follows a formula perfectly, and the slots add almost nothing beyond the bare task. The right one has no labels at all. It has the speaker, the length, two true stories and the mood. Any assistant will write a better toast from the right side, because it contains the facts a toast is made of. Filling a slot is not the same as informing the model."
     },
     {
       "type": "bullets",
@@ -58,12 +75,27 @@
     {
       "type": "table",
       "heading": "When it adds clutter",
-      "columns": ["Situation", "Better move"],
+      "columns": [
+        "Situation",
+        "Better move"
+      ],
       "rows": [
-        ["A quick question or simple lookup", "Ask in one plain line"],
-        ["A slot you have nothing specific to say in", "Leave it out"],
-        ["A follow-up in the middle of a chat", "Add the missing fact, skip the form"],
-        ["A task that does not fit the letters", "Write what the task needs"]
+        [
+          "A quick question or simple lookup",
+          "Ask in one plain line"
+        ],
+        [
+          "A slot you have nothing specific to say in",
+          "Leave it out"
+        ],
+        [
+          "A follow-up in the middle of a chat",
+          "Add the missing fact, skip the form"
+        ],
+        [
+          "A task that does not fit the letters",
+          "Write what the task needs"
+        ]
       ],
       "narration": "Frameworks also have a cost. A quick question does not need six labeled sections, and wrapping it in them wastes your time. The bigger trap is the empty slot. When a formula has a letter for tone and you have no view on tone, you will be tempted to write something vague just to fill it. Leave it out. And when a task does not fit the letters, trust the task."
     },
@@ -71,10 +103,22 @@
       "type": "steps",
       "heading": "How to use any framework well",
       "steps": [
-        { "title": "Start with the task", "text": "Write what you want in plain words first." },
-        { "title": "Run the checklist", "text": "Go through the letters. Which ingredient is missing?" },
-        { "title": "Fill only what changes the answer", "text": "Skip slots where you have nothing specific to say." },
-        { "title": "Judge the output", "text": "If it is off, look for missing information before a new acronym." }
+        {
+          "title": "Start with the task",
+          "text": "Write what you want in plain words first."
+        },
+        {
+          "title": "Run the checklist",
+          "text": "Go through the letters. Which ingredient is missing?"
+        },
+        {
+          "title": "Fill only what changes the answer",
+          "text": "Skip slots where you have nothing specific to say."
+        },
+        {
+          "title": "Judge the output",
+          "text": "If it is off, look for missing information before a new acronym."
+        }
       ],
       "narration": "Here is how to use any formula in this module. Write the task in plain words first. Run the checklist and see which ingredient is missing. Fill only the slots where you have something specific to say, something that would change the answer. Then judge the output. If it disappoints, the fix is nearly always missing information. Switching to a different acronym with the same thin content changes very little."
     },

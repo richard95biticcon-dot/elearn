@@ -7,7 +7,7 @@
       "type": "title",
       "heading": "The Colleague Mental Model",
       "sub": "Brilliant, willing, and brand new to your situation.",
-      "narration": "A new colleague starts on Monday. Sharp, widely read, quick. You pass their desk, say can you sort out the volunteer thing, and keep walking. A good colleague would chase you down the corridor with questions. An AI usually will not. It will take those eight words and produce something, confidently, for a situation it knows nothing about. This lesson gives you one picture that prevents that."
+      "narration": "A new colleague starts on Monday. Sharp, widely read, quick. You pass their desk, say can you sort out the volunteer thing, and keep walking. A good colleague would chase you down the corridor with questions. An AI usually will not. It will take those seven words and produce something, confidently, for a situation it knows nothing about. This lesson gives you one picture that prevents that."
     },
     {
       "type": "bigidea",
@@ -18,12 +18,32 @@
     {
       "type": "table",
       "heading": "This module, as colleague traits",
-      "columns": ["Trait", "Why", "So you"],
+      "columns": [
+        "Trait",
+        "Why",
+        "So you"
+      ],
       "rows": [
-        ["Widely educated", "Learned from a vast range of text", "Ask for expert-level work"],
-        ["New to your situation", "Sees only what is in the window", "Brief it on who, what and why"],
-        ["Eager to answer", "Writes plausible text even when unsure", "Invite questions and honest gaps"],
-        ["Takes you at your word", "Follows instructions closely", "Say what you actually mean"]
+        [
+          "Widely educated",
+          "Learned from a vast range of text",
+          "Ask for expert-level work"
+        ],
+        [
+          "New to your situation",
+          "Sees only what is in the window",
+          "Brief it on who, what and why"
+        ],
+        [
+          "Eager to answer",
+          "Writes plausible text even when unsure",
+          "Invite questions and honest gaps"
+        ],
+        [
+          "Takes you at your word",
+          "Follows instructions closely",
+          "Say what you actually mean"
+        ]
       ],
       "narration": "Everything in this module fits the picture. The colleague is widely educated, so you can ask for expert work. It is new, so you brief it. It is eager, and will hand you a plausible answer where a person might have said hold on, I need more. So you invite questions and allow it to admit gaps. And it takes you at your word, which means your wording has to say what you mean."
     },
@@ -43,18 +63,36 @@
       "type": "steps",
       "heading": "Running the test",
       "steps": [
-        { "title": "Read it as an outsider", "text": "Forget what you know. Read only the words on the page." },
-        { "title": "List their questions", "text": "Who is it for? What happened before? What does good look like?" },
-        { "title": "Answer them in the prompt", "text": "A sentence each is usually enough." },
-        { "title": "Treat a miss as a gap", "text": "If the answer is off, first ask what the briefing left out." }
+        {
+          "title": "Read it as an outsider",
+          "text": "Forget what you know. Read only the words on the page."
+        },
+        {
+          "title": "List their questions",
+          "text": "Who is it for? What happened before? What does good look like?"
+        },
+        {
+          "title": "Answer them in the prompt",
+          "text": "A sentence each is usually enough."
+        },
+        {
+          "title": "Treat a miss as a gap",
+          "text": "If the answer is off, first ask what the briefing left out."
+        }
       ],
       "narration": "The test takes under a minute. Read your prompt as an outsider would, using only the words on the page. Write down what that person would ask. Then answer those questions inside the prompt, usually in a sentence each. And when a reply still misses, check the briefing before you blame the model. A missing fact is a very common cause, and it is one you can fix immediately."
     },
     {
       "type": "compare",
       "heading": "Hallway request versus real brief",
-      "left": { "label": "Hallway request", "text": "Write something to get more volunteers." },
-      "right": { "label": "Colleague brief", "text": "I coordinate volunteers at Riverside Food Bank. We need 15 more people for Saturday sorting shifts, 8 to 11 am, before the December rush.\n\nWrite a post for our neighbourhood Facebook group. Readers are local parents and retirees who know us but have never volunteered. Friendly, no guilt. Say no experience is needed and one-off shifts are fine. Under 120 words." },
+      "left": {
+        "label": "Hallway request",
+        "text": "Write something to get more volunteers."
+      },
+      "right": {
+        "label": "Colleague brief",
+        "text": "I coordinate volunteers at Riverside Food Bank. We need 15 more people for Saturday sorting shifts, 8 to 11 am, before the December rush.\n\nWrite a post for our neighbourhood Facebook group. Readers are local parents and retirees who know us but have never volunteered. Friendly, no guilt. Say no experience is needed and one-off shifts are fine. Under 120 words."
+      },
       "verdict": "Nothing clever on the right. Only what a new colleague would need to do the job well.",
       "narration": "Here is the volunteer request done properly. The left version is what you would toss over your shoulder in a hallway. The right version is what you would say if you sat down with the new colleague for one minute: who you are, what you need and why now, who will read it, and what a good post looks like. No special technique is involved. It is the information any capable person would need."
     },

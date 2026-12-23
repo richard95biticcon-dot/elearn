@@ -17,18 +17,42 @@
         "With no \"Other\", every item is forced into the nearest label",
         "At scale, mistakes stay invisible unless you look for them"
       ],
-      "narration": "Three things went wrong. The label names were hers, and the model had to guess where the edges were. Is wifi part of the building or a digital service? Second, there was nowhere to put a comment that fit no theme, so each one was pushed into the nearest box. Third, across fourteen hundred rows, errors do not announce themselves. You only find them by looking on purpose, with a sample."
+      "narration": "Three things went wrong. The labels had names but no definitions, so the model had to guess where the edges were. Is wifi part of the building or a digital service? Second, there was nowhere to put a comment that fit no theme, so each one was pushed into the nearest box. Third, across fourteen hundred rows, errors do not announce themselves. You only find them by looking on purpose, with a sample."
     },
     {
       "type": "table",
       "heading": "A label needs a definition and an edge",
-      "columns": ["Label", "Covers", "Does not cover"],
+      "columns": [
+        "Label",
+        "Covers",
+        "Does not cover"
+      ],
       "rows": [
-        ["Hours", "When branches are open or closed", "Times of events"],
-        ["Digital", "Wifi, e-books, website, app, public computers", "The printed collection"],
-        ["Building", "Seating, noise, toilets, heating, access", "Wifi and computers"],
-        ["Staff", "Helpfulness, knowledge and attitude of staff", "How many staff are on duty"],
-        ["Other", "Anything that fits no label above", "Comments a label clearly fits"]
+        [
+          "Hours",
+          "When branches are open or closed",
+          "Times of events"
+        ],
+        [
+          "Digital",
+          "Wifi, e-books, website, app, public computers",
+          "The printed collection"
+        ],
+        [
+          "Building",
+          "Seating, noise, toilets, heating, access",
+          "Wifi and computers"
+        ],
+        [
+          "Staff",
+          "Helpfulness, knowledge and attitude of staff",
+          "How many staff are on duty"
+        ],
+        [
+          "Other",
+          "Anything that fits no label above",
+          "Comments a label clearly fits"
+        ]
       ],
       "narration": "Start with definitions. For each label, write what it covers and, just as useful, what it does not. That third column is where you settle the border disputes in advance: wifi goes to digital services, and event times do not count as opening hours. Keep the list short enough that you could apply it yourself without looking anything up. If you cannot tell two labels apart, the model cannot either."
     },
@@ -36,7 +60,7 @@
       "type": "prompt",
       "heading": "Examples for every label",
       "label": "Prompt",
-      "text": "Labels: Hours, Collection, Digital, Building, Staff, Other.\n(Definitions from the table go here.)\n\nExamples:\n\"Closed every time I finish work\" -> Hours\n\"Never enough copies of new novels\" -> Collection\n\"Wifi drops in the study room\" -> Digital\n\"Too cold to sit and read in winter\" -> Building\n\"Maria at the desk found me three books\" -> Staff\n\"Parking nearby costs too much\" -> Other\n\"Love this place!\" -> Other\n\nRules:\n- Exactly one label per comment. If two fit, choose the main point.\n- Use Other when no label clearly fits. Do not stretch a label.\n- Output one line per comment: ID, label.",
+      "text": "Labels: Hours, Collection, Digital, Building, Staff, Other.\n(Definitions from the table, plus Collection, go here.)\n\nExamples:\n\"Closed every time I finish work\" -> Hours\n\"Never enough copies of new novels\" -> Collection\n\"Wifi drops in the study room\" -> Digital\n\"Too cold to sit and read in winter\" -> Building\n\"Maria at the desk found me three books\" -> Staff\n\"Parking nearby costs too much\" -> Other\n\"Love this place!\" -> Other\n\nRules:\n- Exactly one label per comment. If two fit, choose the main point.\n- Use Other when no label clearly fits. Do not stretch a label.\n- Output one line per comment: ID, label.",
       "notes": [
         "At least one example per label",
         "Other gets examples too, including vague praise",
@@ -54,11 +78,26 @@
       "type": "steps",
       "heading": "Spot-check before you trust the batch",
       "steps": [
-        { "title": "Run a pilot", "text": "Tag the first 50 items only." },
-        { "title": "Read every result", "text": "Mark each label you would have chosen differently." },
-        { "title": "Find the pattern", "text": "Disagreements usually cluster on one or two borders." },
-        { "title": "Fix and rerun", "text": "Sharpen that definition or add an example, then test again." },
-        { "title": "Then scale", "text": "Run the rest in batches with the identical prompt." }
+        {
+          "title": "Run a pilot",
+          "text": "Tag the first 50 items only."
+        },
+        {
+          "title": "Read every result",
+          "text": "Mark each label you would have chosen differently."
+        },
+        {
+          "title": "Find the pattern",
+          "text": "Disagreements usually cluster on one or two borders."
+        },
+        {
+          "title": "Fix and rerun",
+          "text": "Sharpen that definition or add an example, then test again."
+        },
+        {
+          "title": "Then scale",
+          "text": "Run the rest in batches with the identical prompt."
+        }
       ],
       "narration": "Now the step that makes the result trustworthy. Before running fourteen hundred comments, run fifty. Read every one and mark where you disagree with the label. Disagreements usually cluster on one or two borders, which shows you which definition to sharpen or where to add an example. Rerun the pilot until you are satisfied. Then process the rest in batches with the identical prompt, so comment nine hundred is judged by the same rules as comment nine."
     },

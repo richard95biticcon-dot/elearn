@@ -12,8 +12,14 @@
     {
       "type": "compare",
       "heading": "Polite fog versus a clear imperative",
-      "left": { "label": "Polite fog", "text": "Hi! I was wondering if you might be able to help with something. Our Thursday class probably can't happen because Dana is sick, so I guess people should know, and it would be great if there was maybe something about Saturday too? Nothing too long hopefully." },
-      "right": { "label": "Imperative", "text": "Write a cancellation notice for Thursday's 6 pm yoga class.\nGive the reason in one sentence: the instructor is ill.\nOffer the make-up class on Saturday at 10 am.\nKeep it under 80 words." },
+      "left": {
+        "label": "Polite fog",
+        "text": "Hi! I was wondering if you might be able to help with something. Our Thursday 6 pm class probably can't happen because Dana is sick, so I guess people should know, and it would be great if there was maybe something about Saturday at 10 am too? Nothing too long hopefully."
+      },
+      "right": {
+        "label": "Imperative",
+        "text": "Write a cancellation notice for Thursday's 6 pm yoga class.\nGive the reason in one sentence: the instructor is ill.\nOffer the make-up class on Saturday at 10 am.\nKeep it under 80 words."
+      },
       "verdict": "Same facts. On the right, every sentence is a job the model can do.",
       "narration": "Here are two versions of her message. The left one contains the facts, wrapped in hedges: wondering, probably, I guess, maybe. The model has to work out which parts are requests and which are thinking out loud. The right one has four sentences, and each begins with a verb: write, give, offer, keep. Nothing is left to interpret."
     },
@@ -27,18 +33,36 @@
       "type": "steps",
       "heading": "Turning fog into commands",
       "steps": [
-        { "title": "Find the real request", "text": "Ask what you want made or done. That gives you the first verb." },
-        { "title": "Lead with the verb", "text": "Write, list, shorten, check. Move it to the front of the sentence." },
-        { "title": "Split the actions", "text": "One action per sentence. Three jobs means three sentences." },
-        { "title": "Cut the hedges", "text": "Drop maybe, kind of, I guess, if possible. Keep the facts." }
+        {
+          "title": "Find the real request",
+          "text": "Ask what you want made or done. That gives you the first verb."
+        },
+        {
+          "title": "Lead with the verb",
+          "text": "Write, list, shorten, check. Move it to the front of the sentence."
+        },
+        {
+          "title": "Split the actions",
+          "text": "One action per sentence. Three jobs means three sentences."
+        },
+        {
+          "title": "Cut the hedges",
+          "text": "Drop maybe, kind of, I guess, if possible. Keep the facts."
+        }
       ],
       "narration": "The conversion is a short routine. First, find the real request: what do you want made or done? Second, put that verb at the front. Third, split the actions, so a sentence that asks for three things becomes three sentences. Fourth, cut the hedging words and keep the facts they were hiding. This usually takes less time than writing the foggy version did."
     },
     {
       "type": "compare",
       "heading": "One sentence, one action",
-      "left": { "label": "Stacked", "text": "Read the reviews below and summarize them and also pull out any complaints about delivery and suggest a reply to the angriest one, keeping it short." },
-      "right": { "label": "Split", "text": "Summarize the reviews below in three sentences.\nList every complaint about delivery.\nDraft a reply to the angriest review, under 60 words." },
+      "left": {
+        "label": "Stacked",
+        "text": "Read the reviews below and summarize them and also pull out any complaints about delivery and suggest a reply to the angriest one, keeping it short."
+      },
+      "right": {
+        "label": "Split",
+        "text": "Summarize the reviews below in three sentences.\nList every complaint about delivery.\nDraft a reply to the angriest review, under 60 words."
+      },
       "verdict": "Stacked sentences are where instructions get dropped.",
       "narration": "The one action rule deserves a closer look. The left sentence stacks three jobs and a length limit into a single breath. It is unclear which job the limit belongs to, so the model has to guess. And when one sentence carries several jobs, it is easy for one of them to get thin treatment or be skipped. On the right, each job has its own line and its own limit, and you can check the result line by line."
     },
@@ -46,10 +70,22 @@
       "type": "chat",
       "heading": "Clear command in, finished work out",
       "turns": [
-        { "role": "user", "text": "Write a cancellation notice for Thursday's 6 pm yoga class. Give the reason in one sentence: the instructor is ill. Offer the make-up class on Saturday at 10 am. Keep it under 80 words." },
-        { "role": "ai", "text": "Thursday's 6 pm class is cancelled because our instructor is ill. We are sorry for the short notice. A make-up class runs on Saturday at 10 am, and we would love to see you there." },
-        { "role": "user", "text": "Add a line telling people to reply if they cannot make Saturday." },
-        { "role": "ai", "text": "...we would love to see you there. If Saturday does not work for you, reply to this message and we will find another time." }
+        {
+          "role": "user",
+          "text": "Write a cancellation notice for Thursday's 6 pm yoga class. Give the reason in one sentence: the instructor is ill. Offer the make-up class on Saturday at 10 am. Keep it under 80 words."
+        },
+        {
+          "role": "ai",
+          "text": "Thursday's 6 pm class is cancelled because our instructor is ill. We are sorry for the short notice. A make-up class runs on Saturday at 10 am, and we would love to see you there."
+        },
+        {
+          "role": "user",
+          "text": "Add a line telling people to reply if they cannot make Saturday."
+        },
+        {
+          "role": "ai",
+          "text": "...we would love to see you there. If Saturday does not work for you, reply to this message and we will find another time."
+        }
       ],
       "narration": "Here is Mira's imperative version in use. The reply is the notice itself, ready to send, with each instruction visibly followed. Then look at her follow-up. It is one more imperative: add a line. When every instruction is its own sentence, changing the result means adding or editing one sentence, with no need to rewrite the whole request."
     },

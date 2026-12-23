@@ -18,32 +18,78 @@
     {
       "type": "table",
       "heading": "The core playbook",
-      "columns": ["Situation", "Tactic", "Why it fits"],
+      "columns": [
+        "Situation",
+        "Tactic",
+        "Why it fits"
+      ],
       "rows": [
-        ["Requirements are unclear", "Have the AI interview you", "The missing facts are in your head"],
-        ["Output is generic", "Generate many, or add a constraint", "Pushes past the default answer"],
-        ["The decision is risky", "Pre-mortem or devil's advocate", "Counters easy agreement"],
-        ["You will need it again", "Reverse prompt or meta-prompt", "Turns one result into a template"]
+        [
+          "Requirements are unclear",
+          "Have the AI interview you",
+          "The missing facts are in your head"
+        ],
+        [
+          "Output is generic",
+          "Generate many, or add a constraint",
+          "Pushes past the default answer"
+        ],
+        [
+          "The decision is risky",
+          "Pre-mortem or devil's advocate",
+          "Counters easy agreement"
+        ],
+        [
+          "You will need it again",
+          "Reverse prompt or meta-prompt",
+          "Turns one result into a template"
+        ]
       ],
       "narration": "Here are the four situations you will meet most. When you are not sure what you want, or the model lacks facts only you have, let it interview you. When the output is bland, widen the field with many options, or block the default with a constraint. When a decision is risky, ask how it fails, or have the case against it argued. And when something works and you will need it again, turn it into a reusable prompt."
     },
     {
       "type": "table",
       "heading": "Four more matches",
-      "columns": ["Situation", "Tactic", "Why it fits"],
+      "columns": [
+        "Situation",
+        "Tactic",
+        "Why it fits"
+      ],
       "rows": [
-        ["You already have a draft", "Targeted edit", "Keeps your facts and voice"],
-        ["Quality is hard to pin down", "Rubric: grade, then fix the lowest", "Gives improvement a direction"],
-        ["The decision spans several fields", "Expert panel", "Each angle gets full attention"],
-        ["The summary is long or vague", "Chain of density", "More specifics at the same length"]
+        [
+          "You already have a draft",
+          "Targeted edit",
+          "Keeps your facts and voice"
+        ],
+        [
+          "Quality is hard to pin down",
+          "Rubric: grade, then fix the lowest",
+          "Gives improvement a direction"
+        ],
+        [
+          "The decision spans several fields",
+          "Expert panel",
+          "Each angle gets full attention"
+        ],
+        [
+          "The summary is long or vague",
+          "Chain of density",
+          "More specifics at the same length"
+        ]
       ],
       "narration": "Four more matches complete the set. If you have a draft, even a rough one, ask for a targeted edit instead of a fresh version. If better is hard to define, write a rubric and fix the lowest score. If a decision crosses several specialties, convene a panel. If a summary is vague, raise its density at a fixed length. Notice what appears in neither table: tips, threats and magic phrases. They solve none of these problems."
     },
     {
       "type": "compare",
       "heading": "Stacked versus matched",
-      "left": { "label": "Everything at once", "text": "Interview me with 10 questions, then act as a panel of five experts, generate 20 taglines, grade each one with a rubric, run a pre-mortem on the winner and compress it with chain of density. Task: a tagline for our charity 5K." },
-      "right": { "label": "One tactic for the problem", "text": "Our charity 5K taglines keep coming out generic.\n\nGive me 10 taglines for a family-friendly 5K raising money for the Riverside children's ward. Make them differ in approach: funny, heartfelt, plain, built on a number.\n\nDo not use: journey, step, stride, miles." },
+      "left": {
+        "label": "Everything at once",
+        "text": "Interview me with 10 questions, then act as a panel of five experts, generate 20 taglines, grade each one with a rubric, run a pre-mortem on the winner and compress it with chain of density. Task: a tagline for our charity 5K."
+      },
+      "right": {
+        "label": "One tactic for the problem",
+        "text": "Our charity 5K taglines keep coming out generic.\n\nGive me 10 taglines for a family-friendly 5K raising money for the Riverside children's ward. Make them differ in approach: funny, heartfelt, plain, built on a number.\n\nDo not use: journey, step, stride, miles."
+      },
       "verdict": "The problem was generic output. One fitting tactic beats six stacked ones.",
       "narration": "Now see the difference in practice. Noor is organizing a charity run, and the taglines keep coming out bland. The left prompt throws six tactics at a one-line task. It will take ages, and if the result is good she will not know which part helped. The right prompt starts from the diagnosis, generic output, and applies the matching tactic: many options, plus a constraint. It is shorter, faster and easy to adjust."
     },
@@ -51,10 +97,22 @@
       "type": "steps",
       "heading": "Choosing in ten seconds",
       "steps": [
-        { "title": "Try the plain version", "text": "A clear, specific prompt first. Often that is enough." },
-        { "title": "Name what went wrong", "text": "Missing facts? Bland? Too agreeable? Not reusable?" },
-        { "title": "Pick one tactic", "text": "Use the playbook row that matches the problem." },
-        { "title": "Judge, then adjust", "text": "Still stuck? Rename the problem. Add a second tactic only for a second problem." }
+        {
+          "title": "Try the plain version",
+          "text": "A clear, specific prompt first. Often that is enough."
+        },
+        {
+          "title": "Name what went wrong",
+          "text": "Missing facts? Bland? Too agreeable? Not reusable?"
+        },
+        {
+          "title": "Pick one tactic",
+          "text": "Use the playbook row that matches the problem."
+        },
+        {
+          "title": "Judge, then adjust",
+          "text": "Still stuck? Rename the problem. Add a second tactic only for a second problem."
+        }
       ],
       "narration": "The routine goes like this. Start with a plain, clear prompt, because tactics are for when simple falls short. If the result disappoints, name what went wrong in one phrase. Find that row in the playbook and apply its tactic. Then judge the new result. Tactics can follow one another when problems do. Noor might use an interview for her sponsor letter today, and next week reverse a thank-you note she loved into a template."
     },
@@ -62,7 +120,7 @@
       "type": "prompt",
       "heading": "One opening line per situation",
       "label": "Opening lines",
-      "text": "Unclear: Before you start, ask me up to 5 questions that would change the result.\nGeneric: Give me 10 options that differ in approach.\nRisky: Assume this failed six months from now. Why, most likely first?\nReuse: What prompt would reliably produce more outputs like this one?\nDraft: Keep my wording. Change only these three things.\nQuality: Grade it against this rubric, then fix the lowest score.\nCross-field: Answer as three specialists, then synthesize.\nVague summary: Same length, more specifics from the source.",
+      "text": "Unclear: Before you start, ask me up to 5 questions that would change the result.\nGeneric: Give me 10 options that differ in approach.\nRisky: It is six months from now and this failed. Why, likeliest first?\nReuse: What prompt would reliably produce more outputs like this one?\nDraft: Keep my wording. Change only these three things.\nQuality: Grade it against this rubric, then fix the lowest score.\nCross-field: Answer as three specialists, then synthesize.\nVague summary: Same length, more specifics from the source.",
       "notes": [
         "One line per situation",
         "Extend each with your task and its details"

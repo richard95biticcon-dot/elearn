@@ -21,7 +21,7 @@
         "text": "Tighten my cover letter for the job ad below. Keep my voice.\n\nJOB AD:\n\"\"\"\nMarketing Coordinator at Tidewater Kayaks. You will run our email calendar and seasonal campaigns...\n\"\"\"\n\nMY LETTER:\n\"\"\"\nDear Hiring Team, I am writing to express my interest in...\n\"\"\""
       },
       "verdict": "Left: advice about cover letters in general. Right: edits to this one.",
-      "narration": "Look at the difference. The left prompt describes the letter, so the model has to imagine a typical flat cover letter and advise on that. The right prompt hands over both real documents. Now the model can quote your weak sentences, spot a requirement in the ad you never addressed, and cut the paragraph that repeats your resume. A description gives the model your opinion of the material. The material lets it form its own."
+      "narration": "Look at the difference. The left prompt describes the letter, so the model has to imagine a typical flat cover letter and advise on that. The right prompt hands over both real documents. Now the model can quote your weak sentences, spot a requirement in the ad you never addressed, and cut the paragraph that says the same thing twice. A description gives the model your opinion of the material. The material lets it form its own."
     },
     {
       "type": "bigidea",
@@ -45,10 +45,24 @@
       "type": "anatomy",
       "heading": "Label it and fence it off",
       "parts": [
-        { "kind": "task", "text": "Rewrite my cover letter so it answers the three main requirements in the job ad. Keep it under 250 words and keep my voice." },
-        { "kind": "input", "label": "Input 1: job ad", "text": "JOB AD:\n\"\"\"\nMarketing Coordinator at Tidewater Kayaks. Plan the email calendar, write seasonal campaigns, report results monthly.\n\"\"\"" },
-        { "kind": "input", "label": "Input 2: my letter", "text": "MY LETTER:\n\"\"\"\nDear Hiring Team, I am writing to express my interest in the Marketing Coordinator role. I have always loved the outdoors...\n\"\"\"" },
-        { "kind": "check", "text": "Before the rewrite, list the three requirements you found in the ad so I can confirm them." }
+        {
+          "kind": "task",
+          "text": "Rewrite my cover letter so it answers the three main requirements in the job ad. Keep it under 250 words and keep my voice."
+        },
+        {
+          "kind": "input",
+          "label": "Input 1: job ad",
+          "text": "JOB AD:\n\"\"\"\nMarketing Coordinator at Tidewater Kayaks. Plan the email calendar, write seasonal campaigns, report results monthly.\n\"\"\""
+        },
+        {
+          "kind": "input",
+          "label": "Input 2: my letter",
+          "text": "MY LETTER:\n\"\"\"\nDear Hiring Team, I am writing to express my interest in the Marketing Coordinator role. I have always loved the outdoors...\n\"\"\""
+        },
+        {
+          "kind": "check",
+          "text": "Before the rewrite, list the three requirements you found in the ad so I can confirm them."
+        }
       ],
       "narration": "When you paste material, do two things: label it, and fence it off. Here the job ad and the letter each get a plain label and sit inside triple quotes. The model can now tell your instructions from the ad, and the ad from the letter. Without fences, a line in the ad such as apply by Friday could be read as a request aimed at the model. The exact marker matters little. Use it consistently."
     },
@@ -56,23 +70,53 @@
       "type": "steps",
       "heading": "The handover routine",
       "steps": [
-        { "title": "Paste, don't describe", "text": "Use the real text or data, not your summary of it." },
-        { "title": "Trim to what matters", "text": "One section, not the whole report, if only one section is relevant." },
-        { "title": "Label each piece", "text": "Give every item a plain name: JOB AD, MY LETTER, SURVEY DATA." },
-        { "title": "Fence it off", "text": "Wrap each piece in quotes or tags so it cannot blur into your instructions." },
-        { "title": "Refer to it by name", "text": "\"Using the job ad, rewrite my letter\" beats \"rewrite this\"." }
+        {
+          "title": "Paste, don't describe",
+          "text": "Use the real text or data, not your summary of it."
+        },
+        {
+          "title": "Trim to what matters",
+          "text": "One section, not the whole report, if only one section is relevant."
+        },
+        {
+          "title": "Label each piece",
+          "text": "Give every item a plain name: JOB AD, MY LETTER, SURVEY DATA."
+        },
+        {
+          "title": "Fence it off",
+          "text": "Wrap each piece in quotes or tags so it cannot blur into your instructions."
+        },
+        {
+          "title": "Refer to it by name",
+          "text": "\"Using the job ad, rewrite my letter\" beats \"rewrite this\"."
+        }
       ],
       "narration": "Here is the routine. Paste the real thing. Trim it to the part that matters, because a whole report is noise if you care about one section. Label each piece and fence it off. Then refer to the pieces by name in your instruction. With long material, one more habit helps: put the material first and your question after it. A later module covers that layout in detail."
     },
     {
       "type": "table",
       "heading": "Does this prompt need an input block?",
-      "columns": ["Request", "Input block?"],
+      "columns": [
+        "Request",
+        "Input block?"
+      ],
       "rows": [
-        ["Suggest names for a new bakery", "No. Nothing exists yet"],
-        ["Improve my bakery's About page", "Yes. Paste the page"],
-        ["Is this lease clause unusual?", "Yes. Paste the clause"],
-        ["Explain how leases work in general", "No. General knowledge"]
+        [
+          "Suggest names for a new bakery",
+          "No. Nothing exists yet"
+        ],
+        [
+          "Improve my bakery's About page",
+          "Yes. Paste the page"
+        ],
+        [
+          "Is this lease clause unusual?",
+          "Yes. Paste the clause"
+        ],
+        [
+          "Explain how leases work in general",
+          "No. General knowledge"
+        ]
       ],
       "narration": "Not every prompt has an input block. If you are asking for something new, or for a general explanation, there is nothing to hand over. The test is whether the task is about a specific thing that already exists. Improve my page, check this clause, answer this email. The word this is the giveaway. If your prompt says this or my and nothing is pasted, the model fills the gap with a guess."
     },

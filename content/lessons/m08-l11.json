@@ -25,11 +25,26 @@
       "type": "steps",
       "heading": "From dump to prompt in five steps",
       "steps": [
-        { "title": "Dump", "text": "Type or dictate everything. Do not sort and do not edit." },
-        { "title": "Ask for a restructure", "text": "Have the AI organize the notes into a prompt, without doing the task." },
-        { "title": "Review it", "text": "Check what was dropped, what was added and what is ranked wrong." },
-        { "title": "Fix and fill the gaps", "text": "Answer its questions. Restore lost details. Resolve conflicts." },
-        { "title": "Run it", "text": "Use the finished prompt in a fresh chat." }
+        {
+          "title": "Dump",
+          "text": "Type or dictate everything. Do not sort and do not edit."
+        },
+        {
+          "title": "Ask for a restructure",
+          "text": "Have the AI organize the notes into a prompt, without doing the task."
+        },
+        {
+          "title": "Review it",
+          "text": "Check what was dropped, what was added and what is ranked wrong."
+        },
+        {
+          "title": "Fix and fill the gaps",
+          "text": "Answer its questions. Restore lost details. Resolve conflicts."
+        },
+        {
+          "title": "Run it",
+          "text": "Use the finished prompt in a fresh chat."
+        }
       ],
       "narration": "The method has five steps. Dump everything. Then ask the AI to restructure your notes into a prompt, and tell it clearly not to do the task yet. Third, review what it produced. This is the step that decides whether the method works. Fourth, fix what the review turned up and fill any gaps. Fifth, run the finished prompt, ideally in a fresh chat, so the messy draft is not sitting in the background."
     },
@@ -49,9 +64,18 @@
       "type": "chat",
       "heading": "What comes back, and the review",
       "turns": [
-        { "role": "ai", "text": "Audience: about 15 seniors, some rarely use email.\nSession: 2 hours, one break, no slides, hands-on practice.\nDeliverables: session plan, fridge handout.\nAssumed: attendees bring their own phones.\nQuestions: Is there wifi? What is the one key takeaway?" },
-        { "role": "user", "text": "You dropped two things: I went too fast last time, and I don't want to scare them. Add both under Tone and pacing. Don't assume phones, half won't bring one. Key takeaway: when in doubt, stop and ask someone." },
-        { "role": "ai", "text": "Updated. Added a Tone and pacing section, removed the phone assumption, and put the takeaway first in the Goal section." }
+        {
+          "role": "ai",
+          "text": "Goal: spotting online scams, with real examples.\nAudience: about 15 seniors, some rarely use email.\nSession: 2 hours, a break, no slides, practice.\nDeliverables: plan, fridge handout.\nAssumed: they bring phones.\nQuestions: Wifi? Key takeaway?"
+        },
+        {
+          "role": "user",
+          "text": "You dropped two things: I went too fast last time, and I don't want to scare them. Add both under Tone and pacing. Don't assume phones, half won't bring one. Key takeaway: when in doubt, stop and ask someone."
+        },
+        {
+          "role": "ai",
+          "text": "Updated. Added a Tone and pacing section, removed the phone assumption, and put the takeaway first in the Goal section."
+        }
       ],
       "narration": "And here is why the review matters. The restructured version looks excellent: clean sections, sensible labels. But compare it with the dump. Two things are gone, the pacing problem from last time and the wish not to frighten anyone. They are soft, human details, the kind a tidy summary can quietly lose. One assumption crept in as well. A neat layout makes a prompt look complete. Only a check against your own notes tells you whether it is."
     },

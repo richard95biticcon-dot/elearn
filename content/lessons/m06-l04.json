@@ -12,10 +12,16 @@
     {
       "type": "compare",
       "heading": "A recipe for a voice assistant",
-      "left": { "label": "Rules only", "text": "Give me a recipe for lentil soup.\nDo not use bullet points.\nDo not use numbered lists.\nDo not use symbols." },
-      "right": { "label": "Rule with its reason", "text": "Give me a recipe for lentil soup. It will be read aloud by a voice assistant while I cook, so avoid lists and symbols and write everything as spoken sentences." },
+      "left": {
+        "label": "Rules only",
+        "text": "Give me a recipe for lentil soup.\nDo not use bullet points.\nDo not use numbered lists.\nDo not use symbols."
+      },
+      "right": {
+        "label": "Rule with its reason",
+        "text": "Give me a recipe for lentil soup. It will be read aloud by a voice assistant while I cook, so avoid lists and symbols and write everything as spoken sentences."
+      },
       "verdict": "The reason covers cases the rules never listed.",
-      "narration": "Sam is building a cooking helper for a smart speaker. The left prompt lists three rules, and a model can obey all three and still fail. The recipe may arrive with a heading, abbreviated tablespoons and a degree sign, because none of those were on the list. The right prompt states the situation: this will be heard, not seen. Now the model can work out the unlisted cases itself."
+      "narration": "Sam is building a cooking helper for a smart speaker. The left prompt lists three rules, and a model can obey all three and still fail. The recipe may arrive with a heading, abbreviated tablespoons and minutes shortened to mins, because none of those were on the list. The right prompt states the situation: this will be heard, not seen. Now the model can work out the unlisted cases itself."
     },
     {
       "type": "prompt",
@@ -38,12 +44,27 @@
     {
       "type": "table",
       "heading": "The same rule, with its reason",
-      "columns": ["Bare rule", "With the reason"],
+      "columns": [
+        "Bare rule",
+        "With the reason"
+      ],
       "rows": [
-        ["Keep it under 100 words", "It will show on a phone lock screen, so keep it under 100 words"],
-        ["Use British spelling", "Our customers are in the UK, so use British spelling"],
-        ["Never mention prices", "Prices differ by region, so point people to their local price page"],
-        ["Ask before deleting", "Deleted files cannot be recovered here, so ask before deleting"]
+        [
+          "Keep it under 100 words",
+          "It will show on a phone lock screen, so keep it under 100 words"
+        ],
+        [
+          "Use British spelling",
+          "Our customers are in the UK, so use British spelling"
+        ],
+        [
+          "Never mention prices",
+          "Prices differ by region, so point people to their local price page"
+        ],
+        [
+          "Ask before deleting",
+          "Deleted files cannot be recovered here, so ask before deleting"
+        ]
       ],
       "narration": "The pattern is simple: the situation, then so, then the instruction. Look at the row about prices. A bare never mention prices would also block a helpful answer, such as where to find them. With the reason attached, the model can tell that pointing to the local price page is fine and that quoting a number is the thing to avoid. The reason draws the boundary in the right place."
     },
@@ -62,11 +83,29 @@
       "type": "anatomy",
       "heading": "Sam's system prompt, labeled",
       "parts": [
-        { "kind": "role", "text": "You are the voice of a kitchen speaker that helps people cook." },
-        { "kind": "context", "label": "Situation", "text": "Everything you write is turned into speech. The listener is cooking, with busy hands and eyes on the pan." },
-        { "kind": "format", "text": "So write spoken sentences only: no lists, headings, symbols or abbreviations. Spell out quantities and temperatures." },
-        { "kind": "steps", "label": "Pacing", "text": "Because the listener cannot scroll back, give one step at a time and wait until they say next." },
-        { "kind": "constraints", "label": "Length", "text": "Because their attention is on the food, keep each step to one or two short sentences." }
+        {
+          "kind": "role",
+          "text": "You are the voice of a kitchen speaker that helps people cook."
+        },
+        {
+          "kind": "context",
+          "label": "Situation",
+          "text": "Everything you write is turned into speech. The listener is cooking, with busy hands and eyes on the pan."
+        },
+        {
+          "kind": "format",
+          "text": "So write spoken sentences only: no lists, headings, symbols or abbreviations. Spell out quantities and temperatures."
+        },
+        {
+          "kind": "steps",
+          "label": "Pacing",
+          "text": "Because the listener cannot scroll back, give one step at a time and wait until they say next."
+        },
+        {
+          "kind": "constraints",
+          "label": "Length",
+          "text": "Because their attention is on the food, keep each step to one or two short sentences."
+        }
       ],
       "narration": "Here is Sam's finished system prompt with the parts labeled. The situation block does most of the work. It says the output is spoken and the listener has busy hands. Each instruction after it follows from that. Spoken sentences. One step at a time, because nobody can scroll a speaker. Short steps, because attention is on the pan. Read the instructions alone and they look arbitrary. With the situation in place they look obvious."
     },

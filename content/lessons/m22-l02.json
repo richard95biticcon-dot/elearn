@@ -14,11 +14,26 @@
       "heading": "One tool call, start to finish",
       "layout": "flow",
       "nodes": [
-        { "label": "Tools are described", "sub": "The app gives the model a list: name, purpose, inputs" },
-        { "label": "Model requests a call", "sub": "A structured message: which tool, which inputs" },
-        { "label": "App runs the tool", "sub": "Real code, outside the model" },
-        { "label": "Result comes back", "sub": "Added to the conversation as text" },
-        { "label": "Model continues", "sub": "It answers, or asks for another call" }
+        {
+          "label": "Tools are described",
+          "sub": "The app gives the model a list: name, purpose, inputs"
+        },
+        {
+          "label": "Model requests a call",
+          "sub": "A structured message: which tool, which inputs"
+        },
+        {
+          "label": "App runs the tool",
+          "sub": "Real code, outside the model"
+        },
+        {
+          "label": "Result comes back",
+          "sub": "Added to the conversation as text"
+        },
+        {
+          "label": "Model continues",
+          "sub": "It answers, or asks for another call"
+        }
       ],
       "caption": "This is called tool use, or function calling.",
       "narration": "The handoff has a name: tool use, also called function calling. First, the application gives the model a list of tools, each with a name, a purpose and its inputs. When a tool would help, the model writes a structured request naming the tool and the inputs. The application runs the real code and puts the result back into the conversation. The model reads it, then answers or asks for another call."
@@ -27,11 +42,26 @@
       "type": "chat",
       "heading": "Where is my order?",
       "turns": [
-        { "role": "system", "text": "Tool: get_order_status(order_number). Looks up a Fernhill Nursery order. Returns status, carrier and expected delivery date." },
-        { "role": "user", "text": "Hi, where's my order? It's number 48213." },
-        { "role": "ai", "text": "Request: get_order_status, order_number 48213" },
-        { "role": "tool", "text": "status: shipped. carrier: ParcelLine. expected: 14 May. items: 2 of 3 shipped, 1 on backorder." },
-        { "role": "ai", "text": "Your order shipped with ParcelLine and should arrive on 14 May. One thing to know: two of your three plants are in this parcel. The third is on backorder." }
+        {
+          "role": "system",
+          "text": "Tool: get_order_status(order_number). Looks up a Larkfield Nursery order. Returns status, carrier and expected delivery date."
+        },
+        {
+          "role": "user",
+          "text": "Hi, where's my order? It's number 48213."
+        },
+        {
+          "role": "ai",
+          "text": "Request: get_order_status, order_number 48213"
+        },
+        {
+          "role": "tool",
+          "text": "status: shipped. carrier: ParcelLine. expected: 14 May. items: 2 of 3 shipped, 1 on backorder."
+        },
+        {
+          "role": "ai",
+          "text": "Your order shipped with ParcelLine and should arrive on 14 May. One thing to know: two of your three plants are in this parcel. The third is on backorder."
+        }
       ],
       "narration": "Here it is in a plant shop's support assistant. The top line is what the model was told about its one tool. A customer asks about an order. The model cannot know the answer, so it requests a lookup with the order number. The application runs it and returns the result. Only then does the model reply, passing on a detail the customer never asked about, because it was in the result."
     },
@@ -55,12 +85,32 @@
     {
       "type": "table",
       "heading": "When tool use goes wrong",
-      "columns": ["What you see", "Likely cause", "What helps"],
+      "columns": [
+        "What you see",
+        "Likely cause",
+        "What helps"
+      ],
       "rows": [
-        ["Answers from memory, no lookup", "It did not see a tool as relevant", "Name the tool or source in your request"],
-        ["Calls the wrong tool", "Two descriptions overlap", "Sharper descriptions, fewer tools"],
-        ["Call fails or returns nothing", "A wrong or missing input", "Give the exact ID, date or name"],
-        ["Confident answer, wrong facts", "It misread the result", "Ask it to quote what the tool returned"]
+        [
+          "Answers from memory, no lookup",
+          "It did not see a tool as relevant",
+          "Name the tool or source in your request"
+        ],
+        [
+          "Calls the wrong tool",
+          "Two descriptions overlap",
+          "Sharper descriptions, fewer tools"
+        ],
+        [
+          "Call fails or returns nothing",
+          "A wrong or missing input",
+          "Give the exact ID, date or name"
+        ],
+        [
+          "Confident answer, wrong facts",
+          "It misread the result",
+          "Ask it to quote what the tool returned"
+        ]
       ],
       "narration": "If you only use assistants, this view explains the common failures. An assistant that answers from memory did not see a tool as relevant, so name the tool or the source. One that picks the wrong tool is often choosing between descriptions that overlap. A failed call usually lacked an exact input, such as an order number. And a confident wrong answer can come from misreading a perfectly good result."
     },
@@ -90,7 +140,7 @@
   ],
   "takeaways": [
     "In tool use, the model writes a request and the application runs the tool and returns the result.",
-    "The model picks tools from their names and descriptions alone, so each description is a prompt.",
+    "The model learns what a tool does from its name and description, so each description is a prompt.",
     "A tool result is text the model reads; it can be misread, or covered over when a call fails.",
     "Steer tool use by naming the tool or source, giving exact inputs and saying what to do on failure."
   ],

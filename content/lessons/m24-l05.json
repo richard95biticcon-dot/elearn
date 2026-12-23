@@ -27,14 +27,36 @@
       "type": "anatomy",
       "heading": "Anatomy of a judge prompt",
       "parts": [
-        { "kind": "role", "text": "You are grading answers written by an HR assistant." },
-        { "kind": "task", "label": "Criterion", "text": "Check one thing: is every factual claim in the answer supported by the policy excerpt?" },
-        { "kind": "constraints", "label": "Rubric", "text": "PASS: every claim is in the excerpt, or the answer says the excerpt does not cover the question. FAIL: any claim is absent from the excerpt or contradicts it. Ignore tone and length." },
-        { "kind": "input", "text": "<excerpt>[policy text]</excerpt>\n<question>[employee question]</question>\n<answer>[assistant's answer]</answer>" },
-        { "kind": "steps", "label": "Reasoning first", "text": "List each claim in the answer and say whether the excerpt supports it." },
-        { "kind": "format", "label": "Verdict", "text": "Then, on the final line, write only PASS or FAIL." }
+        {
+          "kind": "role",
+          "text": "You are grading answers written by an HR assistant."
+        },
+        {
+          "kind": "task",
+          "label": "Criterion",
+          "text": "Check one thing: is every factual claim in the answer supported by the policy excerpt?"
+        },
+        {
+          "kind": "constraints",
+          "label": "Rubric",
+          "text": "PASS: every claim is in the excerpt, or the answer says the excerpt does not cover the question. FAIL: any claim is absent from the excerpt or contradicts it. Ignore tone and length."
+        },
+        {
+          "kind": "input",
+          "text": "<excerpt>[policy text]</excerpt>\n<question>[employee question]</question>\n<answer>[assistant's answer]</answer>"
+        },
+        {
+          "kind": "steps",
+          "label": "Reasoning first",
+          "text": "List each claim in the answer and say whether the excerpt supports it."
+        },
+        {
+          "kind": "format",
+          "label": "Verdict",
+          "text": "Then, on the final line, write only PASS or FAIL."
+        }
       ],
-      "narration": "Here is the full prompt with its parts labeled. It opens with the single criterion. The rubric says what pass and fail mean, and tells the judge what to ignore, so a blunt but accurate answer is not marked down. The material arrives in tags, so the judge cannot confuse the answer with the policy. Then come the two instructions that matter most: reason through the claims first, and finish with one word."
+      "narration": "Here is the full prompt with its parts labeled. After a one-line role, it names the single criterion. The rubric says what pass and fail mean, and tells the judge what to ignore, so a blunt but accurate answer is not marked down. The material arrives in tags, so the judge cannot confuse the answer with the policy. Then come the two instructions that matter most: reason through the claims first, and finish with one word."
     },
     {
       "type": "bullets",
@@ -62,10 +84,22 @@
       "type": "steps",
       "heading": "Check the judge against yourself",
       "steps": [
-        { "title": "Grade 20 outputs yourself", "text": "Pass or fail, by the same rubric, before you see the judge's verdicts." },
-        { "title": "Run the judge on the same 20", "text": "A fresh chat for each case, so earlier cases cannot leak in." },
-        { "title": "Compare and read the misses", "text": "Count the agreements. Read every case where you and the judge differ." },
-        { "title": "Fix the rubric and repeat", "text": "Clarify the wording the judge tripped on, then run all 20 again." }
+        {
+          "title": "Grade 20 outputs yourself",
+          "text": "Pass or fail, by the same rubric, before you see the judge's verdicts."
+        },
+        {
+          "title": "Run the judge on the same 20",
+          "text": "A fresh chat for each case, so earlier cases cannot leak in."
+        },
+        {
+          "title": "Compare and read the misses",
+          "text": "Count the agreements. Read every case where you and the judge differ."
+        },
+        {
+          "title": "Fix the rubric and repeat",
+          "text": "Clarify the wording the judge tripped on, then run all 20 again."
+        }
       ],
       "narration": "A judge is a prompt, so it gets tested like one. Grade twenty outputs yourself, without looking at the judge. Run the judge on the same twenty and compare. If you agree on eighteen, that is ninety percent, and the two disagreements are the interesting part. Sometimes the judge misread the rubric, and you sharpen the wording. Sometimes the judge is right and you were careless. Include a few outputs you know are bad, so you see the judge fail something."
     },

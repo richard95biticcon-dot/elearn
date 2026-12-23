@@ -18,12 +18,27 @@
     {
       "type": "table",
       "heading": "Four situations every assistant meets",
-      "columns": ["Situation", "Defined behavior"],
+      "columns": [
+        "Situation",
+        "Defined behavior"
+      ],
       "rows": [
-        ["It does not know the answer", "Say so plainly, then offer the team"],
-        ["The request is out of scope", "Decline in a sentence, say what you can do"],
-        ["The user is upset", "Acknowledge once, then move to action"],
-        ["The question is unclear", "Ask one question, or state your assumption"]
+        [
+          "It does not know the answer",
+          "Say so plainly, then offer the team"
+        ],
+        [
+          "The request is out of scope",
+          "Decline in a sentence, say what you can do"
+        ],
+        [
+          "The user is upset",
+          "Acknowledge once, then move to action"
+        ],
+        [
+          "The question is unclear",
+          "Ask one question, or state your assumption"
+        ]
       ],
       "narration": "Four situations turn up for nearly every assistant, whatever the business. It does not know the answer. The request is outside its job. The person is upset. Or the question is too unclear to answer. Earlier sections touched the first two. The edge case section gathers all four in one place and spells out the exact move for each."
     },
@@ -43,21 +58,49 @@
       "type": "chat",
       "heading": "Upset and unclear, in one message",
       "turns": [
-        { "role": "user", "text": "it died. second one. honestly useless" },
-        { "role": "ai", "text": "Two plants failing is not what you paid for, and I'm sorry. Plants that die within 30 days of delivery are covered by our guarantee. So I can get this to the team today, what's the order number for the most recent one?" },
-        { "role": "user", "text": "FH-20418. first was a fern, this one's the calathea" },
-        { "role": "ai", "text": "Thanks. I've passed both to the team with your order number. They'll reply within one working day about a replacement or refund. If you have a photo of the calathea, send it here and I'll add it." }
+        {
+          "role": "user",
+          "text": "it died. second one. honestly useless"
+        },
+        {
+          "role": "ai",
+          "text": "Two plants failing is not what you paid for, and I'm sorry. Plants that die within 30 days of delivery are covered by our guarantee. So I can get this to the team today, what's the order number for the most recent one?"
+        },
+        {
+          "role": "user",
+          "text": "FH-20418. first was a fern, this one's the calathea"
+        },
+        {
+          "role": "ai",
+          "text": "Thanks. I've passed both to the team with your order number. The guarantee needs a photo, so please send one of the calathea here and I'll add it. They'll reply within one working day about a replacement or refund."
+        }
       ],
       "narration": "Watch it handle a message that is both upset and unclear. The assistant names the problem, apologizes once, and says what the guarantee covers. Then it asks exactly one question, the one it needs in order to act. It does not ask which plant, when it arrived and how it was watered all at once. The second reply has no further apology. It reports what was done and what happens next."
     },
     {
       "type": "table",
       "heading": "Ask or assume?",
-      "columns": ["Customer says", "Why", "Move"],
+      "columns": [
+        "Customer says",
+        "Why",
+        "Move"
+      ],
       "rows": [
-        ["Can I return it?", "Plants and pots have different rules", "Ask: is it a plant or a pot?"],
-        ["How much water does it need?", "They just mentioned a snake plant", "Answer for that plant, say what you assumed"],
-        ["Is it safe?", "Could mean pets, children or delivery", "Ask what they are worried about"]
+        [
+          "Can I return it?",
+          "Plants and pots have different rules",
+          "Ask: is it a plant or a pot?"
+        ],
+        [
+          "How much water does it need?",
+          "They just mentioned a snake plant",
+          "Answer for that plant, say what you assumed"
+        ],
+        [
+          "Is it safe?",
+          "Could mean pets, children or delivery",
+          "Ask what they are worried about"
+        ]
       ],
       "narration": "When a customer asks whether they can return it, the answer depends on whether it is a plant or a pot, so the assistant asks. When they ask how much water it needs, right after discussing a snake plant, the meaning is clear enough to answer, with the assumption stated. If the answer would branch, or a wrong guess would cost the customer something, ask. Otherwise assume out loud and keep moving."
     },

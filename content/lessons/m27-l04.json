@@ -19,7 +19,7 @@
       "type": "prompt",
       "heading": "The whole page",
       "label": "Prompt record",
-      "text": "Name: expense-check-policy-v4\nPurpose: Flag expense claims that break the travel policy, so Finance reviews only the flagged ones.\nOwner: Dana Okafor, Finance Operations\nInputs: one claim (date, amount, category, description) and the current policy text.\nExpected output: JSON with verdict (ok or flag), rule broken, one-line reason.\nKnown limits: unreliable on trips that mix personal and business days. It marks these needs_review.\nTest results: 46 of 50 test cases correct on 3 March. All 4 misses were mixed trips.\nHistory: v4 added the mileage rule. v3 tightened the JSON format. Full log below.",
+      "text": "Name: expense-check-policy-v4\nPurpose: Flag expense claims that break the travel policy, so Finance reviews only the flagged ones.\nOwner: Dana Okafor, Finance Operations\nInputs: one claim (date, amount, category, description) and the current policy text.\nExpected output: JSON with verdict (ok, flag or needs_review), rule broken, one-line reason.\nKnown limits: unreliable on trips that mix personal and business days. Check those by hand.\nTest results: 46 of 50 test cases correct on 3 March. All 4 misses were mixed trips.\nHistory: v4 added the mileage rule. v3 tightened the JSON format. Full log below.",
       "notes": [
         "Purpose names who benefits",
         "Limits are stated, not hidden",
@@ -30,11 +30,27 @@
     {
       "type": "table",
       "heading": "The three fields people skip",
-      "columns": ["Field", "A good entry", "Why it matters"],
+      "columns": [
+        "Field",
+        "A good entry",
+        "Why it matters"
+      ],
       "rows": [
-        ["Known limits", "Unreliable on mixed personal and business trips", "Users know when to double-check"],
-        ["Test results", "46 of 50 correct on 3 March, same test set", "Evidence with a date on it"],
-        ["Version history", "v4: added mileage rule after missed claims", "Shows why each line exists"]
+        [
+          "Known limits",
+          "Unreliable on mixed personal and business trips",
+          "Users know when to double-check"
+        ],
+        [
+          "Test results",
+          "46 of 50 correct on 3 March, same test set",
+          "Evidence with a date on it"
+        ],
+        [
+          "Version history",
+          "v4: added mileage rule after missed claims",
+          "Shows why each line exists"
+        ]
       ],
       "narration": "Look closer at those three. Known limits is the most generous field on the page. It tells the next user where to be careful, so they do not discover the weak spot the hard way. Test results turn a feeling that it works into evidence: how many cases from your test set passed, and when. Version history builds on the prompt changelog from the debugging module. It records what changed and the reason."
     },
@@ -56,10 +72,22 @@
       "type": "steps",
       "heading": "Keep it alive",
       "steps": [
-        { "title": "Write it when you share it", "text": "Once a second person depends on the prompt, it needs a page." },
-        { "title": "Store it beside the prompt", "text": "Same file or same folder. A page nobody can find does not exist." },
-        { "title": "Update it in the same edit", "text": "Change the prompt, add a history line, re-run the tests, update the date." },
-        { "title": "Let AI draft, then you verify", "text": "A model can describe the prompt. Only you know its limits and results." }
+        {
+          "title": "Write it when you share it",
+          "text": "Once a second person depends on the prompt, it needs a page."
+        },
+        {
+          "title": "Store it beside the prompt",
+          "text": "Same file or same folder. A page nobody can find does not exist."
+        },
+        {
+          "title": "Update it in the same edit",
+          "text": "Change the prompt, add a history line, re-run the tests, update the date."
+        },
+        {
+          "title": "Let AI draft, then you verify",
+          "text": "A model can describe the prompt. Only you know its limits and results."
+        }
       ],
       "narration": "Documentation dies when it is a separate chore, so attach it to moments that already happen. Write the page when a second person starts relying on the prompt. Keep it in the same place as the prompt. Update it in the same sitting as any edit. And let an assistant draft it from the prompt text. The model can describe what the prompt says, but it cannot know your test results or real failures, so those fields come from you."
     },

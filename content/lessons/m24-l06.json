@@ -25,11 +25,26 @@
       "heading": "The shape of an A/B test",
       "layout": "flow",
       "nodes": [
-        { "label": "Same test set", "sub": "All 20 cases" },
-        { "label": "Run version A", "sub": "The current prompt" },
-        { "label": "Run version B", "sub": "A plus one change" },
-        { "label": "Same grading", "sub": "Same rules for both" },
-        { "label": "Compare", "sub": "Totals, then case by case" }
+        {
+          "label": "Same test set",
+          "sub": "All 20 cases"
+        },
+        {
+          "label": "Run version A",
+          "sub": "The current prompt"
+        },
+        {
+          "label": "Run version B",
+          "sub": "A plus one change"
+        },
+        {
+          "label": "Same grading",
+          "sub": "Same rules for both"
+        },
+        {
+          "label": "Compare",
+          "sub": "Totals, then case by case"
+        }
       ],
       "caption": "Only the prompt differs. Model, settings and test cases stay fixed.",
       "narration": "The setup is simple. Take your test set and run every case through version A, the prompt you have now. Run the same cases through version B. Grade both sets of outputs by the same rules. Then compare. The point is that only one thing differs between the two runs: the prompt. Same model, same settings, same cases, same grader. Otherwise you cannot say what caused the difference."
@@ -43,7 +58,7 @@
       },
       "right": {
         "label": "One change",
-        "text": "Version B adds one line:\nBakeries, butchers and markets count as Groceries.\n\nScore: 15, then 17 of 20.\n\nThe line is the cause. Keep it, and test the next idea as version C."
+        "text": "Version B adds one line:\nBakeries, butchers and markets count as Groceries.\n\nScore: 15, then 17 of 20.\n\nOne change, one suspect. Check the flipped cases and re-run before keeping it."
       },
       "verdict": "A bundle of changes gives you a score. A single change gives you a lesson.",
       "narration": "The rule that makes this work: one change per version. Suppose version B bundles a new rule, a rewritten category list and two examples, and the score rises by two. You cannot tell which change earned it, or whether one of them lost a case that another won back. With a single change, the result has a single explanation. It feels slower. It is faster than untangling a bundle."
@@ -51,13 +66,43 @@
     {
       "type": "table",
       "heading": "Ines's results",
-      "columns": ["Transaction", "Expected", "A", "B"],
+      "columns": [
+        "Transaction",
+        "Expected",
+        "A",
+        "B"
+      ],
       "rows": [
-        ["Corner bakery", "Groceries", "Fail", "Pass"],
-        ["Farmers market", "Groceries", "Fail", "Pass"],
-        ["Butcher", "Groceries", "Fail", "Pass"],
-        ["Bakery cafe, lunch for two", "Eating out", "Pass", "Fail"],
-        ["Total", "20 cases", "15 pass", "17 pass"]
+        [
+          "Corner bakery",
+          "Groceries",
+          "Fail",
+          "Pass"
+        ],
+        [
+          "Farmers market",
+          "Groceries",
+          "Fail",
+          "Pass"
+        ],
+        [
+          "Butcher",
+          "Groceries",
+          "Fail",
+          "Pass"
+        ],
+        [
+          "Bakery cafe, lunch for two",
+          "Eating out",
+          "Pass",
+          "Fail"
+        ],
+        [
+          "Total",
+          "20 cases",
+          "15 pass",
+          "17 pass"
+        ]
       ],
       "narration": "Here are the cases where the two versions differ, plus the totals. Version B scores seventeen against fifteen. Better, but look closer. It fixed three cases and broke one: a bakery cafe lunch that used to be filed correctly as eating out. The total hides that. Always read the cases that flipped, in both directions. They show what the change really did, and often what version C should be."
     },

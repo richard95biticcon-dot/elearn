@@ -12,11 +12,23 @@
     {
       "type": "table",
       "heading": "Stage 1: what each outcome costs",
-      "columns": ["Outcome", "Cost to Mina"],
+      "columns": [
+        "Outcome",
+        "Cost to Mina"
+      ],
       "rows": [
-        ["Correct record", "Nothing"],
-        ["Blank field, flagged for review", "Thirty seconds to look it up"],
-        ["Wrong value that looks right", "A wrong payment, found weeks later"]
+        [
+          "Correct record",
+          "Nothing"
+        ],
+        [
+          "Blank field, flagged for review",
+          "Thirty seconds to look it up"
+        ],
+        [
+          "Wrong value that looks right",
+          "A wrong payment, found weeks later"
+        ]
       ],
       "narration": "Stage one. The spec has the usual parts: the input is invoice text, the output is one record per invoice, and success means field-by-field agreement with records Mina keyed by hand. The table on screen is the part that drives the design. A blank field that gets flagged costs her thirty seconds. A wrong value that looks right can cost a payment. So the whole build leans one way: when unsure, leave it blank and say so."
     },
@@ -42,16 +54,32 @@
         "Copy, never calculate",
         "Null is an approved answer"
       ],
-      "narration": "Stages three and four together. The context an extraction prompt needs is definitions. Total means the full amount payable, tax included. Invoice date means date of issue. Each field gets an exact name, a type and a format, which ends the drift between runs. Two example invoices sit below, one with a missing due date. Two short lines carry the cost ranking from stage one: copy, never calculate, and null is an approved answer."
+      "narration": "Stages three and four together. The context an extraction prompt needs is definitions. Total means the full amount payable, tax included. Invoice date means date of issue. Each field gets an exact name, a type and a format, which ends the drift between runs. She also adds two example invoices, not shown here, one with a missing due date. Two short lines carry the cost ranking from stage one: copy, never calculate, and null is an approved answer."
     },
     {
       "type": "anatomy",
       "heading": "Stage 5: special cases",
       "parts": [
-        { "kind": "constraints", "label": "Unreadable text", "text": "If part of the text is garbled or cut off, use null for the affected fields. Do not reconstruct a value." },
-        { "kind": "constraints", "label": "Not an invoice", "text": "If the text is a statement, a delivery note or anything else, set document_type to \"other\" and leave the amounts null." },
-        { "kind": "constraints", "label": "Credit notes", "text": "For a credit note, set document_type to \"credit_note\" and copy the amounts with their signs as printed." },
-        { "kind": "check", "label": "Review flag", "text": "Set needs_review to true whenever a required field is null or you were unsure, and give the reason in review_notes." }
+        {
+          "kind": "constraints",
+          "label": "Unreadable text",
+          "text": "If part of the text is garbled or cut off, use null for the affected fields. Do not reconstruct a value."
+        },
+        {
+          "kind": "constraints",
+          "label": "Not an invoice",
+          "text": "If the text is a statement, a delivery note or anything else, set document_type to \"other\" and leave the amounts null."
+        },
+        {
+          "kind": "constraints",
+          "label": "Credit notes",
+          "text": "For a credit note, set document_type to \"credit_note\" and copy the amounts with their signs as printed."
+        },
+        {
+          "kind": "check",
+          "label": "Review flag",
+          "text": "Set needs_review to true whenever a required field is null or you were unsure, and give the reason in review_notes."
+        }
       ],
       "narration": "Stage five. Each rule points the model toward a flagged blank and away from a confident guess. Garbled or cut-off text becomes null, not a reconstruction. A document that is not an invoice is labeled as such. Credit notes get their own type. And one field ties it together: a review flag, with a note saying why. That gives uncertainty somewhere to go."
     },
@@ -60,10 +88,22 @@
       "heading": "Validation lives outside the prompt",
       "layout": "flow",
       "nodes": [
-        { "label": "Invoice text", "sub": "From a PDF or an email" },
-        { "label": "Extraction prompt", "sub": "Copies values. Never calculates." },
-        { "label": "Checks in code", "sub": "Keys present, dates valid, subtotal plus tax equals total" },
-        { "label": "Spreadsheet or review", "sub": "Pass goes in. Fail goes to Mina." }
+        {
+          "label": "Invoice text",
+          "sub": "From a PDF or an email"
+        },
+        {
+          "label": "Extraction prompt",
+          "sub": "Copies values. Never calculates."
+        },
+        {
+          "label": "Checks in code",
+          "sub": "Keys present, dates valid, subtotal plus tax equals total"
+        },
+        {
+          "label": "Spreadsheet or review",
+          "sub": "Pass goes in. Fail goes to Mina."
+        }
       ],
       "caption": "The model reads. Code checks the arithmetic. A person handles what fails.",
       "narration": "The prompt only reads and copies. Everything that can be checked by rule is checked in code or in spreadsheet formulas: are all the keys present, do the dates parse, does subtotal plus tax equal total. That last check would have caught the run that grabbed the subtotal. Models can slip on arithmetic, and code does not. If your tool offers a structured output mode, use it too. It guarantees the shape of the record, not the truth of the values."
@@ -71,8 +111,14 @@
     {
       "type": "compare",
       "heading": "Stage 6: count the silent errors",
-      "left": { "label": "Round 1: 25 test invoices", "text": "Dates correct on 21 of 25.\nThe 4 wrong ones looked fine: 2025-03-04 where the invoice meant 3 April.\nNone were flagged." },
-      "right": { "label": "Round 2: one change", "text": "Added: \"This client's suppliers write dates as day, month, year unless the invoice shows otherwise.\"\nDates correct on 24 of 25.\nThe last one is null, with a review note." },
+      "left": {
+        "label": "Round 1: 25 test invoices",
+        "text": "Dates correct on 21 of 25.\nThe 4 wrong ones looked fine: 2025-03-04 where the invoice meant 3 April.\nNone were flagged."
+      },
+      "right": {
+        "label": "Round 2: one change",
+        "text": "Added: \"This client's suppliers write dates as day, month, year unless the invoice shows otherwise.\"\nDates correct on 24 of 25.\nThe last one is null, with a review note."
+      },
       "verdict": "A flagged blank is the system working. A silent error is the one to hunt.",
       "narration": "Stage six. Mina takes twenty five invoices she has already keyed by hand and compares field by field. Most fields pass. Dates do not. Four are wrong, and worse, they look right and nothing flagged them. These suppliers write the day before the month, and the model had no way to know. She adds one line stating the client's date convention. On the re-run a single date misses, and it arrives as a blank with a note."
     },

@@ -12,7 +12,7 @@ function buildIndex() {
     index.push({ kind: 'Module', title: m.title, sub: m.blurb, hash: `module-${m.id}`, text: `${m.title} ${m.blurb}`.toLowerCase(), boost: 2 });
     for (const l of m.lessons) {
       if (!l.ready) continue;
-      index.push({ kind: 'Lesson', title: l.title, sub: `${m.title} · ${l.summary}`, hash: `lesson-${l.id}`, text: `${l.title} ${l.summary} ${l.keys || ''}`.toLowerCase(), titleText: l.title.toLowerCase(), boost: 4 });
+      index.push({ kind: 'Lesson', title: l.title, sub: `${m.title} · ${l.summary}`, hash: `lesson-${l.id}`, text: `${l.title} ${l.summary} ${(l.take || []).join(' ')}`.toLowerCase(), titleText: l.title.toLowerCase(), boost: 4 });
     }
   }
 }

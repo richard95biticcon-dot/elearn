@@ -18,12 +18,32 @@
     {
       "type": "table",
       "heading": "Four levels of access",
-      "columns": ["Level", "Example", "When to grant it"],
+      "columns": [
+        "Level",
+        "Example",
+        "When to grant it"
+      ],
       "rows": [
-        ["Read", "Open invoices in one folder", "The default for most tasks"],
-        ["Draft", "Prepare a payment for review", "When a person finishes the job"],
-        ["Act with confirmation", "Send, delete or pay after approval", "Consequential or hard to undo"],
-        ["Act freely", "Rename files in a scratch folder", "Low stakes and easy to undo"]
+        [
+          "Read",
+          "Open invoices in one folder",
+          "The default for most tasks"
+        ],
+        [
+          "Draft",
+          "Prepare a payment for review",
+          "When a person finishes the job"
+        ],
+        [
+          "Act with confirmation",
+          "Send, delete or pay after approval",
+          "Consequential or hard to undo"
+        ],
+        [
+          "Act freely",
+          "Rename files in a scratch folder",
+          "Low stakes and easy to undo"
+        ]
       ],
       "narration": "Think of access as four levels. Read: the agent can look but not change anything. Draft: it prepares the email or the payment, and a person presses the final button. Act with confirmation: it can do the thing, but only after you approve that specific action. Act freely: no check at all. Start every design at the top of the table and move down only when the task truly needs it."
     },
@@ -36,7 +56,7 @@
       },
       "right": {
         "label": "Least privilege",
-        "text": "Reads: the Invoices folder only\nCan: add rows to the bookkeeping sheet, draft payments\nChecks: a partner approves each payment, seeing payee and amount\nCannot: send email or delete anything\n\nIf fooled: an odd draft that a person sees."
+        "text": "Reads: the Invoices folder only\nCan: add rows to the bookkeeping sheet, draft payments\nChecks: a partner approves each payment, seeing payee and amount\nCannot: send email or delete anything\n\nIf fooled: a wrong row or an odd payment draft."
       },
       "verdict": "Both versions do the job. Only the worst case changed.",
       "narration": "Here is the studio's agent in two versions. The convenient one reads everything and can send, delete and pay with no checks. The scoped one reads a single folder, adds rows to one sheet and drafts payments that a partner approves. It has no way to send email or delete files, because the job never required either. Both process invoices equally well. What differs is the worst day."
@@ -45,10 +65,22 @@
       "type": "steps",
       "heading": "Scoping an agent in four questions",
       "steps": [
-        { "title": "What does the task need?", "text": "List the exact data and actions. Remove what is only convenient." },
-        { "title": "Can it be read-only?", "text": "Finding, summarizing and drafting need no write access." },
-        { "title": "What is the worst case?", "text": "Picture the agent following a planted instruction with this access." },
-        { "title": "Can it be undone?", "text": "If not, or if money or other people are involved, require confirmation." }
+        {
+          "title": "What does the task need?",
+          "text": "List the exact data and actions. Remove what is only convenient."
+        },
+        {
+          "title": "Can it be read-only?",
+          "text": "Finding, summarizing and drafting need no write access."
+        },
+        {
+          "title": "What is the worst case?",
+          "text": "Picture the agent following a planted instruction with this access."
+        },
+        {
+          "title": "Can it be undone?",
+          "text": "If not, or if money or other people are involved, require confirmation."
+        }
       ],
       "narration": "Four questions will scope almost any agent. What does the task need, exactly? Strip out access that is merely convenient. Can it run read-only? Many jobs are finding, summarizing and drafting. What is the worst case if the agent follows a planted instruction with this access? And can the action be undone? Sending, deleting and paying are the classic three that are hard to reverse. Those get a human confirmation."
     },
