@@ -1,0 +1,195 @@
+{
+  "id": "m15-l10",
+  "title": "Priority Debugging",
+  "summary": "When the wrong instruction wins, find the rule it lost to and choose the right fix: reorder, reword, add precedence or delete.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Priority Debugging",
+      "sub": "An instruction that is not followed usually lost to another one.",
+      "narration": "Tom sets up an AI as a Spanish conversation partner. His instructions say to reply only in Spanish and keep it short, like a real chat. Ten minutes in, he is reading three paragraphs of English about verb tenses. He retypes the instruction in capital letters. Nothing changes. The instruction is not being ignored at random. It is losing a fight, and capitals do not tell you who the opponent is."
+    },
+    {
+      "type": "prompt",
+      "heading": "The prompt with the problem",
+      "label": "System prompt",
+      "text": "You are my Spanish conversation partner. I am at intermediate level.\n\n- Reply only in Spanish.\n- Keep replies short, like a real chat.\n- Correct every mistake I make and explain the grammar clearly so I understand.\n- Be encouraging.\n- Introduce new vocabulary.\n\nExample:\nMe: Ayer yo ir al mercado.\nYou: Good try! \"Ir\" should be \"fui\" because it is a completed past action (preterite)...",
+      "notes": [
+        "Two rules say: short, in Spanish",
+        "One rule says: correct and explain everything",
+        "The example answers in English"
+      ],
+      "narration": "Here is his prompt. Read it as a detective would. Two instructions ask for short replies in Spanish. A third asks the model to correct every mistake and explain the grammar clearly, which invites a long explanation in the language Tom understands best. And at the bottom sits an example correction, written in English. The model is following this prompt. It is following the wrong half."
+    },
+    {
+      "type": "steps",
+      "heading": "The debugging routine",
+      "steps": [
+        {
+          "title": "Name the loser",
+          "text": "State exactly which instruction is not being followed."
+        },
+        {
+          "title": "Find the winner",
+          "text": "Ask what the output did instead, and which line asked for that."
+        },
+        {
+          "title": "Pick one fix",
+          "text": "Reorder, reword, add precedence or delete."
+        },
+        {
+          "title": "Test both sides",
+          "text": "Check the losing rule now holds and the winning rule still works."
+        }
+      ],
+      "narration": "The routine has four moves. Name the loser: which instruction is not being followed. Then find the winner. Look at what the output did instead and ask which line in the prompt asked for that. It may be another instruction, an example, or the model's own habit. Choose one fix. Then test both sides, because a fix that rescues one rule can sink the other."
+    },
+    {
+      "type": "table",
+      "heading": "Match the fix to the cause",
+      "columns": [
+        "What you find",
+        "Fix",
+        "In practice"
+      ],
+      "rows": [
+        [
+          "Loser is buried in a long prompt",
+          "Reorder",
+          "Move it to the start or restate it at the end"
+        ],
+        [
+          "Loser is vague, winner is specific",
+          "Reword",
+          "Give the loser a number or a concrete test"
+        ],
+        [
+          "Both are wanted and truly clash",
+          "Add precedence",
+          "Say which wins and what the loser may still do"
+        ],
+        [
+          "Winner is stale or unnecessary",
+          "Delete",
+          "Remove the rule or replace the example"
+        ]
+      ],
+      "narration": "Which fix depends on what you find. If the losing rule is buried in the middle of a long prompt, reorder. If it is vague and its rival is specific, reword it so it has something concrete to hold on to. If you want both and they truly clash, add precedence. And if the winning rule turns out to be stale, or an example is teaching the wrong thing, delete it. Deleting is often the best fix and the one people try last."
+    },
+    {
+      "type": "compare",
+      "heading": "The fix: precedence plus a repaired example",
+      "left": {
+        "label": "Before",
+        "text": "- Reply only in Spanish.\n- Keep replies short, like a real chat.\n- Correct every mistake I make and explain the grammar clearly so I understand.\n\nExample: Good try! \"Ir\" should be \"fui\" because it is a completed past action..."
+      },
+      "right": {
+        "label": "After",
+        "text": "Staying in Spanish and keeping the chat moving come first. Corrections serve the conversation.\n\n- Reply in Spanish, two or three sentences.\n- Correct at most one mistake per reply, in Spanish, in one line.\n- If I ask in English for an explanation, explain in English for that one reply.\n\nExample: Casi. Se dice \"fui\". ¿Y qué compraste?"
+      },
+      "verdict": "Precedence added, the vague rule given a number, and the example now shows the target.",
+      "narration": "Here is Tom's repair. He wanted both things, conversation and correction, so the main fix is precedence: staying in Spanish and keeping the chat moving come first. He reworded the correction rule with a limit, one mistake per reply, in one line. He added a release valve for when he really needs English. And he replaced the example, because an example in English was quietly outvoting a rule that said Spanish."
+    },
+    {
+      "type": "chat",
+      "heading": "Test both sides",
+      "turns": [
+        {
+          "role": "user",
+          "text": "¡Hola! Ayer yo ir al cine con mi hermana y vemos una película muy bueno."
+        },
+        {
+          "role": "ai",
+          "text": "¡Qué bien! Una cosa: se dice \"fui al cine\". ¿Qué película vieron?"
+        },
+        {
+          "role": "user",
+          "text": "Why is it fui and not iba? Explain in English please."
+        },
+        {
+          "role": "ai",
+          "text": "Sure. \"Fui\" is the preterite, used for one completed action: a single trip to the cinema yesterday. \"Iba\" would describe a habit or a background action, like \"I used to go\". ¿Seguimos? ¿Qué película vieron?"
+        }
+      ],
+      "narration": "Now test both sides. In the first exchange, Tom makes three mistakes. The reply stays in Spanish, corrects one of them in a line, and asks a question to keep things moving. The losing rule now holds. In the second, he asks in English for an explanation and gets one, briefly, before the chat returns to Spanish. So the rule that used to win still works when it is wanted. Both checks pass."
+    },
+    {
+      "type": "bullets",
+      "heading": "Habits that make this faster",
+      "items": [
+        "Change one thing, rerun, then change the next",
+        "Check examples early: they often outvote instructions",
+        "Look outside the prompt: saved instructions, earlier turns",
+        "No rival in the prompt? It may be a model habit"
+      ],
+      "narration": "A few habits speed this up. Make one change at a time, or you will not know which one worked. Check your examples early, since models imitate them closely and they often outvote a written rule. Look beyond the prompt as well: a saved instruction or something said earlier in the chat can be the hidden rival. And when nothing you wrote explains the output, the winner may be the model's own default, which calls for a more explicit instruction."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "An unfollowed instruction usually lost to a competitor",
+        "Name the loser, then find what the output obeyed instead",
+        "Fix by reordering, rewording, adding precedence or deleting",
+        "Retest the rule that lost and the rule that won"
+      ],
+      "narration": "That is priority debugging. When an instruction is not followed, assume it lost to something and go find the winner. Then reorder, reword, add precedence or delete, one change at a time, and test both rules afterward. The exercise gives you a prompt with a conflict built in. Find the winner before you touch anything. And that completes the module on prioritization."
+    }
+  ],
+  "takeaways": [
+    "When an instruction is not followed, look for the rule, example or habit it lost to.",
+    "Match the fix to the cause: reorder if buried, reword if vague, add precedence if both matter, delete if stale.",
+    "Examples are imitated closely and can outvote a written instruction.",
+    "After a fix, test the rule that lost and the rule that won."
+  ],
+  "template": {
+    "title": "Priority debugging prompt",
+    "body": "Here is my prompt and an output where one instruction was not followed.\n\n<prompt>\n[YOUR PROMPT]\n</prompt>\n\n<output>\n[THE OUTPUT]\n</output>\n\nThe instruction that lost: [QUOTE IT]\n\n1. Describe what the output did instead.\n2. List every part of the prompt that could have asked for that: other instructions, examples, wording, position.\n3. For the most likely rival, suggest one fix: reorder, reword, add precedence or delete. Show the changed lines only.\n\nTreat your diagnosis as a hypothesis. I will test it."
+  },
+  "exercise": {
+    "task": "Use the starter, or a prompt of your own where one instruction keeps losing. Run it and name the loser. Find the winner: the instruction, example or habit the output obeyed instead. Choose one fix from reorder, reword, add precedence or delete, and apply only that. Rerun, then test the other side to confirm the rule that used to win still works when it should.",
+    "starter": "Summarize this article for busy executives in three bullet points. Be comprehensive and include all the supporting data, context and caveats so nothing important is lost. [paste a long article]",
+    "checklist": [
+      "You named the losing instruction in one sentence",
+      "You identified the specific line, example or habit that won instead",
+      "You applied one fix and can say which of the four it was",
+      "The losing instruction now holds on the same input",
+      "You tested a case where the former winner should still apply, and it does"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt says \"answer in one paragraph\" and includes two sample answers that each run to five paragraphs. Outputs come back long. What is the most likely winner, and the fix?",
+      "options": [
+        "The model's memory is full, so start again in a new chat",
+        "The examples are outvoting the rule, so shorten the examples",
+        "The rule is too polite, so rewrite it entirely in capital letters",
+        "The rule is too short, so explain it in more detail"
+      ],
+      "answer": 1,
+      "why": "Models imitate examples closely. When an example contradicts an instruction, the example often wins, so fix or remove the example."
+    },
+    {
+      "q": "You want an assistant to be concise and to always show its calculations. Concise keeps winning and the calculations vanish. Both matter to you. Which fix fits?",
+      "options": [
+        "Add precedence: show calculations first, be concise elsewhere",
+        "Delete the calculation rule, since it is clearly not working",
+        "Delete the concise rule and accept much longer answers",
+        "Move both rules into the middle of the prompt together"
+      ],
+      "answer": 0,
+      "why": "When both rules are wanted and truly clash, deleting one loses something you need. A precedence sentence says which wins and where the other still applies."
+    },
+    {
+      "q": "After your fix, the rule that was losing now holds. What should you check before calling it done?",
+      "options": [
+        "That the prompt is now longer and more detailed than before",
+        "That the model can explain in its own words why the fix worked",
+        "That the fix also works when it is written in capitals",
+        "That the rule which used to win still works where it should"
+      ],
+      "answer": 3,
+      "why": "A fix can simply flip the conflict so that the other rule now loses. Testing both sides confirms you resolved the conflict instead of moving it."
+    }
+  ]
+}

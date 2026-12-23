@@ -1,0 +1,144 @@
+{
+  "id": "m05-l03",
+  "title": "CO-STAR",
+  "summary": "Use CO-STAR to brief a piece of writing, with separate lines for style, tone and audience so the draft sounds right to its reader.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "CO-STAR",
+      "sub": "Six letters for writing that has to sound right to someone.",
+      "narration": "You ask for an email to your customers, and the draft comes back correct, polite and completely wrong for your business. It sounds like a bank. Nothing in it is false. It simply has the wrong voice for the wrong reader. Co-star is a formula built for this problem. Three of its six letters are about how the writing sounds and who it is for."
+    },
+    {
+      "type": "diagram",
+      "heading": "Context, Objective, Style, Tone, Audience, Response",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Context", "sub": "The situation and the facts" },
+        { "label": "Objective", "sub": "What this piece must achieve" },
+        { "label": "Style", "sub": "How it is written" },
+        { "label": "Tone", "sub": "The feeling it carries" },
+        { "label": "Audience", "sub": "Who reads it and what they know" },
+        { "label": "Response", "sub": "Format and length of the output" }
+      ],
+      "caption": "Two letters for the what, three for the voice, one for the shape.",
+      "narration": "Here are the six. Context is the situation. Objective is what the piece of writing must achieve. Style is how it is written: sentence length, vocabulary, structure. Tone is the feeling it carries, such as warm, firm or playful. Audience is who reads it and what they already know. Response is the format and length you want back. Context and objective cover the what. The middle three cover the voice. Response covers the shape."
+    },
+    {
+      "type": "anatomy",
+      "heading": "CO-STAR, worked example",
+      "parts": [
+        { "kind": "context", "text": "I run Otter Lane Swim School, with 140 children enrolled. From April 7 all lessons move from Harbour Pool to the new Millbrook pool, 15 minutes' drive away. Harbour Pool is closing for a year of repairs." },
+        { "kind": "goal", "label": "Objective", "text": "Write the email that tells families, so they know exactly what changes and feel looked after, not surprised." },
+        { "kind": "tone", "label": "Style", "text": "Plain words, short paragraphs. Written by me, the head coach, in first person. No marketing phrases." },
+        { "kind": "tone", "text": "Warm and straightforward. Acknowledge the longer drive once, without a long apology." },
+        { "kind": "context", "label": "Audience", "text": "Parents, many with us for years. They juggle school runs and will notice corporate language at once." },
+        { "kind": "format", "label": "Response", "text": "A subject line and an email under 170 words. Give the new pool and the date in the first two sentences." }
+      ],
+      "narration": "Here is co-star filled in for a swim school that has to move its lessons to a different pool. Read the context and the objective and you know the facts and the job. Now look at the middle. Style asks for plain, short paragraphs in the head coach's own voice. Tone asks for warmth without a long apology. Audience says these are busy parents who know the coach personally. Each of those lines rules out the bank-letter draft. The response line then pins down the length and puts the news up front."
+    },
+    {
+      "type": "table",
+      "heading": "Three dials for voice",
+      "columns": ["Dial", "Controls", "Example line"],
+      "rows": [
+        ["Style", "How it is built: sentences, words, point of view", "Short paragraphs, everyday words"],
+        ["Tone", "The attitude toward the reader", "Warm, direct, calm about bad news"],
+        ["Audience", "What can be assumed, what needs care", "Busy parents who know me"]
+      ],
+      "narration": "People often blur style and tone, so here is the difference. Style is construction: how long the sentences are, which words you choose, whose voice is speaking. Tone is attitude: how the writing feels toward the reader. You can hold one steady and change the other. The same short, plain email can be apologetic or matter-of-fact. Audience is the third dial. It tells the model what readers already know and what they will be sensitive to."
+    },
+    {
+      "type": "compare",
+      "heading": "What the voice letters change",
+      "left": {
+        "label": "Without S, T and A",
+        "text": "Dear Valued Customer,\n\nWe are writing to inform you of an upcoming change to our lesson venue arrangements, effective April 7. This change reflects our ongoing commitment to delivering a premium aquatic experience..."
+      },
+      "right": {
+        "label": "With S, T and A",
+        "text": "Hi everyone,\n\nFrom April 7 all our lessons move to the new Millbrook pool. I want to explain why myself. Harbour Pool is closing for a year of repairs, and I would much rather move than cancel a single class..."
+      },
+      "verdict": "Same facts in both drafts. Only the voice instructions differ.",
+      "narration": "These are the kinds of openings you can expect. On the left, the prompt had only context, objective and response, so the model fell back on its default for business announcements, which is formal and distant. On the right, the three voice letters were filled in. The facts are identical. The second draft sounds like a person the parents know. For writing where the reader's reaction matters, this is where co-star earns its six letters."
+    },
+    {
+      "type": "bullets",
+      "heading": "Costs and limits",
+      "items": [
+        "Six slots is slow for a quick request",
+        "No slot for examples: paste a sample of the voice if you have one",
+        "No slot for steps or checks: weak for process tasks",
+        "Vague fillers do nothing: \"professional tone\" is the default anyway"
+      ],
+      "narration": "Now the honest part. Six slots is a lot of typing for a two-line request, so save it for writing that matters. The formula has no letter for examples, and a pasted sample of your own writing often conveys voice better than any description. Add one when you have it. It has nothing for procedures or checks either. And the voice slots only work when you fill them with something specific. Asking for a professional tone asks for what you would have got anyway."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "CO-STAR: Context, Objective, Style, Tone, Audience, Response",
+        "Style is construction, tone is attitude, audience is the reader",
+        "Best for writing where the reader's reaction matters",
+        "Add a writing sample: the formula has no slot for examples"
+      ],
+      "narration": "So, co-star in short. Context and objective say what the writing is about and what it must do. Style, tone and audience shape the voice, and they are the reason to choose this formula. Response fixes the format. Use it when a real person's reaction to the words matters, and fill the voice slots with specifics. Your turn: the exercise asks you to write one for a message you actually need to send."
+    }
+  ],
+  "takeaways": [
+    "CO-STAR is Context, Objective, Style, Tone, Audience, Response.",
+    "Its strength is the three voice letters: style (construction), tone (attitude) and audience (reader).",
+    "Use it for writing where a real reader's reaction matters. It is heavy for quick requests.",
+    "It has no slot for examples, so paste a sample of the voice you want when you have one."
+  ],
+  "template": {
+    "title": "CO-STAR prompt",
+    "body": "Context: [THE SITUATION AND THE FACTS THE PIECE MUST CONTAIN]\nObjective: [WHAT THIS PIECE OF WRITING MUST ACHIEVE]\nStyle: [HOW IT IS WRITTEN, SUCH AS SENTENCE LENGTH, VOCABULARY, POINT OF VIEW]\nTone: [THE FEELING IT SHOULD CARRY]\nAudience: [WHO READS IT, WHAT THEY KNOW, WHAT THEY CARE ABOUT]\nResponse: [FORMAT AND LENGTH OF THE OUTPUT]\n\nOptional sample of the voice I want:\n[PASTE A SHORT PIECE OF YOUR OWN WRITING]"
+  },
+  "exercise": {
+    "task": "Think of a message you need to write this week where the reader's reaction matters: an announcement, an apology, a request or an invitation. Write a CO-STAR prompt for it with all six parts and run it. Then delete the Style, Tone and Audience lines and run the shorter prompt in a fresh chat. Compare how the two drafts sound.",
+    "starter": "Context:\nObjective:\nStyle:\nTone:\nAudience:\nResponse:",
+    "checklist": [
+      "Context holds the facts the reader must be told",
+      "Objective says what the reader should understand, feel or do",
+      "Style and Tone say different things from each other",
+      "Audience names real readers and something they know or care about",
+      "You can point to a sentence in the first draft that the voice lines shaped"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A gym owner is filling in CO-STAR for a message to members. Which line belongs under Style rather than Tone?",
+      "options": [
+        "Encouraging, never guilt-tripping",
+        "Short sentences, everyday words, written as \"we\"",
+        "Members who joined in January and stopped coming",
+        "One text message under 300 characters"
+      ],
+      "answer": 1,
+      "why": "Style is how the writing is constructed: sentence length, vocabulary, point of view. Encouraging is tone, the members are the audience, and the text message is the response."
+    },
+    {
+      "q": "Your CO-STAR draft still reads like a press release. Tone says \"professional\" and Style says \"well written\". What is the best fix?",
+      "options": [
+        "Put the words \"very important\" in front of both of those lines",
+        "Move the Response line up to the very top of the prompt",
+        "Make both specific: \"first person, short paragraphs, warm\"",
+        "Switch to a different framework that has fewer letters to fill in"
+      ],
+      "answer": 2,
+      "why": "\"Professional\" and \"well written\" describe the model's default, so they change nothing. Specific style and tone instructions give it a different target."
+    },
+    {
+      "q": "Which task benefits most from CO-STAR's extra letters?",
+      "options": [
+        "Converting a long list of prices from dollars to euros",
+        "Finding out what year a film was released",
+        "Sorting a list of names into alphabetical order",
+        "A note to neighbors about three weeks of building work"
+      ],
+      "answer": 3,
+      "why": "The note has real readers whose reaction matters, so style, tone and audience change the result. The other tasks have one correct answer and no voice."
+    }
+  ]
+}

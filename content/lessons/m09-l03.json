@@ -1,0 +1,171 @@
+{
+  "id": "m09-l03",
+  "title": "Variety: Avoiding Copycat Outputs",
+  "summary": "Build example sets that vary what should vary and hold constant what should stay, so outputs stop copying topic, length and opening.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Variety: Avoiding Copycat Outputs",
+      "sub": "Whatever your examples share, every output will share too.",
+      "narration": "Picture a running club volunteer who gives an AI three past announcements and asks for a new one, for a Tuesday evening track session. The draft opens with rise and shine, runners. For a session at seven in the evening. All three examples were about Saturday morning runs, and all three opened with that line. The model did exactly what the examples taught. The trouble is what they taught by accident."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model cannot tell a coincidence from a rule.",
+      "sub": "If every example shares a feature, that feature becomes part of the pattern.",
+      "narration": "When a model reads your examples, it looks for what they have in common and treats that as the pattern. It has no way of knowing which shared features you chose on purpose and which just happened. Same opening line, same topic, same length, same sign-off: all of it reads as required. So anything that repeats across your examples will tend to repeat across your outputs."
+    },
+    {
+      "type": "compare",
+      "heading": "Three examples, two ways",
+      "left": {
+        "label": "All alike",
+        "text": "Rise and shine, runners! Saturday long run, 8 am at the boathouse. 10 miles, easy pace.\n\nRise and shine, runners! Saturday long run, 8 am at the boathouse. 12 miles, bring water.\n\nRise and shine, runners! Saturday long run, 7 am at the boathouse. 14 miles with hills."
+      },
+      "right": {
+        "label": "Varied on purpose",
+        "text": "Saturday long run: 8 am at the boathouse. 10 miles, easy pace, coffee after.\n\nNo track this Tuesday. The field is closed for resurfacing. Back next week at 7 pm.\n\nNew here? Thursday, 6:30 pm at the main gate: a 3-mile beginner loop, and nobody gets left behind."
+      },
+      "verdict": "Same voice, same facts-first habit. Different event, opening and length.",
+      "narration": "Compare two sets of examples. On the left, they differ only in the mileage, so the model learns a form with one blank to fill. On the right, the event changes, the opening changes, the length changes, and one example is a cancellation. What stays the same is the voice and the habit of giving day, time and place early. Now the model can separate the club's style from any single announcement."
+    },
+    {
+      "type": "table",
+      "heading": "Vary this, hold that",
+      "columns": [
+        "Vary across examples",
+        "Keep identical"
+      ],
+      "rows": [
+        [
+          "Topic and subject matter",
+          "Layout and labels"
+        ],
+        [
+          "Opening words and sentence shape",
+          "Voice and reading level"
+        ],
+        [
+          "Length, within your real range",
+          "Rules every output must obey"
+        ],
+        [
+          "Easy cases and awkward ones",
+          "Level of detail"
+        ]
+      ],
+      "narration": "So before choosing examples, sort the features of your output into two piles. The first pile is what should differ from one output to the next: topic, opening, length within a sensible range, and how easy or awkward the case is. Make your examples differ on each of those. The second pile is what must never change: layout, voice, the rules. Make your examples identical there."
+    },
+    {
+      "type": "steps",
+      "heading": "A one-minute copycat check",
+      "steps": [
+        {
+          "title": "Line up the openings",
+          "text": "Read only the first five words of each example. Do they match?"
+        },
+        {
+          "title": "Compare the lengths",
+          "text": "If all examples are nearly the same length, outputs will be too."
+        },
+        {
+          "title": "List the topics",
+          "text": "One topic across every example will leak into new outputs."
+        },
+        {
+          "title": "Swap one out",
+          "text": "Replace the most similar example with a different kind of case."
+        }
+      ],
+      "narration": "Here is a check that takes a minute. Read only the first few words of each example and see whether they match. Compare the lengths. List the topics. Wherever the examples line up and you did not mean them to, you have found a copycat risk. The fix is rarely more examples. Swap the most similar one for a different kind of case, so the set covers more ground at the same size."
+    },
+    {
+      "type": "prompt",
+      "heading": "Say what is fixed and what is free",
+      "label": "Prompt",
+      "text": "Write this week's announcement for the event below.\n\n<examples>\nSaturday long run: 8 am at the boathouse. 10 miles, easy pace, coffee after.\n\nNo track this Tuesday. The field is closed for resurfacing. Back next week at 7 pm.\n\nNew here? Thursday, 6:30 pm at the main gate: a 3-mile beginner loop, and nobody gets left behind.\n</examples>\n\nKeep from the examples: plain friendly voice, with day, time and place early.\nVary to suit the event: the opening, the length and the angle.\n\nEvent: Tuesday track session, 7 pm, six 400 m repeats, all paces welcome.",
+      "notes": [
+        "Varied examples do most of the work",
+        "Two lines name what to keep and what to vary"
+      ],
+      "narration": "You can also tell the model directly. The prompt on screen follows the varied examples with two short lines: what to keep from them, and what to change to suit the new event. This matters most when you cannot find varied examples, perhaps because you only have three old posts and they really are alike. A note like this will not fully cancel a strong pattern, but it helps, and it costs two lines."
+    },
+    {
+      "type": "bullets",
+      "heading": "Variety has limits",
+      "items": [
+        "Vary inside the range of outputs you would accept",
+        "An odd one out is still an example, and will be imitated",
+        "Erratic outputs? Check that examples agree on the fixed parts"
+      ],
+      "narration": "One limit. Variety means covering the range of outputs you would be happy to receive, not adding randomness. Every example is still a model answer. Include one jokey post for variety, and you should expect some jokey outputs. And if results start to feel inconsistent, check whether your examples disagree on something that should have been fixed, such as voice or layout."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Shared features become rules, intended or not",
+        "Vary topic, opening, length and difficulty",
+        "Hold layout, voice and rules constant",
+        "Add a line naming what to keep and what to vary"
+      ],
+      "narration": "Remember: the model cannot tell coincidence from rule, so whatever your examples share will show up everywhere. Vary what should vary, hold constant what should stay, and add a line that says which is which. In the exercise, you will take a set of lookalike examples, predict what the model will copy, and then repair the set."
+    }
+  ],
+  "takeaways": [
+    "Any feature shared by all your examples is read as part of the pattern, whether you meant it or not.",
+    "Vary what should differ between outputs: topic, opening, length and difficulty of the case.",
+    "Keep identical what must never change: layout, voice, level of detail and hard rules.",
+    "When you cannot vary the examples, state in words what to keep from them and what to change."
+  ],
+  "template": {
+    "title": "Varied example set",
+    "body": "[TASK IN ONE SENTENCE]\n\n<examples>\n[EXAMPLE 1, A TYPICAL CASE]\n\n[EXAMPLE 2, DIFFERENT TOPIC AND DIFFERENT OPENING]\n\n[EXAMPLE 3, CLEARLY SHORTER OR LONGER THAN THE OTHERS]\n\n[EXAMPLE 4, AN UNUSUAL CASE YOU STILL WANT HANDLED WELL]\n</examples>\n\nKeep from the examples: [WHAT MUST STAY THE SAME, SUCH AS VOICE, LAYOUT, RULES]\nVary to suit the input: [WHAT SHOULD DIFFER, SUCH AS OPENING, LENGTH, ANGLE]\n\nInput: [THE NEW CASE]"
+  },
+  "exercise": {
+    "task": "The starter below has three lookalike examples. Before running it, write down what you predict every output will copy. Run it in any AI chat tool and check your prediction. Then rewrite the example set so topic, opening and length vary while the voice stays the same, add a line on what to keep and what to vary, and run it again in a fresh chat.",
+    "starter": "Write a push notification for our language app about the new podcast feature.\n\nExamples:\nDon't break your streak! 5 minutes of Spanish keeps it alive.\nDon't break your streak! 5 minutes of French keeps it alive.\nDon't break your streak! 5 minutes of German keeps it alive.",
+    "checklist": [
+      "You predicted at least two features the model would copy before you ran it",
+      "Your new examples have three different openings and three different topics",
+      "Voice and reading level are the same in every example",
+      "The prompt states what to keep and what to vary",
+      "The second output fits the podcast feature instead of the streak pattern"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your five example posts all end with a question to the reader. You never asked for that, but every output now ends with a question. What explains it?",
+      "options": [
+        "Models end social posts with questions by default",
+        "Five examples are too many for the model to track",
+        "The model is trying to raise reader engagement on its own initiative",
+        "Anything all the examples share is read as part of the pattern"
+      ],
+      "answer": 3,
+      "why": "The model cannot tell an accident from a rule. Anything every example has in common is read as required, so it shows up in every output."
+    },
+    {
+      "q": "You want recipe intros that always follow the same two-sentence layout but cover very different dishes. How should you build the examples?",
+      "options": [
+        "The same dish in every example, with different layouts",
+        "The same layout in every example, with clearly different dishes",
+        "Different layouts and different dishes, for maximum variety",
+        "One long example that mentions many different dishes"
+      ],
+      "answer": 1,
+      "why": "Hold constant what must stay, the layout, and vary what should differ, the dish. Varying the layout too would teach the model that layout is optional."
+    },
+    {
+      "q": "You only have three real examples and they are very similar. What is the best way to reduce copycat outputs?",
+      "options": [
+        "Paste each example twice so the pattern is clearer",
+        "Tell the model to be creative and original",
+        "Add a line saying what to keep and what to vary",
+        "Remove the instructions so the examples stand alone"
+      ],
+      "answer": 2,
+      "why": "When the set cannot be varied, a specific note on what is fixed and what is free gives the model the distinction the examples fail to show."
+    }
+  ]
+}

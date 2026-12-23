@@ -1,0 +1,138 @@
+{
+  "id": "m11-l04",
+  "title": "Generate Many, Then Select",
+  "summary": "Ask for many options that differ in approach, set checkable selection criteria, then pick one and refine it instead of chasing one perfect answer.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Generate Many, Then Select",
+      "sub": "Widen first, then narrow. Ten rough options beat one polished guess.",
+      "narration": "Aisha has a conference talk to name. She asks her assistant for a title and gets one. It is fine. She asks for a better one and gets a close cousin of the first. Four rounds later she has spent ten minutes steering one idea in small circles. The mistake was in the first request. She asked for a single answer when she needed a field of answers to choose from."
+    },
+    {
+      "type": "bigidea",
+      "text": "Ask for one and you get the most likely answer. Ask for ten and you get to choose.",
+      "sub": "Recognizing a good option is easier than describing it in advance.",
+      "narration": "Why does this work? Asked for one answer, the model gives its most likely response, which tends to be the most typical one. Asked for ten, it has to move past the obvious. There is a human reason as well. You often cannot describe the ideal title in advance, but you know it when you see it. A list turns a writing problem into a choosing problem, and choosing is the easier job."
+    },
+    {
+      "type": "compare",
+      "heading": "One answer or a field of answers",
+      "left": { "label": "One perfect answer", "text": "Give me the perfect title for my talk on how our team cut data pipeline failures." },
+      "right": { "label": "Many, then select", "text": "Give me 10 titles for my talk on how our team cut data pipeline failures. Audience: engineers scanning a conference schedule.\n\nMake them differ in approach: some plain, some a question, some built on a number, some a lesson learned. Number them. No commentary yet." },
+      "verdict": "Ask for different approaches, or you get ten rewordings of one idea.",
+      "narration": "Compare the requests. The left one asks for perfection in one shot, with nothing to compare against. The right one asks for ten and adds the instruction that makes the list worth reading: differ in approach. Without it you tend to get one idea in ten outfits. A single list also beats ten separate requests, because the model can see what it has already offered and move away from it."
+    },
+    {
+      "type": "steps",
+      "heading": "Widen, then narrow",
+      "steps": [
+        { "title": "Generate", "text": "Ask for about ten options that differ in approach, not just in wording." },
+        { "title": "Set criteria", "text": "Write down three or four things the winner must do." },
+        { "title": "Shortlist", "text": "Have the model pick the top three against your criteria, with reasons." },
+        { "title": "Pick and refine", "text": "Choose one yourself. Borrow good parts from the runners-up." }
+      ],
+      "narration": "The tactic has four moves. Generate widely. Then write down your selection criteria. You can set them earlier, but seeing real options often shows you what you actually care about. Next, have the model shortlist against those criteria. Finally you pick, and you refine the pick. Keep generating and judging as separate steps. Options are cheap to produce. Your attention belongs on the judging."
+    },
+    {
+      "type": "table",
+      "heading": "Criteria that actually select",
+      "columns": ["Vague", "Checkable"],
+      "rows": [
+        ["Catchy", "A stranger can repeat it after one read"],
+        ["Short", "Under 60 characters"],
+        ["Relevant", "Says what the attendee will learn"],
+        ["Professional", "No puns, no exclamation marks"]
+      ],
+      "narration": "Criteria deserve a closer look, because vague ones select nothing. Catchy is an impression. Two people will disagree about it, and so will two runs of a model. Under sixty characters is a test. So is a requirement that the title says what the attendee will learn. Aim for criteria that a stranger could check without asking what you meant. Three or four are enough."
+    },
+    {
+      "type": "chat",
+      "heading": "Shortlist, pick, refine",
+      "turns": [
+        { "role": "user", "text": "Criteria: under 60 characters, says what attendees will learn, no puns, makes sense with no context. Shortlist the 3 that fit best. One line of reasoning each. Flag any criterion a pick fails." },
+        { "role": "ai", "text": "3. What 400 Failed Pipelines Taught Us. Promises lessons, no pun.\n7. Stop Fixing Pipelines at 3 a.m. Vivid, but fails one: it does not say what you will learn.\n9. Five Checks That Cut Our Pipeline Failures. Concrete and complete." },
+        { "role": "user", "text": "Take 9. Borrow the honesty of 3. Give me 3 variations." },
+        { "role": "ai", "text": "a. Five Checks We Learned from 400 Failed Pipelines\nb. 400 Failures Later: Five Checks That Work\nc. Five Pipeline Checks We Learned the Hard Way" }
+      ],
+      "narration": "Here is the narrowing half. Aisha gives her criteria and asks for a shortlist of three with a reason each, including any criterion a pick fails. Notice that the model admits one pick misses a criterion. Then she chooses, and she does not have to take a title whole. She takes the structure of one and the honesty of another, and asks for variations. The result is a combination no single request would have reached."
+    },
+    {
+      "type": "bullets",
+      "heading": "When to widen, and when not to",
+      "items": [
+        "Names, titles, subject lines, opening sentences",
+        "Approaches to a problem, or outlines for a document",
+        "Any task where several answers could be right",
+        "Not for facts: one correct answer needs checking, not choosing"
+      ],
+      "narration": "This tactic suits any task where several answers could be right. That covers names, openings and subject lines, and also bigger things such as approaches to a problem or outlines for a report. It does not suit questions with one correct answer. You do not want ten candidate tax deadlines. And ten is a habit, not a law. Five will do for something small. The cost is reading time, so keep each option short enough to scan."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask for many options that differ in approach",
+        "Write criteria that someone else could check",
+        "Let the model shortlist, then choose yourself",
+        "Refine the pick by borrowing from the runners-up"
+      ],
+      "narration": "Remember the shape: widen, then narrow. Ask for many options that differ in approach. Set criteria someone else could check. Let the model shortlist, then make the choice yourself and refine it. In the exercise you will make all four moves on something real that you need to name or open this week."
+    }
+  ],
+  "takeaways": [
+    "One request returns the most typical answer. A list of ten pushes past it and gives you a choice.",
+    "Ask for options that differ in approach, or you will get ten rewordings of one idea.",
+    "Selection criteria should be checkable: a length, a must-include, a thing to avoid.",
+    "Shortlist with the model, decide yourself, then refine by combining the best parts."
+  ],
+  "template": {
+    "title": "Widen, then narrow",
+    "body": "Step 1, send first:\nGive me [NUMBER] options for [WHAT YOU NEED], for [AUDIENCE OR SITUATION]. Make them differ in approach, not just in wording: [APPROACHES TO TRY, OR \"surprise me\"]. Number them, keep each under [LENGTH], and add no commentary.\n\nStep 2, send after reading the list:\nMy criteria: [THREE OR FOUR CHECKABLE CRITERIA]. Shortlist the 3 options that fit best. Give one line of reasoning for each and name any criterion it fails. Do not rewrite them yet.\n\nStep 3, after you choose:\nTake option [NUMBER]. Keep [WHAT WORKS], borrow [ELEMENT] from option [OTHER NUMBER], and give me 3 refined versions."
+  },
+  "exercise": {
+    "task": "Choose something real you need to name or open: an email subject line, a project name, the first sentence of a post. Ask for ten options that differ in approach. Then write three or four checkable criteria, have the AI shortlist three against them, pick one yourself and ask for refined variations that borrow from a runner-up.",
+    "starter": "Give me a subject line for an email inviting my team to a volunteering day.",
+    "checklist": [
+      "Your first prompt asked for options that differ in approach, not just wording",
+      "You wrote at least three criteria that someone else could check",
+      "The shortlist came with a reason for each pick",
+      "You made the final choice yourself and refined it"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for 10 slogans and get 10 near-identical lines with the words shuffled. What should you add to the request?",
+      "options": [
+        "Ask for 30 slogans so that better ones appear by chance",
+        "Tell the model to be far more creative this time",
+        "Ask for one slogan at a time in separate messages",
+        "Name different approaches the slogans should take"
+      ],
+      "answer": 3,
+      "why": "Volume alone repeats one idea. Asking for distinct approaches, such as a question, a number or a plain statement, forces real variety."
+    },
+    {
+      "q": "Which selection criterion will be most useful when shortlisting names for a newsletter?",
+      "options": [
+        "It should feel fresh, memorable and a little surprising",
+        "It must be under 25 characters and easy to say aloud",
+        "It should be the most creative option on the whole list",
+        "It must be the one the model itself likes best"
+      ],
+      "answer": 1,
+      "why": "A checkable criterion lets you and the model judge every option the same way. Fresh, memorable and creative are impressions, not tests."
+    },
+    {
+      "q": "For which request is generate many, then select a poor fit?",
+      "options": [
+        "Finding an opening line for a wedding speech",
+        "Choosing a structure for a quarterly report",
+        "Finding the filing deadline for your tax return",
+        "Naming a new internal tool for your team"
+      ],
+      "answer": 2,
+      "why": "A deadline has one correct answer that needs a reliable source and verification. Widening helps when several answers could be right."
+    }
+  ]
+}

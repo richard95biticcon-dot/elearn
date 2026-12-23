@@ -1,0 +1,150 @@
+{
+  "id": "m17-l02",
+  "title": "The Context Budget",
+  "summary": "Treat the context window as a budget: know what spends it, and give each step only the material that earns its place.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Context Budget",
+      "sub": "One window, one attention span. Spend both on the step in front of you.",
+      "narration": "An account manager has a renewal call in an hour. She pastes in the full forty-message email thread, the entire product catalog and three old slide decks, then asks for a one-page call brief. The brief comes back vague, and it misses the one complaint that matters. She gave the model everything she had. That turned out to be the problem."
+    },
+    {
+      "type": "diagram",
+      "heading": "Everything draws on one budget",
+      "layout": "hub",
+      "nodes": [
+        { "label": "One window, one budget", "sub": "Measured in tokens" },
+        { "label": "Instructions", "sub": "Paid again on every turn" },
+        { "label": "History", "sub": "Grows with every reply" },
+        { "label": "Documents and examples", "sub": "Often the largest items you add" },
+        { "label": "Tool results", "sub": "Often the largest item you never see" },
+        { "label": "The answer", "sub": "Output needs room too" }
+      ],
+      "caption": "When the window fills, something is dropped, summarized or refused.",
+      "narration": "The context window is finite, and everything draws on it. Instructions, every earlier turn, documents and examples, tool results and the answer itself share one space, measured in tokens. Tool results are the sneaky item: a single web page or query result can outweigh the rest of the conversation. When the window fills, something has to give. Depending on the tool, old turns are dropped or summarized, or the request fails."
+    },
+    {
+      "type": "bigidea",
+      "text": "The window is the hard limit. Attention is the limit you hit first.",
+      "sub": "Material can fit and still crowd out what matters.",
+      "narration": "There is a second limit, and you reach it sooner. Call it attention. The model has to weigh each part of its context against all the others. The more you add, the more thinly that attention is spread, and a key sentence buried among thousands of unrelated words is easier to miss. So a context can be far from full and still be overspent. What counts is whether each item helps with the current step."
+    },
+    {
+      "type": "table",
+      "heading": "What earns a place",
+      "columns": ["Item", "Cost", "Worth it when"],
+      "rows": [
+        ["Full email thread", "High", "Exact wording or the timeline matters"],
+        ["Five-line summary of it", "Low", "The gist is enough for this step"],
+        ["Whole product catalog", "Very high", "Rarely. Paste the two relevant pages"],
+        ["Three varied examples", "Medium", "Format or voice is hard to describe"],
+        ["Old drafts and tangents", "Grows every turn", "Never. Leave them behind"]
+      ],
+      "narration": "So think of each item as a purchase. It costs tokens and attention, and it has to give something back. The full email thread is worth its price only when exact wording or the order of events matters. Often a five-line summary buys the same result. A whole catalog is almost never worth it when two pages are relevant. And old drafts keep charging you on every turn while contributing nothing."
+    },
+    {
+      "type": "compare",
+      "heading": "The renewal brief, two budgets",
+      "left": {
+        "label": "Everything in",
+        "text": "(40-message email thread)\n(full product catalog, 60 pages)\n(three past review decks)\n\nWrite a call brief for the Hartwell renewal."
+      },
+      "right": {
+        "label": "Budgeted for this step",
+        "text": "Account: Hartwell Dental, 14 seats, renews March 31.\nOpen complaint: slow exports, raised twice. Email of Feb 12 pasted below.\nOur fix: export update ships March 10.\nThey asked about: Team plan. Catalog page pasted below.\n\nWrite a one-page call brief: likely objections, our answers, one opening question."
+      },
+      "verdict": "Less material, chosen for the task, leaves the model less to get lost in.",
+      "narration": "Here is the renewal brief with two budgets. On the left, the model must dig one complaint out of more than a hundred pages, with no hint of what matters. On the right, the account manager did the selecting: the key facts, the one email, the one catalog page and a precise request. That took her five minutes. It is also the real work, because she knows which complaint could lose the account and the model does not."
+    },
+    {
+      "type": "steps",
+      "heading": "Budget one step at a time",
+      "steps": [
+        { "title": "Name the step", "text": "What is the model producing right now? One output, not the whole project." },
+        { "title": "List the must-sees", "text": "The facts, passages and examples this step depends on. Give them in full." },
+        { "title": "Shrink the rest", "text": "Summarize background. Excerpt long files. Trim tool output." },
+        { "title": "Cut the unrelated", "text": "If removing it would not change the answer, remove it." }
+      ],
+      "narration": "Do the budgeting one step at a time. Name what the model is producing right now. List what that step depends on, and give those items in full. Shrink the rest: background becomes a few sentences, long files become excerpts, tool output gets trimmed. Then test whatever remains. If removing it would not change the answer, remove it. The next step may need different material, and you can swap it in then."
+    },
+    {
+      "type": "bullets",
+      "heading": "A budget, not a diet",
+      "items": [
+        "Underspent: generic answers, guessed facts, avoidable questions",
+        "Overspent: missed details, answers drifting toward side material",
+        "Test one: would removing this change the answer?",
+        "Test two: what do I know that the model has not been told?"
+      ],
+      "narration": "A caution before you start cutting. This is a budget, not a diet. Starving the model is an equally real mistake, and it shows up as generic answers, guessed facts and questions you could have answered up front. Overspending looks different: missed details, and answers that wander toward irrelevant material. Two questions keep you balanced. Would removing this change the answer? And what do I know that the model has not been told?"
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "One finite window, shared by everything in the context",
+        "Attention runs short before space does",
+        "Full detail for this step, summaries for background",
+        "Do not starve the model of facts it needs"
+      ],
+      "narration": "To sum up. Everything in the context shares one finite window, and attention runs short before space does. Each item should earn its place for the current step. Give must-see material in full, summarize the background and leave out the unrelated, without starving the model of facts it needs. In the exercise, you will write one prompt two ways, everything in and budgeted, and compare what each answer catches."
+    }
+  ],
+  "takeaways": [
+    "Instructions, history, documents, tool results, examples and the answer all draw on one finite window.",
+    "A context can fit and still be overspent: extra material thins the attention each detail gets.",
+    "Budget per step: must-see material in full, background summarized, unrelated material out.",
+    "Under-supplying is a failure too. Keep anything whose removal would change the answer."
+  ],
+  "template": {
+    "title": "Step budget prompt",
+    "body": "I am working on [PROJECT]. The step right now: [WHAT THE MODEL SHOULD PRODUCE IN THIS STEP].\n\nMust-see material for this step:\n[FACTS, PASSAGES OR EXAMPLES THE ANSWER DEPENDS ON, IN FULL]\n\nBackground, summarized:\n[TWO TO FOUR SENTENCES OF CONTEXT]\n\nLeft out on purpose: [WHAT YOU DID NOT INCLUDE]. If you need any of it, tell me which part before you begin."
+  },
+  "exercise": {
+    "task": "Pick a task where you would normally paste in a lot of material, or use the starter with your own notes. Write the prompt twice. Version one: everything you have. Version two: budgeted for a single step, with must-see material in full, background summarized in a few sentences and unrelated material left out. Run both and compare which key details each answer caught and missed.",
+    "starter": "Here are my notes from all eight project meetings and the full project plan. Write the status update for this week.",
+    "checklist": [
+      "Version two names one step, not the whole project",
+      "Every item you kept would change the answer if it were removed",
+      "Background is summarized in four sentences or fewer",
+      "You told the model what you left out so it can ask for it",
+      "You compared which key details each answer caught"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You paste a 90-page manual to ask one question about warranty length. The answer is wrong, although page 61 states it clearly and the manual fits in the window. What should you try first?",
+      "options": [
+        "Ask the same question again in capital letters",
+        "Switch to a tool with a larger context window",
+        "Paste only the warranty section and ask again",
+        "Add a role such as senior warranty analyst"
+      ],
+      "answer": 2,
+      "why": "Fitting in the window does not guarantee a detail gets attention. Supplying only the relevant section removes the material that was competing with it."
+    },
+    {
+      "q": "Which item is most likely to consume a large share of the context budget without you noticing?",
+      "options": [
+        "Raw tool results, such as full web pages or long query output",
+        "A two-sentence custom instruction about the tone you prefer in replies",
+        "The question you type at the very end of a long, carefully built prompt",
+        "A short list of three formatting rules placed in the system prompt"
+      ],
+      "answer": 0,
+      "why": "Tool output is added by the system, often in bulk, and can be far larger than anything you typed. It is worth trimming or summarizing."
+    },
+    {
+      "q": "You are drafting section two of a long report with an AI. Which context is best budgeted for this step?",
+      "options": [
+        "Every source document for the whole report, so that nothing can be missing",
+        "Only the instruction to write section two, to save space",
+        "All earlier drafts of every section, to show the full history",
+        "The outline, the notes for section two and a summary of section one"
+      ],
+      "answer": 3,
+      "why": "It gives full detail for the current step and a compressed view of the rest. Loading everything overspends attention, and the instruction alone starves the model of facts."
+    }
+  ]
+}

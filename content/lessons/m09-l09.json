@@ -1,0 +1,146 @@
+{
+  "id": "m09-l09",
+  "title": "Dynamic Examples: The Right Ones per Input",
+  "summary": "Understand how systems pick the most relevant examples for each input from a larger bank, and apply the same idea by hand.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Dynamic Examples: The Right Ones per Input",
+      "sub": "Keep a bank of examples and send only the closest matches.",
+      "narration": "Imagine a furniture retailer building an assistant that drafts replies to customer emails. The prompt holds five excellent example replies, and three of them are about late deliveries. So when a customer writes about a missing screw or a wobbly table, the draft apologizes for a delay that never happened. The team could add fifty examples to cover everything, and make every request long and costly. There is a better arrangement."
+    },
+    {
+      "type": "diagram",
+      "heading": "How dynamic selection works",
+      "layout": "flow",
+      "nodes": [
+        { "label": "New input", "sub": "A customer email arrives" },
+        { "label": "Search the bank", "sub": "Find the past cases most like it" },
+        { "label": "Take the top few", "sub": "Usually three to five" },
+        { "label": "Assemble the prompt", "sub": "Fixed instructions plus the chosen examples" },
+        { "label": "Model drafts", "sub": "With relevant precedent in view" }
+      ],
+      "caption": "The instructions stay the same. Only the examples change with each input.",
+      "narration": "It is called dynamic example selection. You stop fixing the examples in the prompt. You keep a larger bank of good ones, and for each new input the system searches that bank for the most similar cases. The top few are slotted into the prompt. The instructions never change. Only the examples do. So a missing screw email now arrives alongside past replies about missing parts."
+    },
+    {
+      "type": "bigidea",
+      "text": "The most useful example for an input is usually one that resembles that input.",
+      "sub": "A small, relevant set often teaches more than a large general one.",
+      "narration": "The reason is simple. An example teaches most when it resembles the case in hand. A reply about a damaged tabletop shows the right tone and next step for damage claims. A reply about delivery dates shows none of that, and may pull the draft off course. Selecting by similarity hands the model the nearest precedent, much as you would look up how a similar case was handled before."
+    },
+    {
+      "type": "table",
+      "heading": "Static versus dynamic",
+      "columns": ["Aspect", "Static examples", "Dynamic examples"],
+      "rows": [
+        ["What the model sees", "The same few, every time", "The closest matches for this input"],
+        ["Coverage", "Limited to what fits in the prompt", "As wide as the bank"],
+        ["Effort to build", "Minutes", "A bank, a search step and upkeep"],
+        ["Testing", "One prompt to test", "The prompt varies, so test many inputs"]
+      ],
+      "narration": "Here is the trade. A static set is simple: write it once, test one prompt. Its coverage is limited to what fits. A dynamic set reaches as far as the bank does, while each prompt stays short. The price is machinery. Someone has to build the bank, add a search step and maintain both. And because the prompt now differs for every input, you have to test across many inputs."
+    },
+    {
+      "type": "steps",
+      "heading": "Building a good bank",
+      "steps": [
+        { "title": "Collect real cases", "text": "Past inputs paired with outputs that a person approved." },
+        { "title": "Clean and standardize", "text": "One format for every entry. Remove private details." },
+        { "title": "Cover the range", "text": "Every common type of case, plus the awkward ones." },
+        { "title": "Match on the input", "text": "Compare the new input with stored inputs, by meaning where possible." },
+        { "title": "Review regularly", "text": "Retire outdated entries. Add entries for new kinds of failure." }
+      ],
+      "narration": "The bank is where the quality lives. Fill it with real cases whose outputs a person has approved, since every entry will be treated as a model answer. Keep them in one format and strip out private details. Cover the common types and the awkward ones. Search is often done by meaning, so that broken leg and snapped support count as similar. Then maintain it. An example quoting last year's return policy will be copied faithfully."
+    },
+    {
+      "type": "prompt",
+      "heading": "One input, its own examples",
+      "label": "Assembled prompt",
+      "text": "You draft replies for Oak and Linen customer care. Match the tone and structure of the examples. Take policy only from the policy block.\n\n<examples>\n(3 past cases chosen for this email: missing bolt pack, missing shelf pins, wrong hardware bag)\n</examples>\n\n<policy>\n(current rules on replacement parts)\n</policy>\n\n<customer_email>\nThe bookcase arrived today but there is no bag of screws in the box. Can you send one?\n</customer_email>\n\nDraft the reply.",
+      "notes": [
+        "The instructions are fixed",
+        "The examples were picked for this email",
+        "Policy has its own block, outside the examples"
+      ],
+      "narration": "Here is what the model receives for the missing screws email. The instructions at the top are the same for every customer. The examples block holds three past cases about missing hardware, chosen for this message. Notice that current policy has its own block. Examples are good at teaching tone and structure, but they are a risky place to keep facts, because an old example carries old facts."
+    },
+    {
+      "type": "bullets",
+      "heading": "Limits, and the manual version",
+      "items": [
+        "Similar wording is not always the most useful precedent",
+        "Inspect what gets retrieved, not only the final answers",
+        "Start static. Go dynamic when coverage is the problem",
+        "No system? Keep an examples file and paste the closest"
+      ],
+      "narration": "Some honesty about limits. Similarity search can return cases that look alike on the surface and differ where it counts, so inspect what gets retrieved, not only the final answers. Start with a fixed set, and move to dynamic selection when inputs are too varied for it. You can also use the idea with no system at all: keep a file of your best examples, and paste in the two or three closest to the task in front of you."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Keep a bank and send only the closest examples",
+        "Relevant examples teach more than many general ones",
+        "Bank quality and upkeep decide the results",
+        "By hand, an examples file does the same job"
+      ],
+      "narration": "So: when inputs vary too much for one fixed set, keep a bank and select the closest examples for each input. The model gets relevant precedent and the prompt stays short. The bank needs real, approved, current cases, and the retrieval needs checking. In the exercise you will do this by hand, with a small bank and two different inputs."
+    }
+  ],
+  "takeaways": [
+    "When inputs vary widely, keep a bank of examples and insert the few most similar to each new input.",
+    "Examples that resemble the current case usually teach more than a larger general set.",
+    "The bank needs real, approved, current entries in one format. Stale entries get copied faithfully.",
+    "Without a system, keep an examples file and paste in the two or three closest to today's task."
+  ],
+  "template": {
+    "title": "Prompt with an example slot",
+    "body": "[FIXED INSTRUCTIONS, INCLUDING TASK, RULES AND OUTPUT FORMAT]\n\nThe examples below were chosen because they resemble the current input. Match their tone and structure. Take facts only from the reference block.\n\n<examples>\n[CLOSEST EXAMPLE FROM YOUR BANK]\n\n[SECOND CLOSEST]\n\n[THIRD CLOSEST]\n</examples>\n\n<reference>\n[CURRENT FACTS, POLICY OR DATA]\n</reference>\n\n<input>\n[THE NEW INPUT]\n</input>"
+  },
+  "exercise": {
+    "task": "Build a small example bank by hand. Pick a task you repeat with varied inputs, such as answering customer questions, writing feedback or summarizing reports. Save six past input and output pairs you were happy with, in one consistent format. Then take two new inputs that differ from each other. For each, pick the two bank entries most similar to it, paste them into the prompt and run it. Compare with a run that uses two unrelated entries.",
+    "checklist": [
+      "Your bank holds at least six pairs in one consistent format",
+      "The bank covers at least three different types of case",
+      "For each new input you chose examples by similarity to that input",
+      "You compared the result with a run that used unrelated examples",
+      "You noted one thing the matched examples improved, or that they did not"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A clause-rewriting assistant has six fixed examples, all about payment terms, and handles confidentiality clauses poorly. The team has two hundred approved past rewrites. What is the best next step?",
+      "options": [
+        "Paste all two hundred rewrites into every single prompt",
+        "Store the rewrites as a bank and insert the few most similar to each clause",
+        "Swap the six examples for six about confidentiality clauses",
+        "Remove the examples and describe every clause type in detail"
+      ],
+      "answer": 1,
+      "why": "The inputs vary more than a small fixed set can cover. Selecting the closest approved cases for each input gives relevant precedent while the prompt stays short."
+    },
+    {
+      "q": "After switching to dynamic examples, drafts start quoting a refund window the company dropped months ago. Where should you look first?",
+      "options": [
+        "At the sampling settings that are used for the model",
+        "At the length of the fixed instructions",
+        "At how many examples are retrieved each time",
+        "At the bank, for entries that state the old policy"
+      ],
+      "answer": 3,
+      "why": "Examples are copied faithfully, facts included. A stale entry resurfaces whenever it is retrieved, which is why banks need regular review."
+    },
+    {
+      "q": "Which situation is the weakest case for building dynamic example selection?",
+      "options": [
+        "A support assistant that faces dozens of very different issue types",
+        "A translator that must follow a large and varied style archive",
+        "A formatter that turns every input into one fixed summary shape",
+        "A query writer whose new questions often resemble past ones"
+      ],
+      "answer": 2,
+      "why": "When every input needs the same pattern, a small fixed set covers it. Dynamic selection earns its complexity only when inputs are too varied for one set."
+    }
+  ]
+}

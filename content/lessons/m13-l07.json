@@ -1,0 +1,149 @@
+{
+  "id": "m13-l07",
+  "title": "Translation and Localization",
+  "summary": "Brief a translation with variety, audience, register and purpose, then use translator's notes and a back-translation to check what you cannot read.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Translation and Localization",
+      "sub": "A translation has a reader too. Tell the model who it is.",
+      "narration": "Your company is opening an office in Mexico City, and you are sending a welcome email to twelve new colleagues. You paste the English version into an AI and ask for Spanish. You get Spanish. And here is the awkward part: you cannot read it. Is it warm or stiff? Did the line about hitting the ground running survive? You have no idea, and it is about to go out under your name."
+    },
+    {
+      "type": "bullets",
+      "heading": "What a bare request leaves open",
+      "items": [
+        "Variety: Spanish for Mexico, Spain or Argentina?",
+        "Audience: who reads it, and who are you to them?",
+        "Register: formal or informal address?",
+        "Purpose: to welcome, instruct, sell or comply?"
+      ],
+      "narration": "A bare request to translate leaves several things open. Which variety of the language, since Spanish in Mexico and Spanish in Spain differ in vocabulary and phrasing. Who is reading. How formal to be, which many languages build into the grammar: Spanish, French and German all make you choose between a familiar and a formal word for you. And what the text is for."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A translation brief",
+      "parts": [
+        { "kind": "input", "text": "<source> (welcome email in English pasted here) </source>" },
+        { "kind": "task", "text": "Translate the email above into Spanish as used in Mexico." },
+        { "kind": "context", "label": "Audience", "text": "Readers: 12 new hires joining our Mexico City office. Most are engineers. This is their first message from the team." },
+        { "kind": "tone", "label": "Register", "text": "Warm and informal, the way a friendly colleague writes. Use tú, not usted." },
+        { "kind": "goal", "label": "Purpose", "text": "They should feel welcome and know exactly what to do on day one." },
+        { "kind": "constraints", "text": "Localize dates, times and currency for Mexico. Keep product and tool names in English. Do not add or remove information." }
+      ],
+      "narration": "Here is a brief that closes those gaps. The English text comes first. Then the target: Spanish as used in Mexico. The register is stated outright, including the form of address, so the model does not have to guess how formal your company is. The purpose tells it what to protect when a literal rendering and a natural one pull apart. The constraints say what to adapt and what to leave alone."
+    },
+    {
+      "type": "table",
+      "heading": "Translate or localize?",
+      "columns": ["In the English", "Carried over as is", "Localized"],
+      "rows": [
+        ["Monday 3/4", "Reads as 3 April", "lunes 4 de marzo"],
+        ["Hit the ground running", "A puzzling literal image", "A natural phrase for a good start"],
+        ["A $15 lunch voucher", "A price in dollars", "An amount in pesos that you confirm"],
+        ["Swag bag", "A term readers may not know", "kit de bienvenida"]
+      ],
+      "narration": "It helps to separate two jobs. Translation carries the words across. Localization makes the text work where it will be read. A date written the American way reads as a different day in Mexico, where the day comes before the month. An idiom rendered word for word becomes a puzzle. A dollar amount needs a decision from you, not a conversion the model made up. So ask for localization explicitly."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask for translator's notes",
+      "label": "Prompt",
+      "text": "After the translation, add translator's notes in English:\n\n1. Idioms and wordplay: each one, what you used instead, and what was lost or changed.\n2. Choices: places where two reasonable translations existed, and why you picked yours.\n3. Localized details: every date, number, currency or reference you adapted.\n4. Doubts: anything you are not sure reads naturally to a reader in Mexico.\n\nKeep each note to one line.",
+      "notes": [
+        "Notes make a text you cannot read reviewable",
+        "Doubts tell a human reviewer where to look"
+      ],
+      "narration": "Now, the problem of not being able to read the result. Ask the translator to show its work. The prompt on screen requests notes in your own language: each idiom and what replaced it, each place where it chose between options, each detail it adapted, and anything it is unsure about. You still cannot read the Spanish, but you can see the decisions inside it. A colleague who speaks the language will know which lines to look at."
+    },
+    {
+      "type": "prompt",
+      "heading": "What the notes look like",
+      "label": "Model output",
+      "text": "TRANSLATOR'S NOTES\n1. \"Hit the ground running\": no direct equivalent. Used \"empezar con el pie derecho\" (start on the right foot). Loses the sense of speed.\n2. \"Swag bag\": used \"kit de bienvenida\" (welcome kit).\n3. Address: tú throughout, as instructed. From HR, some readers may expect usted.\n4. \"Monday 3/4\" written as \"lunes 4 de marzo\".\n5. Doubt: kept \"stand-up\" in English, which is common in tech teams. Confirm your office uses the term.",
+      "notes": [
+        "A loss is named, so you can judge if it matters",
+        "A doubt becomes a question for a colleague"
+      ],
+      "narration": "Here is the kind of thing that comes back. One note says the replacement idiom keeps the meaning but loses the sense of speed, so you can decide whether speed mattered. Another points out that the informal address was used as instructed, though some readers may expect the formal one from a human resources team. That is a judgment about your company's culture, and it has been handed to the right person."
+    },
+    {
+      "type": "steps",
+      "heading": "The back-translation check",
+      "steps": [
+        { "title": "Open a fresh chat", "text": "The checker must not see your original English." },
+        { "title": "Translate it back", "text": "Ask for a close English version of the translated text, with no improvements." },
+        { "title": "Compare meanings", "text": "Look for facts, promises or deadlines that differ from your original." },
+        { "title": "Fix and recheck", "text": "Take the lines that drifted back to the first chat and ask for a correction." }
+      ],
+      "narration": "For text that matters, add one more check. Open a fresh chat, paste only the translation, and ask for a close English version. Compare it with your original. If a deadline moved or a promise grew stronger, you will see it. Be clear about what this proves. A back-translation catches shifts in meaning. It cannot tell you whether the text sounds natural. For contracts, medical or safety information, have a fluent person review it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Brief the language variety, audience, register and purpose",
+        "Ask for localization and supply local details yourself",
+        "Request translator's notes on idioms, choices and doubts",
+        "Back-translate important text in a fresh chat"
+      ],
+      "narration": "Brief a translation like any other piece of writing: the variety of the language, the audience, the register and the purpose. Ask for notes so you can see the choices made. Back-translate important text in a separate chat, and bring in a fluent reviewer when the stakes are high. Quality also varies by language, so check more carefully with less widely written ones. The exercise takes a short text through the whole process."
+    }
+  ],
+  "takeaways": [
+    "A translation prompt needs the language variety, the audience, the register and the purpose.",
+    "Localization adapts dates, currency, idioms and references. Ask for it explicitly.",
+    "Translator's notes in your own language reveal the idioms, choices and doubts you cannot read.",
+    "Back-translation in a fresh chat catches meaning drift, not tone. High stakes need a fluent human."
+  ],
+  "template": {
+    "title": "Translation brief with notes",
+    "body": "[PASTE THE SOURCE TEXT]\n\nTranslate the text above into [LANGUAGE] as used in [COUNTRY OR REGION].\nReaders: [WHO THEY ARE AND THEIR RELATIONSHIP TO YOU]\nRegister: [FORMAL OR INFORMAL, AND WHICH FORM OF ADDRESS]\nPurpose: [WHAT THE TEXT SHOULD ACHIEVE]\n\nLocalize dates, times, units and currency. Keep these in the original language: [NAMES, PRODUCT TERMS]. Do not add or remove information.\n\nAfter the translation, add short notes in [YOUR LANGUAGE]: idioms and what replaced them, places where you chose between options, details you localized, and anything you are not sure reads naturally.\n\nBACK-TRANSLATION CHECK, IN A FRESH CHAT\nTranslate this into [YOUR LANGUAGE] as closely as you can while staying readable. Do not improve it.\n[PASTE THE TRANSLATION]"
+  },
+  "exercise": {
+    "task": "Take a short text you wrote, 80 to 150 words, with at least one idiom and one date or price, or use the starter. Translate it into a language you need or are curious about, using a brief that states variety, audience, register and purpose and asks for translator's notes. Then back-translate it in a fresh chat and compare the result with your original.",
+    "starter": "Thanks for signing up! We'll touch base on Monday 6/3 to get the ball rolling. The starter plan is $20 a month, and you can cancel anytime, no strings attached.",
+    "checklist": [
+      "Your brief names the country or region, not only the language",
+      "You stated the register and, where it applies, the form of address",
+      "The notes explain what happened to each idiom",
+      "You ran the back-translation in a separate chat, without the original",
+      "You listed any difference in meaning between the two English versions"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You translate a customer apology into German, and the notes say the formal Sie was used throughout. Your brand addresses customers informally. What was missing from your prompt?",
+      "options": [
+        "The register, including which form of address to use",
+        "A request to make the German sound more fluent",
+        "The exact number of words the German should have",
+        "A statement that the model is a native German speaker"
+      ],
+      "answer": 0,
+      "why": "Languages such as German build formality into the grammar, so the model has to pick a form of address. Without a stated register it chooses for you, and a role claim does not tell it which."
+    },
+    {
+      "q": "A back-translation of your safety notice matches the meaning of the original closely. What can you conclude?",
+      "options": [
+        "The translation can be published with no further review",
+        "The meaning likely survived, but tone and naturalness are unchecked",
+        "The model used identical wording in both directions",
+        "The translation is word for word and therefore accurate"
+      ],
+      "answer": 1,
+      "why": "Back-translation detects shifts in meaning. It says nothing reliable about whether the text reads naturally or strikes the right tone, and safety text deserves a fluent human reviewer."
+    },
+    {
+      "q": "Why should the back-translation be run in a fresh chat?",
+      "options": [
+        "A fresh chat uses a more accurate translation model",
+        "It resets the register back to a neutral default",
+        "So the check cannot lean on your original text",
+        "Long chats cannot hold more than one language at once"
+      ],
+      "answer": 2,
+      "why": "If the original English is in the conversation, the model can reproduce it instead of translating what the new text actually says. Removing it makes the check independent."
+    }
+  ]
+}

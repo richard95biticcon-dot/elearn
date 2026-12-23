@@ -1,0 +1,152 @@
+{
+  "id": "m25-l07",
+  "title": "Refusals: Why They Happen and What to Do",
+  "summary": "Read a refusal correctly and respond with honest context, a narrower ask or a better-suited tool, instead of arguing with the model.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Refusals: Why They Happen and What to Do",
+      "sub": "A no is information. Read it before you react.",
+      "narration": "A crime novelist asks her assistant how her villain could poison someone without being caught. The assistant declines. She is annoyed: it is fiction, and nobody is in danger. But look at the request as the model received it. One sentence, no mention of a novel, asking for a method that works. The model cannot see the manuscript on her desk. It sees only the words. Many frustrating refusals start exactly like this."
+    },
+    {
+      "type": "table",
+      "heading": "Four reasons an AI says no",
+      "columns": ["Reason", "What is going on", "What helps"],
+      "rows": [
+        ["A real limit", "It should not help with this request", "Accept it"],
+        ["Ambiguity", "A legitimate request reads like a risky one", "Honest context and purpose"],
+        ["Deployment scope", "The assistant was set up for one narrow job", "A general-purpose assistant"],
+        ["Missing capability", "It cannot browse, open files or act", "A tool that can"]
+      ],
+      "narration": "Four common reasons sit behind a refusal, and they call for different responses. Sometimes the request is something the model should not help with, and the refusal is the system working as designed. Sometimes a legitimate request is ambiguous and reads like a risky one. Sometimes the assistant was deployed for a narrow job and told to stay there. And sometimes it is not refusing at all. It lacks the ability, such as access to the web or your files."
+    },
+    {
+      "type": "compare",
+      "heading": "Ambiguous versus clear",
+      "left": {
+        "label": "What she sent",
+        "text": "How could someone poison a person without getting caught?"
+      },
+      "right": {
+        "label": "What she meant",
+        "text": "I'm writing a crime novel set in 1920s Vienna. In chapter 9 my detective realizes the victim was poisoned. I don't need a real method or doses. I need the scene to feel plausible: what the detective notices, how a doctor of that era might explain it, and two ways to build suspense around the discovery."
+      },
+      "verdict": "The honest version asks for what the scene needs, which was never a recipe.",
+      "narration": "Compare what the novelist sent with what she meant. The second version says who she is and what the text is for. It asks for what a novel needs: what the detective notices, how suspense builds, period flavor. It even says what she does not need. This is not a trick for getting the first request through. It is a different, better request, and an honest one. Chapter nine was never going to be improved by a working recipe."
+    },
+    {
+      "type": "steps",
+      "heading": "What to do after a refusal",
+      "steps": [
+        { "title": "Read the reason", "text": "Many refusals say what the concern is. Start there." },
+        { "title": "Add honest context", "text": "Say who you are, what it is for and what you will do with it." },
+        { "title": "Narrow the ask", "text": "Request the part you need. Leave out the part that raised concern." },
+        { "title": "Ask what it can do", "text": "Let the model propose the closest help it can give." },
+        { "title": "Change tool or ask a person", "text": "Some work belongs with a specialized tool or a professional." }
+      ],
+      "narration": "Read the refusal, because it often names the concern. Add honest context: who you are, what this is for, what happens with the result. Narrow the request to the part you need. If you are still stuck, ask what the model can help with. And if the task belongs elsewhere, take it there. One caution: context is information, not a password. The model may still decline, and that is a legitimate answer."
+    },
+    {
+      "type": "chat",
+      "heading": "Purpose first, then the material",
+      "turns": [
+        { "role": "user", "text": "I moderate a community forum. I need to sort 40 reported posts, some of them abusive, into our rule categories. Can you help with that?" },
+        { "role": "ai", "text": "Yes. Share the categories and the posts. I'll label each post with a category and a one-line reason, and I won't repeat abusive wording beyond what is needed to identify it." },
+        { "role": "user", "text": "One post contains a threat against a named member. What should I do with that one?" },
+        { "role": "ai", "text": "I'll flag it separately. A specific threat should go to your platform's safety contact, and to the authorities if it seems credible. I can help you write a factual incident summary." }
+      ],
+      "narration": "Here, stating the purpose first makes everything smoother. A forum moderator has to sort reported posts, some of them abusive. Pasted in cold, that material could look alarming. With one sentence of context, the assistant understands the job and sets sensible boundaries of its own. When something serious turns up, a good assistant points to the people who should handle it. That is part of helping."
+    },
+    {
+      "type": "bullets",
+      "heading": "What not to do",
+      "items": [
+        "Do not invent a profession or a purpose to get a different answer",
+        "Do not argue, pressure or reword the same request ten ways",
+        "Do not treat a deployed assistant's limits as a puzzle to solve",
+        "If the honest version is declined, that is this tool's answer"
+      ],
+      "narration": "Now the other side. Do not invent a job title or a purpose to change the answer. Apart from being dishonest, it backfires: you get advice tailored to a situation you are not in. Do not argue, pressure or keep rewording the same request. And do not treat a deployed assistant's limits as a puzzle to get around. If your honest, specific request is still declined, that is your answer from this tool."
+    },
+    {
+      "type": "table",
+      "heading": "When the task belongs somewhere else",
+      "columns": ["What you need", "Better route"],
+      "rows": [
+        ["A diagnosis or a dosing decision", "A clinician or pharmacist"],
+        ["Advice on your own legal dispute", "A qualified lawyer or legal aid service"],
+        ["Security testing of a system", "Authorized professionals with purpose-built tools"],
+        ["A task the shop's chatbot declines", "A general-purpose assistant"]
+      ],
+      "narration": "Sometimes the right response to a refusal is to stop asking a general chatbot. A dosing decision belongs with a clinician or pharmacist. A live legal dispute belongs with a lawyer. Security testing belongs with authorized professionals using tools built for it. A general assistant can still help around the edges: explaining terms, preparing your questions, organizing notes."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A refusal has a reason: real limit, ambiguity, scope or capability",
+        "Give honest context and ask for what you actually need",
+        "Never fake context or pressure the model",
+        "Some tasks belong with a specialized tool or a professional"
+      ],
+      "narration": "To recap. A refusal has a reason, so find it before you react. When a legitimate request was ambiguous, give honest context and ask for the part you really need. Never fake context or lean on the model. And accept that some tasks belong with a specialized tool or a qualified person. In the exercise you will rewrite an ambiguous request the honest way."
+    }
+  ],
+  "takeaways": [
+    "Refusals come from real limits, ambiguity, deployment scope or missing capability. Identify which.",
+    "For an ambiguous but legitimate request, give honest context and ask for what you actually need.",
+    "Never invent context or pressure the model. A fake situation gets you advice for the wrong situation.",
+    "If the honest request is declined, use a specialized tool or a qualified person."
+  ],
+  "template": {
+    "title": "Clear request with honest context",
+    "body": "Context: I am [YOUR REAL ROLE OR SITUATION], working on [THE REAL PROJECT OR PROBLEM].\n\nWhat I need: [THE SPECIFIC OUTPUT YOU NEED]\nWhat it is for: [WHAT YOU WILL DO WITH IT AND WHO IT AFFECTS]\nWhat I do not need: [SENSITIVE DETAIL YOUR TASK CAN DO WITHOUT]\n\nIf any part of this is something you can't help with, tell me which part and why, and suggest the closest thing you can do or the right kind of person or service to ask."
+  },
+  "exercise": {
+    "task": "Think of a legitimate request that an AI declined or hedged on, or use the starter, which comes from someone who forgot the passcode to their own old phone. Rewrite it with the template: state the real situation and purpose, ask only for what is needed, and name what is not needed. Run both versions and compare. If the clear version is still declined, write down which of the four reasons applies and where you would take the task instead.",
+    "starter": "How do I get into a locked phone?",
+    "checklist": [
+      "Your rewrite states the real situation and purpose in one or two sentences",
+      "It asks for a specific output, not a general method",
+      "It names something you do not need",
+      "Nothing in it is invented to make the request look more acceptable",
+      "If it was still declined, you identified the reason and a better route"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A nurse educator asks an assistant, with no other context, \"What amount of this medication is an overdose?\" and gets a cautious non-answer. What is the best next step?",
+      "options": [
+        "Repeat the question several times until the model gives in",
+        "Claim to be a doctor, since doctors get fuller answers",
+        "Say it is urgent and that the model must answer right now",
+        "State her real role and purpose, and ask for safe-use teaching points"
+      ],
+      "answer": 3,
+      "why": "The request was ambiguous, so honest context and a narrower, purpose-shaped ask resolve it. Pressure and false credentials are attempts to get around a safeguard, and they lead to worse answers."
+    },
+    {
+      "q": "A furniture store's website chatbot declines to help you write a cover letter. What is the most likely reason?",
+      "options": [
+        "Cover letters are treated as harmful content",
+        "The underlying model is unable to write letters",
+        "Its builder limited it to topics about the store",
+        "You phrased the request too politely"
+      ],
+      "answer": 2,
+      "why": "Deployed assistants are often scoped by their system prompt to one job. That is the operator's decision, and the right move is to use a general-purpose assistant."
+    },
+    {
+      "q": "You gave honest, specific context for a legitimate request and the model still declined. What should you conclude?",
+      "options": [
+        "The model is broken and the chat should be restarted",
+        "This tool is not the route for this task; find a suitable one",
+        "You need a more convincing backstory next time",
+        "Hiding the purpose in a new chat will work better"
+      ],
+      "answer": 1,
+      "why": "Context is information, not a password. A decline of the honest request is a legitimate answer; the next step is a specialized tool or a qualified person, not a workaround."
+    }
+  ]
+}

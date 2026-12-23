@@ -1,0 +1,190 @@
+{
+  "id": "m17-l11",
+  "title": "Stable Prefixes and Prompt Caching",
+  "summary": "Lay out prompts with unchanging content first and variable content last, so providers can cache the prefix and cut cost and waiting time.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Stable Prefixes and Prompt Caching",
+      "sub": "Unchanging content first, changing content last.",
+      "narration": "An online furniture store generates descriptions for two thousand products. Every request sends the same brand guide, the same format rules and the same six examples, followed by the details of one product. That is two thousand copies of an identical opening, processed from scratch each time. Providers offer a way to stop paying full price for the repeated part. Whether you benefit depends on how the prompt is laid out."
+    },
+    {
+      "type": "bigidea",
+      "text": "Prompt caching: the provider reuses the processing of a prompt's unchanged beginning on the next request.",
+      "sub": "Reused content costs less and responds faster.",
+      "narration": "It is called prompt caching. A model processes a prompt from start to finish. If a new request begins with exactly the same text as a recent one, the provider can reuse the work already done on that beginning and process only what follows. The reused part costs less, and the answer starts sooner. Details vary by provider: some cache automatically, some ask you to mark the stable part, and stored prefixes expire when unused. The principle holds everywhere."
+    },
+    {
+      "type": "diagram",
+      "heading": "Order content by how often it changes",
+      "layout": "stack",
+      "nodes": [
+        {
+          "label": "Instructions and rules",
+          "sub": "Identical on every request"
+        },
+        {
+          "label": "Reference material",
+          "sub": "Brand guide, policies, long documents"
+        },
+        {
+          "label": "Examples",
+          "sub": "The same set, in the same order"
+        },
+        {
+          "label": "This request's input",
+          "sub": "Product details, user details, the question"
+        }
+      ],
+      "caption": "Everything before the first difference can be reused. Nothing after it can.",
+      "narration": "The principle gives you one layout rule. Caching works on the prefix: the beginning of the prompt, up to the first place where it differs from the previous request. So order your content by how often it changes. What never changes goes at the top: instructions, reference material, examples. What changes with every request goes at the bottom. Conveniently, this is the order you already use for long documents: material first, question last."
+    },
+    {
+      "type": "compare",
+      "heading": "One misplaced line breaks the cache",
+      "left": {
+        "label": "Variable content first",
+        "text": "Today is Tuesday 14 May, 09:32.\nProduct: Arden oak side table, 45 cm, oiled finish.\n\nYou write product descriptions for Oak and Linen.\n(brand voice guide)\n(format rules)\n(six example descriptions)"
+      },
+      "right": {
+        "label": "Stable prefix",
+        "text": "You write product descriptions for Oak and Linen.\n(brand voice guide)\n(format rules)\n(six example descriptions)\n\nProduct: Arden oak side table, 45 cm, oiled finish."
+      },
+      "verdict": "Left: nothing is reusable. Right: everything except the last line is.",
+      "narration": "Look at what one misplaced line does. On the left, a timestamp and the product details come first. Both change on every request, so nothing after them matches the request before, and the whole prompt is processed fresh. On the right, the same content is reordered. The instructions, guide, rules and examples form an identical block across all two thousand requests. Only the final line is new. Same words, different order, very different bill."
+    },
+    {
+      "type": "table",
+      "heading": "Common cache breakers",
+      "columns": [
+        "Breaker",
+        "Fix"
+      ],
+      "rows": [
+        [
+          "Date or time at the top",
+          "Move it to the end, or drop it if unused"
+        ],
+        [
+          "User name inside the instructions",
+          "Put user details in the final section"
+        ],
+        [
+          "Examples shuffled per request",
+          "Keep one fixed order"
+        ],
+        [
+          "Frequent small prompt edits",
+          "Batch them. An edit breaks the cache from that point on"
+        ],
+        [
+          "Retrieved passages above stable text",
+          "Place them after the stable block"
+        ]
+      ],
+      "narration": "Matching is exact, so small things break it. A date or time near the top. A user's name dropped into the instructions. Examples that are shuffled on each request. A system prompt that someone tweaks several times a day. Passages retrieved for one question and placed above the stable material. Each fix is the same move: push whatever varies toward the end, and freeze the order and wording of whatever does not."
+    },
+    {
+      "type": "steps",
+      "heading": "Make a prompt cache-friendly",
+      "steps": [
+        {
+          "title": "Sort by stability",
+          "text": "Label each section: never changes, sometimes changes, changes every request."
+        },
+        {
+          "title": "Freeze the prefix",
+          "text": "Same wording and same order for the stable sections, every time."
+        },
+        {
+          "title": "Move variables to the end",
+          "text": "Dates, names, retrieved text and the question go last."
+        },
+        {
+          "title": "Measure",
+          "text": "Check your provider's usage report for tokens served from cache."
+        }
+      ],
+      "narration": "To apply this to a prompt you own, sort its sections by how often they change. Freeze the stable sections: same wording, same order, every request. Move every variable to the end. Then measure. Providers generally report how many input tokens were served from the cache, so you can see whether your layout is working instead of assuming it is."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep it in proportion",
+      "items": [
+        "Big win: a long shared prefix across many requests",
+        "Also helps long chats and agent runs that resend history",
+        "No gain for a short one-off prompt",
+        "Never trade answer quality for a cache hit"
+      ],
+      "narration": "Caching matters most when a long prefix is shared across many requests. It also helps long chats and agent runs, where each step resends a growing history. For a short one-off prompt there is nothing to gain, and in a chat app the product handles it for you. Never trade answer quality for a cache hit. If a reminder works better at the end of the prompt, leave it there. A short uncached tail is cheap."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Providers can reuse a prompt's unchanged beginning",
+        "Stable content first, variable content last",
+        "Keep dates, names and shuffled examples away from the top",
+        "Quality first. Caching is an optimization"
+      ],
+      "narration": "In short. Providers can reuse the unchanged beginning of a prompt, which cuts cost and waiting time. So put stable content first, in a fixed order, and variable content last. Watch for timestamps, names and shuffled examples near the top. Quality still comes first. In the exercise, you will take a prompt you reuse, label each part stable or variable, and reorder it into a clean prefix."
+    }
+  ],
+  "takeaways": [
+    "Prompt caching lets a provider reuse the unchanged start of a prompt, cutting cost and latency.",
+    "Caching matches the prefix exactly, so one early change invalidates everything after it.",
+    "Layout rule: instructions, reference material and examples first; per-request content last.",
+    "Details vary by provider, and answer quality always outranks a cache hit."
+  ],
+  "template": {
+    "title": "Cache-friendly prompt layout",
+    "body": "[ROLE, RULES AND OUTPUT FORMAT, IDENTICAL ON EVERY REQUEST]\n\n<reference>\n[STABLE REFERENCE MATERIAL, ALWAYS IN THE SAME ORDER]\n</reference>\n\n<examples>\n[THE SAME EXAMPLES, ALWAYS IN THE SAME ORDER]\n</examples>\n\n<input>\n[THIS REQUEST'S DATA, SUCH AS PRODUCT DETAILS, USER DETAILS OR DATE]\n</input>\n\n[THE TASK OR QUESTION FOR THIS REQUEST]"
+  },
+  "exercise": {
+    "task": "Take a prompt you reuse with different inputs, or use the starter. Mark each part as stable (identical every time) or variable (changes per use). Rewrite it so every stable part comes first, in a fixed order, and every variable part sits at the end. Run the rewritten version with two different inputs and confirm the answers are as good as before.",
+    "starter": "Hi, today is [DATE] and I am [NAME]. Here is a customer review: [REVIEW]. You are a support analyst for a meal-kit company. Classify the review as praise, complaint or question, using the category definitions below, and reply with the category and a one-line reason. [CATEGORY DEFINITIONS]",
+    "checklist": [
+      "Every part of your prompt is labeled stable or variable",
+      "No date, name or per-request detail appears before the last stable part",
+      "Stable sections keep the same wording and order on each use",
+      "Two runs with different inputs differ only in the final section",
+      "Answer quality held up after the reorder"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An app's system prompt begins with the current time, to the second, followed by 3,000 words of fixed instructions. What is the effect on prompt caching?",
+      "options": [
+        "None, because caches are built to ignore numbers, dates and times",
+        "Only the line with the time is processed fresh on each request",
+        "The cache works as usual, but answers arrive a little more slowly",
+        "The changing first line stops the rest from being reused"
+      ],
+      "answer": 3,
+      "why": "Caching matches from the very start of the prompt. A value that changes on every request at the top means nothing after it matches the previous request."
+    },
+    {
+      "q": "An app answers many different questions about one long handbook. Which ordering is the most cache-friendly?",
+      "options": [
+        "User question, instructions, the handbook, examples",
+        "Instructions, examples, the handbook, user question",
+        "The handbook, user question, instructions, examples",
+        "Examples, user question, the handbook, instructions"
+      ],
+      "answer": 1,
+      "why": "Content that stays the same across requests goes first, and the part that changes each time, the question, goes last. That makes the longest possible prefix reusable."
+    },
+    {
+      "q": "A colleague moves a short format reminder from the end of a prompt to the top, purely to lengthen the cached prefix. Accuracy drops. What should they do?",
+      "options": [
+        "Move it back to the end, since quality outranks a longer cached prefix",
+        "Keep it at the top, since cost savings always come before accuracy in production",
+        "Delete the reminder entirely, so that the question of position goes away",
+        "Put it in both places and write both copies in capital letters"
+      ],
+      "answer": 0,
+      "why": "Caching is an optimization. A stable prefix is worth arranging, but not at the price of worse answers, and a short uncached tail costs little."
+    }
+  ]
+}

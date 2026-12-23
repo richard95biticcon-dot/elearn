@@ -1,0 +1,148 @@
+{
+  "id": "m15-l09",
+  "title": "Hard Constraints vs. Soft Preferences",
+  "summary": "Word and group non-negotiable constraints differently from style preferences, so the model knows what it must keep and what it may bend.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Hard Constraints vs. Soft Preferences",
+      "sub": "Two kinds of rule, written in two different ways.",
+      "narration": "A restaurant owner uses an AI to write menu descriptions. His prompt has a dozen rules in one list. Mention allergens exactly as the kitchen sheet says. Keep it under twenty-five words. Sound appetizing. Start with the main ingredient. One evening the model writes a lovely line about the chicken satay, twenty-four words, and leaves out the peanuts to make it fit. A style rule just beat a safety rule."
+    },
+    {
+      "type": "table",
+      "heading": "Two kinds of rule",
+      "columns": ["Aspect", "Hard constraint", "Soft preference"],
+      "rows": [
+        ["If it is broken", "Output is unusable or harmful", "Output is a bit less polished"],
+        ["May the model bend it?", "No. It stops and says so", "Yes, when something else needs room"],
+        ["How you check it", "A clear yes or no", "A judgment call"],
+        ["How many to have", "Few", "As many as you find useful"]
+      ],
+      "narration": "These are two different kinds of rule. Break a hard constraint and the output is unusable or even harmful. Break a soft preference and it is a little less polished. A hard constraint can be checked with a yes or a no. A preference is a judgment call. You should have few of the first kind and may have plenty of the second. The model can only treat them differently if you write them differently."
+    },
+    {
+      "type": "compare",
+      "heading": "Wording that shows the difference",
+      "left": {
+        "label": "One voice for everything",
+        "text": "- Mention allergens from the kitchen sheet.\n- Keep it under 25 words.\n- Do not call a dish vegan unless the sheet says so.\n- Sound appetizing.\n- Start with the main ingredient.\n- Use the price from the sheet."
+      },
+      "right": {
+        "label": "Two voices",
+        "text": "Hard: List every allergen exactly as the kitchen sheet states it. Never infer or omit one. Guests rely on this for their safety.\n\nSoft: Prefer descriptions under 25 words. Where it fits, open with the main ingredient. Aim for appetizing over poetic."
+      },
+      "verdict": "Absolute words for the hard rule. Prefer, where it fits and aim for on the soft ones.",
+      "narration": "Start with wording. On the left, six rules in one flat voice. Nothing tells the model that the allergen line is of a different order from the word count. On the right, the hard rule uses absolute language, every and never, and carries its reason. The soft rules use bending words: prefer, where it fits, aim for. Those phrases are permission. They show the model exactly where it has room to move."
+    },
+    {
+      "type": "prompt",
+      "heading": "Grouped, with a rule for collisions",
+      "label": "Prompt",
+      "text": "Write a menu description for each dish on the kitchen sheet above.\n\n## Hard constraints (no exceptions)\n1. End each description with \"Contains:\" and every allergen the sheet lists for that dish, word for word.\n2. Use dietary labels (vegan, gluten-free) only if the sheet gives them.\n3. Use the price exactly as listed.\nIf you cannot meet one of these, do not write that dish. Tell me what is missing.\n\n## Style preferences (bend these when needed)\n- Under 25 words before the allergen line\n- Open with the main ingredient\n- Appetizing, not flowery",
+      "notes": [
+        "Hard rules: numbered, few, checkable",
+        "A failure path: stop and report",
+        "Soft rules: explicitly bendable"
+      ],
+      "narration": "Then group them. The prompt on screen has two labeled sections. The hard constraints are numbered, short and each one checkable. Notice the design choice in rule one: the allergen line sits outside the word limit, so the two can no longer collide. Under the hard rules is a failure path, which says to stop and report instead of quietly bending. The style preferences come second, under a heading that says outright they may bend."
+    },
+    {
+      "type": "bullets",
+      "heading": "Three tests for a hard constraint",
+      "items": [
+        "Would a miss make the output unusable or harmful?",
+        "Can you check it with a yes or a no?",
+        "Does it hold in every case, with no exception you would accept?",
+        "If any answer is no, it is a preference. Write it as one."
+      ],
+      "narration": "How do you know a rule is truly hard? Three tests. A miss would make the output unusable or harmful. You can check it with a yes or a no. And it holds in every case, with no exception you would accept. Legal wording, safety information, exact figures and formats a program must read usually pass. Sound appetizing does not. A rule that fails any test is a preference."
+    },
+    {
+      "type": "bigidea",
+      "text": "Label a preference as hard and the output turns rigid. Label a constraint as soft and it gets traded away.",
+      "sub": "The mistake costs you in both directions.",
+      "narration": "Mislabeling hurts in both directions. Promote a preference to a hard rule, and the model will protect it at the expense of everything else: descriptions cut off mid-thought to stay under a word count nobody cared that much about. Demote a real constraint to a preference, and it becomes fair game the moment space gets tight. That was the peanut problem. Sorting the two honestly is most of the work."
+    },
+    {
+      "type": "diagram",
+      "heading": "A hard constraint still needs a check",
+      "layout": "flow",
+      "nodes": [
+        { "label": "State it", "sub": "Few, absolute, with a reason" },
+        { "label": "Model writes", "sub": "Usually complies, not always" },
+        { "label": "Check it", "sub": "By eye, with a second prompt or in code" },
+        { "label": "Reject misses", "sub": "Nothing unverified goes to print" }
+      ],
+      "caption": "The prompt makes compliance likely. The check makes it safe.",
+      "narration": "One more thing, and it matters. A hard constraint in a prompt is a strong request, not a lock. Models usually comply and can still slip. So anything non-negotiable needs a check after the model writes. Because you made the rule a yes or no question, the check is easy: compare each allergen line with the kitchen sheet, by eye or with a script. Nothing unverified goes on a printed menu."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Hard constraints: few, absolute, checkable, with a reason",
+        "Soft preferences: bending words such as prefer and where it fits",
+        "Group the two in separate labeled sections",
+        "Give hard rules a failure path, and verify them"
+      ],
+      "narration": "To wrap up. Hard constraints are few, absolute and checkable, and each has a reason. Soft preferences use bending words and sit in their own section. Give the hard rules a failure path so the model reports instead of bending, and verify them yourself. In the exercise you will split a mixed rule list into the two groups and rewrite each in its proper voice."
+    }
+  ],
+  "takeaways": [
+    "Hard constraints make the output unusable or harmful if broken. Soft preferences only affect polish.",
+    "Write hard constraints in absolute words with a reason. Write preferences with prefer or where it fits.",
+    "Group the two in separate labeled sections, and give hard rules a stop-and-report failure path.",
+    "A prompt cannot enforce a rule. Verify hard constraints in the output."
+  ],
+  "template": {
+    "title": "Hard and soft rules block",
+    "body": "[TASK]\n\n## Hard constraints (no exceptions)\n1. [CHECKABLE RULE]. [REASON]\n2. [CHECKABLE RULE]. [REASON]\nIf you cannot meet one of these, do not work around it. Stop and tell me which one and why.\n\n## Style preferences (bend these when a hard constraint or the content needs room)\n- Prefer [PREFERENCE]\n- Where it fits, [PREFERENCE]\n- Aim for [QUALITY] over [OPPOSITE QUALITY]\n\nIf a preference and a hard constraint collide, the hard constraint wins."
+  },
+  "exercise": {
+    "task": "Take a prompt with a mixed list of rules, or use the starter. Run each rule through the three tests: would a miss be unusable or harmful, is it checkable with a yes or no, does it hold in every case. Rewrite the prompt with a Hard constraints section in absolute wording with reasons and a failure path, and a Style preferences section in bending words. Run it on an input that forces a collision and verify each hard rule in the result.",
+    "starter": "Write a job advert for a warehouse supervisor. Use the salary range 38,000 to 42,000. Keep it under 200 words. Be upbeat. List only the requirements I give you. Use bullet points. Do not mention age or family status. Start with a question.",
+    "checklist": [
+      "Every rule in your hard section passes all three tests",
+      "Hard rules use absolute wording and each has a short reason",
+      "Preferences use bending words such as prefer, where it fits or aim for",
+      "The prompt says what to do if a hard rule cannot be met",
+      "You checked each hard rule against the output yourself"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which rule from a newsletter prompt should be written as a hard constraint?",
+      "options": [
+        "Keep paragraphs to about three sentences each",
+        "Open every issue with a short, friendly greeting",
+        "Include the unsubscribe link exactly as provided",
+        "Use a conversational, upbeat voice throughout the issue"
+      ],
+      "answer": 2,
+      "why": "A missing or altered unsubscribe link makes the email unusable, and it is a yes-or-no check. The other three are style choices that can flex."
+    },
+    {
+      "q": "A prompt lists \"MUST be under 50 words\" as a hard rule. The model now cuts required safety steps to fit. What is the better design?",
+      "options": [
+        "Add capitals to the safety steps so that both rules are hard",
+        "Remove the safety steps from the prompt to end the conflict",
+        "Raise the limit to 500 words so that it never applies",
+        "Make length a preference and the safety steps the hard rule"
+      ],
+      "answer": 3,
+      "why": "Length was a preference wearing a hard label, so the model protected it at the cost of something that truly mattered. Relabel each as what it is."
+    },
+    {
+      "q": "You wrote \"Never state a price that is not in the price list\" as a hard constraint. What else should you do?",
+      "options": [
+        "Nothing, since a hard constraint in a prompt is always obeyed",
+        "Check prices in the output against the list before sending",
+        "Repeat the constraint after every paragraph of the prompt",
+        "Rewrite it as a preference so that the model stays flexible"
+      ],
+      "answer": 1,
+      "why": "A prompt makes compliance likely but cannot enforce it. Because the rule is checkable, a quick comparison with the list catches the occasional miss."
+    }
+  ]
+}

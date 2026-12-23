@@ -1,0 +1,146 @@
+{
+  "id": "m05-l09",
+  "title": "Same Task, Five Frameworks",
+  "summary": "Run one task through several frameworks, see the outputs converge when the facts are the same, and learn to fix information before format.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Same Task, Five Frameworks",
+      "sub": "An experiment you can repeat in ten minutes.",
+      "narration": "Time for an experiment. Take one task and one set of facts. Write the prompt five times, in five different frameworks from this module. Then compare the five results. If frameworks were the thing that mattered, you would expect five quite different answers. What you tend to see is more interesting, and it settles the argument about which acronym is best."
+    },
+    {
+      "type": "prompt",
+      "heading": "The task and the facts",
+      "label": "Fact sheet",
+      "text": "Task: speaker bio for the programme of a regional teaching conference. Talk title: \"Feedback students actually read\".\n\nSpeaker: Noor Haddad, secondary school science teacher for 8 years.\n\nProof: runs a peer-tutoring scheme for 120 students a year. Trained 14 colleagues on a new grading platform.\n\nReader: teachers choosing between four sessions in the same time slot.\n\nVoice: confident and plain, third person.\n\nShape: under 80 words, one paragraph.",
+      "notes": [
+        "Six facts",
+        "Every version of the prompt carries all six"
+      ],
+      "narration": "Here is the setup. Noor is a science teacher who needs a speaker bio for a conference programme. The fact sheet on screen has six pieces of information: the task, the speaker, her proof, the reader, the voice and the shape. The rule of the experiment is strict. Every version of the prompt must contain all six facts, and nothing else."
+    },
+    {
+      "type": "table",
+      "heading": "Where each fact lands",
+      "columns": ["Fact", "RTF", "CO-STAR", "RACE"],
+      "rows": [
+        ["Write a speaker bio", "Task", "Objective", "Action"],
+        ["Noor's background and proof", "Squeezed into Task", "Context", "Context"],
+        ["Teachers choosing a session", "Squeezed into Task", "Audience", "Context"],
+        ["Confident, plain, third person", "Format", "Style and Tone", "Expectation"],
+        ["Under 80 words", "Format", "Response", "Expectation"]
+      ],
+      "narration": "Now sort the facts into frameworks. In co-star, the proof goes under context, the teachers who will read it under audience, the length under response. In Race, the same facts sit under context and expectation. In R T F there is no slot for background at all, so it gets squeezed into the task line. Care and a plain brief follow the same pattern. Five layouts, different labels, different order. The words inside the slots are nearly identical."
+    },
+    {
+      "type": "diagram",
+      "heading": "What comes back",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Five frameworks", "sub": "Different labels and order" },
+        { "label": "Same six facts", "sub": "Identical information inside" },
+        { "label": "Five similar bios", "sub": "Same proof, same voice, same length" }
+      ],
+      "caption": "Expect differences about the size you get from running one prompt twice.",
+      "narration": "Run all five in fresh chats and read the bios side by side. They tend to come out as close cousins. Each names the eight years of teaching, each uses the hundred and twenty students and the fourteen colleagues as proof, each stays under the limit in the voice you asked for. The wording differs, about as much as it would if you ran one prompt twice. Do not take my word for it. The exercise has you run this yourself."
+    },
+    {
+      "type": "compare",
+      "heading": "Now change the information instead",
+      "left": {
+        "label": "CO-STAR, thin facts",
+        "text": "Context: I am speaking at a conference.\nObjective: write my speaker bio.\nStyle: professional.\nTone: confident.\nAudience: attendees.\nResponse: one paragraph."
+      },
+      "right": {
+        "label": "RTF, all six facts",
+        "text": "You are a conference programme editor. Write a speaker bio for Noor Haddad, a science teacher of 8 years, for her talk \"Feedback students actually read\". Her proof: runs peer tutoring for 120 students a year, trained 14 colleagues on a grading platform. Readers: teachers choosing between four sessions. Format: under 80 words, one paragraph, third person, confident and plain."
+      },
+      "verdict": "The simplest formula with full facts beats the richest formula with empty slots.",
+      "narration": "Here is the second half of the experiment. Keep the framework and change the information. On the left, the six-letter formula with every slot filled and almost nothing said. On the right, the simplest formula in the module carrying all six facts. The left produces a bio that could belong to anyone. The right produces Noor's bio. The gap between these two is far larger than any gap between frameworks."
+    },
+    {
+      "type": "bigidea",
+      "text": "Information beats format.",
+      "sub": "What you tell the model matters more than how you label it.",
+      "narration": "That is the finding. A model writes from the information in front of it. A label such as context or audience helps you remember to supply that information, and helps keep a long prompt tidy. It adds nothing that the words under it do not already say. So when an answer disappoints, first ask what the model was not told. Which framework to use comes a distant second."
+    },
+    {
+      "type": "bullets",
+      "heading": "What structure is still good for",
+      "items": [
+        "A framework with more slots reminds you of more facts",
+        "Labels keep a long prompt easy to scan and edit",
+        "A consistent layout makes team prompts easier to review",
+        "None of this replaces the facts themselves"
+      ],
+      "narration": "This does not make structure worthless. A framework with more slots reminds you of more facts, which is the reason the richer ones often seem to work better. In a long prompt, clear sections help both you and the model keep separate things separate. And a consistent layout makes prompts easier to review and reuse. Just keep the order of importance straight. Structure is the container. The facts are the contents."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Same facts in different frameworks give similar outputs",
+        "Thin facts in any framework give a generic output",
+        "When an answer is weak, ask what the model was not told",
+        "Pick the layout you will actually keep using"
+      ],
+      "narration": "So here is what the experiment shows. Put the same information into different frameworks and the results converge. Starve any framework of information and the result is generic. When output disappoints, look for the missing fact before you look for a better acronym. Then use whichever layout you find easiest to keep up. Now run the experiment yourself in the exercise. Seeing it once is more convincing than hearing about it."
+    }
+  ],
+  "takeaways": [
+    "The same information placed in different frameworks tends to produce very similar outputs.",
+    "A rich framework with thin facts loses to a simple one with full facts.",
+    "Frameworks help by reminding you of facts and keeping long prompts tidy, not through their labels.",
+    "When an answer is weak, first ask what the model was not told."
+  ],
+  "template": {
+    "title": "Fact sheet first",
+    "body": "Fact sheet (fill this in before choosing any layout):\n\nTask: [WHAT TO PRODUCE]\nWho it is from or about: [PERSON, PRODUCT OR SITUATION]\nKey facts and proof: [NAMES, NUMBERS AND SPECIFICS THE MODEL CANNOT GUESS]\nReader: [WHO READS IT AND HOW]\nVoice: [HOW IT SHOULD SOUND]\nShape: [LENGTH AND FORMAT]\n\nUsing only the facts above, [RESTATE THE TASK IN ONE SENTENCE]. If a fact you need is missing, ask me for it instead of inventing it."
+  },
+  "exercise": {
+    "task": "Run the experiment. Pick a real task, such as a short bio, a product description or a request email, and write a fact sheet of five or six facts. Put those same facts into two different frameworks from this module and run each in a fresh chat. Then run a third version: any framework you like, with half the facts removed. Compare all three outputs.",
+    "checklist": [
+      "Both full versions contain exactly the same facts",
+      "You used a fresh chat for every run",
+      "You compared content, not just wording: same points, same proof, same length",
+      "You checked whether the thin version came out more generic than the other two",
+      "You can say which missing fact hurt the thin version most"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A teammate's CO-STAR prompt beat your RTF prompt on the same task. Before concluding that CO-STAR is better, what should you check?",
+      "options": [
+        "Whether CO-STAR is the more recent and more popular framework",
+        "Whether their prompt contained facts that yours left out",
+        "Whether they used more capital letters than you did",
+        "Whether their prompt had more sections than yours"
+      ],
+      "answer": 1,
+      "why": "More slots usually means more facts supplied. If their prompt held information yours lacked, that information explains the difference, not the acronym."
+    },
+    {
+      "q": "You rewrite a weak prompt from RACE into CARE without adding any new information. What result should you expect?",
+      "options": [
+        "Roughly the same quality as before",
+        "A clearly better answer, since CARE is the stronger formula",
+        "A clearly worse answer, since models prefer RACE",
+        "A more creative answer, since the labels are new"
+      ],
+      "answer": 0,
+      "why": "Relabeling the same content gives the model nothing new to work from. Outputs follow the information, so the quality stays about where it was."
+    },
+    {
+      "q": "If information beats format, what is a sound reason to still use labeled sections in a long prompt?",
+      "options": [
+        "Models give labeled prompts a higher priority than plain ones",
+        "Labels make up for facts that are missing from the prompt",
+        "Each label word switches on a special mode in the model",
+        "Sections keep separate things separate and easy to review"
+      ],
+      "answer": 3,
+      "why": "Structure organizes information for you and for the model, and makes a prompt easier to check and reuse. It cannot supply facts or trigger hidden modes."
+    }
+  ]
+}

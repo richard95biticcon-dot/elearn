@@ -1,0 +1,197 @@
+{
+  "id": "m16-l07",
+  "title": "Global Rules and Local Overrides",
+  "summary": "Write a general rule followed by scoped exceptions, so the model knows where the rule applies and where something more specific takes over.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Global Rules and Local Overrides",
+      "sub": "State the rule once. Then say exactly where it gives way.",
+      "narration": "An engineering blog has one editorial rule: always use British spelling. The assistant applies it with enthusiasm. In the article text, color gains a letter, as intended. In the code sample, the same word gains the same letter, and the code stops working. The rule was right almost everywhere. What it lacked was a stated exception for the one place where changing a single character breaks things."
+    },
+    {
+      "type": "compare",
+      "heading": "Rules in a pile, or a rule with exceptions",
+      "left": {
+        "label": "Unrelated rules",
+        "text": "Always use British spelling.\nKeep code working.\nQuote people accurately.\nFix every error you find."
+      },
+      "right": {
+        "label": "Rule plus scoped overrides",
+        "text": "Use British spelling throughout the article.\n\nExceptions:\n- Inside code blocks and inline code, leave every character as written. Changed spelling breaks code.\n- Inside direct quotes, keep the speaker's original spelling.\n\nEverywhere else, including headings and captions, the British rule applies."
+      },
+      "verdict": "Rule first, then each exception with its scope and reason.",
+      "narration": "On the left, four reasonable rules sit side by side, and nothing says what happens when two of them collide. British spelling against working code: which gives way? The model has to guess, and it may guess differently each time. On the right, the relationship is written down. One general rule, two exceptions that each name where they apply, and a closing line confirming the rule holds everywhere else."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The pattern, labeled",
+      "parts": [
+        {
+          "kind": "constraints",
+          "label": "Global rule",
+          "text": "Use British spelling throughout the article."
+        },
+        {
+          "kind": "priority",
+          "label": "Local override",
+          "text": "Inside code blocks and inline code, leave every character exactly as written,"
+        },
+        {
+          "kind": "context",
+          "label": "Reason",
+          "text": "because code with altered spelling stops working."
+        },
+        {
+          "kind": "constraints",
+          "label": "Everywhere else",
+          "text": "Outside code, including headings and image captions, the British rule applies."
+        },
+        {
+          "kind": "check",
+          "label": "Fallback",
+          "text": "If you cannot tell whether something is code, leave it unchanged and flag it."
+        }
+      ],
+      "narration": "Here is the pattern in pieces. The global rule comes first, stated plainly. The override names its scope, inside code, and says what to do there: leave every character alone. The reason lets the model handle near cases, such as a file name in the middle of a sentence. One line confirms the rule elsewhere. A fallback covers cases where the model cannot tell which side of the line it is on."
+    },
+    {
+      "type": "bigidea",
+      "text": "A stated, scoped exception generally beats the general rule it sits under.",
+      "sub": "Unstated, the model guesses. Stated vaguely, it still guesses.",
+      "narration": "People read rules the same way. Given a general rule and a specific exception, the specific one governs its own territory. Models have absorbed that convention and generally follow it, on one condition: you have to state it. An exception that exists only in your head does not exist for the model. And one with a fuzzy edge, such as, be flexible with technical content, just moves the guessing somewhere else."
+    },
+    {
+      "type": "steps",
+      "heading": "Writing an override that holds",
+      "steps": [
+        {
+          "title": "State the general rule",
+          "text": "One sentence, as the default for everything."
+        },
+        {
+          "title": "Name the scope",
+          "text": "Where or when exactly does the exception apply?"
+        },
+        {
+          "title": "Say what to do there",
+          "text": "Give the replacement behavior, not only what to stop doing."
+        },
+        {
+          "title": "Add the reason",
+          "text": "A short because lets the model judge borderline cases."
+        },
+        {
+          "title": "Keep it adjacent",
+          "text": "Place the exception directly after its rule, not a page later."
+        }
+      ],
+      "narration": "To write one, start with the general rule as a single sentence. Name the scope of the exception as precisely as you can: a place, a content type, a situation. Say what should happen inside that scope. Add a short reason. Then keep the exception right next to its rule. Put the two a page apart, and the model can apply the rule at one point and the exception at another without connecting them."
+    },
+    {
+      "type": "table",
+      "heading": "The same pattern in other work",
+      "columns": [
+        "Global rule",
+        "Local override"
+      ],
+      "rows": [
+        [
+          "Support replies stay under 120 words",
+          "Refund refusals: use the space needed to explain why"
+        ],
+        [
+          "Use metric units",
+          "Recipes from US sources: keep cups, add grams"
+        ],
+        [
+          "Formal tone throughout",
+          "In the sign-off: first names are fine"
+        ],
+        [
+          "Cite a source for each figure",
+          "Figures from the client's own data: label as internal"
+        ]
+      ],
+      "narration": "The pattern travels well beyond spelling. A support team caps replies at a hundred and twenty words, except when refusing a refund, where a short answer reads as a brush-off. A recipe site uses metric units, but keeps cups in recipes from American sources and adds grams. In each row the override has a clear edge. You could hand any of these to a new colleague and they would know when it applies."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where overrides go wrong",
+      "items": [
+        "Many exceptions to one rule: the rule itself needs rewriting",
+        "Two overrides that overlap need their own order",
+        "Don't count on a local override to lift a higher-layer rule",
+        "Specific generally wins. Test the cases you care about."
+      ],
+      "narration": "Some warnings. If a rule collects five or six exceptions, the rule is wrong, so rewrite it. If two overrides can apply to the same spot, such as code inside a quote, say which one wins. An override also works only within its own layer: an exception written in a message cannot be relied on to lift a fixed rule in a system prompt above it. Finally, specific generally wins. That is a tendency, so test the cases that matter."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "General rule first, then scoped exceptions beside it",
+        "Each override: scope, what to do, reason",
+        "Confirm the rule holds everywhere else",
+        "Too many exceptions means the rule needs rewriting"
+      ],
+      "narration": "To keep. State the general rule once. Attach each exception directly beneath it, with a named scope, the behavior you want there and a reason. Confirm that the rule holds everywhere else, and add a fallback for cases the model cannot classify. In the exercise, you will take a rule of your own that keeps misfiring in one situation, and write the override that fixes it."
+    }
+  ],
+  "takeaways": [
+    "Rules listed side by side leave the model guessing which one gives way when they collide.",
+    "Write the general rule, then each exception with its scope, the behavior wanted there and a reason.",
+    "A stated, scoped exception generally wins over the general rule. An unstated one does not exist.",
+    "A pile of exceptions is a sign the general rule should be rewritten."
+  ],
+  "template": {
+    "title": "Rule with scoped exceptions",
+    "body": "General rule: [RULE THAT APPLIES BY DEFAULT].\n\nExceptions:\n- In [SCOPE 1, WHERE OR WHEN], instead [WHAT TO DO THERE], because [REASON].\n- In [SCOPE 2, WHERE OR WHEN], instead [WHAT TO DO THERE], because [REASON].\n\nEverywhere else, the general rule applies. If you cannot tell whether a case falls inside an exception, [FALLBACK, SUCH AS FOLLOW THE GENERAL RULE AND FLAG THE CASE]."
+  },
+  "exercise": {
+    "task": "Think of a rule you give an AI that is right most of the time and wrong in one situation, or use the starter. Rewrite it as a general rule plus one or two scoped exceptions, each with a reason, and add a fallback line. Test it on an input that contains both the normal case and the exception, and check that each was handled the way you intended.",
+    "starter": "Translate everything in this document into French.\n\n(The document contains product names, a legal disclaimer that must stay in English, and two customer quotes.)",
+    "checklist": [
+      "The general rule is one sentence and comes first",
+      "Each exception names where or when it applies",
+      "Each exception says what to do there and gives a reason",
+      "A line confirms the general rule applies everywhere else",
+      "Your test input included both cases, and each was handled correctly"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt says 'Write everything in plain, simple language' and the output oversimplifies the exact legal wording of a warranty clause. Which addition fixes this best?",
+      "options": [
+        "Be careful whenever the content gets complicated or technical",
+        "IMPORTANT: do not make any mistakes at all when you handle any legal text",
+        "Use your own judgment about when it is right to simplify",
+        "Exception: quote warranty clauses word for word; the wording is binding"
+      ],
+      "answer": 3,
+      "why": "It names the scope, says what to do there and gives the reason. The other options leave the edge of the exception to guesswork."
+    },
+    {
+      "q": "Your prompt has the rule 'Keep answers under 100 words' followed by seven separate exceptions. What does this suggest?",
+      "options": [
+        "The exceptions should be moved to the top of the prompt",
+        "The model needs each exception to be repeated twice",
+        "The general rule is wrong and should be rewritten",
+        "The rule should be written in much stronger language"
+      ],
+      "answer": 2,
+      "why": "When exceptions pile up, the rule no longer describes what you want. Restate it so that most cases fit without needing an exception."
+    },
+    {
+      "q": "Where is the best place to put the exception to a rule?",
+      "options": [
+        "At the very end of the prompt, after all other content",
+        "Directly after the rule that it modifies",
+        "In a separate follow-up message, sent later on",
+        "Inside the examples, without stating it outright"
+      ],
+      "answer": 1,
+      "why": "Placed next to its rule, the exception is read as part of it. Far apart, the model may apply each one without connecting them."
+    }
+  ]
+}

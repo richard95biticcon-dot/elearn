@@ -1,0 +1,157 @@
+{
+  "id": "m13-l09",
+  "title": "Brainstorming Without the Generic",
+  "summary": "Get past obvious ideas by asking for volume, excluding the clichés by name and forcing categories, then narrow with your own criteria.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Brainstorming Without the Generic",
+      "sub": "The first ideas are everyone's ideas. Here is how to get past them.",
+      "narration": "A small animal rescue needs to raise five thousand by June. Someone asks an AI for fundraising ideas and gets a bake sale, a raffle, a sponsored walk, a charity auction and a donation page. All reasonable. All already on the whiteboard. The model returned the ideas most associated with the request, which are the ideas everyone has first. Getting beyond those was the reason for asking."
+    },
+    {
+      "type": "bigidea",
+      "text": "The most likely ideas come first. The interesting ones are further down the list.",
+      "sub": "Your prompt has to push the model past its first page of answers.",
+      "narration": "A model tends toward the most likely response to your request, and in a brainstorm the most likely ideas are the most common ones. That is why the first five feel familiar. Less typical ideas are available, but you have to ask in a way that makes the typical ones off limits or not enough. There are three levers for that, and then a fourth move that turns a long list into a decision."
+    },
+    {
+      "type": "steps",
+      "heading": "Three levers to widen, one move to narrow",
+      "steps": [
+        {
+          "title": "Volume",
+          "text": "Ask for 30, not 5. The later ideas cannot all be the usual ones."
+        },
+        {
+          "title": "Ban the obvious",
+          "text": "Have the standard ideas listed first, then exclude them by name."
+        },
+        {
+          "title": "Force categories",
+          "text": "Require ideas from several different kinds of approach."
+        },
+        {
+          "title": "Converge",
+          "text": "Score against your own criteria and develop the top few."
+        }
+      ],
+      "narration": "Here are the four moves. Ask for volume, because a list of thirty cannot be filled with the usual five. Ban the obvious ideas by name. Require ideas from different categories, so the list spreads out instead of clustering. Then converge: apply your criteria and narrow to a few worth developing. The first three widen the field on purpose, so expect a fair number of weak ideas. That is the price of range."
+    },
+    {
+      "type": "prompt",
+      "heading": "The widening prompt",
+      "label": "Prompt",
+      "text": "Riverside Animal Rescue must raise 5,000 by June. We have 8 volunteers, 300 to spend, a mailing list of 900 local supporters and a yard that holds 60 people.\n\nFirst, list the 8 fundraising ideas a group like ours would think of first. Label them OBVIOUS. We will not use these.\n\nThen give 24 other ideas, 4 in each category:\n- Involves the animals\n- Partners with a local business\n- Runs online only\n- Brings in money every month\n- Costs nothing to run\n- Wild card\n\nOne line each. No ranking yet. Include odd ideas.",
+      "notes": [
+        "Real constraints keep the ideas usable",
+        "Naming the obvious makes the ban concrete",
+        "Categories force spread, not repeats"
+      ],
+      "narration": "This is the widening prompt. It opens with the real situation: the target, the volunteers, the budget, the mailing list, the yard. Then it asks the model to name the obvious ideas itself and set them aside. That works better than asking it to be original, because original is vague and a named list is not. Then come six categories with four ideas each. The categories are where your knowledge goes in."
+    },
+    {
+      "type": "compare",
+      "heading": "What the levers change",
+      "left": {
+        "label": "A bare request for ideas",
+        "text": "Bake sale\nRaffle\nSponsored dog walk\nCharity auction\nOnline donation page"
+      },
+      "right": {
+        "label": "Volume, ban, categories",
+        "text": "Sponsor a kennel: a local firm's name on it for a monthly fee\nFoster diaries: a weekly email from one dog's foster home, with a give button\nYard cinema night with a pet-film double bill\nPet first-aid class taught by a volunteer vet nurse\nNaming rights for the next litter of kittens"
+      },
+      "verdict": "Not every idea on the right is good. All of them are new to the whiteboard.",
+      "narration": "Compare the results. The left list could belong to any charity anywhere. The right list comes from the same model with the levers applied, and the ideas are tied to what this rescue has: kennels, foster homes, a yard, a volunteer with a skill. Some will not survive a closer look. But you now have real options to weigh, and weighing them is the next step."
+    },
+    {
+      "type": "prompt",
+      "heading": "The narrowing prompt",
+      "label": "Prompt",
+      "text": "Now help me narrow down. Score each of the 24 ideas from 1 to 5 on:\n- Money: realistic chance of raising 1,000 or more\n- Effort: doable by 8 volunteers in under 4 weeks\n- Cost: fits within 300\n\nShow the 5 highest in a table, with a one-line reason per score. Say what you are assuming about our supporters.\n\nThen pick the 2 you would run first and give the biggest risk for each.",
+      "notes": [
+        "The criteria come from you, not the model",
+        "Stated assumptions can be corrected",
+        "A named risk gives you something to test"
+      ],
+      "narration": "Then switch modes. The narrowing prompt gives three criteria taken from your real limits, asks for scores with reasons, and asks the model to say what it is assuming about your supporters. Treat those scores as a first sort, not a verdict. The model has never met your volunteers or your donors. Its estimates of what will raise money are guesses from general patterns. Correct the assumptions, then choose."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keeping a brainstorm useful",
+      "items": [
+        "Separate the stages: no judging while you are widening",
+        "Feed back what you liked: more like 7 and 19",
+        "Add your own half-ideas and ask it to build on them",
+        "Stop when new ideas are variations of old ones"
+      ],
+      "narration": "A few habits help. Keep widening and judging in separate messages. Asking for ideas that are new and safe at once pulls you straight back to the bake sale. When a couple of ideas catch your eye, name them and ask for more in that direction. Add your own half-formed ideas too, since the model is good at extending a rough thought. And stop when the list starts repeating itself. More volume will not help past that point."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A model's first ideas are the most common ideas",
+        "Widen with volume, a ban on the obvious, and categories",
+        "Narrow in a separate step with your own criteria",
+        "Scores are a first sort. The choice is yours"
+      ],
+      "narration": "So, what to keep. The first ideas a model gives are the common ones. To get past them, ask for a large number, have the obvious ones listed and excluded, and require different categories. Then narrow in a separate step using criteria from your real constraints. The exercise asks you to run both stages on a question you are stuck on, and to count how many ideas were new to you."
+    }
+  ],
+  "takeaways": [
+    "A model's first ideas are the most common ones, which you probably already had.",
+    "Widen with three levers: ask for volume, exclude the named obvious ideas, force categories.",
+    "Narrow separately: score against your own criteria and ask for stated assumptions.",
+    "Treat the scores as a first sort. The model does not know your people, so you choose."
+  ],
+  "template": {
+    "title": "Widen, then narrow",
+    "body": "PROMPT 1, WIDEN\nSituation: [GOAL, DEADLINE, PEOPLE, BUDGET, ASSETS YOU HAVE]\n\nFirst list the [NUMBER] ideas most people would think of first and label them OBVIOUS. We will not use those.\n\nThen give [NUMBER] other ideas, spread evenly across these categories: [CATEGORY 1], [CATEGORY 2], [CATEGORY 3], [CATEGORY 4], and a wild card. One line each. No ranking yet. Include odd ideas.\n\nPROMPT 2, NARROW\nScore every idea from 1 to 5 on [CRITERION 1], [CRITERION 2] and [CRITERION 3]. Show the top 5 in a table with a one-line reason per score. State what you are assuming. Then pick the 2 to try first and give the biggest risk for each."
+  },
+  "exercise": {
+    "task": "Pick a real question you are stuck on: a gift, an event, a product name, a recurring problem at work. Write a widening prompt with your real constraints, a request to list and exclude the obvious ideas, and four categories. Ask for at least 20 ideas. Then write a narrowing prompt with three criteria of your own and review the top five.",
+    "checklist": [
+      "Your prompt states real constraints such as budget, people or deadline",
+      "The obvious ideas were listed by name and set aside",
+      "The ideas came from at least four different categories",
+      "You narrowed in a separate message, using your own criteria",
+      "At least three ideas on the list were new to you"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for team-building ideas and get an escape room, a quiz night and a cooking class. Why these three?",
+      "options": [
+        "The model checked which activities are popular this year",
+        "They are the ideas most strongly associated with the request",
+        "The model assumed that your team has a small budget",
+        "A short prompt limits the model to three suggestions"
+      ],
+      "answer": 1,
+      "why": "A model tends toward the most likely response, and for a brainstorm that means the most commonly mentioned ideas. It did not research anything or infer a budget."
+    },
+    {
+      "q": "Which instruction is most likely to produce ideas that differ in kind, and not only in detail?",
+      "options": [
+        "Be as creative and original as you possibly can",
+        "Give me your ten very best ideas, in ranked order",
+        "Think carefully and avoid any boring suggestions",
+        "Give four ideas in each of these five categories"
+      ],
+      "answer": 3,
+      "why": "Named categories force the list to spread across different kinds of approach. Requests for creativity or quality are vague and leave the model near its usual answers."
+    },
+    {
+      "q": "The model scores your 24 ideas and puts a monthly sponsorship scheme first. How should you treat that ranking?",
+      "options": [
+        "As a first sort resting on assumptions you should check",
+        "As a reliable forecast of which idea will raise the most",
+        "As worthless, because models cannot evaluate ideas",
+        "As final, provided each score came with a reason"
+      ],
+      "answer": 0,
+      "why": "The scores organize the list and expose the model's assumptions, which is useful. They are still estimates from general patterns by something that has never met your supporters."
+    }
+  ]
+}

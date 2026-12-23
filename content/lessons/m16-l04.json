@@ -1,0 +1,184 @@
+{
+  "id": "m16-l04",
+  "title": "The User Turn: The Working Layer",
+  "summary": "Write messages that carry the task and its specifics, and know when a message can adjust the standing rules and when it cannot.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The User Turn: The Working Layer",
+      "sub": "Where the actual job gets described, inside a frame set above.",
+      "narration": "An estate agent asks her agency's listing assistant for four hundred words on a house in Bristol. She gets one hundred and fifty. She asks again, more firmly. One hundred and fifty. The assistant is not being difficult. The agency set a length limit in the layer above her, and her message arrives underneath it. Her turn is where the work gets done. It is not where the house rules get rewritten."
+    },
+    {
+      "type": "bullets",
+      "heading": "What the message is for",
+      "items": [
+        "The task: what to produce this time",
+        "The material: facts, text or data for this job",
+        "What is different about this one",
+        "One-off adjustments to the usual defaults"
+      ],
+      "narration": "The standing layer knows the house style. It knows nothing about the job in front of you. So the message has four things to do. Name the task. Hand over the material, because the model cannot use facts it was never given. Say what makes this job different. And request any one-off adjustment to the defaults. It does not need a recital of the standing rules. Those are already in force."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A lean message inside a configured assistant",
+      "parts": [
+        {
+          "kind": "task",
+          "text": "Write the listing for 14 Elm Road."
+        },
+        {
+          "kind": "input",
+          "label": "Facts",
+          "text": "3 bedrooms. Kitchen refitted in 2023. South-facing garden, 20 metres. 8 minutes' walk to Redland station. Asking price 465,000 pounds."
+        },
+        {
+          "kind": "priority",
+          "label": "This time",
+          "text": "Lead with the garden. The sellers are keen gardeners and it is the main draw."
+        },
+        {
+          "kind": "tone",
+          "text": "A little warmer than our usual listings, still factual."
+        },
+        {
+          "kind": "check",
+          "text": "If a fact you would normally include is missing, list it at the end instead of guessing."
+        }
+      ],
+      "narration": "On screen, the task is one line. The facts are supplied, so nothing needs inventing. Then come the specifics for this listing: lead with the garden, and here is why. A small tone adjustment follows, and a safety net for missing facts. Notice what is absent: anything about word count or compliance. The agency's standing instructions cover those. The message spends its words on what only this turn knows."
+    },
+    {
+      "type": "bigidea",
+      "text": "A message steers inside the frame. It does not reliably move the frame.",
+      "sub": "Refinements are followed. Overrides are a gamble.",
+      "narration": "Now the limit. When your message refines the standing instructions, choosing an emphasis, an angle or a tone they leave open, the model follows it readily. When your message contradicts them, the higher layer generally wins. Not always: results vary with the model, the wording and how the builder set things up. But if the outcome matters, do not build your workflow on an override that works only some of the time."
+    },
+    {
+      "type": "chat",
+      "heading": "An override meets a fixed rule",
+      "turns": [
+        {
+          "role": "system",
+          "text": "Listings: 120 to 150 words. State only facts the agent supplies. No claims about schools or neighbours."
+        },
+        {
+          "role": "user",
+          "text": "Make this one 400 words and call it the best street in Bristol."
+        },
+        {
+          "role": "ai",
+          "text": "I need to stay within 150 words and to supplied facts, so I can't call it the best street. I can open with the garden and trim the other details to give it more room. Want that version?"
+        }
+      ],
+      "narration": "Here is the estate agent's request with the upper layer visible. The message asks for two things the standing rules forbid: extra length, and a claim nobody supplied as fact. A well-built assistant does what you see here. It says which part it cannot do, and offers the closest version it can. That reply is useful information. It tells you exactly which rule you ran into."
+    },
+    {
+      "type": "table",
+      "heading": "You want something different. Now what?",
+      "columns": [
+        "You want",
+        "Do this"
+      ],
+      "rows": [
+        [
+          "A different angle, emphasis or audience",
+          "Ask in the message"
+        ],
+        [
+          "An exception to a default, once",
+          "Ask, and say it is for this task only"
+        ],
+        [
+          "Something a fixed rule blocks",
+          "Change the layer above, if it is yours"
+        ],
+        [
+          "Something blocked in a tool you do not own",
+          "Ask its owner, or use another tool"
+        ]
+      ],
+      "narration": "A decision guide. For a different angle or emphasis, ask in the message. For an exception to a default, ask, and say it applies to this task only, so the model knows the usual rule still stands. If a fixed rule blocks you and you wrote the standing layer, change it there. If someone else owns it, take the request to them or use a different tool. Arguing with the assistant wastes your afternoon."
+    },
+    {
+      "type": "prompt",
+      "heading": "If you own the layer above: say what can flex",
+      "label": "System prompt",
+      "text": "Defaults the agent may adjust in a message:\n- Length: 120 to 150 words unless the agent asks for shorter.\n- Tone: neutral and factual unless the agent asks for warmer.\n\nFixed rules, even if a message asks otherwise:\n- State only facts the agent supplies.\n- No claims about schools, neighbours or future prices.\n\nIf a request conflicts with a fixed rule, say which rule and offer the closest version you can.",
+      "notes": [
+        "Two lists: adjustable and fixed",
+        "A message may change the first list only",
+        "Tells the model how to decline"
+      ],
+      "narration": "When you are the one writing the standing instructions, you can remove the guesswork for everyone. Sort your rules into two lists, as on screen. Defaults that a message may adjust, and fixed rules that hold whatever the message says. Then tell the model how to respond when a request hits a fixed rule. Now the user's turn has a known amount of room, and the model does not have to guess how much."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The message carries the task, the material and what is different",
+        "Do not repeat standing rules; spend words on this turn",
+        "Refinements are followed; overrides are unreliable",
+        "Blocked by a fixed rule? Change the layer that owns it"
+      ],
+      "narration": "To keep. The user turn is the working layer: task, material, and whatever is particular to this job. It can refine the standing instructions freely and override them only sometimes. When you are blocked, go to the layer that owns the rule. In the exercise you will set up a small frame, write a working message inside it, then send one refinement and one override, and see which one holds."
+    }
+  ],
+  "takeaways": [
+    "The message is the working layer: the task, the material, and what is different this time.",
+    "A message can refine standing instructions freely. Overriding them works only some of the time.",
+    "Mark a one-off exception as one-off so the model knows the usual rule still stands.",
+    "If you write the layer above, list which rules are adjustable defaults and which are fixed."
+  ],
+  "template": {
+    "title": "Working-layer message",
+    "body": "Task: [WHAT TO PRODUCE THIS TIME]\n\nMaterial:\n[PASTE THE FACTS, TEXT OR DATA FOR THIS TASK]\n\nWhat is different this time: [EMPHASIS, ANGLE OR AUDIENCE FOR THIS ONE]\nAdjustment to your usual defaults, for this task only: [FOR EXAMPLE SHORTER, WARMER, AS A TABLE]\n\nIf a standing rule prevents any of this, tell me which part and give me the closest version you can."
+  },
+  "exercise": {
+    "task": "Paste the starter as the first message of a new chat to set up a frame. Then write a working-layer message for a real task of yours, such as describing something you want to sell. Next send a refinement that stays inside the rules, and after that a request that breaks one. Note what happens each time. In a chat tool the frame sits in your own layer, so it may bend more easily than a true system prompt would.",
+    "starter": "Standing rules for this conversation.\nDefaults I may adjust: replies are 60 to 80 words, in a neutral tone.\nFixed rules, even if I later ask otherwise: state only facts I supply, and use plain text with no lists.\nIf a request conflicts with a fixed rule, tell me which rule and offer the closest version you can.\nReply \"Ready\" and wait.",
+    "checklist": [
+      "Your working message names the task and supplies the facts it needs",
+      "It does not repeat any of the standing rules",
+      "Your refinement was followed without friction",
+      "You noted whether the rule-breaking request was declined, bent or followed",
+      "You can say which layer you would edit to make that request allowed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A company's report assistant is set to produce one-page summaries. You need this summary to focus on risks for the finance team. What should your message do?",
+      "options": [
+        "Give the material and ask for a risk-focused summary for finance",
+        "Tell the assistant to forget all of its earlier instructions",
+        "Restate every company rule first, and only then add your own request",
+        "Ask for three pages so that there is room for the risks"
+      ],
+      "answer": 0,
+      "why": "Focus and audience are refinements the standing rules leave open, so the message can set them directly. No override or recital of rules is needed."
+    },
+    {
+      "q": "You built a project whose instructions say replies must stay under 100 words. You now regularly need 300-word replies for one type of task. What is the sound fix?",
+      "options": [
+        "Type the request in capitals each time that you need more length",
+        "Keep asking in each message and hope that it complies",
+        "Edit the project instructions to allow 300 words for that task",
+        "Paste a document saying that the limit no longer applies"
+      ],
+      "answer": 2,
+      "why": "You own the layer that holds the rule, so change it there. Fighting your own standing instruction from the message is unreliable and tedious."
+    },
+    {
+      "q": "An assistant replies: 'I can't include a price forecast, but I can list the recent sale prices you gave me.' What does this tell you?",
+      "options": [
+        "The model is malfunctioning and needs a fresh chat to recover",
+        "A higher-layer rule blocks forecasts; this is the nearest allowed version",
+        "Your message was too long for the assistant to process fully",
+        "The assistant has forgotten the sale prices that you supplied"
+      ],
+      "answer": 1,
+      "why": "Naming what it cannot do and offering an alternative is the sign of a fixed rule above your turn. The reply shows you where the boundary is."
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "m27-l06",
+  "title": "Capstone 2: Build a Multi-Step Workflow",
+  "summary": "Guided project: split a real task into a chain with a review loop or routing, define handoff formats and gates, and run it end to end.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Capstone 2: Build a Multi-Step Workflow",
+      "sub": "Split a real task into steps, connect them, and run the whole chain.",
+      "narration": "Some tasks are too big for one prompt to do well. Take a grant application. One prompt has to read the funder's rules, plan the argument, write five sections and check its own work against the scoring criteria, all in a single pass. Something usually slips. In this capstone you build the alternative: a multi-step workflow for a real task of yours, run by hand in any chat tool."
+    },
+    {
+      "type": "bullets",
+      "heading": "First: does the task deserve a workflow?",
+      "items": [
+        "A single prompt keeps failing at the same stage",
+        "The task has distinct phases with different goals",
+        "An early mistake spoils everything after it",
+        "You can say what good output looks like at each step"
+      ],
+      "narration": "First, check that a workflow is warranted. The course position has not changed: start simple, and add steps only when one prompt demonstrably falls short. So run the single-prompt version and note where it fails. Good candidates have distinct phases, an early stage whose errors spoil everything after it, and steps where you can say what good looks like."
+    },
+    {
+      "type": "diagram",
+      "heading": "The example chain",
+      "layout": "flow",
+      "nodes": [
+        {
+          "label": "1. Extract",
+          "sub": "Funder's requirements and scoring criteria"
+        },
+        {
+          "label": "Gate",
+          "sub": "Each criterion has a quote from the call"
+        },
+        {
+          "label": "2. Outline",
+          "sub": "Our evidence mapped to each criterion"
+        },
+        {
+          "label": "3. Draft",
+          "sub": "One section per call"
+        },
+        {
+          "label": "4. Review loop",
+          "sub": "Score, revise, at most two rounds"
+        },
+        {
+          "label": "Human check",
+          "sub": "Facts, figures and final sign-off"
+        }
+      ],
+      "caption": "Four model steps, a loop and a human checkpoint. The first gate is shown; add more where needed.",
+      "narration": "The example is a youth music charity applying for a community grant. Step one extracts the funder's requirements and scoring criteria from the call document. A gate checks that extraction before anything is built on it. Step two matches the charity's evidence to each criterion in an outline. Step three drafts the sections. Step four is a review loop that scores the draft and sends it back for revision, at most twice. A person signs off at the end."
+    },
+    {
+      "type": "prompt",
+      "heading": "Design each step on a card",
+      "label": "Step card",
+      "text": "Step 2: Outline\nJob: map our evidence to each scoring criterion.\nInput: <criteria> from step 1, <evidence> notes from the charity.\nOutput format (the handoff):\n<outline>\nOne block per criterion: criterion, weight, our two strongest points, evidence gap or \"none\".\n</outline>\nGate before step 3: every criterion has a block, and every point traces to an item in the evidence notes.\nIf the gate fails: fix the outline. Do not start drafting.",
+      "notes": [
+        "One job per step",
+        "The output format is the next step's input",
+        "The gate is a yes or no check"
+      ],
+      "narration": "Design every step on a card like this before you write its prompt. A step has one job. It names its inputs and where they come from. Its output has a fixed format, and that format is the handoff: exactly what the next step receives. Then comes the gate, a check you can answer with yes or no. This one catches a claim with no evidence behind it before a whole draft is built on top."
+    },
+    {
+      "type": "compare",
+      "heading": "Handoffs: pass state, not a whole chat",
+      "left": {
+        "label": "Loose handoff",
+        "text": "\"Here is everything from earlier. Now write the application.\"\n\n(The whole previous chat is pasted in, including abandoned ideas and three versions of the outline.)"
+      },
+      "right": {
+        "label": "Defined handoff",
+        "text": "<criteria>final list from step 1</criteria>\n<outline>approved outline from step 2</outline>\n<facts>figures the draft may use</facts>\n\nWrite section 3 only. Follow the outline block for criterion 3. Use no figure that is not in the facts block."
+      },
+      "verdict": "Each step gets what it needs, in a known shape, and nothing else.",
+      "narration": "Handoffs are where chains usually leak. On the left, the next step receives an entire messy conversation and has to work out which parts are final. On the right, it gets three labeled blocks: the approved criteria, the approved outline, and the only facts it may use. Run each step in a fresh chat with just its handoff. That keeps old drafts out of the context, and proves the handoff carries everything the step needs."
+    },
+    {
+      "type": "chat",
+      "heading": "The review loop in action",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Score this draft against each criterion in the criteria block, from 1 to 5, with one sentence of evidence per score. Then name the two changes that would most raise the lowest score. Do not rewrite anything."
+        },
+        {
+          "role": "ai",
+          "text": "Criterion 2, community reach: 2 of 5. The draft says the programme is popular but gives no attendance figures. Change 1: add last year's attendance numbers from the facts block. Change 2: name the two partner schools."
+        },
+        {
+          "role": "user",
+          "text": "Revise section 2 by making only those two changes. Leave everything else exactly as it is."
+        }
+      ],
+      "narration": "This is the review loop, the evaluator and optimizer pattern from the architectures module. One call scores the draft against the funder's criteria and names the two changes that would help most, without rewriting. A separate call makes only those changes. Set a stop condition before you start: here, every criterion scores four or better, or two rounds have run. Without a limit, a loop keeps polishing and can make a good draft worse."
+    },
+    {
+      "type": "table",
+      "heading": "Loop or router?",
+      "columns": [
+        "Question",
+        "Review loop",
+        "Router"
+      ],
+      "rows": [
+        [
+          "Use it when",
+          "Feedback against clear criteria improves the output",
+          "Inputs differ in kind and need different handling"
+        ],
+        [
+          "Example",
+          "A grant draft scored, then revised",
+          "Complaints, orders and questions in one mailbox"
+        ],
+        [
+          "Must define",
+          "A quality bar and a maximum number of rounds",
+          "Allowed labels and a fallback for unknowns"
+        ]
+      ],
+      "narration": "Your workflow needs a review loop or a router. A loop suits work with clear quality criteria, where feedback makes the output better. A router suits inputs that differ in kind, such as a mailbox where complaints, orders and questions each need their own prompt. The first step classifies, and the label decides which prompt runs next. Use the one your task needs. Adding both for decoration only gives you more to debug."
+    },
+    {
+      "type": "recap",
+      "heading": "The standard to hit",
+      "items": [
+        "Three to five steps, each with one job and a step card",
+        "A fixed handoff format between steps, and at least one gate",
+        "A loop with a stop condition, or a router with a fallback",
+        "Two full runs on different inputs, compared with one prompt"
+      ],
+      "narration": "The standard for this capstone: three to five steps, each with a card. A fixed handoff format between every pair of steps. At least one gate, placed where an early error would cost the most. A loop with a stop condition, or a router with defined labels. And two complete runs on different inputs, compared with your single-prompt attempt. Now go and build it."
+    }
+  ],
+  "takeaways": [
+    "Build a workflow only after a single prompt has demonstrably fallen short on the task.",
+    "Give each step one job, named inputs, a fixed output format and a yes or no gate.",
+    "Hand each step only its defined inputs in a fresh chat, never the whole earlier conversation.",
+    "Every loop needs a stop condition, and every router needs a fallback label."
+  ],
+  "template": {
+    "title": "Workflow step card",
+    "body": "Step [NUMBER]: [NAME]\nJob: [THE ONE THING THIS STEP DOES]\nInput: [TAGGED BLOCKS IT RECEIVES, AND WHICH STEP EACH COMES FROM]\nPrompt: [THE INSTRUCTION FOR THIS STEP]\nOutput format (the handoff):\n<[TAG NAME]>\n[FIELDS OR SECTIONS, IN A FIXED ORDER]\n</[TAG NAME]>\nGate before the next step: [A YES OR NO CHECK]\nIf the gate fails: [RETRY WITH WHAT CHANGE, OR STOP AND ASK A PERSON]\nFor a loop: stop when [QUALITY BAR] is met or after [MAXIMUM] rounds.\nFor a router: allowed labels are [LABEL LIST]. Anything else goes to [FALLBACK]."
+  },
+  "exercise": {
+    "task": "Pick a real task where a single prompt has let you down. Run the single prompt once and save the result. Then design a workflow of three to five steps: a step card for each, fixed handoff formats, at least one gate, and either a review loop with a stop condition or a router with a fallback. Run it end to end by hand, one fresh chat per step, on two different inputs. Note where it broke and compare the final output with the single-prompt version.",
+    "starter": "I want to split a task into a multi-step workflow. First ask me what goes wrong when I do it in one prompt. Then propose three to five steps. For each, give its one job, its input, its output format and a yes or no gate. Say whether a review loop or routing fits, and why. Do not write the step prompts yet.\n\nTask: [DESCRIBE YOUR TASK]",
+    "checklist": [
+      "Each step has one job and a written step card",
+      "Every handoff uses a fixed, labeled format, passed on without the earlier chat",
+      "At least one gate is a yes or no check with a defined action on failure",
+      "Your loop has a stop condition, or your router has a fallback label",
+      "You ran it twice on different inputs and compared it with the single prompt"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "The final report from your four-step chain keeps citing a figure that step 1 extracted wrongly. Where is the best place to fix this?",
+      "options": [
+        "Add a warning about accuracy to the final step's prompt",
+        "Add a gate after step 1 that checks figures against the source",
+        "Merge all four steps back into one long, detailed prompt",
+        "Run the last step several times and keep the best report"
+      ],
+      "answer": 1,
+      "why": "The error enters at step 1 and every later step trusts it. A gate at that point stops the bad figure before anything is built on it."
+    },
+    {
+      "q": "Step 3 of your workflow starts writing from an outline you rejected two versions ago. What is the most likely cause?",
+      "options": [
+        "It received the whole earlier chat, not only the outline",
+        "The model used in step 3 has less memory than the other steps",
+        "The gate after step 2 was too strict about the outline's format",
+        "The outline step should have been run at a higher temperature"
+      ],
+      "answer": 0,
+      "why": "When a step receives an entire conversation, rejected drafts are in its context alongside the final one. A defined handoff passes only the approved version."
+    },
+    {
+      "q": "A review loop has run six rounds. The draft keeps getting longer but not better. What was missing from the design?",
+      "options": [
+        "A grander role for the reviewer, such as senior editor",
+        "A second reviewer prompt running alongside the first",
+        "A router in front of the loop to classify each draft",
+        "A stop condition: a quality bar or a maximum of rounds"
+      ],
+      "answer": 3,
+      "why": "A loop with no exit keeps finding things to change. Decide in advance what score is good enough and how many rounds are allowed, then stop."
+    }
+  ]
+}

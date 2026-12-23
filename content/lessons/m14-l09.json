@@ -1,0 +1,145 @@
+{
+  "id": "m14-l09",
+  "title": "Learn Anything: The Tutor Prompt",
+  "summary": "Set up an AI tutor that finds your level, teaches one idea at a time, checks your understanding with questions and adapts instead of lecturing.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Learn Anything: The Tutor Prompt",
+      "sub": "A lecture feels like learning. A tutor makes sure it is.",
+      "narration": "Noor has an economics exam on Friday and one concept she cannot get: price elasticity. She asks her assistant to explain it and receives six clear paragraphs with a formula and a tidy example. She reads them, nods and feels better. On Friday the first question asks her to apply the idea to a case she has never seen, and she stalls. She had read an explanation. She had never had to use it."
+    },
+    {
+      "type": "bigidea",
+      "text": "Reading a clear explanation shows the explanation was clear. Answering a question shows what you know.",
+      "sub": "A tutor's job is to keep handing the work back to you.",
+      "narration": "This is the trap in asking an AI to explain. Its default is a complete, polished lecture, and a good lecture leaves a warm feeling of understanding. That feeling is unreliable. What reveals understanding is producing something yourself: an answer, a prediction, an explanation in your own words. A human tutor keeps handing the work back to you. The model will do the same, but only if you set it up that way."
+    },
+    {
+      "type": "diagram",
+      "heading": "The tutoring loop",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Find my level", "sub": "Two or three questions first" },
+        { "label": "Explain one piece", "sub": "Short, with one example" },
+        { "label": "Ask me to apply it", "sub": "Then stop and wait" },
+        { "label": "Adapt", "sub": "Hint if wrong, harder if right" }
+      ],
+      "caption": "Each pass covers one small idea, and the learner does half the talking.",
+      "narration": "A good tutoring session is a loop with four parts. The tutor first finds out what you already know. It explains one small piece, pitched at that level. It asks a question that makes you apply the piece, then stops and waits. And it adapts to your answer: a hint and a different angle if you were wrong, a harder question if you were right. Then the loop starts again with the next piece."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The tutor prompt, labeled",
+      "parts": [
+        { "kind": "role", "text": "Act as my tutor for price elasticity of demand. I am a first-year business student with an exam on Friday." },
+        { "kind": "steps", "label": "Find my level", "text": "Start by asking me two or three questions to find out what I already know. Do not explain anything yet." },
+        { "kind": "steps", "label": "Teach in a loop", "text": "Then teach one small idea at a time: a short explanation, one everyday example, then one question that makes me apply it. Wait for my answer." },
+        { "kind": "constraints", "label": "When I am wrong", "text": "If I am wrong, say so plainly, give a hint and let me try again before showing the answer. If I am right, make the next question harder." },
+        { "kind": "check", "label": "Wrap up", "text": "When I say stop, list what I have mastered, what is still shaky and three practice questions." }
+      ],
+      "narration": "Here is the prompt with its parts labeled. The opening names the subject, who Noor is and why she is learning, which sets the level and the stakes. Then come the loop instructions: find her level first, teach one idea at a time, ask and wait. The line about wrong answers is the one people forget. Without it, an assistant may soften a wrong answer into nearly right and move on. The wrap-up turns the session into a study plan."
+    },
+    {
+      "type": "chat",
+      "heading": "How the session opens",
+      "turns": [
+        { "role": "user", "text": "Act as my tutor for price elasticity of demand. (full tutor prompt)" },
+        { "role": "ai", "text": "Glad to. Before I explain anything: in your own words, what happens to sales when a shop raises a price? And how comfortable are you with percentage changes?" },
+        { "role": "user", "text": "People buy less. Percentages are fine, I think." },
+        { "role": "ai", "text": "Good, that is the core. Elasticity asks how much less. A cafe raises its coffee from 4 to 5 dollars. In one town it loses a few customers. In another it loses half. Which town is more sensitive to price, and what might explain it?" }
+      ],
+      "narration": "And this is how the session opens. No lecture. The tutor asks what Noor already knows, and her answer shows she has the intuition but none of the vocabulary. So it builds from her words, gives one concrete case with two towns and asks her to reason about it before any term or formula appears. Noor is thinking, which is the point. The formula will arrive later, attached to something she already understands."
+    },
+    {
+      "type": "table",
+      "heading": "Steering the tutor mid-session",
+      "columns": ["If this happens", "Say this"],
+      "rows": [
+        ["It starts lecturing again", "One idea at a time, then a question. Wait for me."],
+        ["The pace is too easy", "Skip ahead. Give me a harder case."],
+        ["The pace is too hard", "Go back one step and use a simpler example."],
+        ["It gives the answer away", "Give me a hint first, not the solution."],
+        ["The exam is close", "Quiz me with five questions like my exam. Grade each."]
+      ],
+      "narration": "Sessions drift, so steer. Over a long conversation the model can slide back toward explaining at length. A one-line reminder restores the loop. Tell it when the pace is wrong in either direction. Ask for a hint when it gives answers away too quickly. And when the exam is close, switch modes: have it quiz you in the style of the real thing and grade each answer."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep the tutor honest",
+      "items": [
+        "It can teach something wrong, fluently",
+        "Check formulas and definitions against your course material",
+        "Paste your notes or textbook section so it teaches your version",
+        "If the questions feel like effort, it is working"
+      ],
+      "narration": "Two cautions. An AI tutor can teach something wrong in the same confident voice it uses for everything else. For formulas, definitions and anything that will be graded, check against your textbook or course notes. Better still, paste the relevant section into the chat and ask the tutor to teach from it, so you learn your course's version and its terms. And if the questions feel like effort, good. That effort is the learning."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask for a tutor, not an explanation",
+        "Loop: find my level, explain one piece, ask, adapt",
+        "Say what happens when you are wrong: a hint first",
+        "Check graded facts against your course material"
+      ],
+      "narration": "Remember four things. Ask for a tutor, or you will get a lecture. Set up the loop: find my level, explain one piece, ask, adapt. Say what should happen when you are wrong: a hint first. And check anything that will be graded against your course material. Now pick something you have always wanted to understand and run a ten-minute session."
+    }
+  ],
+  "takeaways": [
+    "Asking for an explanation gets a lecture. Asking for a tutor gets questions you have to answer.",
+    "Set up a loop: find my level, explain one small idea, ask me to apply it, adapt.",
+    "Tell the tutor how to handle wrong answers: say so plainly, hint first, then let you retry.",
+    "Check formulas and facts against your course material, or have the tutor teach from it."
+  ],
+  "template": {
+    "title": "The tutor prompt",
+    "body": "Act as my tutor for [TOPIC]. I am [WHO YOU ARE AND YOUR CURRENT LEVEL], and I am learning this for [GOAL OR DEADLINE].\n\nHow to run the session:\n1. Start by asking me two or three questions to find out what I already know. Do not explain anything yet.\n2. Teach one small idea at a time: a short explanation, one concrete example, then one question that makes me apply the idea.\n3. Ask one question at a time and wait for my answer.\n4. If I am wrong, say so plainly, give a hint and let me try again before you show the answer. If I am right, make the next question harder.\n5. When I say \"stop\", list what I have understood, what is still shaky and three practice questions.\n\nTeach from this material and use its terms: [OPTIONAL, PASTE YOUR NOTES OR TEXTBOOK SECTION]"
+  },
+  "exercise": {
+    "task": "Choose something you have wanted to understand properly: a concept from your job, a statistics idea, a grammar rule in a language you are learning, how mortgages work. Start a fresh chat with the tutor prompt and run the session for ten minutes. Answer every question yourself before reading on. If the tutor starts to lecture, steer it back with one line. Finish by saying stop and reading its summary of what is still shaky.",
+    "checklist": [
+      "The tutor asked about your level before it explained anything",
+      "You answered at least four questions in your own words",
+      "At least once you were wrong and got a hint before the answer",
+      "You steered the session at least once: pace, difficulty or less lecturing",
+      "You checked one fact or formula from the session against a trusted source"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask an assistant to explain how compound interest works and get a clear, complete answer. Why might this teach you less than it feels like?",
+      "options": [
+        "The explanation is probably wrong in several places",
+        "Assistants hold back detail unless asked to be a tutor",
+        "You read it but never had to apply or recall anything",
+        "Clear explanations are harder to remember than messy ones"
+      ],
+      "answer": 2,
+      "why": "A clear explanation produces a feeling of understanding without testing it. Having to answer or apply something is what shows whether you can use the idea."
+    },
+    {
+      "q": "Which instruction best keeps an AI tutor from giving away answers when you make a mistake?",
+      "options": [
+        "Be encouraging and positive at all times",
+        "Explain everything in as much detail as possible",
+        "Never tell me whether my answer is right or wrong",
+        "If I am wrong, say so, give a hint and let me retry"
+      ],
+      "answer": 3,
+      "why": "It tells the tutor what to do at the moment of a mistake: be honest, give a hint and hand the work back. The other options either hide the error or return to lecturing."
+    },
+    {
+      "q": "Twenty minutes into a tutoring session, the assistant has gone back to writing long explanations with no questions. What is the most effective fix?",
+      "options": [
+        "Start over with a longer and stricter opening prompt",
+        "Remind it: one idea at a time, then a question, and wait",
+        "Type shorter replies so that it has less to respond to",
+        "Ask it why it stopped following your instructions"
+      ],
+      "answer": 1,
+      "why": "Instructions can fade over a long conversation, and a short reminder restores them. Asking why it drifted gets a plausible story, not a reliable fix."
+    }
+  ]
+}

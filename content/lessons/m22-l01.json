@@ -1,0 +1,132 @@
+{
+  "id": "m22-l01",
+  "title": "What an Agent Is",
+  "summary": "Tell an agent apart from a chat and from a fixed workflow, and name its four parts: a model, tools, a loop and a goal.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "What an Agent Is",
+      "sub": "A model, some tools, a loop and a goal.",
+      "narration": "You ask a chat assistant to plan a weekend hike. It gives you a pleasant plan, built on a forecast it never checked and a campsite it never looked up. Now picture an assistant that checks the forecast, sees rain on Saturday, moves the trip to Sunday and finds a campsite with space. It may be the very same model. The difference is that the second one is working as an agent."
+    },
+    {
+      "type": "bigidea",
+      "text": "An agent is a model using tools in a loop toward a goal, deciding its own steps.",
+      "sub": "Model plus tools plus loop plus goal. Remove one and it is something else.",
+      "narration": "Here is the definition this whole module rests on. An agent is a model using tools in a loop toward a goal, deciding its own next step each time around. Four parts. The model does the thinking. Tools let it look things up and take actions. The loop lets it try, check and continue. The goal tells it when to stop. Take one away and you have something else."
+    },
+    {
+      "type": "diagram",
+      "heading": "The agent loop",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Decide the next step", "sub": "Based on the goal and everything seen so far" },
+        { "label": "Use a tool", "sub": "Search, open a file, check a calendar" },
+        { "label": "Read the result", "sub": "What came back, and what does it change?" },
+        { "label": "Goal met?", "sub": "If not, go around again" }
+      ],
+      "caption": "No script. The model chooses each step from what it just learned.",
+      "narration": "The loop is the heart of it. The model decides on a next step, given the goal and everything it has seen so far. It uses a tool: a search, a file, a calendar. It reads what came back. Then it checks whether the goal is met, and if not, it goes around again. Notice what is missing: a script. Nobody listed the steps in advance. The model picks each one from what it just learned."
+    },
+    {
+      "type": "table",
+      "heading": "Chat, workflow or agent?",
+      "columns": ["Setup", "Who picks the steps", "Good for"],
+      "rows": [
+        ["Chat", "You, one message at a time", "Thinking, drafting, quick questions"],
+        ["Fixed workflow", "A designer, in advance", "Repeatable jobs with known steps"],
+        ["Agent", "The model, as it goes", "Jobs where each step depends on the last result"]
+      ],
+      "narration": "Compare three setups by one question: who picks the steps? In a chat, you do. You read each reply and decide what to ask next, so you are the loop. In a fixed workflow, a designer chose the steps in advance, and the same sequence runs every time. That is predictable and easy to test. An agent picks its own steps as it goes, which suits jobs where you cannot know step three until you have seen the result of step two."
+    },
+    {
+      "type": "chat",
+      "heading": "The hike, as an agent run",
+      "turns": [
+        { "role": "user", "text": "Plan a one-night hike for four this weekend, within two hours' drive. Don't book anything without asking me." },
+        { "role": "ai", "text": "Checking the weekend forecast first." },
+        { "role": "tool", "text": "Saturday: heavy rain, strong gusts. Sunday: dry, light wind." },
+        { "role": "ai", "text": "Saturday is out, so I'll plan for Sunday night. Searching campsites with Sunday availability near moderate trails." },
+        { "role": "ai", "text": "Two campsites have space on Sunday. The closer one sits beside a 9 km ridge trail. Want me to hold a pitch for four?" }
+      ],
+      "narration": "Here is the hike as an agent run. Look at the middle. The forecast comes back bad for Saturday, and the next step changes because of it. Nobody told the assistant to switch days. It also pauses before booking, because the request said to ask first. Keep that sentence in mind. The more an assistant can do without you, the more those few words of limit are worth."
+    },
+    {
+      "type": "bullets",
+      "heading": "What autonomy costs",
+      "items": [
+        "More steps take more time and more usage",
+        "A wrong early step shapes every step after it",
+        "Actions have consequences a chat reply does not",
+        "If you can list the steps in advance, you may not need an agent"
+      ],
+      "narration": "Autonomy has a price, so an agent is not an upgrade you always want. More steps take more time and more usage. A wrong early step can quietly shape every step after it. And actions have consequences that a chat reply does not. So start with the simplest thing that works. If you can list the steps in advance, a single prompt or a fixed workflow will be cheaper and easier to trust."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Agent: a model, tools, a loop and a goal",
+        "Chat: you pick the steps. Workflow: a designer did. Agent: the model does",
+        "Use an agent when the next step depends on the last result",
+        "More autonomy means more cost and more need for limits"
+      ],
+      "narration": "To sum up. An agent is a model, tools, a loop and a goal, with the model choosing the steps. In a chat you choose them. In a workflow a designer did. Reach for an agent when the next step depends on what the last one found, and expect to set limits. The rest of this module is about doing that well. Start with the exercise: take a recent task and decide which of the three it really was."
+    }
+  ],
+  "takeaways": [
+    "An agent is a model using tools in a loop toward a goal, choosing its own next step.",
+    "The test is who picks the steps: you (chat), a designer in advance (workflow) or the model (agent).",
+    "Agents suit open-ended jobs where each step depends on what the last one found.",
+    "Autonomy costs time and usage and raises the stakes, so use the simplest setup that works."
+  ],
+  "template": {
+    "title": "Chat, workflow or agent?",
+    "body": "I want to get this job done with AI: [DESCRIBE THE JOB].\n\nHelp me decide how to run it. Answer in order:\n1. Can the steps be listed in advance, or do later steps depend on what earlier ones find?\n2. Does the job need live information or actions in other apps? Which ones?\n3. What could go wrong if the AI acted without checking with me first?\n\nThen recommend one: a single prompt, a fixed sequence of prompts, or an agent with tools. Give the main reason and the main risk."
+  },
+  "exercise": {
+    "task": "Pick a task you did with AI recently that took several back-and-forth messages, or use the starter. List the steps you took. Mark each one: did you know it in advance, or did it depend on an earlier result? Decide whether the job was really a chat, a workflow or an agent job. Then run the template on it and compare the assistant's verdict with yours.",
+    "starter": "Job: work out which of my team's five software subscriptions we could cancel, based on how much each one was used last quarter.",
+    "checklist": [
+      "You listed the steps and marked which ones depended on earlier results",
+      "You named the tools or live information the job would need",
+      "You named at least one action that should need your approval",
+      "You can say in one sentence why it is a chat, a workflow or an agent job"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A team runs every support email through the same three prompts: classify it, draft a reply, check the tone. Is this an agent?",
+      "options": [
+        "Yes, because it uses a model more than once",
+        "No, the steps are fixed in advance, so it is a workflow",
+        "Yes, because it runs without a person typing each prompt",
+        "No, because agents can only be built for coding work"
+      ],
+      "answer": 1,
+      "why": "The path never changes with what the model finds. An agent decides its own next step; a workflow follows steps a designer chose."
+    },
+    {
+      "q": "Which job most clearly calls for an agent rather than a single prompt?",
+      "options": [
+        "Rewrite this paragraph in a warmer tone",
+        "Translate this menu into Spanish and French",
+        "Summarize the report I pasted below in five short bullets",
+        "Find out why the totals in our budget files disagree"
+      ],
+      "answer": 3,
+      "why": "It needs tools to open the files, and each step depends on what the previous look revealed. The other three can be done from the prompt alone."
+    },
+    {
+      "q": "You give an agent a research task and it keeps searching and collecting long after it has enough. Which of the four parts was weak?",
+      "options": [
+        "The goal: it was never told what done looks like",
+        "The model: it needs to be a more capable one",
+        "The tools: it was given too few of them",
+        "The loop: it should have been switched off"
+      ],
+      "answer": 0,
+      "why": "The goal is what tells the loop when to stop. Without a clear finish line the agent has no reason to end, so it keeps going."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "m26-l10",
+  "title": "Monitoring Prompts in the Wild",
+  "summary": "Set up a monitoring loop for a live prompt: privacy-aware logs, regular sampled reviews, feedback signals, and failures fed back into the test set.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Monitoring Prompts in the Wild",
+      "sub": "Your test set is a snapshot. Real use keeps moving. Watch it and learn from it.",
+      "narration": "Picture an online plant shop that launches a care assistant in spring. The eval passes, customers are happy, the team moves on. By December the questions have changed. People ask about frost, dark flats and radiators, and the assistant keeps recommending a summer watering schedule. No alert fires, because nothing crashed. The prompt did not get worse. The world moved, and the test set stayed in April. Monitoring is how you notice."
+    },
+    {
+      "type": "bigidea",
+      "text": "An eval shows how the prompt handles the questions you thought of. Monitoring shows you the rest.",
+      "sub": "Inputs drift, users surprise you, and models get updated.",
+      "narration": "Three things change after launch even if you never touch the prompt. The inputs drift, with seasons, new products and new kinds of users. People use the tool in ways you did not imagine. And the model underneath may be updated if you have not pinned a version. A test set covers only what you thought of when you wrote it. Production shows you the rest, but only if you are looking."
+    },
+    {
+      "type": "bullets",
+      "heading": "What to log for every call",
+      "items": [
+        "Prompt version, model version and settings",
+        "The input and the output, masked where needed",
+        "Tool calls, latency and token counts",
+        "Outcome signals: rating, edit, retry, handoff to a human"
+      ],
+      "narration": "For every call, record which prompt version and model produced it, the input, the output, any tool calls, the time taken and the tokens used. Add outcome signals wherever you can capture them: a rating, whether the user rephrased and asked again, whether they edited the draft, whether the case went to a human. Without the version stamp, you cannot connect a bad answer to the change that caused it."
+    },
+    {
+      "type": "compare",
+      "heading": "Logging within privacy rules",
+      "left": {
+        "label": "Log everything, keep forever",
+        "text": "Full conversations stored with names, emails, addresses and order numbers.\nReadable by the whole company.\nNo deletion date.\nUsers were never told."
+      },
+      "right": {
+        "label": "Log with care",
+        "text": "Personal details masked before storage.\nAccess limited to the people who review.\nDeleted after a set retention period.\nDescribed in the privacy notice, in line with the rules that apply to you."
+      },
+      "verdict": "Decide what you are allowed to keep before you decide what you would like to keep.",
+      "narration": "Logs of real conversations contain real people. Mask personal details before anything is stored. Limit who can read the logs. Set a retention period and delete on schedule. Tell users what you keep. The rules that apply depend on where you operate and what data you handle, so involve whoever owns privacy in your organization early. A smaller, cleaner log is still enough to learn from."
+    },
+    {
+      "type": "steps",
+      "heading": "The regular review",
+      "steps": [
+        { "title": "Pull a random sample", "text": "For example 50 conversations, chosen by chance and not by complaint." },
+        { "title": "Add targeted samples", "text": "Low ratings, repeated questions, human handoffs, the longest threads." },
+        { "title": "Grade against your criteria", "text": "Use the same rubric as your eval. Label each failure by type." },
+        { "title": "Count and compare", "text": "Track the failure rate from review to review. Look for new clusters." }
+      ],
+      "narration": "Logs nobody reads are just storage. Set a recurring review, weekly for many products. Pull a random sample first, because feedback is biased: typically only a minority of users rate anything. Then add targeted samples from the signals that suggest trouble. Grade them against the same criteria as your eval, label each failure, and compare the failure rate with the last review. A model can pre-sort large volumes, but a person should still read real conversations regularly."
+    },
+    {
+      "type": "table",
+      "heading": "Signals worth watching",
+      "columns": ["Signal", "What a change can mean"],
+      "rows": [
+        ["Low ratings", "Quality dropped, or a new kind of question arrived"],
+        ["Users asking again", "The first answer missed the point"],
+        ["Handoffs to a human", "The assistant is out of its depth more often"],
+        ["Format errors, odd lengths", "A model update or prompt change shifted behavior"],
+        ["Latency and tokens per call", "Inputs grew, or an agent is taking extra turns"]
+      ],
+      "narration": "Between reviews, a few numbers act as smoke detectors. Rating trends. How often users ask the same thing twice. The rate of handoffs to a human. The share of outputs that fail format checks. Length, latency and tokens per call. None of them tells you what is wrong. A sudden change in any of them tells you where to look, and a simple alert on each is cheap to set up."
+    },
+    {
+      "type": "diagram",
+      "heading": "Close the loop",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Log", "sub": "Every call, with a version stamp" },
+        { "label": "Sample and review", "sub": "Random plus targeted" },
+        { "label": "Label failures", "sub": "Group them by cause" },
+        { "label": "Add to test set", "sub": "Personal details removed" },
+        { "label": "Fix and rerun eval", "sub": "Old cases must still pass" },
+        { "label": "Deploy", "sub": "New version, then watch again" }
+      ],
+      "caption": "Every confirmed failure becomes a permanent test case.",
+      "narration": "Now close the loop. Each confirmed failure becomes a test case, with personal details removed. The plant shop adds its winter questions to the eval. Then you fix the prompt, rerun the whole test set to make sure old cases still pass, deploy the new version and keep watching. Over time, your test set stops being a guess about what users might ask and becomes a record of what they did ask."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Log every call with its prompt and model version",
+        "Mask personal data, limit access, set a retention period",
+        "Review a random sample on a schedule, plus the trouble signals",
+        "Turn each confirmed failure into a test case"
+      ],
+      "narration": "Log every call with its prompt version and model, within your privacy rules. Review a random sample on a schedule, and add the cases your signals point to. Watch a handful of numbers for sudden changes. And turn every confirmed failure into a test case, so the same mistake cannot return unnoticed. That completes the production cycle: build, test, ship, watch, improve. The exercise asks you to write a one-page monitoring plan."
+    }
+  ],
+  "takeaways": [
+    "A test set is a snapshot. Inputs drift, users surprise you and models update, so watch real usage.",
+    "Log each call with prompt version, model, input, output and outcome signals, within your privacy rules.",
+    "Review a random sample on a schedule and add targeted samples from negative signals.",
+    "Turn every confirmed failure into a test case, fix the prompt and rerun the full eval."
+  ],
+  "template": {
+    "title": "Failure review: group logged cases by cause",
+    "body": "Below are [NUMBER] logged cases from [ASSISTANT OR WORKFLOW] that a reviewer marked as failures. Personal details have been removed.\n\nWhat the assistant is supposed to do: [ONE OR TWO SENTENCES]\nSuccess criteria: [YOUR CRITERIA]\n\n<cases>\n[PASTE NUMBERED CASES: INPUT, OUTPUT, REVIEWER NOTE]\n</cases>\n\n1. Group the cases by likely root cause. Name each group and list the case numbers in it.\n2. For each group, quote one output that shows the problem.\n3. Say whether the cause looks like a gap in the prompt, missing context, a type of input we did not plan for, or something else.\n4. Propose one test case per group to add to my eval set.\n\nDo not propose prompt changes yet. If a case fits no group, list it separately."
+  },
+  "exercise": {
+    "task": "Write a one-page monitoring plan for a prompt, assistant or automation you run or plan to run. Cover five things: what you will log for each call, what personal data you will mask and how long you keep logs, how many cases you will review and how often, which three signals you will track, and how a confirmed failure becomes a test case. Ask an AI to critique the plan for gaps, then decide which suggestions you accept.",
+    "starter": "Monitoring plan for: [WHAT YOU RUN]\n1. Logged per call:\n2. Masked or never stored, and retention period:\n3. Review routine (sample size, how chosen, how often, who):\n4. Three signals, and the change in each that would worry me:\n5. From failure to test case (steps):",
+    "checklist": [
+      "The log includes the prompt version and model for every call",
+      "You named the personal data to mask and a retention period",
+      "The review includes a random sample, not only complaints",
+      "Each of your three signals has a change or threshold that triggers a look",
+      "The plan says how a confirmed failure enters the test set"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your assistant's low-rating rate is small and steady, so the team wants to stop reviewing conversations. Why is that risky?",
+      "options": [
+        "Low ratings are usually submitted by mistake",
+        "A steady rate means the model has stopped improving over time",
+        "Few users rate at all, so ratings miss many failures",
+        "Ratings are only meaningful for reasoning models"
+      ],
+      "answer": 2,
+      "why": "Feedback comes from the few users who bother to rate. A random sample of all conversations shows failures that ratings never capture."
+    },
+    {
+      "q": "A reviewer finds the assistant giving wrong answers about a product line launched last month. What should happen once the prompt is fixed?",
+      "options": [
+        "Add those cases to the test set and rerun the full eval",
+        "Delete the failed conversations from the log",
+        "Stop logging that product line to reduce noise",
+        "Wait and see whether users report the problem again"
+      ],
+      "answer": 0,
+      "why": "Adding real failures to the test set makes the fix checkable and keeps the problem from returning unnoticed. Rerunning the full eval confirms nothing else broke."
+    },
+    {
+      "q": "You are setting up logging for a customer-facing assistant. Which approach is the soundest?",
+      "options": [
+        "Store full raw conversations forever, in case they prove useful",
+        "Log nothing at all, since any logging is a privacy risk",
+        "Log only the conversations in which a user complained",
+        "Mask personal details, limit access, set a retention period"
+      ],
+      "answer": 3,
+      "why": "You need logs to learn from, and you need to respect privacy rules. Masking, limited access and a retention period give you both."
+    }
+  ]
+}

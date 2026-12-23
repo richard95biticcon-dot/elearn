@@ -1,0 +1,140 @@
+{
+  "id": "m09-l07",
+  "title": "Examples for Voice and Style",
+  "summary": "Pick writing samples that teach a voice, and stop the model recycling their topics, facts and phrases in the new piece.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Examples for Voice and Style",
+      "sub": "Pick samples that teach the voice, then keep their content out.",
+      "narration": "Imagine an animal shelter whose adoption profiles have a voice people love: dry, affectionate, honest about the chewed shoes. A volunteer pastes three profiles into an AI and asks for one for Miso, a shy senior cat. The draft sounds right. It also says Miso loves tennis balls and long hikes. Those belonged to the dogs in the samples. The voice came across, and the facts came along with it."
+    },
+    {
+      "type": "diagram",
+      "heading": "What a voice is made of",
+      "layout": "hub",
+      "nodes": [
+        { "label": "A voice" },
+        { "label": "Sentence rhythm", "sub": "Short, long, fragments" },
+        { "label": "Word choice", "sub": "Plain or ornate, formal or loose" },
+        { "label": "What gets noticed", "sub": "The details the writer picks" },
+        { "label": "Attitude", "sub": "Dry, warm, blunt, playful" },
+        { "label": "Habits", "sub": "How pieces open and close" }
+      ],
+      "caption": "Samples carry all of these at once. Adjectives carry almost none.",
+      "narration": "Voice is hard to describe because it is made of many small habits. Sentence rhythm. Word choice. Which details the writer bothers to notice. The attitude toward the reader. How a piece opens and how it stops. Calling a voice dry and affectionate names the result without supplying any of the habits. Real samples carry all of them at once, which is why a few good samples teach a voice better than a page of adjectives."
+    },
+    {
+      "type": "steps",
+      "heading": "Choosing the samples",
+      "steps": [
+        { "title": "Same kind of writing", "text": "Emails teach emails. A blog post is a poor sample for a product page." },
+        { "title": "Your best, not your average", "text": "The model tends to match the quality it sees. Pick pieces you are proud of." },
+        { "title": "Different subjects", "text": "Vary the topic so the voice is the only thing the samples share." },
+        { "title": "Enough to hear it", "text": "Two to four samples of a paragraph or more. Single lines are too thin." }
+      ],
+      "narration": "Choosing well matters more than choosing many. Pick samples of the same kind of writing you want back, because a voice shifts between an email and an essay. Pick your best pieces, since the model tends to match the quality it sees. Make sure they cover different subjects, so the only thing they share is the voice. And give enough text to hear a rhythm: a few samples of a paragraph or more. Real writing beats samples invented for the occasion."
+    },
+    {
+      "type": "compare",
+      "heading": "The leak, and the fix",
+      "left": {
+        "label": "Samples only",
+        "text": "Write a profile for Miso in the style of these samples.\n\n(three dog profiles)\n\nOutput: Miso is a gentleman of leisure who has never met a tennis ball he did not like. Perfect for long hikes..."
+      },
+      "right": {
+        "label": "Voice and facts separated",
+        "text": "<voice_samples>\n(three profiles of different animals)\n</voice_samples>\n\nUse the samples for voice only: rhythm, humor, honesty. Do not reuse their facts, names or phrases.\n\n<facts>\nMiso, cat, 11 years old. Shy for the first week. Likes windowsills and quiet homes. No dogs.\n</facts>\n\nWrite Miso's profile from these facts only."
+      },
+      "verdict": "Samples supply how it sounds. The facts block supplies what it says.",
+      "narration": "On the left, the samples are the only material in the prompt, so the model draws on them for everything, tennis balls included. On the right, the prompt separates two jobs. The samples sit in one block, marked as voice only. The facts about Miso sit in another, and the instruction says to use only those. When the model has real content to work with, it has far less reason to borrow from the samples."
+    },
+    {
+      "type": "bullets",
+      "heading": "Four ways to keep content out",
+      "items": [
+        "Label the samples: for voice only",
+        "Supply the new facts in their own block",
+        "Choose samples on other subjects than the new piece",
+        "Rule out reuse of names, facts and signature phrases"
+      ],
+      "narration": "So there are four moves, and they stack. Label the samples as voice reference. Give the new content separately, so the model is never short of things to say. Choose samples about other subjects than the piece you want, which makes borrowed details easy to spot. And say plainly that names, facts and distinctive phrases from the samples must not reappear. That last one matters for catchphrases. A memorable line in a sample tends to come back in every draft."
+    },
+    {
+      "type": "chat",
+      "heading": "Check the voice before the draft",
+      "turns": [
+        { "role": "user", "text": "Before you write anything, describe the voice of these samples in five short points. Leave out what they are about." },
+        { "role": "ai", "text": "1. Short sentences that end on a dry aside. 2. Admits flaws early, without apology. 3. Treats the animal as an equal. 4. Small household details. 5. Closes with a plain invitation to visit." },
+        { "role": "user", "text": "Yes, that is the voice. Now write Miso's profile in it, using only the facts block." }
+      ],
+      "narration": "One more technique, for when the piece matters. Ask the model to describe the voice first, in a handful of points that leave out the subject matter. You get to check whether it noticed the right things, and correct it if it latched onto the wrong ones. Then ask for the draft. Keep that description for next time, though it usually works best alongside the samples, not as a replacement for them."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Real samples: same genre, your best, varied subjects",
+        "Mark the samples as voice only",
+        "Give the new facts in a separate block",
+        "Check drafts for borrowed names, facts and phrases"
+      ],
+      "narration": "To recap. Choose real samples of the same kind of writing, your best ones, on varied subjects. Mark them as voice reference, supply the new facts separately, and tell the model not to reuse names, facts or phrases. Then read the draft with one question in mind: is anything here from the samples? The exercise has you do exactly that with your own writing."
+    }
+  ],
+  "takeaways": [
+    "A voice is many small habits at once. Real samples carry them; adjectives mostly do not.",
+    "Pick two to four samples of the same kind of writing, your best work, each on a different subject.",
+    "Mark samples as voice only and give the content for the new piece in a separate block.",
+    "Forbid reuse of names, facts and signature phrases, then check the draft for anything borrowed."
+  ],
+  "template": {
+    "title": "Voice samples, separate facts",
+    "body": "Write [WHAT YOU WANT, WITH LENGTH] in the voice of the samples below.\n\n<voice_samples>\n[SAMPLE 1, THE SAME KIND OF WRITING, YOUR BEST WORK]\n\n[SAMPLE 2, ON A DIFFERENT SUBJECT]\n\n[SAMPLE 3, ON A DIFFERENT SUBJECT AGAIN]\n</voice_samples>\n\nUse the samples for voice only: sentence rhythm, word choice, humor and attitude. Do not reuse their topics, facts, names or distinctive phrases.\n\n<facts>\n[EVERYTHING THE NEW PIECE SHOULD SAY]\n</facts>\n\nTake content only from the facts above. If something you need is missing, ask me instead of inventing it."
+  },
+  "exercise": {
+    "task": "Collect three pieces of your own writing of the same kind, such as emails, posts or cover letters, each on a different subject. Build a prompt that puts them in a samples block marked voice only, puts the facts for a new piece in a separate block, and rules out reusing names, facts and phrases. Run it. Then go through the draft and mark anything that came from the samples instead of the facts.",
+    "checklist": [
+      "All three samples are the same kind of writing as the piece you asked for",
+      "The samples cover three different subjects",
+      "Samples and new facts sit in separate, labeled blocks",
+      "The draft contains no names, facts or signature phrases from the samples",
+      "Read aloud, the draft sounds like you"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You paste two of your blog posts about hiking and ask for a post about budgeting 'in my style'. The result mentions trail mix and summit views. What is the best fix?",
+      "options": [
+        "Ask for a more formal tone in the budgeting post",
+        "Add three more hiking posts so the style is clearer",
+        "Replace the two samples with a list of adjectives",
+        "Mark the samples as voice only and supply the budgeting points separately"
+      ],
+      "answer": 3,
+      "why": "The model borrowed content because the samples were its only material. Labeling them as voice reference and giving real content for the new piece removes the reason to borrow."
+    },
+    {
+      "q": "You want an AI to draft client emails in your voice. Which set of samples is the best choice?",
+      "options": [
+        "One long essay that you wrote some years ago at university",
+        "Three of your best client emails, each on a different matter",
+        "Five emails that all confirm the same weekly status meeting time",
+        "A paragraph that describes the way you like to write emails"
+      ],
+      "answer": 1,
+      "why": "Same genre, best quality, varied subjects. The voice is then the only constant across the samples, and the model matches the quality it is shown."
+    },
+    {
+      "q": "Every draft now opens with 'Well, here we are again', a line from one of your samples. What does that tell you?",
+      "options": [
+        "A distinctive phrase in a sample gets copied unless you rule it out",
+        "The model has now learned your voice about as well as it can",
+        "The samples you chose are too short to be of any real use",
+        "You should make that phrase a required opening in your instructions"
+      ],
+      "answer": 0,
+      "why": "Memorable phrases are strong patterns. Say that signature phrases must not reappear, or swap in a sample without the line."
+    }
+  ]
+}

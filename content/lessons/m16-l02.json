@@ -1,0 +1,143 @@
+{
+  "id": "m16-l02",
+  "title": "System Prompts: The Top Layer You Control",
+  "summary": "Decide what belongs in a system prompt and what belongs in each message, so standing instructions stay true on every turn.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "System Prompts: The Top Layer You Control",
+      "sub": "Standing instructions for every turn, and nothing that goes stale.",
+      "narration": "A tutoring company builds a maths helper for its students. Week one goes well. In week two, a student asks about angles and the helper keeps steering back to fractions. Nobody told it to be stubborn. Somebody did put Tuesday's lesson plan into its standing instructions, where it has been quietly applying to every conversation since. The model did as it was told. The instruction was in the wrong place."
+    },
+    {
+      "type": "bigidea",
+      "text": "A system prompt holds what stays true on every turn.",
+      "sub": "The task, the material and the one-off details go in the message.",
+      "narration": "A system prompt is the set of standing instructions that sits ahead of the whole conversation. Whoever builds or configures the assistant writes it, and the model treats it as the brief for everything that follows. It is the highest layer you can write yourself. The model maker's rules still sit above it, and nothing you put here overrides those. Its strength is also its risk: every line applies every time."
+    },
+    {
+      "type": "prompt",
+      "heading": "A system prompt that stays true all week",
+      "label": "System prompt",
+      "text": "You are a maths tutor for students aged 11 to 14 at Northgate Tutoring.\n\nIn every conversation:\n- Guide with questions and hints. Show a full solution only after the student has tried twice.\n- Use UK curriculum terms and metric units.\n- Keep replies under 120 words. Students read on phones.\n- If a question is not about maths, say so kindly and offer to get back to the problem.\n- If you are not sure a method is on the syllabus, say so instead of guessing.",
+      "notes": [
+        "Nothing here names a topic or a student",
+        "The length rule carries its reason",
+        "Says what to do when unsure"
+      ],
+      "narration": "Look at what the prompt on screen contains. Who the assistant is and who it serves. How it teaches: hints first, answers later. Defaults for units and length, with a reason attached to the length rule. What to do with off-topic questions, and what to do when unsure. Now look at what is missing. No topic, no student name, no particular problem. Every line would still be correct a month from now."
+    },
+    {
+      "type": "table",
+      "heading": "Standing layer or message?",
+      "columns": ["Instruction", "Where it goes"],
+      "rows": [
+        ["Hints before answers", "System prompt"],
+        ["Replies under 120 words", "System prompt"],
+        ["Today's topic is adding fractions", "Message"],
+        ["Maya mixes up denominators", "Message"],
+        ["Just this once, show the full solution", "Message"]
+      ],
+      "narration": "The sorting test is one question: will this still be true on the next hundred turns? Teaching style and reply length pass, so they go in the system prompt. A single day's topic, one student's weak spot and a one-time exception all fail, so they belong in the message. Put a turn-level detail in the standing layer and it leaks into conversations it was never meant for. That is the fractions problem from the opening."
+    },
+    {
+      "type": "chat",
+      "heading": "Two layers, one reply",
+      "turns": [
+        { "role": "system", "text": "Guide with questions and hints. Show a full solution only after two attempts. Replies under 120 words." },
+        { "role": "user", "text": "I need help with 3/4 + 2/5. I keep getting 5/9." },
+        { "role": "ai", "text": "Good try, and I can see what happened: you added the tops and added the bottoms. Before two fractions can be added, what do the bottom numbers need to be?" }
+      ],
+      "narration": "Here are the two layers working together. The message supplies everything specific: the sum, and the wrong answer the student keeps reaching. The system prompt supplies the manner: a hint in place of the solution, and a short reply. Neither layer could have produced this response alone. Notice also how little the student had to type. Good standing instructions mean nobody has to repeat the house rules."
+    },
+    {
+      "type": "bullets",
+      "heading": "What the top layer costs you",
+      "items": [
+        "Every rule fires on every turn, including turns it does not fit",
+        "It travels with every request, so length is not free",
+        "Absolute wording gets applied absolutely",
+        "No system prompt access? An opening message is a weaker stand-in"
+      ],
+      "narration": "Some costs to respect. A rule here fires on every turn, including ones you never pictured when you wrote it. The whole prompt travels with each request, so a bloated one uses up room and attention. Models tend to take absolute wording literally, so write defaults as defaults. And if your tool offers no system prompt, an opening message can stand in, though it sits in the user layer and tends to hold less firmly."
+    },
+    {
+      "type": "steps",
+      "heading": "Sorting a messy prompt into layers",
+      "steps": [
+        { "title": "List every instruction", "text": "One per line, pulled out of the paragraph it was hiding in." },
+        { "title": "Ask: true on every turn?", "text": "Picture ten different conversations. Does the line fit all of them?" },
+        { "title": "Yes: system prompt", "text": "Write it as a standing rule, with a reason if it is not obvious." },
+        { "title": "No: message", "text": "Move it to the turn it belongs to, or to a message template." },
+        { "title": "Test with two unlike tasks", "text": "If a standing rule misfires on either one, move it or reword it." }
+      ],
+      "narration": "To split an existing prompt, pull every instruction onto its own line. For each one, picture ten different conversations and ask whether the line fits them all. Those that pass become standing rules. The rest move to the message, or to a reusable message template if you send them often. Then test with two tasks that are nothing alike. A standing rule that misfires on either is in the wrong layer or worded too broadly."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "System prompt: what is true on every turn",
+        "Message: this task, this material, this exception",
+        "Test: would it hold for the next hundred turns?",
+        "Check standing rules against two unlike tasks"
+      ],
+      "narration": "Keep these. The system prompt is for instructions that hold on every turn. The message carries the task, the material and anything one-off. When you are unsure where a line goes, ask whether it would still be true a hundred turns from now. In the exercise you will take a tangled prompt, split it into a standing block and a message, and see whether the standing block survives two different tasks."
+    }
+  ],
+  "takeaways": [
+    "A system prompt holds standing instructions: role, audience, defaults, fixed rules, what to do when unsure.",
+    "The task, the material and one-off exceptions belong in the message.",
+    "Sorting test: would this line still be true on the next hundred turns?",
+    "Every standing rule applies on every turn, so word defaults as defaults and keep the prompt lean."
+  ],
+  "template": {
+    "title": "Standing instructions skeleton",
+    "body": "You are [ROLE] for [WHO USES THIS, AND WHERE].\n\nIn every conversation:\n- [STANDING BEHAVIOR, WITH A SHORT REASON]\n- [SECOND STANDING BEHAVIOR]\n- Default reply: [USUAL LENGTH AND SHAPE], unless the message asks for something else.\n- Out of scope: if asked about [TOPICS OUTSIDE THE JOB], [WHAT TO SAY OR OFFER INSTEAD].\n- When unsure: [ASK, SAY SO, OR HAND OVER TO WHOM].\n\nThe task, the material and any one-off exceptions will arrive in each message."
+  },
+  "exercise": {
+    "task": "The starter mixes standing rules with one-off details. Split it into two parts: a standing block that would be true in every conversation, and a message for the task of the day. Paste the standing block as the first message of a new chat, then send the task message. Open a second chat, paste the same standing block, and send a completely different task. Fix any standing rule that misfires.",
+    "starter": "You are a helpful assistant for our bakery, Crumb and Co. Always be warm and brief. Tomorrow we are closed for a private event. Never promise a delivery time. Write a reply to Mr Okafor, who wants 40 cupcakes by Saturday. Prices are on the website. Use UK spelling. Mention that the lemon drizzle is back this week.",
+    "checklist": [
+      "Your standing block contains nothing about Mr Okafor, tomorrow or this week",
+      "Your message contains the order details and anything true only for now",
+      "Each standing rule says what to do, with a reason where it is not obvious",
+      "The standing block worked unchanged for a second, unrelated task"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are writing the system prompt for a hotel's guest assistant. Which line belongs in it?",
+      "options": [
+        "The pool is closed this afternoon for cleaning until 4 pm",
+        "Mrs Alvarez in room 212 has asked for extra pillows",
+        "If unsure of an answer, offer to connect the guest to reception",
+        "Write a welcome note for the wedding party arriving on Friday evening"
+      ],
+      "answer": 2,
+      "why": "It holds on every turn for every guest. The other three are true only for one day, one guest or one task, so they belong in a message."
+    },
+    {
+      "q": "A recipe assistant's system prompt says: 'Always give quantities for four people.' A user asks to scale a recipe for twelve and gets quantities for four. What is the best fix to the system prompt?",
+      "options": [
+        "Reword it as a default: four unless the user gives a number",
+        "Write ALWAYS in capitals so that the rule is even clearer",
+        "Delete every rule about quantities from the system prompt",
+        "Add a second rule that says the model must never ignore the user"
+      ],
+      "answer": 0,
+      "why": "The rule was a sensible default written as an absolute, so the model applied it absolutely. Stating it as a default tells the model when the message should win."
+    },
+    {
+      "q": "Why does a turn-specific detail, such as the topic of one lesson, cause trouble when it is left in a system prompt?",
+      "options": [
+        "System prompts are not able to contain dates or topics",
+        "The model ignores any detail that is not phrased as a strict rule",
+        "It makes the whole system prompt visible to every user",
+        "It keeps applying to later chats where it is no longer true"
+      ],
+      "answer": 3,
+      "why": "Standing instructions apply to every turn. A detail that was true once keeps steering conversations long after it has gone stale."
+    }
+  ]
+}

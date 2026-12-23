@@ -1,0 +1,200 @@
+{
+  "id": "m22-l07",
+  "title": "Subagents and Delegation Briefs",
+  "summary": "Decide when to hand part of a job to a subagent, and write a delegation brief that covers what to pass down and what to get back.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Subagents and Delegation Briefs",
+      "sub": "A subagent knows only what the brief tells it.",
+      "narration": "You have spent an hour with your agent on a contract renewal project. It knows the deadline, the budget and which clauses worry you. Then it hands one contract to a subagent with the words, review this contract. The subagent has never heard of your deadline or your worries. It starts from a blank page, and it returns a generic review."
+    },
+    {
+      "type": "diagram",
+      "heading": "Separate contexts, short reports",
+      "layout": "hub",
+      "nodes": [
+        {
+          "label": "Main agent",
+          "sub": "Holds the goal and the whole conversation"
+        },
+        {
+          "label": "Subagent A",
+          "sub": "Reads contract 1, returns a summary"
+        },
+        {
+          "label": "Subagent B",
+          "sub": "Reads contract 2, returns a summary"
+        },
+        {
+          "label": "Subagent C",
+          "sub": "Reads contract 3, returns a summary"
+        }
+      ],
+      "caption": "Each subagent starts with only its brief. Only its final report comes back.",
+      "narration": "A subagent is a separate run of a model, with its own fresh context, started by the main agent to handle one piece of the work. It does the heavy reading and sends back a summary. That gives you two benefits. The main agent's context stays clear of ninety pages of contract text, and independent pieces can often run side by side. The price is the wall between them. Nothing crosses unless it is written in the brief going down or the report coming up."
+    },
+    {
+      "type": "bigidea",
+      "text": "Write the brief as if the reader has never heard of your project. It hasn't.",
+      "sub": "The test: could a smart stranger do the job from this alone?",
+      "narration": "So here is the test for any delegation brief. Imagine handing it to a smart stranger with no access to the conversation. Could they do the job well, and would they know what to send back? If you would find yourself adding, oh, and by the way, then that sentence belongs in the brief."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A delegation brief, labeled",
+      "parts": [
+        {
+          "kind": "goal",
+          "label": "Purpose",
+          "text": "We are deciding by 30 June whether to renew three supplier contracts."
+        },
+        {
+          "kind": "task",
+          "text": "Read the attached Northgate Logistics contract. Find the renewal date, the notice period, price-change terms and any exit fees."
+        },
+        {
+          "kind": "context",
+          "label": "Already known",
+          "text": "We have the annual fee, so skip the pricing tables."
+        },
+        {
+          "kind": "constraints",
+          "label": "Limits",
+          "text": "Report what the text says. Do not interpret legal meaning or recommend a decision."
+        },
+        {
+          "kind": "format",
+          "label": "Return",
+          "text": "A table: term, what the contract says, clause number, exact quote. Then list anything unclear or not found."
+        }
+      ],
+      "narration": "Here is a brief that passes the test. It opens with the purpose, so the subagent can judge what matters. It names the task and the four things to find. It says what is already known, so that work is not repeated. It sets limits: report the text, offer no legal opinion. And it specifies the return, a small table with clause numbers and quotes, plus a list of anything unclear."
+    },
+    {
+      "type": "compare",
+      "heading": "What comes back",
+      "left": {
+        "label": "Free-form report",
+        "text": "The Northgate contract is a fairly standard logistics agreement. It renews automatically and the notice terms look normal. Overall the terms seem reasonable."
+      },
+      "right": {
+        "label": "Specified report",
+        "text": "Renewal: automatic on 1 Oct, for 12 months (clause 14.2)\nNotice: 90 days, in writing (14.3)\nPrice changes: up to 5% a year (9.1)\nExit fee: not found\nUnclear: 14.3 does not say whether email counts as \"in writing\"."
+      },
+      "verdict": "The main agent can only build on what the report contains. Ask for evidence, not impressions.",
+      "narration": "What comes back deserves as much thought as what goes down. The main agent never sees the contract, only the report. A loose summary like the one on the left gives it nothing to verify or combine. The report on the right has the same fields for every contract, with clause numbers and an honest not found. Three reports in that shape can be laid side by side and checked."
+    },
+    {
+      "type": "table",
+      "heading": "Delegate, or keep it in one place?",
+      "columns": [
+        "Situation",
+        "Delegate?",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Three long contracts, same questions",
+          "Yes",
+          "Independent, heavy reading, easy to specify"
+        ],
+        [
+          "One quick lookup",
+          "No",
+          "Briefing costs more than doing it"
+        ],
+        [
+          "Steps that depend on each other",
+          "No",
+          "Each step needs what the last one learned"
+        ],
+        [
+          "Needs the nuance of the whole chat",
+          "Rarely",
+          "Too much context to pass down faithfully"
+        ]
+      ],
+      "narration": "Delegation is not free. Every subagent has to be briefed, uses its own share of time and tokens, and returns a compressed version of what it found, so some detail is lost. It pays when the pieces are independent, heavy on reading and easy to specify. It does not pay for a quick lookup, for steps that depend on each other, or for work that needs all the nuance of the conversation so far."
+    },
+    {
+      "type": "prompt",
+      "heading": "Telling your agent how to delegate",
+      "label": "Instruction",
+      "text": "Use a separate subagent for each of the three contracts.\n\nEvery brief must include:\n- why we are doing this, and the 30 June deadline\n- the four terms to find\n- what we already know, so it is not repeated\n- limits: report the text, give no legal opinions\n- the return format: table with clause numbers and quotes, then open questions\n\nWhen the reports come back, check one quote per contract against the source before you compare them.",
+      "notes": [
+        "You set the standard for every brief",
+        "One return shape for all three",
+        "Reports get checked, not just accepted"
+      ],
+      "narration": "In many agentic tools the main agent writes the delegation briefs, not you. You can still set the standard. The instruction on screen tells the main agent what every brief must contain and what shape the reports take. It also asks for a spot-check. A subagent's report is a claim like any other, and a summary can drop or distort the one detail that mattered."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A subagent starts with only its brief",
+        "Pass down: purpose, task, what is known, limits",
+        "Ask back for: a fixed format, evidence, uncertainties",
+        "Delegate independent, reading-heavy pieces. Keep linked work together"
+      ],
+      "narration": "Keep this picture. A subagent starts with only its brief, so pass down the purpose, the task, what is known and the limits. Specify what comes back, with evidence and uncertainties. Delegate independent, reading-heavy pieces, and keep small or tightly linked work in one place. In the exercise you will test a brief the honest way: by giving it to a brand new chat that knows nothing else."
+    }
+  ],
+  "takeaways": [
+    "A subagent has its own fresh context: it knows only what the delegation brief tells it.",
+    "Pass down the purpose, the task, what is already known and the limits.",
+    "Specify the return: one fixed format, the evidence behind each finding, and what was unclear or not found.",
+    "Delegation costs briefing effort, tokens and lost detail; use it for independent, reading-heavy pieces."
+  ],
+  "template": {
+    "title": "Delegation brief",
+    "body": "PURPOSE\n[THE LARGER GOAL THIS PIECE SERVES, AND ANY DEADLINE]\n\nYOUR TASK\n[THE ONE PIECE OF WORK, AND THE MATERIAL TO USE]\n\nALREADY KNOWN\n[FACTS AND DECISIONS SO FAR, SO THEY ARE NOT REDONE]\n\nLIMITS\n[WHAT NOT TO DO, WHAT NOT TO TOUCH, HOW FAR TO GO]\n\nRETURN\n[EXACT SHAPE OF THE REPORT: FIELDS, TABLE OR LIST]\nFor each finding, give the source or quote it rests on.\nList separately: anything not found, anything uncertain, anything you assumed."
+  },
+  "exercise": {
+    "task": "Take a job with separable parts, such as comparing three products, reviewing several documents or researching a few options. Write one delegation brief with the template, or improve the starter. Test it by opening a brand-new chat, pasting only the brief and the material, and seeing what comes back. Note everything the fresh chat got wrong or had to guess, add the missing sentences, and try again in another new chat.",
+    "starter": "Thin brief to improve: Look at this apartment listing and tell me what you think.",
+    "checklist": [
+      "The brief states the larger purpose, not only the task",
+      "It says what is already known or decided",
+      "It specifies the exact shape of the report",
+      "It asks for sources or quotes, plus a list of uncertainties",
+      "A fresh chat given only the brief returned something you could use"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A main agent spends an hour learning that your client hates jargon, then delegates with the brief \"Draft the product FAQ.\" The draft comes back full of jargon. Why?",
+      "options": [
+        "Subagents always write in a more technical style",
+        "The subagent ignored the instructions it was given",
+        "The main agent's context was too full to work well",
+        "The subagent saw only the brief, not the chat"
+      ],
+      "answer": 3,
+      "why": "A subagent starts with a fresh context. The client's preference lived in the main conversation and was never written into the brief."
+    },
+    {
+      "q": "Which task is the best candidate for delegation to subagents?",
+      "options": [
+        "Fixing a typo in the document you are both looking at",
+        "A negotiation email that draws on the whole chat so far",
+        "Pulling the same five facts from eight long reports",
+        "Three edits where each one depends on the one before"
+      ],
+      "answer": 2,
+      "why": "The eight reports are independent, heavy on reading and easy to specify, and their text stays out of the main context. The others are tiny, context-dependent or sequential."
+    },
+    {
+      "q": "Three subagents each return a free-form paragraph about a vendor, and the main agent struggles to compare them. What should change in the briefs?",
+      "options": [
+        "Ask each subagent to write a longer paragraph",
+        "Specify one return format with the same fields for all",
+        "Tell each subagent to sound more confident",
+        "Give each subagent a different expert persona"
+      ],
+      "answer": 1,
+      "why": "The main agent can only work with what the reports contain. A shared format with the same fields makes the results comparable and checkable."
+    }
+  ]
+}

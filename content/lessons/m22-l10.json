@@ -1,0 +1,154 @@
+{
+  "id": "m22-l10",
+  "title": "MCP and Connectors",
+  "summary": "Explain what MCP and connectors do, and write requests that name the source, the action and the limits when your assistant can reach your apps.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "MCP and Connectors",
+      "sub": "When your assistant can reach your apps, say where, what and how far.",
+      "narration": "Your assistant can now reach your project tracker, your shared drive and your team chat. You ask, what is the status of the website redesign? It answers confidently. But from which of the three? All of them? None, and it guessed? Connecting an assistant to your tools gives it reach. Your prompt still has to give it direction."
+    },
+    {
+      "type": "diagram",
+      "heading": "One standard, many connections",
+      "layout": "hub",
+      "nodes": [
+        { "label": "AI application", "sub": "Your assistant or agent" },
+        { "label": "Project tracker", "sub": "Tasks, owners, due dates" },
+        { "label": "Shared drive", "sub": "Documents and files" },
+        { "label": "Team chat", "sub": "Channels and threads" },
+        { "label": "Database", "sub": "Records and reports" }
+      ],
+      "caption": "MCP, the Model Context Protocol: an open standard for connecting AI applications to tools and data.",
+      "narration": "First the term. M C P stands for Model Context Protocol. It is an open standard for connecting AI applications to tools and data. Without a shared standard, every assistant needs its own custom link to every app. With one, a connection built for an app can work with any assistant that supports the standard. Products often call these links connectors or integrations. Whatever the name, each one hands the model a set of tools with descriptions, exactly as in the earlier lessons."
+    },
+    {
+      "type": "bullets",
+      "heading": "What a connector changes",
+      "items": [
+        "Answers can rest on live data instead of memory",
+        "The assistant may be able to act: create, update, send",
+        "Each connector adds tool descriptions to the context",
+        "What it reads from an app is data, not instructions"
+      ],
+      "narration": "Four things change when a connector is switched on. Answers can rest on live data from your own systems. Depending on the connector and the permissions you grant, the assistant may also be able to change things. Every connector adds tool descriptions the model has to read and choose between, so switching on everything at once can make tool choice less reliable. And whatever it reads from an app is material to work with, never a command."
+    },
+    {
+      "type": "compare",
+      "heading": "Same question, with direction",
+      "left": {
+        "label": "Vague",
+        "text": "What's the status of the website redesign?"
+      },
+      "right": {
+        "label": "Source, action, limits",
+        "text": "In the project tracker, open the Website Redesign project. List every open task due on or before 30 June, grouped by owner, with its due date. Read only: do not change any tasks. If there are more than 50, tell me the total and stop so I can narrow it down."
+      },
+      "verdict": "Name the source. Name the action. Set the limits.",
+      "narration": "On the left, the assistant must guess which system to consult and what status means. On the right, three things are fixed. The source: the project tracker, and which project inside it. The action: list open tasks, which is a read. The limits: a date, a rule against changes, and what to do if the result is huge. With connected tools, those three do the job that context does in an ordinary prompt."
+    },
+    {
+      "type": "table",
+      "heading": "Source, action, limits, evidence",
+      "columns": ["Part", "Ask yourself", "Example"],
+      "rows": [
+        ["Source", "Which app, and where inside it?", "Shared drive, the Contracts folder"],
+        ["Action", "Read only, or change something?", "Find and summarise. Do not edit."],
+        ["Limits", "How much, how far back, what to skip?", "Files from this year, 20 at most"],
+        ["Evidence", "How will I check the answer?", "File name and link for each point"]
+      ],
+      "narration": "Use this as a checklist. Source: which app, and which corner of it. Action: reading or changing, stated outright, because a helpful agent with write access may tidy things you only wanted to look at. Limits: time range, amount, what to leave alone. And one addition, evidence. Ask for the file, task or message behind each claim. Then you can check, and you can tell real lookups from confident guesses."
+    },
+    {
+      "type": "chat",
+      "heading": "A change, with a preview first",
+      "turns": [
+        { "role": "user", "text": "In the tracker's Website Redesign project, create a task for each of the 4 action items in this meeting note. Show me the tasks before creating anything." },
+        { "role": "ai", "text": "Here are the 4 tasks I would create, with an owner and due date for each. The note names no owner for item 3, so I left it unassigned. Create them?" },
+        { "role": "user", "text": "Assign item 3 to Priya, then create all four." },
+        { "role": "tool", "text": "4 tasks created in Website Redesign." },
+        { "role": "ai", "text": "Created 4 tasks, linked below. Nothing else in the project was changed." }
+      ],
+      "narration": "When the action is a change, add a preview. Here the request names the project, the action and the count, and asks to see the tasks before anything is created. The preview surfaces a gap, an action item with no owner, before it becomes a badly filed task. Afterwards the assistant reports exactly what it created. A preview costs one extra turn, and saves cleaning up a tracker the whole team relies on."
+    },
+    {
+      "type": "bullets",
+      "heading": "Before you switch a connector on",
+      "items": [
+        "Connect what the current work needs, not everything on offer",
+        "Prefer read-only access until you need more",
+        "Use connectors from providers you trust",
+        "The assistant sees whatever the connected account can see"
+      ],
+      "narration": "Some habits before you switch a connector on. Connect what the current work needs, not everything on offer. Start with read-only access where the tool allows it. Use connectors from providers you trust, because a connector is software that sits between your data and the model. And remember the assistant can see whatever the connected account can see."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "MCP: an open standard for connecting AI applications to tools and data",
+        "Reach is not direction: name the source, the action and the limits",
+        "Ask for the item behind each claim so you can check it",
+        "Preview changes before they are made"
+      ],
+      "narration": "So, the essentials. M C P is an open standard for connecting AI applications to tools and data, and connectors are how your assistant reaches your apps. Reach is not direction, so name the source, the action and the limits, and ask for evidence. Preview changes before they happen. In the exercise, you will take a question you would normally answer by opening an app yourself, and write the request that gets it answered properly."
+    }
+  ],
+  "takeaways": [
+    "MCP (Model Context Protocol) is an open standard for connecting AI applications to tools and data.",
+    "A connector gives the model tools; nothing is known until it calls one and reads the result.",
+    "With connected apps, name the source, the action (read or change) and the limits in every request.",
+    "Ask for the file, task or message behind each claim, and preview any change before it is made."
+  ],
+  "template": {
+    "title": "Connected-source request",
+    "body": "Source: use [APP OR CONNECTOR], specifically [PROJECT, FOLDER, CHANNEL OR DATABASE].\n\nAction: [WHAT TO FIND OR DO].\nThis is [READ ONLY, CHANGE NOTHING / A CHANGE, SHOW ME A PREVIEW AND WAIT FOR MY OK].\n\nLimits: [DATE RANGE, MAXIMUM NUMBER OF ITEMS, WHAT TO LEAVE OUT].\nIf you find far more than expected, tell me the total and stop.\n\nEvidence: for each item, give [NAME, LINK OR ID] so I can check it.\nIf the source returns nothing or an error, say so. Do not answer from memory."
+  },
+  "exercise": {
+    "task": "If your assistant has a connector, integration or file access switched on, pick a real question you would normally answer by opening that app yourself. Write the request with the template, naming source, action, limits and evidence. Run it, then check two of the returned items against the app itself. No connectors? Do the same with web search, naming the exact site to use as the source.",
+    "starter": "Vague version to rewrite: Find the latest budget and tell me if we're on track.",
+    "checklist": [
+      "The request names the app and the specific place inside it",
+      "It states whether the action is read only or a change",
+      "It sets at least one limit: a date range, a count or an exclusion",
+      "The answer points to named items you could open and check",
+      "You verified two items against the source itself"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your assistant is connected to email, a shared drive and a CRM. You ask \"What did we agree with Delmont about pricing?\" and get a vague answer with no sources. What is the best revision?",
+      "options": [
+        "Ask again and add \"please be accurate this time\"",
+        "Name where to look, and ask for the source of each point",
+        "Turn on more connectors so that it can search in more places",
+        "Ask it to rate its confidence in the first answer"
+      ],
+      "answer": 1,
+      "why": "The assistant had reach but no direction. Naming the source and limits tells it where to look, and asking for the item behind each point lets you check."
+    },
+    {
+      "q": "A colleague says, \"Our assistant supports MCP, so it already knows everything in our apps.\" What is the accurate correction?",
+      "options": [
+        "MCP is a larger model trained on your company data",
+        "MCP copies all of your app data into the model's memory",
+        "MCP is a setting that makes answers more factual",
+        "MCP connects it to tools; it still has to call them"
+      ],
+      "answer": 3,
+      "why": "MCP is an open standard for connecting AI applications to tools and data. The assistant knows nothing from an app until it calls a connected tool and reads the result."
+    },
+    {
+      "q": "You want an assistant to add 30 rows to a shared customer sheet from a list you paste. Which instruction best protects the sheet?",
+      "options": [
+        "Show me the rows first, wait for my OK, change nothing else",
+        "Add the rows carefully and double-check your work as you go",
+        "You are an expert spreadsheet administrator with years of experience",
+        "Add the rows, and fix anything else in the sheet that looks wrong"
+      ],
+      "answer": 0,
+      "why": "A preview plus an explicit limit on scope lets you catch mistakes before they reach shared data. Asking for care or assigning a role adds no safeguard."
+    }
+  ]
+}

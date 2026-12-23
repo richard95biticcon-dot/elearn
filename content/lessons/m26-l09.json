@@ -1,0 +1,182 @@
+{
+  "id": "m26-l09",
+  "title": "Prompts as Code: Version Control and Review",
+  "summary": "Keep production prompts in version-controlled files, review every change like code, and tie each version to its eval results.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Prompts as Code: Version Control and Review",
+      "sub": "Files, history, review and results, so every change is known and reversible.",
+      "narration": "Imagine a meal-kit company where refund approvals double over a weekend. Nobody shipped any code. It takes two days to find the cause: on Friday afternoon, someone tidied up the wording of the support assistant's prompt in a settings box. One sentence changed. There was no record of who, when or why, and no copy of the old text. A prompt that runs in production is part of your software, and deserves the same care."
+    },
+    {
+      "type": "prompt",
+      "heading": "One line, big consequences",
+      "label": "Diff",
+      "text": "refund-assistant.prompt.md\n\n  You handle refund requests for our meal-kit customers.\n- Offer a refund if the box arrived damaged or late.\n+ Offer a refund if the customer is unhappy with the box.\n  For other complaints, offer a 10 percent credit.\n  Refunds above 80 dollars go to a human agent.",
+      "notes": [
+        "Minus line: the old, narrow rule",
+        "Plus line: a far broader rule",
+        "A reviewer would ask: unhappy how?"
+      ],
+      "narration": "Here is that change as a diff, the format code review uses. One line out, one line in. Seen like this, the problem is obvious in seconds: damaged or late became unhappy, which covers nearly every complaint. The person who made the edit meant well. What was missing was the view on screen, and a second pair of eyes on it before it reached customers."
+    },
+    {
+      "type": "bigidea",
+      "text": "If you cannot say which prompt version is live and how it scored, you do not control it.",
+      "sub": "Files, history, review and results give you that answer.",
+      "narration": "Ordinary code changes pass through history, review and tests before they reach users. Prompts often skip all three, even though a single word can change behavior more than a hundred lines of code. At any moment you should be able to say which version is live, what changed last, who approved it and how it scored. If you work alone, a folder of files and a changelog gets you most of the way."
+    },
+    {
+      "type": "bullets",
+      "heading": "What goes in the repository",
+      "items": [
+        "The prompt text, in its own file, with variables marked",
+        "The model version and settings it was tested with",
+        "Schemas, tool definitions and examples it depends on",
+        "The test set and the latest results",
+        "A change note: what changed and why"
+      ],
+      "narration": "Step one is moving prompts out of settings boxes and out of strings buried in code, into files in the same repository as the rest of your product. Keep together everything that determines behavior: the prompt text, the model version, the settings, any schema or tool definitions, the examples and the test set. Now every change has an author, a date and a reason, and the previous version is easy to restore."
+    },
+    {
+      "type": "steps",
+      "heading": "Review a prompt change like code",
+      "steps": [
+        {
+          "title": "State the intent",
+          "text": "One sentence: which behavior should change, and which must not."
+        },
+        {
+          "title": "Show a small diff",
+          "text": "One purpose per change. Large rewrites hide side effects."
+        },
+        {
+          "title": "Attach eval results",
+          "text": "Scores before and after on the same test set, plus any new failures."
+        },
+        {
+          "title": "Get a second reader",
+          "text": "Someone who did not write it checks for conflicts and overreach."
+        },
+        {
+          "title": "Merge, version, deploy",
+          "text": "The version that ships is the version that was tested."
+        }
+      ],
+      "narration": "Then review changes the way you review code. The author states the intent in one sentence. The change is small and has a single purpose. Eval results from before and after are attached. A second person reads it, looking for rules that now conflict and wording that reaches further than intended. Only then is it merged and given a version. A prompt reviewer does not need to code, only to read carefully."
+    },
+    {
+      "type": "table",
+      "heading": "Each version tied to its results",
+      "columns": [
+        "Version",
+        "Change",
+        "Eval",
+        "Model"
+      ],
+      "rows": [
+        [
+          "v14",
+          "Baseline",
+          "46 of 50 pass",
+          "Pinned version A"
+        ],
+        [
+          "v15",
+          "Refund for any unhappy customer",
+          "38 of 50 pass",
+          "Pinned version A"
+        ],
+        [
+          "v16",
+          "Damaged, late or missing items",
+          "48 of 50 pass",
+          "Pinned version A"
+        ]
+      ],
+      "narration": "The piece people skip is tying each version to its results. A table like this answers the questions that matter during an incident: which version is live, what changed, how it scored and on which model. Here, version fifteen would never have shipped, because the eval dropped from forty-six passes to thirty-eight. And if a bad version does get out, rolling back means pointing production at the previous one."
+    },
+    {
+      "type": "compare",
+      "heading": "The change note",
+      "left": {
+        "label": "Unhelpful",
+        "text": "Updated prompt."
+      },
+      "right": {
+        "label": "Useful",
+        "text": "Refunds: add missing items as a valid reason.\nWhy: 6 tickets last week where items were missing and the assistant offered only credit.\nEval: 46 to 48 of 50. Two of the 50 cases come from those tickets.\nRisk checked: no change on the damaged or late cases."
+      },
+      "verdict": "Months from now, the note is the only memory of why this line exists.",
+      "narration": "The change note on the left tells a future teammate nothing. The one on the right says what changed, why, what the eval showed and what was checked for side effects. It takes two minutes to write. Months later, when someone wonders whether a line can be deleted, this note is the difference between knowing and guessing. Prompts collect mysterious lines quickly when nobody records the reasons."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Keep prompts in files, next to model settings and tests",
+        "Small changes, one purpose, read by a second person",
+        "Tie every version to its eval results",
+        "Write the reason down; roll back by version"
+      ],
+      "narration": "Keep each prompt in a file under version control, together with its model, settings and tests. Make small changes with one purpose and have someone else read the diff. Attach eval results to every version, so you know what shipped and how it scored. And write down the reason for each change. In the exercise, you will put one of your prompts into a file, change it and write a proper change note."
+    }
+  ],
+  "takeaways": [
+    "Store production prompts in version-controlled files with their model version, settings, schemas and tests.",
+    "Review prompt changes like code: a stated intent, a small diff and a second reader.",
+    "Record eval results for every version so you know what is live and how it scored.",
+    "A change note with the reason and the evidence makes rollbacks and later cleanups safe."
+  ],
+  "template": {
+    "title": "Prompt change review",
+    "body": "You are reviewing a change to a production prompt before it ships.\n\nWhat the prompt does: [ONE-SENTENCE PURPOSE]\nIntended effect of this change: [WHAT SHOULD CHANGE AND WHAT MUST STAY THE SAME]\n\n<old_version>\n[PASTE OLD PROMPT]\n</old_version>\n\n<new_version>\n[PASTE NEW PROMPT]\n</new_version>\n\nReport, in this order:\n1. Every difference between the two versions, quoted.\n2. Behaviors that could change beyond the intended effect, with an example input for each.\n3. Any instructions in the new version that now conflict with each other.\n4. Five test inputs I should add to check this change.\n\nBe specific and quote the text. Do not rewrite the prompt."
+  },
+  "exercise": {
+    "task": "Save one of your working prompts as a text file with a short header: purpose, model, settings and date. Make one deliberate change with a single purpose. Run the old and new versions on three saved inputs and record how many pass your own criteria. Then write a change note with four lines: what changed, why, results before and after, and risks checked. If you use git, commit both versions with that note.",
+    "starter": "# Prompt: [NAME]\n# Purpose: [ONE SENTENCE]\n# Model and settings: [MODEL, TEMPERATURE, MAX OUTPUT]\n# Version: 1, [DATE]\n# Test set: [WHERE THE SAVED INPUTS LIVE]\n\n[PROMPT TEXT]",
+    "checklist": [
+      "The prompt lives in a file with purpose, model, settings and version noted",
+      "Your change has one purpose that you can state in a sentence",
+      "Both versions were run on the same three inputs and scored",
+      "The change note says what, why, results and risks",
+      "You could restore the previous version in under a minute"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A teammate proposes rewriting the whole support prompt in one go to fix a tone problem. As the reviewer, what do you ask for?",
+      "options": [
+        "The model's own opinion on which of the two versions is better",
+        "A small tone-only change with before and after eval results",
+        "A longer prompt, so no existing behavior can be lost",
+        "A quick trial in production to see how customers react"
+      ],
+      "answer": 1,
+      "why": "A full rewrite hides side effects. A small, single-purpose change with before and after results shows what the edit did and nothing else."
+    },
+    {
+      "q": "Production output quality dropped on Tuesday. Which record lets you find the cause fastest?",
+      "options": [
+        "A shared document containing only the current prompt text",
+        "The model provider's public status page for that day",
+        "A chat thread where the team discussed prompt ideas",
+        "A version history with each change's date, author and eval results"
+      ],
+      "answer": 3,
+      "why": "Version history shows exactly what changed and when, and the linked eval results show which change lowered quality, so you can roll back with confidence."
+    },
+    {
+      "q": "Which set of items should be stored together with a production prompt?",
+      "options": [
+        "Only the prompt text, to keep the repository tidy",
+        "The prompt text and screenshots of good outputs",
+        "Prompt text, model version, settings, schemas and tests",
+        "The prompt text and a list of everyone who has ever used it"
+      ],
+      "answer": 2,
+      "why": "Behavior depends on the prompt together with the model, settings and schemas. Keeping them with the tests means a version can be reproduced and checked."
+    }
+  ]
+}

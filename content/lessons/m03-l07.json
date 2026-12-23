@@ -1,0 +1,175 @@
+{
+  "id": "m03-l07",
+  "title": "Output Spec: The Shape of the Answer",
+  "summary": "Write an output spec that fixes structure, sections, fields and length, and give the model a skeleton to fill in.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Output Spec: The Shape of the Answer",
+      "sub": "Decide the shape before the model decides it for you.",
+      "narration": "You paste in a chapter of lecture notes and ask for a study guide. Monday's attempt comes back as six paragraphs. Tuesday's, from the same request, is a bulleted list with a quiz at the end. Both are reasonable. Neither is what you pictured. When you leave the shape of the answer open, the model picks one, and it may pick differently every time. The output spec is where you make that choice yourself."
+    },
+    {
+      "type": "diagram",
+      "heading": "What an output spec covers",
+      "layout": "hub",
+      "nodes": [
+        {
+          "label": "Output spec",
+          "sub": "A small contract"
+        },
+        {
+          "label": "Structure",
+          "sub": "Prose, list, table or a mix"
+        },
+        {
+          "label": "Sections",
+          "sub": "Which parts, in which order"
+        },
+        {
+          "label": "Fields",
+          "sub": "What each item must contain"
+        },
+        {
+          "label": "Length",
+          "sub": "A limit per part or overall"
+        }
+      ],
+      "narration": "An output spec answers four questions about the result. Structure: is it prose, a list, a table, or a mix. Sections: which parts appear, and in what order. Fields: what every item must contain, for instance each term gets a definition. And length: a limit for each part or for the whole. Think of it as a small contract. You are telling the model what a delivered answer looks like, so both of you can tell whether it has been delivered."
+    },
+    {
+      "type": "compare",
+      "heading": "A wish versus a spec",
+      "left": {
+        "label": "A wish",
+        "text": "Turn these lecture notes into a good study guide. Keep it organized and not too long."
+      },
+      "right": {
+        "label": "A spec",
+        "text": "Turn these lecture notes into a study sheet with four sections, in this order:\n1. Key terms: up to 8, each with a one-line definition\n2. Core ideas: 3 bullets, max 20 words each\n3. Common mix-ups: 2 pairs of ideas students confuse\n4. Self-test: 5 questions, with all answers at the very end"
+      },
+      "verdict": "\"Organized\" is an opinion. Four sections with counts can be checked.",
+      "narration": "On the left, a wish. Organized and not too long sound like instructions, but the model has to guess what they mean to you. On the right, a spec. Four named sections in a fixed order, a count for each, and a rule for where the answers go. You can check the result against it line by line. And when you run it on next week's notes, you get a sheet in the same shape, which is what makes a study system work."
+    },
+    {
+      "type": "prompt",
+      "heading": "One step further: show the skeleton",
+      "label": "Skeleton to fill in",
+      "text": "STUDY SHEET: <topic>\n\nKEY TERMS (max 8)\n- <term>: <one-line definition>\n\nCORE IDEAS (3)\n- <idea, max 20 words>\n\nCOMMON MIX-UPS (2)\n- <A> vs <B>: <difference in one sentence>\n\nSELF-TEST (5)\n1. <question>\n\nANSWERS\n1. <answer>",
+      "notes": [
+        "Headings are fixed, placeholders get filled",
+        "Each count sits next to the part it governs",
+        "Answers are kept apart on purpose"
+      ],
+      "narration": "You can go one step further and show the shape itself. This is an output skeleton: the exact layout, with fixed headings written out and a placeholder wherever the model should fill something in. The counts sit right next to the parts they govern. A skeleton works for the same reason examples do. The model does not have to interpret a description of the layout, because it can see it. Tell it to keep the headings as written and fill in the rest."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A spec inside a different prompt",
+      "parts": [
+        {
+          "kind": "task",
+          "text": "Write this week's status update for the website redesign from my notes."
+        },
+        {
+          "kind": "format",
+          "label": "Sections",
+          "text": "Use three sections in this order: Progress, Risks, Next week."
+        },
+        {
+          "kind": "format",
+          "label": "Fields",
+          "text": "Every risk gets an owner and a date. Every \"Next week\" item starts with a verb."
+        },
+        {
+          "kind": "format",
+          "label": "Length",
+          "text": "Keep the whole update under 150 words. No introduction and no sign-off."
+        },
+        {
+          "kind": "input",
+          "text": "NOTES:\n(rough notes pasted here)"
+        }
+      ],
+      "narration": "The same idea works anywhere. Here is a weekly status update with its spec labeled. Sections: progress, risks, next week, in that order. Fields: every risk needs an owner and a date, which is the detail people leave out when writing freely. Length: under one hundred fifty words, with no introduction and no sign-off. That last line matters. Models often add a friendly opener and a closing offer to help. If you do not want them, the spec is the place to say so."
+    },
+    {
+      "type": "bullets",
+      "heading": "When to keep the spec light",
+      "items": [
+        "Quick questions and casual chats: no spec needed",
+        "Still exploring: leave the shape open and see what comes back",
+        "Reusing, comparing or pasting elsewhere: specify",
+        "Write \"up to 3\" when the number is a ceiling, not a quota"
+      ],
+      "narration": "A spec has a cost, so use it with judgment. For a quick question, skip it. While you are still exploring, an open shape lets the model show you an arrangement you had not thought of. Specify when you will reuse the result, compare several results, or paste it somewhere with a fixed layout. And watch the counts. Demand exactly three bullets and you get three, even when five things were worth saying, or only two. Where a number is a ceiling, write up to."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "An open shape means the model chooses, differently each time",
+        "Spec the structure, sections, fields and length",
+        "A skeleton shows the layout instead of describing it",
+        "Tight spec for repeated work, loose while exploring"
+      ],
+      "narration": "Here is the short version. If you do not choose the shape of the answer, the model will, and it may not choose the same way twice. A spec covers structure, sections, fields and length, written so you can check the result. A skeleton goes further and shows the layout to fill in. Keep the spec tight for anything you repeat, and loose while exploring. The exercise has you write a skeleton for something you produce every week."
+    }
+  ],
+  "takeaways": [
+    "If you leave the shape open, the model picks one, and may pick differently next time.",
+    "An output spec is a small contract: structure, sections, fields and length you can check.",
+    "A skeleton with fixed headings and placeholders shows the layout instead of describing it.",
+    "Specify tightly for repeated or compared outputs. Stay loose while exploring."
+  ],
+  "template": {
+    "title": "Output skeleton",
+    "body": "[TASK AND MATERIAL]\n\nReturn the result in exactly this layout. Keep the headings as written and replace each placeholder.\n\n[HEADING 1] (max [NUMBER] items)\n- [WHAT EACH ITEM CONTAINS]\n\n[HEADING 2] ([LENGTH LIMIT])\n[WHAT GOES HERE]\n\n[HEADING 3]\n- [FIELD A]: [FIELD B]\n\nNo introduction before the first heading and nothing after the last section. If a section has no content, write \"None\" under it."
+  },
+  "exercise": {
+    "task": "Pick something you produce regularly: a weekly update, meeting notes, a reading summary, a trip plan. Write an output skeleton for it with fixed headings, a placeholder for each part, and a count or length limit where it matters. Run it on real material. Then run it on a second piece of material and check that both results come back in the same shape.",
+    "starter": "Summarize my notes from today's client call.",
+    "checklist": [
+      "Your skeleton has named sections in a fixed order",
+      "At least one section defines the fields each item must contain",
+      "Count or length limits sit next to the parts they apply to",
+      "You said what to do about openers, sign-offs or empty sections",
+      "Two runs on different material came back in the same shape"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You run the same \"summarize this article\" prompt on ten articles and get ten different layouts. What is the most direct fix?",
+      "options": [
+        "Add \"please be consistent\" to the prompt",
+        "Ask the model to choose the best layout each time",
+        "Assign a role such as \"professional editor\"",
+        "Add a skeleton with fixed headings and limits to fill in"
+      ],
+      "answer": 3,
+      "why": "A skeleton removes the choice of shape. In ten separate runs, \"be consistent\" gives the model nothing to be consistent with."
+    },
+    {
+      "q": "Which line is a checkable output spec rather than a wish?",
+      "options": [
+        "Keep it well organized, logically ordered and easy to scan",
+        "Make it concise but still complete, with nothing important missing",
+        "Three sections: Summary, Risks, Next steps. Max 40 words each",
+        "Use a clear, professional structure that suits the content"
+      ],
+      "answer": 2,
+      "why": "It names the sections, their order and a length limit you can verify. The other lines are judgments the model has to interpret."
+    },
+    {
+      "q": "Your spec says \"exactly three recommendations\". The material supports only two good ones. What is the likely result, and the better wording?",
+      "options": [
+        "Two recommendations; the spec was fine as written",
+        "A padded third recommendation; \"up to three\" is better",
+        "A refusal to answer; specs should never contain numbers",
+        "Four recommendations; models ignore exact counts"
+      ],
+      "answer": 1,
+      "why": "Models tend to satisfy an exact count even when the content does not support it. A ceiling such as \"up to three\" keeps the limit without forcing filler."
+    }
+  ]
+}

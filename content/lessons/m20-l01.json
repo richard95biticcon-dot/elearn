@@ -1,0 +1,131 @@
+{
+  "id": "m20-l01",
+  "title": "What a Buildout Is",
+  "summary": "See why dependable prompts are grown in six stages instead of written in one sitting, and decide how much buildout a given prompt deserves.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "What a Buildout Is",
+      "sub": "Great prompts are grown in stages, with a test run between each one.",
+      "narration": "Marisol runs a taqueria and wants an AI to draft replies to her online reviews. She spends an evening writing a seven hundred word prompt with thirty rules. On the first run it apologizes to a customer who left five stars. Which of the thirty rules caused that? She cannot tell, because she never saw the prompt work without them. This module shows a more dependable way to build."
+    },
+    {
+      "type": "compare",
+      "heading": "Two ways to start the same prompt",
+      "left": { "label": "Written in one sitting", "text": "You are a world-class hospitality expert. ALWAYS apologize for any inconvenience. NEVER be defensive. Always mention our specials. Keep it short but detailed. Always use the customer's name. Be funny but professional. NEVER discuss refunds. (22 more rules)" },
+      "right": { "label": "First step of a buildout", "text": "Reply to this review of my taqueria in under 60 words, in a warm, plain voice.\n\n[one real review]" },
+      "verdict": "Left: thirty guesses at once. Right: one run, then fixes for problems that showed up.",
+      "narration": "Look at the two starts on screen. The left prompt is a pile of guesses. Some rules fight each other, like short but detailed. Some will be over-applied, like always apologize. And none of them came from a real failure. The right prompt is almost embarrassingly small. That is the point. You run it on ten real reviews, see what goes wrong, and only then add instructions. Each addition answers a problem you watched happen."
+    },
+    {
+      "type": "bigidea",
+      "text": "A one-sitting prompt answers the problems you imagined. A buildout answers the problems you observed.",
+      "sub": "Buildout: growing a prompt in stages, with a test run between each.",
+      "narration": "That staged process is called a buildout. You take a prompt from idea to dependable tool in deliberate stages, and you run it between stages. The reason is simple. You cannot fully predict how a model will read your words. It follows instructions closely, often literally, so a rule you added just in case can change behavior you never meant to touch. Running the prompt between stages shows you what each addition did."
+    },
+    {
+      "type": "diagram",
+      "heading": "The six stages of a buildout",
+      "layout": "flow",
+      "nodes": [
+        { "label": "1. Define the job", "sub": "User, input, output, success, cost of failure" },
+        { "label": "2. Minimal draft", "sub": "Simplest prompt that could work. Run it." },
+        { "label": "3. Context and examples", "sub": "The background and samples it lacked" },
+        { "label": "4. Structure and contract", "sub": "Clear sections, exact output shape" },
+        { "label": "5. Edge cases, guardrails", "sub": "Rules for failures seen or foreseen" },
+        { "label": "6. Test and refine", "sub": "Score, fix the worst failure, repeat" }
+      ],
+      "caption": "Every stage adds only what the last run showed was missing.",
+      "narration": "Here are the six stages. First, define the job in writing, before any prompt exists. Second, write the simplest prompt that could work and run it. That run is your baseline. Third, add the context and examples the baseline lacked. Fourth, organize the prompt into sections and pin down the exact shape of the output. Fifth, handle edge cases and add guardrails. Sixth, test against a small set of inputs, fix the worst failure, and repeat until it is good enough."
+    },
+    {
+      "type": "bullets",
+      "heading": "What staging buys you",
+      "items": [
+        "You always have a working version to fall back on",
+        "Every line in the prompt has a reason you can name",
+        "When something breaks, the last change is the suspect",
+        "You stop when it is good enough, so prompts stay lean"
+      ],
+      "narration": "Staging buys you four things. You always have a version that works, so a bad change is never a disaster. Every instruction has a reason you can name, which makes the prompt easy to maintain and easy to hand to a colleague. When output gets worse, you know where to look: the last thing you changed. And you stop when the prompt meets its goal, which usually leaves you with a shorter prompt than the one-sitting version."
+    },
+    {
+      "type": "table",
+      "heading": "How much buildout does it need?",
+      "columns": ["Situation", "Approach"],
+      "rows": [
+        ["One-off question", "Just ask, then steer with follow-ups"],
+        ["A prompt you reuse every week", "Light buildout: stages 1 to 3"],
+        ["Used by other people or on many inputs", "Full buildout, all six stages"],
+        ["Mistakes cost money or trust", "Full buildout, plus a human check"]
+      ],
+      "narration": "A buildout is not for everything. If you are asking a one-off question, just ask, and steer with follow-ups. The process earns its keep when a prompt will be reused, when other people depend on it, when it runs on many inputs you will never read yourself, or when a mistake is expensive. Match the effort to the stakes. A weekly personal prompt may need three stages. A customer-facing assistant needs all six."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Grow prompts in stages and run them between stages",
+        "Six stages: job, draft, context, structure, guardrails, tests",
+        "Add only what a real run showed was missing",
+        "Match the effort to how often it runs and what errors cost"
+      ],
+      "narration": "To sum up. Dependable prompts are grown, with a test run between each stage. The six stages go from defining the job to testing and refining. Each stage adds only what the previous run showed was missing, and the amount of process should match the stakes. Over the next six lessons you will watch one prompt go through every stage: an assistant that turns raw customer feedback into a weekly report. First, the exercise: pick the prompt you will build."
+    }
+  ],
+  "takeaways": [
+    "A buildout grows a prompt in stages, with a test run between each stage.",
+    "The stages: define the job, minimal draft, context and examples, structure and contract, guardrails, test and refine.",
+    "Add instructions in response to failures you observed, not ones you imagined.",
+    "Scale the process to the stakes: one-off questions need none, production prompts need all six stages."
+  ],
+  "template": {
+    "title": "Buildout kickoff prompt",
+    "body": "I want to build a dependable, reusable prompt for this job: [JOB IN ONE SENTENCE].\n\nAct as my buildout partner. We will work in six stages, one at a time: 1) define the job, 2) minimal first draft, 3) add context and examples, 4) add structure and an output contract, 5) add edge cases and guardrails, 6) test and refine.\n\nStart with stage 1 only. Ask me up to five questions about who will use the prompt, what goes in, what should come out, how I will judge success and what a mistake would cost. Do not write any prompt yet.\n\nWhat I know so far: [NOTES ON USERS, INPUTS AND OUTPUTS]"
+  },
+  "exercise": {
+    "task": "Choose a prompt you actually need more than once: a weekly report, a reply you write often, a document you keep producing. Fill in the starter below to describe its job in one sentence, then decide how much buildout it deserves using the table from the lesson. Keep this choice: you will build this prompt stage by stage through the next six lessons.",
+    "starter": "Job: Every [HOW OFTEN], I turn [INPUT] into [OUTPUT] for [WHO].\nRuns on: [HOW MANY INPUTS]\nUsed by: [ONLY ME, OR OTHERS TOO]\nA mistake would cost: [WHAT]\nBuildout level: [NONE, LIGHT, FULL, OR FULL PLUS HUMAN CHECK]",
+    "checklist": [
+      "Your job sentence names an input, an output and who the output is for",
+      "You picked a prompt you will reuse, not a one-off question",
+      "You wrote down what a mistake would cost in time, money or trust",
+      "You chose a buildout level and can give one reason for it"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A colleague wrote a 40-rule prompt in one evening. The output has an odd habit nobody asked for. Why is this hard to fix?",
+      "options": [
+        "Long prompts are always ignored past the first few rules",
+        "The model needs more emphasis on the rules that matter most",
+        "No simpler version was ever run, so any rule could be the cause",
+        "The prompt should have been split across several chat messages"
+      ],
+      "answer": 2,
+      "why": "Without a baseline and a run after each addition, there is no way to tell which instruction produced the behavior. In a buildout, the last change is the suspect."
+    },
+    {
+      "q": "Which prompt most clearly deserves a full six-stage buildout?",
+      "options": [
+        "A prompt that drafts replies to customer complaints for a support team",
+        "A question about which of two laptops suits your budget this year",
+        "A request to brainstorm names for your friend's new puppy",
+        "A request to shorten one paragraph in an email you are writing"
+      ],
+      "answer": 0,
+      "why": "It is reused, run on many inputs by other people, and a bad reply costs customer trust. The others are one-off requests where asking and following up is enough."
+    },
+    {
+      "q": "You are at stage 2 and your minimal draft produces answers that are too long. What does the buildout approach tell you to do next?",
+      "options": [
+        "Start over with a detailed prompt covering every rule you can think of",
+        "Switch to a different AI model before changing anything in the prompt",
+        "Add ten formatting rules now so that later stages go faster",
+        "Note it as a bug, add one targeted fix, and run the prompt again"
+      ],
+      "answer": 3,
+      "why": "Each stage responds to what the last run showed. You record the failure, make an addition aimed at it, and run again to see what that change did."
+    }
+  ]
+}

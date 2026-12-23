@@ -1,0 +1,177 @@
+{
+  "id": "m01-l10",
+  "title": "The Colleague Mental Model",
+  "summary": "Use one picture, a brilliant new colleague with zero context, and the stranger test to brief an AI so it can do the job.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Colleague Mental Model",
+      "sub": "Brilliant, willing, and brand new to your situation.",
+      "narration": "A new colleague starts on Monday. Sharp, widely read, quick. You pass their desk, say can you sort out the volunteer thing, and keep walking. A good colleague would chase you down the corridor with questions. An AI usually will not. It will take those seven words and produce something, confidently, for a situation it knows nothing about. This lesson gives you one picture that prevents that."
+    },
+    {
+      "type": "bigidea",
+      "text": "Treat the AI as a brilliant new colleague with zero context on your situation.",
+      "sub": "It can do almost anything you can explain. It knows nothing you have not told it.",
+      "narration": "The picture is this. You are working with a brilliant new colleague who joined a minute ago. Brilliant, because the model has learned from an enormous range of writing and can work at an expert level in many fields. New, because it knows nothing of your project, your people or your history beyond what is in the window. The quality of your briefing sets the ceiling on the quality of the work."
+    },
+    {
+      "type": "table",
+      "heading": "This module, as colleague traits",
+      "columns": [
+        "Trait",
+        "Why",
+        "So you"
+      ],
+      "rows": [
+        [
+          "Widely educated",
+          "Learned from a vast range of text",
+          "Ask for expert-level work"
+        ],
+        [
+          "New to your situation",
+          "Sees only what is in the window",
+          "Brief it on who, what and why"
+        ],
+        [
+          "Eager to answer",
+          "Writes plausible text even when unsure",
+          "Invite questions and honest gaps"
+        ],
+        [
+          "Takes you at your word",
+          "Follows instructions closely",
+          "Say what you actually mean"
+        ]
+      ],
+      "narration": "Everything in this module fits the picture. The colleague is widely educated, so you can ask for expert work. It is new, so you brief it. It is eager, and will hand you a plausible answer where a person might have said hold on, I need more. So you invite questions and allow it to admit gaps. And it takes you at your word, which means your wording has to say what you mean."
+    },
+    {
+      "type": "prompt",
+      "heading": "The stranger test",
+      "label": "First draft",
+      "text": "Reply to Marcus and tell him the date doesn't work.",
+      "notes": [
+        "Who is Marcus, and what is the relationship?",
+        "Which date, for what?",
+        "What should happen instead?"
+      ],
+      "narration": "To check a prompt, use the stranger test. Imagine handing it to a smart person who has never met you and knows nothing about your work. Could they do the task from this alone? For the one-line prompt on screen, a stranger would have questions at once, and they are shown beside it. Every question a stranger would need to ask is a place where the model will have to guess."
+    },
+    {
+      "type": "steps",
+      "heading": "Running the test",
+      "steps": [
+        {
+          "title": "Read it as an outsider",
+          "text": "Forget what you know. Read only the words on the page."
+        },
+        {
+          "title": "List their questions",
+          "text": "Who is it for? What happened before? What does good look like?"
+        },
+        {
+          "title": "Answer them in the prompt",
+          "text": "A sentence each is usually enough."
+        },
+        {
+          "title": "Treat a miss as a gap",
+          "text": "If the answer is off, first ask what the briefing left out."
+        }
+      ],
+      "narration": "The test takes under a minute. Read your prompt as an outsider would, using only the words on the page. Write down what that person would ask. Then answer those questions inside the prompt, usually in a sentence each. And when a reply still misses, check the briefing before you blame the model. A missing fact is a very common cause, and it is one you can fix immediately."
+    },
+    {
+      "type": "compare",
+      "heading": "Hallway request versus real brief",
+      "left": {
+        "label": "Hallway request",
+        "text": "Write something to get more volunteers."
+      },
+      "right": {
+        "label": "Colleague brief",
+        "text": "I coordinate volunteers at Riverside Food Bank. We need 15 more people for Saturday sorting shifts, 8 to 11 am, before the December rush.\n\nWrite a post for our neighbourhood Facebook group. Readers are local parents and retirees who know us but have never volunteered. Friendly, no guilt. Say no experience is needed and one-off shifts are fine. Under 120 words."
+      },
+      "verdict": "Nothing clever on the right. Only what a new colleague would need to do the job well.",
+      "narration": "Here is the volunteer request done properly. The left version is what you would toss over your shoulder in a hallway. The right version is what you would say if you sat down with the new colleague for one minute: who you are, what you need and why now, who will read it, and what a good post looks like. No special technique is involved. It is the information any capable person would need."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where the comparison stops",
+      "items": [
+        "It will not remember this tomorrow unless your tool saves memory",
+        "It rarely asks questions unless you invite them",
+        "It cannot go and find missing facts unless it has tools",
+        "It has no stake in the result. You do"
+      ],
+      "narration": "Like any comparison, this one has limits, and they are worth knowing. A human colleague remembers last week. The model starts fresh unless your tool stores memory. A human asks when confused. The model seldom does unless you invite it. A human can walk down the hall to find a missing fact. The model needs a tool, or it needs you. And responsibility for the result stays with you."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Picture a brilliant new colleague with zero context",
+        "Stranger test: could a smart outsider do this from your words alone?",
+        "When an answer misses, check the briefing first"
+      ],
+      "narration": "That is the foundation for the rest of this course. Picture a brilliant new colleague with no context. Run the stranger test before you send. When an answer misses, look for the gap in your briefing. The coming modules give you the parts of a good brief one at a time. For now, go to the exercise and put one of your own prompts through the stranger test."
+    }
+  ],
+  "takeaways": [
+    "Treat the AI as a brilliant new colleague who knows nothing about your situation.",
+    "Stranger test: would a smart person outside your head understand this request? If not, add what is missing.",
+    "Unlike a person, the model usually guesses instead of asking, so invite questions and allow honest gaps.",
+    "When an answer misses, look for what your briefing left out before blaming the model."
+  ],
+  "template": {
+    "title": "The colleague brief",
+    "body": "The situation: [WHO YOU ARE AND WHAT IS GOING ON, IN TWO OR THREE SENTENCES]\n\nWhat I need from you: [THE TASK]\n\nWho it is for: [THE READER OR USER, AND WHAT THEY ALREADY KNOW]\n\nWhat good looks like: [LENGTH, TONE, FORMAT AND MUST-HAVES]\n\nWhat is not obvious from the outside: [HISTORY, CONSTRAINTS, THINGS ALREADY TRIED]\n\nIf anything important is missing, ask me before you start."
+  },
+  "exercise": {
+    "task": "Take a prompt you would normally send in one line, or use the starter. Apply the stranger test: write down the three to five questions a smart outsider would have to ask before they could do the task. Then rewrite the prompt so that it answers each question. Run both versions in any AI chat tool and compare how much correction each answer needs.",
+    "starter": "Write a reply to the customer who complained.",
+    "checklist": [
+      "You wrote down at least three questions an outsider would ask",
+      "Your rewrite answers each of them, in about a sentence each",
+      "It says who the result is for and what good looks like",
+      "Someone who has never met you could act on it without asking anything",
+      "The second answer needed less correction than the first"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You send: \"Update the onboarding doc with the changes from Thursday.\" The AI produces a generic onboarding document. In terms of the colleague model, what went wrong?",
+      "options": [
+        "The model is not capable of editing existing documents",
+        "The request was phrased too politely for the AI to take it seriously",
+        "The AI was never given the doc or told what changed on Thursday",
+        "The prompt did not assign the AI an impressive job title"
+      ],
+      "answer": 2,
+      "why": "A new colleague with no context could not do this either. The document and Thursday's changes exist only in your head until you put them in the prompt."
+    },
+    {
+      "q": "Which prompt best passes the stranger test?",
+      "options": [
+        "Draft a 100-word note telling Year 5 parents that Friday's trip moves to 21 March as the coach was cancelled",
+        "Draft the note about the trip change we discussed, written in the usual way, for the usual group of people",
+        "You are the best school communicator in the country. Draft the perfect note about the trip",
+        "Draft a note about the trip. Make it really good, very clear and highly professional throughout"
+      ],
+      "answer": 0,
+      "why": "It names the readers, the length, what changed, the new date and the reason. The others rely on shared history, a title or adjectives, which tell an outsider nothing."
+    },
+    {
+      "q": "An answer misses the mark. According to the colleague model, what should you check first?",
+      "options": [
+        "Whether a different AI product would have done a better job",
+        "Whether adding 'this is very important' improves it",
+        "Whether five regenerations produce a better version",
+        "Whether your prompt left out something an outsider needs"
+      ],
+      "answer": 3,
+      "why": "The model only knows what is in its window. A gap in the briefing is a very common cause of a miss, and it is the one you can fix directly."
+    }
+  ]
+}

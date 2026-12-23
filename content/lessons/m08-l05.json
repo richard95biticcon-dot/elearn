@@ -1,0 +1,150 @@
+{
+  "id": "m08-l05",
+  "title": "Steps, Bullets or Prose?",
+  "summary": "Choose numbered steps for sequences, bullets for parallel rules and prose for nuance, so the form of your instructions carries the right meaning.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Steps, Bullets or Prose?",
+      "sub": "The shape of an instruction says something. Make sure it says the right thing.",
+      "narration": "Formatting your instructions feels like tidying up. Bullets look neat, so you pick bullets. But the shape of an instruction carries meaning of its own. A numbered list says do these in order. Bullets say these are separate and equal. A paragraph says these ideas depend on each other. Choose the wrong shape and you tell the model something you did not mean, or you delete something you did."
+    },
+    {
+      "type": "table",
+      "heading": "Three forms, three signals",
+      "columns": [
+        "Form",
+        "What it signals",
+        "Use it for"
+      ],
+      "rows": [
+        [
+          "Numbered steps",
+          "Order matters. Do all of them.",
+          "Procedures and sequences"
+        ],
+        [
+          "Bullets",
+          "Separate, equal, in any order",
+          "Parallel rules and requirements"
+        ],
+        [
+          "Prose",
+          "Ideas linked by because, unless, more than",
+          "Nuance, priorities, reasons"
+        ]
+      ],
+      "narration": "Here is the whole lesson in one table. Numbered steps are for sequences, where the second action depends on the first. Bullets are for parallel rules: independent requirements that all apply, in no particular order. Prose is for anything held together by connecting words such as because, unless and more than. Those words carry reasons, exceptions and priorities, and a list has nowhere to put them. Most real prompts need all three forms."
+    },
+    {
+      "type": "prompt",
+      "heading": "One prompt, all three forms",
+      "label": "Prompt",
+      "text": "Clean the registration list in the CSV above.\n\nSteps:\n1. Remove rows where the email is blank.\n2. Convert all dates to YYYY-MM-DD.\n3. Merge rows that are now exact duplicates.\n4. Sort by last name.\n\nRules:\n- Keep the original column order.\n- Never guess a missing value. Leave it empty.\n- Return CSV only, no commentary.\n\nThis list prints the name badges for Saturday, so a misspelled name is worse than a duplicate. If two rows look like the same person spelled differently, keep both and mark them in a new Flag column. A wrong merge means someone arrives to no badge.",
+      "notes": [
+        "A procedure: order matters, so it is numbered",
+        "Standing rules: independent, so they are bullets",
+        "A judgment call with its reason: prose"
+      ],
+      "narration": "Look at the prompt on screen. It cleans a registration list for an event. The procedure is numbered, because order changes the result. Two rows that differ only in how a date is written become duplicates only after the dates are converted. The standing rules are bullets: they apply at every step and none comes first. The last part is a paragraph. It explains what the list is for, which mistake is worse, and what to do in the gray area."
+    },
+    {
+      "type": "compare",
+      "heading": "What bullets do to nuance",
+      "left": {
+        "label": "Flattened into bullets",
+        "text": "- Names must be spelled correctly\n- Remove duplicates\n- Flag similar rows\n- Everyone needs a badge"
+      },
+      "right": {
+        "label": "Kept as prose",
+        "text": "This list prints the name badges for Saturday, so a misspelled name is worse than a duplicate. If two rows look like the same person spelled differently, keep both and mark them in a new Flag column. A wrong merge means someone arrives to no badge."
+      },
+      "verdict": "The bullets kept the topics and lost the priority, the condition and the reason.",
+      "narration": "Now watch what happens when that paragraph is flattened into bullets. The same topics are there, and the list looks more organized. But read it as the model would. Remove duplicates and flag similar rows now sit side by side as equals, so which wins when they collide? The paragraph answered that: spelling beats merging, and here is why. The words that carried the priority, the condition and the reason had no place in a list, so they vanished."
+    },
+    {
+      "type": "bullets",
+      "heading": "Other ways to pick the wrong form",
+      "items": [
+        "Numbering parallel rules suggests an order or ranking you did not intend",
+        "Bulleting a procedure hides that step 3 depends on step 2",
+        "A procedure buried in a paragraph makes its middle steps easy to skip",
+        "Shuffle test: if the items can be reordered, use bullets. If not, numbers."
+      ],
+      "narration": "The mistake runs in other directions too. Number a set of parallel rules and you suggest a sequence or a ranking that is not there. Bullet a procedure and you blur the fact that order matters. Write a six-step procedure as one long paragraph and a step in the middle becomes easy to skip. A quick test helps. If you could shuffle the items without changing the meaning, use bullets. If shuffling would break it, number them."
+    },
+    {
+      "type": "bigidea",
+      "text": "Lists hold items. Sentences hold the relationships between them.",
+      "sub": "When the because, the unless or the more than matters, write a sentence.",
+      "narration": "So here is the idea to keep. A list is a container for items. The relationships between the items live in sentences. Whenever an instruction depends on a reason, an exception or a ranking, give it a sentence or two, even inside an otherwise structured prompt. This suits how current models behave. A rule that arrives with its reason tends to be applied with better judgment than a bare command. And for a two-line request, skip all of this and just write a sentence."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Numbered steps for sequences",
+        "Bullets for parallel, independent rules",
+        "Prose for reasons, exceptions and priorities",
+        "Shuffle test: if the order can change, use bullets"
+      ],
+      "narration": "To recap. Number your steps when order matters. Use bullets for independent rules that all apply. Write prose for anything that carries a reason, an exception or a priority. When unsure, run the shuffle test. In the exercise you get a prompt written as one block of bullets. Your job is to work out which parts are secretly a sequence, and which are nuance that deserves a sentence."
+    }
+  ],
+  "takeaways": [
+    "Form carries meaning: numbers signal sequence, bullets signal equal and independent, prose signals connection.",
+    "Use numbered steps for procedures, bullets for parallel rules, prose for nuance and priorities.",
+    "Turning nuanced prose into bullets drops the reasons, conditions and rankings.",
+    "Shuffle test: if the items can be reordered without changing the meaning, they are bullets."
+  ],
+  "template": {
+    "title": "Steps, rules and judgment",
+    "body": "[TASK IN ONE SENTENCE]\n\nSteps, in this order:\n1. [FIRST STEP]\n2. [SECOND STEP]\n3. [THIRD STEP]\n\nRules that apply throughout:\n- [RULE]\n- [RULE]\n- [RULE]\n\nJudgment: [A SHORT PARAGRAPH SAYING WHAT THE RESULT IS FOR, WHAT MATTERS MOST, WHAT TO DO IN THE GRAY AREAS, AND WHY]"
+  },
+  "exercise": {
+    "task": "The starter prompt is written entirely as bullets. Rebuild it using all three forms. Find the items that form a sequence and number them. Keep the truly independent rules as bullets. Find the bullets that are really one idea about priorities, and rewrite them as two or three sentences with the reason included. Run both versions in any AI chat tool with a short invented complaint and compare.",
+    "starter": "- Reply to the customer complaint below\n- Apologize\n- Offer a refund or a replacement\n- Read the complaint and identify what went wrong\n- Under 120 words\n- No jargon\n- Refunds cost us more than replacements\n- Customer happiness matters most\n- Check if the order is within 30 days\n- Sign off as Sam from support",
+    "checklist": [
+      "The steps that depend on order are numbered and in a workable sequence",
+      "Independent rules such as length and sign-off remain bullets",
+      "The refund versus replacement trade-off is written as prose with a reason",
+      "Your prose says which consideration wins when two of them collide",
+      "You could shuffle your bullets without changing the meaning"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are writing instructions for an AI to process invoices: extract the total, then check it against the purchase order, then flag mismatches. Which form fits best?",
+      "options": [
+        "Bullets, because they look cleaner on the page",
+        "One flowing paragraph, so the instructions read more naturally",
+        "Numbered steps, because each depends on the one before",
+        "A table with one row for each instruction"
+      ],
+      "answer": 2,
+      "why": "The check cannot happen before the extraction. When order matters, numbering makes the sequence explicit."
+    },
+    {
+      "q": "Your prompt says: \"Prefer short answers, unless the user is clearly a beginner, because beginners need the extra explanation.\" A teammate converts it to two bullets: \"Short answers\" and \"Explain for beginners\". What is lost?",
+      "options": [
+        "Nothing, the bullets say the same thing more efficiently",
+        "Only the politeness of the original wording",
+        "The instruction to keep answers short",
+        "The condition and the reason that link the two rules"
+      ],
+      "answer": 3,
+      "why": "The sentence says when the exception applies and why. As bullets, the two rules look independent and can pull against each other."
+    },
+    {
+      "q": "Which set of instructions should be bullets and not numbered steps?",
+      "options": [
+        "Use British spelling. Keep paragraphs short. Avoid acronyms.",
+        "Read the brief. Draft an outline. Write the first section.",
+        "Open the file. Find the header row. Rename the columns.",
+        "Summarize each chapter. Combine the summaries. Trim to one page."
+      ],
+      "answer": 0,
+      "why": "The three style rules are independent and apply all the time, in no order. The other options are sequences where each step builds on the last."
+    }
+  ]
+}

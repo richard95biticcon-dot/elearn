@@ -1,0 +1,145 @@
+{
+  "id": "m19-l10",
+  "title": "Multimodal Workflows",
+  "summary": "Chain modes into a workflow, such as photo to text to plan to spoken update, giving each step its own prompt and a text checkpoint you can read.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Multimodal Workflows",
+      "sub": "Photo to text to plan to voice: one clear prompt per step.",
+      "narration": "Jun's team spends an hour at a whiteboard planning a product launch. By the end it is covered in notes, arrows, three circled dates and somebody's coffee order. Jun photographs it and types: turn this into a project plan and a short audio update for the team. The plan that comes back looks polished. It also contains a deadline that was never on the board, and it has assigned the coffee order to marketing."
+    },
+    {
+      "type": "diagram",
+      "heading": "Text is the checkpoint between modes",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Photo", "sub": "Whiteboard, sketch or scan" },
+        { "label": "Text", "sub": "A transcription you can read and fix" },
+        { "label": "Work product", "sub": "Plan, spec or summary" },
+        { "label": "New mode", "sub": "Spoken script, image prompt, slides" }
+      ],
+      "caption": "Every arrow is its own prompt. Check the text before moving on.",
+      "narration": "A multimodal workflow changes the form of information several times: picture to text, text to a plan, plan to speech. Each conversion can introduce errors, and when all three are fused into one prompt you only see the end result. So chain them. Give each conversion its own prompt and pass the output forward as text. Text is the form you can read, correct and reuse, which makes it the natural checkpoint between modes."
+    },
+    {
+      "type": "steps",
+      "heading": "Whiteboard to plan to update",
+      "steps": [
+        { "title": "Transcribe", "text": "Copy every note as written, grouped by area of the board. Mark unclear words." },
+        { "title": "Check and correct", "text": "Fix misreads, remove the coffee order, add what was said but never written." },
+        { "title": "Build the plan", "text": "From the corrected notes only: tasks, owners, dates and open questions." },
+        { "title": "Change mode", "text": "Turn the plan into a 60-second spoken update, written for the ear." }
+      ],
+      "narration": "Here is Jun's second attempt, in four steps. The first prompt only transcribes. The second step belongs to Jun, not the model. Only someone who was in the room knows that an arrow meant one task depends on another, or that the Thursday date was moved after the photo was taken. The third prompt builds the plan from the corrected notes. The fourth changes mode again, from a table to speech."
+    },
+    {
+      "type": "prompt",
+      "heading": "Step three gets its own clear prompt",
+      "label": "Prompt",
+      "text": "Below are the corrected notes from our launch planning workshop.\n\n<notes>\n[corrected transcription]\n</notes>\n\nTurn them into a project plan as a table: task, owner, due date, depends on.\n\nUse only what is in the notes. If a task has no owner or date, write \"not set\" and list it under Open questions. Do not invent tasks.",
+      "notes": [
+        "Input is checked text, not the photo",
+        "One output, one format",
+        "Gaps are shown, not filled"
+      ],
+      "narration": "The plan prompt takes the corrected text as its input, wrapped in tags. The photo is no longer involved, so the model is not deciphering handwriting and planning in the same breath. It asks for one output in one format. And it says what to do about gaps: write not set, and list them as open questions. A whiteboard is always incomplete, and a plan that shows its gaps is more useful than one that quietly fills them."
+    },
+    {
+      "type": "compare",
+      "heading": "Changing mode means rewriting for it",
+      "left": { "label": "Written for the eye", "text": "Launch plan summary\n- Beta: 14 Mar (owner: Sam)\n- Pricing page: 21 Mar (owner: Aiko)\n- Legal sign-off: owner not set" },
+      "right": { "label": "Written for the ear", "text": "Here is where the launch stands. The beta opens on the fourteenth of March, and Sam is leading it. One week later, Aiko ships the pricing page. One thing is still open: we need legal sign-off, and nobody owns that yet." },
+      "verdict": "Speech needs full sentences, dates in words and one idea at a time.",
+      "narration": "The last conversion is plan to audio. A listener cannot glance back up the page. So this step's prompt asks for a script written for the ear: short full sentences, no bullets or symbols, dates as words, the most important point first, and a length in seconds. Then paste the script into a text to speech tool, or read it out yourself."
+    },
+    {
+      "type": "table",
+      "heading": "Three chains to borrow",
+      "columns": ["Start", "Text checkpoint", "End"],
+      "rows": [
+        ["Whiteboard photo", "Transcribed, corrected notes", "Project plan, then a spoken update"],
+        ["Hand-drawn app sketch", "Written description of each screen element", "Mockup brief or image prompt"],
+        ["Long document", "Summary with key facts verified", "Two-minute narrated script"]
+      ],
+      "narration": "Other chains have the same shape. Take a pencil sketch of an app screen. First have the model describe what it sees, element by element, from top to bottom. You correct it: that box is a search bar, not a banner. The corrected description becomes the brief for a designer, a mockup tool or an image prompt. For a long document, get a summary, check its key facts against the source, and only then turn it into a narrated script."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keeping a chain honest",
+      "items": [
+        "One conversion per prompt, one output per step",
+        "Check where a mistake is cheapest to fix: in the text",
+        "Pass forward the corrected text, not the original file",
+        "Clean input and a simple output? One prompt may be enough"
+      ],
+      "narration": "A word on restraint. Not every task needs a chain. A clean typed page that you want summarized will usually work in a single prompt. Chains earn their keep when the input is messy, such as handwriting or a rough sketch, or when the output goes to other people. Start with the fewest steps that work, and add a checkpoint where you have actually seen errors appear."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Each change of mode is a separate step with its own prompt",
+        "Put a text checkpoint between modes and read it",
+        "Rewrite for the new medium, do not just convert",
+        "Use the fewest steps that give a result you trust"
+      ],
+      "narration": "Keep these. Each change of mode is a step, and each step gets its own clear prompt. Put a text checkpoint between modes and read it, because that is where mistakes are cheapest to catch. Rewrite for the new medium instead of merely converting the format. Use the fewest steps that give you a result you trust. The exercise takes a handwritten page through a three-step chain."
+    }
+  ],
+  "takeaways": [
+    "Every change of mode can add errors. Give each conversion its own prompt.",
+    "Use text as the checkpoint between modes: read it, correct it, then pass it forward.",
+    "Rewrite for the new medium. A spoken script needs full sentences and dates in words.",
+    "Chain when input is messy or stakes are real. A clean, simple task may need one prompt."
+  ],
+  "template": {
+    "title": "Mode chain in three prompts",
+    "body": "PROMPT 1, capture:\nTranscribe this [PHOTO, SKETCH OR SCAN] exactly as written. Group it by [AREA OR SECTION]. Mark unclear parts as \"unclear\". Do not interpret.\n\nPROMPT 2, transform (after you have corrected the transcription):\nUsing only the corrected notes below, create [WORK PRODUCT] as [FORMAT]. Where information is missing, write \"not set\" and list it under Open questions.\n<notes>\n[CORRECTED TEXT]\n</notes>\n\nPROMPT 3, change mode:\nRewrite the result as [SPOKEN SCRIPT, IMAGE PROMPT OR MOCKUP BRIEF] for [AUDIENCE]. Follow the rules of that medium: [FOR EXAMPLE SHORT FULL SENTENCES, DATES IN WORDS, ABOUT 60 SECONDS]."
+  },
+  "exercise": {
+    "task": "Take a photo of something handwritten: meeting notes, a to-do list, a sketch of an idea. Run a three-step chain in any AI chat tool. First, ask only for a transcription. Second, correct it and ask for one work product, such as a plan or a spec, built only from the corrected text. Third, ask for that result rewritten for a different mode: a 45-second spoken update or an image prompt. Note what you had to fix at the text checkpoint.",
+    "checklist": [
+      "Each of your three prompts asked for exactly one conversion",
+      "You read and corrected the transcription before using it",
+      "Your second prompt said what to do when information was missing",
+      "The final output follows the rules of its medium, such as no bullets in a spoken script",
+      "You can name an error the checkpoint caught, or confirm there were none"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You photograph a page of handwritten workshop notes and want a task list plus a spoken recap. Where should the first checkpoint go?",
+      "options": [
+        "After the spoken recap has been recorded and shared",
+        "Right after the transcription, before the task list is built",
+        "Only at the end, comparing the recap with your memory",
+        "Nowhere, as long as the photo is sharp and high resolution"
+      ],
+      "answer": 1,
+      "why": "Reading handwriting is where errors enter. Checking the transcription stops a misread from flowing into the task list and the recap."
+    },
+    {
+      "q": "A model turned your project table into an \"audio script\" that still has bullet points, slashes and dates like 03/14. What was missing from that step's prompt?",
+      "options": [
+        "Rules for the new medium: full sentences, dates in words",
+        "A stronger role, such as world-class radio presenter",
+        "The original whiteboard photo as an extra attachment",
+        "An instruction to think step by step before writing"
+      ],
+      "answer": 0,
+      "why": "Changing mode means rewriting for it. The prompt has to say what speech needs, because a format conversion alone keeps the habits of the page."
+    },
+    {
+      "q": "You have a clean, typed one-page memo and want a three-bullet summary. How many steps should your workflow have?",
+      "options": [
+        "Three: transcribe, check, then summarize",
+        "Four: add an audio step to confirm the summary",
+        "Two: a separate prompt for each half of the memo",
+        "One: a single clear prompt is enough here"
+      ],
+      "answer": 3,
+      "why": "Chains pay off when input is messy or modes change. Clean text in and a short summary out is a simple task, so start with one prompt."
+    }
+  ]
+}

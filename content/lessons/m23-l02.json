@@ -1,0 +1,177 @@
+{
+  "id": "m23-l02",
+  "title": "Give the Code, the Error, the Environment",
+  "summary": "Give an AI the relevant code, the full error text, your environment and what you expected, so its fix fits your actual problem.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Give the Code, the Error, the Environment",
+      "sub": "A fix can only be as good as what the model can see.",
+      "narration": "You paste one line into a chat: my script crashes, how do I fix it. The model answers with confidence. Five possible causes, a rewritten function, maybe a new library to install. None of it helps, because the model has never seen your script. It guessed. When an AI gives you a wrong fix, the usual reason is simple. It was missing something that was sitting right there on your screen."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model can only debug what is in front of it.",
+      "sub": "Whatever is missing gets filled in with the most typical case.",
+      "narration": "A colleague at your desk would look at the file, read the error and check what you have installed. The model cannot look. It sees only what you paste, or what your tool lets it open. Everything else it replaces with the most typical setup it knows, and typical is frequently not yours. So before asking for a fix, put the evidence in the prompt."
+    },
+    {
+      "type": "compare",
+      "heading": "Same bug, two reports",
+      "left": {
+        "label": "No evidence",
+        "text": "My sales script is broken. It says something about a key error. How do I fix it?"
+      },
+      "right": {
+        "label": "Evidence",
+        "text": "merge_sales.py fails on the March export. February's worked.\n\nError: KeyError: 'order_date'\n  File \"merge_sales.py\", line 14, in load\nLine 14: df['order_date'] = pd.to_datetime(df['order_date'])\nMarch file, first line: Order Date,Item,Qty,Total\n\nPython 3.11, pandas 2.1, macOS.\nExpected: one merged file. Got: the crash above."
+      },
+      "verdict": "With the evidence on screen, the cause is in plain sight: the column name changed.",
+      "narration": "A bakery owner runs a small script that merges monthly sales files, and it fails on March. The report on the left gives the model nothing to work with. The one on the right includes the error, the failing line, the first line of the new file and the setup. Look closely and you can nearly solve it yourself: the script asks for a column by one name, and the March file spells it differently."
+    },
+    {
+      "type": "steps",
+      "heading": "Five things to include",
+      "steps": [
+        {
+          "title": "The relevant code",
+          "text": "The part that fails and what it calls. Not the whole project."
+        },
+        {
+          "title": "The full error text",
+          "text": "Copied whole, including the lines that say where it happened."
+        },
+        {
+          "title": "The environment",
+          "text": "Language and library versions, operating system, how you run it."
+        },
+        {
+          "title": "Expected and actual",
+          "text": "What you thought would happen, and what happened instead."
+        },
+        {
+          "title": "What changed",
+          "text": "What last worked, what you changed since, what you already tried."
+        }
+      ],
+      "narration": "A good report has five parts. The code involved. The complete error. Your environment, meaning versions, operating system and how you run the thing. What you expected next to what actually happened, because the model cannot know a result is wrong unless you say what right looks like. And what changed: the last time it worked, and what you have already tried, so you do not get the same suggestions back."
+    },
+    {
+      "type": "prompt",
+      "heading": "Paste the error whole",
+      "label": "Error text",
+      "text": "Traceback (most recent call last):\n  File \"merge_sales.py\", line 31, in <module>\n    main()\n  File \"merge_sales.py\", line 27, in main\n    frames = [load(p) for p in paths]\n  File \"merge_sales.py\", line 14, in load\n    df['order_date'] = pd.to_datetime(df['order_date'])\nKeyError: 'order_date'",
+      "notes": [
+        "Last line: what went wrong",
+        "Lines above: where, and how it got there",
+        "Paste the text, not your summary of it"
+      ],
+      "narration": "People tend to summarize errors: something about a key error. The summary throws away the useful parts, which are the exact message, the file, the line number and the chain of calls that led there. Copy the whole thing and paste it as text. If it runs to hundreds of lines, include the beginning and the end, and say that you trimmed the middle."
+    },
+    {
+      "type": "table",
+      "heading": "Why the environment changes the answer",
+      "columns": [
+        "Detail",
+        "Why it matters"
+      ],
+      "rows": [
+        [
+          "Language and library versions",
+          "Functions are renamed or removed between releases"
+        ],
+        [
+          "Operating system",
+          "File paths, commands and permissions differ"
+        ],
+        [
+          "How you run it",
+          "Terminal, notebook, container and cloud behave differently"
+        ],
+        [
+          "What changed recently",
+          "The last thing you changed is the first suspect"
+        ]
+      ],
+      "narration": "Versions feel like trivia until the model hands you code written for a release you do not have. Libraries rename and remove things over time, and a model's knowledge leans toward whatever was most common when it was trained. Tell it what you are running and it can match. You do not need to know your versions by heart. Ask the model which command prints them, run it, and paste the result."
+    },
+    {
+      "type": "bullets",
+      "heading": "Relevant, not everything",
+      "items": [
+        "Send the failing part and the pieces it touches",
+        "Label each file by name",
+        "Remove passwords, keys and customer data first",
+        "In an agent tool: name the files and the failing command"
+      ],
+      "narration": "More is not automatically better. Paste an entire project and the twenty lines that matter are buried. Send the part that fails and the pieces it touches, each labeled with its file name. Before you paste, take out passwords, keys and real customer records. And if your coding tool can open files itself, name the files and the command that fails, then let it collect the rest."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Wrong fixes usually come from missing context",
+        "Send code, full error, environment, expected versus actual, what changed",
+        "Paste errors as complete text, not a summary",
+        "Keep it relevant: trim, label and remove secrets"
+      ],
+      "narration": "Keep these. A model fixes what it can see, and guesses at the rest. So give it the relevant code, the full error text, your environment, what you expected against what happened, and what changed. Paste errors whole. Keep the report focused and free of secrets. In the exercise you will write a report like this for a real problem and see whether the AI still needs to ask you anything."
+    }
+  ],
+  "takeaways": [
+    "The model debugs only what it can see. Missing context is the usual cause of a wrong fix.",
+    "Include the relevant code, the full error text, your environment, expected versus actual, and what changed.",
+    "Paste errors whole, as text. The message, file, line and call chain are the evidence.",
+    "Send what is relevant, labeled by file, with passwords, keys and private data removed."
+  ],
+  "template": {
+    "title": "The bug report prompt",
+    "body": "I need help fixing a problem in [PROJECT OR SCRIPT, AND WHAT IT DOES IN ONE LINE].\n\nWhat I ran: [COMMAND OR ACTION]\nExpected: [WHAT SHOULD HAVE HAPPENED]\nActual: [WHAT HAPPENED INSTEAD]\n\nFull error text:\n<error>\n[PASTE THE COMPLETE ERROR, UNEDITED]\n</error>\n\nRelevant code:\n<file name=\"[FILE NAME]\">\n[PASTE THE FAILING PART AND WHAT IT CALLS]\n</file>\n\nEnvironment: [LANGUAGE AND LIBRARY VERSIONS, OPERATING SYSTEM, HOW YOU RUN IT]\nWhat changed recently: [WHAT LAST WORKED, WHAT YOU CHANGED SINCE]\nAlready tried: [FIXES YOU ATTEMPTED AND WHAT HAPPENED]\n\nIf you need another file or more output to be sure of the cause, ask for it before proposing a fix."
+  },
+  "exercise": {
+    "task": "Think of a technical problem you hit recently: a script error, a spreadsheet formula that fails, a website that will not build. If you have none, rewrite the starter with realistic details. Write a bug report prompt with all five parts: relevant code, full error text, environment, expected versus actual, and what changed. Send it, and note whether the AI still has to ask you for anything.",
+    "starter": "My website won't load after I updated something. Can you fix it?",
+    "checklist": [
+      "The error is pasted in full as text, not described in your own words",
+      "Only the code involved in the failure is included, labeled by file",
+      "Versions, operating system and how you run it are stated",
+      "Expected and actual behavior are both written down",
+      "No passwords, keys or private data appear in the prompt"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A model suggests a fix that calls a function your installed library does not have. Which missing detail most likely caused this?",
+      "options": [
+        "The complete text of your code file",
+        "What you expected the code to do",
+        "The library version you are running",
+        "A role such as expert developer"
+      ],
+      "answer": 2,
+      "why": "Libraries change between releases. Without your version, the model writes for whichever one it knows best, which may not be the one you have installed."
+    },
+    {
+      "q": "What is the most useful way to share an error message with an AI?",
+      "options": [
+        "Paste the complete text, with file names and line numbers",
+        "Describe it in your own words to keep things short",
+        "Share only the final line, since the rest is noise",
+        "Say that it crashed and wait for questions"
+      ],
+      "answer": 0,
+      "why": "The exact message, file, line and call chain are the evidence. A summary discards the details the model needs to locate the cause."
+    },
+    {
+      "q": "Your project has forty files and one function fails. What should you paste into a chat assistant?",
+      "options": [
+        "All forty files, so that nothing is missing",
+        "Only the error, since the code is implied by it",
+        "A short description of what each file does",
+        "The failing function, what it calls, and the error"
+      ],
+      "answer": 3,
+      "why": "Relevant context beats total context. The failing code and its direct neighbors, plus the error, give the model the evidence without burying it."
+    }
+  ]
+}

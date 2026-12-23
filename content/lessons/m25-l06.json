@@ -1,0 +1,149 @@
+{
+  "id": "m25-l06",
+  "title": "Reducing Hallucinations in Production",
+  "summary": "Stack five defenses against made-up answers in a deployed assistant: grounding, citations, abstaining, a second-pass check and monitoring.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Reducing Hallucinations in Production",
+      "sub": "One layer leaks. Five layers leak far less.",
+      "narration": "A kitchen appliance company puts an AI assistant on its support page. A customer asks whether the warranty on their espresso machine covers the pump. The assistant answers with total confidence: yes, for five years. The real warranty is two years. In a private chat, a made-up fact is an annoyance. In production, it is a promise your company just made to a customer, and the next customer may get the same one."
+    },
+    {
+      "type": "diagram",
+      "heading": "Five layers, each catching what the last missed",
+      "layout": "stack",
+      "nodes": [
+        { "label": "1. Ground in sources", "sub": "Give the model the documents to answer from" },
+        { "label": "2. Require citations", "sub": "Every claim points to a passage" },
+        { "label": "3. Allow abstaining", "sub": "A defined way to say it is not in the sources" },
+        { "label": "4. Verify in a second pass", "sub": "A separate check of claims against sources" },
+        { "label": "5. Monitor", "sub": "Sample and review real answers" }
+      ],
+      "caption": "No single layer is reliable. Together they make wrong answers rare and visible.",
+      "narration": "Production needs defenses stacked, because each one fails in its own way. The stack has five layers. Ground the model in your documents. Require a citation for each claim. Give it a proper way to say the answer is not there. Check the draft in a second pass. Monitor what goes out. Think of slices of cheese with holes in different places. Five slices rarely line up."
+    },
+    {
+      "type": "prompt",
+      "heading": "Layers one to three in the system prompt",
+      "label": "System prompt",
+      "text": "Answer customer questions about Kavora appliances using only the passages inside the sources tags.\n\nAfter every factual statement, add the id of the passage it comes from, like (M-12).\n\nIf the passages do not contain the answer, do not guess. Reply: \"I can't find that in our manuals. I'll connect you with our support team.\" Then offer the contact form.\n\nNever state warranty terms, prices or safety instructions from memory.",
+      "notes": [
+        "Sources only: the model's memory is not a source here",
+        "The fallback is a real next step, not a dead end"
+      ],
+      "narration": "The first three layers live in the system prompt. On screen, the model is told to answer only from the passages it is given, to tag each statement with its passage, and to use a specific fallback when the passages do not contain the answer. If the only acceptable output is an answer, the model will produce one. A respectable way out, with a next step for the customer, removes the pressure to invent."
+    },
+    {
+      "type": "chat",
+      "heading": "Abstaining, done well",
+      "turns": [
+        { "role": "user", "text": "Does the warranty on my Kavora 300 cover the pump?" },
+        { "role": "tool", "text": "Retrieved: (W-3) Warranty period is 2 years from purchase. (W-7) Wear parts such as seals and filters are excluded." },
+        { "role": "ai", "text": "The warranty lasts 2 years from purchase (W-3). Seals and filters are excluded as wear parts (W-7). I can't find a statement about the pump in our warranty documents, so I'll connect you with our support team to confirm." }
+      ],
+      "narration": "Here is the pump question with the layers in place. The retrieved passages give the warranty period and a list of excluded wear parts, but say nothing about pumps. So the assistant states what the documents support, with citations, and is open about the gap. It does not stretch the wear parts passage to cover the pump. A partial answer plus an honest gap is less impressive than a confident yes, and far more valuable."
+    },
+    {
+      "type": "table",
+      "heading": "What each layer catches, and its limit",
+      "columns": ["Layer", "Catches", "Limit or cost"],
+      "rows": [
+        ["Grounding", "Answers from stale or false memory", "Only as good as retrieval"],
+        ["Citations", "Claims with no support", "Can point to the wrong passage"],
+        ["Abstaining", "Guesses when sources are silent", "Too strict and it declines too often"],
+        ["Second pass", "Claims the sources do not back", "Extra time and cost per answer"],
+        ["Monitoring", "Patterns no single check sees", "Needs people and a routine"]
+      ],
+      "narration": "Each layer has a limit. Grounding fails when retrieval fetches the wrong passages. A citation can point to a passage that does not say what is claimed, so check citations, ideally in code: does the passage exist, and does the quote appear in it? Abstaining can be overdone until the assistant declines questions it could answer. A second pass costs time and money. Tune all of this against a test set."
+    },
+    {
+      "type": "prompt",
+      "heading": "Layer four: the second-pass checker",
+      "label": "Checker prompt",
+      "text": "You are checking a draft answer against source passages. You did not write the draft.\n\nFor each factual claim in the draft:\n1. Quote the passage that supports it, or write NOT SUPPORTED.\n2. Also write NOT SUPPORTED if the passage is related but does not actually say it.\n\nOutput the list of claims with verdicts, then one line: PASS if every claim is supported, otherwise FAIL.\n\n<sources>...</sources>\n<draft>...</draft>",
+      "notes": [
+        "A fresh call that sees only the draft and the sources",
+        "On FAIL: retry, send the fallback or route to a person"
+      ],
+      "narration": "Layer four is a second model call with one job: compare the draft to the sources, claim by claim. Run it separately, so no earlier conversation pulls it toward agreement. It must quote the supporting passage or mark the claim as not supported. Your code decides what a fail means: retry, send the fallback or hand over to a person. The checker can be wrong too. It is a filter, not a judge."
+    },
+    {
+      "type": "bullets",
+      "heading": "Layer five: watch what ships",
+      "items": [
+        "Log questions, retrieved passages, answers and checker verdicts",
+        "Review a random sample on a schedule, plus every flagged answer",
+        "Track how often it abstains and how often the checker fails",
+        "Turn each real mistake into a new test case"
+      ],
+      "narration": "The last layer is people looking at real traffic. Log the question, the passages, the answer and the checker's verdict. Review a random sample on a schedule, along with anything customers flag. Watch how often the assistant abstains and how often the checker fails a draft. A sudden change in either means something shifted: your documents, or what users ask. And every real mistake becomes a new test case."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ground, cite and allow abstaining: three layers in the prompt",
+        "Add a separate second pass that checks claims against sources",
+        "Monitor real answers and turn mistakes into tests",
+        "Aim for errors that are rare and caught, not for zero"
+      ],
+      "narration": "To recap. Ground the model in sources, require citations and give it a real way to abstain. Add a separate checking pass for answers that matter. Monitor what ships and turn mistakes into tests. You will not reach zero made-up answers. The aim is that they become rare, and that something catches them. In the exercise you will build a small version of this stack."
+    }
+  ],
+  "takeaways": [
+    "In production, stack defenses: ground in sources, require citations, allow abstaining, verify, monitor.",
+    "Give the model a specific fallback so that declining to answer is an acceptable output.",
+    "Run verification as a separate pass and check that citations really support the claims.",
+    "Aim for errors that are rare and caught, and turn each real mistake into a test case."
+  ],
+  "template": {
+    "title": "Second-pass claim checker",
+    "body": "You are checking a draft answer against source passages. You did not write the draft. Your job is to find unsupported claims, not to improve the wording.\n\n<sources>\n[PASTE THE SOURCE PASSAGES, EACH WITH AN ID]\n</sources>\n\n<draft>\n[PASTE THE DRAFT ANSWER]\n</draft>\n\nFor each factual claim in the draft:\n1. State the claim in one line.\n2. Quote the exact passage that supports it, with its id, or write NOT SUPPORTED.\n3. Also write NOT SUPPORTED if the passage is on the same topic but does not actually say it.\n\nEnd with one line: PASS if every claim is supported, otherwise FAIL, followed by the claims to remove or fix."
+  },
+  "exercise": {
+    "task": "Build a two-prompt version of the stack. Take a document you know well, such as a policy, a manual or a contract. First write a grounded answering prompt: sources only, a citation for every claim, and a specific fallback sentence for when the answer is not in the document. Ask it one question the document answers and one it does not. Then run the checker template on both answers in a fresh chat.",
+    "checklist": [
+      "Your answering prompt restricts the model to the pasted document",
+      "Every factual statement in the answers points to a passage you can find",
+      "The unanswerable question produced your fallback, not a guess",
+      "The checker ran in a fresh chat and gave a verdict for each claim",
+      "You opened the document and confirmed at least two citations yourself"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your grounded support bot cites a passage for every claim, yet a customer reports a wrong answer. The cited passage exists but does not say what the bot claimed. Which layer addresses this most directly?",
+      "options": [
+        "A longer system prompt that repeats the sources-only rule",
+        "A second pass that checks each claim against its cited passage",
+        "A lower temperature setting, so that answers vary less",
+        "A friendlier fallback message for unanswerable questions"
+      ],
+      "answer": 1,
+      "why": "Citations can be attached to passages that do not support the claim. A separate check that compares claim and passage, in code or with a checker prompt, catches exactly that."
+    },
+    {
+      "q": "After you tighten the rules, your assistant answers \"I can't find that\" to many questions the manuals do cover. What should you do?",
+      "options": [
+        "Use a test set to tune the abstain rule and check retrieval",
+        "Remove the abstain option so it always gives an answer",
+        "Tell it in capital letters to stop declining so often",
+        "Accept it, since declining is always the safe outcome"
+      ],
+      "answer": 0,
+      "why": "Over-abstaining is a real cost. The fix is measured tuning: check whether retrieval finds the right passages and adjust the rule against known questions, without removing the safeguard."
+    },
+    {
+      "q": "A stakeholder asks you to guarantee that the new assistant will never state something false. What is the honest answer?",
+      "options": [
+        "Yes, once the model is restricted to our own documents",
+        "Yes, if we add a checker model after every single answer",
+        "No, so there is little point in adding safeguards at all",
+        "No, but layered checks make errors rare and catchable"
+      ],
+      "answer": 3,
+      "why": "Every layer has failure modes, including retrieval and the checker itself. Stacking them reduces errors and makes the remaining ones visible; it does not reach zero."
+    }
+  ]
+}

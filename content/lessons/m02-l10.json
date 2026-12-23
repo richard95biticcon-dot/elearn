@@ -1,0 +1,148 @@
+{
+  "id": "m02-l10",
+  "title": "The 60-Second Prompt Checklist",
+  "summary": "Learn a five-point check to run before sending any prompt that matters: task, context, format, done and material.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The 60-Second Prompt Checklist",
+      "sub": "Five checks before you press send.",
+      "narration": "Pilots run a checklist before every flight. They have not forgotten how to fly. They do it because skipping a step is easiest when you know the routine well. Prompting has lower stakes, but the pattern is the same. You know the moves from this module, and in the rush to get an answer you will skip one. So here are five checks that take about a minute."
+    },
+    {
+      "type": "steps",
+      "heading": "The five checks",
+      "steps": [
+        { "title": "Task clear?", "text": "One verb and one thing to produce." },
+        { "title": "Context given?", "text": "Why you need it and who it is for." },
+        { "title": "Format stated?", "text": "The shape and the amount." },
+        { "title": "Done defined?", "text": "Two or three things a good answer must do." },
+        { "title": "Material attached?", "text": "The email, notes or document the AI needs to see." }
+      ],
+      "narration": "Here are the five. Is the task clear? Is there context? Is the format stated? Is done defined? Is the material attached? The first four are the lessons you have just finished, squeezed into one line each. The fifth is new, and it catches people all the time. The prompt talks about an email, a document or some notes, and the thing itself never made it into the message."
+    },
+    {
+      "type": "bigidea",
+      "text": "If the task mentions it, the prompt should contain it.",
+      "sub": "The email, the notes, the numbers, the draft.",
+      "narration": "Material deserves a moment. A model cannot open your inbox or read the file on your desktop unless your tool has been given access to them. Ask for a reply to an email it has never seen, and it will either ask you for it or, worse, answer an email it imagined. So when the task refers to something, paste it in or attach it. Leave out personal details the task does not need."
+    },
+    {
+      "type": "table",
+      "heading": "Rough prompt: \"Help me reply to my son's teacher\"",
+      "columns": ["Check", "Rough prompt", "Fix"],
+      "rows": [
+        ["Task clear?", "Reply how? Unclear", "Write the reply email for me"],
+        ["Context given?", "None", "Three missed assignments; we just moved house"],
+        ["Format stated?", "None", "Under 120 words, ready to send"],
+        ["Done defined?", "None", "Thanks her, explains briefly, proposes a plan"],
+        ["Material attached?", "Her email is missing", "Paste her email into the prompt"]
+      ],
+      "narration": "Now run the checks on a rough prompt: help me reply to my son's teacher. Task: help how? Ask for the email itself. Context: there is none, so add the missed homework and the house move. Format: add a length, and ask for something ready to send. Done: say what the reply must achieve. Material: her email is nowhere in the prompt. Five checks, five gaps, and each one closes with a short line."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The same prompt after the checks",
+      "parts": [
+        { "kind": "task", "text": "Write a reply to the email below from my son's teacher." },
+        { "kind": "context", "text": "Theo is 9 and has missed three homework assignments this month. We moved house two weeks ago and his routine fell apart. I want to work with her, not make excuses." },
+        { "kind": "input", "label": "Material", "text": "Her email: \"Dear Mr Hale, I wanted to let you know that Theo has not handed in his last three homework assignments. Could we talk about how to help him catch up?\"" },
+        { "kind": "format", "text": "An email under 120 words, ready to send, in plain friendly language." },
+        { "kind": "check", "label": "Done means", "text": "It thanks her for telling me, explains the move in one sentence, offers a plan (two assignments this weekend, one next week) and asks if she can send the homework list on Fridays." }
+      ],
+      "narration": "Here is the repaired prompt with its parts labeled. One sentence of task. A few lines of context, including the parent's aim, which is to cooperate and not to make excuses. The teacher's email, pasted in and clearly marked. A format line. And a done line with four things the reply must do. It is longer than the rough version, and every added line answers a question the model would otherwise have guessed at."
+    },
+    {
+      "type": "bullets",
+      "heading": "A checklist, not a form",
+      "items": [
+        "Use it when the answer matters or the prompt will be reused",
+        "A check can pass with: not needed here",
+        "Skip a part on purpose, never by accident",
+        "Answer still off? The failed check says what to add"
+      ],
+      "narration": "Treat this as a checklist and not as a form. You do not have to fill in all five parts every time. For a quick question, most checks pass with: not needed here. What matters is that you skip things on purpose and not by accident. For a prompt that counts, such as one going to a client or one you will reuse weekly, a minute of checking is cheap next to a round of corrections."
+    },
+    {
+      "type": "diagram",
+      "heading": "Your everyday prompting routine",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Draft", "sub": "Write it the way it comes to mind" },
+        { "label": "Check", "sub": "Five checks, patch the gaps" },
+        { "label": "Send", "sub": "Read the answer as a draft" },
+        { "label": "Steer", "sub": "Keep, change, missing" },
+        { "label": "Fresh chat", "sub": "If tangled, carry a summary over" }
+      ],
+      "caption": "Everything from this module, in the order you will use it.",
+      "narration": "That completes a routine for everyday prompting. Draft the prompt the way it comes to mind. Run the five checks and patch the gaps. Send it. Steer the result with keep, change and missing. And if the thread gets tangled, carry a short summary into a fresh chat. No special wording is involved anywhere. It is the kind of clear briefing you would give a capable colleague, written down."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Five checks: task, context, format, done, material",
+        "If the task mentions it, paste it in",
+        "\"Not needed here\" is a valid pass",
+        "A failed check tells you what to add"
+      ],
+      "narration": "Keep the five checks close: task, context, format, done, material. Run them when the answer matters, and let a check pass as not needed when that is true. When an answer still misses, the failed check tells you what to add. The exercise gives you a rough prompt to repair. Then you are ready for the next module, which takes each building block of a prompt in turn."
+    }
+  ],
+  "takeaways": [
+    "Before sending a prompt that matters, check: task, context, format, done, material.",
+    "If the task refers to an email, notes or a document, put the thing itself in the prompt.",
+    "A check can pass as not needed. Skip parts on purpose, not by accident.",
+    "When an answer misses, the check that failed tells you what to add."
+  ],
+  "template": {
+    "title": "The five-check prompt",
+    "body": "Task: [ONE VERB AND THE THING TO PRODUCE]\n\nContext: [WHY YOU NEED IT, WHO IT IS FOR, THE SITUATION]\n\nMaterial:\n[PASTE THE EMAIL, NOTES, DATA OR DRAFT THE AI NEEDS TO SEE]\n\nFormat: [SHAPE AND AMOUNT]\n\nA good answer will: [TWO OR THREE THINGS YOU CAN CHECK]"
+  },
+  "exercise": {
+    "task": "Run the five checks on the rough prompt in the starter, or on a rough prompt of your own. For each check, write pass, fail or not needed. Fix every fail, inventing realistic details where you need them, then send the finished prompt in any AI chat tool and judge the answer against your done criteria.",
+    "starter": "Can you look over my presentation and give me feedback?",
+    "checklist": [
+      "You marked each of the five checks as pass, fail or not needed",
+      "Your fixed prompt contains the actual material, pasted or attached",
+      "Your task line names one thing to produce",
+      "Each of your done criteria can be checked with a yes or a no",
+      "Running the checks took you about a minute"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You type only this and press send: \"Summarize the main complaints in these customer reviews as five bullets for our product team.\" Which check did you fail?",
+      "options": [
+        "Task clear: there is no verb",
+        "Format stated: no shape is given",
+        "Material attached: no reviews",
+        "Context given: no reader is named"
+      ],
+      "answer": 2,
+      "why": "The prompt has a task, a format and an audience, but the reviews themselves were never pasted in. The model has nothing to summarize."
+    },
+    {
+      "q": "For which of these prompts is running the full checklist least worthwhile?",
+      "options": [
+        "A weekly report prompt your whole team will reuse",
+        "A quick question about how to spell a word",
+        "An apology email to an important client",
+        "A job advert that you will post publicly"
+      ],
+      "answer": 1,
+      "why": "A spelling question is quick and low-stakes, so every check passes as not needed. The other three matter or get reused, which is when the minute pays off."
+    },
+    {
+      "q": "A prompt passes the task, context, format and material checks. The answer arrives and you cannot decide whether it is good enough. Which check would have helped most?",
+      "options": [
+        "Done defined",
+        "Task clear",
+        "Format stated",
+        "Material attached"
+      ],
+      "answer": 0,
+      "why": "Not being able to judge the answer means you never said what a good one must do. Two or three checkable criteria would have given you something to grade against."
+    }
+  ]
+}

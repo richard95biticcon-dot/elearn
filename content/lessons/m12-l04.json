@@ -1,0 +1,134 @@
+{
+  "id": "m12-l04",
+  "title": "Change One Thing at a Time",
+  "summary": "Isolate what actually improved an output by changing one variable per test, so every fix teaches you something you can reuse.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Change One Thing at a Time",
+      "sub": "If five things change and it gets better, you still do not know why.",
+      "narration": "Dele manages forty rental flats. He has a prompt that turns rambling tenant messages into tidy work orders for his contractors. The work orders run long and sometimes miss how urgent the problem is. So he rewrites the prompt: a new role, a length limit, an example, a new layout and a rule about urgency. It improves. A week later it fails on a different message, and he has no idea which of his five changes to look at."
+    },
+    {
+      "type": "bigidea",
+      "text": "Change five things and see an improvement, and you have learned nothing you can reuse.",
+      "sub": "One change per test turns a lucky fix into knowledge.",
+      "narration": "That is the cost of changing everything at once. Maybe one edit did all the work. Maybe one edit made things worse and another covered for it. You cannot tell, so the dead weight stays in the prompt, and you carry no lesson into the next prompt you write. One change at a time is slower per lap. Over a month it is faster, because every lap leaves you knowing something."
+    },
+    {
+      "type": "steps",
+      "heading": "A clean test in four moves",
+      "steps": [
+        { "title": "Freeze a baseline", "text": "Save the current prompt and its outputs on two or three test inputs." },
+        { "title": "Make one change", "text": "Edit a single thing, and write down what you expect it to do." },
+        { "title": "Rerun the same inputs", "text": "Same inputs, same model, fresh chat." },
+        { "title": "Keep or revert", "text": "Symptom gone and nothing else broken? Keep it. Otherwise undo it." }
+      ],
+      "narration": "Freeze a baseline: save the current prompt and what it produces on two or three test inputs. Make one change, and note what you expect it to do. Rerun the same inputs, with the same model, in a fresh chat. Then decide. Keep the change if the symptom is gone and nothing else broke. Revert it if not. Reverting matters, because a change that did not help is just clutter."
+    },
+    {
+      "type": "compare",
+      "heading": "One change, visible",
+      "left": { "label": "Baseline", "text": "Turn the tenant message below into a work order for a contractor. Maximum 60 words.\n\n<message>\n[tenant message]\n</message>" },
+      "right": { "label": "Test: one line added", "text": "Turn the tenant message below into a work order for a contractor. Maximum 60 words.\n\nFirst line: urgency as Emergency, This week or Routine, with a short reason.\n\n<message>\n[tenant message]\n</message>" },
+      "verdict": "If urgency improves, you know exactly which line did it.",
+      "narration": "On screen is one of Dele's tests, done properly this time. The two prompts are identical except for a single added line about urgency. That is what makes the result readable. He runs both on the same three tenant messages. If the right-hand version calls the burst pipe an emergency and the squeaky door routine, and the left one does not, he has his answer. He also has a line worth reusing in any prompt that needs triage."
+    },
+    {
+      "type": "table",
+      "heading": "Dele's test log",
+      "columns": ["Change", "Expected", "Result"],
+      "rows": [
+        ["Add: maximum 60 words", "Shorter work orders", "Shorter. Keep."],
+        ["Add role: senior facilities manager", "Better urgency calls", "No visible difference. Revert."],
+        ["Add: first line states urgency", "Urgency never missed", "Right on all three. Keep."],
+        ["Add one example work order", "Consistent layout", "Layout fixed, but every job goes to a plumber. Adjust."]
+      ],
+      "narration": "Here is his full log. The length limit works, so it stays. The grand role makes no visible difference, so it goes. The urgency line fixes the real problem. And the example fixes the layout but brings a new fault: every job now gets assigned to a plumber, exactly like the example. Inside a five-change rewrite, he would never have spotted where that came from."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keeping the test fair",
+      "items": [
+        "Same inputs every time, including one hard case",
+        "Run each version more than once: outputs vary",
+        "Fresh chat per test, so old turns do not leak in",
+        "A new model or new settings is a change too"
+      ],
+      "narration": "Use the same inputs each time, and include at least one hard case. Run each version more than once, because the same prompt can give different outputs and a single good run proves little. Start a fresh chat for every test so earlier turns do not leak in. And remember that switching models or settings counts as a change. Do not combine it with a prompt edit."
+    },
+    {
+      "type": "bullets",
+      "heading": "When to relax the rule",
+      "items": [
+        "An obviously incomplete first draft can be rewritten whole",
+        "Edits that only make sense together count as one change",
+        "A throwaway task: just fix it and move on",
+        "Tuning a prompt you reuse: one at a time"
+      ],
+      "narration": "You do not need this discipline everywhere. If a first draft is obviously incomplete, rewrite it whole, since there is nothing worth isolating yet. Edits that only make sense together, such as an example and the line that introduces it, can count as one change. And for a throwaway task, just fix it. The rule earns its keep when you are tuning a prompt that mostly works and that you will reuse."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "One change per test, on the same inputs",
+        "Write down what you expect before you run",
+        "Keep what works, revert what does not",
+        "Save strict testing for prompts you reuse"
+      ],
+      "narration": "So. One change per test, on the same inputs. Write down what you expect before you run it, so you cannot fool yourself afterward. Keep what works and revert what does not. Save the strict version for prompts you reuse. In the exercise you will take a prompt, make three changes one at a time, and find out which of them deserves its place."
+    }
+  ],
+  "takeaways": [
+    "If you change several things at once, you cannot tell which change helped and which hurt.",
+    "A clean test: freeze a baseline, make one change, rerun the same inputs, keep or revert.",
+    "Run each version more than once. Outputs vary, so a single good run proves little.",
+    "Revert changes that show no effect. Unproven lines are clutter that can cause later failures."
+  ],
+  "exercise": {
+    "task": "Take a prompt you reuse, or the starter with any short article pasted in. Run it twice and save the outputs as your baseline. Then make three changes, one per round: a length limit, a named audience and a required first line. Before each run, write down what you expect to happen. After each run, mark the change keep or revert.",
+    "starter": "Summarize the article below for my team.\n\n[paste any article]",
+    "checklist": [
+      "Each round changed exactly one thing in the prompt",
+      "You wrote your expectation before running, not after",
+      "Every version was run on the same article in a fresh chat",
+      "You reverted at least one change, or can say what each of the three achieved"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "In one edit you add a role, an example and a word limit to a prompt. The outputs get better. What do you actually know?",
+      "options": [
+        "The combination helped, but not which part did the work",
+        "All three changes improved the output",
+        "The example was responsible, since examples are strongest",
+        "The prompt is now finished and should be left alone"
+      ],
+      "answer": 0,
+      "why": "Any one of the three could be responsible, and one might even be hurting. Only testing them separately shows which lines deserve to stay."
+    },
+    {
+      "q": "You test a new instruction once and the output is great. What is the soundest next step?",
+      "options": [
+        "Keep the change and move straight on to the next one",
+        "Add two more instructions while things are going well",
+        "Run it a few more times, including on a harder input",
+        "Ask the model whether the instruction was what helped"
+      ],
+      "answer": 2,
+      "why": "The same prompt can produce different outputs from run to run. A single good result may be luck, so repeat it and include a hard case before deciding."
+    },
+    {
+      "q": "A change you tested properly makes no visible difference to the outputs. What should you do with it?",
+      "options": [
+        "Keep it, since it does no harm and might help later",
+        "Revert it, so only proven lines stay in the prompt",
+        "Rewrite it in stronger language and keep it",
+        "Move it to the top of the prompt and keep it"
+      ],
+      "answer": 1,
+      "why": "A line with no demonstrated effect still adds length and can interact with later edits. Removing it keeps the prompt easy to reason about."
+    }
+  ]
+}

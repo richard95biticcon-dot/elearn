@@ -1,0 +1,137 @@
+{
+  "id": "m01-l04",
+  "title": "What the Model Knows and Doesn't",
+  "summary": "Tell apart what a model learned in training from what only you know, and supply the private and recent facts it is missing.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "What the Model Knows and Doesn't",
+      "sub": "A vast general education. Zero knowledge of you.",
+      "narration": "An AI model can explain contract law, compare two philosophers and write a decent limerick about either. Then you ask it how many days of leave you have left, and it has nothing. Or worse, it gives you a number anyway. Both the brilliance and the blank come from the same place: what was in the text it learned from, and what was not."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where its knowledge comes from",
+      "items": [
+        "A very large snapshot of text, gathered before training",
+        "The snapshot ends at a cutoff date",
+        "After the cutoff: nothing, unless you or a tool supply it",
+        "Popular topics are well covered. Niche ones are thin"
+      ],
+      "narration": "A model learns from a huge snapshot of text collected before it was trained. That snapshot has an end date, called the knowledge cutoff. Anything later is missing: new laws, new products, last month's news. Models are often released months after their cutoff and then used for a long time, so the gap is wider than you might think. Coverage is also uneven. Widely discussed topics are well learned. Obscure ones are patchy."
+    },
+    {
+      "type": "table",
+      "heading": "Does the model know it?",
+      "columns": ["Kind of knowledge", "Known?", "What to do"],
+      "rows": [
+        ["General, widely published", "Usually", "Just ask"],
+        ["Recent events and changes", "No", "Paste it in, or use search"],
+        ["Your company, clients and files", "No", "Paste or attach the source"],
+        ["You: goals, history, taste", "No", "Tell it"]
+      ],
+      "narration": "Sort any request into one of these rows. General knowledge that is widely published, the model usually has. Recent events, it does not. Then come the two rows people forget. Your organisation's internal policies, prices and documents were almost certainly never in the training data. Neither were you: your role, your history with a person, your preferences. For those rows there is one fix. You supply the information."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model has read a great deal about the world and nothing about you.",
+      "sub": "Private context is yours to supply.",
+      "narration": "Keep this sentence in your head. When a request depends on private facts, the model faces a choice it does not announce. It can stay generic, or it can fill the gap with something plausible. Neither is what you wanted. A generic answer wastes your time, and an invented detail about your own company is easy to miss because it sounds so reasonable."
+    },
+    {
+      "type": "compare",
+      "heading": "A team lead asks for help",
+      "left": { "label": "No private context", "text": "One of my engineers, Priya, wants to work from Portugal for three months. Write my reply." },
+      "right": { "label": "Context supplied", "text": "I lead a 6-person team at a 40-person UK software company. Priya, a senior engineer, asked to work from Portugal for three months from March.\n\nOur policy: up to 30 days abroad per year. Longer needs director approval.\n\nDraft a warm reply: I support her, 30 days are approved now, and I will raise the rest with our director by Friday." },
+      "verdict": "The left gets a reply built on a guessed policy. The right gets one built on yours.",
+      "narration": "Here is a team lead answering a request from an engineer named Priya. With the prompt on the left, the model knows nothing about the company's rules, so it writes a pleasant reply around a policy it either made up or avoided. The prompt on the right adds three things only the team lead knows: the setting, the actual policy and the decision already taken. Now the model can write the real reply."
+    },
+    {
+      "type": "chat",
+      "heading": "Past the cutoff: you bring the update",
+      "turns": [
+        { "role": "user", "text": "What are this year's tax-free allowances for the self-employed?" },
+        { "role": "ai", "text": "My training data ends at a cutoff date, so my figures may be from an earlier year. If you paste the current official table, I will work from that." },
+        { "role": "user", "text": "Here is the table from the tax authority's site: (pasted). I earned 38,000 and had 6,200 in expenses." },
+        { "role": "ai", "text": "Using the table you pasted, here is the calculation, one line at a time..." }
+      ],
+      "narration": "The same habit covers the cutoff. Here someone asks about this year's tax allowances. This model flags that its figures may be old, which is the careful response. Not every model does that every time. Some will state an earlier year's numbers as if they were current. So for anything that changes, assume the model's version may be stale, and paste the current facts yourself or use a tool that can search."
+    },
+    {
+      "type": "steps",
+      "heading": "The private context habit",
+      "steps": [
+        { "title": "Spot the gap", "text": "Does the task depend on you, your organisation or something recent?" },
+        { "title": "Paste the source", "text": "The real policy, email or figures beat your summary of them." },
+        { "title": "Name the people", "text": "Who is involved, their roles and how you relate to them." },
+        { "title": "Say what is settled", "text": "Decisions already made, so the model does not reopen them." }
+      ],
+      "narration": "Before you send a request, ask one question: what do I know here that the model cannot? If the task depends on you, your organisation or something recent, add it. Paste the real source where you can. Say who is involved and what has already been decided. One caution: share only what you are allowed to share, and leave out personal or confidential details the task does not need."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Models learn from a snapshot of text that ends at a cutoff date",
+        "They know nothing about you, your company or your files",
+        "Ask: what do I know that the model cannot? Then supply it"
+      ],
+      "narration": "To sum up. A model's knowledge comes from a snapshot of text with an end date, so recent events are missing. It has never seen your company, your files or your history unless you provide them. And the fix is a habit: ask what you know that the model cannot, and put it in the prompt. The exercise has you try a real task both ways and catch what the model invents."
+    }
+  ],
+  "takeaways": [
+    "A model's knowledge is a snapshot of text that ends at a cutoff date. Anything newer is missing unless supplied.",
+    "It knows nothing about you, your organisation or your files unless you tell it.",
+    "Faced with a gap, a model stays generic or invents something plausible. Both are avoidable.",
+    "Before sending, ask: what do I know that the model cannot? Paste that in."
+  ],
+  "template": {
+    "title": "Private context block",
+    "body": "Source material:\n[PASTE THE POLICY, EMAIL, NOTES OR FIGURES]\n\nWhat you cannot know unless I tell you:\n- Who I am: [YOUR ROLE AND ORGANISATION, IN ONE LINE]\n- Who is involved: [PEOPLE, ROLES AND RELATIONSHIPS]\n- What has already happened or been decided: [HISTORY AND DECISIONS]\n- What is new or recently changed: [RECENT FACTS]\n\nTask: [WHAT I WANT YOU TO DO]\n\nFor anything specific to my situation, use only the details above. If something you need is missing, ask me rather than guessing."
+  },
+  "exercise": {
+    "task": "Choose a real task that depends on facts only you have: a reply to a specific person, a decision under your organisation's rules, or a plan with your own constraints. First ask the AI with no background and note what it keeps generic or invents. Then rewrite the prompt with a private context block: who you are, who is involved, what is decided, plus pasted source text. Compare the two answers.",
+    "checklist": [
+      "You can point to at least one generic or invented detail in the first answer",
+      "Your rewrite contains pasted source text or exact facts, not a vague description",
+      "It names the people involved and their roles",
+      "You left out confidential details the task did not need",
+      "The second answer uses your details correctly"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need a summary of a law that was passed last month, and your assistant has no search tool. What is the most reliable approach?",
+      "options": [
+        "Paste the text of the law and ask for a summary of it",
+        "Ask it to recall the law as accurately as it can",
+        "Tell it today's date so that it can update itself",
+        "Ask three times and keep only the points that repeat each time"
+      ],
+      "answer": 0,
+      "why": "A law passed after the model's cutoff is not in its training data. Putting the text in the prompt gives it something real to summarize."
+    },
+    {
+      "q": "Your prompt says: \"Write a welcome message for our new hire that reflects our company culture.\" The result is bland and could be from any company. Why?",
+      "options": [
+        "Welcome messages are a kind of task that models handle poorly",
+        "The model's training cutoff is too far in the past",
+        "The model has no information about your company's culture",
+        "The prompt needed stronger words such as 'outstanding'"
+      ],
+      "answer": 2,
+      "why": "Your company's culture is private knowledge the model has never seen. Describe it or paste examples, and the message can reflect it."
+    },
+    {
+      "q": "Which of these is a model most likely to know reliably without being told?",
+      "options": [
+        "The pricing tiers your startup launched last week",
+        "How photosynthesis works, at textbook level",
+        "Which of your clients prefers a phone call",
+        "The agenda for your team meeting tomorrow"
+      ],
+      "answer": 1,
+      "why": "Photosynthesis is stable, widely published knowledge that is well covered in training data. The other three are private or recent, so the model cannot know them."
+    }
+  ]
+}

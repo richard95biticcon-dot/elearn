@@ -1,0 +1,143 @@
+{
+  "id": "m19-l04",
+  "title": "Lighting, Lens and Medium",
+  "summary": "Use the vocabulary of lighting, lens and medium to steer the look of an image, and know what each term changes in the result.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Lighting, Lens and Medium",
+      "sub": "Three short phrases that set the look of the whole image.",
+      "narration": "Ines sells handmade mugs online. Her image prompt is solid: a speckled stoneware mug on an oak table beside a linen napkin. Subject, setting and composition are all there. Yet every result looks different in a way she cannot name. One is harsh, one is flat, one looks like a cartoon. What she is missing is the vocabulary photographers and illustrators use for exactly those differences: light, lens and medium."
+    },
+    {
+      "type": "bigidea",
+      "text": "A term like golden hour is shorthand for a whole family of pictures.",
+      "sub": "The model learned the look from images described that way.",
+      "narration": "Image models learn from huge numbers of pictures paired with text describing them. Photographers and artists describe their work in a shared vocabulary, so the model has absorbed what those words tend to look like. Say golden hour and you get warm color, a low sun and long shadows without listing them. One caution: the model is not simulating a camera. It is matching a look, so treat these words as strong hints."
+    },
+    {
+      "type": "table",
+      "heading": "Lighting: the same mug in different light",
+      "columns": ["Say this", "What changes"],
+      "rows": [
+        ["Golden hour", "Warm orange light from a low sun, long soft shadows"],
+        ["Soft diffuse light", "Even brightness, gentle shadows, a calm clean feel"],
+        ["Hard side light", "One side bright, the other in deep shadow, strong texture"],
+        ["Backlit", "A glowing rim around the subject, the front in shade"],
+        ["Overcast daylight", "Cool, neutral colors and almost no shadows"]
+      ],
+      "narration": "Start with light, because it sets the mood. Picture the mug. In golden hour light the glaze glows warm and a long shadow stretches across the oak. In soft diffuse light, as from a large window with a thin curtain, shadows nearly vanish and the glaze color reads accurately, which is what a shop listing needs. Hard side light rakes across the speckles and brings out texture, at the price of a dark side."
+    },
+    {
+      "type": "bullets",
+      "heading": "Lens: how much we see, and what is sharp",
+      "items": [
+        "Wide angle: more of the scene, with a stronger sense of depth",
+        "Macro: an extreme close-up of a tiny area and its texture",
+        "Telephoto look: subject isolated, background pulled close and soft",
+        "Shallow depth of field: sharp subject, blurred background",
+        "Deep focus: everything sharp from front to back"
+      ],
+      "narration": "Lens words control how much we see and what is in focus. Wide angle takes in the whole table and the kitchen behind it. Macro moves in on a patch of glaze the size of a thumbnail. Shallow depth of field keeps the mug crisp and melts the background into blur, pulling the eye to the product. Exact lens numbers can nudge the look, but a plain description says more clearly what you want."
+    },
+    {
+      "type": "table",
+      "heading": "Medium: what the image is made of",
+      "columns": ["Say this", "What changes"],
+      "rows": [
+        ["Watercolor", "Soft edges, colors that bleed, visible paper texture"],
+        ["Flat vector", "Clean shapes and solid colors, no shading or texture"],
+        ["Film photo with grain", "A fine speckled texture, slightly muted, candid feel"],
+        ["Oil painting", "Thick visible brushstrokes and rich color"],
+        ["Pencil sketch", "Grey line work, hatched shadows, unfinished edges"]
+      ],
+      "narration": "Medium is the material the image appears to be made from, and it changes everything at once. The same mug in watercolor has soft edges and colors that run into each other. In flat vector it becomes a few clean shapes in solid colors, good for an icon. As a film photograph with grain it gains a fine speckled texture and a candid, less polished feel. Choose the medium by where the image will be used."
+    },
+    {
+      "type": "compare",
+      "heading": "Before and after the three phrases",
+      "left": { "label": "Look left to chance", "text": "A speckled stoneware mug on an oak table beside a linen napkin, seen from slightly above." },
+      "right": { "label": "Light, lens, medium added", "text": "A speckled stoneware mug on an oak table beside a linen napkin, seen from slightly above. Soft diffuse window light from the left. Shallow depth of field, background gently blurred. Product photograph with subtle film grain." },
+      "verdict": "One phrase each for light, lens and medium is usually enough.",
+      "narration": "Here is the prompt before and after. The description of the mug has not changed. Three short phrases were added, one per category. The left version leaves the look to chance, which is why her results kept changing character. The right version pins down the light, the focus and the kind of image. It will still vary from run to run, but within a much narrower range."
+    },
+    {
+      "type": "bullets",
+      "heading": "Using the vocabulary well",
+      "items": [
+        "One term per category: golden hour and overcast cancel each other",
+        "Keep terms in one family: grain and lens words suit photo looks",
+        "Match the medium to the use: vector for icons, photo for products",
+        "Test a term in your tool before you rely on it"
+      ],
+      "narration": "Some guidance on dosage. One term per category is plenty. Conflicting terms, such as golden hour with overcast, or flat vector with film grain, hand the model a contradiction to average out, and the result is muddy. Tools also differ in how strongly they respond to each term, so test a word on a simple subject before you build a set of images around it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Light sets the mood: name one kind and its direction",
+        "Lens sets how much we see and what is sharp",
+        "Medium sets what the image is made of",
+        "One term per category, and no contradictions"
+      ],
+      "narration": "Three categories to keep. Light sets the mood, so name one kind of light and where it comes from. Lens sets how much we see and what is sharp. Medium sets what the image is made of. Use one term from each and make sure they agree. The exercise has you add them one at a time to a fixed prompt, so you can see what each word changes."
+    }
+  ],
+  "takeaways": [
+    "Lighting, lens and medium terms are shortcuts to looks the model learned from described images.",
+    "Light sets mood, lens sets framing and focus, medium sets what the image is made of.",
+    "Use one term per category and avoid terms that contradict each other.",
+    "The model matches a look and does not simulate a camera. Test terms in your own tool."
+  ],
+  "template": {
+    "title": "Light, lens and medium add-on",
+    "body": "[YOUR SUBJECT, SETTING AND COMPOSITION]\n\nLighting: [ONE KIND OF LIGHT, FOR EXAMPLE SOFT DIFFUSE WINDOW LIGHT OR GOLDEN HOUR], coming from [DIRECTION].\nLens: [HOW MUCH WE SEE AND WHAT IS SHARP, FOR EXAMPLE MACRO CLOSE-UP, OR WIDE ANGLE WITH DEEP FOCUS].\nMedium: [WHAT THE IMAGE IS MADE OF, FOR EXAMPLE WATERCOLOR ON TEXTURED PAPER, FLAT VECTOR, OR FILM PHOTOGRAPH WITH GRAIN]."
+  },
+  "exercise": {
+    "task": "Write one base prompt with a clear subject, setting and composition, or use the starter. Generate it, then generate three more versions that each add a single line: first a lighting term, then a lens term, then a medium. Keep everything else identical. For each version, write one sentence on what changed compared with the base. Then combine your favorites into one final prompt.",
+    "starter": "A red bicycle leaning against a white wall on a quiet street, seen from across the road, wide horizontal frame.",
+    "checklist": [
+      "Your base prompt stayed word for word the same across versions",
+      "Each version added exactly one term",
+      "You can say in one sentence what each term changed",
+      "Your final prompt has one term each for light, lens and medium",
+      "The terms in the final prompt do not contradict each other"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You want a product photo where the glaze colors look accurate and there are no harsh shadows. Which lighting phrase fits best?",
+      "options": [
+        "Soft diffuse light from a large window",
+        "Hard side light from a single lamp",
+        "Backlit by a low evening sun",
+        "A dramatic spotlight from directly above"
+      ],
+      "answer": 0,
+      "why": "Soft diffuse light is even and gentle, so colors read accurately and shadows stay faint. The other options add contrast, shade or a color cast."
+    },
+    {
+      "q": "Your image of a ring shows the whole hand, the table and the room. You wanted the engraving inside the band to fill the frame. Which term should you add?",
+      "options": [
+        "Wide angle",
+        "Deep focus",
+        "Macro close-up",
+        "Golden hour"
+      ],
+      "answer": 2,
+      "why": "Macro means an extreme close-up of a very small area, which is what fills the frame with fine detail such as an engraving."
+    },
+    {
+      "q": "A prompt for an app icon asks for \"flat vector, film grain, shallow depth of field, oil painting texture\". What is the problem?",
+      "options": [
+        "It uses too few style terms to guide the model",
+        "The terms come from different media and conflict",
+        "Style terms only work when placed before the subject",
+        "Image models ignore any term taken from photography"
+      ],
+      "answer": 1,
+      "why": "Flat vector, film photography and oil painting are different media with incompatible looks. The model has to average them, which gives a muddy result."
+    }
+  ]
+}

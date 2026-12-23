@@ -1,0 +1,186 @@
+{
+  "id": "m09-l05",
+  "title": "Formatting Examples Consistently",
+  "summary": "Package examples with the same labels, order and delimiters, and mark a clear break before the real input, so the model knows what is what.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Formatting Examples Consistently",
+      "sub": "Same labels, same order, same dividers, then a clear break.",
+      "narration": "You are helping a friend tidy up a resume. You paste a few before and after bullets into an AI chat, add the new bullet at the bottom and send. The model replies with friendly commentary on every bullet and rewrites none of them. Nothing was wrong with the examples themselves. The trouble was the packaging: the model could not tell where the examples ended and the job began."
+    },
+    {
+      "type": "compare",
+      "heading": "Same examples, two packagings",
+      "left": {
+        "label": "Three layouts",
+        "text": "Before: In charge of Instagram, went from 2k to 9k followers\nAfter: Grew Instagram from 2k to 9k followers\n\n\"Managed 6 engineers, we did two product launches\" becomes \"Led 6 engineers through two product launches\"\n\nCut invoice errors by a third by adding a review step (was: worked on invoicing, added a review step, errors fell by a third)"
+      },
+      "right": {
+        "label": "One layout",
+        "text": "Original: In charge of Instagram, went from 2k to 9k followers\nRewritten: Grew Instagram from 2k to 9k followers\n---\nOriginal: Managed 6 engineers, we did two product launches\nRewritten: Led 6 engineers through two product launches\n---\nOriginal: Worked on invoicing, added a review step, errors fell by a third\nRewritten: Cut invoice errors by a third by adding a review step"
+      },
+      "verdict": "Identical content. Only the right side tells the model what each line is.",
+      "narration": "Look at the left side first. Three examples, three layouts: labeled lines, then two quoted versions joined by the word becomes, then the result first with the original in parentheses. A person can decode that. A model has to work out which part is the input each time. On the right, the same three examples in one repeated shape: two labels, always in the same order, with the same divider between them."
+    },
+    {
+      "type": "bigidea",
+      "text": "Formatting is part of the pattern. If it wobbles, the model has to guess what the pattern is.",
+      "sub": "Consistency is the point. The particular labels or tags are not.",
+      "narration": "Remember that the model imitates everything about your examples, and that includes their layout. When each example is laid out differently, it has to work out which line is the input, which is the output, and whether the last item is another example or the task. Sometimes it guesses right. Consistent formatting removes the guess. Which labels or tags you pick matters much less than using the same ones every time."
+    },
+    {
+      "type": "steps",
+      "heading": "Four rules of packaging",
+      "steps": [
+        {
+          "title": "Same labels",
+          "text": "Pick one pair of names, such as Original and Rewritten, and never change them."
+        },
+        {
+          "title": "Same order",
+          "text": "Input first, output second, in every single example."
+        },
+        {
+          "title": "Same delimiters",
+          "text": "Separate every example the same way: a tag, a blank line or a row of dashes."
+        },
+        {
+          "title": "A clear break",
+          "text": "Say in words that the examples are over and the real input follows."
+        }
+      ],
+      "narration": "Four rules cover it. Use the same labels in every example, so the model knows that each original is the same kind of thing. Keep the same order, input before output, every time. Separate the examples with the same delimiter, whether that is a tag, a blank line or a row of dashes. Then, before the real input, add a clear break: a sentence saying the examples are done and the next item is the one to work on."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The full prompt, with the break",
+      "parts": [
+        {
+          "kind": "task",
+          "text": "Rewrite the resume bullet so it opens with a strong verb. Keep every fact and add none."
+        },
+        {
+          "kind": "examples",
+          "label": "Example 1",
+          "text": "Original: In charge of Instagram, went from 2k to 9k followers\nRewritten: Grew Instagram from 2k to 9k followers\n---"
+        },
+        {
+          "kind": "examples",
+          "label": "Example 2",
+          "text": "Original: Managed 6 engineers, we did two product launches\nRewritten: Led 6 engineers through two product launches\n---"
+        },
+        {
+          "kind": "constraints",
+          "label": "The break",
+          "text": "The examples end here. Rewrite the bullet below and reply with the rewritten line only."
+        },
+        {
+          "kind": "input",
+          "label": "Real input",
+          "text": "Original: Helped customers, about 40 tickets a day"
+        },
+        {
+          "kind": "format",
+          "label": "Open slot",
+          "text": "Rewritten:"
+        }
+      ],
+      "narration": "Here is the full prompt, piece by piece. The task states the rule. Two examples follow in identical shape. Then the break, in plain words, which is what the opening story was missing. Then the real input, carrying the same label as the examples. The prompt ends with the output label left open, which invites the model to fill that slot and stop. If your inputs run to several lines, wrap each one in tags so the edges stay obvious."
+    },
+    {
+      "type": "table",
+      "heading": "Symptoms of sloppy packaging",
+      "columns": [
+        "What you see",
+        "Likely cause"
+      ],
+      "rows": [
+        [
+          "It rewrites one of your examples",
+          "No break before the real input"
+        ],
+        [
+          "It carries on and invents more examples",
+          "Nothing signals that the examples have ended"
+        ],
+        [
+          "It wraps the answer in commentary",
+          "No open output slot, no request for output only"
+        ],
+        [
+          "The layout shifts between runs",
+          "Examples disagree on labels or order"
+        ]
+      ],
+      "narration": "When the packaging is off, the symptoms are recognizable. The model rewrites one of your examples instead of the new input. It carries on and invents more examples. It wraps the answer in commentary. Or the layout shifts from one run to the next. Each of these usually traces back to one of the four rules. So before you blame the model or pile on instructions, look at the packaging."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Same labels and same order in every example",
+        "Same delimiter between every example",
+        "A clear break before the real input",
+        "End with the output label left open"
+      ],
+      "narration": "Keep these four: same labels, same order, same delimiters, and a clear break before the real input. Formatting is part of what the model copies, so make it boring and regular. In the exercise, you will repackage a messy set of examples and see what changes in the output."
+    }
+  ],
+  "takeaways": [
+    "The model copies the layout of your examples too, so inconsistent formatting forces it to guess the pattern.",
+    "Use the same labels, the same input-then-output order and the same delimiter for every example.",
+    "Mark in words where the examples end and the real input begins.",
+    "End the prompt with the output label left open so the model fills that slot and nothing else."
+  ],
+  "template": {
+    "title": "Consistent example block",
+    "body": "[TASK IN ONE SENTENCE, INCLUDING THE RULE THE EXAMPLES FOLLOW]\n\n<example>\n[INPUT LABEL]: [EXAMPLE INPUT 1]\n[OUTPUT LABEL]: [EXAMPLE OUTPUT 1]\n</example>\n\n<example>\n[INPUT LABEL]: [EXAMPLE INPUT 2]\n[OUTPUT LABEL]: [EXAMPLE OUTPUT 2]\n</example>\n\n<example>\n[INPUT LABEL]: [EXAMPLE INPUT 3]\n[OUTPUT LABEL]: [EXAMPLE OUTPUT 3]\n</example>\n\nThe examples end here. The real input is below. Reply with the output only.\n\n[INPUT LABEL]: [REAL INPUT]\n[OUTPUT LABEL]:"
+  },
+  "exercise": {
+    "task": "The starter below packs three examples in three different layouts and ends with an unlabeled input. Run it as it is and note what the model does. Then repackage it: one pair of labels, input before output, the same divider between examples, a sentence that marks the break, and the output label left open at the end. Run the new version in a fresh chat and compare.",
+    "starter": "Turn messy notes into a calendar event title.\n\nnotes: call w/ Dana re Q3 budget thurs -> Q3 budget call with Dana\n\"Dentist, cleaning, bring forms\" should be: Dentist cleaning (bring forms)\nTitle: Lisbon flight check-in (from: remember to check in for lisbon flight 24h before)\n\nsync w design team abt onboarding screens, 30 min",
+    "checklist": [
+      "Every example uses the same two labels in the same order",
+      "The same divider or wrapper separates every example",
+      "A sentence clearly marks where the examples end",
+      "The prompt ends with the output label left open",
+      "The second run returns one title and nothing else"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You paste four examples and a new item. The model responds by improving one of your examples and ignores the new item. What should you fix first?",
+      "options": [
+        "Add several more examples so that the pattern becomes stronger",
+        "Add a clear break that marks where the real input starts",
+        "Move the new item to the very top of the prompt",
+        "Tell the model to pay closer attention this time"
+      ],
+      "answer": 1,
+      "why": "The model could not tell the task from the examples. A stated break and a labeled real input remove that ambiguity."
+    },
+    {
+      "q": "Which choice of labels for your examples is best?",
+      "options": [
+        "XML-style tags, because models require them",
+        "Capitalized labels, because they stand out more to the model",
+        "The shortest labels possible, to save tokens",
+        "Any clear labels, used identically in every example"
+      ],
+      "answer": 3,
+      "why": "Tag and label names are not magic. What helps is seeing the identical structure repeated, so the model can tell what each part is."
+    },
+    {
+      "q": "In two examples the input comes first. In the third, the output comes first with the input in parentheses after it. What is the risk?",
+      "options": [
+        "The model will refuse to answer at all",
+        "The third example will be ignored completely",
+        "The model may confuse which part is input and which is output",
+        "None, as long as the content of each example is correct"
+      ],
+      "answer": 2,
+      "why": "Order is part of the pattern. When examples disagree on it, the model has to guess which line plays which role, and it may guess wrong."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "m17-l07",
+  "title": "Grounding and Citations",
+  "summary": "Write prompts that keep answers tied to supplied sources: answer only from them, cite each claim, and admit when the sources are silent.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Grounding and Citations",
+      "sub": "Tie every claim to a source, and let the model say not found.",
+      "narration": "A reporter gives an assistant the city council minutes and a budget memo, then asks how much was approved for bike lanes and when work begins. The answer is clear, specific and partly invented: the start date appears in neither document. The model filled a gap with something that sounded right. Supplying sources is step one. This lesson is step two: keeping the answer inside them, and making that easy to check."
+    },
+    {
+      "type": "bullets",
+      "heading": "Three rules of a grounded answer",
+      "items": [
+        "Answer only from the provided sources",
+        "Cite the passage behind each claim",
+        "Say so when the sources do not contain the answer"
+      ],
+      "narration": "Grounding means tying an answer to specific material instead of the model's general memory. A model has two supplies of words: what you gave it, and what it absorbed in training. By default it blends them smoothly, and you cannot see the join. Three rules deal with that. Answer only from the sources. Cite the passage behind each claim, which makes the join visible. And say so when the sources are silent, which removes the pressure to guess."
+    },
+    {
+      "type": "compare",
+      "heading": "Sources supplied, or sources enforced",
+      "left": {
+        "label": "Supplied",
+        "text": "(council minutes and finance memo pasted)\n\nHow much did the council approve for bike lanes, and when does work start?"
+      },
+      "right": {
+        "label": "Enforced",
+        "text": "(council minutes and finance memo pasted, each tagged with a title)\n\nUsing only these two documents: how much did the council approve for bike lanes, and when does work start?\n\nAfter each sentence, cite the document and item, with a short word-for-word quote. If the documents do not state something, write: Not stated in the sources."
+      },
+      "verdict": "The right side says where facts may come from and what to do when they run out.",
+      "narration": "Both prompts include the same two documents. The left one supplies them and asks the question, which leaves the model free to top up from memory. The right one says where facts may come from, asks for a citation and a short quote after every sentence, and gives an exact phrase to use when the documents do not say. That phrase matters. Without an approved way to report a gap, the model will often fill it."
+    },
+    {
+      "type": "prompt",
+      "heading": "What a grounded answer looks like",
+      "label": "Model output",
+      "text": "The council approved 1.2 million dollars for protected bike lanes on Canal Street. (Minutes, item 7: \"motion carried to allocate 1.2 million dollars to the Canal Street protected lane project\")\n\nThe money comes from the transport reserve. (Finance memo, section 2: \"to be drawn from the transport reserve\")\n\nStart date: Not stated in the sources.",
+      "notes": [
+        "One claim, one citation, one quote",
+        "The gap is reported, not filled",
+        "Each quote can be searched in the original"
+      ],
+      "narration": "Here is the kind of answer that prompt produces. Each sentence carries one claim, a pointer to the document and item, and the words that support it. Then look at the last line. The start date is reported as not stated. For the reporter, that is the most useful line on the screen, because it says exactly what still needs a phone call."
+    },
+    {
+      "type": "bigidea",
+      "text": "A citation is generated text too. Check the ones that matter.",
+      "sub": "Ask for a quote, because a quote can be searched word for word.",
+      "narration": "Now the caution. Citations make checking fast. They do not make it optional. A model can point to item seven for something item seven never says, or tidy a quote so it reads better than the original. This is why you ask for the quote and not only the pointer. A quote is something you can search for, word for word. If it is not there, the claim falls."
+    },
+    {
+      "type": "steps",
+      "heading": "Verify in two minutes",
+      "steps": [
+        { "title": "Pick what matters", "text": "Numbers, names, dates and anything you will repeat to others." },
+        { "title": "Search for the quote", "text": "Look up a few words of it in the original document." },
+        { "title": "Read around it", "text": "Check that the surrounding lines support the claim." },
+        { "title": "Strike what fails", "text": "No matching quote? Remove the claim or ask again." }
+      ],
+      "narration": "Verification can take two minutes. Pick the claims that matter: numbers, names, dates and anything you plan to repeat. Search the document for a few words of each quote. Read the lines around it, since a real quote can still be used out of context. Whatever fails gets struck or asked again. You can also ask the model for a second pass: find a supporting quote for every claim, and withdraw any claim without one."
+    },
+    {
+      "type": "table",
+      "heading": "Set strictness to the stakes",
+      "columns": ["Task", "Grounding level"],
+      "rows": [
+        ["Contracts, health, money, published facts", "Strict: sources only, a quote per claim"],
+        ["Summarizing a report for your team", "Sources only, cited by section"],
+        ["Explaining a concept with a document", "Mixed: outside knowledge allowed, but marked"],
+        ["Brainstorming from background reading", "Loose: grounding gets in the way"]
+      ],
+      "narration": "Strict grounding has a cost. Answers get longer and more cautious, and the model may report not stated when a sensible inference was available. So set the strictness to the stakes. For contracts, health, money or anything published, stay strict. For explaining a concept with a document as backup, allow outside knowledge but have it marked as such. For brainstorming, grounding mostly gets in the way."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Answer only from the provided sources",
+        "Cite the passage for each claim, with a short quote",
+        "Give a set phrase for what the sources do not say",
+        "Spot-check citations. They can be wrong too"
+      ],
+      "narration": "Keep three rules and one habit. Answer only from the provided sources. Cite the passage for each claim, with a short quote. Give the model a phrase for when the sources do not contain the answer. And check the citations that matter, because a citation is generated text too. In the exercise, you will ground a prompt on a document you know and ask it one question the document cannot answer."
+    }
+  ],
+  "takeaways": [
+    "Grounding ties an answer to supplied sources, so facts do not slip in unseen from the model's memory.",
+    "Ask for a citation and a short word-for-word quote after each claim.",
+    "Give the model an approved phrase for gaps, such as: Not stated in the sources.",
+    "Citations speed up checking but can be wrong. Search for the quotes behind key claims."
+  ],
+  "template": {
+    "title": "Grounded answer with citations",
+    "body": "<sources>\n[PASTE EACH SOURCE IN ITS OWN TAGGED BLOCK WITH A TITLE]\n</sources>\n\nQuestion: [YOUR QUESTION]\n\nRules:\n- Answer using only the sources above. Do not use outside knowledge.\n- After each sentence, cite the source title and section, followed by a short word-for-word quote that supports it.\n- If the sources do not contain part of the answer, write \"Not stated in the sources\" for that part. Do not guess.\n- If you infer something the sources do not state directly, label it \"Inference\".\n- If two sources disagree, show both and say which is more recent."
+  },
+  "exercise": {
+    "task": "Choose a document you know well, at least two pages long. Write a grounded prompt that asks three questions about it: two the document answers and one it does not. Require a citation and a short quote after every sentence, and a fixed phrase for anything the document does not state. Run it, then verify two of the quotes by searching the original text.",
+    "checklist": [
+      "Your prompt restricts the answer to the supplied document",
+      "Every sentence in the answer carries a citation and a quote",
+      "The unanswerable question got your not-stated phrase instead of a guess",
+      "You searched the document for two quotes and both matched word for word"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You paste a 20-page contract and ask about the termination notice period. The answer says 60 days. You want to be able to trust it quickly. Which added instruction helps most?",
+      "options": [
+        "Answer with full confidence and do not hedge or add any caveats",
+        "Think very carefully, step by step, before you answer this question",
+        "Explain the answer in simple language that a beginner could follow",
+        "Quote the clause that states it, with its section number"
+      ],
+      "answer": 3,
+      "why": "A word-for-word quote with a location can be checked against the contract in seconds. The other instructions change tone or effort, not how verifiable the answer is."
+    },
+    {
+      "q": "A grounded answer includes: Revenue rose 12 percent (Annual report, page 4). You open page 4 and find no such figure. What does this show?",
+      "options": [
+        "The report must have been changed after you pasted it",
+        "Citations can be wrong too, so the important ones need checking",
+        "The model deliberately concealed the real page number",
+        "Grounding instructions do not work for numerical claims"
+      ],
+      "answer": 1,
+      "why": "A citation is generated text like any other. It speeds up checking but does not replace it, which is why asking for searchable quotes is useful."
+    },
+    {
+      "q": "Which prompt line best handles a question the sources cannot answer?",
+      "options": [
+        "If the sources do not say, write: Not stated in the sources",
+        "Always give your best answer, whatever the sources contain",
+        "Never mention any limitation of the documents provided",
+        "If unsure, choose the most likely answer and mark it in bold"
+      ],
+      "answer": 0,
+      "why": "Giving the model an approved way to report a gap removes the pressure to fill it with a plausible guess."
+    }
+  ]
+}

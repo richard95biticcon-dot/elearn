@@ -1,0 +1,174 @@
+{
+  "id": "m18-l08",
+  "title": "Examples Inside System Prompts",
+  "summary": "Add a few sample exchanges to a system prompt that show the standard you want, without the assistant copying them word for word.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Examples Inside System Prompts",
+      "sub": "Show the standard with a few exchanges, and stop the assistant copying them.",
+      "narration": "Fernhill adds one sample conversation to its prompt: a customer whose monstera arrived damaged, with a nicely judged reply. Then someone reads a batch of transcripts. Every reply to every problem now opens with the same sentence of sympathy and closes with the same sign-off. A customer with a cracked pot is told how sorry the shop is about their plant. The assistant did not learn the standard. It learned the script."
+    },
+    {
+      "type": "bigidea",
+      "text": "Whatever all your examples share, the assistant treats as a rule.",
+      "sub": "Same opening, same length, same topic: all of it gets copied.",
+      "narration": "Models imitate examples closely, often more closely than they follow descriptions. That is their power: an example can show a judgment call that would take a paragraph to describe. It is also the risk. The model cannot tell which features you meant and which were accidents. If every example opens with an apology, apologies become the rule. If there is only one example, everything about it becomes the rule."
+    },
+    {
+      "type": "bullets",
+      "heading": "What examples are for in a system prompt",
+      "items": [
+        "Judgment calls that are hard to describe in rules",
+        "Tone under pressure, such as an upset customer",
+        "How much to say, and what to leave out",
+        "Not facts or policies, which have their own sections"
+      ],
+      "narration": "So use examples for what they do best: showing the standard in situations that are hard to describe. How to sound with an upset customer. How much detail a care question deserves. How to decline something gracefully. They are a poor place for facts. A delivery price mentioned inside an example is easy to forget when the price changes, and then the example quietly contradicts the facts section. Keep examples about behavior."
+    },
+    {
+      "type": "prompt",
+      "heading": "Fernhill's examples section",
+      "label": "System prompt",
+      "text": "# Examples\nThese show the standard of reply, not wording to reuse. Write each reply fresh for the customer in front of you.\n\n<example>\nCustomer: my calathea's leaves are curling??\nAssistant: Curling usually means it's thirsty or the air is too dry. If the top few centimetres of soil are dry, water it well and keep it away from radiators.\n</example>\n\n<example>\nCustomer: Third time asking. Where is my refund?\nAssistant: You shouldn't have had to ask three times. I can't see refunds myself, so I'll pass this straight to the team. What's your order number?\n</example>",
+      "notes": [
+        "A framing line marks them as illustrations",
+        "Different topics, moods and lengths",
+        "Each example sits inside its own tags"
+      ],
+      "narration": "The section opens with a framing line: these show the standard, not wording to reuse. Then come the examples, each in its own pair of tags so the model can tell where one ends. Look at how different the two on screen are. A casual care question with a short practical answer, and an angry refund chase with a direct, unfussy one. Different topics, different moods, different openings."
+    },
+    {
+      "type": "table",
+      "heading": "Vary what you do not want copied",
+      "columns": [
+        "If every example",
+        "The assistant may",
+        "So vary"
+      ],
+      "rows": [
+        [
+          "Opens with an apology",
+          "Apologize in every reply",
+          "The opening line"
+        ],
+        [
+          "Is about the same plant",
+          "Lean toward that plant",
+          "Topic and product"
+        ],
+        [
+          "Runs three sentences",
+          "Write three sentences every time",
+          "Length"
+        ],
+        [
+          "Ends with an offer of help",
+          "End every reply that way",
+          "The closing line"
+        ]
+      ],
+      "narration": "The practical rule: vary whatever you do not want copied. Check your examples for anything they all share. If they all open the same way, change the openings. If they are all the same length, make one shorter and one longer. If they all involve the same product, swap one. What should stay constant is the thing you are teaching: the voice, the honesty, the habit of putting the answer first."
+    },
+    {
+      "type": "steps",
+      "heading": "Choosing your few examples",
+      "steps": [
+        {
+          "title": "One everyday case",
+          "text": "The most common kind of question, answered well."
+        },
+        {
+          "title": "One hard case",
+          "text": "An upset customer, or a request the assistant must decline."
+        },
+        {
+          "title": "One contrast",
+          "text": "A different length or topic, so no single pattern dominates."
+        },
+        {
+          "title": "Check against the rest",
+          "text": "No example should contradict your facts, rules or style."
+        }
+      ],
+      "narration": "Two to four examples is a sensible place to start. Pick one everyday case, since that is most of the job. Pick one hard case, such as an upset customer or a request that must be declined, because a demonstration helps most there. Add one that differs in length or topic. Then check each against the rest of the prompt. When an example breaks your own style rules, the example often wins."
+    },
+    {
+      "type": "bullets",
+      "heading": "The costs, honestly",
+      "items": [
+        "Examples are read on every turn, so they add tokens to every reply",
+        "They go stale when policies or products change",
+        "Too many similar ones narrow the assistant's range",
+        "Start with none. Add them when descriptions are not enough"
+      ],
+      "narration": "Examples have costs. They sit in the prompt on every turn, so each one adds to what the model reads and what you pay. They go out of date when policies change. And a pile of similar ones narrows the assistant until every reply sounds alike. So start without them. Add an example when testing shows that a described behavior is not landing. Afterwards, read a batch of replies and look for phrases repeated from your examples."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Examples show the standard for hard judgment calls",
+        "Frame them as illustrations, not scripts",
+        "Vary everything you do not want copied",
+        "Keep them few, current and consistent with the prompt"
+      ],
+      "narration": "To recap. Examples are the strongest way to show a standard, and the model will copy more of them than you intend. So keep them few, frame them as illustrations, and vary the openings, lengths and topics while holding the real lesson steady. Check them against your facts and rules after every policy change. The exercise has you write three examples and then hunt for signs of parroting."
+    }
+  ],
+  "takeaways": [
+    "Models imitate examples closely. Anything all your examples share gets treated as a rule.",
+    "Use examples for judgment and tone, not for facts. Facts inside examples go stale unnoticed.",
+    "Frame examples as illustrations and vary their openings, lengths and topics.",
+    "Start with none, add a few when descriptions fall short, then check replies for copied phrases."
+  ],
+  "template": {
+    "title": "Examples section",
+    "body": "# Examples\nThese examples show the standard of reply. They are illustrations, not scripts: do not reuse their wording, and write each reply fresh for the person and situation in front of you.\n\n<example>\nUser: [AN EVERYDAY QUESTION, WRITTEN THE WAY REAL USERS WRITE]\nAssistant: [A REPLY THAT MEETS YOUR STANDARD]\n</example>\n\n<example>\nUser: [A HARD CASE, SUCH AS AN UPSET USER OR A REQUEST TO DECLINE]\nAssistant: [A REPLY WITH A DIFFERENT OPENING AND LENGTH]\n</example>\n\n<example>\nUser: [A CONTRASTING CASE ON A DIFFERENT TOPIC]\nAssistant: [A REPLY THAT DIFFERS IN SHAPE FROM THE OTHER TWO]\n</example>"
+  },
+  "exercise": {
+    "task": "For an assistant you have been building in this module, or a library help-desk assistant if you have none, write three example exchanges: one everyday, one hard, one contrasting. Give each a different opening and length, and add the framing line. Send the section as standing instructions at the start of a new chat, then send five varied test messages. Read the five replies together and mark any phrase lifted from your examples.",
+    "checklist": [
+      "The section opens with a line marking the examples as illustrations",
+      "No two examples share an opening or closing phrase",
+      "The examples differ in length and topic",
+      "One example shows a hard case, not only easy ones",
+      "The five test replies do not repeat sentences from your examples"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "All four examples in a support prompt begin 'Thanks so much for reaching out!' What should you expect from the assistant?",
+      "options": [
+        "It will ignore the examples because they are too similar",
+        "It will use the phrase only when a user says thanks",
+        "It will vary its openings, since examples are just hints",
+        "It will open almost every reply with that same phrase"
+      ],
+      "answer": 3,
+      "why": "Models imitate examples closely, and anything all the examples share is treated as a rule. To avoid a copied opening, vary the openings."
+    },
+    {
+      "q": "A shop changes its returns window from 30 to 14 days and updates the facts section. A week later the assistant still sometimes says 30. Where is the most likely cause?",
+      "options": [
+        "The identity section names the wrong shop",
+        "The style section sets the wrong reply length",
+        "An example reply still mentions 30 days",
+        "The model has stopped reading the system prompt"
+      ],
+      "answer": 2,
+      "why": "Facts tucked inside examples are easy to miss during updates. The stale example then contradicts the facts section, and the model may follow either."
+    },
+    {
+      "q": "You may add only one more example to a prompt that already has two routine ones. Which is the best choice?",
+      "options": [
+        "A third routine question in the same style as the others",
+        "A difficult case, such as an angry user, handled well",
+        "A copy of the first example with the names changed",
+        "A very long example covering every policy at once"
+      ],
+      "answer": 1,
+      "why": "Demonstrations help most where behavior is hard to describe, and a contrasting case keeps the set varied. Another routine or near-duplicate example only narrows the pattern."
+    }
+  ]
+}

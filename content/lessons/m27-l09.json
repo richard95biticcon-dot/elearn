@@ -1,0 +1,177 @@
+{
+  "id": "m27-l09",
+  "title": "Staying Current Without Chasing Hype",
+  "summary": "Keep your skills current as models change: rely on provider documentation, test claims on your own tasks, and re-run your evals after updates.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Staying Current Without Chasing Hype",
+      "sub": "Models change. Fundamentals hold. Here is how to tell them apart.",
+      "narration": "Every week brings a new model, a new feature and a confident post announcing that everything you know about prompting is now obsolete. Chase all of it and you will spend more time reading about AI than using it. Ignore all of it and your prompts slowly go stale. This lesson gives you a calmer routine that fits in about an hour a month."
+    },
+    {
+      "type": "table",
+      "heading": "What changes and what holds",
+      "columns": [
+        "Changes often",
+        "Holds steady"
+      ],
+      "rows": [
+        [
+          "Model names, limits and prices",
+          "Clear tasks get better answers"
+        ],
+        [
+          "Features and settings in each tool",
+          "Models need the context only you have"
+        ],
+        [
+          "Which phrasing habits suit a model",
+          "Examples are imitated closely"
+        ],
+        [
+          "How literally instructions are followed",
+          "Outputs need checking before they matter"
+        ]
+      ],
+      "narration": "Start by sorting the news into two columns. On the left are things that really do change: which models exist, what they cost, what a tool can do, and which phrasing habits suit a particular model. On the right are things that have held from one model generation to the next, because they come from the task itself: say what is wanted, supply what is not known, check the result. Most hype lives on the left."
+    },
+    {
+      "type": "bullets",
+      "heading": "Sources worth your time",
+      "items": [
+        "Provider documentation: the manual for the models you use",
+        "Release notes, whenever your model or tool updates",
+        "Your own test results on your own tasks",
+        "One or two practitioners who show their prompts and outputs"
+      ],
+      "narration": "For the left column, go to the source. The companies that build the models publish documentation and prompting guides, and update them when behavior changes. Read the release notes when a model you depend on updates. Your own tests are the third source, and the most trustworthy one for your tasks. Beyond that, follow one or two people who show their evidence, and let the rest scroll past."
+    },
+    {
+      "type": "prompt",
+      "heading": "Test a claim in ten minutes",
+      "label": "Claim test",
+      "text": "Claim: \"Prompts written as JSON always beat plain prose.\"\n\nMy task: listing descriptions for Hartley Homes\nVersion A: my current prose prompt\nVersion B: the same content, restructured as JSON\nTest set: 10 saved property fact sheets\nCriteria: matches the fact sheet, under 150 words, none of our banned cliches\n\nResult: A passed 27 of 30 checks. B passed 26 of 30.\nVerdict: no real difference on this task. Keep A.",
+      "notes": [
+        "Same content, one difference",
+        "Her task, her test set",
+        "No difference is still a result"
+      ],
+      "narration": "When a claim sounds useful, test it. The screen shows an estate agent's ten-minute test of a popular claim about formatting prompts as data. She keeps everything the same except the one thing the claim is about, runs both versions over ten saved inputs, and scores them against criteria she already had. The result is no real difference, so she keeps what works. A claim that cannot survive ten minutes on your own task is not worth rebuilding your prompts for."
+    },
+    {
+      "type": "compare",
+      "heading": "Reading a claim before you test it",
+      "left": {
+        "label": "Treat with caution",
+        "text": "\"This one phrase makes any model ten times smarter.\"\n\nNo task named. No model named. No outputs shown. Works \"always\". Urgent tone."
+      },
+      "right": {
+        "label": "Worth a test",
+        "text": "\"On long contract summaries, putting the question after the document improved accuracy for us. Here are both prompts and twelve outputs.\"\n\nSpecific task. Visible evidence. Modest scope."
+      },
+      "verdict": "Specific, shown and modest beats universal, hidden and loud.",
+      "narration": "You can often judge a claim before testing it. Be wary of anything that promises a universal effect, names no task and no model, and shows no outputs. Magic phrases, tipping and threats belong here, as the lesson on prompt myths explained. Give more credit to claims that are specific about the task, show their prompts and results, and admit limits. Even then, a claim is a hypothesis about your work until your own test says otherwise."
+    },
+    {
+      "type": "steps",
+      "heading": "When your model updates",
+      "steps": [
+        {
+          "title": "Read the release notes",
+          "text": "Look for changed defaults, behavior and prompting advice."
+        },
+        {
+          "title": "Re-run your eval suite",
+          "text": "Same test set, same criteria, new model. Compare by criterion."
+        },
+        {
+          "title": "Read what changed",
+          "text": "Longer, shorter, more literal, more cautious? Name the shift."
+        },
+        {
+          "title": "Adjust, then simplify",
+          "text": "Fix regressions. Try removing workarounds the new model may not need."
+        },
+        {
+          "title": "Record it",
+          "text": "Add a history line to the prompt's page, with the date and the model."
+        }
+      ],
+      "narration": "When a model you rely on changes, read the release notes, then re-run your eval suite from the third capstone. Compare by criterion and read the outputs that changed. The estate agent found her listings had become longer, and more literal about a rule she had once written in capitals. The fix was to calm that rule down. Updates sometimes let you delete old workarounds, so test a simpler prompt too."
+    },
+    {
+      "type": "bigidea",
+      "text": "A saved eval suite turns a model update from a worry into a short check.",
+      "sub": "Without a test set, every update is a guess.",
+      "narration": "This is why the evaluation work earlier in the course matters so much. Without a saved test set, a model update leaves you squinting at a few outputs and hoping. With one, you know the same afternoon what improved, what regressed and what to change. It also guards against hype in the other direction, since you can try the shiny new model on your own cases before deciding to switch."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Sort news into what changes and what holds",
+        "Prefer provider documentation and your own tests",
+        "Test claims on your task, with one difference between versions",
+        "Re-run your evals whenever the model updates"
+      ],
+      "narration": "Four habits, then. Sort what you read into things that change and things that hold. Get the changing details from provider documentation. Test interesting claims on your own task, changing one thing at a time. And re-run your evals when a model updates. In the exercise you will take a claim you have seen recently and put it through a ten-minute test."
+    }
+  ],
+  "takeaways": [
+    "Model details change often. The need for clear tasks, context, examples and checking does not.",
+    "Provider documentation and your own tests are more reliable than viral prompting claims.",
+    "Test a claim on your own task by changing one thing and scoring both versions on saved inputs.",
+    "When a model updates, re-run your eval suite, fix regressions and try removing old workarounds."
+  ],
+  "template": {
+    "title": "Ten-minute claim test",
+    "body": "Claim I am testing: [THE CLAIM, IN ONE SENTENCE]\nMy task: [A REAL TASK I DO OFTEN]\nModel or tool: [WHERE I RUN IT]\n\nVersion A: [MY CURRENT PROMPT]\nVersion B: [THE SAME PROMPT WITH ONLY THE CLAIMED CHANGE APPLIED]\n\nTest inputs: [FIVE TO TEN SAVED, REALISTIC INPUTS]\nCriteria, pass or fail: [TWO TO FOUR THINGS A GOOD OUTPUT MUST DO]\n\nResults: A passed [NUMBER] of [TOTAL]. B passed [NUMBER] of [TOTAL].\nWhat I noticed reading the outputs: [DIFFERENCES IN LENGTH, ACCURACY, TONE]\nVerdict: [ADOPT, REJECT OR TEST FURTHER], because [REASON]"
+  },
+  "exercise": {
+    "task": "Find a prompting claim you have seen recently in a post, video or conversation, or use the starter. Test it with the template: pick a task you do often, make version B differ from version A only in the claimed way, run both on at least five saved inputs and score them against two to four pass or fail criteria. Write a one-line verdict. Then open the official prompting guide for the model you use most and note one thing you did not know.",
+    "starter": "Claim to test: \"Telling the AI it is a world-class expert makes its answers more accurate.\"",
+    "checklist": [
+      "Versions A and B differ in exactly one way",
+      "You used at least five saved inputs and the same criteria for both",
+      "You read the outputs, not only the pass counts",
+      "Your verdict is specific to your task and tool, and gives a reason",
+      "You noted one point from the provider's own documentation"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A post says a new phrase \"doubles output quality on any model\". It shows no prompts and no outputs. What is the sensible response?",
+      "options": [
+        "Add the phrase to all your prompts in case it helps",
+        "Ignore every prompting tip you come across from now on",
+        "Stay skeptical, and test it on your own task if relevant",
+        "Share it with your team so they can benefit from it quickly"
+      ],
+      "answer": 2,
+      "why": "A universal claim with no evidence is a hypothesis at best. A short test on your own task, with one change between versions, tells you whether it helps you."
+    },
+    {
+      "q": "Your assistant runs on a model that was updated last night, and the outputs seem slightly different. What should you do first?",
+      "options": [
+        "Rewrite the system prompt from scratch for the new model",
+        "Wait a few weeks to see whether any users complain",
+        "Ask the model whether its behavior has changed",
+        "Re-run your saved test set and compare by criterion"
+      ],
+      "answer": 3,
+      "why": "The saved test set shows exactly what improved and what regressed. Rewriting blind risks breaking what works, and a model's account of its own behavior is not reliable."
+    },
+    {
+      "q": "To test a claimed technique, you rewrite your whole prompt in the new style and also add two examples. The new version scores higher. What can you conclude?",
+      "options": [
+        "The technique works, because the score went up",
+        "Very little, because several things changed at once",
+        "The technique works, but only on the model you used",
+        "Your original prompt must have contained a mistake"
+      ],
+      "answer": 1,
+      "why": "The gain could come from the new style, the examples or the rewrite itself. Only a comparison where one thing differs can tell you which change mattered."
+    }
+  ]
+}

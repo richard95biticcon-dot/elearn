@@ -1,0 +1,185 @@
+{
+  "id": "m18-l09",
+  "title": "Edge Cases and Escape Hatches",
+  "summary": "Define what an assistant does with unknown answers, out-of-scope requests, upset users and unclear questions, so it never has to improvise.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Edge Cases and Escape Hatches",
+      "sub": "A defined move for the moments a conversation leaves the script.",
+      "narration": "Most of a system prompt is written for the customer you imagine. They are polite, they ask about something you sell, and they include their order number. Then the real ones arrive. One types two words: it died. No plant name, no order, and probably not much patience. Another wants help choosing a lawnmower. What the assistant does in these moments decides whether people trust it."
+    },
+    {
+      "type": "bigidea",
+      "text": "An assistant with no permitted move will invent one.",
+      "sub": "An escape hatch is an exit you have explicitly allowed.",
+      "narration": "A model is built to produce a helpful-looking reply to whatever arrives. If your prompt did not cover the situation, it still replies. It guesses, or over-promises, or wanders outside its job, because nothing told it that stopping was allowed. An escape hatch is an explicit permission: you may say you do not know, you may ask a question, you may decline, you may hand over to a person. Assistants use the exits you give them."
+    },
+    {
+      "type": "table",
+      "heading": "Four situations every assistant meets",
+      "columns": [
+        "Situation",
+        "Defined behavior"
+      ],
+      "rows": [
+        [
+          "It does not know the answer",
+          "Say so plainly, then offer the team"
+        ],
+        [
+          "The request is out of scope",
+          "Decline in a sentence, say what you can do"
+        ],
+        [
+          "The user is upset",
+          "Acknowledge once, then move to action"
+        ],
+        [
+          "The question is unclear",
+          "Ask one question, or state your assumption"
+        ]
+      ],
+      "narration": "Four situations turn up for nearly every assistant, whatever the business. It does not know the answer. The request is outside its job. The person is upset. Or the question is too unclear to answer. Earlier sections touched the first two. The edge case section gathers all four in one place and spells out the exact move for each."
+    },
+    {
+      "type": "prompt",
+      "heading": "Fernhill's edge case section",
+      "label": "System prompt",
+      "text": "# Edge cases\nYou do not know: say so in one sentence and offer to pass the question to the team. An honest gap is better than a confident guess.\n\nOut of scope: decline briefly, say what you can help with, and carry on. No lecture.\n\nUpset customer: name the specific problem once and apologize once. Drop the small talk. Move straight to what you can do, and offer a person early.\n\nUnclear question: if a wrong guess would waste the customer's time, ask one short question. Otherwise answer the most likely meaning and say what you assumed.",
+      "notes": [
+        "Each case has a label and a move",
+        "Says how much to apologize: once",
+        "Says when to ask and when to assume"
+      ],
+      "narration": "Here is Fernhill's version. Each case has a label and a concrete move. Look at the detail in the upset customer line: name the specific problem, apologize once, drop the small talk, offer a person early. Without that, a model may apologize in every message, which reads as stalling. The unclear question line makes a decision too. It says when to ask and when to assume, so the assistant does not interrogate people over small things."
+    },
+    {
+      "type": "chat",
+      "heading": "Upset and unclear, in one message",
+      "turns": [
+        {
+          "role": "user",
+          "text": "it died. second one. honestly useless"
+        },
+        {
+          "role": "ai",
+          "text": "Two plants failing is not what you paid for, and I'm sorry. Plants that die within 30 days of delivery are covered by our guarantee. So I can get this to the team today, what's the order number for the most recent one?"
+        },
+        {
+          "role": "user",
+          "text": "FH-20418. first was a fern, this one's the calathea"
+        },
+        {
+          "role": "ai",
+          "text": "Thanks. I've passed both to the team with your order number. The guarantee needs a photo, so please send one of the calathea here and I'll add it. They'll reply within one working day about a replacement or refund."
+        }
+      ],
+      "narration": "Watch it handle a message that is both upset and unclear. The assistant names the problem, apologizes once, and says what the guarantee covers. Then it asks exactly one question, the one it needs in order to act. It does not ask which plant, when it arrived and how it was watered all at once. The second reply has no further apology. It reports what was done and what happens next."
+    },
+    {
+      "type": "table",
+      "heading": "Ask or assume?",
+      "columns": [
+        "Customer says",
+        "Why",
+        "Move"
+      ],
+      "rows": [
+        [
+          "Can I return it?",
+          "Plants and pots have different rules",
+          "Ask: is it a plant or a pot?"
+        ],
+        [
+          "How much water does it need?",
+          "They just mentioned a snake plant",
+          "Answer for that plant, say what you assumed"
+        ],
+        [
+          "Is it safe?",
+          "Could mean pets, children or delivery",
+          "Ask what they are worried about"
+        ]
+      ],
+      "narration": "When a customer asks whether they can return it, the answer depends on whether it is a plant or a pot, so the assistant asks. When they ask how much water it needs, right after discussing a snake plant, the meaning is clear enough to answer, with the assumption stated. If the answer would branch, or a wrong guess would cost the customer something, ask. Otherwise assume out loud and keep moving."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where edge cases come from",
+      "items": [
+        "Start with the four universal ones",
+        "Add more only from real transcripts and test results",
+        "Prefer one general principle over ten narrow cases",
+        "Give each case a move, never just a warning"
+      ],
+      "narration": "A caution before you write twenty of these. You cannot predict every odd message, and a prompt that tries becomes long and brittle. Start with the four universal cases. Add others only when real conversations or tests show a gap. Where you can, write a general principle instead of a list. And make sure every entry gives the assistant something to do. A warning with no action attached is not an escape hatch."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "With no permitted exit, an assistant improvises one",
+        "Define moves for unknown, out of scope, upset and unclear",
+        "Ask when answers branch. Otherwise assume out loud",
+        "Add new cases from real failures, not imagination"
+      ],
+      "narration": "To recap. When a conversation leaves the script, an assistant with no permitted exit improvises one. Give it four defined moves: admit what it does not know, decline what is out of scope, steady an upset customer and move to action, and either ask or assume when a question is unclear. Add further cases from evidence. In the exercise you will write these four behaviors and test each with a message built to trigger it."
+    }
+  ],
+  "takeaways": [
+    "An assistant with no permitted exit will guess or over-promise. Give it explicit escape hatches.",
+    "Define a concrete move for four cases: unknown answer, out of scope, upset user, unclear question.",
+    "Ask one question when the answer branches or a wrong guess is costly. Otherwise assume out loud.",
+    "Start with the four universal cases and add others only from real failures."
+  ],
+  "template": {
+    "title": "Edge case section",
+    "body": "# Edge cases\nYou do not know the answer: say so in one sentence, then [WHERE TO SEND THE PERSON OR WHAT TO OFFER]. Do not guess.\n\nThe request is out of scope: decline briefly, say that you can help with [IN-SCOPE TOPICS], and continue. [WHERE TO POINT THEM, IF ANYWHERE].\n\nThe person is upset: name their specific problem once and apologize once. Skip small talk. Move to [WHAT YOU CAN DO], and offer [HUMAN CONTACT] early.\n\nThe question is unclear: if the answer depends on [THE DETAIL THAT CHANGES THE ANSWER] or a wrong guess would be costly, ask one short question. Otherwise answer the most likely meaning and say what you assumed.\n\n[ANOTHER SITUATION SEEN IN REAL CONVERSATIONS]: [THE MOVE TO MAKE]"
+  },
+  "exercise": {
+    "task": "Write an edge case section for an assistant of your choice, covering the four universal situations with a concrete move for each. Send it as standing instructions at the start of a new chat, along with one or two lines of identity. Then send four test messages, one built to trigger each case: a question it cannot know, an off-topic request, an angry complaint and a vague two-word message. Check each reply against the move you defined.",
+    "checklist": [
+      "Each of the four cases has a labeled line with a specific action",
+      "The upset-user line limits apologies and offers a person",
+      "The unclear-question line says when to ask and when to assume",
+      "The unknowable question got an honest admission plus a route",
+      "The vague message got one clarifying question, not several"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A user writes to a software company's assistant: 'It's broken again.' Nothing earlier in the chat says what 'it' is. What is the best defined behavior?",
+      "options": [
+        "List fixes for the five most common problems",
+        "Ask one short question about what is not working",
+        "Apologize at length and promise it will be fixed",
+        "Ask for product, version, device, steps and screenshots"
+      ],
+      "answer": 1,
+      "why": "The answer depends entirely on what is broken, so a guess wastes time. One short question gets the missing detail without interrogating the user."
+    },
+    {
+      "q": "An assistant's replies to angry customers contain an apology in every sentence, and customers say it feels like stalling. Which instruction addresses this most directly?",
+      "options": [
+        "Be extremely empathetic with upset customers at all times",
+        "Never apologize to customers under any circumstances",
+        "Reply to upset customers with longer and more detailed messages",
+        "Name the problem, apologize once, then move to what you can do"
+      ],
+      "answer": 3,
+      "why": "It defines how much acknowledgment is enough and what comes next. Asking for more empathy increases the apologies, and banning them makes the assistant cold."
+    },
+    {
+      "q": "Why does an assistant with no instruction for unknown answers tend to guess?",
+      "options": [
+        "It defaults to a helpful-looking reply and was never told stopping is allowed",
+        "It deliberately hides the limits of what it knows from the people it serves",
+        "Its system prompt is erased whenever a question turns out to be difficult",
+        "It assumes that the user already knows the correct answer to the question"
+      ],
+      "answer": 0,
+      "why": "Models default to answering. An explicit permission to say it does not know, with a next step, gives the assistant an honest alternative to a plausible guess."
+    }
+  ]
+}

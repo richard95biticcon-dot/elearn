@@ -1,0 +1,142 @@
+{
+  "id": "m13-l02",
+  "title": "Editing: Critique First, Then Rewrite",
+  "summary": "Run a three-step edit: get a critique against your criteria, choose which points to accept, then request a scoped rewrite with a change list.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Editing: Critique First, Then Rewrite",
+      "sub": "Find out what the AI wants to change before it changes it.",
+      "narration": "You paste in your cover letter and type two words: improve this. What comes back is smooth, confident and no longer yours. The story about the warehouse flood is gone. Your best sentence has been swapped for a tidier, duller one. And you cannot easily tell what changed, or why. You asked for the diagnosis and the surgery in one go, and you were asleep for both."
+    },
+    {
+      "type": "bigidea",
+      "text": "Diagnosis first. Surgery second. You decide in between.",
+      "sub": "A critique is quick to read and easy to reject. A rewrite is neither.",
+      "narration": "The word improve gives the model no target, so it moves your text toward its own general idea of good writing. That usually means more polish and less personality. Splitting the job changes who is in charge. First the model tells you what it would change, measured against criteria you set. You read that list in a minute. Then you choose, and only then does it edit."
+    },
+    {
+      "type": "diagram",
+      "heading": "The three-step edit",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Critique", "sub": "Issues against your criteria, no rewriting" },
+        { "label": "Choose", "sub": "Accept, reject or adjust each point" },
+        { "label": "Edit", "sub": "Accepted points only, changes reported" }
+      ],
+      "caption": "The middle step is yours. It is where the draft stays your own.",
+      "narration": "So the workflow has three steps. Ask for a critique and explicitly rule out rewriting. Go through the points and decide which you accept. Then ask for an edit limited to those points. The middle step takes about a minute, and it is the one that matters. You know things the model does not: that this employer values plain speaking, or that the odd phrase in paragraph two is deliberate."
+    },
+    {
+      "type": "prompt",
+      "heading": "Step one: the critique prompt",
+      "label": "Prompt",
+      "text": "<letter>\n(cover letter pasted here)\n</letter>\n\nThis is my cover letter for an Operations Coordinator role at a regional food distributor. Do not rewrite it yet. Critique it against these criteria:\n1. Does the opening say why this role, at this company?\n2. Is every claim backed by a specific result?\n3. Could any sentence appear in anyone's letter?\n4. Is it under 300 words?\n\nList up to 6 issues, most serious first. For each: quote the sentence, name the criterion it fails and suggest a fix in one line. Then name 2 things I should keep.",
+      "notes": [
+        "Criteria turn taste into something checkable",
+        "Quotes make every point easy to verify",
+        "Asking what to keep protects your best lines"
+      ],
+      "narration": "Here is the critique prompt. Three features do the work. The criteria are yours and specific to a cover letter, so the feedback is about this document and not about writing in general. Each issue must quote the sentence it refers to, which lets you check the point in seconds. And the prompt asks what to keep. A model asked only for problems will find problems, including in sentences that were fine."
+    },
+    {
+      "type": "chat",
+      "heading": "Step two: you choose",
+      "turns": [
+        { "role": "ai", "text": "1. \"I am a hard-working team player.\" Fails 3. Replace with one thing you did.\n2. \"I improved dispatch times.\" Fails 2. By how much?\n3. The flood story runs long. Trim to two sentences.\n4. The opening never names the company. Fails 1." },
+        { "role": "user", "text": "Accept 1, 2 and 4. For 2: dispatch went from three days to one. Reject 3. The flood story is why I want this job, so keep it word for word." }
+      ],
+      "narration": "Now the part most people skip. The critique comes back as a numbered list, and you answer it the way you would answer an editor. Here, three points are accepted and one is rejected, with a reason. The reply also supplies a missing fact: the real dispatch numbers. A critique often exposes gaps only you can fill. In a one-step rewrite, the model would have had to invent that number or stay vague."
+    },
+    {
+      "type": "prompt",
+      "heading": "Step three: the scoped edit",
+      "label": "Prompt",
+      "text": "Now edit the letter.\n\nApply points 1, 2 and 4 only, using the facts I gave you. Leave every other sentence exactly as written, including the flood story.\n\nKeep my wording wherever a point does not require a change. Stay under 300 words.\n\nAfter the letter, list each change you made: the original sentence, the new sentence, and the point it addresses.",
+      "notes": [
+        "Scope: the named points and nothing else",
+        "A change list lets you review in a minute"
+      ],
+      "narration": "The edit prompt is short because the thinking is done. It names the accepted points, protects everything else, and asks for a list of changes after the letter. That list is your receipt. Models do sometimes alter sentences they were told to leave alone, especially in longer documents, so compare the list with the text. If something outside it moved, say so and ask for the original sentence back."
+    },
+    {
+      "type": "table",
+      "heading": "When the full sequence is worth it",
+      "columns": ["Situation", "Do this"],
+      "rows": [
+        ["Typos and grammar only", "One step: fix errors, change nothing else"],
+        ["A throwaway message", "One step: ask for the rewrite"],
+        ["Your name is on it, or the voice matters", "Critique, choose, then edit"],
+        ["A long document", "Critique the whole, then edit one section at a time"]
+      ],
+      "narration": "This is three messages instead of one, so be honest about when it earns its keep. For a typo check, one instruction is enough: fix errors and change nothing else. For a throwaway message, just ask for the rewrite. Use the full sequence when the text carries your name or the voice matters. There is a side benefit too. Reading a critique against clear criteria teaches you to spot the same problems yourself."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A bare request to improve hands over every decision",
+        "Critique against your criteria, with quotes, no rewriting",
+        "Accept or reject each point and add missing facts",
+        "Edit the accepted points only and ask for a change list"
+      ],
+      "narration": "Keep the sequence in mind. Ask for a critique against criteria you choose, with no rewriting. Decide which points you accept, and add any facts the critique shows are missing. Then request an edit that applies only those points and reports every change. In the exercise you will run all three steps on your own writing. Pick something with a sentence you would hate to lose, and see whether it survives."
+    }
+  ],
+  "takeaways": [
+    "A bare request to improve text lets the model change everything toward generic polish.",
+    "Ask for a critique first: your criteria, quoted sentences, one-line fixes, no rewriting.",
+    "You decide which points to accept, and you supply the facts the critique shows are missing.",
+    "Scope the edit to the accepted points and ask for a list of every change."
+  ],
+  "template": {
+    "title": "Critique, then scoped edit",
+    "body": "PROMPT 1\n[PASTE YOUR TEXT]\n\nThis is a [TYPE OF DOCUMENT] for [READER]. Do not rewrite it yet. Critique it against these criteria:\n1. [CRITERION]\n2. [CRITERION]\n3. [CRITERION]\nList up to [NUMBER] issues, most serious first. For each one, quote the sentence, name the criterion it fails and suggest a fix in one line. Then name two things I should keep.\n\nPROMPT 2, AFTER YOU HAVE CHOSEN\nApply points [NUMBERS YOU ACCEPT] only. Extra facts: [ANYTHING THE CRITIQUE SHOWED WAS MISSING]. Leave every other sentence exactly as written. After the text, list each change as original sentence, new sentence and the point it addresses."
+  },
+  "exercise": {
+    "task": "Take something you wrote recently that matters: a cover letter, a proposal paragraph, an important email. Write three criteria it must meet. Ask for a critique against them with quoted sentences and no rewriting. Accept some points, reject at least one, then request an edit limited to the accepted points, with a change list.",
+    "starter": "Do not rewrite this yet. Critique it against these criteria: 1. ... 2. ... 3. ... List up to 5 issues, most serious first. For each one, quote the sentence, name the criterion it fails and suggest a fix in one line. Then name two things I should keep.",
+    "checklist": [
+      "Your criteria are specific to this document, not general advice like be clear",
+      "The critique quoted exact sentences you could find in your text",
+      "You rejected at least one point and can say why",
+      "Your edit prompt named the accepted points and protected the rest",
+      "You compared the change list with the text and nothing else had moved"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask an AI to improve a 500-word bio. The result reads well, but two details you cared about have vanished. What would have prevented this?",
+      "options": [
+        "Asking it to improve the bio while keeping it engaging",
+        "Asking for a list of proposed changes first",
+        "Telling it that you are a professional writer yourself",
+        "Running the request twice and merging the two results"
+      ],
+      "answer": 1,
+      "why": "A critique shows you what the model intends to change while it is still a list. You can reject the points that would remove details you care about before any text is touched."
+    },
+    {
+      "q": "Which request will give the most usable feedback on a grant proposal?",
+      "options": [
+        "Give me your honest opinion of this proposal",
+        "Tear this apart and be as brutal as you can",
+        "Rate this proposal out of ten and explain the score",
+        "Check it against these four funder criteria and quote weak lines"
+      ],
+      "answer": 3,
+      "why": "Named criteria aim the feedback at what this document must achieve, and quotes make each point checkable. Opinions, scores and brutality give you a mood, not a to-do list."
+    },
+    {
+      "q": "After a scoped edit, you notice a paragraph has changed that was not among your accepted points. What is the best response?",
+      "options": [
+        "Point to it and ask for the original wording back",
+        "Accept it, since the model probably had a good reason",
+        "Start again with a longer and much stricter first prompt",
+        "Ask the model to explain why its version is the better one"
+      ],
+      "answer": 0,
+      "why": "You limited the scope on purpose. Naming the out-of-scope change and asking for the original back keeps you in charge, and the model's justification for a change you did not ask for is beside the point."
+    }
+  ]
+}

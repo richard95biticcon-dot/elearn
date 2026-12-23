@@ -1,0 +1,179 @@
+{
+  "id": "m15-l08",
+  "title": "The Emphasis Budget",
+  "summary": "Audit a prompt's emphasis, keep it for the top one or two items, and rewrite the rest as calm instructions with reasons.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Emphasis Budget",
+      "sub": "If everything is marked important, nothing is.",
+      "narration": "Open a prompt that a team has used for a year and you will often find a wall of capital letters. Important. Never. Always. Critical, with three exclamation marks. Each one marks a day something went wrong and someone patched it by shouting. The trouble is that when every line is a top priority, the model has no top priority at all."
+    },
+    {
+      "type": "prompt",
+      "heading": "A prompt after a year of patching",
+      "label": "Prompt",
+      "text": "Write show notes for this episode of The Long Table podcast.\n\nIMPORTANT: Keep it under 200 words.\nALWAYS include timestamps for each topic!\nNEVER invent quotes. Guest quotes MUST be word for word from the transcript!!\nCRITICAL: Include the sponsor line exactly as written below.\nIMPORTANT: Do NOT spoil the ending of the story in part three.\nALWAYS use a warm tone.\nNEVER use the word \"journey\".\nVERY IMPORTANT: Add three links at the end.",
+      "notes": [
+        "Eight rules, eight alarms",
+        "Which two would cause real damage?"
+      ],
+      "narration": "Here is a realistic case: a prompt for podcast show notes. Eight instructions, every one of them wearing capitals or exclamation marks. Ask yourself which of these would cause real damage if broken. A made-up quote from a guest would. A mangled sponsor line would, since that wording is in a contract. A slightly cool tone would not. Yet on the page they all look the same."
+    },
+    {
+      "type": "bullets",
+      "heading": "What over-emphasis costs",
+      "items": [
+        "No ranking: equal shouting carries no information",
+        "Over-application: a shouted rule spreads beyond its purpose",
+        "Inflation: the next fix has to shout even louder"
+      ],
+      "narration": "Over-emphasis costs you in three ways. First, it carries no ranking. When every line shouts, the model learns nothing about which ones matter most. Second, a heavily stressed rule can spread beyond its purpose. Shout about spoilers and you may get notes so vague about part three that nobody can tell what it covers. Third, inflation. Once important is everywhere, the next fix needs very important, and the one after that needs something worse."
+    },
+    {
+      "type": "bigidea",
+      "text": "Emphasis is a budget. Spend it on the one or two items that must not fail.",
+      "sub": "Everything else gets calm wording and a reason.",
+      "narration": "So treat emphasis as a budget, and a small one. Modern models follow calm, clear instructions closely. They do not need to be shouted at to notice a rule. What emphasis can do is mark an item as standing above the rest, and that only works if the rest are quiet. One or two emphasized items in a prompt is a signal. Eight is noise."
+    },
+    {
+      "type": "steps",
+      "heading": "The emphasis audit",
+      "steps": [
+        {
+          "title": "Count the markers",
+          "text": "Capitals, bold, exclamation marks, and words like critical, never, always."
+        },
+        {
+          "title": "Rank by damage",
+          "text": "Which rules, if broken, cause real harm? Pick one or two."
+        },
+        {
+          "title": "Quiet the rest",
+          "text": "Rewrite the others as plain sentences, with a reason where it helps."
+        },
+        {
+          "title": "Try structure first",
+          "text": "Give the top items their own section before reaching for capitals."
+        },
+        {
+          "title": "Retest",
+          "text": "Run a few past inputs and confirm nothing that worked has slipped."
+        }
+      ],
+      "narration": "The audit takes five minutes. Count every emphasis marker in the prompt: capitals, bold, exclamation marks, and loud words such as critical. Rank the rules by the damage a miss would do and choose the top one or two. Rewrite all the others as plain sentences, adding a reason where it helps. For the top items, try giving them their own section first, and add emphasis only if they still slip. Then rerun a few past inputs."
+    },
+    {
+      "type": "compare",
+      "heading": "After the audit",
+      "left": {
+        "label": "Before",
+        "text": "IMPORTANT: Keep it under 200 words.\nALWAYS include timestamps!\nNEVER invent quotes. Quotes MUST be word for word!!\nCRITICAL: Include the sponsor line exactly.\nIMPORTANT: Do NOT spoil the ending.\nALWAYS use a warm tone."
+      },
+      "right": {
+        "label": "After",
+        "text": "Two rules must hold:\n1. Quote guests only word for word from the transcript. A misquote damages their trust.\n2. Include the sponsor line exactly. The wording is contractual.\n\nStyle: under 200 words, warm, a timestamp for each topic, three links at the end, never the word \"journey\". Describe part three without revealing the ending."
+      },
+      "verdict": "Zero capitals. The two rules that matter are now hard to miss.",
+      "narration": "Here is the result. The two rules that matter have their own short section at the top, each with its reason. They are emphasized by position and by being set apart, without a single capital letter. Everything else became one calm paragraph of style guidance. The spoiler rule now says what to do, describe part three without revealing the ending, so the model has a target instead of a threat."
+    },
+    {
+      "type": "table",
+      "heading": "When emphasis is worth spending",
+      "columns": [
+        "Situation",
+        "Spend emphasis?",
+        "Do this"
+      ],
+      "rows": [
+        [
+          "Rule slips despite clear wording and good placement",
+          "Yes, lightly",
+          "One marker, such as the word Important"
+        ],
+        [
+          "Rule is new and you fear it may slip",
+          "Not yet",
+          "State it plainly and test first"
+        ],
+        [
+          "Rule is already followed",
+          "No",
+          "Leave it alone"
+        ],
+        [
+          "Emphasized rule is being over-applied",
+          "Remove it",
+          "Calm wording plus the reason and scope"
+        ]
+      ],
+      "narration": "When is emphasis worth it? When a rule keeps slipping even after you have worded it clearly and placed it well. Then one light marker is reasonable. Do not add emphasis in advance out of worry, and do not add it to rules that already work. If a stressed rule is being applied too widely, take the emphasis off and add the reason and the scope. How strongly models react to emphasis varies, so check on the model you use."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Emphasis signals priority only when most of the prompt is quiet",
+        "Limit it to the one or two rules that must not fail",
+        "Rewrite the rest as calm instructions with reasons",
+        "Try position and structure before capitals"
+      ],
+      "narration": "To close. Emphasis works as a signal only when it is scarce. Budget it for the one or two rules whose failure would do real damage, and rewrite everything else in a calm voice with reasons. Reach for position and structure before capitals. In the exercise you will run the audit on a loud prompt and see what changes."
+    }
+  ],
+  "takeaways": [
+    "When every instruction is emphasized, emphasis stops telling the model what matters most.",
+    "Heavily stressed rules can be over-applied, reaching into cases they were never meant for.",
+    "Keep emphasis for the one or two rules whose failure does real damage.",
+    "Replace the rest with calm wording, a reason and good placement."
+  ],
+  "template": {
+    "title": "Two-rule emphasis layout",
+    "body": "[TASK IN ONE OR TWO SENTENCES]\n\nTwo rules must hold:\n1. [RULE WHOSE FAILURE DOES REAL DAMAGE]. [REASON]\n2. [SECOND SUCH RULE, OR DELETE THIS LINE]. [REASON]\n\nEverything else is guidance:\n- [PLAIN INSTRUCTION, WITH A REASON IF IT HELPS]\n- [PLAIN INSTRUCTION]\n- [PLAIN INSTRUCTION]\n\nFormat: [OUTPUT FORMAT]"
+  },
+  "exercise": {
+    "task": "Find a prompt with heavy emphasis, yours or a shared one, or use the starter. Count the emphasis markers. Pick the one or two rules whose failure would do real damage and give them their own short section with reasons. Rewrite every other rule as a calm sentence. Run the loud and the quiet version on the same input and compare: did any rule slip, and which output reads more naturally?",
+    "starter": "Write a reply to this customer review. IMPORTANT: be polite!! NEVER admit legal fault. ALWAYS thank them. CRITICAL: do NOT offer refunds. MUST be under 80 words. ALWAYS sign off as The Harbour Cafe Team. NEVER argue.",
+    "checklist": [
+      "You counted the emphasis markers before and after",
+      "No more than two rules remain set apart as must-hold, each with a reason",
+      "Every other rule is a plain sentence that says what to do",
+      "You ran both versions on the same input and noted any rule that slipped"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt says \"NEVER MENTION COMPETITORS!!!\" and the assistant now refuses to answer \"does your app import files from other tools?\". What is the most likely cause?",
+      "options": [
+        "The heavy emphasis made the model apply the rule too broadly",
+        "The model did not notice the rule because it was in capitals",
+        "The rule needs one more exclamation mark to be precise",
+        "The model cannot answer questions that mention other tools"
+      ],
+      "answer": 0,
+      "why": "Strong emphasis can push a model to over-apply a rule. Calm wording with the scope and reason, such as do not compare us with rivals, fixes it."
+    },
+    {
+      "q": "You are auditing a prompt with seven rules marked IMPORTANT. How do you decide which ones keep any emphasis?",
+      "options": [
+        "Keep it on the rules that appear first in the prompt",
+        "Keep it on the one or two whose failure would do real damage",
+        "Keep it on the rules that are longest and most detailed",
+        "Keep it on all seven, but vary the wording of each marker used"
+      ],
+      "answer": 1,
+      "why": "Emphasis signals priority only when it is scarce. Ranking by damage tells you which one or two rules deserve the signal."
+    },
+    {
+      "q": "A new rule has just been added to a prompt and has not been tested yet. What is the best way to write it?",
+      "options": [
+        "In capitals, since new rules are the most likely to be missed",
+        "Repeated three times in different parts of the prompt",
+        "As a plain sentence with its reason, then test if it holds",
+        "With the word CRITICAL so that it outranks the older rules"
+      ],
+      "answer": 2,
+      "why": "Modern models usually follow clear, calm instructions. Add emphasis only if testing shows the rule still slips after clear wording and good placement."
+    }
+  ]
+}

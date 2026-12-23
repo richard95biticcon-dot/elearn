@@ -1,0 +1,151 @@
+{
+  "id": "m13-l08",
+  "title": "Presentations and Talk Tracks",
+  "summary": "Turn messy notes into a timed slide outline with one sentence-titled point per slide, then get speaker notes written for speaking.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Presentations and Talk Tracks",
+      "sub": "From messy notes to slides with one point each, and words to say.",
+      "narration": "You have eight minutes at parents' evening to explain the school's new phone policy, and a page of notes only you can decode. The usual move is to open the slide software and start typing bullets. An hour later you have fourteen slides and no talk. Start instead by handing the mess to an AI, along with what it cannot guess: who is in the room and how long you have."
+    },
+    {
+      "type": "bullets",
+      "heading": "What the model needs besides your notes",
+      "items": [
+        "Audience: who they are and what worries them",
+        "Time limit: minutes of talking, not a number of slides",
+        "The ask: what you want them to do afterwards",
+        "Setting: in a room or on a call, questions during or after"
+      ],
+      "narration": "Notes alone produce a document chopped into slides. Four extra facts turn it into a talk. The audience, including what worries them, because that decides what you address first. The time limit in minutes, which sets how much fits at all. The ask, meaning what you want people to do when you stop speaking. And the setting: a school hall with questions at the end is a different job from a video call where people interrupt."
+    },
+    {
+      "type": "compare",
+      "heading": "Topic titles versus point titles",
+      "left": {
+        "label": "A topic per slide",
+        "text": "1. Background\n2. The pilot\n3. Results\n4. Concerns\n5. Next steps"
+      },
+      "right": {
+        "label": "A point per slide",
+        "text": "1. Phones were interrupting one lesson in three\n2. We tested locked pouches in two Year 8 classes\n3. Teachers reported fewer interruptions within weeks\n4. You can always reach your child through the office\n5. Please return the form by 12 December"
+      },
+      "verdict": "Read only the titles. On the right, you have heard the talk.",
+      "narration": "The core rule is one point per slide, and the test is the title. On the left, each title names a topic. Swap in any school and any policy and those titles would still fit. On the right, each title is a full sentence that makes a claim. Read down the right column and you have the argument without seeing a single slide. People read a title before they hear you explain it, so make it state the point."
+    },
+    {
+      "type": "prompt",
+      "heading": "The outline prompt",
+      "label": "Prompt",
+      "text": "<notes>\n(my raw notes pasted here)\n</notes>\n\nTurn the notes above into a talk for parents of Year 7 and 8 pupils at a school evening. Many worry about reaching their child in an emergency. I have 8 minutes, with questions afterwards. Goal: they return the consent form by 12 December.\n\nGive me a slide outline:\n- One point per slide. Each title is a full sentence stating that point.\n- At most 3 short supporting lines per slide.\n- A time in seconds for each slide, adding up to 8 minutes.\n- Use only facts from my notes. List what you left out and why.",
+      "notes": [
+        "The worry is named, so the talk can answer it",
+        "A time budget per slide forces real choices",
+        "A list of cuts shows what was sacrificed"
+      ],
+      "narration": "Here is the request. The notes go in untouched at the top. Below them come the audience and their main worry, the eight minutes, and the goal. Then the rules. Each slide gets one point, stated as a sentence, with a time budget, and the budgets must add up to the limit. That arithmetic stops a ten-minute talk being squeezed into eight. The final line asks what was left out, so you can see the cuts."
+    },
+    {
+      "type": "prompt",
+      "heading": "Then ask for the talk track",
+      "label": "Prompt",
+      "text": "The outline works. Now write speaker notes for each slide.\n\n- Write for speaking: short sentences, plain words.\n- Do not repeat the slide text. Say what the slide cannot: the reason, the example, the story.\n- Give each slide a first sentence I can memorize and a last sentence that leads to the next slide.\n- Keep each slide's notes within its time budget.\n- Slide 4 answers the emergency worry. Be direct and warm, not defensive.\n\nThen list the 5 questions parents are most likely to ask, each with a two-sentence answer from my notes only.",
+      "notes": [
+        "Outline agreed first, words second",
+        "Openings and handovers get special care",
+        "Likely questions are part of the preparation"
+      ],
+      "narration": "Once the outline is right, ask for the talk track as a second step. The prompt on screen sets rules that suit speech. Short sentences. Notes that add to the slide instead of repeating it. A first line for each slide that you can memorize, and a closing line that hands over to the next, since openings and handovers are where a prepared line helps most. It also asks for the likely questions."
+    },
+    {
+      "type": "diagram",
+      "heading": "One slide, three layers",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Title: the point", "sub": "You can always reach your child through the office" },
+        { "label": "On the slide: the evidence", "sub": "Office line staffed 8 to 4. Messages passed on within 10 minutes." },
+        { "label": "Speaker notes: the telling", "sub": "How one urgent message reached a pupil during the pilot" }
+      ],
+      "caption": "If two layers say the same thing, one of them is wasted.",
+      "narration": "Think of each slide as three layers with different jobs. The title carries the point. The body carries the evidence: a number, a short list, a picture. The speaker notes carry what you say aloud, the explanation and the story. When a draft feels flat, the layers are usually repeating each other, and you end up reading your slide to the room."
+    },
+    {
+      "type": "steps",
+      "heading": "Rehearse, then report back",
+      "steps": [
+        { "title": "Read it aloud with a timer", "text": "Only a spoken run-through shows the real length. The model cannot hear your pace." },
+        { "title": "Mark where you stumbled", "text": "Flag long sentences and any word you would never say out loud." },
+        { "title": "Report back with specifics", "text": "For example: slide 3 ran long, and the opening of slide 5 felt stiff." },
+        { "title": "Cut, do not speed up", "text": "If you are over time, ask which slide to remove and what you would lose." }
+      ],
+      "narration": "One step cannot be delegated. Read the talk aloud with a timer running. The time budgets are estimates, since a model is not precise about word counts and has no idea how fast you speak. Note where you ran over and where a sentence tripped you. Then go back with specifics. If you are over time, ask which slide to drop. Talking faster is the fix everyone reaches for, and audiences notice."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Give notes plus audience, minutes, ask and setting",
+        "One point per slide, with the title as a full sentence",
+        "Agree the outline, then get speaker notes and likely questions",
+        "Rehearse aloud with a timer and report back"
+      ],
+      "narration": "The main points. Hand over your raw notes with the audience, the time limit and what you want people to do. Ask for one point per slide, with sentence titles and a time budget. Agree the outline before asking for speaker notes and likely questions. Then rehearse aloud and bring back what you learned. In the exercise you will turn a real set of notes into a five-minute talk."
+    }
+  ],
+  "takeaways": [
+    "Besides your notes, the model needs the audience, the time limit, your ask and the setting.",
+    "One point per slide: write each title as a full sentence that states the point.",
+    "Agree the outline first, then request speaker notes written for speaking.",
+    "Time budgets are estimates. Rehearse aloud with a timer and cut slides, not pauses."
+  ],
+  "template": {
+    "title": "Notes to slide outline and talk track",
+    "body": "[PASTE YOUR RAW NOTES]\n\nTurn the notes above into a talk.\nAudience: [WHO IS IN THE ROOM, WHAT THEY KNOW, WHAT WORRIES THEM]\nTime: [MINUTES] minutes, [QUESTIONS DURING OR AFTER]\nGoal: after the talk they should [THE ASK]\n\nStep 1. Give a slide outline. One point per slide. Each title is a full sentence stating that point. At most 3 short supporting lines per slide. Give each slide a time in seconds, adding up to the limit. Use only facts from my notes. List what you left out and why. Then stop and wait for my changes.\n\nStep 2, after I approve. Write speaker notes for each slide: short spoken sentences that add to the slide and do not repeat it, a first sentence I can memorize and a closing sentence that leads to the next slide. Then list the [NUMBER] most likely audience questions, with short answers from my notes."
+  },
+  "exercise": {
+    "task": "Find notes for something you need to present, or brain-dump ten lines about a project you know well. Ask for a five-minute slide outline for a specific audience, with one sentence-titled point per slide and a time per slide. Adjust the outline, then request speaker notes. Read the result aloud with a timer and send one round of feedback.",
+    "checklist": [
+      "Your prompt states the audience, the minutes and what you want them to do",
+      "Every slide title is a full sentence making one point",
+      "Reading the titles alone gives the argument of the talk",
+      "The speaker notes add to the slides and do not repeat them",
+      "You timed a spoken run-through and reported what ran long"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which slide title follows the rule of one point per slide?",
+      "options": [
+        "Customer Feedback: An Overview",
+        "Third Quarter Results and Next Steps",
+        "Background, Method and Key Findings",
+        "Response times halved in six months"
+      ],
+      "answer": 3,
+      "why": "It is a full sentence that makes a single claim the slide can then support. The other three name topics, and two of them pack several topics into one slide."
+    },
+    {
+      "q": "You rehearse a 10-minute talk and it takes 13 minutes. What is the best request to make next?",
+      "options": [
+        "Shorten every sentence in the speaker notes a little",
+        "Add a reminder on each slide for me to speak faster",
+        "Tell me which slide to cut and what I would lose",
+        "Move the extra material into smaller text on the slides"
+      ],
+      "answer": 2,
+      "why": "Three minutes over is a content problem, and removing a slide is a clean decision you can weigh. Trimming everywhere weakens every slide, and rushing or shrinking text moves the problem to the audience."
+    },
+    {
+      "q": "Why give the model the audience's main worry along with your notes?",
+      "options": [
+        "So the model can add facts about that worry from its own knowledge",
+        "It shapes what the talk must address, and how early",
+        "It makes the model write longer speaker notes per slide",
+        "Models produce more slides when an audience is described"
+      ],
+      "answer": 1,
+      "why": "A talk is organized around what the listeners need settled before they will act. The facts should still come only from your notes, not from the model's general knowledge."
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "m12-l01",
+  "title": "Prompting Is a Loop, Not a Shot",
+  "summary": "Treat your first prompt as a hypothesis and work the loop of draft, run, read and revise until the output does its job.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Prompting Is a Loop, Not a Shot",
+      "sub": "The first prompt is a guess. The skill shows in what you do with the result.",
+      "narration": "Nora runs a small café and needs a weekend barista. She types one line asking for a job ad and gets back something that sounds like a hotel chain wrote it. She sighs and hits regenerate. Then again. Three rerolls later she has three versions of the same wrong ad. Her luck was never the problem. She skipped the step where you read the result and change the prompt."
+    },
+    {
+      "type": "bigidea",
+      "text": "Your first prompt is a hypothesis about what the model needs. The output is the test result.",
+      "sub": "Rerolling repeats the test. Revising changes the hypothesis.",
+      "narration": "Here is the shift that makes the rest of this module work. A prompt is a guess about what the model needs to hear in order to produce what you want. Sending it runs the experiment, and what comes back tells you how good the guess was. Skilled prompters do not expect a perfect first try. They expect to go around a loop, and they get quick at it."
+    },
+    {
+      "type": "diagram",
+      "heading": "The loop",
+      "layout": "cycle",
+      "nodes": [
+        {
+          "label": "Draft",
+          "sub": "Write the simplest prompt that could work"
+        },
+        {
+          "label": "Run",
+          "sub": "Send it and get a real output"
+        },
+        {
+          "label": "Read",
+          "sub": "Compare the output with what you needed"
+        },
+        {
+          "label": "Revise",
+          "sub": "Change the prompt to close the gap"
+        }
+      ],
+      "caption": "Every lap should change something on purpose.",
+      "narration": "Four steps, in a circle. Draft: write the simplest prompt that could plausibly work. Run: send it and get a real output, because you cannot judge a prompt by staring at it. Read: compare what came back with what you needed, and name the gap. Revise: change the prompt to close that gap. Then go around again. Everyday tasks often settle after a couple of laps. Prompts you plan to reuse deserve more."
+    },
+    {
+      "type": "chat",
+      "heading": "Lap one: run it, then read it",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Write a job ad for a barista."
+        },
+        {
+          "role": "ai",
+          "text": "Join our dynamic team! We are seeking a passionate, customer-focused Barista to deliver exceptional beverage experiences in a fast-paced environment. Competitive pay. Apply today!"
+        }
+      ],
+      "narration": "Here is Nora's first lap. The output is not broken. It is a fair answer to a seven word prompt. So read it for gaps. There is no café name, no hours and no pay, and the voice belongs to a large company. Each of those gaps is something the prompt never mentioned. The model filled every hole with the most typical choice, and it will do the same on every reroll."
+    },
+    {
+      "type": "table",
+      "heading": "Three laps on one job ad",
+      "columns": [
+        "Lap",
+        "What the read found",
+        "What changed"
+      ],
+      "rows": [
+        [
+          "1",
+          "Sounds like a chain. No hours, no pay.",
+          "Added the café, the hours, the pay and a plain voice"
+        ],
+        [
+          "2",
+          "Right facts, but 300 words. It is for a window sign.",
+          "Added a 70-word limit and where it will hang"
+        ],
+        [
+          "3",
+          "Fits the sign. Nobody knows how to apply.",
+          "Added a last line on how to apply"
+        ]
+      ],
+      "narration": "Follow her three laps. On the first read, the ad sounds like a chain and lacks the facts, so she adds them. On the second, the facts are right but the ad is far too long for a sign in the window, so she gives a length and says where it will hang. On the third it fits, but nobody is told how to apply. Each lap showed what was missing, and each revision closed it."
+    },
+    {
+      "type": "prompt",
+      "heading": "The prompt after three laps",
+      "label": "Prompt, version 4",
+      "text": "Write a job ad for a weekend barista at Fern and Fig, a 20-seat neighborhood café.\n\nFacts: Saturdays and Sundays, 7am to 2pm. $18 an hour plus tips. Some espresso experience needed. We train on everything else.\n\nVoice: plain and warm, like a note from the owner.\n\nLength: under 70 words. It will be printed as a small sign for the window.\n\nEnd with how to apply: drop in any weekday after 2pm and ask for Nora.",
+      "notes": [
+        "Lap 1 added the facts and the voice",
+        "Lap 2 added the length and the sign",
+        "Lap 3 added the last line"
+      ],
+      "narration": "This is the prompt after lap three. Look at where its lines came from. None of them required clever planning. Each one answers a gap that showed up in a real output. That is the practical case for looping: you cannot predict everything a model will get wrong, but you can see it once it happens. The prompt grows only where the evidence says it must."
+    },
+    {
+      "type": "bullets",
+      "heading": "Loop rules that save time",
+      "items": [
+        "Start simple. Add only what a read proves is missing.",
+        "Reroll only to check whether a problem repeats",
+        "One-off task: revise with a follow-up message",
+        "Reusable prompt: edit the prompt itself and run it fresh",
+        "Stop when the output does its job"
+      ],
+      "narration": "A few rules keep the loop quick. Start simple, and add only what a read proves is missing. Regenerating has one honest use: checking whether a problem repeats or was a fluke. For a one-off task, a follow-up message in the same chat is the fastest revision. For a prompt you will reuse, edit the prompt itself and run it in a fresh chat, so the fix lives where you will find it next time. And stop when the output does its job."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The first prompt is a hypothesis. The output is the test.",
+        "Draft, run, read, revise, and go around again",
+        "Rerolling repeats the test. Revising changes it.",
+        "Stop when the output does its job"
+      ],
+      "narration": "So, keep this. Your first prompt is a hypothesis, and the output is the test result. The loop is draft, run, read, revise. Rerolling without a change mostly returns the same problem in different words. In the exercise you will take one small task around the loop three times and note what each read found."
+    }
+  ],
+  "takeaways": [
+    "A first prompt is a hypothesis. Running it is the test, and the output is your evidence.",
+    "The loop: draft a simple prompt, run it, read the gap, revise to close it.",
+    "Regenerate only to check whether a problem repeats. To fix it, change the prompt.",
+    "For prompts you reuse, put the fix in the prompt itself. Stop when the output does its job."
+  ],
+  "exercise": {
+    "task": "Pick a small real task, or use the starter. Run it as written. Then go around the loop three times: after each output, write one sentence naming the biggest gap between what you got and what you needed, change the prompt to close only that gap, and run the new version in a fresh chat. Keep all the versions so you can see how the prompt grew.",
+    "starter": "Write an out-of-office message for next week.",
+    "checklist": [
+      "After each run you wrote down a specific gap, not just better or worse",
+      "Each revision changed the prompt itself, not only a follow-up message",
+      "Every line you added traces back to something you saw in an output",
+      "The final output could be used as it is, or with a light edit"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for a product announcement and the result leaves out the launch date. You regenerate four times and the date is still missing. What does that tell you?",
+      "options": [
+        "The model is unreliable today, so you should try again later",
+        "The prompt never supplied the date, so no reroll can add it",
+        "The conversation is too long and needs to be restarted",
+        "The model needs a firmer instruction to try harder"
+      ],
+      "answer": 1,
+      "why": "A problem that repeats across reruns points at the prompt. The model cannot include a fact it was never given, so the fix is a revision, not another roll."
+    },
+    {
+      "q": "Which of these is the read step of the loop done well?",
+      "options": [
+        "Deciding whether the output feels good or bad overall",
+        "Checking the output for spelling and grammar mistakes",
+        "Asking the model to rate its own answer out of ten",
+        "Naming the specific gap between the output and what you needed"
+      ],
+      "answer": 3,
+      "why": "A specific gap, such as too long for the sign or missing the pay, tells you what to change. A general feeling gives the revise step nothing to work with."
+    },
+    {
+      "q": "You have a saved prompt you run every Monday to draft a team update. This week's output is too formal. What is the best way to apply the fix?",
+      "options": [
+        "Edit the saved prompt to describe the voice, then rerun it",
+        "Reply 'less formal' in the chat and copy the improved result",
+        "Regenerate until a casual version appears and keep that one",
+        "Start the chat with 'BE CASUAL' in capitals before pasting the prompt"
+      ],
+      "answer": 0,
+      "why": "A follow-up fixes this week's draft only. Putting the fix in the saved prompt means next Monday's run starts from the improved version."
+    }
+  ]
+}

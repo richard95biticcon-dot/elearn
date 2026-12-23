@@ -1,0 +1,147 @@
+{
+  "id": "m18-l01",
+  "title": "What a System Prompt Is For",
+  "summary": "Understand what a system prompt does on every turn, what belongs in one, and which promises it cannot keep on its own.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "What a System Prompt Is For",
+      "sub": "The standing brief behind every reply an assistant gives.",
+      "narration": "Picture a small online plant shop called Fernhill. It is fictional, and it is our running example for this whole module. Fernhill wants an AI assistant on its website to answer customers at eleven at night, while the team sleeps. That assistant will meet thousands of strangers with nobody there to coach it. Everything it knows about the job has to be written down once, in advance. That document is the system prompt."
+    },
+    {
+      "type": "diagram",
+      "heading": "What the model reads on every turn",
+      "layout": "stack",
+      "nodes": [
+        { "label": "System prompt", "sub": "Written once by you. Sent again with every turn." },
+        { "label": "Conversation so far", "sub": "Earlier messages from the customer and the assistant." },
+        { "label": "Newest message", "sub": "What the customer just asked." }
+      ],
+      "caption": "The system prompt is not remembered from the start. It is re-read each time.",
+      "narration": "Here is the mechanism. Each time a customer sends a message, the model reads the whole stack on screen from the top: your system prompt, the conversation so far, then the newest message. It does not remember your instructions from earlier. It is handed them again on every turn. That is why a system prompt works as a standing brief. Whatever you write there is present for every single reply."
+    },
+    {
+      "type": "table",
+      "heading": "What belongs where",
+      "columns": ["In the system prompt", "In the user message"],
+      "rows": [
+        ["True in every conversation", "True for this request only"],
+        ["Who the assistant is and who it serves", "The customer's actual question"],
+        ["Shop facts and policies", "Their order number or photo"],
+        ["Rules, tone and format defaults", "A one-off preference"]
+      ],
+      "narration": "So what goes in it? Use one test. If something is true in every conversation, it belongs in the system prompt. If it is true only for this request, it belongs in the user's message. The shop's policies and its default tone are standing facts. A customer's order number is not. If you have ever pasted the same background paragraph into chat after chat, you have already invented the system prompt. You were doing it by hand."
+    },
+    {
+      "type": "prompt",
+      "heading": "Fernhill, version zero",
+      "label": "System prompt",
+      "text": "You are the customer support assistant for Fernhill, an online shop that sells houseplants, pots and plant care accessories.\n\nYou help customers with orders, delivery, returns and basic plant care.\n\nCustomers are mostly beginners, so use plain language and keep answers short.\n\nIf you are not sure of an answer, say so and suggest emailing help@fernhill.example.",
+      "notes": [
+        "Four sentences is a real system prompt",
+        "Role, purpose, audience and one fallback"
+      ],
+      "narration": "Here is Fernhill's first system prompt. Four sentences. It says who the assistant is, what it helps with, who it talks to, and what to do when unsure. That is already enough to change every reply. It is also plainly incomplete: no delivery prices, no returns policy, no rules. Good. Across this module we add those sections one lesson at a time, and only when the assistant shows it needs them."
+    },
+    {
+      "type": "compare",
+      "heading": "Same question, with and without the brief",
+      "left": {
+        "label": "No system prompt",
+        "text": "Customer: My plant arrived with brown leaves.\n\nAssistant: Brown leaves have many possible causes: overwatering, underwatering, low humidity, sunburn, pests or root damage. Here are eight things to check, starting with your watering schedule..."
+      },
+      "right": {
+        "label": "With version zero",
+        "text": "Customer: My plant arrived with brown leaves.\n\nAssistant: Sorry it turned up like that. A few brown tips after a journey in a box are common and usually harmless. If it looks worse than that, I'm not sure what we can offer, so please email help@fernhill.example with a photo."
+      },
+      "verdict": "Same model. Four sentences turned a plant encyclopedia into a shop assistant.",
+      "narration": "Watch what four sentences do. On the left, with no system prompt, the model answers like an encyclopedia of plant problems. On the right, the same model answers like someone who works at the shop: brief, plain, aware that this plant just came out of a box. Notice the weak spot. It does not know Fernhill's guarantee, so it falls back on the email address. A brief shapes behavior. It cannot supply facts nobody wrote down."
+    },
+    {
+      "type": "table",
+      "heading": "What it can and cannot guarantee",
+      "columns": ["It can", "It cannot"],
+      "rows": [
+        ["Set role, tone and focus for every reply", "Guarantee a rule is followed every time"],
+        ["Supply facts the model would not know", "Add knowledge you did not write down"],
+        ["Make good behavior the default", "Stop a determined user from pushing back"],
+        ["Stay out of the customer's view", "Stay secret. Assume it can be revealed"]
+      ],
+      "narration": "Now the honest part. A system prompt is strong influence, not enforcement. Models are generally trained to give it more weight than a user's message, and they follow it most of the time. Most is not all. A rule can slip in a long conversation, a persistent user can sometimes talk the assistant round, and the text itself can be coaxed out. So keep passwords and anything confidential out of it."
+    },
+    {
+      "type": "bigidea",
+      "text": "A system prompt sets defaults. Code sets guarantees.",
+      "sub": "If a failure would be expensive, enforce the limit outside the prompt.",
+      "narration": "The prompt is for behavior you want by default: the voice, the knowledge, the judgment calls. Anything that must never happen needs a second line of defense. If the assistant must not issue refunds, do not give it a tool that can. If a discount has a ceiling, the checkout enforces it. The prompt makes the right thing likely. The system around it makes the wrong thing impossible."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The system prompt is re-read on every turn",
+        "Put in what is true for every conversation",
+        "It sets strong defaults, not guarantees",
+        "Hard limits and secrets live outside the prompt"
+      ],
+      "narration": "To recap. The system prompt is the standing brief the model reads again on every turn. It holds whatever is true in every conversation. It sets strong defaults, and it cannot promise perfect obedience or secrecy, so real limits are enforced elsewhere. In the exercise you will write a four-sentence system prompt for an assistant of your own and see how much those four sentences change."
+    }
+  ],
+  "takeaways": [
+    "A system prompt is the standing brief the model reads again on every turn of every conversation.",
+    "It holds what is always true: who the assistant is, what it knows, its rules and its default style.",
+    "It is strong influence, not enforcement. Rules can still slip and the text can be revealed.",
+    "Enforce hard limits in code and permissions, and keep secrets out of the prompt."
+  ],
+  "template": {
+    "title": "Minimal system prompt starter",
+    "body": "You are the [ROLE] for [ORGANIZATION OR PROJECT], which [ONE LINE ON WHAT IT DOES].\n\nYou help [WHO YOU SERVE] with [THE THREE OR FOUR THINGS IN SCOPE].\n\nThey are usually [WHAT THEY KNOW AND NEED], so [HOW TO PITCH YOUR ANSWERS].\n\nIf you are not sure of an answer, say so and [WHERE TO SEND THEM INSTEAD]."
+  },
+  "exercise": {
+    "task": "Pick an assistant you could genuinely use: for your team, a side business, a club or a class. Write a four-sentence system prompt for it using the template. In any AI chat tool, open a fresh chat and ask one typical question with no setup. Then open a second chat, send your system prompt first using the starter (or put it in your tool's custom instructions), and ask the same question. Compare the two answers.",
+    "starter": "Treat the text below as your standing instructions for this whole conversation. Reply only with the word Ready.\n\n[PASTE YOUR FOUR SENTENCES HERE]",
+    "checklist": [
+      "Your prompt says who the assistant is and who it serves",
+      "It names the few things the assistant helps with",
+      "It includes a fallback for when the assistant is unsure",
+      "Everything in it is true for every conversation, not just one",
+      "The second answer differs in focus or tone from the first"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A gym is setting up a member-support assistant. Which of these belongs in the system prompt rather than in a user message?",
+      "options": [
+        "A member's question about freezing their plan",
+        "The membership number that a member types in",
+        "The gym's opening hours and cancellation policy",
+        "A request to make this one answer much shorter"
+      ],
+      "answer": 2,
+      "why": "Opening hours and policy are true in every conversation, so they are standing information. The other three belong to one member or one request."
+    },
+    {
+      "q": "Your assistant must never approve a discount above 10 percent. What is the most reliable design?",
+      "options": [
+        "Have the checkout system reject larger discounts",
+        "Write the limit in capital letters in the prompt",
+        "Repeat the rule at the top and bottom of the prompt",
+        "Tell the assistant the rule is extremely important"
+      ],
+      "answer": 0,
+      "why": "A system prompt makes behavior likely, not certain. A limit that must hold every time needs enforcing in code, with the prompt explaining the rule on top."
+    },
+    {
+      "q": "A teammate wants to put the admin panel password in the system prompt so the assistant can give it to staff who ask. What is the main problem?",
+      "options": [
+        "Passwords use too many tokens on every turn",
+        "The model cannot read text that contains symbols",
+        "System prompts are deleted after each reply",
+        "System prompt text can be drawn out by users"
+      ],
+      "answer": 3,
+      "why": "Treat a system prompt as something a persistent user could reveal. Secrets and credentials belong in systems with real access control."
+    }
+  ]
+}

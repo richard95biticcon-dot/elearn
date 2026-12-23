@@ -1,0 +1,139 @@
+{
+  "id": "m23-l06",
+  "title": "Refactoring Without Breaking Things",
+  "summary": "Refactor safely with AI: fix the scope, keep behavior unchanged, move in small steps and run the tests after every step.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Refactoring Without Breaking Things",
+      "sub": "Change the shape of the code. Leave what it does alone.",
+      "narration": "You ask an AI to clean up a messy three hundred line payroll function. What comes back is lovely: six tidy functions, clearer names, half the length. It also changed how overtime is rounded, renamed a column the accounting system depends on, and removed an odd-looking check that was there for a reason. Each change looked like an improvement. Refactoring with AI goes wrong when tidying and changing get mixed together."
+    },
+    {
+      "type": "bigidea",
+      "text": "Refactoring changes structure, never behavior.",
+      "sub": "Same inputs, same outputs, before and after.",
+      "narration": "Refactoring means reorganizing code so it is easier to read and change, while it does exactly what it did before. The trouble is that a model asked to improve code will improve everything it notices. It fixes things that look like bugs, modernizes old patterns and renames whatever seems unclear. A phrase like clean this up sets no boundary at all. So you set it: structure only, behavior identical."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A refactoring prompt, labeled",
+      "parts": [
+        { "kind": "goal", "text": "Refactor build_payroll_export in payroll.py so it is easier to read and change." },
+        { "kind": "constraints", "label": "Behavior", "text": "Behavior must stay identical: the same input must produce the same CSV file. If you find a bug, report it. Do not fix it." },
+        { "kind": "constraints", "label": "Do not touch", "text": "Do not change the function's name or arguments, the CSV column names or their order, or any file other than payroll.py." },
+        { "kind": "steps", "text": "Work in small steps: one extraction or rename at a time. List the steps you plan before you start." },
+        { "kind": "check", "text": "After each step, run the tests and stop if any fail. Show me the diff for each step before the next one." }
+      ],
+      "narration": "This prompt has five parts. The goal says why you want the refactor. The behavior rule says nothing may change, and that bugs get reported instead of fixed. The scope lists what is off limits: the function's name, the columns of the export, every other file. Then the working method, small steps listed up front, and the check after each one. That scope line is what would have protected the accounting import."
+    },
+    {
+      "type": "steps",
+      "heading": "The safe refactoring loop",
+      "steps": [
+        { "title": "Make sure tests exist", "text": "None? First ask for tests that capture what the code does today." },
+        { "title": "Agree on the steps", "text": "A numbered list, each step one structural change." },
+        { "title": "Do one step", "text": "One extraction, one rename or one move." },
+        { "title": "Run the tests", "text": "Pass: continue. Fail: undo that one step and look." },
+        { "title": "Commit, then repeat", "text": "A save point after each step keeps mistakes cheap." }
+      ],
+      "narration": "The method is a loop. First make sure tests exist. If the code has none, ask for tests that record what it does today, quirks included, before anything is moved. Then agree on a numbered list of steps. Do one. Run the tests. If they pass, save that state and continue. If they fail, undo only that step. You are never more than one small change away from working code."
+    },
+    {
+      "type": "compare",
+      "heading": "One big rewrite versus one small step",
+      "left": { "label": "Big rewrite", "text": "Rewrite payroll.py to be clean and modern." },
+      "right": { "label": "Small step", "text": "Step 1 of 5: move the overtime calculation into its own function, calculate_overtime. Change nothing else. Run the tests, then show me the diff." },
+      "verdict": "When a small step breaks something, you know exactly which change did it.",
+      "narration": "Why insist on small steps when the model could do everything in one go? Because of what happens when something breaks. After a full rewrite, a failing test could be caused by any of a hundred changes. After one small step, the cause is the step you just took. Small diffs are also the only kind a person actually reads. A change you can review in one minute gets reviewed."
+    },
+    {
+      "type": "chat",
+      "heading": "Found a bug? Report it, leave it",
+      "turns": [
+        { "role": "ai", "text": "Step 1 done, tests pass. While moving the overtime logic I noticed that shifts crossing midnight are counted on the earlier day. That may be unintended. I left it as it is." },
+        { "role": "user", "text": "Good, leave it. Add it to a list of findings and continue with step 2." },
+        { "role": "ai", "text": "Noted. Step 2 done: clearer variable names in the export loop. Tests pass, 14 of 14." }
+      ],
+      "narration": "Here the rule about bugs pays off. The model spots something suspicious in the overtime logic, says so, and leaves it alone. That may feel wasteful, but it protects you. If pay figures change next month, you want that to be a deliberate fix, reviewed on its own, after someone in payroll confirms it really was a bug. A refactor that also fixes things can no longer be checked by comparing before and after."
+    },
+    {
+      "type": "bullets",
+      "heading": "Know the limits of your safety net",
+      "items": [
+        "Tests protect only the behavior they cover",
+        "For exports and reports, compare old and new output on real data",
+        "No tests and no time to add them? Keep the change very small",
+        "A quick tidy-up in code you are already editing needs less ceremony"
+      ],
+      "narration": "Some honesty about the safety net. Tests guard only what they cover, and old code is often thinly covered. For anything that produces a file or a report, add a second check: run the old and new versions on the same real data and compare the results. And keep a sense of proportion. Renaming one variable does not need a five step plan."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Refactoring changes structure, not behavior",
+        "State the scope: what must not be touched",
+        "One small step at a time, tests after each",
+        "Bugs found along the way are reported, not fixed"
+      ],
+      "narration": "To recap. A refactor changes how code is organized and nothing about what it does. Say that in the prompt, and name what is off limits. Work in small steps with the tests run after each one. Have bugs reported and handled separately. In the exercise, you will write a refactoring prompt, review the list of steps the AI proposes, and let it take only the first."
+    }
+  ],
+  "takeaways": [
+    "A refactor changes structure only. Say that behavior must stay identical.",
+    "Name the scope: public names, file formats and files that must not be touched.",
+    "Work in small steps and run the tests after each, so a failure points at one change.",
+    "Have bugs reported, not fixed, so behavior changes are reviewed on their own."
+  ],
+  "template": {
+    "title": "Behavior-preserving refactor",
+    "body": "Refactor [FUNCTION, FILE OR MODULE] so that [WHAT SHOULD IMPROVE, SUCH AS READABILITY OR DUPLICATION].\n\nRules:\n- Behavior must not change. Same inputs, same outputs.\n- Do not touch: [PUBLIC NAMES, FILE FORMATS, FILES OR AREAS THAT ARE OFF LIMITS]\n- If you find a bug or something odd, report it and leave it as it is.\n\nProcess:\n1. First list the small steps you plan, one structural change each. Wait for my go-ahead.\n2. Do one step at a time.\n3. After each step run [TEST COMMAND] and show me the result and the diff.\n4. If a test fails, undo that step and tell me what happened.\n\nIf no tests cover this code, stop and propose tests that capture its current behavior first."
+  },
+  "exercise": {
+    "task": "Find a messy piece of code, or use any long function an AI wrote for you earlier. Rewrite the starter into a refactoring prompt that states the goal, says behavior must not change, lists what is off limits, and asks for a numbered list of small steps before any edit. Review the list, split any step that does more than one thing, then let the AI do step one only and check the result.",
+    "starter": "Clean up this code and make it better.",
+    "checklist": [
+      "Your prompt says behavior must stay the same and bugs are reported, not fixed",
+      "It names at least one thing that must not be touched",
+      "The AI listed its steps before editing anything",
+      "Each step makes one structural change",
+      "Tests or an output comparison ran after the first step"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "During a refactor, the AI notices that a tax calculation rounds incorrectly. What should your prompt have told it to do?",
+      "options": [
+        "Fix it immediately, since it is already in that code",
+        "Report it and leave the behavior unchanged",
+        "Remove the calculation until someone reviews it",
+        "Rewrite the tax module from the ground up"
+      ],
+      "answer": 1,
+      "why": "A refactor must not change behavior. Reported separately, the bug can be confirmed, fixed and tested as its own deliberate change."
+    },
+    {
+      "q": "You want an AI to restructure a report generator that has no tests. What is the best first request?",
+      "options": [
+        "Tests that capture what the code does today",
+        "A complete rewrite in a more modern style",
+        "A promise from the model to be extra careful",
+        "The refactor first, with tests added afterwards"
+      ],
+      "answer": 0,
+      "why": "Without tests there is no way to show that behavior stayed the same. Tests that record current behavior give every later step a safety net."
+    },
+    {
+      "q": "After step 4 of a seven-step refactor, two tests fail. Which response fits the small-steps approach?",
+      "options": [
+        "Finish the remaining steps, then fix all failures",
+        "Edit the two tests so that they pass again",
+        "Start again with one large rewrite prompt",
+        "Undo step 4 and examine what that step changed"
+      ],
+      "answer": 3,
+      "why": "Because each step is one small change, the failure must come from step 4. Undoing it returns you to working code and points to the cause."
+    }
+  ]
+}

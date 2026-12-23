@@ -1,0 +1,141 @@
+{
+  "id": "m08-l02",
+  "title": "Long Material on Top, Question at the Bottom",
+  "summary": "Lay out a prompt with long documents so the material comes first, wrapped and labeled, and your instructions and question come last.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Long Material on Top, Question at the Bottom",
+      "sub": "Where you put the question changes how well it gets answered.",
+      "narration": "Say you paste a forty-page home inspection report into a chat and ask which problems are worth negotiating over. The answer comes back vague, and it skips the roof entirely. One likely reason: you asked the question first and pasted the report under it. By the time the model had taken in forty pages about gutters and wiring, your question was a long way back. The fix costs nothing. Change the layout."
+    },
+    {
+      "type": "diagram",
+      "heading": "The long-document layout",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Optional one-line intro", "sub": "Says what is coming: two documents, then a question" },
+        { "label": "Documents", "sub": "Each wrapped in its own tags, with a name and a date" },
+        { "label": "Situation and instructions", "sub": "Who you are, what you are deciding, how to use the documents" },
+        { "label": "The question", "sub": "The final line, right before the answer starts" }
+      ],
+      "caption": "Bulk on top. Everything you wrote yourself goes underneath it.",
+      "narration": "Here is the layout for long material. Documents go on top, each one wrapped and labeled. Below them goes everything you wrote yourself: your situation, how the documents should be used, and finally the question, as the last line. In the previous lesson, who and why came first. With pages of material, you can still open with one short line that says what is coming. Everything else of yours moves to the bottom."
+    },
+    {
+      "type": "prompt",
+      "heading": "The layout in a real prompt",
+      "label": "Prompt",
+      "text": "Two documents about a house I am buying, then my question.\n\n<inspection_report date=\"12 May\">\n[40 pages pasted here]\n</inspection_report>\n\n<seller_disclosure date=\"2 April\">\n[6 pages pasted here]\n</seller_disclosure>\n\nI am a first-time buyer. My offer of 310,000 was accepted and I have 5 days to ask for repairs or a price cut.\n\nUsing only the two documents, which three problems give me the strongest case to negotiate? Quote the sentence that describes each one.",
+      "notes": [
+        "One line up top says what is coming",
+        "Each document has its own tags and a date",
+        "The question is the last thing the model reads"
+      ],
+      "narration": "This is what it looks like. One line of orientation, then the inspection report in its own pair of tags, then the seller's disclosure in another pair, each carrying a date. Under the documents comes the buyer's situation: an accepted offer and a five-day deadline. The question is last. It also asks for the sentence behind each finding, so you can check the answer against the report yourself."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why this layout works",
+      "items": [
+        "The question sits right next to where the answer begins",
+        "Instructions are not cut off from the answer by pages of text",
+        "Labels let you and the model refer to each document by name",
+        "The effect grows with length and varies by model"
+      ],
+      "narration": "Why does position matter this much? When writing starts, the most recent text is the freshest. Put the question last and it sits right beside the answer, with no forty pages in between. The same goes for instructions such as using only the documents: placed after the material, they are still in sharp view. How large the effect is depends on the model and on the length of the material. With a single page you may see no difference at all."
+    },
+    {
+      "type": "compare",
+      "heading": "The bottom still has to do its job",
+      "left": {
+        "label": "Right place, vague ending",
+        "text": "[inspection report]\n[seller disclosure]\n\nWhat do you think? Anything I should worry about?"
+      },
+      "right": {
+        "label": "Right place, strong ending",
+        "text": "[inspection report]\n[seller disclosure]\n\nI have 5 days to ask for repairs or a price cut.\n\nRely only on these two documents. Where they disagree, say so.\n\nWhich three problems give me the strongest case to negotiate, and what does the report say about each?"
+      },
+      "verdict": "Good placement cannot rescue a vague question. The last lines must say what you want.",
+      "narration": "Placement is only half of it. The bottom of the prompt still has work to do. On the left, the documents are in the right place, but the ending is a shrug. On the right, the ending does three jobs in order. It gives the situation. It says how to use the documents, including what to do when they disagree. And it asks one specific question. The model reads those lines last, so make them count."
+    },
+    {
+      "type": "table",
+      "heading": "Does the layout always apply?",
+      "columns": ["Situation", "What to do"],
+      "rows": [
+        ["A paragraph or two of material", "Order matters little. Keep the default from last lesson."],
+        ["Many pages pasted in", "Documents on top, question as the final line"],
+        ["A file attached, not pasted", "End your own message with the question"],
+        ["A follow-up later in the chat", "Name the document again and restate any key instruction"]
+      ],
+      "narration": "Some honest limits. With a paragraph or two of material, order makes little difference, so do not rearrange short prompts for the sake of it. When you attach a file, the tool may decide where it sits, but you still control your own message, so end it with the question. And guidance differs a little between model makers. Some suggest stating key instructions both before and after long material, a move you will meet later in this module."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Long documents go on top, wrapped and labeled",
+        "Your situation and instructions go underneath",
+        "One specific question is the final line",
+        "Short material: leave the order alone"
+      ],
+      "narration": "To recap. Long documents go on top, each wrapped and labeled. Your situation and your instructions go underneath. The specific question is the final line. And for short material, leave the order alone. The exercise asks you to try this on a real document of your own. Then run the same question with the layout reversed, and judge the difference on your own model instead of taking my word for it."
+    }
+  ],
+  "takeaways": [
+    "With long documents, paste the material first and put your instructions and question after it.",
+    "Wrap each document in its own tags or markers and label it with what it is.",
+    "The last lines carry your situation, how to use the documents, and one specific question.",
+    "For short material the order matters little, and the size of the effect varies by model."
+  ],
+  "template": {
+    "title": "Long-document layout",
+    "body": "Below are [NUMBER] documents, followed by my question.\n\n<document name=\"[NAME OF DOCUMENT 1]\" date=\"[DATE]\">\n[PASTE DOCUMENT 1]\n</document>\n\n<document name=\"[NAME OF DOCUMENT 2]\" date=\"[DATE]\">\n[PASTE DOCUMENT 2]\n</document>\n\nMy situation: [WHO YOU ARE AND WHAT YOU ARE DECIDING]\n\nRely only on the documents above. If they disagree, tell me where. Quote the passage behind each point.\n\nQuestion: [ONE SPECIFIC QUESTION]"
+  },
+  "exercise": {
+    "task": "Pick a long document you actually need to understand, such as a contract, a policy, a report or a long article, at least two pages. Build a prompt with the document on top, wrapped and labeled, then two lines about your situation, one instruction on how to use the document, and one specific question as the final line. Run it. Then ask the same question in a new chat with the question placed first, and compare the two answers.",
+    "checklist": [
+      "The document sits above everything you wrote, apart from an optional one-line intro",
+      "The document is wrapped in tags or clear start and end markers, with a label",
+      "Your final line is one specific question, not a general request for thoughts",
+      "You told the model how to use the document, for example to quote from it",
+      "You compared both layouts and noted any difference in accuracy or focus"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need the main risks in a 25-page supplier contract. Which layout should you use?",
+      "options": [
+        "Your question, then the contract, then your background",
+        "The contract, then your background, then your question",
+        "Your background, then your question, then the contract",
+        "Half the contract, then your question, then the other half"
+      ],
+      "answer": 1,
+      "why": "With long material, the document goes first and what you wrote goes last, so the question sits right before the answer begins."
+    },
+    {
+      "q": "You pasted two long documents on top and ended with: \"Thoughts?\" The answer is a bland overview. What is the most useful change?",
+      "options": [
+        "Move both documents below the question",
+        "Paste both documents a second time at the very end",
+        "Remove the labels so the two documents read as one text",
+        "End with your situation and one specific question"
+      ],
+      "answer": 3,
+      "why": "The layout was already right. The ending was the weak part: the final lines need to say what you are deciding and exactly what you want to know."
+    },
+    {
+      "q": "Why wrap each pasted document in its own tags with a name?",
+      "options": [
+        "So you and the model can tell them apart by name",
+        "Because unlabeled text is skipped when a prompt gets long",
+        "Because tags make the model read each document twice",
+        "So the prompt uses fewer tokens than plain pasted text"
+      ],
+      "answer": 0,
+      "why": "Tags and names separate the documents from each other and from your instructions, and let you say things such as which document to trust when they disagree."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "m07-l03",
+  "title": "Structured Data: JSON, CSV and Schemas",
+  "summary": "Get clean JSON or CSV by specifying field names, types and allowed values, showing one example record and setting a rule for missing data.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Structured Data: JSON, CSV and Schemas",
+      "sub": "When the reader is a spreadsheet or a program, be exact.",
+      "narration": "A person reading an answer forgives a lot. A spreadsheet forgives nothing, and neither does a script. If the model calls a field unit in one record and apartment in the next, the import breaks or, worse, loads quietly with bad data. When the output is going to software, you stop describing roughly what you want and start writing a specification."
+    },
+    {
+      "type": "steps",
+      "heading": "Four things every data request needs",
+      "steps": [
+        { "title": "Field names", "text": "List every field, spelled exactly as the receiving system expects, in order." },
+        { "title": "Types and allowed values", "text": "Text, number, true or false, a date format, or one value from a fixed list." },
+        { "title": "One example record", "text": "A filled-in record shows the shape faster than a description does." },
+        { "title": "A rule for missing data", "text": "Say what to write when the source does not contain the value." }
+      ],
+      "narration": "A specification has four parts. The field names, exactly as the receiving system expects them. The type of each field and, where it applies, the list of allowed values. One example record, filled in. And a rule for missing data. That last one is the one people forget. Without it, a model facing a gap tends to fill it with something plausible, and plausible invented data is the hardest kind to spot later."
+    },
+    {
+      "type": "prompt",
+      "heading": "A specification, not a wish",
+      "label": "Prompt",
+      "text": "Turn each tenant message below into one JSON object.\n\nFields, in this order:\n- unit: string, as written, for example \"4B\"\n- category: one of \"plumbing\", \"electrical\", \"heating\", \"appliance\", \"other\"\n- urgent: true or false. True only for no heat, no water, flooding or a safety risk\n- reported_on: date as YYYY-MM-DD, or null\n- summary: string, 12 words or fewer\n\nIf a value is not in the message, use null. Do not guess.\nReturn a JSON array only, with no text before or after it.",
+      "notes": [
+        "Allowed values are listed, not described",
+        "Missing data becomes null, never a guess",
+        "Asks for the data and nothing around it"
+      ],
+      "narration": "Here is that specification for a property manager turning tenant messages into repair tickets. Every field is named. Category must be one of five listed values, so the model cannot invent a sixth. The urgent field says what counts as urgent, because true or false is only useful when the rule behind it is written down. Dates have one format. Missing values become null. The final line asks for the data alone, since a friendly opening sentence would break a parser."
+    },
+    {
+      "type": "prompt",
+      "heading": "One example record",
+      "label": "Example in the prompt",
+      "text": "Example\n\nMessage: \"Hi, it's Dana in 4B. The kitchen tap has been dripping since Tuesday. No rush.\"\n\nOutput:\n{\"unit\": \"4B\", \"category\": \"plumbing\", \"urgent\": false, \"reported_on\": null, \"summary\": \"Kitchen tap dripping since Tuesday\"}",
+      "notes": [
+        "Shows the null rule being applied",
+        "One record is enough to fix the shape"
+      ],
+      "narration": "Then add one example: a sample input and the exact record you expect back. An example settles what a description leaves open, such as how short a summary really is. Choose one that contains a missing value. Here the tenant says Tuesday but gives no date, so the date field is null. The model sees your missing-data rule applied, which works better than stating the rule alone."
+    },
+    {
+      "type": "table",
+      "heading": "JSON or CSV?",
+      "columns": ["Format", "Good for", "Watch out for"],
+      "rows": [
+        ["JSON", "Programs, nested data, lists inside a record", "Extra text or code fences around the data"],
+        ["CSV", "Spreadsheets, flat rows with the same columns", "Commas inside values: ask for quoted fields"],
+        ["Table in chat", "People reading the answer", "Not a data format. Do not feed it to software"]
+      ],
+      "narration": "Which format? Use JSON when a program reads the result, or when records contain lists or nested parts. Use CSV, the comma separated format that spreadsheets open, when every record is a flat row with the same columns. For CSV, ask for a header row, one record per line, and quotation marks around any value containing a comma, or one address will spill across three columns. A table drawn in chat is for human eyes only."
+    },
+    {
+      "type": "diagram",
+      "heading": "Where a schema gets enforced",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Your prompt", "sub": "Explains what each field means" },
+        { "label": "Your schema", "sub": "Field names, types and allowed values, passed to the API" },
+        { "label": "Constrained reply", "sub": "The output has to match the schema" },
+        { "label": "Your check", "sub": "Shape is guaranteed. The values still need review" }
+      ],
+      "caption": "Many APIs offer structured output features. An enforced shape is not correct content.",
+      "narration": "If you build with an API instead of a chat window, look for a structured output feature. Many providers offer one. You supply a schema, a formal description of fields and types, and the response is constrained to match it. That removes most formatting failures. It does not remove judgment. The schema guarantees that category holds one of your five values, not that it holds the right one. Your prompt still has to explain each field, and details vary by provider."
+    },
+    {
+      "type": "bullets",
+      "heading": "In a chat window, check it yourself",
+      "items": [
+        "Ask for the data only, with no commentary",
+        "Count: records out should equal items in",
+        "Scan for values outside your allowed list",
+        "Big pile of input? Work in smaller batches"
+      ],
+      "narration": "In an ordinary chat nothing is enforced, so add your own checks. Ask for the data alone. Count the records: twenty messages in should mean twenty records out. Scan for values that are not on your allowed list. With a large pile of input, work in smaller batches, since long runs are where a row is most likely to be skipped or the format to slide."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Name every field, its type and its allowed values",
+        "Show one filled example record, ideally with a missing value",
+        "Missing data becomes null, not a guess",
+        "Schema features enforce shape, not truth"
+      ],
+      "narration": "To sum up. When software is the reader, write a specification: field names, types and allowed values. Add one filled example record. Make the rule for missing data null instead of a guess. Use schema enforcement when your tools offer it, and keep checking the values either way. The exercise has some messy notes waiting to become clean rows."
+    }
+  ],
+  "takeaways": [
+    "For data output, specify every field name, its type and its allowed values.",
+    "Include one filled example record; pick one that shows a missing value handled correctly.",
+    "Give a rule for missing data, such as null, so gaps stay visible instead of being guessed.",
+    "Structured output features enforce the shape of a reply. The values still need checking."
+  ],
+  "template": {
+    "title": "Structured data request",
+    "body": "Turn each [ITEM TYPE] below into one [JSON OBJECT OR CSV ROW].\n\nFields, in this order:\n- [FIELD NAME]: [TYPE], [FORMAT OR EXAMPLE]\n- [FIELD NAME]: one of [ALLOWED VALUE 1], [ALLOWED VALUE 2], [ALLOWED VALUE 3]\n- [FIELD NAME]: true or false. True only when [RULE]\n\nIf a value is not in the source, write [NULL OR EMPTY]. Do not guess.\n\nExample\nInput: [SAMPLE INPUT]\nOutput: [ONE FILLED RECORD]\n\nReturn only the data, with no text before or after it.\n\n[ITEMS TO PROCESS]"
+  },
+  "exercise": {
+    "task": "Take the three messy expense notes in the starter, or three real ones of your own, and write a prompt that turns them into CSV. Specify the column names and their order, a date format, an allowed list for category, one example row, and what to write when a value is missing. Run it, paste the result into a spreadsheet and check that every value lands in the right column.",
+    "starter": "1) Lunch with client at Rosa's, 14 Feb, 48.50, paid on company card\n2) train to Leeds and back, 62 pounds, think it was last Thursday\n3) Printer ink, Office Barn, 3 March, lost the receipt, about 30",
+    "checklist": [
+      "Every column is named and the order is fixed",
+      "At least one field has a list of allowed values",
+      "Your prompt includes one filled example row",
+      "It says what to write for missing data and tells the model not to guess",
+      "Unclear values such as \"last Thursday\" did not become an invented date"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are extracting order details into JSON. Some emails do not mention a delivery date. What should your prompt say?",
+      "options": [
+        "Use null when the date is not stated",
+        "Estimate the most likely delivery date",
+        "Leave that field out of the record",
+        "Write today's date as a placeholder"
+      ],
+      "answer": 0,
+      "why": "An explicit null keeps every record the same shape and makes the gap visible. Estimates and placeholders look like real data, and dropping the field changes the structure."
+    },
+    {
+      "q": "A priority field comes back as \"high\", \"High\", \"urgent\" and \"P1\" across different records. What is the most direct fix?",
+      "options": [
+        "Ask the model to be consistent with priorities",
+        "Add many more example records to the prompt",
+        "List the allowed values and require one of them",
+        "Run the prompt again until the labels agree"
+      ],
+      "answer": 2,
+      "why": "The field was left open, so the model chose a new label each time. A fixed list of allowed values turns the field into a choice between known options."
+    },
+    {
+      "q": "Your app uses an API feature that forces replies to match your JSON schema. What do you still need to do?",
+      "options": [
+        "Nothing, since the schema makes the output correct",
+        "Explain what each field means and check the values",
+        "Ask for the JSON twice and compare the syntax",
+        "Remind the model to close every bracket properly"
+      ],
+      "answer": 1,
+      "why": "Enforcement guarantees the shape: the right fields, types and allowed values. Whether a chosen value is correct still depends on a clear prompt and on verification."
+    }
+  ]
+}

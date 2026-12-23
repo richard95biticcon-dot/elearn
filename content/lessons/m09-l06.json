@@ -1,0 +1,131 @@
+{
+  "id": "m09-l06",
+  "title": "Edge-Case Examples",
+  "summary": "Add examples for empty, incomplete and ambiguous inputs so the model gives an honest 'not stated' instead of inventing a normal-looking answer.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Edge-Case Examples",
+      "sub": "Show the awkward cases, or the model will make them look normal.",
+      "narration": "Imagine a dental clinic that uses an AI to turn voicemail transcripts into callback slips: name, phone number, reason for calling. It works nicely until someone leaves a message without a number. The slip comes back with a phone number anyway. It looks perfectly normal. It is not the caller's. Every example the model had seen contained a number, so it supplied one. This lesson is about showing the model the awkward cases before they arrive."
+    },
+    {
+      "type": "bigidea",
+      "text": "If every example has an answer, the model learns that there is always an answer.",
+      "sub": "Show it what 'nothing here' looks like.",
+      "narration": "Here is the mechanism. Your examples do more than show a format. They also show what kind of situation to expect. If all of them are clean, complete inputs with a full answer, the pattern says that a full answer always exists. Faced with a messy input, the model follows the pattern and fills every field. An honest blank was never among the options it was shown."
+    },
+    {
+      "type": "table",
+      "heading": "Three awkward cases to cover",
+      "columns": ["Case", "At the clinic", "Honest output"],
+      "rows": [
+        ["Empty or unusable", "Static, or a garbled transcript", "No usable message"],
+        ["Missing piece", "The caller leaves no number", "Phone: not stated"],
+        ["Ambiguous", "Call me back after lunch", "The caller's words, quoted, with no guess"]
+      ],
+      "narration": "Three kinds of awkward case turn up in almost every task. First, empty or unusable input: silence, a blank field, a garbled transcript. Second, input that is fine but lacks a piece you asked for. Third, ambiguous input, where two readings are both reasonable. For each one, decide what the right output is. Usually that means saying so plainly: nothing usable, not stated, or the original words passed along without a guess."
+    },
+    {
+      "type": "prompt",
+      "heading": "Examples that include the awkward ones",
+      "label": "Prompt",
+      "text": "Turn each voicemail transcript into a callback slip: Name | Phone | Reason | When to call\n\n<example>\nTranscript: Hi, it's Ana Ruiz, 555 0142. I chipped a filling. Mornings are best.\nSlip: Ana Ruiz | 555 0142 | chipped filling | mornings\n</example>\n\n<example>\nTranscript: This is Tom Becker. I need to move my cleaning. Call me after lunch.\nSlip: Tom Becker | not stated | reschedule cleaning | \"after lunch\" (day not stated)\n</example>\n\n<example>\nTranscript: (static, no speech)\nSlip: not stated | not stated | no usable message | not stated\n</example>",
+      "notes": [
+        "One ordinary case, two awkward ones",
+        "Missing details read 'not stated'",
+        "Unclear timing is quoted, not interpreted"
+      ],
+      "narration": "The prompt on screen has three examples. The first is an ordinary message. In the second, the caller gives no number and asks for a call after lunch, so the slip marks the phone as not stated and quotes the timing as spoken. The third is pure static, and the slip says so. The model now has a pattern for missing, for unclear and for nothing at all. It no longer has to improvise one."
+    },
+    {
+      "type": "steps",
+      "heading": "Finding your edge cases",
+      "steps": [
+        { "title": "Ask what could be missing", "text": "For each part of the output, imagine an input that does not contain it." },
+        { "title": "Read real inputs", "text": "Skim a batch of actual ones. The odd cases show up quickly." },
+        { "title": "Decide the right answer", "text": "A fixed phrase, a flag for a human, or a question back to the user." },
+        { "title": "Add one example each", "text": "One example per kind of awkward case is usually enough." }
+      ],
+      "narration": "To find your own edge cases, go through the output piece by piece and ask what happens when the input does not contain it. Then read a batch of real inputs, because reality is stranger than your imagination. For each awkward case, decide the right response: a fixed phrase, a flag for a human, or a question back to the user. Then add one example that shows it. You can also ask the model to list inputs likely to break your prompt."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep the balance",
+      "items": [
+        "Most examples should still be normal cases",
+        "Too many 'not found' examples invite the model to give up early",
+        "Use one exact phrase for 'nothing', every time",
+        "Back the examples with one sentence of instruction"
+      ],
+      "narration": "Mind the proportions. If half your examples say nothing found, the model may start answering nothing found for inputs that are merely difficult. Keep normal cases in the majority, while making sure each kind of awkward case appears at least once. Use one exact phrase for a blank, so it is easy to spot or filter later. And state the rule in words too: if a detail is not in the transcript, write not stated."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "All-clean examples teach that an answer always exists",
+        "Cover empty, missing and ambiguous inputs",
+        "Show one exact phrase for 'nothing here'",
+        "Keep normal cases in the majority"
+      ],
+      "narration": "The short version: examples teach what to expect as well as what to write. If every example is clean, the model will make messy inputs look clean too. Show it an empty case, a missing piece and an ambiguous one, each with the honest answer, and keep normal cases in the majority. In the exercise, you will add edge cases to a prompt that has none, then try to break it."
+    }
+  ],
+  "takeaways": [
+    "If every example is a clean input with a full answer, the model learns that an answer always exists.",
+    "Add an example for empty input, for a missing piece and for ambiguous input, each with the honest output.",
+    "Use one exact phrase such as 'not stated' for blanks, and state the rule in words as well.",
+    "Keep normal cases in the majority so the model does not give up on inputs that are only difficult."
+  ],
+  "template": {
+    "title": "Edge-case example set",
+    "body": "[TASK IN ONE SENTENCE]\n\nIf something is missing or unclear, do not guess. Write [YOUR EXACT PHRASE FOR A BLANK].\n\n<example>\nInput: [A NORMAL, COMPLETE INPUT]\nOutput: [THE FULL ANSWER]\n</example>\n\n<example>\nInput: [ANOTHER NORMAL INPUT, DIFFERENT IN TOPIC]\nOutput: [THE FULL ANSWER]\n</example>\n\n<example>\nInput: [AN INPUT MISSING ONE PIECE]\nOutput: [THE ANSWER WITH THE BLANK PHRASE IN THAT SPOT]\n</example>\n\n<example>\nInput: [AN AMBIGUOUS OR UNUSABLE INPUT]\nOutput: [AN ANSWER THAT QUOTES OR FLAGS IT WITHOUT GUESSING]\n</example>\n\nInput: [REAL INPUT]\nOutput:"
+  },
+  "exercise": {
+    "task": "The starter extracts action items from meeting notes, and both of its examples are tidy. Write three awkward test notes: one with no action items at all, one with a task but no owner, and one with a vague item such as 'someone should look into pricing'. Run them and see what the model invents. Then add an example for the two cases it handled worst, each showing the honest answer, and rerun all three in a fresh chat.",
+    "starter": "Extract action items from meeting notes as: Task | Owner | Due\n\nNotes: Sam will send the revised quote by Friday. Lena to book the venue this week.\nSend revised quote | Sam | Friday\nBook venue | Lena | this week\n\nNotes: Omar agreed to fix the login bug before Tuesday's release.\nFix login bug | Omar | before Tuesday\n\nNotes: [YOUR TEST NOTES]",
+    "checklist": [
+      "You tested three awkward inputs before changing the prompt",
+      "Each new example shows an honest answer, not a guess",
+      "The same exact phrase marks every blank",
+      "Normal examples are not outnumbered by edge-case examples",
+      "After the change, no output contains an invented owner or date"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt extracts the invoice number, total and due date from emails. All five examples contain all three. An email arrives with no due date. What is the most likely failure?",
+      "options": [
+        "The model refuses to process the email at all",
+        "The model returns the whole email unchanged",
+        "The model fills in a plausible due date that is not in the email",
+        "The model stops and asks which date you would like to use"
+      ],
+      "answer": 2,
+      "why": "The examples taught that every field always has a value. With no pattern for a missing piece, the model tends to complete the shape with something that looks normal."
+    },
+    {
+      "q": "You add edge cases, and now six of your eight examples end in 'nothing found'. What should you expect?",
+      "options": [
+        "More 'nothing found' answers, even for inputs with an answer",
+        "Reliable handling of every awkward input from now on",
+        "No change at all, since the instructions are the same as before",
+        "Longer answers overall, because the prompt itself is longer"
+      ],
+      "answer": 0,
+      "why": "The model imitates the proportions it sees. When blank answers dominate the examples, it leans toward a blank even when the input has what you asked for."
+    },
+    {
+      "q": "A customer writes 'I need this by the 5th' and the month is unclear. Which example output teaches the best behavior for a deadline field?",
+      "options": [
+        "Deadline: the 5th of the following month",
+        "Deadline: as soon as possible",
+        "Deadline: none given by the customer",
+        "Deadline: \"the 5th\" (month not stated)"
+      ],
+      "answer": 3,
+      "why": "It passes on what the customer said and marks what is missing, without guessing. The other options either invent a detail or throw away real information."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "m26-l05",
+  "title": "Structured Outputs and JSON Mode",
+  "summary": "Use schema-enforced output for data your code depends on, and design the schema so an honest answer, including unknown, is always possible.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Structured Outputs and JSON Mode",
+      "sub": "Guarantee the shape of the output, then design the schema with care.",
+      "narration": "Imagine a property manager who wires an AI into the maintenance inbox. Tenant emails go in, repair tickets come out as JSON, and code files them. It works for weeks. Then one reply opens with a friendly sentence before the JSON, the parser fails, and a burst pipe sits unfiled until morning. Asking nicely for JSON is a request. Production code needs a guarantee, and many platforms now offer one."
+    },
+    {
+      "type": "table",
+      "heading": "Three levels of control",
+      "columns": ["Approach", "What you get", "What can still go wrong"],
+      "rows": [
+        ["Ask in the prompt", "Usually the right shape", "Extra text, missing or renamed fields"],
+        ["JSON mode", "Output that parses as JSON", "Fields may not match what you expect"],
+        ["Structured outputs", "JSON that matches your schema", "The values can still be wrong"]
+      ],
+      "narration": "Asking for JSON in the prompt works most of the time, which is not the same as every time. JSON mode, where offered, makes sure the reply parses as JSON, though not that it has your fields. Structured outputs go further. You supply a schema, and the platform constrains the model so the reply must match it: the right fields, the right types, the allowed values. Names and details vary by provider."
+    },
+    {
+      "type": "bigidea",
+      "text": "A schema guarantees the shape of an answer, never its truth.",
+      "sub": "A required field always gets filled. Make sure an honest answer is allowed.",
+      "narration": "Now the catch, and it is the main idea of this lesson. The guarantee covers shape only. If your schema demands a unit number and the email never mentions one, the model must still produce something that fits. A forced field invites a made-up value. So the craft moves from getting valid JSON to designing a schema where the honest answer, including I could not tell, is always a legal one."
+    },
+    {
+      "type": "compare",
+      "heading": "A schema that forces guesses, and one that does not",
+      "left": {
+        "label": "Forces guesses",
+        "text": "{\n  \"unit\": string,\n  \"type\": string,\n  \"urgent\": true or false,\n  \"info\": string\n}"
+      },
+      "right": {
+        "label": "Allows honest answers",
+        "text": "{\n  \"unit_number\": string or null,\n  \"issue_category\": one of plumbing, electrical, heating, appliance, other,\n  \"evidence_quote\": string,\n  \"urgency\": one of emergency, this_week, routine, unknown,\n  \"summary\": string\n}"
+      },
+      "verdict": "Clear names, closed lists, and a legal way to say unknown.",
+      "narration": "Compare two schemas for the same repair ticket. On the left, vague names, free text for the type and a yes or no for urgency. The model must commit even when the email is unclear, and your code receives a dozen spellings of plumbing. On the right: self-explanatory names, a closed category list with an other option, an urgency scale that includes unknown, and a unit number that may be empty."
+    },
+    {
+      "type": "prompt",
+      "heading": "Descriptions are prompts inside the schema",
+      "label": "Schema excerpt",
+      "text": "\"evidence_quote\": {\n  \"type\": \"string\",\n  \"description\": \"Exact sentence from the email that best shows how urgent the issue is.\"\n},\n\"urgency\": {\n  \"type\": \"string\",\n  \"enum\": [\"emergency\", \"this_week\", \"routine\", \"unknown\"],\n  \"description\": \"emergency: active leak, gas smell or no power. unknown: the email does not say enough to decide.\"\n}",
+      "notes": [
+        "Descriptions tell the model how to decide",
+        "The quote is written before the rating",
+        "Unknown is defined, not just permitted"
+      ],
+      "narration": "Every field can carry a description, and the model reads it. Treat each one as a small prompt. On screen, the urgency field spells out what counts as an emergency and when to choose unknown. Notice the order. The quote comes first and the rating second. Fields are usually written in schema order, so evidence placed first can inform the verdict. Confirm that behavior for your platform."
+    },
+    {
+      "type": "bullets",
+      "heading": "Five schema design rules",
+      "items": [
+        "Name fields so a stranger would understand them",
+        "Use enums for closed sets, with other or unknown",
+        "Allow null where the source may be silent",
+        "Put units and formats in the name or description",
+        "Keep it small and flat; every field can be wrong"
+      ],
+      "narration": "Five design rules cover most cases. Name fields so a new colleague would understand them. Use a fixed list wherever the set of answers is closed, and include other or unknown. Let a field be empty when the source may be silent. State units and date formats, so an amount is never ambiguous. And keep the schema small. Each extra field is one more thing the model can get wrong and you must check."
+    },
+    {
+      "type": "chat",
+      "heading": "The result: honest about what is missing",
+      "turns": [
+        { "role": "system", "text": "Extract a repair ticket from the tenant email. Use only what the email says." },
+        { "role": "user", "text": "Hi, the radiator in the bedroom has been cold since Monday and it's getting really chilly at night. Can someone come by? Thanks, Priya" },
+        { "role": "ai", "text": "{\"unit_number\": null, \"issue_category\": \"heating\", \"evidence_quote\": \"the radiator in the bedroom has been cold since Monday\", \"urgency\": \"this_week\", \"summary\": \"Bedroom radiator cold since Monday.\"}" }
+      ],
+      "narration": "The email never gives a unit number, so the field comes back empty and your code can ask the tenant, instead of filing a ticket for an invented flat. The guarantee still has edges. A low output limit can cut a response short. A refusal may arrive in a different form. And platforms often support only part of the full schema language. So keep validating in code, and keep checking values against the source."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "JSON mode: valid JSON. Structured outputs: your schema",
+        "Shape is guaranteed; truth is not",
+        "Clear names, enums, descriptions and a legal unknown",
+        "Evidence fields first, verdict fields after"
+      ],
+      "narration": "JSON mode gives you valid JSON, and structured outputs give you JSON that fits your schema. Neither makes the values true. That part is your schema's job: clear names, closed lists, descriptions that say how to decide, and room for unknown. Put evidence before verdicts, and keep validating in code. In the exercise you will design a schema for a messy input of your own and try to break it."
+    }
+  ],
+  "takeaways": [
+    "JSON mode ensures parseable JSON. Structured outputs constrain the reply to the schema you supply.",
+    "A schema guarantees shape, not truth. Required fields get filled even when the source is silent.",
+    "Use clear field names, enums with an unknown option, nullable fields and descriptions that say how to decide.",
+    "Place evidence fields before verdict fields, and keep validating values in code."
+  ],
+  "template": {
+    "title": "Schema design brief",
+    "body": "Help me design a JSON schema for extracting data from [TYPE OF INPUT, FOR EXAMPLE TENANT EMAILS].\n\nThe output will be used by [SYSTEM OR PERSON] to [WHAT HAPPENS NEXT].\n\nFacts I need: [LIST THE FACTS YOU WANT EXTRACTED]\n\nRules for the schema:\n- Field names a new colleague would understand, with units or formats where relevant.\n- An enum for every field with a closed set of answers, including \"other\" or \"unknown\".\n- Nullable fields wherever the input may not contain the information.\n- A description for each field that says how to decide its value.\n- An evidence field holding an exact quote, placed before any field that is a judgment.\n\nThen describe three inputs that would be hard for this schema, and give the correct output for each."
+  },
+  "exercise": {
+    "task": "Choose a messy input you handle often, such as enquiry emails, receipts or meeting notes, and write a schema of five to eight fields for it. Paste the schema and a real example into any AI chat tool and ask for JSON that follows it. Then give it an example that is missing a key fact and check whether the output admits the gap or invents a value. Revise the schema until it admits the gap.",
+    "starter": "Return JSON matching this schema exactly. Use null or \"unknown\" when the text does not say.\n\nSchema:\n[YOUR SCHEMA]\n\nText:\n[YOUR EXAMPLE]",
+    "checklist": [
+      "Every field name would make sense to someone outside your team",
+      "Closed-set fields use an enum that includes other or unknown",
+      "At least one field is nullable for information the input may lack",
+      "A judgment field is preceded by a quote or evidence field",
+      "The test with missing information produced null or unknown, not a guess"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your structured output schema has a required string field called delivery_date. Many source emails never mention a date. What will most likely happen?",
+      "options": [
+        "The platform rejects those emails with a schema validation error",
+        "The model fills in a plausible date the email never stated",
+        "The field is left out of the JSON automatically",
+        "The model asks the customer for the missing date"
+      ],
+      "answer": 1,
+      "why": "The schema must be satisfied, so a required field gets a value even without evidence. Allowing null or unknown gives the model an honest option."
+    },
+    {
+      "q": "A team switches on JSON mode and assumes every reply now has the fields their code expects. What have they overlooked?",
+      "options": [
+        "JSON mode makes replies much slower than plain text",
+        "JSON mode only works together with reasoning models",
+        "JSON mode removes the need to describe any fields",
+        "JSON mode ensures valid JSON, not a schema match"
+      ],
+      "answer": 3,
+      "why": "Valid JSON can still have missing, extra or renamed fields. Schema-constrained structured outputs, where available, are what enforce the exact shape."
+    },
+    {
+      "q": "Which field design is strongest for recording how severe a reported bug is?",
+      "options": [
+        "severity: free text written by the model in its own words",
+        "is_severe: true or false, and always required",
+        "severity: low, medium, high or unknown, each level described",
+        "sev: a whole number anywhere from 1 to 100"
+      ],
+      "answer": 2,
+      "why": "A described enum gives consistent values your code can rely on, tells the model how to choose, and includes an honest option when the report is unclear."
+    }
+  ]
+}

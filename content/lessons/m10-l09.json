@@ -1,0 +1,143 @@
+{
+  "id": "m10-l09",
+  "title": "Self-Critique and Reflection",
+  "summary": "Learn the draft, critique, revise loop: have the model review its own draft against explicit criteria, then rewrite using that critique.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Self-Critique and Reflection",
+      "sub": "A second pass with a critical eye finds what the first pass missed.",
+      "narration": "You have to give a toast at your best friend's wedding, so you ask an assistant for a draft. It opens with a line about love being a journey, tells a story that could be about any two people on earth, and runs long. You could list those problems yourself. Here is something worth knowing: so could the model, if you asked it to look. Nobody asked."
+    },
+    {
+      "type": "bigidea",
+      "text": "Writing a draft and judging a draft are different tasks. Ask for both.",
+      "sub": "Draft, critique against criteria, revise.",
+      "narration": "While a model writes, it produces the text piece by piece and does not go back. The whole draft only exists once it is finished. Reviewing is a different job. The complete text is in front of the model, and the question changes from what comes next to does this meet the standard. A model can often spot a weakness in finished text that it did not avoid while writing. Reflection puts that ability to work."
+    },
+    {
+      "type": "diagram",
+      "heading": "The reflection loop",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Draft", "sub": "A complete first version" },
+        { "label": "Critique", "sub": "Judge it against named criteria" },
+        { "label": "Revise", "sub": "Rewrite to fix what the critique found" }
+      ],
+      "caption": "One or two rounds is usually enough. After that the changes get small.",
+      "narration": "The loop has three stations. Draft: get a full first version. Critique: have the model judge that draft against criteria, without rewriting anything yet. Revise: rewrite using the critique. Keeping critique and revision apart matters. Ask for both at once, and the diagnosis tends to get rushed in favour of polishing sentences. A written critique also gives you a say. You can strike a point you disagree with before the rewrite."
+    },
+    {
+      "type": "prompt",
+      "heading": "A critique prompt with criteria",
+      "label": "Prompt",
+      "text": "Review the toast draft above as a tough but fair speech coach. Do not rewrite it yet.\n\nJudge it against these criteria:\n1. Opens with something specific to Sam and Priya, not a general line about love.\n2. Contains one story that only I could tell.\n3. Can be spoken in under 2 minutes, about 250 words.\n4. Nothing that would confuse or embarrass guests who don't know them.\n5. Ends on the couple, not on me.\n\nFor each criterion: pass or fail, the exact line that causes the problem, and a suggested fix.",
+      "notes": [
+        "Critique only: no rewriting yet",
+        "Criteria that can pass or fail",
+        "Asks for the offending line, not an opinion"
+      ],
+      "narration": "Here is the critique step for the toast. It says not to rewrite yet. It lists five criteria specific enough to pass or fail, such as a personal opening and a two-minute limit. And it demands evidence: the exact line that causes each problem. Without criteria, a model asked to critique its own draft will usually call it engaging and suggest adding a little more detail."
+    },
+    {
+      "type": "chat",
+      "heading": "Critique, then revise",
+      "turns": [
+        { "role": "ai", "text": "1. Fail: \"Love is a journey\" could open any toast. 2. Fail: \"always there for his friends\" is a claim, not a story. I need a real memory from you. 3. Fail: about 410 words. 4. Pass. 5. Fail: the last line is about you." },
+        { "role": "user", "text": "Agreed. A memory: Sam drove 4 hours to help me move a sofa, then took my door off its hinges at 2 a.m. to get it in. Revise the toast to meet all five criteria." },
+        { "role": "ai", "text": "Sam once drove four hours to help me move a sofa that would not fit through my door. At 2 a.m. he was still there, taking the door off its hinges. Priya, that is who you are marrying..." }
+      ],
+      "narration": "Watch what the critique turns up. Four of five criteria fail, each with the line responsible. The second point is the most valuable: the story is generic because the model never had a real one, and no amount of rewriting can fix that. The speaker supplies a memory, and the revision opens with it. A good critique shows you what is weak, and sometimes that the missing ingredient has to come from you."
+    },
+    {
+      "type": "bullets",
+      "heading": "Getting an honest critique",
+      "items": [
+        "Give criteria. Without them there is nothing to fail.",
+        "Ask for evidence: the line, the number, the gap",
+        "Soft review? Paste the draft into a fresh chat and ask again.",
+        "You are the editor: accept, reject or add to the critique"
+      ],
+      "narration": "Some ways to get a sharper review. Always give criteria, and ask for evidence behind each finding. If the critique seems soft, paste the draft into a new chat and ask for a review there. Without the earlier conversation, the model reads the draft cold, the way your audience will. This is worth testing on your own work. And stay in charge. A critique can invent problems, so you decide which points the revision acts on."
+    },
+    {
+      "type": "table",
+      "heading": "When to loop, and when to stop",
+      "columns": ["Situation", "What to do"],
+      "rows": [
+        ["Quick, low-stakes text", "Skip the loop. Use it or edit by hand."],
+        ["Important work with clear standards", "One round: critique, then revise."],
+        ["Second critique finds only small points", "Stop. More rounds mostly reshuffle words."],
+        ["Critique says facts are missing", "Supply them. Rewriting cannot invent them."]
+      ],
+      "narration": "Reflection costs two extra responses, so save it for work that matters and has standards you can name. The first round usually brings the biggest improvement. If a second critique turns up only small points, stop. Further rounds mostly reshuffle wording, and can sand away the parts that had character. One more caveat: a critique checks the draft against your criteria. It does not check whether the facts in it are true. That is the next lesson."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Drafting and judging are different tasks: ask for both",
+        "Critique against specific criteria, with evidence, before any rewrite",
+        "Revise from the critique, and add what only you know",
+        "Stop after one or two rounds"
+      ],
+      "narration": "Take these with you. Get a draft, then ask for a critique against specific criteria, with the evidence for each point and no rewriting yet. Review the critique yourself, supply anything only you can supply, and then ask for the revision. Stop after a round or two. The exercise has you run the full loop on a draft of your own and judge whether the revision is really better."
+    }
+  ],
+  "takeaways": [
+    "A model can often spot weaknesses in a finished draft that it did not avoid while writing it.",
+    "Critique against specific pass-or-fail criteria, and ask for the exact part that causes each problem.",
+    "Keep critique and revision as separate steps so you can edit the critique before the rewrite.",
+    "One or two rounds is usually enough. A critique checks against criteria, not whether facts are true."
+  ],
+  "template": {
+    "title": "Critique before you revise",
+    "body": "Review the draft above as [A DEMANDING REVIEWER FOR THIS KIND OF WORK]. Do not rewrite it yet.\n\nJudge it against these criteria:\n1. [CRITERION]\n2. [CRITERION]\n3. [CRITERION]\n4. [CRITERION]\n\nFor each criterion give: pass or fail, the exact part of the draft that causes the problem, and a specific fix. Then list anything you would need from me to fix it properly.\n\n(After reading the critique, send this.)\nRevise the draft to fix these points: [THE POINTS YOU ACCEPT]. Additional information: [ANYTHING ONLY YOU KNOW]. Keep everything that passed."
+  },
+  "exercise": {
+    "task": "Ask an AI for a first draft of something you need this week: a bio, a product blurb, a difficult message, or the starter. Write four specific criteria that a strong version must meet. Ask for a critique against them, with evidence and no rewriting. Strike any point you disagree with, add missing facts, then ask for the revision and compare it with the draft.",
+    "starter": "Write a 150-word bio of me for a conference program. I am a physiotherapist who has run a two-person clinic for 8 years and now trains other clinics to reduce missed appointments.",
+    "checklist": [
+      "Each of your criteria can be answered pass or fail",
+      "The critique quotes or points to specific parts of the draft",
+      "You kept the critique step separate from the revision step",
+      "You rejected or added at least one point yourself",
+      "The revision fixes the failed criteria without losing what worked"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask a model to critique its draft press release. It replies that the draft is clear and engaging, with minor room for polish. What is the most effective change?",
+      "options": [
+        "Ask it to critique again, but more harshly",
+        "Ask it to rewrite the draft from scratch",
+        "Give criteria and ask which line fails each one",
+        "Tell it that the draft was written by a complete beginner"
+      ],
+      "answer": 2,
+      "why": "Vague requests get vague reviews. Named criteria plus a demand for evidence turn the critique into a check that can actually fail."
+    },
+    {
+      "q": "Why ask for the critique and the revision as two separate steps?",
+      "options": [
+        "Models cannot critique and write in a single reply",
+        "It makes the final text longer and more detailed",
+        "It uses fewer tokens than one combined step",
+        "You can adjust the diagnosis before the rewrite"
+      ],
+      "answer": 3,
+      "why": "A separate critique keeps the diagnosis thorough and visible, and lets you reject points or add facts before the revision is written."
+    },
+    {
+      "q": "After two rounds, the third critique suggests only swapping a few synonyms. What should you do?",
+      "options": [
+        "Run more rounds until no suggestions remain",
+        "Stop and use the current version",
+        "Start again with a brand new first draft",
+        "Add stricter criteria until bigger problems appear"
+      ],
+      "answer": 1,
+      "why": "When a critique finds only cosmetic points, more rounds mostly reshuffle wording and can flatten the text. The useful gains have already been made."
+    }
+  ]
+}

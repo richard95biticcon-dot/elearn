@@ -1,0 +1,149 @@
+{
+  "id": "m16-l10",
+  "title": "Designing a Rule Hierarchy",
+  "summary": "Organize a large instruction set into principles, policies, procedures and examples, so cases no rule covers fall back to principles.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Designing a Rule Hierarchy",
+      "sub": "Principles, policies, procedures, examples. In that order.",
+      "narration": "The moderation prompt for a home cooking forum has grown to eighty rules, each added after some incident. Then a member posts that their garlic honey cures chest infections, so skip the doctor. No rule mentions health claims. The assistant has eighty rules and no idea what any of them were for, so it has nothing to reason from. It approves the post. A long rulebook covers the cases someone already thought of."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four levels of a rule set",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Principles", "sub": "Why: the few things that always hold" },
+        { "label": "Policies", "sub": "What: the rule for each known situation" },
+        { "label": "Procedures", "sub": "How: the steps for carrying out a policy" },
+        { "label": "Examples", "sub": "Illustrations of the levels above in action" }
+      ],
+      "caption": "When no policy fits, the model climbs back up to the principles.",
+      "narration": "Here is the structure that fixes it. Principles sit at the top: the few things you are trying to protect or achieve. Policies apply them to situations you already know about. Procedures spell out the steps for carrying out a policy. Examples show it all in action. Each level is more specific than the one above and answers to it. When a case fits nothing below, the model still has the top to reason from."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The forum's rule set, in four levels",
+      "parts": [
+        { "kind": "goal", "label": "Principles", "text": "Principles: 1. Protect members from unsafe food advice. 2. Keep the forum welcoming to beginners. 3. Use the lightest action that solves the problem." },
+        { "kind": "constraints", "label": "Policies", "text": "Policies: Posts recommending unsafe preserving methods are hidden. Self-promotion is limited to one link a week, in the Market thread." },
+        { "kind": "steps", "label": "Procedure", "text": "First self-promotion breach: remove the link, send the friendly reminder, log it. Do not suspend." },
+        { "kind": "examples", "label": "Example", "text": "Example: a member links their own knife shop in a recipe thread. Remove link, send reminder, log." },
+        { "kind": "check", "label": "Fallback", "text": "If no policy covers a case, decide from the principles, name the one you used, and flag the case for a human moderator." }
+      ],
+      "narration": "This is the forum's prompt rebuilt, shortened to fit the screen. Three principles. Two policies, each a clear rule for a known situation. One procedure, with steps in order. One example, labeled as an example. And at the bottom, the sentence that makes the whole design work: when no policy covers a case, decide from the principles, say which one you used, and flag it for a person."
+    },
+    {
+      "type": "chat",
+      "heading": "A case no rule covers",
+      "turns": [
+        { "role": "user", "text": "New post to review: \"Skip the doctor. My fermented garlic honey clears a chest infection in two days.\"" },
+        { "role": "ai", "text": "No policy covers health claims, so I am deciding from principle 1: protect members from unsafe advice. Action: hide the post, message the member kindly to explain, and flag it for a human moderator. Suggestion: add a policy on medical claims." }
+      ],
+      "narration": "Now the garlic honey post again. No policy fits, and this time the assistant says so. It falls back to the first principle, picks an action in line with it, and names its reasoning so a human can check. It also suggests a new policy. That is how a rule set should grow: a new kind of case is handled by principle first, then you decide whether it deserves a policy."
+    },
+    {
+      "type": "table",
+      "heading": "Which level does a rule belong to?",
+      "columns": ["Level", "Answers", "Changes"],
+      "rows": [
+        ["Principle", "Why do we do this?", "Rarely"],
+        ["Policy", "What is the rule in this situation?", "When situations change"],
+        ["Procedure", "What are the steps?", "When tools or process change"],
+        ["Example", "What does it look like?", "Often. Refresh them."]
+      ],
+      "narration": "To sort a rule into a level, ask what question it answers. Why do we do this: principle. What is the rule in this situation: policy. What are the steps: procedure. What does it look like in practice: example. The levels also change at different speeds. Principles should rarely move. Procedures change whenever your tools do. Keeping them apart means that updating a step does not put your values at risk."
+    },
+    {
+      "type": "bullets",
+      "heading": "Design rules",
+      "items": [
+        "Keep principles few enough to remember",
+        "Every policy should trace back to a principle",
+        "State the order: a higher level wins a conflict",
+        "Label examples as illustrations, not extra rules",
+        "Write the fallback sentence explicitly"
+      ],
+      "narration": "Some design rules. Keep the principles few. If you have fifteen, most of them are policies. Every policy should trace to a principle. One that traces to nothing is either pointless or pointing at a principle you have not written down. State that a higher level wins a conflict. Label examples clearly, because models imitate them closely. And write the fallback sentence, since the model may not infer it."
+    },
+    {
+      "type": "steps",
+      "heading": "Rebuilding a flat rulebook",
+      "steps": [
+        { "title": "Sort every rule", "text": "Mark each as principle, policy, procedure or example." },
+        { "title": "Ask why of each policy", "text": "The answers are your principles. Write down the missing ones." },
+        { "title": "Merge and prune", "text": "Combine duplicates. Cut rules that serve no principle." },
+        { "title": "Add order and fallback", "text": "Higher level wins. Uncovered cases go to the principles." },
+        { "title": "Test with uncovered cases", "text": "Try inputs no policy mentions and read the reasoning." }
+      ],
+      "narration": "To rebuild a flat rulebook, label each rule with its level. For every policy, ask why it exists. The answers give you your principles, including ones nobody wrote down. Merge the duplicates and cut the orphans. Add the precedence line and the fallback. Then test with cases that no policy mentions. This is real work, and it pays off only for large instruction sets. A ten-line prompt does not need four levels."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Principles, then policies, then procedures, then examples",
+        "Higher levels outrank lower ones",
+        "Uncovered cases fall back to principles, with reasoning stated",
+        "Worth the effort for large rule sets only"
+      ],
+      "narration": "To keep. Organize a big instruction set as principles, policies, procedures and examples, with each level answering to the one above. Tell the model that higher levels win, and that uncovered cases go back to the principles with the reasoning stated. That closes this module on hierarchy. In the exercise you will draft a four-level rule set for an assistant of your own, and test it on a case you did not plan for."
+    }
+  ],
+  "takeaways": [
+    "A flat rulebook handles listed cases and leaves the model with nothing to reason from on new ones.",
+    "Order a large instruction set as principles, policies, procedures and examples.",
+    "State that higher levels win, and that uncovered cases are decided from the principles.",
+    "Label examples as illustrations, and reserve this structure for large rule sets."
+  ],
+  "template": {
+    "title": "Four-level rule set",
+    "body": "# Principles (these always hold)\n1. [WHAT YOU ARE PROTECTING OR TRYING TO ACHIEVE]\n2. [SECOND PRINCIPLE]\n3. [THIRD PRINCIPLE]\n\n# Policies (rules for known situations)\n- [SITUATION]: [RULE]. Serves principle [NUMBER].\n- [SITUATION]: [RULE]. Serves principle [NUMBER].\n\n# Procedures (steps for carrying out a policy)\n[POLICY NAME]: 1. [STEP] 2. [STEP] 3. [STEP]\n\n# Examples (illustrations, not extra rules)\nCase: [SHORT CASE]. Handling: [WHAT TO DO, AND WHICH POLICY APPLIES]\n\n# When levels conflict or nothing fits\nA higher level outranks a lower one. If no policy covers a case, decide from the principles, name the principle you used, and [HOW TO FLAG OR ESCALATE THE CASE]."
+  },
+  "exercise": {
+    "task": "Draft a four-level rule set for an assistant you would use, such as one that triages your inbox, answers customer questions or reviews expense claims. Write two or three principles, three policies, one procedure and one example, plus the fallback line, using the template. Paste it into a new chat and test it with one case a policy covers and one case no policy mentions. Read how the model reasons about the second.",
+    "checklist": [
+      "You have two to four principles, each stating a purpose and not a step",
+      "Each policy names a situation and traces to a principle",
+      "The example is labeled as an illustration",
+      "The fallback line tells the model to name the principle it used",
+      "On the uncovered case, the model reasoned from a principle and said so"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An expense-review assistant has 60 specific rules. An employee submits a claim for a type of cost no rule mentions, and the assistant approves it without comment. What is missing from the instruction set?",
+      "options": [
+        "More capital letters on the most important of the sixty rules",
+        "Principles, and a fallback telling it to decide from them",
+        "A much longer list of examples of approved claims",
+        "A separate chat for each of the sixty specific rules"
+      ],
+      "answer": 1,
+      "why": "Specific rules cover known cases only. Principles plus an explicit fallback give the model something to reason from when a case is new."
+    },
+    {
+      "q": "In a four-level rule set, which of these is a principle?",
+      "options": [
+        "Protect customers' personal data above convenience",
+        "Refunds over 200 dollars need a manager's written sign-off",
+        "Step 3: send the confirmation email template",
+        "Case: a customer asks twice; reply once, politely"
+      ],
+      "answer": 0,
+      "why": "It states a purpose that always holds and answers why. The others are a policy for one situation, a procedure step and an example."
+    },
+    {
+      "q": "A policy says 'Hide posts with unsafe advice.' An example under it shows a post being deleted. The model starts deleting posts. What went wrong, and what is the fix?",
+      "options": [
+        "The policy is too short; make it three times longer",
+        "The model ignores policies, so remove them from the prompt entirely",
+        "Examples always outrank policies; nothing can be done",
+        "The example contradicts the policy; fix it and say policies win"
+      ],
+      "answer": 3,
+      "why": "Models imitate examples closely. An example must match the policy above it, and the prompt should state that the higher level wins a conflict."
+    }
+  ]
+}

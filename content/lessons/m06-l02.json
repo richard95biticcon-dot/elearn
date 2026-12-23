@@ -1,0 +1,142 @@
+{
+  "id": "m06-l02",
+  "title": "The Command Verb Vocabulary",
+  "summary": "Choose the precise verb for the job, from summarize and extract to critique and rank, and give each verb what it needs to work.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Command Verb Vocabulary",
+      "sub": "Ten verbs, ten different jobs. Pick the one you mean.",
+      "narration": "Priya pastes a twenty-four page article into a chat and types: tell me about this. She gets a pleasant overview. What she needed was the three findings that matter for her essay, quoted, with page numbers. The model did what the verb asked. The verb was the problem. Change that one word and the same article produces a completely different answer."
+    },
+    {
+      "type": "compare",
+      "heading": "One article, two verbs",
+      "left": { "label": "Vague verb", "text": "Tell me about this article." },
+      "right": { "label": "Precise verb", "text": "Extract the three findings most relevant to my essay question: do street trees lower summer temperatures in cities? Quote each finding exactly and give its page number." },
+      "verdict": "Tell me about has no finish line. Extract does.",
+      "narration": "Put the two requests side by side. Tell me about could be satisfied by almost anything: a summary, an opinion, some background on the authors. There is no point at which the job is clearly done. Extract names a specific operation. Pull certain items out, leave them unchanged, and stop. Add how many and which ones, and Priya can check the answer against the article in a minute."
+    },
+    {
+      "type": "bigidea",
+      "text": "The verb is the job description. Change the verb and you change the work.",
+      "sub": "Vague verbs: help with, look at, go through, handle, tell me about.",
+      "narration": "Each command verb carries expectations the model has met many times. Summarize means shorter, same meaning. Critique means judge it. Extract means copy out and change nothing. Verbs such as help with, look at or go through carry no such expectations, so the model picks a job for you. Usually it picks a general overview, the safest guess. A precise verb is not a magic word. It is the shortest way to say which job you mean."
+    },
+    {
+      "type": "table",
+      "heading": "Verbs that reduce and organize",
+      "columns": ["Verb", "The job", "What comes back"],
+      "rows": [
+        ["Summarize", "Shorten, keep the main points", "A brief version in new words"],
+        ["Extract", "Pull out specific items, unchanged", "Quotes, names, dates, figures"],
+        ["Classify", "Assign each item to a category", "A label from a list you give"],
+        ["Rank", "Order items by a stated criterion", "A sorted list, best first"],
+        ["Outline", "Show the structure, not the prose", "Headings and sub-points"]
+      ],
+      "narration": "Start with five verbs that reduce or organize material. Summarize shortens and rewords. Extract pulls out specific items and leaves them unchanged, which is why it suits quotes and figures. Classify sorts items into categories, and works best when you supply the categories. Rank puts things in order, and needs a criterion: ranked by what? Outline gives you the skeleton without the prose."
+    },
+    {
+      "type": "table",
+      "heading": "Verbs that transform and judge",
+      "columns": ["Verb", "The job", "What comes back"],
+      "rows": [
+        ["Rewrite", "Same content, new wording or style", "A changed version of your text"],
+        ["Translate", "Same meaning, another language", "The text in the target language"],
+        ["Expand", "Add detail to something short", "A longer, fuller version"],
+        ["Critique", "Judge strengths and weaknesses", "An assessment, not a new draft"],
+        ["Compare", "Set items side by side", "Similarities and differences"]
+      ],
+      "narration": "Now five that transform or judge. Rewrite keeps the content and changes the wording. Translate keeps the meaning and changes the language. Expand adds detail to something short. Critique assesses strengths and weaknesses, and it is worth being clear on what it leaves out: it does not fix anything. Compare sets two or more things side by side, and like rank, it is sharper when you name the dimensions to compare on."
+    },
+    {
+      "type": "bullets",
+      "heading": "Pairs people mix up",
+      "items": [
+        "Summarize rewords. Extract copies. Need exact figures? Extract.",
+        "Critique judges. Rewrite changes. Want both? Name both, in order.",
+        "Rank needs a criterion. Compare needs dimensions.",
+        "Classify needs your list of categories."
+      ],
+      "narration": "A few mix-ups cause most of the trouble. People say summarize when they need extract, then wonder why the exact figures got paraphrased. They say critique or review when they wanted the text fixed, and get a list of comments. They say rank or compare without saying by what, so the model chooses its own yardstick. If you want two jobs, name both verbs, in the order you want them done."
+    },
+    {
+      "type": "prompt",
+      "heading": "Three verbs, three jobs, one prompt",
+      "label": "Prompt",
+      "text": "[ARTICLE PASTED HERE]\n\nUsing the article above:\n1. Outline its argument in five to seven points.\n2. Extract every temperature figure, quoted exactly, with its page number.\n3. Critique the method: name the two weakest points in how the data was collected.\n\nMy essay question: do street trees lower summer temperatures in cities?",
+      "notes": [
+        "One verb per numbered line",
+        "Extract, quoted exactly: protects the figures",
+        "Critique is aimed at one thing: the method"
+      ],
+      "narration": "Here is Priya's better prompt. Three numbered lines, each led by a different verb, each a separate job. Outline gives her the map. Extract protects the numbers from being reworded. Critique is aimed at one target, the method, so she gets two specific weaknesses and not general remarks. The article sits above the instructions, and her essay question tells the model what counts as relevant."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Vague verbs let the model choose the job",
+        "Each command verb returns a different kind of output",
+        "Give the verb what it needs: categories, a criterion, dimensions",
+        "Two jobs, two verbs, in order"
+      ],
+      "narration": "To keep: a vague verb hands the choice of job to the model. Each command verb returns a different kind of output, so picture what you want back and pick the verb that makes it. Give the verb what it needs, whether that is categories, a criterion or dimensions. In the exercise you will run three different verbs on one text and watch the job change."
+    }
+  ],
+  "takeaways": [
+    "The verb is the job description: summarize, extract, classify, rank and critique all return different things.",
+    "Replace vague verbs such as help with, look at and tell me about with the precise job you want.",
+    "Extract copies exactly and summarize rewords. Critique judges and rewrite changes.",
+    "Classify needs categories, rank needs a criterion, compare needs dimensions."
+  ],
+  "template": {
+    "title": "Precise-verb task list",
+    "body": "[MATERIAL PASTED HERE]\n\nUsing the material above, do these jobs in order:\n1. [PRECISE VERB] [WHAT EXACTLY], [WHAT THE VERB NEEDS, SUCH AS A COUNT, CATEGORIES OR A CRITERION].\n2. [SECOND VERB, IF NEEDED] [WHAT EXACTLY].\n\nI will use the result for: [PURPOSE]"
+  },
+  "exercise": {
+    "task": "Take one text you have to hand, such as an article, a report or a long email thread. Run three prompts on it in any AI chat tool, each led by a different verb from the lesson: for example summarize, extract and critique. Give each verb what it needs. Then compare the three answers and note how the verb alone changed the job.",
+    "starter": "Tell me about this.\n\n[PASTE YOUR TEXT]",
+    "checklist": [
+      "Each of your three prompts is led by a different precise verb",
+      "Your extract prompt names exactly which items to pull out",
+      "Any rank, classify or compare prompt states its criterion, categories or dimensions",
+      "The three answers are clearly different kinds of output, not three overviews"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need the exact refund amounts and dates from a long complaint email, word for word. Which verb fits?",
+      "options": [
+        "Summarize the complaint email",
+        "Extract the amounts and dates",
+        "Critique the email's argument",
+        "Expand the email with more detail"
+      ],
+      "answer": 1,
+      "why": "Extract pulls out specific items unchanged. Summarize would reword the email and might round off or drop the exact figures."
+    },
+    {
+      "q": "You ask a model to critique your cover letter and get a list of weaknesses but no new version. What happened?",
+      "options": [
+        "The model ran out of room before reaching the rewrite",
+        "The model misread the letter as someone else's work",
+        "The cover letter was too short to be rewritten well",
+        "The model did the job the verb named: judge, not change"
+      ],
+      "answer": 3,
+      "why": "Critique asks for an assessment. If you also want a new draft, add a second verb such as rewrite, after the critique."
+    },
+    {
+      "q": "Which prompt gives its verb what it needs?",
+      "options": [
+        "Rank these five laptops by battery life, longest first.",
+        "Rank these five laptops for me, and please be thorough.",
+        "Classify these support tickets however seems best.",
+        "Compare these two phone plans and tell me all about them."
+      ],
+      "answer": 0,
+      "why": "Rank needs a criterion, and battery life supplies it. The others leave the criterion, the categories or the dimensions for the model to choose."
+    }
+  ]
+}

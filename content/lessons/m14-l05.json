@@ -1,0 +1,131 @@
+{
+  "id": "m14-l05",
+  "title": "Spreadsheets and Data Analysis",
+  "summary": "Get reliable numbers from spreadsheet data by describing the columns, agreeing the method first and having code or formulas do the arithmetic.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Spreadsheets and Data Analysis",
+      "sub": "Describe the data, agree the method, let code do the math.",
+      "narration": "Tomas sells tea online. He pastes three months of orders into a chat and asks which sales channel has the worst refund rate. The answer arrives at once: the marketplace, at eleven point four percent. It sounds precise. But no code ran, the assistant never asked what counts as a refund, and when Tomas checks in his spreadsheet, the real figure is different. The number was written, not calculated."
+    },
+    {
+      "type": "bigidea",
+      "text": "For numbers, you want computed, not composed.",
+      "sub": "Prediction writes plausible figures. Code calculates real ones.",
+      "narration": "Here is the reason. A language model produces numbers the same way it produces words, by predicting what plausibly comes next. For a small sum that often works. Across hundreds of rows it can drop rows, add wrongly or produce a figure that merely looks right. Many assistants can instead write and run code on your file, or hand you a spreadsheet formula. Then a program does the arithmetic, and the model does what it is good at: deciding what to compute."
+    },
+    {
+      "type": "prompt",
+      "heading": "Step 1: describe the data",
+      "label": "Data description",
+      "text": "File: orders_q3.csv. One row per order, about 4,200 rows.\n\nColumns:\n- order_date: day/month/year\n- channel: web, marketplace or wholesale\n- revenue: order total in euros, after discounts, before tax\n- discount_code: blank if no code was used\n- refunded: yes or no. Refunded orders stay in the file.\n\nQuirks:\n- Wholesale orders never have discount codes.\n- About 30 test orders have revenue 0. Ignore them.",
+      "notes": [
+        "Says what one row represents",
+        "Units, and before or after tax",
+        "Quirks only the owner knows"
+      ],
+      "narration": "Step one is describing the data. The model can see column names, but it cannot see what you know about them. Say what one row represents. Give units, and say whether revenue is before or after discounts and tax. Explain how refunds are recorded. Then list the quirks: test orders, blanks that mean something, a date format that could be read two ways. Every quirk you leave out is a quiet way for the analysis to go wrong."
+    },
+    {
+      "type": "chat",
+      "heading": "Step 2: method first, numbers second",
+      "turns": [
+        { "role": "user", "text": "Which channel had the highest refund rate in Q3? Before you calculate anything, tell me your method and assumptions, then wait for my OK." },
+        { "role": "ai", "text": "Plan: 1. Drop the test orders with revenue 0. 2. Refund rate per channel: refunded orders divided by all orders. 3. Report counts and rates. Assumption: you want the rate by number of orders, not by revenue. Correct?" },
+        { "role": "user", "text": "By number of orders, yes. Add the rate by revenue as a second column. Now run it with code and show the row counts." }
+      ],
+      "narration": "Step two: ask for the method before the result. In the chat on screen, Tomas states his question and asks for the plan and its assumptions first. The plan reveals a choice he had not considered. Is refund rate measured by number of orders or by money? Both are valid, and they can crown different channels. Catching that takes ten seconds now. Catching it after the number is in a report takes much longer."
+    },
+    {
+      "type": "table",
+      "heading": "Step 3: where should the math happen?",
+      "columns": ["Situation", "Do this"],
+      "rows": [
+        ["Assistant can run code on files", "Upload the file and ask it to compute with code"],
+        ["No code tool available", "Ask for a spreadsheet formula and run it yourself"],
+        ["A handful of numbers in chat", "Fine for a rough check. Verify anything that matters."],
+        ["The result will be shared", "Ask for the code or formula and the row counts used"]
+      ],
+      "narration": "Step three: send the arithmetic to something that calculates. If your assistant can run code on an uploaded file, say so plainly: use code to compute this. Tools vary, so look for the code it ran, and ask to see it if you cannot. With no such tool, ask for a spreadsheet formula or pivot table steps and run them yourself. Mental math by the model is acceptable for a rough check on a handful of numbers, and not much more."
+    },
+    {
+      "type": "bullets",
+      "heading": "Sanity checks that take a minute",
+      "items": [
+        "Row count: does it match your file?",
+        "One total you already know: does it match?",
+        "What was excluded, and why?",
+        "Recompute one small slice yourself"
+      ],
+      "narration": "Even computed results deserve a sanity check, because correct code can still answer the wrong question. Ask how many rows were used and compare that with your file. Compare one total with a figure you already know, such as last quarter's revenue. Ask what was excluded. And recompute one small slice yourself, for example a single channel in a single week. If those hold, you can put real weight on the rest."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Describe rows, columns, units and quirks",
+        "Ask for the method and assumptions before any numbers",
+        "Have code or a formula do the arithmetic",
+        "Check the row count and one total you already know"
+      ],
+      "narration": "So the routine is this. Describe the rows, the columns, the units and the quirks. Ask for the method and its assumptions before any numbers. Have code or a formula do the arithmetic. Then check the row count and one total you already know. Try it in the exercise with a spreadsheet of your own. Even a small one will show you how much the column descriptions change the answer."
+    }
+  ],
+  "takeaways": [
+    "Describe what a row is, what each column means, the units and the quirks.",
+    "Ask for the method and assumptions before any numbers, then confirm or correct them.",
+    "Have code or a spreadsheet formula do the arithmetic. Model mental math is for rough checks only.",
+    "Sanity-check the result: row count, one known total, what was excluded."
+  ],
+  "template": {
+    "title": "Analysis with method first",
+    "body": "I have a [FILE TYPE OR PASTED TABLE] where each row is [WHAT ONE ROW REPRESENTS].\n\nColumns:\n- [COLUMN NAME]: [MEANING, UNITS, FORMAT]\n- [COLUMN NAME]: [MEANING, UNITS, FORMAT]\n\nQuirks: [BLANKS, TEST ROWS, DUPLICATES, ANYTHING UNUSUAL]\n\nQuestion: [THE ONE THING YOU WANT TO KNOW, AND WHY]\n\nStep 1. Before calculating, tell me your method, the definitions you will use and any assumptions. Wait for my reply.\nStep 2. After I confirm, compute with code if you can run it. If you cannot, give me a spreadsheet formula instead of estimating.\nStep 3. Report the result, the number of rows used, what you excluded and why, and show the code or formula."
+  },
+  "exercise": {
+    "task": "Use a spreadsheet you own, such as a budget, a sales log or a workout record, or make a small table of 15 rows. Write a prompt that describes each column and any quirks, asks one specific question and requests the method before any result. After you approve the method, have the assistant compute with code or give you a formula. Then verify one number yourself in the spreadsheet.",
+    "starter": "Here is my data. What are the trends?",
+    "checklist": [
+      "You said what one row represents and gave units for the number columns",
+      "You listed at least one quirk the column names do not reveal",
+      "The assistant stated its method, and you confirmed or corrected it",
+      "The final numbers came from code or a formula, not an estimate",
+      "You checked one figure yourself"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You paste 300 rows of sales into a chat with no code tool and ask for total revenue per region. The totals look plausible. How should you treat them?",
+      "options": [
+        "As exact, since addition is simple for a computer",
+        "As exact, as long as the model showed its working",
+        "As estimates: verify them or ask for a formula",
+        "As wrong, because models cannot read tables at all"
+      ],
+      "answer": 2,
+      "why": "Without a code tool the model predicts the totals instead of computing them, and over many rows that can go wrong while still looking right. Verify, or get a formula."
+    },
+    {
+      "q": "You ask for average order value by month. Why request the method before the numbers?",
+      "options": [
+        "It slows the model down, which makes its arithmetic more careful",
+        "Models refuse to calculate until they have described a plan",
+        "It lets the model use a larger share of its context window",
+        "You can catch a wrong definition before it shapes the result"
+      ],
+      "answer": 3,
+      "why": "The method exposes definitions and assumptions while they are still cheap to fix. A precise number built on the wrong definition is still the wrong number."
+    },
+    {
+      "q": "Your file has a column named revenue. Which detail is most important to add when you describe it?",
+      "options": [
+        "Whether it is before or after discounts, tax and refunds",
+        "That revenue is a very important column to get right",
+        "The name of the software the file was exported from",
+        "That the model should act as a senior data analyst"
+      ],
+      "answer": 0,
+      "why": "The column name does not say what the number includes. That definition changes every total and rate built on it, and only you know it."
+    }
+  ]
+}

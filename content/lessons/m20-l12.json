@@ -1,0 +1,142 @@
+{
+  "id": "m20-l12",
+  "title": "Building Your Prompt Library",
+  "summary": "Store finished prompts as library entries with a name, purpose, variables, example output and version, so good prompts can be found and rerun.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Building Your Prompt Library",
+      "sub": "Turn one-off wins into something you can find, trust and rerun.",
+      "narration": "Three months ago you wrote a prompt that worked beautifully. Today you need it again. It is somewhere in your chat history, in a conversation with a title you do not recognize, spread across six messages, in what might be the fourth version or the seventh. So you rewrite it from memory, and it comes out worse. The hours you put into that prompt have to be spent again."
+    },
+    {
+      "type": "bigidea",
+      "text": "A prompt you cannot find, trust or rerun is a prompt you will have to write again.",
+      "sub": "A library turns finished prompts into an asset.",
+      "narration": "A prompt library is the fix, and it is less grand than it sounds. It is a place where finished prompts live, each stored the same way, with enough information that you or a colleague can pick one up cold and use it correctly. After a buildout, this is the last step. The prompt took real effort to get right. The library is how that effort keeps paying."
+    },
+    {
+      "type": "table",
+      "heading": "Five fields in every entry",
+      "columns": ["Field", "The question it answers"],
+      "rows": [
+        ["Name", "Can I find this in five seconds?"],
+        ["Purpose", "What is it for, and what is it not for?"],
+        ["Variables", "What do I change each time I run it?"],
+        ["Example output", "What does a good result look like?"],
+        ["Version", "Which copy is current, and what changed?"]
+      ],
+      "narration": "Each entry has five fields besides the prompt itself. A name you would actually search for, usually a verb and an object. A purpose, including what the prompt should not be used for. Variables: the parts you replace on each run. One example of a good output. And a version, with a note on what changed last. Each field answers a question you will have when you come back months later."
+    },
+    {
+      "type": "prompt",
+      "heading": "One entry, filled in",
+      "label": "Library entry",
+      "text": "NAME: Plan weeknight dinners\nPURPOSE: Five dinners for a family of four, plus a shopping list. Not for guests or special diets.\nVARIABLES: [IN THE FRIDGE] [BUSY NIGHTS] [BUDGET]\nPROMPT:\nPlan five weeknight dinners for two adults and two children under ten. Use up [IN THE FRIDGE] first. On [BUSY NIGHTS], 20 minutes or less. Stay under [BUDGET] for new groceries. Give a table of days and meals, then one shopping list grouped by shop aisle.\nEXAMPLE OUTPUT: last good plan, saved below\nVERSION: 3. Added \"use up the fridge first\" after v2 ignored leftovers.",
+      "notes": [
+        "Says what it is not for",
+        "Three variables, clearly marked",
+        "The version note records why it changed"
+      ],
+      "narration": "Here is an entry from a home library. The name is something you would type into a search box. The purpose includes a limit: not for guests or special diets. Three variables are marked in capitals, so a new run means filling three blanks, not rereading the whole thing. An example output is saved alongside. The version line records what changed and why, which stops you from undoing a fix six months later."
+    },
+    {
+      "type": "compare",
+      "heading": "A saved chat is not a library entry",
+      "left": { "label": "Chat history", "text": "A conversation from March with an auto-generated title.\nThe prompt is spread over six messages.\nThat week's details are baked in.\nNo sign of which reply was the good one." },
+      "right": { "label": "Library entry", "text": "A name you would search for.\nOne complete prompt with three marked variables.\nOne saved example of a good result.\nVersion 3, with a note on what changed." },
+      "verdict": "History records what happened. An entry is built to be run again.",
+      "narration": "You might think your chat history already does this. Compare the two. A saved conversation records what happened once, with that week's details mixed into the instructions and corrections scattered across follow-ups. A library entry is one complete prompt with the one-off details pulled out into variables. The saved example matters more than it looks. When a model is updated, or you move to another tool, run the entry and compare the result with that example."
+    },
+    {
+      "type": "steps",
+      "heading": "From finished prompt to entry",
+      "steps": [
+        { "title": "Wait for the second use", "text": "If you needed it twice and will need it again, it earns a place." },
+        { "title": "Fold in the follow-ups", "text": "Merge every correction from the chat into one complete prompt." },
+        { "title": "Mark the variables", "text": "Replace one-off details with named blanks in capitals." },
+        { "title": "Save one good output", "text": "Remove personal or confidential details before saving." },
+        { "title": "Version every change", "text": "New number, one line on what changed and why." }
+      ],
+      "narration": "Here is how a prompt becomes an entry. Wait until you have used it twice and expect to use it again. Fold every correction from your follow-ups into one complete prompt. Replace the details of that particular day with named variables. Save one good output, after removing anything personal or confidential. From then on, every edit gets a new version number and a one-line reason."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keeping the library useful",
+      "items": [
+        "Keep it where you already work: notes, a document, a shared folder",
+        "One prompt per entry, with a searchable name",
+        "A few tested prompts beat a pile of untested ones",
+        "Remove entries you no longer use",
+        "For a team: one shared place and one owner per entry"
+      ],
+      "narration": "A few habits keep a library alive. Put it somewhere you already open every day. A notes app, a document or a shared folder is enough. Keep it small: ten prompts you have tested are worth more than two hundred you copied from a list and never ran. Delete what you stop using. For a team, use one shared location and give each entry an owner, so someone keeps it current."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Store finished prompts in one place, in one format",
+        "Each entry: name, purpose, variables, example output, version",
+        "Pull one-off details out into variables",
+        "Small, tested and current beats large and stale"
+      ],
+      "narration": "That is the library, and the end of this module. Store finished prompts in one place and one format, each with a name, a purpose, variables, an example output and a version. Keep it small and current. You have now watched a prompt go from a one-line idea to a tested tool with a home. In the exercise, turn your own best prompt into your first entry."
+    }
+  ],
+  "takeaways": [
+    "A library entry has a name, purpose, variables, example output and version, plus the prompt.",
+    "Chat history records one run. An entry is a cleaned prompt built to be run again.",
+    "The saved example output is your reference when a model or tool changes.",
+    "Keep the library small, tested and current, in a place you already open daily."
+  ],
+  "template": {
+    "title": "Prompt library entry",
+    "body": "Turn the conversation above into a prompt library entry in exactly this format. Fold my follow-up corrections into one complete prompt, and replace one-off details with variables in capitals inside square brackets.\n\nNAME: [VERB AND OBJECT, AS YOU WOULD SEARCH FOR IT]\nPURPOSE: [WHAT IT PRODUCES AND FOR WHOM]. Not for: [CASES IT SHOULD NOT BE USED FOR]\nVARIABLES:\n- [VARIABLE 1]: [WHAT TO PUT HERE]\n- [VARIABLE 2]: [WHAT TO PUT HERE]\nPROMPT:\n[THE COMPLETE PROMPT, WITH THE VARIABLES IN PLACE]\nEXAMPLE OUTPUT:\n[ONE GOOD RESULT, WITH PERSONAL OR CONFIDENTIAL DETAILS REMOVED]\nVERSION: [NUMBER], [DATE]. [WHAT CHANGED AND WHY]\nTESTED WITH: [THE INPUTS YOU CHECKED IT ON]\nOWNER: [WHO MAINTAINS IT]"
+  },
+  "exercise": {
+    "task": "Open a past conversation where a prompt finally gave you what you wanted. Paste the template at the end of that chat and ask the model to draft a library entry, or write the entry yourself. Check that the prompt is complete on its own, then test it: start a fresh chat, fill in the variables with new details, and compare the result with your saved example.",
+    "checklist": [
+      "The name is something you would type into a search box",
+      "The purpose says what the prompt is not for",
+      "One-off details were replaced with named variables",
+      "The entry worked in a fresh chat without the original conversation",
+      "The example output contains no personal or confidential details"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A colleague stores prompts by bookmarking old chats. What is the main weakness compared with a library entry?",
+      "options": [
+        "Bookmarked chats take up more storage than text files do",
+        "Chat tools always delete conversations after a week",
+        "Old chats cannot be opened by anyone else on the team",
+        "The prompt is scattered across turns with one-off details baked in"
+      ],
+      "answer": 3,
+      "why": "A chat records one run. Corrections live in follow-ups and that day's specifics are mixed in, so the prompt cannot be rerun cleanly."
+    },
+    {
+      "q": "The model behind your tool is updated and a library prompt starts producing slightly different results. Which field of the entry helps you judge whether that matters?",
+      "options": [
+        "The name",
+        "The example output",
+        "The variables",
+        "The purpose"
+      ],
+      "answer": 1,
+      "why": "The saved example shows what a good result looked like, so you can compare new output against it and decide whether the prompt needs another version."
+    },
+    {
+      "q": "Which library is most likely to be useful a year from now?",
+      "options": [
+        "Three hundred prompts copied from lists, none of them run",
+        "Every prompt you have ever typed, saved automatically",
+        "Twelve tested prompts with versions, pruned when unused",
+        "One very long master prompt that covers every task"
+      ],
+      "answer": 2,
+      "why": "Value comes from prompts you can find and trust. Tested, versioned and pruned entries stay usable. Large untested piles do not."
+    }
+  ]
+}

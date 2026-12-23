@@ -1,0 +1,173 @@
+{
+  "id": "m27-l04",
+  "title": "Documenting a Prompt",
+  "summary": "Write a one-page record for any important prompt: purpose, owner, inputs, expected output, known limits, version history and test results.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Documenting a Prompt",
+      "sub": "One short page that lets someone else run, trust and fix your prompt.",
+      "narration": "Six months from now, someone opens a prompt you wrote. Maybe it is you. There is a strange line in the middle about taxi receipts. Is it vital, or left over from an old experiment? Nobody knows, so nobody dares touch it, and the prompt slowly fossilizes. One page of documentation prevents that. This lesson shows what goes on the page."
+    },
+    {
+      "type": "bigidea",
+      "text": "A prompt records what you told the model. The page records why.",
+      "sub": "Without the why, every future edit is a guess.",
+      "narration": "A prompt shows what you told the model. It does not show why each line is there, what input it expects, how well it performs or where it is known to fail. That knowledge sits in the author's memory, and memory leaves with people. The documentation page holds the things the prompt cannot say about itself. It is short by design, because a long document goes stale, and a stale document misleads people."
+    },
+    {
+      "type": "prompt",
+      "heading": "The whole page",
+      "label": "Prompt record",
+      "text": "Name: expense-check-policy-v4\nPurpose: Flag expense claims that break the travel policy, so Finance reviews only the flagged ones.\nOwner: Dana Okafor, Finance Operations\nInputs: one claim (date, amount, category, description) and the current policy text.\nExpected output: JSON with verdict (ok, flag or needs_review), rule broken, one-line reason.\nKnown limits: unreliable on trips that mix personal and business days. Check those by hand.\nTest results: 46 of 50 test cases correct on 3 March. All 4 misses were mixed trips.\nHistory: v4 added the mileage rule. v3 tightened the JSON format. Full log below.",
+      "notes": [
+        "Purpose names who benefits",
+        "Limits are stated, not hidden",
+        "Results carry a date"
+      ],
+      "narration": "Here is a complete record for a prompt that checks expense claims against a travel policy. After the name come seven fields. The purpose says what the prompt does and who benefits. The owner is a person, with a name. Inputs and expected output describe the contract on both sides. Then come the three fields people leave out: known limits, test results and history. It all fits on one screen, and a stranger can read it in a minute."
+    },
+    {
+      "type": "table",
+      "heading": "The three fields people skip",
+      "columns": [
+        "Field",
+        "A good entry",
+        "Why it matters"
+      ],
+      "rows": [
+        [
+          "Known limits",
+          "Unreliable on mixed personal and business trips",
+          "Users know when to double-check"
+        ],
+        [
+          "Test results",
+          "46 of 50 correct on 3 March, same test set",
+          "Evidence with a date on it"
+        ],
+        [
+          "Version history",
+          "v4: added mileage rule after missed claims",
+          "Shows why each line exists"
+        ]
+      ],
+      "narration": "Look closer at those three. Known limits is the most generous field on the page. It tells the next user where to be careful, so they do not discover the weak spot the hard way. Test results turn a feeling that it works into evidence: how many cases from your test set passed, and when. Version history builds on the prompt changelog from the debugging module. It records what changed and the reason."
+    },
+    {
+      "type": "compare",
+      "heading": "A history entry that helps",
+      "left": {
+        "label": "Tells you nothing",
+        "text": "v3: updated prompt\nv4: fixes\nv5: tweaked wording, should be better now"
+      },
+      "right": {
+        "label": "Tells you why",
+        "text": "v4, 3 March, Dana:\nAdded the mileage rule.\nReason: in February, 6 claims above the per-mile rate passed unflagged.\nResult: all 6 now flagged, with no new failures on the test set."
+      },
+      "verdict": "What changed, why, and what the tests showed.",
+      "narration": "History entries are where documentation usually goes vague. The entries on the left tell you that something happened. The entry on the right has three parts: what changed, the problem that prompted it, and what the test set showed afterward. Now a future editor can see that the mileage line exists because of a real failure. They will think twice before deleting it, and if the policy changes, they know which line to revisit."
+    },
+    {
+      "type": "steps",
+      "heading": "Keep it alive",
+      "steps": [
+        {
+          "title": "Write it when you share it",
+          "text": "Once a second person depends on the prompt, it needs a page."
+        },
+        {
+          "title": "Store it beside the prompt",
+          "text": "Same file or same folder. A page nobody can find does not exist."
+        },
+        {
+          "title": "Update it in the same edit",
+          "text": "Change the prompt, add a history line, re-run the tests, update the date."
+        },
+        {
+          "title": "Let AI draft, then you verify",
+          "text": "A model can describe the prompt. Only you know its limits and results."
+        }
+      ],
+      "narration": "Documentation dies when it is a separate chore, so attach it to moments that already happen. Write the page when a second person starts relying on the prompt. Keep it in the same place as the prompt. Update it in the same sitting as any edit. And let an assistant draft it from the prompt text. The model can describe what the prompt says, but it cannot know your test results or real failures, so those fields come from you."
+    },
+    {
+      "type": "bullets",
+      "heading": "Match the effort to the stakes",
+      "items": [
+        "One-off chat prompts: no page needed",
+        "Personal reusable prompts: a clear name and a one-line purpose",
+        "Shared prompts: the full page",
+        "Automated or high-stakes prompts: the full page plus a review"
+      ],
+      "narration": "You do not need this for everything. A one-off question in a chat needs no record at all. A personal prompt you reuse needs a clear name and perhaps a line about its purpose. The full page earns its keep when other people rely on the prompt, or when it runs inside an automation with nobody watching. Match the effort to the cost of someone misusing or breaking it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "One page: purpose, owner, inputs, output, limits, tests, history",
+        "State known limits openly so users know when to check",
+        "History entries say what changed, why, and what the tests showed",
+        "Update the page in the same edit as the prompt"
+      ],
+      "narration": "To sum up. One page, seven fields, kept next to the prompt. Be open about known limits, attach dated test results, and write history entries that give the reason for each change. Update the page whenever the prompt changes, or it stops being true. In the exercise you will document a real prompt of your own and find out which fields you cannot yet fill in."
+    }
+  ],
+  "takeaways": [
+    "A prompt shows what you asked for. The record explains why, for whom, and how well it works.",
+    "One page covers purpose, owner, inputs, expected output, known limits, test results and version history.",
+    "State known limits plainly and attach dated test results so users know when to double-check.",
+    "A useful history entry says what changed, why, and what the tests showed afterward."
+  ],
+  "template": {
+    "title": "One-page prompt record",
+    "body": "Name: [OUTPUT TYPE-USE CASE-VERSION]\nPurpose: [WHAT IT DOES AND WHO BENEFITS, IN ONE SENTENCE]\nOwner: [A NAMED PERSON]\nInputs: [EACH INPUT, ITS FORMAT AND WHERE IT COMES FROM]\nExpected output: [FORMAT, LENGTH, FIELDS OR SECTIONS]\nKnown limits: [INPUTS IT HANDLES BADLY, AND WHAT USERS SHOULD DO THEN]\nTest results: [PASSED] of [TOTAL] cases on [DATE], run on [MODEL OR TOOL]. Test set kept at [LOCATION].\nVersion history:\n- [VERSION, DATE, AUTHOR]: [WHAT CHANGED]. Reason: [WHY]. Result: [WHAT THE TESTS SHOWED]."
+  },
+  "exercise": {
+    "task": "Choose a prompt you reuse or have shared with someone. Write its one-page record using the template. Fill every field honestly: if you have no test results, run the prompt on three realistic inputs now and record what happened. Then use the starter to ask an AI chat tool what a new user would still need to ask you, and add whatever it finds that is true.",
+    "starter": "Below are a prompt and its documentation page. Act as a new teammate who must use and maintain this prompt and cannot contact the author. List the questions you would still have, most important first. Do not rewrite the prompt.\n\n<prompt>\n[PASTE PROMPT]\n</prompt>\n\n<record>\n[PASTE YOUR PAGE]\n</record>",
+    "checklist": [
+      "The purpose says what the prompt is for and who benefits, in one sentence",
+      "The owner is a named person",
+      "Known limits lists at least one real weakness and what to do about it",
+      "Test results include a count, a date and where the test inputs are kept",
+      "Each history entry gives what changed and why"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A colleague wants to delete an odd-looking line from a shared prompt. Which part of its documentation helps them most?",
+      "options": [
+        "The version history, which gives the reason the line was added",
+        "The purpose statement, which describes the overall goal",
+        "The owner field, which shows who is responsible for the prompt",
+        "The expected output, which lists the fields that come back"
+      ],
+      "answer": 0,
+      "why": "A history entry that records why a line was added tells the editor what would break without it, and which test to re-run after removing it."
+    },
+    {
+      "q": "You are filling in the known limits field for a claims-checking prompt. Which entry is most useful to the next user?",
+      "options": [
+        "May occasionally produce errors, so please use with care",
+        "Works well in most of the cases we have tried so far",
+        "Misreads scanned receipts; check those claims by hand",
+        "Results depend on the model and can vary between runs"
+      ],
+      "answer": 2,
+      "why": "It names a specific kind of input that goes wrong and tells the user what to do about it. The other entries are true of almost any prompt and change nobody's behavior."
+    },
+    {
+      "q": "You ask an assistant to draft the documentation page from your prompt text. Which fields must you supply yourself?",
+      "options": [
+        "The expected output format and its field names",
+        "The test results and the limits seen in real use",
+        "A one-sentence summary of what the prompt asks for",
+        "The list of input variables that appear in the prompt"
+      ],
+      "answer": 1,
+      "why": "A model can read the format, variables and task from the prompt itself. It has no way to know how the prompt performed on your test set or where it failed in practice."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "m12-l10",
+  "title": "Ask the AI What Went Wrong",
+  "summary": "Get an AI to diagnose a failed prompt from the prompt, the output and what you wanted, then test its explanation instead of trusting it.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Ask the AI What Went Wrong",
+      "sub": "A useful second opinion, as long as you treat it as a guess.",
+      "narration": "Hana teaches history and has a prompt that drafts feedback on student essays. The feedback keeps coming back glowing. Wonderful insight, great structure, keep it up. Even for essays that are plainly weak. She has reread her prompt five times and cannot see the problem. When you are too close to your own words, a second reader helps. And there is one available that never gets tired of reading prompts."
+    },
+    {
+      "type": "bullets",
+      "heading": "What to hand over",
+      "items": [
+        "The exact prompt, unedited",
+        "The exact output it produced",
+        "What you wanted instead, in a sentence or two",
+        "A request for causes first and edits second"
+      ],
+      "narration": "The diagnosis is only as good as the evidence you hand over. Give four things. The exact prompt, not a paraphrase. The exact output. What you wanted instead, which is the piece people most often forget. Without it, the model has to guess what counts as wrong. And a clear request: likely causes first, then edits. Use a fresh chat, so the diagnosis is not colored by the failed conversation."
+    },
+    {
+      "type": "prompt",
+      "heading": "The diagnosis prompt",
+      "label": "Prompt",
+      "text": "<prompt>\n[the feedback prompt]\n</prompt>\n\n<output>\n[the glowing feedback]\n</output>\n\nThe prompt above produced that output. I wanted honest feedback that names the two biggest weaknesses in each essay, in an encouraging tone.\n\n1. List the three most likely causes. Quote the exact words in my prompt responsible for each.\n2. Rank them, most likely first.\n3. Suggest the smallest edit for each. Do not rewrite the whole prompt.",
+      "notes": [
+        "Evidence first, request last",
+        "Several causes, each tied to quoted words",
+        "Small edits you can test one at a time"
+      ],
+      "narration": "Here is Hana's diagnosis prompt. The evidence comes first, in tags, and the request comes last. Three details do the work. She asks for several causes, so she is not handed a single confident story. She asks for the exact words responsible, which turns each cause into something she can look at. And she asks for the smallest edit per cause, not a full rewrite, so each one can be tested separately."
+    },
+    {
+      "type": "prompt",
+      "heading": "What came back",
+      "label": "Model output",
+      "text": "1. Most likely: \"be warm, supportive and encouraging\" appears three times, and nothing asks for weaknesses.\nEdit: add \"Name the two biggest weaknesses, each with one suggestion.\"\n\n2. The example feedback is entirely positive.\nEdit: swap in an example that includes a criticism.\n\n3. \"These are young students\" may read as a reason to soften.\nEdit: add \"They can handle direct, specific feedback.\"",
+      "notes": [
+        "Plausible, specific and testable",
+        "Still a hypothesis until you run it"
+      ],
+      "narration": "And here is what came back. Three causes, each pointing at words in her prompt: encouragement requested three times with no request for weaknesses, an example that is entirely positive, and a line about young students that may read as a reason to go easy. Every one of these is plausible. Plausible is not proven. So far Hana has three well-argued guesses and no test results."
+    },
+    {
+      "type": "bigidea",
+      "text": "The AI's diagnosis is a hypothesis, not a readout.",
+      "sub": "It reads your prompt as a sharp outsider would. It cannot inspect what happened inside the model.",
+      "narration": "This is the caveat that matters. When a model explains why a prompt failed, it is not consulting a log of what happened inside. It reads your prompt and the output, as a sharp outside reader would, and builds a reasonable story. That story can sound exactly right and still be wrong. The same holds when you ask a model, in the same chat, why it just did something."
+    },
+    {
+      "type": "steps",
+      "heading": "Test the diagnosis",
+      "steps": [
+        { "title": "Take the top cause", "text": "Apply its suggested edit and nothing else." },
+        { "title": "Rerun the same input", "text": "Fresh chat, same essay, more than one run." },
+        { "title": "Read the result", "text": "Symptom gone? Cause confirmed. Still there? Undo it and try the next." },
+        { "title": "Keep what you proved", "text": "Only edits that changed the output stay in the prompt." }
+      ],
+      "narration": "So test it. Take the top-ranked cause and apply only its edit. Rerun on the same essay in a fresh chat, more than once. If the feedback now names weaknesses, the cause is confirmed. If nothing changes, undo the edit and try the next one. For Hana, the first edit helped and the example swap finished the job. The third suggestion made no difference, so it never went into the prompt."
+    },
+    {
+      "type": "bullets",
+      "heading": "Using it well",
+      "items": [
+        "A different model can give a different, useful read",
+        "Be wary of rewrites that come back much longer",
+        "Question fixes that only add emphasis or capitals",
+        "No cause survives testing? It may be a model limit."
+      ],
+      "narration": "Some habits make this tactic pay off. Now and then, try a different model as the diagnostician, since a different reader notices different things. Be wary when a suggested rewrite comes back far longer than your original. Longer is not automatically better, and you asked for small edits for a reason. Question any fix that only adds emphasis. And if no suggested cause survives testing, the problem may be a limit of the model and not your wording."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Hand over the prompt, the output and what you wanted",
+        "Ask for ranked causes tied to quoted words",
+        "Ask for the smallest edits, not a rewrite",
+        "Treat every explanation as a hypothesis and test it"
+      ],
+      "narration": "To sum up. Hand over the exact prompt, the exact output and what you wanted. Ask for several ranked causes tied to quoted words, and for the smallest edit per cause. Then treat every explanation as a hypothesis and test it, one edit at a time. In the exercise you will run this on one of your own failed prompts and find out which of the AI's theories holds up."
+    }
+  ],
+  "takeaways": [
+    "For a useful diagnosis, give the exact prompt, the exact output and what you wanted instead.",
+    "Ask for several ranked causes tied to quoted words, and the smallest edit for each.",
+    "A model's explanation is a reader's guess, not a record of what happened inside. It can be wrong.",
+    "Test one suggested edit at a time. Keep only the ones that change the output."
+  ],
+  "template": {
+    "title": "Prompt post-mortem",
+    "body": "<prompt>\n[THE EXACT PROMPT YOU USED]\n</prompt>\n\n<output>\n[THE EXACT OUTPUT YOU GOT]\n</output>\n\nThe prompt above produced that output. What I wanted instead: [THE RESULT YOU NEEDED AND HOW THE OUTPUT FALLS SHORT]\n\n1. List the three most likely causes of the gap. For each, quote the exact words in my prompt that are responsible, or name what is missing.\n2. Rank the causes, most likely first.\n3. For each cause, suggest the smallest edit that would fix it. Do not rewrite the whole prompt.\n4. Tell me what else you would need to know to be more certain."
+  },
+  "exercise": {
+    "task": "Find a prompt of yours that gave a disappointing result, or create one by running the starter, which tends to return praise when what you need is criticism. In a fresh chat, use the post-mortem template: paste the prompt, the output and one sentence on what you wanted. Take the top-ranked cause, apply only that edit, and rerun the original task. Record whether the diagnosis held up.",
+    "starter": "Give me feedback on my business idea: a subscription box for houseplants. Be supportive.",
+    "checklist": [
+      "You pasted the exact prompt and output, not a summary of them",
+      "You stated what you wanted instead in your own words",
+      "The diagnosis points at specific quoted words or named gaps",
+      "You tested the top cause alone before applying any other edit",
+      "You can say whether each cause you tested was confirmed or not"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A model tells you your prompt failed 'because the word concise made me cut the examples'. How should you treat that statement?",
+      "options": [
+        "As a fact, since the model knows its own reasoning",
+        "As a plausible guess to test by changing that word",
+        "As worthless, since models cannot analyze prompts or outputs at all",
+        "As proof that the word concise should never be used"
+      ],
+      "answer": 1,
+      "why": "A model's account of its own behavior is a constructed explanation that can sound right and be wrong. It is worth testing, and only the test shows whether it holds."
+    },
+    {
+      "q": "Which request sets up the most useful diagnosis?",
+      "options": [
+        "Prompt, output and what I wanted are below. List likely causes and quote the words responsible.",
+        "My prompt below is not working the way I hoped. Can you look at it and make it better for me?",
+        "Rewrite the prompt below so that it is more powerful, more detailed and more professional.",
+        "Why do you keep giving me bad answers to this prompt? Explain what you are doing wrong."
+      ],
+      "answer": 0,
+      "why": "It supplies all the evidence, including the target, and asks for causes tied to specific words. The others leave the model guessing what went wrong or what better means."
+    },
+    {
+      "q": "The AI suggests five edits to fix your prompt. What is the best way to use them?",
+      "options": [
+        "Apply all five at once, since each one comes with a clear rationale",
+        "Ask the AI which edit it is most confident in and apply just that",
+        "Set them aside and rewrite the prompt from scratch yourself",
+        "Apply the top one alone, rerun, then decide on the others"
+      ],
+      "answer": 3,
+      "why": "Applying one edit at a time shows which suggestions actually change the output. Unneeded edits add length and can introduce new problems."
+    }
+  ]
+}

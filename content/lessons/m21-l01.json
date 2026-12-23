@@ -1,0 +1,198 @@
+{
+  "id": "m21-l01",
+  "title": "One Prompt or Many?",
+  "summary": "Spot the signs that a single prompt is overloaded, weigh what splitting it costs, and decide when a second prompt is worth adding.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "One Prompt or Many?",
+      "sub": "How to tell when one prompt is carrying too much, and what splitting costs.",
+      "narration": "Dana runs a restaurant. Every Monday she pastes thirty online reviews into a chat and asks for everything at once: themes, a reply to each complaint, menu ideas, a social post. The themes look fine. The replies turn generic by number ten, and one apologized for a problem the review never mentioned. Her instinct is to add more rules. There is a better question to ask first."
+    },
+    {
+      "type": "prompt",
+      "heading": "One prompt, five jobs",
+      "label": "Prompt",
+      "text": "Here are this week's 30 reviews for Dana's Kitchen.\n\n[30 reviews]\n\n1. List the main themes.\n2. Write a reply to every review under 3 stars, in our warm, plain voice.\n3. Suggest menu changes.\n4. Write an Instagram post about the best feedback.\n5. Translate each reply into Spanish.",
+      "notes": [
+        "Analysis, writing, strategy and translation at once",
+        "Jobs 2 and 5 depend on job 1 being right"
+      ],
+      "narration": "Here is her prompt. Count the jobs. Finding themes is analysis. Replying to unhappy customers is careful writing in a house voice. Menu suggestions are strategy. Then a social post, then translation. Each is a reasonable request alone. Together they share one response, and each gets less attention than it would on its own."
+    },
+    {
+      "type": "bullets",
+      "heading": "Three signs a prompt is overloaded",
+      "items": [
+        "Too many jobs: different kinds of work in one request",
+        "Uneven quality: one part sharp, another thin",
+        "Hard to debug: a fix here breaks something there"
+      ],
+      "narration": "Three signs tell you a prompt is carrying too much. It holds several different kinds of work. Quality is uneven: one part comes back sharp, another thin, and which part suffers changes from run to run. And it is hard to debug. When a reply is wrong, you cannot tell which instruction caused it."
+    },
+    {
+      "type": "bigidea",
+      "text": "Fix the single prompt first. Split only when a clear, well-built version still falls short.",
+      "sub": "Every added step adds cost, delay and a new place to fail.",
+      "narration": "Before you split anything, be honest about the single prompt. Many overloaded-looking prompts are just messy, and tidying one is cheaper than building a pipeline. Splitting has a price. Each extra step is another call to pay for and wait on. Each handoff can lose information. An error in step one flows into every step after it. So the rule for this whole module: use the simplest design that passes your test."
+    },
+    {
+      "type": "diagram",
+      "heading": "Dana's split: two prompts and a check",
+      "layout": "flow",
+      "nodes": [
+        {
+          "label": "30 reviews",
+          "sub": "Pasted once"
+        },
+        {
+          "label": "Prompt 1: read",
+          "sub": "Themes, plus the complaints that need a reply"
+        },
+        {
+          "label": "Dana checks",
+          "sub": "A quick look: is the list right?"
+        },
+        {
+          "label": "Prompt 2: reply",
+          "sub": "One job: replies written from the checked list"
+        }
+      ],
+      "caption": "Dana fixed these steps in advance. That makes it a workflow.",
+      "narration": "Here is the smallest split that fixes Dana's problem. Prompt one does the reading: the themes, plus a list of reviews that need a reply, with the specific complaint in each. Dana glances at that list. Prompt two then does one job, writing replies from the checked list. Menu ideas, the social post and translation stay as quick follow-ups. She did not build five steps, because she did not need five."
+    },
+    {
+      "type": "prompt",
+      "heading": "The two prompts",
+      "label": "Prompt 1, then Prompt 2",
+      "text": "PROMPT 1\n[30 reviews]\n\nFrom the reviews above, return two things:\nA. The 3 to 5 main themes, each with a count.\nB. Every review under 3 stars as a row: reviewer, the specific complaint, a short quote.\nDo not write replies.\n\nPROMPT 2 (new chat)\n[checked list from Prompt 1]\n\nWrite a reply to each complaint in the list above. Voice: warm, plain, no excuses. Name the specific complaint, apologize once, invite them back. Under 70 words each. Use only what is in the list, and promise nothing that is not there.",
+      "notes": [
+        "Each prompt holds one kind of work",
+        "The checked list is the handoff between them"
+      ],
+      "narration": "Look at what each prompt refuses to do. The first is told not to write replies, so its effort goes into reading accurately. The second starts in a new chat and never sees the raw reviews, only the checked list. If a reply is wrong now, Dana knows where to look: either the list was wrong, or the writing was."
+    },
+    {
+      "type": "table",
+      "heading": "Workflow or agent?",
+      "columns": [
+        "Question",
+        "Workflow",
+        "Agent"
+      ],
+      "rows": [
+        [
+          "Who decides the steps?",
+          "You, in advance",
+          "The model, as it goes"
+        ],
+        [
+          "Best when",
+          "The path is known and repeatable",
+          "The path cannot be known ahead"
+        ],
+        [
+          "What you get",
+          "Predictable and easy to check",
+          "Flexible and harder to predict"
+        ],
+        [
+          "Covered in",
+          "This module",
+          "The next module"
+        ]
+      ],
+      "narration": "When you decide the steps in advance, as Dana did, you have built a workflow. When the model chooses its own next step, sees the result and chooses again, that is an agent. Workflows are more predictable and easier to check. This module covers workflows, and agents come next. None of it needs code. Separate chats and copy and paste will do."
+    },
+    {
+      "type": "steps",
+      "heading": "Before you add a second prompt",
+      "steps": [
+        {
+          "title": "Tidy the single prompt",
+          "text": "Clear sections, specifics, an output format. Test it on real inputs."
+        },
+        {
+          "title": "Name the failure",
+          "text": "Which job goes wrong, and how often? Write it down."
+        },
+        {
+          "title": "Split at the natural seam",
+          "text": "Separate the job that fails from the jobs that work."
+        },
+        {
+          "title": "Compare both versions",
+          "text": "Same inputs, side by side. Keep the split only if it clearly wins."
+        }
+      ],
+      "narration": "So here is the routine. Tidy the single prompt and test it on real inputs. If it still falls short, name the failure: which job goes wrong, and how often. Split at the natural seam, where one kind of work ends and another begins. Then run both versions on the same inputs. Keep the split only if it clearly wins."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Overload signs: many jobs, uneven quality, hard to debug",
+        "Splitting costs calls and time, and adds places to fail",
+        "Workflow: you fix the steps. Agent: the model picks them",
+        "Use the simplest design that passes your test"
+      ],
+      "narration": "To keep. A prompt is overloaded when it mixes kinds of work, quality is uneven and failures are hard to trace. Splitting helps, and it costs extra calls, extra waiting and new places to fail. Add a second prompt only when one good prompt has demonstrably fallen short. In the exercise, you will find the seam in an overloaded prompt and split it."
+    }
+  ],
+  "takeaways": [
+    "A prompt is overloaded when it mixes kinds of work, gives uneven quality and is hard to debug.",
+    "Splitting costs extra calls and waiting, adds handoffs, and lets early errors flow downstream.",
+    "A workflow has steps you fix in advance. In an agent, the model decides its own next step.",
+    "Tidy and test the single prompt first. Split at the seam only when it still falls short."
+  ],
+  "template": {
+    "title": "Split-or-not check",
+    "body": "Here is a prompt I use, and a note on where its results fall short.\n\n<prompt>\n[PASTE YOUR PROMPT]\n</prompt>\n\nWhat goes wrong: [WHICH PART OF THE OUTPUT IS WEAK, AND HOW OFTEN]\n\n1. List each distinct job this prompt asks for and the kind of work it is (analysis, extraction, writing, judgment, formatting).\n2. Say whether tidying the single prompt would likely fix the problem. If so, show the tidied version.\n3. Only if it would not: propose the smallest split, at most [NUMBER] prompts, and say exactly what each prompt hands to the next.\n4. Say what the split would cost me in extra steps and checks."
+  },
+  "exercise": {
+    "task": "Take the overloaded starter prompt, or one of your own that asks for several jobs at once. List the distinct jobs in it. Then write a two-prompt version: prompt 1 does the reading and analysis, and prompt 2, in a new chat, does the writing from prompt 1's output only. Run the original and your split on the same input and compare the weakest part of each result.",
+    "starter": "Here are my notes from 6 customer calls this week. Summarize each call, find the common problems, rank them by urgency, write a follow-up email to each customer, and draft a one-page plan for the team.\n\n[paste notes]",
+    "checklist": [
+      "You listed every distinct job in the original prompt",
+      "Each of your two prompts holds one kind of work",
+      "Prompt 1 says exactly what to hand over, and prompt 2 uses only that",
+      "You ran both versions on the same input",
+      "You can say whether the split was worth the extra step"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt asks for a summary, a risk analysis and a client email from one long report. The summary is always good; the email sometimes cites risks that are not in the report. What is the best first move?",
+      "options": [
+        "Split it into three separate prompts right away, one for each of the three jobs",
+        "Add a line in capitals telling the model to be accurate about every risk",
+        "Tidy the prompt and retest; split the email off only if it still fails",
+        "Switch to an agent so the model can plan and order its own steps"
+      ],
+      "answer": 2,
+      "why": "Start simple: fix the single prompt first. If the failure persists, split at the seam where it happens instead of building steps you have not shown you need."
+    },
+    {
+      "q": "Which of these is a real cost of turning one prompt into a sequence of four?",
+      "options": [
+        "An early mistake is carried into every later step",
+        "The model becomes worse at following written instructions",
+        "Each prompt in the sequence must use a different format",
+        "The results can no longer be checked by a person"
+      ],
+      "answer": 0,
+      "why": "Each step works from the previous output, so errors flow downstream. Splitting also adds calls, waiting time and handoffs where information can be lost."
+    },
+    {
+      "q": "Mia sets up three fixed steps: extract the figures from an invoice, check them against the order, draft a payment note. What has she built?",
+      "options": [
+        "An agent, because more than one prompt is involved",
+        "An agent, because the model writes the final text",
+        "A single prompt, because the task has one overall goal",
+        "A workflow, because she fixed the steps in advance"
+      ],
+      "answer": 3,
+      "why": "A workflow follows steps the designer decides ahead of time. In an agent, the model decides its own next step as it goes."
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "id": "m27-l10",
+  "title": "The Principles That Outlast Every Model",
+  "summary": "A closing synthesis: the six principles behind everything in this course, how they fit together, and what to practice next.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Principles That Outlast Every Model",
+      "sub": "Six ideas that stay true when the tools change.",
+      "narration": "You have covered a lot of ground: formats, frameworks, priority stacks, system prompts, chains, agents, evals. A year from now some of those details will have changed, and a few techniques will have been absorbed into the models themselves. So here is the question for this last lesson. If you could keep only six ideas from the whole course, which six would still be earning their keep?"
+    },
+    {
+      "type": "bigidea",
+      "text": "Clarity. Context. Examples. Structure. Iteration. Verification.",
+      "sub": "For a capable reader that knows your situation only from the page and can be fluently wrong.",
+      "narration": "These six outlast the tools because they come from the situation, and the situation is stable. You are writing for a reader that is highly capable, knows only its training and what is on the page, and can be confidently wrong. Clarity and context put the right things on the page. Examples and structure make the page easy to follow. Iteration and verification exist because a fluent answer is not always a right one."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Four principles in one ordinary prompt",
+      "parts": [
+        {
+          "kind": "task",
+          "label": "Clarity",
+          "text": "Run a practice interview for the role below. Ask one question at a time, 6 in total, and wait for my answer before the next."
+        },
+        {
+          "kind": "context",
+          "label": "Context",
+          "text": "Role: operations coordinator at a regional food bank. I have 4 years in retail scheduling and no nonprofit experience. I tend to ramble under pressure."
+        },
+        {
+          "kind": "examples",
+          "label": "Example",
+          "text": "Give feedback in this shape: \"Strong: you gave a number. Fix: the story took too long to reach the point. Try: lead with the result.\""
+        },
+        {
+          "kind": "format",
+          "label": "Structure",
+          "text": "After each answer: feedback in that three-part shape, 60 words at most. After question 6: my two biggest patterns and one drill to practice."
+        }
+      ],
+      "narration": "Here is one ordinary prompt with four of the principles labeled. Someone is preparing for a job interview. Clarity comes first: one question at a time, six in total. Context is what the model could never guess: the role, the background, the habit of rambling. The example shows the exact shape of feedback wanted. Structure sets what happens after each answer and at the end. None of it is advanced, and all of it is deliberate."
+    },
+    {
+      "type": "chat",
+      "heading": "Iteration and verification, same chat",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Your feedback is too gentle. Be as direct as a hiring manager on their sixth interview of the day."
+        },
+        {
+          "role": "ai",
+          "text": "Understood. Question 4. Strong: a clear result. Fix: you described what the team did and never what you did. Try: start two sentences with \"I\"."
+        },
+        {
+          "role": "user",
+          "text": "Earlier you said this food bank always asks about forklift certification. What is that based on?"
+        },
+        {
+          "role": "ai",
+          "text": "Nothing you gave me. I cannot point to a source, so treat it as unverified. Check the job advert or ask the recruiter."
+        }
+      ],
+      "narration": "The other two principles happen after you press send. In the first exchange the feedback is too soft, so the user says so, and the next round improves. That is iteration: your reaction is information the model needs. Then the user questions a confident statement about this employer, and it turns out to rest on nothing. That is verification. The more a claim matters, the less you take it on trust."
+    },
+    {
+      "type": "diagram",
+      "heading": "Every advanced module is one of the six",
+      "layout": "flow",
+      "nodes": [
+        {
+          "label": "Clarity",
+          "sub": "Priority stacks, output contracts"
+        },
+        {
+          "label": "Context",
+          "sub": "Context engineering, retrieval, memory"
+        },
+        {
+          "label": "Examples",
+          "sub": "Few-shot sets, style cards"
+        },
+        {
+          "label": "Structure",
+          "sub": "System prompts, chains, agents"
+        },
+        {
+          "label": "Iteration",
+          "sub": "Debugging, versioning, buildouts"
+        },
+        {
+          "label": "Verification",
+          "sub": "Evals, grounding, human checkpoints"
+        }
+      ],
+      "caption": "The first four shape what you send. The last two govern what you do with the reply.",
+      "narration": "Every advanced module was one of the six, scaled up. Priority stacks and output contracts are clarity for hard cases. Context engineering and retrieval are context at scale. Few-shot sets and style cards are examples chosen with care. System prompts, chains and agents are structure across many steps. Debugging and buildouts are iteration with a record. Evals and human checkpoints are verification made systematic."
+    },
+    {
+      "type": "compare",
+      "heading": "A filter for new advice",
+      "left": {
+        "label": "Tied to one model",
+        "text": "\"Always write THINK STEP BY STEP in capitals.\"\n\"Open every prompt with: you are a world-class expert.\"\n\"Use this exact tag name or it will not work.\""
+      },
+      "right": {
+        "label": "Tied to a principle",
+        "text": "\"Give the goal, the constraints and what good looks like.\"\n\"Describe the task and the reader in detail.\"\n\"Separate instructions from material, and do it consistently.\""
+      },
+      "verdict": "Tactics expire. The principle behind a good tactic does not.",
+      "narration": "The six also give you a filter for new advice. On the left are tactics tied to how particular models once behaved. On the right is the principle each was reaching for. When you meet a new technique, ask which of the six it serves. If you can answer, you know when to use it and when to stop. If you cannot, it is probably a ritual, and you can let it go."
+    },
+    {
+      "type": "steps",
+      "heading": "What to practice next",
+      "steps": [
+        {
+          "title": "Finish the capstones",
+          "text": "An assistant, a workflow and an eval suite that you built yourself."
+        },
+        {
+          "title": "Keep a failure log",
+          "text": "Weekly: one prompt that failed, your diagnosis and the fix."
+        },
+        {
+          "title": "Grow your library slowly",
+          "text": "Add only tested prompts. Document the ones other people use."
+        },
+        {
+          "title": "Teach one person",
+          "text": "Make over one real prompt with them this month."
+        },
+        {
+          "title": "Re-test when things change",
+          "text": "New model, tool or task: run your evals before you trust it."
+        }
+      ],
+      "narration": "Now, what to practice. Finish the three capstones if you have not, since they are the closest thing here to real work. Once a week, write down one prompt that failed, your diagnosis and the fix. Let your library grow slowly, with tested prompts only. Teach one person. And when a model or tool changes, run your evals before you trust it."
+    },
+    {
+      "type": "recap",
+      "heading": "The six, one last time",
+      "items": [
+        "Clarity and context: say what you want, supply what it cannot know",
+        "Examples and structure: show the pattern, organize the work",
+        "Iteration and verification: improve the draft, check what matters",
+        "Tactics change. Ask which principle each one serves."
+      ],
+      "narration": "One last time. Say clearly what you want. Supply the context the model cannot know. Show examples of the pattern. Give the prompt and the task a structure. Treat each output as a draft. Verify what matters before you rely on it. That is the craft, and you now know it well. Your final exercise applies all six to one prompt of your own. Thank you for learning with us. Go and make something good."
+    }
+  ],
+  "takeaways": [
+    "Six principles carry the whole course: clarity, context, examples, structure, iteration and verification.",
+    "They last because they follow from the situation: a capable reader that knows your situation only from the page, and can be wrong.",
+    "Advanced techniques are the same six principles applied at scale.",
+    "Judge new advice by asking which principle it serves, then test it on your own task."
+  ],
+  "template": {
+    "title": "Six-principle prompt check",
+    "body": "Review the prompt below against six principles. For each, give a verdict (strong, weak or missing) and one concrete fix. Do not rewrite the whole prompt.\n\n1. Clarity: are the task and the definition of done unambiguous?\n2. Context: what would a smart newcomer still need to know?\n3. Examples: would an example help, and is any existing example too narrow?\n4. Structure: are instructions, material and output format clearly separated?\n5. Iteration: what is most likely to go wrong on the first run, and which follow-up would fix it?\n6. Verification: which parts of the output will need checking, and how?\n\nThen name the two fixes that would matter most.\n\n<prompt>\n[PASTE YOUR PROMPT]\n</prompt>\n\nIt will be used for: [PURPOSE AND READER]"
+  },
+  "exercise": {
+    "task": "Choose the prompt you care about most right now: one from your work, a capstone, or the starter. Mark where each of the six principles appears in it or is missing. Rewrite it to close the gaps. Run it, send one follow-up that improves the result, and verify one claim in the output against a source you trust. Then write three lines on what you will practice in the next thirty days.",
+    "starter": "Help me prepare for a difficult conversation with my manager about my workload.",
+    "checklist": [
+      "Your rewrite states the task and what done looks like",
+      "It supplies context the model could not have known",
+      "It uses an example or a clearly defined format where that helps",
+      "You sent at least one follow-up and checked at least one claim",
+      "You wrote three specific things to practice in the next thirty days"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A new model is released, and a popular post says that old prompting skills no longer apply. Which of your habits is most likely to stay valuable?",
+      "options": [
+        "A phrase that made the previous model reason more carefully",
+        "Stating the task, the context and what done looks like",
+        "The exact tag names recommended for the previous model",
+        "A workaround that stopped the old model adding preambles"
+      ],
+      "answer": 1,
+      "why": "Model-specific phrases and workarounds depend on how one model behaved. Any capable model still needs to be told the task, given the context and shown the target."
+    },
+    {
+      "q": "An assistant gives you a confident, well-written answer containing a figure you plan to put in a report. Which principle applies before you use it?",
+      "options": [
+        "Verification: check the figure against a trusted source",
+        "Structure: ask for the same answer again, as a table",
+        "Examples: provide two sample answers, then run it again",
+        "Clarity: rephrase the question using simpler words"
+      ],
+      "answer": 0,
+      "why": "Fluent writing is no evidence of accuracy. A figure that will be relied on needs checking against a source, however good the prose around it."
+    },
+    {
+      "q": "You read a new tip: end every prompt with one particular sentence. You cannot say which of the six principles it serves. What is the best way to treat it?",
+      "options": [
+        "Adopt it everywhere, since it costs only a few words",
+        "Assume that it works, but only for reasoning models",
+        "Add it to the team style guide so everyone is consistent",
+        "As unproven: test it on your own task, or leave it out"
+      ],
+      "answer": 3,
+      "why": "Advice that serves no identifiable principle is likely a ritual. It might still help on a particular model, and a quick test on your own task is how you find out."
+    }
+  ]
+}

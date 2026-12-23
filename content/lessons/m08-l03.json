@@ -1,0 +1,133 @@
+{
+  "id": "m08-l03",
+  "title": "Grouping: One Section per Job",
+  "summary": "Sort a tangled list of instructions into labeled sections with one job each, so rules are easy for the model to apply and for you to edit.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Grouping: One Section per Job",
+      "sub": "A rule in the wrong place gets missed, by the model and by you.",
+      "narration": "Prompts rarely start out messy. They get that way. You write a few lines, the output is slightly off, and you add a rule at the bottom. Next week you add another, wherever the cursor happens to be. Three months later a sentence about tone is hiding inside the formatting rules, and you cannot remember writing it. This lesson is about sorting that pile into sections that each do one job."
+    },
+    {
+      "type": "prompt",
+      "heading": "A prompt that grew one rule at a time",
+      "label": "Prompt",
+      "text": "Write show notes for this episode of Second Shift, a podcast about changing careers after 40.\nUse a short intro then 5 timestamps.\nKeep it warm, like a friend recommending the episode.\nListeners are mostly 40 to 60 and thinking about a change.\nBold the guest's name.\nDon't oversell, no hype words.\nAdd links to anything the guest mentions.\nMany listeners read these instead of listening.\nMax 180 words.\nSound encouraging but honest about how hard it is.",
+      "notes": [
+        "Tone rules: lines 3, 6 and 10",
+        "Audience facts: lines 4 and 8",
+        "Format rules: lines 2, 5, 7 and 9"
+      ],
+      "narration": "Here is a prompt for podcast show notes, built up over a few months. Every line is reasonable. Now try to answer a simple question: what is the tone supposed to be? You have to hunt for it. Tone appears in three separate places, with format rules and audience facts wedged between. A model does read every line. But when related rules sit far apart, it has to stitch them together itself, and you lose track of what you already said."
+    },
+    {
+      "type": "steps",
+      "heading": "Sorting the pile",
+      "steps": [
+        { "title": "One instruction per line", "text": "Split every sentence that carries two rules." },
+        { "title": "Name each line's job", "text": "Audience, content, tone, format, or whatever jobs your prompt has." },
+        { "title": "Gather lines with the same job", "text": "Duplicates and near-duplicates land side by side. Merge them." },
+        { "title": "Label each group", "text": "A plain header is enough: Audience, Tone, Format." },
+        { "title": "Order the sections", "text": "Background first, the task and the format last." }
+      ],
+      "narration": "The sorting routine is simple. Put one instruction on each line, splitting any sentence that carries two. Next to each line, write the job it does: audience, content, tone, format, or whatever jobs your prompt has. Gather the lines that share a job. At this point duplicates land next to each other and you can merge them. Give each group a plain label. Then order the sections the way you learned at the start of this module."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The same prompt, one section per job",
+      "parts": [
+        { "kind": "context", "label": "Audience", "text": "Audience: listeners of Second Shift, a podcast about changing careers after 40. Mostly aged 40 to 60 and considering a change. Many read the notes instead of listening, so the notes must stand on their own." },
+        { "kind": "task", "text": "Task: write show notes for the episode transcript above." },
+        { "kind": "tone", "text": "Tone: a friend recommending the episode. Encouraging, and honest that change is hard. No hype words." },
+        { "kind": "format", "text": "Format: short intro, then 5 timestamps. Bold the guest's name. Link anything the guest mentions. 180 words maximum." }
+      ],
+      "narration": "Here is the result. No rule was lost. Ten scattered lines became four labeled sections. The three tone lines merged into one, and it turns out they describe a single voice. With the two audience facts side by side, what they imply became obvious, so it is now written down: the notes must stand on their own. If the show changes its layout next month, you edit one section and you know you caught everything."
+    },
+    {
+      "type": "bigidea",
+      "text": "One section, one job. One change, one place.",
+      "sub": "If changing the tone means editing three places, the prompt is not grouped yet.",
+      "narration": "Grouping helps the model as well as you. Rules that sit together get read together. The model sees the whole picture of the tone at once and does not have to reconcile a line near the top with a line near the bottom. Grouping also exposes problems. Two rules that quietly disagree can live for months at opposite ends of a prompt. Put them in the same section and the clash is hard to miss."
+    },
+    {
+      "type": "table",
+      "heading": "Common sections and what belongs in them",
+      "columns": ["Section", "Holds", "Does not hold"],
+      "rows": [
+        ["Audience", "Who reads it and what they know", "How it should sound"],
+        ["Content", "What to cover and what to leave out", "Length and layout"],
+        ["Tone", "Voice, attitude, words to avoid", "Bullets, bold, headings"],
+        ["Format", "Length, layout, markup", "Anything about attitude"]
+      ],
+      "narration": "These four sections cover most writing prompts, but the names are yours to choose. A coding prompt might have sections for environment and constraints. What matters is that each section holds one kind of thing. Keep a sense of proportion, too. A three-line request does not need headers, and giving every sentence its own section only adds clutter. Start grouping when you can no longer see all your rules at a glance."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Split, name each line's job, gather, label, order",
+        "Each section holds one kind of instruction",
+        "Test: one change should need one edit",
+        "Short prompts do not need sections"
+      ],
+      "narration": "To sum up. Sort a grown prompt by splitting it into single instructions, tagging each with its job, then gathering, labeling and ordering. Keep each section to one kind of instruction. Test your work by asking how many places you would have to edit to change the tone. The answer should be one. The exercise hands you a tangled prompt to sort. See how many duplicates fall out."
+    }
+  ],
+  "takeaways": [
+    "Prompts get tangled as rules are added over time. Sorting them into sections restores order.",
+    "Give each section one job, such as audience, content, tone or format, and a plain label.",
+    "Grouping puts related rules side by side, which exposes duplicates and conflicts.",
+    "The test of good grouping: changing one thing means editing one place."
+  ],
+  "template": {
+    "title": "Sectioned prompt skeleton",
+    "body": "Background: [WHO YOU ARE AND WHAT THIS IS FOR]\n\nAudience:\n[WHO READS IT, WHAT THEY KNOW, WHAT THEY NEED]\n\nTask: [WHAT TO PRODUCE, IN ONE SENTENCE]\n\nContent:\n[WHAT TO COVER]\n[WHAT TO LEAVE OUT]\n\nTone:\n[VOICE AND ATTITUDE, WORDS TO AVOID]\n\nFormat:\n[LENGTH, LAYOUT, MARKUP]"
+  },
+  "exercise": {
+    "task": "Sort the starter prompt into labeled sections. Put one instruction per line, write each line's job next to it, gather the lines with the same job, merge duplicates and add a label to each group. Then run your sectioned version in any AI chat tool. Finally, count how many places you would need to edit to change the tone.",
+    "starter": "Write a product description for our handmade ceramic mug. Keep it short. Our buyers are people who give thoughtful gifts. Use two short paragraphs. Sound calm and a bit poetic. Mention it is dishwasher safe. No exclamation marks. Under 80 words. Buyers care that each mug is slightly different. Do not sound like an advert. Mention the 350 ml size. Put the price, 28 dollars, on its own last line.",
+    "checklist": [
+      "Every instruction from the starter appears in exactly one section",
+      "Each section has a plain label and holds one kind of instruction",
+      "The two length rules were merged into a single rule",
+      "All tone rules now sit together in one section",
+      "The output followed rules from every section"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your prompt for client reports has grown to 30 lines. You want the reports to sound more formal. What tells you the prompt is well grouped?",
+      "options": [
+        "There is a header above every single sentence",
+        "The tone rule is written in capitals at the very top",
+        "Every line starts with the word always or never",
+        "You only need to edit the Tone section to do it"
+      ],
+      "answer": 3,
+      "why": "Good grouping means each kind of instruction lives in one place, so one change needs one edit."
+    },
+    {
+      "q": "While gathering lines by job, you find \"keep it brief\" and \"maximum 120 words\" in different parts of the prompt. What should you do?",
+      "options": [
+        "Keep both where they are so the rule is reinforced",
+        "Merge them into one clear length rule under Format",
+        "Delete both and let the model choose the length",
+        "Move one to the top and the other to the bottom"
+      ],
+      "answer": 1,
+      "why": "They are the same rule said twice. Merging them in one section removes clutter and the risk that the two versions drift apart."
+    },
+    {
+      "q": "A prompt has this Format section: \"Two paragraphs. Under 100 words. Sound reassuring, never pushy. Bold the product name.\" What is wrong with it?",
+      "options": [
+        "A Format section should not contain a word limit",
+        "It has too many rules for one section to hold",
+        "A tone rule is hiding among the formatting rules",
+        "The rules are not numbered in order of importance"
+      ],
+      "answer": 2,
+      "why": "Sounding reassuring is about voice, not layout. It belongs in the Tone section, with the other tone rules, where you will look for it later."
+    }
+  ]
+}

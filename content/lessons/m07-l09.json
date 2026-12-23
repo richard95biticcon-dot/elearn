@@ -1,0 +1,142 @@
+{
+  "id": "m07-l09",
+  "title": "Consistency: Same Shape Every Time",
+  "summary": "Reduce run-to-run variation with a labeled template, one filled example and a fixed field order, so output can feed the next step.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Consistency: Same Shape Every Time",
+      "sub": "A template, one filled example and a fixed order tame the variation.",
+      "narration": "Monday's output has a title, three bullets and a list of links. Tuesday's has a different heading, five bullets and no links. Wednesday's is two paragraphs. Each is fine alone. Together they are a mess, because you run this task every week and the results are supposed to line up. When output goes onto a web page or into another prompt, a new shape each time means manual cleanup each time."
+    },
+    {
+      "type": "bigidea",
+      "text": "Every decision you leave open gets made again on each run.",
+      "sub": "Consistency comes from closing those decisions in the prompt.",
+      "narration": "A model's output involves some randomness, so the same prompt can produce different results. That variation lands wherever your prompt leaves a choice open. If you did not say how many bullets, the model picks a number, and next time it may pick another. Heading wording, field order, whether to keep an empty section: each gets decided fresh on every run. So make those decisions yourself, once, in the prompt."
+    },
+    {
+      "type": "steps",
+      "heading": "Three tools that lock the shape",
+      "steps": [
+        { "title": "A template", "text": "The skeleton of the output, with a labeled slot for each part." },
+        { "title": "A filled example", "text": "One complete output that shows the template in use." },
+        { "title": "Fixed order, empty-field rule", "text": "Same fields, same order. Say what to write when a field has nothing." }
+      ],
+      "narration": "Three tools do most of the work. A template: the skeleton of the output, with a slot for each part. A filled example, because a model copies a demonstration more faithfully than a description. And a fixed order with a rule for empty fields. If an episode has no guest, a model left alone may drop the guest line, and your shape has changed. Tell it to keep the field and write none."
+    },
+    {
+      "type": "prompt",
+      "heading": "The template",
+      "label": "Prompt",
+      "text": "Write show notes for the podcast transcript below. Use exactly this template. Keep every label, in this order.\n\nTITLE: up to 8 words, no episode number\nHOOK: one sentence, under 25 words\nGUEST: full name and role, or \"None\"\nTAKEAWAYS: exactly 3 bullets, one sentence each\nMENTIONED: books, tools or sites named in the transcript, separated by commas, or \"None\"\n\nUse only what is in the transcript. Do not add or remove fields.",
+      "notes": [
+        "Labels and their order are fixed",
+        "Every slot has a size",
+        "Empty fields stay, marked None"
+      ],
+      "narration": "Here is the template for a podcast producer who needs show notes for every episode. Each field has a fixed label, and the labels come in a fixed order. Each slot also has a size, which matters for consistency as much as the labels do. The empty-field rule is spelled out, and so is the instruction not to add fields, because a helpful model will sometimes volunteer an extra section."
+    },
+    {
+      "type": "prompt",
+      "heading": "One filled example",
+      "label": "Example in the prompt",
+      "text": "Example of the finished format. Copy its shape, not its content.\n\n<example>\nTITLE: Lessons From a First Market Stall\nHOOK: A first-year cheese seller shares what she got wrong and what finally worked.\nGUEST: Ines Okafor, founder of Okafor Dairy\nTAKEAWAYS:\n- Bring half the stock you think you need for the first month.\n- Samples sell more than signs do.\n- Learn your regulars' names by week three.\nMENTIONED: None\n</example>",
+      "notes": [
+        "Shows a None field kept in place",
+        "Tagged and marked as an example"
+      ],
+      "narration": "Then show one filled example. It removes the last ambiguities: capitals or not, dashes or dots for bullets, how long a hook really is. The example includes an empty field marked none, so the model sees that rule in action. It is wrapped in tags and introduced with a request to copy the shape and not the content. Models imitate examples closely, so choose a typical one and watch early outputs for borrowed phrases."
+    },
+    {
+      "type": "diagram",
+      "heading": "Why it matters when output feeds a step",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Transcript", "sub": "A new input each week" },
+        { "label": "Same saved prompt", "sub": "Template plus example, never retyped" },
+        { "label": "Show notes", "sub": "Same labels, same order, same sizes" },
+        { "label": "Next step", "sub": "Web page, newsletter or another prompt" }
+      ],
+      "caption": "A fixed shape lets the next step run without manual cleanup.",
+      "narration": "Consistency pays off most when the output goes somewhere. A web page expects the title in one place and the takeaways in another. A second prompt that turns the notes into a social post expects the same labels. One more habit helps: save the prompt and reuse it word for word. Retype it from memory each week and you add your own variation on top of the model's."
+    },
+    {
+      "type": "bullets",
+      "heading": "What this does not fix",
+      "items": [
+        "Shape becomes consistent; wording still varies",
+        "Judgment calls vary too: tighten the criteria",
+        "Check the first few runs, then spot-check",
+        "For strict machine formats, use schema enforcement"
+      ],
+      "narration": "Be realistic about the result. A template and an example make the shape consistent. The wording inside each slot will still differ between runs, and so will judgment calls, such as which three takeaways get chosen. If those need to agree, tighten the criteria for choosing. Check the first few outputs closely, then spot-check. For strict machine formats, schema enforcement is the stronger tool, and a lower temperature setting, where your tools offer one, reduces variation further."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Variation lands wherever the prompt leaves a choice open",
+        "Use a template, one filled example and a fixed field order",
+        "Empty fields stay in place, marked None",
+        "Save the prompt and reuse it word for word"
+      ],
+      "narration": "The summary. Variation shows up wherever you left a decision open, so close those decisions. Give a template with labeled, sized slots. Add one filled example and say to copy its shape. Fix the order and keep empty fields in place. Save the prompt and reuse it unchanged. In the exercise you will build a template for a task you repeat and check that three outputs line up."
+    }
+  ],
+  "takeaways": [
+    "Run-to-run variation shows up in whatever the prompt leaves undecided.",
+    "A labeled template with a size for each slot fixes the shape of the output.",
+    "One filled example, marked as a format guide, settles the remaining ambiguities.",
+    "Keep empty fields in place and reuse the saved prompt word for word."
+  ],
+  "template": {
+    "title": "Fixed-shape output",
+    "body": "[TASK] for the input below. Use exactly this template. Keep every label, in this order. Do not add or remove fields.\n\n[LABEL 1]: [WHAT GOES HERE AND HOW LONG]\n[LABEL 2]: [WHAT GOES HERE AND HOW LONG]\n[LABEL 3]: exactly [NUMBER] bullets, one sentence each\n[LABEL 4]: [WHAT GOES HERE], or \"None\"\n\nIf a field has nothing, write \"None\". Use only what is in the input.\n\nExample of the finished format. Copy its shape, not its content.\n<example>\n[ONE COMPLETE FILLED EXAMPLE]\n</example>\n\n<input>\n[NEW INPUT]\n</input>"
+  },
+  "exercise": {
+    "task": "Pick a task you repeat: a weekly update, a product listing, notes from a call, a recipe card. Write a prompt with a labeled template, a size for each slot, a rule for empty fields and one filled example marked as an example. Run it on three different inputs, each in a new chat. Lay the three outputs side by side and check that labels, order and sizes match.",
+    "checklist": [
+      "Your template has fixed labels in a fixed order",
+      "Each slot has a size: words, sentences or a bullet count",
+      "The prompt says what to write when a field is empty",
+      "It includes one filled example and says to copy the shape only",
+      "All three outputs have the same fields in the same order"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your weekly report prompt gives four bullets one week and seven the next. What is the most direct cause?",
+      "options": [
+        "The model remembers last week's report",
+        "The model tires on the longer inputs",
+        "The prompt never said how many bullets",
+        "The reports were run on different days"
+      ],
+      "answer": 2,
+      "why": "Variation shows up in whatever the prompt leaves undecided. With no bullet count stated, the model chooses a number on each run, and the choices differ."
+    },
+    {
+      "q": "Your template has a \"Risks\" field. For a project with no risks noted, what should the prompt tell the model to do?",
+      "options": [
+        "Leave the field out to save space",
+        "Think of a plausible risk to fill it",
+        "Move the field to the end of the output",
+        "Keep the field and write None"
+      ],
+      "answer": 3,
+      "why": "Keeping every field in place preserves the shape the next step expects. Dropping the field changes the structure, and inventing a risk adds false content."
+    },
+    {
+      "q": "After you add a filled example, every output starts with the same opening phrase as the example. What should you do?",
+      "options": [
+        "Remove the template and keep only the filled example in place",
+        "Say to copy the shape only, and use a more typical example",
+        "Add ten more rules about how the outputs are allowed to open",
+        "Accept it, since what a model takes from examples cannot be steered"
+      ],
+      "answer": 1,
+      "why": "Models imitate examples closely, including their wording. Marking the example as a format guide and choosing a representative one keeps the shape without the borrowed phrases."
+    }
+  ]
+}

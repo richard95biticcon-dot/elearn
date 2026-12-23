@@ -1,0 +1,150 @@
+{
+  "id": "m10-l03",
+  "title": "Scratchpads: Separating Thinking from the Answer",
+  "summary": "Learn to ask for working in one labeled section and the final answer in another, so the answer stays clean and the reasoning can be inspected.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Scratchpads: Separating Thinking from the Answer",
+      "sub": "Give the reasoning a labeled place to live, and the answer a clean one.",
+      "narration": "Chain of thought has a side effect. You ask for a decision on an expense claim, and you get four paragraphs of working with the verdict buried in the third. To use the verdict, you have to dig it out and trim it. The fix is not to drop the reasoning. Keep it, and give it its own labeled space, apart from the answer. That space is called a scratchpad."
+    },
+    {
+      "type": "diagram",
+      "heading": "One reply, two sections",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Your prompt", "sub": "Task, material and the two section names" },
+        { "label": "Scratchpad", "sub": "The working: facts, rule checks, doubts" },
+        { "label": "Answer", "sub": "The clean result and nothing else" }
+      ],
+      "caption": "The scratchpad comes first, so the working can shape the answer.",
+      "narration": "The idea is simple. You name two sections in your prompt and say what belongs in each. The first holds the working: the facts the model pulled out, the rules it checked, anything it was unsure of. The second holds the finished answer and nothing else. The scratchpad comes first, for the reason you saw in the chain of thought lesson. Working written before the answer can shape it. Working written after cannot."
+    },
+    {
+      "type": "prompt",
+      "heading": "A scratchpad prompt for expense claims",
+      "label": "Prompt",
+      "text": "Review the expense claim below against our policy.\n\nPolicy: Meals up to $60 per person. A client must be present. Receipts are required over $25. Alcohol is not reimbursed.\n\nClaim: Dinner for 3 on 14 March, $212 total including $38 of wine. Client R. Okafor attended. Receipt attached.\n\nFirst, under the heading WORKING, check the claim against each policy rule, one line per rule.\nThen, under the heading DECISION, write one line only: Approve, Approve in part with the amount, or Reject.",
+      "notes": [
+        "Says what goes in each section",
+        "Working comes before the decision",
+        "Decision limited to three allowed forms"
+      ],
+      "narration": "Here is a prompt that reviews an expense claim against a short policy. Look at the last two instructions. The first names a working section and says what goes in it: one line per policy rule. The second names a decision section and restricts it to a single line in one of three forms. Plain headings are used here. Tags or other clear labels work as well. What matters is that the two parts are easy to tell apart."
+    },
+    {
+      "type": "prompt",
+      "heading": "What comes back",
+      "label": "Model output",
+      "text": "WORKING\n- Meal limit: $212 minus $38 wine = $174 food. $174 / 3 = $58 per person. Within the $60 limit.\n- Client present: yes, R. Okafor.\n- Receipt: attached. Required, since the total is over $25.\n- Alcohol: $38 of wine is not reimbursable.\n\nDECISION\nApprove in part: $174",
+      "notes": [
+        "Each rule gets a visible check",
+        "The decision line can be copied as it is"
+      ],
+      "narration": "And here is the kind of reply you get. The working shows each rule checked in turn, with the arithmetic in view. The decision is one line you can copy into a spreadsheet or a message without editing. Run this over fifty claims and the decision lines all look alike. If one decision seems odd, you open its working and see which rule check went wrong, instead of guessing."
+    },
+    {
+      "type": "bullets",
+      "heading": "What the split gives you",
+      "items": [
+        "A clean answer you can copy, send or pass to the next step",
+        "A trail to inspect when a result looks wrong",
+        "In automations, code can keep the answer and drop the working"
+      ],
+      "narration": "The split pays off in several ways. The answer is clean, so it can go straight to a colleague or into another prompt. The working is there when you need it, which turns debugging from guesswork into reading. And if you are building an automation, your code can find the answer section by its label and store or discard the rest. That only works if the labels are identical every time, so spell them out in the prompt."
+    },
+    {
+      "type": "compare",
+      "heading": "Give the scratchpad a job",
+      "left": {
+        "label": "Vague scratchpad",
+        "text": "Think in a scratchpad first, then answer."
+      },
+      "right": {
+        "label": "Directed scratchpad",
+        "text": "Under WORKING: list the facts from the claim, check each policy rule on its own line, and note anything missing or unclear.\n\nUnder DECISION: one line only."
+      },
+      "verdict": "A scratchpad with a job produces working you can actually check.",
+      "narration": "A scratchpad works better when it has a job. Tell the model only to think in a scratchpad, and you get whatever it happens to write, often a restatement of the question. Tell it what to put there, and you get working worth reading: the relevant facts, each rule checked, anything unclear flagged. Keep it short enough to skim. One line per check is plenty."
+    },
+    {
+      "type": "bullets",
+      "heading": "Limits worth knowing",
+      "items": [
+        "The working is evidence about the answer, not proof of it",
+        "Reasoning models think privately: add a scratchpad when you need the trail",
+        "Pass on the answer section only; keep raw working internal",
+        "Every scratchpad adds output you wait and pay for"
+      ],
+      "narration": "A few limits. The working can contain an error, and it can leave out what really drove the answer, so read it as evidence and not as proof. Models with built-in reasoning already think in private before they reply. With those, ask for a visible working section only when you want the trail on the page. And every scratchpad adds output that costs time and tokens. For a quick question, skip it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask for two labeled sections: working first, answer second",
+        "Say what belongs in each, and keep the labels identical",
+        "Read the working to find where a wrong answer went wrong",
+        "Skip the scratchpad for simple tasks"
+      ],
+      "narration": "So. Ask for two labeled sections, with the working first and the answer second. Say what belongs in each one, and keep the answer section strict. When a result looks wrong, read the working to find the step that slipped. Skip the whole thing for simple tasks. In the exercise, you will add a scratchpad to a decision prompt and see whether the final line comes back clean."
+    }
+  ],
+  "takeaways": [
+    "A scratchpad is a labeled section for working, kept apart from a clean final answer.",
+    "Put the working first and say exactly what belongs in each section.",
+    "Identical labels on every reply let you, or your code, pull out just the answer.",
+    "The working is evidence to inspect, not proof. Skip the scratchpad when the task is simple."
+  ],
+  "template": {
+    "title": "Scratchpad prompt",
+    "body": "[TASK: THE DECISION, CALCULATION OR JUDGMENT YOU NEED]\n\n[MATERIAL: THE RULES, DATA OR TEXT TO WORK FROM]\n\nReply in two sections, in this order.\n\nWORKING\n[WHAT TO PUT HERE, FOR EXAMPLE THE RELEVANT FACTS, EACH CHECK ON ITS OWN LINE, ANYTHING MISSING OR UNCLEAR]\n\nANSWER\n[THE EXACT FORM OF THE FINAL ANSWER, FOR EXAMPLE ONE LINE, ONE LABEL OR ONE NUMBER]\n\nPut nothing in ANSWER except the final answer."
+  },
+  "exercise": {
+    "task": "Write a prompt that makes a rule-based decision. Use the starter or a real case of your own, such as a refund request, a leave request or a late-fee waiver. Ask for a WORKING section with one line per rule and an ANSWER section limited to one line. Run it. Then change one fact in the case and run it again.",
+    "starter": "Refund policy: Full refund within 30 days if the item is unused. Opened items get store credit only. Sale items cannot be returned.\n\nRequest: A customer bought headphones 22 days ago at full price, opened the box, and says they are uncomfortable. They want their money back.",
+    "checklist": [
+      "Your prompt names both sections and says what goes in each",
+      "The working section appears before the answer",
+      "The answer section contains one line and no explanation",
+      "Each rule has its own visible check in the working",
+      "After you changed a fact, the working showed which check changed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You run a scratchpad prompt on 200 support tickets, and code extracts the final category from each reply. What matters most for that to work?",
+      "options": [
+        "Asking for the longest possible working section",
+        "Putting the category before the working section",
+        "Letting the model choose its own section names",
+        "Using the exact same answer label in every reply"
+      ],
+      "answer": 3,
+      "why": "Code finds the answer by its label. If the label or structure varies between replies, extraction breaks, so the prompt must fix the section names."
+    },
+    {
+      "q": "A scratchpad prompt returns a wrong refund decision. What is the best use of the working section?",
+      "options": [
+        "Delete it and ask the model to answer again",
+        "Read it to find which rule check went wrong",
+        "Treat it as proof that the decision was right",
+        "Forward it to the customer for transparency"
+      ],
+      "answer": 1,
+      "why": "The working shows each check, so you can locate the faulty step and fix the prompt or the facts. It is evidence to inspect, not proof and not customer-facing text."
+    },
+    {
+      "q": "Which instruction sets up the most useful scratchpad?",
+      "options": [
+        "Think very hard in a scratchpad before answering",
+        "Answer first, then add a scratchpad that explains your reasoning",
+        "Under NOTES, list the key facts, then check each rule",
+        "Use a scratchpad whenever you feel you need one"
+      ],
+      "answer": 2,
+      "why": "A scratchpad with a defined job, placed before the answer, produces working you can skim and check. Vague or after-the-fact scratchpads do not."
+    }
+  ]
+}

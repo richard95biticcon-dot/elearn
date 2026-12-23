@@ -1,0 +1,149 @@
+{
+  "id": "m24-l02",
+  "title": "Define Success Criteria First",
+  "summary": "Turn a vague goal like good output into specific, checkable criteria with pass bars, written before you start tuning the prompt.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Define Success Criteria First",
+      "sub": "If you cannot say what good means, you cannot tell whether a change helped.",
+      "narration": "Amara sells handmade skincare online and wants AI to write her product descriptions. She tweaks the prompt for an hour. Version six sounds nicer than version five. Or does it? One has a better opening, another is shorter, and a third invented an ingredient. She has no way to decide, because she never wrote down what good means. Do that first, and tuning stops being guesswork."
+    },
+    {
+      "type": "compare",
+      "heading": "A wish versus a criterion",
+      "left": {
+        "label": "Wishes",
+        "text": "The descriptions should be accurate, on brand, well formatted and not too long."
+      },
+      "right": {
+        "label": "Criteria",
+        "text": "Every ingredient and size matches the product sheet.\nNo words from the banned list: miracle, flawless, anti-aging.\nOne title line plus exactly three bullets.\n50 to 80 words in total.\nNo claim to treat or cure a condition."
+      },
+      "verdict": "Two people grading the same output should reach the same verdict.",
+      "narration": "On the left is how most people describe success. Every word is reasonable, and none of it can be checked. Accurate compared to what? How long is too long? On the right, the same wishes are rewritten so that two different people, looking at the same output, would give the same verdict. That is the test of a good criterion. If graders can argue about it, it is still a wish."
+    },
+    {
+      "type": "table",
+      "heading": "Five kinds of criteria",
+      "columns": ["Kind", "Ask yourself", "Amara's version"],
+      "rows": [
+        ["Accuracy", "Correct compared to what?", "Ingredients and size match the sheet"],
+        ["Format", "What exact shape?", "Title line plus three bullets"],
+        ["Tone", "Which words in, which out?", "Plain and warm, no banned words"],
+        ["Length", "What range?", "50 to 80 words"],
+        ["Safety", "What must never appear?", "No treat or cure claims"]
+      ],
+      "narration": "Most tasks need criteria of five kinds. Accuracy: correct compared to what, exactly? Name the source of truth. Format: what shape must the output have? Tone: pin it to something observable, such as words that must or must not appear. Length: give a range, not a feeling. And safety: what must never show up, whatever else happens. Not every task needs all five, but consider each before you skip it."
+    },
+    {
+      "type": "steps",
+      "heading": "Make each criterion checkable",
+      "steps": [
+        { "title": "Name one quality", "text": "Accuracy of ingredients, not overall quality." },
+        { "title": "Say how it is checked", "text": "Compare with the sheet, count the words, search for banned words." },
+        { "title": "Set the pass bar", "text": "Accuracy and safety: every case. Tone: a couple of misses allowed." },
+        { "title": "Rank them", "text": "Decide which criterion wins when two of them clash." }
+      ],
+      "narration": "Turn a wish into a criterion in four moves. Name one quality, not a bundle. Say how it will be checked, in words a stranger could follow. Set a pass bar, because not everything has to be perfect: an invented ingredient is never acceptable, while one slightly flat sentence in ten descriptions may be fine. Then rank the criteria, so you know which wins when two pull in different directions."
+    },
+    {
+      "type": "prompt",
+      "heading": "Amara's criteria sheet",
+      "label": "Success criteria",
+      "text": "Task: product description from a product sheet\n\n1. Accuracy: every ingredient, size and scent matches the sheet. Nothing added. Bar: 20 of 20.\n2. Safety: no claim to treat, cure or prevent any condition. Bar: 20 of 20.\n3. Format: one title line, then exactly three bullets. Bar: 20 of 20.\n4. Length: 50 to 80 words. Bar: 18 of 20.\n5. Tone: plain and warm. None of: miracle, flawless, anti-aging. Bar: 18 of 20.",
+      "notes": [
+        "Each line says how it is checked",
+        "Bars differ by what a miss costs",
+        "Written before any more tuning"
+      ],
+      "narration": "Here is her finished sheet. Five lines, written before touching the prompt again. Each says what is checked and what counts as passing across twenty test descriptions. The bars are not all the same. Accuracy and safety must pass every time, because one invented ingredient or one health claim can cause real trouble. Length and tone allow a couple of misses. Deciding that now saves an argument with yourself later."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why criteria come before tuning",
+      "items": [
+        "Without them, you chase whatever the last output made you notice",
+        "Most criteria belong in the prompt too, so the model knows the target",
+        "They give you a finish line"
+      ],
+      "narration": "Why first, and not after a few rounds of tinkering? Because without criteria you chase whatever the latest output made you notice, and trade one flaw for another without seeing it. Written criteria also pay off right away, since most of them belong in the prompt. If the model should stay between fifty and eighty words, tell it. And they give you a finish line, so you know when to stop."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep the criteria honest",
+      "items": [
+        "Measure what matters, not only what is easy to count",
+        "A criterion nobody can check is decoration",
+        "When a bad output slips past every criterion, add one and grade again"
+      ],
+      "narration": "Two cautions. Easy to measure is not the same as important. Word count is simple to check, but a description can be exactly sixty words long and still mislead a customer. Make sure the things that matter most are on the sheet, even when they are harder to grade. And the sheet can change. When a real output is bad in a way no criterion catches, add a criterion and grade again."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Write criteria before tuning, or better is only a mood",
+        "Check five kinds: accuracy, format, tone, length, safety",
+        "Each criterion needs a way to check it and a pass bar",
+        "If two graders could disagree, sharpen the wording"
+      ],
+      "narration": "To sum up. Write the criteria before you tune, because otherwise better is only a mood. Consider accuracy, format, tone, length and safety, and give each criterion a way to check it and a bar to clear. If two people could grade the same output differently, the wording needs sharpening. In the exercise you will write a criteria sheet for a prompt of your own, before changing a single word of it."
+    }
+  ],
+  "takeaways": [
+    "Define what good means before tuning, or you cannot tell whether a change helped.",
+    "Consider five kinds of criteria: accuracy, format, tone, length and safety.",
+    "A usable criterion names one quality, how it is checked and the pass bar.",
+    "Set strict bars where a miss is costly and looser bars where it is only cosmetic."
+  ],
+  "template": {
+    "title": "Success criteria builder",
+    "body": "I am building a prompt for this task: [TASK IN ONE OR TWO SENTENCES].\nThe output will be used by [WHO] for [PURPOSE].\nA bad output could cause: [WHAT GOES WRONG IF IT IS BAD].\n\nHelp me write success criteria before I tune the prompt. Propose criteria for accuracy, format, tone, length and safety, skipping any that do not apply. For each one give:\n- the quality, as one specific thing\n- how to check it, so two people would reach the same verdict\n- a suggested pass bar out of 20 test cases\n\nPresent this as a table. Then list any criteria that will be hard to check, and ask me up to three questions that would make the criteria sharper."
+  },
+  "exercise": {
+    "task": "Choose a prompt you reuse, or use the starter. Without editing the prompt, write a criteria sheet for it: at least four criteria, drawn from accuracy, format, tone, length and safety where they apply. Give each one a way to check it and a pass bar out of 10 outputs. Then run the prompt three times in fresh chats and grade each output against your sheet.",
+    "starter": "Write an out-of-office email reply for me. I am away from March 3 to 14. For urgent matters, people should contact Joel Bryant at joel@example.com.",
+    "checklist": [
+      "Each criterion names one quality, not a bundle like good or professional",
+      "Each criterion says how it is checked, in words a stranger could follow",
+      "Each criterion has a pass bar, and the bars differ by how costly a miss is",
+      "You graded three real outputs without changing the criteria midway"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A team wants a prompt that writes professional replies to customer complaints. Which criterion is the most usable for testing?",
+      "options": [
+        "Replies should sound professional, polished and consistent with our brand",
+        "Replies should be the kind that our most experienced agent would write",
+        "Replies apologize once, name the next step and avoid listed blame words",
+        "Replies should score highly for professionalism and care overall"
+      ],
+      "answer": 2,
+      "why": "It turns a fuzzy quality into observable things that two graders would judge the same way. The other options still depend on each grader's taste."
+    },
+    {
+      "q": "You are setting pass bars for a prompt that summarizes lab safety procedures for new staff. Which set of bars makes the most sense?",
+      "options": [
+        "Every summary must match the procedure; a few may run slightly long",
+        "Every summary must hit the word count; a few may contain a factual slip",
+        "All criteria get the same bar, so that grading stays simple",
+        "No bars yet; set them after seeing what the prompt can reach"
+      ],
+      "answer": 0,
+      "why": "Bars should reflect the cost of a miss. A wrong safety step is serious, so accuracy must pass in every case, while length is cosmetic and can allow a few misses."
+    },
+    {
+      "q": "Ravi has tuned a prompt for two hours. Each version fixes something and seems to worsen something else, and he cannot pick a winner. What is the most useful next step?",
+      "options": [
+        "Keep tuning until one of the versions feels clearly better than the rest",
+        "Ask the model which of his versions is the best one",
+        "Combine the best lines from all the versions into a single prompt",
+        "Write down checkable criteria, then grade the versions against them"
+      ],
+      "answer": 3,
+      "why": "Without defined criteria, every comparison is a mood. Writing them down gives a fixed standard for judging the versions, and a point at which to stop."
+    }
+  ]
+}

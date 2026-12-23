@@ -1,0 +1,141 @@
+{
+  "id": "m07-l01",
+  "title": "Length Control That Actually Works",
+  "summary": "Control answer length with sentence, bullet and section limits, a range and a reason, instead of trusting an exact word count.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Length Control That Actually Works",
+      "sub": "Word counts drift. Sentences, bullets and sections hold.",
+      "narration": "You ask for a hundred words and get a hundred and forty. You ask for a short summary and get five paragraphs. You say shorter, and the model cuts the one part you needed. Length is one of the most common things people fight with, and much of that fight comes from asking in a way models are not good at obeying."
+    },
+    {
+      "type": "bigidea",
+      "text": "Models estimate word counts. They follow structure.",
+      "sub": "Ask for length in units the model can see as it writes.",
+      "narration": "Here is why. A model writes one token at a time, and a token is a word or a piece of one. Nothing in that process keeps a running tally of words, so a word target gets estimated, the way you would guess at a hundred words without counting. Structure is different. Three sentences, five bullets, two short paragraphs: the model can see these shapes forming as it writes, and it hits them far more reliably. Treat any word count as a rough target."
+    },
+    {
+      "type": "compare",
+      "heading": "Same limit, two ways of asking",
+      "left": { "label": "Word count", "text": "Summarize the attached pickup policy for parents in 50 words." },
+      "right": { "label": "Structure", "text": "Summarize the attached pickup policy for parents in exactly three sentences: what changes, the date it starts, and what parents need to do. No sentence longer than 20 words." },
+      "verdict": "The right side caps the length and decides what goes in each slot.",
+      "narration": "Say a school office needs to tell parents that afternoon pickup is moving to a different gate. The left version asks for fifty words. You will get something near fifty, and what goes into them is the model's choice. The right version asks for three sentences and gives each one a job. That caps the length with a unit the model respects and decides what earns a place. The cap on sentence length closes the loophole of one enormous sentence."
+    },
+    {
+      "type": "table",
+      "heading": "Pick the unit that fits the output",
+      "columns": ["You are making", "Ask for"],
+      "rows": [
+        ["A message or notification", "1 to 3 sentences, each with a job"],
+        ["A summary people scan", "3 to 5 bullets, one line each"],
+        ["A report or article", "Named sections, with a size for each"],
+        ["A long document", "One section at a time, each with a budget"],
+        ["Text for a strict character cap", "A target under the cap, then count it yourself"]
+      ],
+      "narration": "Match the unit to what you are making. For a message, count sentences. For something people scan, count bullets and keep each to one line. For a report, name the sections and give each a size. For a long document, one big number is the least dependable request of all, so work one section at a time. And when a cap is strict, like a character limit on a form, aim under it and count the result yourself."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A range, a reason and a job per sentence",
+      "parts": [
+        { "kind": "task", "text": "Write the notice to parents about the new afternoon pickup gate, using the details below." },
+        { "kind": "context", "label": "Reason", "text": "It goes out as a text message. Most parents will only read the preview on their lock screen." },
+        { "kind": "constraints", "label": "Range", "text": "Keep it to 2 or 3 sentences, roughly 35 to 50 words in total." },
+        { "kind": "format", "label": "Slots", "text": "Sentence 1: what changes and from which date. Sentence 2: where to go instead. Sentence 3, optional: who to call with questions." },
+        { "kind": "priority", "label": "What to cut first", "text": "If it runs long, drop sentence 3 before you shorten the first two." }
+      ],
+      "narration": "Two more things make a length request stick. First, give a range instead of a single number. A range is honest about the drift and lets the model finish cleanly. Second, give the reason. Here, parents will see only the preview on a lock screen. Knowing that, the model puts the gate change first and makes sensible choices you never spelled out. The last line says what to sacrifice when space runs out."
+    },
+    {
+      "type": "chat",
+      "heading": "Trimming in a follow-up",
+      "turns": [
+        { "role": "user", "text": "Make it shorter." },
+        { "role": "ai", "text": "Afternoon pickup is moving to the Elm Street gate. Thank you for your cooperation!" },
+        { "role": "user", "text": "The start date got cut. Two sentences. Keep the date (Monday 3 March) and the new gate. Drop the thank-you." },
+        { "role": "ai", "text": "From Monday 3 March, afternoon pickup moves to the Elm Street gate. The main entrance will be closed to cars from 2:45 pm." }
+      ],
+      "narration": "The same rules apply when you trim afterward. Shorter, with nothing else, lets the model choose what to remove, and it may remove the wrong thing. Here the first trim loses the start date. The second request names the size, what must survive and what can go. A proportion works well too: cut this by half tells the model more than make it a bit shorter."
+    },
+    {
+      "type": "bullets",
+      "heading": "Honest limits",
+      "items": [
+        "Any word count is an estimate: expect some drift",
+        "Strict cap? Count the result with a tool, then trim",
+        "Answers too thin? Set a minimum as well",
+        "Do not squeeze a complex question into two lines"
+      ],
+      "narration": "A few honest limits. Even with structure a model can overshoot, so for a strict cap, check the count with a tool and ask for a trim if needed. Length control also runs the other way: if answers come back thin, set a minimum, such as at least four paragraphs. And do not squeeze everything. A tight cap on a complicated question forces out nuance you may need."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Word counts drift; sentences, bullets and sections hold",
+        "Give a range and the reason for the limit",
+        "Give each sentence or section a job",
+        "When trimming, say what must survive"
+      ],
+      "narration": "To recap. Ask for length in units the model can see: sentences, bullets, sections. Give a range and the reason behind it, so the model knows what to protect. Give each slot a job, and when you trim, say what stays. Now open the exercise. You will bring a long answer down to size without losing the part that matters."
+    }
+  ],
+  "takeaways": [
+    "Models estimate word counts but follow structural limits: sentences, bullets and sections.",
+    "Give a range and the reason for the limit, so the model knows what to protect.",
+    "Assign a job to each sentence or section to control length and content together.",
+    "When you ask for a trim, name what must stay and what can go."
+  ],
+  "template": {
+    "title": "Length-capped request",
+    "body": "[WHAT TO WRITE, AND THE MATERIAL TO USE]\n\nWhere it will be read: [CHANNEL OR SITUATION, AND WHY SPACE IS TIGHT]\nLength: [LOW] to [HIGH] [SENTENCES, BULLETS OR SECTIONS], roughly [LOW] to [HIGH] words.\n\nWhat each one covers:\n1. [FIRST SLOT]\n2. [SECOND SLOT]\n3. [THIRD SLOT, OPTIONAL]\n\nIf it runs long, cut [LEAST IMPORTANT PART] first. Always keep [THE PART THAT MUST SURVIVE]."
+  },
+  "exercise": {
+    "task": "Send the starter question to any AI chat tool and note how long the answer is. Then rewrite the request with a structural cap (sentences, bullets or sections), a range, the reason for the limit and a job for each slot. Run it, count what comes back and compare. Finally, send one follow-up that trims the result and names what must be kept.",
+    "starter": "Explain how to prepare for a job interview.",
+    "checklist": [
+      "Your rewrite uses sentences, bullets or sections as the main limit",
+      "It gives a range instead of a single number",
+      "It says why the length matters or where the text will be read",
+      "Each sentence, bullet or section has a stated job",
+      "Your trim request says what to keep, not only that it should be shorter"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need a product update that fits in a phone notification. Which request is most likely to come back the right size?",
+      "options": [
+        "Write the update in exactly 28 words, no more and no fewer",
+        "Write a very short and punchy update for a phone screen",
+        "Write two sentences: what is new, then what to tap",
+        "Write the update and please keep it as brief as you can"
+      ],
+      "answer": 2,
+      "why": "A sentence count with a job for each sentence is a limit models follow reliably. Exact word counts drift, and words such as short or brief leave the size open."
+    },
+    {
+      "q": "A summary you asked to be 120 words keeps coming back at about 160. What is the best fix?",
+      "options": [
+        "Ask for four sentences and say what each one covers",
+        "Repeat the word limit in capital letters, twice over",
+        "Ask for 80 words and hope that it lands near 120",
+        "Tell the model it miscounted and must count again"
+      ],
+      "answer": 0,
+      "why": "A structural unit plays to what the model does well. Capitals add force but not counting ability, and aiming low is guesswork that shifts from model to model."
+    },
+    {
+      "q": "You tell the assistant to make a notice shorter, and it deletes the deadline you needed. What would have prevented that?",
+      "options": [
+        "Asking it to shorten the text more gently",
+        "Starting a new chat before trimming",
+        "Asking for a specific word count instead",
+        "Naming what must stay and what can go"
+      ],
+      "answer": 3,
+      "why": "Shorter on its own leaves the model to pick what to remove. Saying what must survive and what is expendable makes the cut your decision."
+    }
+  ]
+}

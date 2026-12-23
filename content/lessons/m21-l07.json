@@ -1,0 +1,159 @@
+{
+  "id": "m21-l07",
+  "title": "Map-Reduce for Big Inputs",
+  "summary": "Split a large input into chunks, run the same prompt on each, combine the outputs, and protect what gets lost at the seams.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Map-Reduce for Big Inputs",
+      "sub": "Split it, process every piece the same way, then combine.",
+      "narration": "Ines has just inherited a project: moving a clinic onto a new records system. Her briefing is fifty-two weekly status reports, about ninety pages. She pastes them all in and asks what went wrong this year. The answer is confident and thin, and it skips an outage in October entirely. That is a lot of text for one pass. So she stops asking one prompt to read everything."
+    },
+    {
+      "type": "diagram",
+      "heading": "Split, map, reduce",
+      "layout": "flow",
+      "nodes": [
+        { "label": "52 reports", "sub": "About 90 pages" },
+        { "label": "Split", "sub": "4 chunks, one per quarter" },
+        { "label": "Map", "sub": "The same prompt runs on every chunk" },
+        { "label": "Reduce", "sub": "One prompt combines the 4 outputs" },
+        { "label": "Answer", "sub": "Issue timeline for the year" }
+      ],
+      "caption": "Map each piece the same way, then reduce the pieces to one result.",
+      "narration": "The pattern is called map-reduce. It is for inputs that will not fit in the context window, or that fit but get a careless read. Split the input into chunks. Run the same prompt on every chunk. That is the map step. Then combine the outputs into one answer. That is the reduce step. Ines splits her reports by quarter, thirteen to a chunk."
+    },
+    {
+      "type": "prompt",
+      "heading": "The map prompt, run once per chunk",
+      "label": "Map prompt",
+      "text": "<reports>\n[13 weekly reports for one quarter]\n</reports>\n\nBackground: Northside Clinic records migration. \"Phase B\" means moving patient histories. Vendor: Caldera.\n\nFrom the reports above, list every issue. For each give:\n- Short name\n- Week first mentioned in this chunk\n- Status at the end of this chunk: open or resolved\n- One supporting quote\n\nAlso list any reference to an earlier event that these reports do not explain.",
+      "notes": [
+        "The same background goes to every chunk",
+        "Fixed fields make the outputs mergeable",
+        "Loose ends are asked for by name"
+      ],
+      "narration": "Here is her map prompt. It is written with the final question in mind: an issue timeline. Every chunk returns the same fields, which makes the outputs easy to merge. A short background header goes to every chunk, so the third quarter's chat knows what Phase B means even though it was defined in January. And it asks for loose ends by name."
+    },
+    {
+      "type": "bigidea",
+      "text": "The reduce step can only work with what the map step kept.",
+      "sub": "Decide what the final answer needs, then tell the map prompt to keep it.",
+      "narration": "Here is the rule that governs the whole pattern. The reduce step never sees the original reports, only what the map step wrote down. If a map run turns an outage into the phrase some technical difficulties, the date and the cause are gone for good. So decide what the final answer needs, then tell the map prompt to keep exactly that."
+    },
+    {
+      "type": "compare",
+      "heading": "Lost at the seam",
+      "left": {
+        "label": "Merged carelessly",
+        "text": "Q1 output: Login failures, first seen week 12, status open.\nQ2 output: An earlier login problem was fixed in week 15 by a vendor patch.\n\nResult: one issue that never closes, and one fix with no cause."
+      },
+      "right": {
+        "label": "Stitched on purpose",
+        "text": "Login failures: raised week 12, resolved week 15 by a vendor patch. Lasted 3 weeks.\n\nThe reduce prompt matched the open item from Q1 to the loose end reported in Q2."
+      },
+      "verdict": "A story that crosses a chunk boundary has to be joined deliberately.",
+      "narration": "Now the classic failure. Login problems begin in week twelve, at the end of the first quarter, and are fixed in week fifteen. Neither chunk holds the whole story. One reports an open issue. The other reports a fix for something it never saw start. Merge them carelessly and you get an issue that never closes. The seam between chunks is where stories break."
+    },
+    {
+      "type": "prompt",
+      "heading": "The reduce prompt",
+      "label": "Reduce prompt",
+      "text": "<outputs>\n[the 4 map outputs, labeled Q1 to Q4]\n</outputs>\n\nMerge the issue lists above into one timeline for the year.\n- Join entries that describe the same issue across quarters, even if the names differ.\n- Match each unexplained reference to an open issue from an earlier quarter where you can.\n- For each issue give: first week, resolved week or \"still open\", and the quotes.\n- Put anything you could not match under \"Unresolved links\". Do not guess.",
+      "notes": [
+        "Stitching across quarters is the main job",
+        "Unmatched items are listed for a human"
+      ],
+      "narration": "So the reduce prompt's main job is stitching. It joins entries that describe the same issue under slightly different names. It matches each loose end to an open item from an earlier quarter. And when it cannot find a match, it lists the item instead of guessing, which tells Ines exactly which pages to reread herself."
+    },
+    {
+      "type": "steps",
+      "heading": "Five habits for cleaner seams",
+      "steps": [
+        { "title": "Cut at natural boundaries", "text": "Whole reports, chapters or speaker turns. Never mid-paragraph." },
+        { "title": "Overlap a little", "text": "Repeat the last report of one chunk at the start of the next." },
+        { "title": "Share a header", "text": "The goal, names and key terms, identical for every chunk." },
+        { "title": "Ask for loose ends", "text": "Open items and unexplained references in every map output." },
+        { "title": "Spot-check the result", "text": "Trace a few final claims back to the original pages." }
+      ],
+      "narration": "Five habits keep the seams from costing you. Cut at natural boundaries, such as whole reports or chapters. Overlap a little, so the last report of one chunk opens the next. Give every chunk the same background header. Ask every map run for its loose ends. And trace a few final claims back to the original pages, because a tidy timeline can still be wrong."
+    },
+    {
+      "type": "bullets",
+      "heading": "When it fits, and when it does not",
+      "items": [
+        "Use it when the input will not fit, or one pass misses things",
+        "If the input fits and one prompt passes your test, use one prompt",
+        "Poor fit: answers that depend on linking far-apart details",
+        "Cost: one call per chunk, plus the reduce"
+      ],
+      "narration": "And be honest about fit. If the whole input fits and one prompt answers your test questions correctly, use one prompt. It has no seams. Map-reduce also suits some questions poorly: anything that depends on connecting far-apart details, like a contradiction between page three and page eighty. The map step cannot know that either detail matters. Expect one call per chunk, plus the reduce."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Split, run one prompt on every chunk, then combine",
+        "The reduce step only knows what the map step kept",
+        "Stories that cross chunks must be stitched on purpose",
+        "Spot-check the final answer against the source"
+      ],
+      "narration": "What to remember. Map-reduce splits a big input, runs one prompt on each chunk and combines the results. The reduce step only knows what the map step kept, so design the map prompt from the final question backwards. Watch the seams, and spot-check against the source. In the exercise, you will run it on a long document of your own."
+    }
+  ],
+  "takeaways": [
+    "Map-reduce splits a large input, runs the same prompt on each chunk, then combines the outputs.",
+    "The reduce step sees only the map outputs, so write the map prompt from the final question backwards.",
+    "Information is lost at chunk boundaries: cut at natural breaks, overlap, and ask for loose ends.",
+    "If the input fits and one prompt passes your test, a single pass is simpler and has no seams."
+  ],
+  "template": {
+    "title": "Map and reduce prompts",
+    "body": "MAP PROMPT (run once per chunk, each in a new chat)\n[PASTE ONE CHUNK]\n\nBackground: [GOAL, KEY NAMES AND TERMS, IDENTICAL FOR EVERY CHUNK]\n\nFrom the material above, list every [ITEM YOU ARE LOOKING FOR]. For each give: [FIELD 1], [FIELD 2], [FIELD 3] and one supporting quote.\nAlso list: items still open at the end of this chunk, and references to things this chunk does not explain.\n\nREDUCE PROMPT (new chat)\n[PASTE ALL MAP OUTPUTS, LABELED IN ORDER]\n\nMerge the lists above into [FINAL OUTPUT]. Join entries that describe the same item across chunks and remove duplicates. Match unexplained references to open items from earlier chunks where you can. Put anything you could not match under \"Unresolved links\". Do not guess."
+  },
+  "exercise": {
+    "task": "Find a long input you actually have: a long report, a set of meeting notes, a long transcript. Decide the final question first. Split the input into three or four chunks at natural boundaries. Write a map prompt with a shared background header and fixed output fields, and run it on each chunk in its own chat. Then write a reduce prompt that merges the outputs and lists unresolved links. Trace two final claims back to the source.",
+    "checklist": [
+      "You wrote down the final question before writing the map prompt",
+      "Your chunks end at natural boundaries, not mid-thought",
+      "Every map run used the identical prompt and background header",
+      "The map outputs include open items and unexplained references",
+      "You traced at least two claims in the final answer back to the original"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your reduce step reports that a budget overrun was \"mentioned but never explained\". The explanation is in the original document. What most likely happened?",
+      "options": [
+        "The reduce prompt was run in the wrong chat window",
+        "The map run for that chunk left the explanation out",
+        "The model lacked enough training data about budgets",
+        "The chunks were handed to the reduce step out of order"
+      ],
+      "answer": 1,
+      "why": "The reduce step sees only the map outputs. Anything a map run drops is gone, which is why the map prompt must be told exactly what to keep."
+    },
+    {
+      "q": "You split a 200-page interview transcript by page count. A speaker's answer starts at the end of chunk 2 and finishes in chunk 3. Which change best protects that answer?",
+      "options": [
+        "Use many more chunks so that each one is much shorter",
+        "Ask the reduce step to write a longer, fuller summary",
+        "Run each map prompt twice and take a vote on the result",
+        "Cut at speaker turns and overlap the chunks slightly"
+      ],
+      "answer": 3,
+      "why": "Splitting at natural boundaries keeps whole answers together, and a small overlap catches anything that still straddles a cut. More chunks would only create more seams."
+    },
+    {
+      "q": "A 12-page memo fits easily in your assistant's context window, and one prompt answers your three test questions correctly. Should you use map-reduce?",
+      "options": [
+        "Yes, because chunking always improves accuracy",
+        "Yes, as long as the chunks overlap each other",
+        "No, a single pass has no seams and already passes",
+        "No, because map-reduce only works on spreadsheets"
+      ],
+      "answer": 2,
+      "why": "Map-reduce adds calls and loses context between chunks. When a single pass fits and passes your checks, it is the simpler and safer design."
+    }
+  ]
+}

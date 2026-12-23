@@ -1,0 +1,155 @@
+{
+  "id": "m21-l04",
+  "title": "Parallelization: Sectioning and Voting",
+  "summary": "Split independent subtasks across focused prompts, or repeat one task and compare answers, then combine the results on purpose.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Parallelization: Sectioning and Voting",
+      "sub": "Independent work side by side: different parts, or the same question asked again.",
+      "narration": "Sam has a fourteen-page lease to sign by Friday. One prompt asking for a review returns a pleasant summary that never mentions the clause about rent increases. Asking again gives a slightly different summary. Two problems are hiding here: one review trying to watch everything, and one answer Sam cannot fully trust. Parallelization has a pattern for each."
+    },
+    {
+      "type": "table",
+      "heading": "Two kinds of parallel",
+      "columns": ["Compare", "Sectioning", "Voting"],
+      "rows": [
+        ["What runs", "Different subtasks, one prompt each", "The same task, several times"],
+        ["What you gain", "Focus on each part", "A check on whether answers agree"],
+        ["How you combine", "Merge the parts into one report", "Majority, or flag on any yes"],
+        ["Lease example", "Money, rules and exit reviewed apart", "Can rent rise mid-term? Ask 3 times"]
+      ],
+      "narration": "Parallel steps are steps that do not depend on each other. There are two kinds. Sectioning splits a task into different subtasks and gives each its own prompt. The gain is focus. Voting runs the same task several times and compares the answers. The gain is confidence. Both end with a step that combines the results into one."
+    },
+    {
+      "type": "diagram",
+      "heading": "Sectioning: three reviewers, one lease",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Sam's lease", "sub": "The same 14 pages go to every reviewer" },
+        { "label": "Money reviewer", "sub": "Rent, deposit, fees, increases" },
+        { "label": "Rules reviewer", "sub": "Repairs, guests, pets, subletting" },
+        { "label": "Exit reviewer", "sub": "Notice, break fee, renewal" }
+      ],
+      "caption": "No reviewer needs another's output. A fourth step then merges the three reports.",
+      "narration": "Here is sectioning on Sam's lease. Three reviewers get the same lease and different assignments: money, house rules, and ending the lease. No reviewer needs another's output, which is the test for whether work can run in parallel. A fourth step merges the three reports. By hand, that is three separate chats and then a fourth."
+    },
+    {
+      "type": "prompt",
+      "heading": "One reviewer prompt",
+      "label": "Reviewer prompt",
+      "text": "<lease>\n[full lease text]\n</lease>\n\nReview the lease above for the tenant, for one aspect only: MONEY. That covers rent, deposit, fees, penalties and any way the amount can change.\n\nIgnore everything else. Other reviewers are covering it.\n\nFor each money clause give: the clause number, what it means in plain words, and a quote. Then list what a tenant should ask about before signing.",
+      "notes": [
+        "Only the aspect line changes between reviewers",
+        "Told what to ignore, and why",
+        "Clause numbers and quotes make findings checkable"
+      ],
+      "narration": "The three reviewer prompts are identical except for one line, the aspect. Each is told what its aspect covers and told to ignore the rest, with the reason: someone else has it. That keeps a reviewer from sliding back into a general summary. Asking for clause numbers and quotes means Sam can check every finding against the lease itself."
+    },
+    {
+      "type": "prompt",
+      "heading": "The combine step",
+      "label": "Combine prompt",
+      "text": "<reviews>\n[three reports, labeled Money, Rules, Exit]\n</reviews>\n\nMerge the three reviews above into one page for the tenant:\n1. The five clauses that matter most, with clause numbers.\n2. Questions to ask the landlord before signing.\n3. Any place where two reviews read the same clause differently. Show both readings. Do not pick one.\n\nAdd nothing that is not in the reviews.",
+      "notes": [
+        "Disagreements are shown, not resolved",
+        "The combiner sees only the reports"
+      ],
+      "narration": "Combining is a step of its own and deserves its own prompt. This one asks for the clauses that matter most, questions for the landlord, and any place the reviews disagree. Disagreements are shown, not smoothed over. Remember the combiner sees only the three reports. Whatever the reviewers missed stays missed, so the reviewer prompts are where quality is decided."
+    },
+    {
+      "type": "chat",
+      "heading": "Voting: one question, three fresh chats",
+      "turns": [
+        { "role": "user", "text": "Under this lease, can the landlord raise the rent during the 12-month term? Answer yes, no or unclear, then quote the clause." },
+        { "role": "ai", "text": "Run 1: No. Clause 4.1 says \"Rent is fixed for the Term.\"" },
+        { "role": "ai", "text": "Run 2: Unclear. Clause 4.1 fixes the rent, but clause 11.3 allows \"adjustment for increased building costs\"." },
+        { "role": "ai", "text": "Run 3: Yes. Clause 11.3 allows adjustment for increased building costs." }
+      ],
+      "narration": "Now voting. Sam asks one question in three fresh chats: can the rent go up during the term? The answers split. That is not a failure. It is information. The second run found the reason: two clauses pull in opposite directions. A split vote tells Sam this point needs a human answer, from the landlord in writing or from a tenant adviser."
+    },
+    {
+      "type": "bullets",
+      "heading": "Rules for voting",
+      "items": [
+        "Choose the combining rule before you run anything",
+        "Low stakes: take the majority. Risk check: any yes means look",
+        "Use fresh chats so runs cannot copy each other",
+        "A split vote means check by hand",
+        "Agreement is not proof: runs can share a blind spot"
+      ],
+      "narration": "A few rules for voting. Decide how you will combine before you run anything. For a low-stakes label, take the majority. For a risk check, one yes is enough to look closer. Use fresh chats so runs cannot copy each other. And remember the limit: voting smooths out chance variation, but three runs can share the same misreading. Agreement raises confidence. It is not proof."
+    },
+    {
+      "type": "bigidea",
+      "text": "Parallel steps buy focus or confidence. The price is one call per branch, plus a step to combine them.",
+      "narration": "Both patterns cost one call per branch, plus the combine step. By hand, parallel work is no faster, since you still run each chat yourself. What you gain is focus. In an automation tool the branches really do run at once. Use these patterns when a single review demonstrably misses things, or when a wrong answer is costly enough to deserve a second and third opinion."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Sectioning: independent parts, one focused prompt each",
+        "Voting: the same task repeated, answers compared",
+        "Write the combine step on purpose, and show disagreements",
+        "A split vote is a reason to check by hand"
+      ],
+      "narration": "Two patterns to keep. Sectioning gives independent parts of a task their own focused prompts. Voting repeats one task and compares the answers. Both need a deliberate combine step, and a split vote is a reason to check by hand. In the exercise, you will review a document from three angles, then put your most important question to a three-way vote."
+    }
+  ],
+  "takeaways": [
+    "Sectioning splits a task into independent parts and gives each its own focused prompt.",
+    "Voting runs the same task several times; agreement raises confidence, a split is a warning.",
+    "The combine step needs its own prompt and should show disagreements instead of hiding them.",
+    "Voting reduces chance variation. It cannot fix a misreading that every run shares."
+  ],
+  "template": {
+    "title": "Sectioned review, then combine",
+    "body": "REVIEWER PROMPT (run once per aspect, each in a new chat)\n[PASTE THE MATERIAL]\n\nReview the material above for one aspect only: [ASPECT]. That covers [WHAT THIS ASPECT INCLUDES]. Ignore everything else. Other reviewers are covering it.\nFor each finding give: where it is, what it means in plain words, and a quote.\n\nCOMBINE PROMPT (new chat)\n[PASTE ALL REVIEWS, EACH LABELED]\n\nMerge the reviews above into one page for [READER]: the [NUMBER] most important findings, the open questions, and any place where two reviews disagree. Show both readings of a disagreement. Do not pick one. Add nothing that is not in the reviews."
+  },
+  "exercise": {
+    "task": "Pick a document you need to judge: a contract, a proposal, a draft of your own. Choose three aspects that can be reviewed independently and run a reviewer prompt for each in separate chats. Merge the three reports with a combine prompt. Then take the one yes-or-no question that matters most, ask it in three fresh chats, and note whether the answers agree.",
+    "checklist": [
+      "Your three aspects do not depend on each other's results",
+      "Each reviewer prompt names its aspect and says to ignore the rest",
+      "Your combine prompt asks for disagreements to be shown",
+      "You chose the voting rule before running the three votes",
+      "You wrote down what you would check by hand if the votes split"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask the same yes-or-no question about a contract in three fresh chats and get yes, yes, yes. What can you reasonably conclude?",
+      "options": [
+        "The answer is certainly yes, because three runs agreed",
+        "The model must have seen this contract during training",
+        "Nothing, because agreement between runs carries no information",
+        "A fluke is less likely, but a shared misreading is possible"
+      ],
+      "answer": 3,
+      "why": "Agreement across independent runs makes a fluke less likely, so confidence goes up. But if the model misreads the clause in a consistent way, every run repeats the same error."
+    },
+    {
+      "q": "A grant application must be checked for budget arithmetic, fit with the funder's criteria, and clarity of writing. Which design fits best?",
+      "options": [
+        "A chain: check the budget, then use that result to check clarity",
+        "Three reviews, one per aspect, then a step that merges them",
+        "One vote: run a full review three times and take the majority",
+        "A router that picks which one of the three checks to run"
+      ],
+      "answer": 1,
+      "why": "The three checks are independent, so none needs another's output. Sectioning gives each its own focused prompt, and a combine step merges the results."
+    },
+    {
+      "q": "You run three checks on each customer review to catch safety complaints before publishing. Which combining rule fits best?",
+      "options": [
+        "Publish if at least one of the three runs says it is safe",
+        "Take the majority, since two out of three is usually right",
+        "Send it to a person if any one run flags a safety complaint",
+        "Average the three answers into a single safety score"
+      ],
+      "answer": 2,
+      "why": "When missing a problem is costly, set the threshold low: a single flag is enough to look. Majority voting suits lower-stakes labels where an occasional miss is acceptable."
+    }
+  ]
+}

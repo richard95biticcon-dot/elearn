@@ -1,0 +1,145 @@
+{
+  "id": "m16-l08",
+  "title": "Instructions Across a Long Conversation",
+  "summary": "Understand how instructions update, fade and persist over a long chat, and restate or reset before drift ruins the work.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Instructions Across a Long Conversation",
+      "sub": "What you said at message one is not what the model hears at message forty.",
+      "narration": "A volunteer is drafting a grant application for a community garden, section by section, in one long chat. At the start she set three rules: every section under two hundred words, call the organization the Garden, and never use the word innovative. Forty messages later, the sections run to three hundred and fifty words and begin, we are an innovative community space. She never withdrew the rules. They wore away."
+    },
+    {
+      "type": "bullets",
+      "heading": "How instructions behave over time",
+      "items": [
+        "Later instructions usually update earlier ones",
+        "Old instructions fade as the conversation grows",
+        "The model copies the pattern of its own recent replies",
+        "Standing instructions, set above the chat, hold up better"
+      ],
+      "narration": "Four things happen in a long chat. A newer instruction usually updates an older one on the same point. Older instructions lose their pull as text piles up after them, and some tools trim or summarize the oldest part of a very long chat. The model also imitates its own recent replies. And standing instructions hold up better, because they live in their own layer above the conversation. Better, not perfectly."
+    },
+    {
+      "type": "diagram",
+      "heading": "How drift feeds itself",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Rules set", "sub": "Message one" },
+        { "label": "Work piles up", "sub": "Drafts, edits, side questions" },
+        { "label": "One small slip", "sub": "A section runs long. Nobody objects." },
+        { "label": "Slip becomes pattern", "sub": "Later replies copy the long one" }
+      ],
+      "caption": "Recent replies act as examples, and examples are imitated closely.",
+      "narration": "Here is how drift takes hold. The rules go in at message one. Then the work piles up: drafts, edits, a detour about the budget. Somewhere a section runs long and you let it pass. That long section is now part of what the model reads, and recent replies act like examples. The next section matches it. Nothing announced the change. The rule was outweighed by the evidence of what you seemed to accept."
+    },
+    {
+      "type": "chat",
+      "heading": "Updating a rule without leaving a mess",
+      "turns": [
+        { "role": "user", "text": "Keep every section under 200 words." },
+        { "role": "ai", "text": "Will do. Every section stays under 200 words." },
+        { "role": "user", "text": "Change of plan for the Budget section: it can run to 350 words. This replaces the 200-word limit for Budget only. Every other section stays under 200." },
+        { "role": "ai", "text": "Understood. Budget: up to 350 words. All other sections: under 200." }
+      ],
+      "narration": "When you change a rule on purpose, be exact about what the change does. Here the second instruction says three things: what is new, that it replaces the old limit, and that the replacement covers one section only. Leave those out, and the model must decide whether the old rule is dead, alive, or alive in part. A vague update such as, make it longer, is how conflicting instructions build up."
+    },
+    {
+      "type": "prompt",
+      "heading": "The restate message",
+      "label": "Prompt",
+      "text": "Before the next section, here are the rules in force. They replace anything earlier that conflicts.\n\n1. Every section under 200 words, except Budget (up to 350).\n2. Call us \"the Garden\", never \"we\".\n3. Do not use the word \"innovative\".\n4. Plain language a city council reviewer can skim.\n\nNow revise the Community Impact section to follow all four.",
+      "notes": [
+        "All current rules in one place",
+        "Includes the later change to Budget",
+        "Ends with the next task"
+      ],
+      "narration": "When you notice drift, restate. The message on screen gathers every rule still in force into one numbered list, including the later change to the budget section. It says that this list replaces anything earlier that conflicts. Then it goes straight to the next task. Because this message is recent, it carries the weight the original rules have lost. It takes a minute to write, and spares you correcting the same slip five more times."
+    },
+    {
+      "type": "table",
+      "heading": "Restate, consolidate or reset?",
+      "columns": ["What you see", "What to do"],
+      "rows": [
+        ["One rule slipped once", "Point it out and restate that rule"],
+        ["Several rules slipping", "Send a full rules-in-force list"],
+        ["Rules changed many times", "Write one clean list; name the dropped ones"],
+        ["Still drifting after a restate", "New chat: rule list plus the latest draft"]
+      ],
+      "narration": "Match the remedy to the symptom. One slip: name it and restate that single rule. Several rules slipping: send the full list. If the rules have changed so often that you are unsure what is current, write a clean list and say which old instructions are dropped. And if the chat still drifts after a restate, start a new one with the rule list and the latest draft. A fresh chat has no bad habits to copy."
+    },
+    {
+      "type": "bigidea",
+      "text": "Instructions do not expire on a schedule, but they fade. Restate the ones that still matter.",
+      "sub": "For rules you need all the time, use a standing layer.",
+      "narration": "The underlying point: a long conversation is not a contract. It is a growing pile of text. A rule you gave once, long ago, competes with everything written since, and the recent material tends to win. So for rules that must hold all the way through, use a standing layer if you have one, such as project or custom instructions. Otherwise, plan to restate them at natural breaks in the work."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Later updates earlier; old fades; recent replies set the pattern",
+        "When you change a rule, say what it replaces and where",
+        "Restate the rules in force when behavior drifts",
+        "Reset with the rule list and latest draft if drift persists"
+      ],
+      "narration": "To keep. In a long chat, newer instructions update older ones, old ones fade, and the model follows its own recent pattern. When you change a rule, say what it replaces and for which part. When behavior drifts, restate the rules in force. When restating fails, reset with the rule list and your latest draft. For the exercise, open your longest recent chat and write its rules-in-force message."
+    }
+  ],
+  "takeaways": [
+    "In a long chat, later instructions usually update earlier ones, and old instructions fade.",
+    "The model imitates its own recent replies, so one uncorrected slip can become the pattern.",
+    "When changing a rule, state what it replaces and what it leaves untouched.",
+    "Restate the rules in force when behavior drifts; reset in a new chat if drift persists."
+  ],
+  "template": {
+    "title": "Rules-in-force check-in",
+    "body": "Pause the task for a moment. Here are the rules in force for this conversation. They replace anything earlier that conflicts.\n\n1. [RULE]\n2. [RULE]\n3. [RULE, INCLUDING ANY LATER CHANGE TO IT]\n\nNo longer in force: [OLD INSTRUCTION YOU HAVE DROPPED, OR NONE]\n\nConfirm in one line. Then [NEXT TASK]."
+  },
+  "exercise": {
+    "task": "Open a long chat you have had recently, or continue one for a few more turns. List the instructions you gave along the way, including ones you later changed. Write a rules-in-force message using the template: current rules, dropped rules, then the next task. Send it and compare the next reply with the one before. No long chat to hand? Use the starter list as your history.",
+    "starter": "Instructions given over one long chat about a newsletter:\n- Message 2: keep it under 300 words\n- Message 5: British spelling\n- Message 11: actually 400 words is fine\n- Message 14: no puns in headlines\n- Message 20: make it punchier\n- Message 27: the events section can be a list",
+    "checklist": [
+      "Your message lists every rule still in force, in one numbered list",
+      "Changed rules appear only in their latest form",
+      "Dropped instructions are named as no longer in force",
+      "Vague earlier instructions are rewritten as something checkable",
+      "The message ends with a specific next task"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Thirty messages into drafting a handbook, the model starts using long paragraphs although you asked for short ones at the start. Two long replies have gone uncorrected. What is the best first move?",
+      "options": [
+        "Restate the paragraph rule along with the other rules in force",
+        "Move to a different AI tool and paste the whole chat in",
+        "Carry on, since the model will correct itself if it is given enough time",
+        "Type the original request again, this time in capitals"
+      ],
+      "answer": 0,
+      "why": "The early rule has faded and the recent long replies are acting as examples. A fresh restatement puts the rule back where it carries weight."
+    },
+    {
+      "q": "Early in a chat you said 'Use formal language.' Later you write 'Make the intro friendlier.' The model makes the whole document casual. What would have prevented this?",
+      "options": [
+        "Giving the second instruction in a brand new chat window",
+        "Saying the friendlier tone is for the intro only; the rest stays formal",
+        "Repeating the word formal several times in the first message",
+        "Asking for the intro and the body as two separate documents"
+      ],
+      "answer": 1,
+      "why": "An update should say what it replaces and what it leaves alone. Without that, the model has to guess how far the new instruction reaches."
+    },
+    {
+      "q": "You have restated your rules twice in a very long chat and the replies still drift. What now?",
+      "options": [
+        "Restate the rules a third and fourth time, more forcefully",
+        "Lower your standards, since long chats always degrade",
+        "Start a new chat with the rule list and the latest draft",
+        "Ask the model to promise that it will follow the rules"
+      ],
+      "answer": 2,
+      "why": "A new chat removes the pile of drifted replies the model keeps imitating. Carrying over the rules and the latest draft keeps your progress."
+    }
+  ]
+}

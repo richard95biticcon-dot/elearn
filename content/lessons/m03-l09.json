@@ -1,0 +1,146 @@
+{
+  "id": "m03-l09",
+  "title": "Tone and Voice",
+  "summary": "Describe a voice precisely by pairing each tone word with a behavior, adding a comparison, and showing a short sample.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Tone and Voice",
+      "sub": "\"Friendly\" can mean a hundred things. Say which one you mean.",
+      "narration": "Ask for a friendly reminder message and you might get this. Hey there, superstar! Time to crush your Spanish goals! Technically friendly. Also the reason people turn notifications off. The trouble is the word friendly. To you it meant relaxed and human. To the model it could mean anything from polite to a golden retriever with a keyboard. Tone words are among the vaguest parts of most prompts. Here is how to pin a voice down."
+    },
+    {
+      "type": "bigidea",
+      "text": "A tone word names a direction. It does not say how far to go.",
+      "sub": "Friendly, professional, witty: each covers a wide range.",
+      "narration": "Adjectives such as friendly, professional or witty are weak instructions, for a simple reason. Each one covers a wide range, and the model has to choose a point in that range without knowing yours. Stacking more adjectives does not help much. Warm, witty, confident and concise still describes thousands of different voices. You need something more concrete than a label."
+    },
+    {
+      "type": "table",
+      "heading": "Four ways to describe a voice",
+      "columns": ["Method", "Example", "Strength"],
+      "rows": [
+        ["Adjective alone", "Encouraging", "Weak: a wide range"],
+        ["Adjective plus behavior", "Encouraging: name one small next step", "Good: you can check it"],
+        ["Comparison", "A coach who has watched you improve", "Good: a whole voice at once"],
+        ["Sample", "Two messages you already like", "Strongest: nothing to interpret"]
+      ],
+      "narration": "There are three stronger tools. First, pair the tone word with a behavior, something you could observe in the text. Encouraging becomes, name one small next step. Second, use a comparison. A coach who has watched you improve brings a whole voice with it. Third, give a sample: a couple of real messages in the voice you want. That is usually the strongest, since there is nothing left to interpret. You can combine all three."
+    },
+    {
+      "type": "compare",
+      "heading": "A tone word, then the same word pinned down",
+      "left": {
+        "label": "Tone words only",
+        "text": "Write a push notification reminding users to do today's lesson. Friendly and encouraging."
+      },
+      "right": {
+        "label": "Tone pinned down",
+        "text": "Write a push notification reminding users to do today's lesson.\n\nVoice: a calm coach, not a cheerleader.\nEncouraging means: point to one small next step, about 5 minutes.\nFriendly means: plain words, contractions, second person.\nNever guilt the user about missed days. No exclamation marks. Max 12 words."
+      },
+      "verdict": "Same two tone words. On the right, each one is tied to something checkable.",
+      "narration": "Here it is in practice. The left prompt has two tone words and nothing else. The right prompt keeps both words and defines each by a behavior. Encouraging means pointing to a small next step. Friendly means plain words and contractions. Then a comparison, a calm coach and not a cheerleader, and two things to avoid. The left prompt gets you the superstar message. The right one gets something like, five minutes of Spanish is ready when you are."
+    },
+    {
+      "type": "anatomy",
+      "heading": "All three tools in one prompt",
+      "parts": [
+        { "kind": "task", "text": "Write 5 push notifications reminding users of our language app to do today's lesson." },
+        { "kind": "tone", "label": "Comparison", "text": "Voice: a calm coach who has watched you improve, not a cheerleader." },
+        { "kind": "tone", "label": "Word plus behavior", "text": "Encouraging means pointing to one small next step. Friendly means plain words, contractions and second person." },
+        { "kind": "examples", "label": "Samples", "text": "Two we like:\n\"Five minutes of Spanish is ready when you are.\"\n\"Yesterday's words are still fresh. Quick review?\"" },
+        { "kind": "constraints", "text": "Never mention missed days or broken streaks. No exclamation marks. Max 12 words each. Do not reuse the samples' wording." }
+      ],
+      "narration": "This version uses all three tools at once. A comparison sets the overall character. Two tone words each get a behavior. Two sample messages show the voice directly. Notice the last line: do not reuse the samples' wording. Models copy samples closely, so you ask for the voice and not the sentences. A good test of a tone description is whether two different people, reading it, would write something similar."
+    },
+    {
+      "type": "table",
+      "heading": "One voice, three tones",
+      "columns": ["Moment", "Tone", "Sounds like"],
+      "rows": [
+        ["Daily reminder", "Light, brief", "Five minutes of Spanish is ready when you are."],
+        ["Milestone reached", "Warm, specific", "That's 100 words learned. Nicely done."],
+        ["Payment failed", "Plain, no jokes", "Your payment didn't go through. Update your card to keep access."]
+      ],
+      "narration": "One more distinction. Voice is the character that stays the same. Tone is how that character adjusts to the moment. The same calm coach sounds light in a daily reminder, warm when you hit a milestone, and plain when a payment fails. If your prompt covers several situations, describe the voice once, then say how the tone shifts for each. Otherwise you get jokes in the payment message."
+    },
+    {
+      "type": "bullets",
+      "heading": "When you need a tone block",
+      "items": [
+        "Skip it for analysis, data work and code",
+        "Add it when people will read the result as coming from you",
+        "Turn every tone word into something you can point to in the text",
+        "Say what the voice never does"
+      ],
+      "narration": "You do not always need a tone block. For analysis, data work or code, the default neutral voice is fine. Add one when a person will read the result as coming from you or your organization, because that is when a wrong note costs something. Then check every tone word: could I point to this in the text? Contractions, sentence length, exclamation marks: those you can point to. Engaging, you cannot."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A tone adjective alone covers too wide a range",
+        "Pair every tone word with a behavior you can observe",
+        "Comparisons and samples carry a whole voice",
+        "Voice stays constant, tone shifts with the moment"
+      ],
+      "narration": "So remember. A tone adjective on its own is a weak instruction. Pair each tone word with a behavior you could spot in the text. Use a comparison or a couple of samples to carry the whole voice. Keep the voice steady and let the tone shift with the situation. The exercise asks you to describe your own voice well enough that the AI writes a message you would actually send."
+    }
+  ],
+  "takeaways": [
+    "Tone adjectives are weak on their own. Each covers a range and the model picks a point for you.",
+    "Pair every tone word with a concrete behavior you could observe in the text.",
+    "Comparisons and short samples convey a whole voice more reliably than labels.",
+    "Voice is the constant character. Tone is how it adapts to the moment."
+  ],
+  "template": {
+    "title": "Voice card, short form",
+    "body": "[TASK]\n\nVoice: sounds like [A COMPARISON, FOR EXAMPLE A CALM COACH OR A WELL-READ FRIEND], not like [THE VERSION YOU DO NOT WANT].\n[TONE WORD 1] means: [A BEHAVIOR YOU COULD SPOT IN THE TEXT]\n[TONE WORD 2] means: [A BEHAVIOR YOU COULD SPOT IN THE TEXT]\nNever: [WHAT THIS VOICE DOES NOT DO]\n\nSamples of the voice. Use them for style only and do not reuse their wording:\n\"\"\"\n[TWO OR THREE SHORT SAMPLES]\n\"\"\""
+  },
+  "exercise": {
+    "task": "Pick a message you need to send that should sound like you: a reply to a client, a note to your team, a post. First ask for it with tone adjectives only, as in the starter. Then rewrite the prompt: give each tone word a behavior, add one comparison, and paste two sentences you have really written as samples. Run both and judge which one you would send with fewer edits.",
+    "starter": "Write a short message telling my team the Friday deadline has moved to Wednesday. Make it friendly but professional.",
+    "checklist": [
+      "Every tone word in your prompt is paired with an observable behavior",
+      "Your prompt includes a comparison: sounds like this, not like that",
+      "You pasted at least two sentences in your own voice as samples",
+      "You named one thing the voice never does",
+      "The second result needs fewer edits before you would send it"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for a \"professional but warm\" rejection email and get something stiff and full of corporate phrases. Which change is most likely to help?",
+      "options": [
+        "Add more adjectives: kind, sincere, human, respectful, thoughtful",
+        "Write PROFESSIONAL BUT WARM in capital letters",
+        "Define warm: thank them for one specific thing, in plain words",
+        "Ask the model to try again with more feeling"
+      ],
+      "answer": 2,
+      "why": "A tone word becomes usable when it is tied to behavior the model can carry out. More adjectives or emphasis leave the same wide range to guess from."
+    },
+    {
+      "q": "Which is the strongest way to convey the voice of your newsletter?",
+      "options": [
+        "Describe it as witty, smart and approachable",
+        "Say it should sound engaging and on-brand",
+        "Ask for a tone that your readers will love",
+        "Paste two short passages from past issues as style samples"
+      ],
+      "answer": 3,
+      "why": "Samples show the voice directly, so nothing has to be interpreted. Adjectives and aims such as \"engaging\" leave the model to guess."
+    },
+    {
+      "q": "Your assistant writes app messages in a playful voice. It just put a joke in an account-suspended notice. What was missing from the prompt?",
+      "options": [
+        "A stronger and more detailed playful persona description",
+        "How the tone should shift in serious situations",
+        "A longer list of jokes to use as examples",
+        "A higher word limit for account notices"
+      ],
+      "answer": 1,
+      "why": "The voice can stay constant while the tone adapts. The prompt needs to say that serious moments call for a plain tone with no jokes."
+    }
+  ]
+}

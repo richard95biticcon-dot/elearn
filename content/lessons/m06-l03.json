@@ -1,0 +1,138 @@
+{
+  "id": "m06-l03",
+  "title": "Say What to Do, Not What to Avoid",
+  "summary": "Turn don'ts into positive, checkable instructions that give the model a target, and know when a negative is still the right call.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Say What to Do, Not What to Avoid",
+      "sub": "A target is easier to hit than a list of things to miss.",
+      "narration": "Imagine telling a taxi driver only where you do not want to go. Not the airport. Not downtown. Not the harbor. You have ruled out three places and named none. Prompts full of don'ts work the same way. Each one removes a wrong answer and still leaves the model to guess the right one. This lesson shows you how to hand over the address."
+    },
+    {
+      "type": "compare",
+      "heading": "A museum label, two ways",
+      "left": { "label": "Only don'ts", "text": "Write an exhibit label about how volcanoes erupt.\nDon't use jargon.\nDon't make it boring.\nDon't make it too long.\nDon't sound like a textbook." },
+      "right": { "label": "Targets", "text": "Write an exhibit label about how volcanoes erupt.\nUse words a ten-year-old knows.\nOpen with a question a child might ask.\nKeep it to 60 words.\nWrite as if you are standing next to the visitor, pointing at the model volcano." },
+      "verdict": "Each don't became something the model can aim at and you can check.",
+      "narration": "Leo writes labels for a science museum. His first prompt is four don'ts. Each one leaves a judgment open: where jargon starts, how long is too long, what boring means to him. On the right, every don't has been converted. No jargon became words a ten-year-old knows. Not boring became open with a child's question. Not too long became sixty words."
+    },
+    {
+      "type": "bigidea",
+      "text": "A negative instruction names what to miss. A positive one names what to hit.",
+      "sub": "A target is something the model can aim for and you can test.",
+      "narration": "Why does the positive version work better? A model writes by heading somewhere. Don't use jargon marks one edge of the map, and there are a thousand directions that stay clear of it. Use words a ten-year-old knows is a direction. It also hands you a test: read the label and ask whether a ten-year-old would know each word. A don't rarely gives you a test that clean."
+    },
+    {
+      "type": "table",
+      "heading": "Converting don'ts into dos",
+      "columns": ["Instead of", "Write"],
+      "rows": [
+        ["Don't use jargon", "Use words a ten-year-old knows"],
+        ["Don't be too formal", "Write the way you would talk to a friendly neighbour"],
+        ["Don't ramble", "Answer in the first sentence, then stop at 100 words"],
+        ["Don't use bullet points", "Write in flowing paragraphs"],
+        ["Don't make things up", "Use only the facts in the notes below"]
+      ],
+      "narration": "Here are some common conversions. Each line on the left is a complaint about a past answer. Each line on the right describes the next one. Take the fourth row: if you want no bullet points, ask for flowing paragraphs. The trick behind every row is one question. If the model were not doing the thing I dislike, what would it be doing? Write that down."
+    },
+    {
+      "type": "bullets",
+      "heading": "When a don't is still the right call",
+      "items": [
+        "A real boundary: do not include the customer's phone number",
+        "One specific habit you keep seeing: no exclamation marks",
+        "Strongest as a pair: what to leave out, and what to do instead"
+      ],
+      "narration": "Negative instructions are not banned. Some things really are boundaries: do not include the customer's phone number has no tidy positive twin. And when a model keeps repeating one specific habit, naming it is fair. The stronger pattern is a pair. Say what to leave out, then say what to do in its place. A boundary with a replacement leaves no gap for the model to fill by guessing."
+    },
+    {
+      "type": "prompt",
+      "heading": "Leo's final prompt",
+      "label": "Prompt",
+      "text": "Write an exhibit label about how volcanoes erupt, for the hands-on gallery.\n\nUse words a ten-year-old knows.\nOpen with a question a child might ask.\nExplain one idea only: pressure building up under the ground.\nKeep it to 60 words.\nWrite short sentences, as if you are standing next to the visitor.\n\nLeave out dates and the names of specific volcanoes. If a science word is needed, explain it in the same sentence.",
+      "notes": [
+        "Five targets, each one checkable",
+        "One boundary, stated calmly",
+        "A fallback for when a hard word is needed"
+      ],
+      "narration": "Here is Leo's finished prompt. Five lines name something to aim at, and he can check a draft against each one. Then comes a single boundary: leave out dates and volcano names. Right after it sits a replacement for the hardest case. If a science word cannot be avoided, explain it in the same sentence. The model is never left with only a wall in front of it."
+    },
+    {
+      "type": "chat",
+      "heading": "Feedback works the same way",
+      "turns": [
+        { "role": "user", "text": "Too dry. Don't make it sound like a textbook." },
+        { "role": "ai", "text": "Volcanoes are amazing natural wonders! Deep beneath the surface, incredible forces are hard at work..." },
+        { "role": "user", "text": "Closer. Now write it as a guide talking to one child at the exhibit. Say \"you\". Start with: Have you ever shaken a fizzy drink?" },
+        { "role": "ai", "text": "Have you ever shaken a fizzy drink? Gas pushes and pushes until the lid pops. Under a volcano, melted rock and gas push the same way..." }
+      ],
+      "narration": "The same rule applies when you give feedback. In this exchange the first note says what was wrong: too dry, like a textbook. The model swings to the opposite extreme and turns breathless. The second note describes the target: a guide talking to one child, with a specific opening line. That draft lands. When a reply misses, describe the version you want to see next."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A don't rules out one answer; a do points at one",
+        "Convert by asking: what would it be doing instead?",
+        "Keep real boundaries, and pair each with a replacement"
+      ],
+      "narration": "To keep: a don't removes one wrong answer, while a do points at the right one. Convert by asking what the model would be doing if it were not doing the thing you dislike. Keep negatives for real boundaries, and give each a replacement. In the exercise you will take a prompt made entirely of don'ts and turn every line into a target."
+    }
+  ],
+  "takeaways": [
+    "Negative instructions name what to miss. Positive ones give the model a target and give you a test.",
+    "Convert a don't by asking what the model would be doing instead, then write that.",
+    "Keep negatives for true boundaries, and pair each with what to do in its place.",
+    "Give feedback the same way: describe the version you want next."
+  ],
+  "template": {
+    "title": "Don't-to-do converter",
+    "body": "Here is a list of things I do not want in [TYPE OF OUTPUT]:\n[YOUR LIST OF DON'TS]\n\nRewrite each one as a positive instruction that says what to do instead. Make each one specific enough that I could check a draft against it. If one of them is a true boundary with no positive version, keep it as a don't and add what to do in its place."
+  },
+  "exercise": {
+    "task": "Rewrite the starter prompt so that every don't becomes a positive, checkable instruction. For each line ask: if the model were not doing this, what would it be doing? Keep at most one true boundary and pair it with a replacement. Run the original and your rewrite in any AI chat tool and compare the two results.",
+    "starter": "Write a welcome email for new members of our climbing gym. Don't be too formal. Don't make it long. Don't use corporate language. Don't overwhelm them with rules. Don't forget the important stuff.",
+    "checklist": [
+      "Every don't in the starter now has a positive version",
+      "At least two instructions contain something you can measure or check",
+      "Any remaining don't is a true boundary and comes with a replacement",
+      "The rewrite's output needs fewer corrections than the original's"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your prompt says \"Don't be too technical\" and the answers keep missing. Which replacement gives the model the clearest target?",
+      "options": [
+        "Explain it to someone who has never opened a spreadsheet",
+        "Please really avoid being technical this time around",
+        "Don't be technical, and don't be complicated either",
+        "Technical language of any kind is strictly forbidden"
+      ],
+      "answer": 0,
+      "why": "It describes the reader, which tells the model what level to aim for. The others only repeat or intensify the thing to avoid."
+    },
+    {
+      "q": "When is a negative instruction a reasonable choice?",
+      "options": [
+        "Whenever you can think of more don'ts than dos for the given task",
+        "When the prompt is short and looks like it needs more rules",
+        "When it marks a real boundary, ideally with what to do instead",
+        "When the model has already followed your positive instructions"
+      ],
+      "answer": 2,
+      "why": "Boundaries such as leaving out personal data are fine as negatives. Pairing them with a replacement closes the gap the model would otherwise fill by guessing."
+    },
+    {
+      "q": "A product blurb comes back too salesy. Which feedback is most likely to fix it in one round?",
+      "options": [
+        "Stop being so salesy. This reads like an advert, and I do not want an advert.",
+        "State what it does and who it suits, in plain sentences a friend would use.",
+        "Not like that. Try again, and this time make it a lot less pushy than before.",
+        "Don't use hype, don't exaggerate, don't oversell, and don't pressure the reader."
+      ],
+      "answer": 1,
+      "why": "It describes the version you want: the content to include and the voice to use. The other notes only name what was wrong, so the model has to guess the fix."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "m01-l03",
+  "title": "The Context Window: AI's Working Memory",
+  "summary": "Know exactly what a model can see when it answers, why new chats start blank, and how to put the right facts in front of it.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Context Window: AI's Working Memory",
+      "sub": "If it is not in the window, the model does not know it.",
+      "narration": "On Monday you spend an hour with an AI planning your mother's sixtieth birthday dinner. Guest list, seating, menu, all of it. On Tuesday you open a new chat and type: continue with the plan from yesterday. The AI has no idea what you mean. It is not being difficult. Yesterday's conversation is simply not in front of it."
+    },
+    {
+      "type": "diagram",
+      "heading": "What is in the window",
+      "layout": "stack",
+      "nodes": [
+        { "label": "System instructions", "sub": "Set by the app. Usually invisible to you" },
+        { "label": "The conversation so far", "sub": "Every message you sent and every reply" },
+        { "label": "Files and pasted text", "sub": "Anything you attached or pasted in this chat" },
+        { "label": "Your newest message", "sub": "What you just asked" }
+      ],
+      "caption": "All of it is counted in tokens, and all of it shares one limit.",
+      "narration": "The context window is everything the model can see while it writes a reply. At the top sit instructions from the app itself, which you normally cannot see. Then the whole conversation so far, including the model's own answers. Then any files or text you added. And last, the message you just sent. That stack is the model's entire view of your situation."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model has no memory of its own. Each reply is built from what is in the window right now.",
+      "sub": "The app resends the conversation every time you press send.",
+      "narration": "Here is the part that surprises people. The model keeps nothing between messages. Each time you press send, the app hands it the full conversation again, and it reads everything from the top. That is how it seems to remember what you said five minutes ago. It follows that a new chat starts with an empty window. Your other chats, your inbox and the file on your desktop are not there unless you put them there."
+    },
+    {
+      "type": "chat",
+      "heading": "A new chat is a blank window",
+      "turns": [
+        { "role": "user", "text": "Continue the seating plan we made yesterday." },
+        { "role": "ai", "text": "I can't see yesterday's conversation from here. Paste the plan or the key details and I will pick it up." },
+        { "role": "user", "text": "24 guests, 3 round tables of 8. Aunt Rosa and Uncle Paul at different tables. Grandma at the table nearest the door. Draft so far: (pasted)" },
+        { "role": "ai", "text": "Thanks. Working from your draft, here is a version that keeps Rosa and Paul apart and puts Grandma at table 1..." }
+      ],
+      "narration": "Here is Tuesday's chat. This assistant admits it cannot see the earlier plan. Not all of them do. Some will guess, and hand you a seating plan for a party they know nothing about. Once the details are pasted in, the work continues normally. Some apps offer memory features that carry notes from one chat to the next. They obey the same rule: the saved notes are placed into the window behind the scenes."
+    },
+    {
+      "type": "bullets",
+      "heading": "The window has a limit",
+      "items": [
+        "The size varies widely between models and plans",
+        "Your input and the model's output share it",
+        "When a chat outgrows it, the oldest messages are dropped or summarized",
+        "Well before the limit, details from far back can get less attention"
+      ],
+      "narration": "The window in many current models is large enough for long documents, but it is finite, and the size differs a lot between models and plans. Your messages and the model's replies both count against it. When a conversation outgrows it, something has to give. Depending on the tool, the oldest messages are dropped or squeezed into a summary. And even before that point, a very long chat can blur. A detail you gave two hours ago competes with everything said since."
+    },
+    {
+      "type": "compare",
+      "heading": "Trusting the chat versus restating",
+      "left": { "label": "Trusting a long chat", "text": "(two hours and many messages into the chat)\n\nOK, now write the final invitation." },
+      "right": { "label": "Restating what matters", "text": "Write the final invitation for Mum's 60th birthday dinner.\n\nKey facts: Saturday 14 June, 7 pm, at Olivetto, 12 Harbour Street. Smart casual. RSVP to me by 30 May.\n\nWarm tone, under 90 words. Do not mention gifts." },
+      "verdict": "Restating key facts costs seconds and removes the guesswork.",
+      "narration": "So late in a long chat, do not make the model dig. The prompt on the left trusts that the date, the venue and the reply deadline are all still clear from earlier. Maybe they are. The prompt on the right repeats the handful of facts the invitation depends on, right where they are needed. The model no longer has to pick the right details out of two hours of talk."
+    },
+    {
+      "type": "steps",
+      "heading": "Working with the window",
+      "steps": [
+        { "title": "Put it in", "text": "Paste the document, the figures, the earlier decision. Do not describe what it cannot see." },
+        { "title": "Restate what matters", "text": "In a long chat, repeat key facts in the message that depends on them." },
+        { "title": "Carry a brief across", "text": "Starting a new chat? Open with the project, the decisions and the fixed facts." },
+        { "title": "Leave clutter out", "text": "Irrelevant material uses space and competes for attention." }
+      ],
+      "narration": "Four working habits. If the model needs something, put it in the window: the real text, not a mention of it. In long chats, restate the facts a request depends on. When you move to a new chat, start with a short brief covering the project, what has been decided and what must not change. And leave out what does not help, because everything in the window competes for the model's attention."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The window is everything the model can see: instructions, chat, files",
+        "Nothing outside it exists for the model, including your other chats",
+        "It has a size limit, so restate key facts and carry a brief across"
+      ],
+      "narration": "Three things to keep. The context window is everything the model can see at once: instructions, the conversation and whatever you added. Nothing outside it exists for the model. And it has a limit, so long chats can lose or blur early details. In the exercise you will see a blank window for yourself, then write a starter brief that fills it with what matters."
+    }
+  ],
+  "takeaways": [
+    "The context window is everything the model sees at once: app instructions, the whole chat, files and your latest message.",
+    "The model has no memory of its own. A new chat starts blank unless a memory feature or you put information in.",
+    "The window has a token limit. Long chats can drop or blur early details.",
+    "If the model needs it, put it in the window, and restate key facts where they are needed."
+  ],
+  "template": {
+    "title": "New chat starter brief",
+    "body": "You have no record of my earlier chats, so here is what you need.\n\nProject: [WHAT I AM WORKING ON, IN ONE OR TWO SENTENCES]\n\nDecided so far:\n- [DECISION 1]\n- [DECISION 2]\n\nFixed facts that must not change: [NAMES, DATES, NUMBERS, LIMITS]\n\nStill open: [WHAT IS NOT SETTLED YET]\n\nCurrent draft or source text:\n[PASTE IT HERE, OR DELETE THIS PART]\n\nToday's task: [WHAT I WANT NOW]\n\nWork only from this brief. If something you need is missing, ask me before you start."
+  },
+  "exercise": {
+    "task": "Think of a project you have discussed with an AI before, or any ongoing plan of yours. Open a new chat and ask it to continue, giving no background. Note what it does: admit the gap, or guess. Then write a starter brief that puts the essentials in the window: the project, the decisions made, the fixed facts and today's task. Send it in another new chat and compare the two replies.",
+    "starter": "Continue with the plan we worked on last time.",
+    "checklist": [
+      "You saw how the AI responds when the earlier chat is not in its window",
+      "Your brief states the project in one or two sentences",
+      "It lists the decisions already made and the facts that must not change",
+      "It ends with one clear task for today",
+      "The second reply uses your details without inventing new ones"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "On Monday you upload a contract in one chat. On Tuesday, in a new chat with no memory feature switched on, you ask: \"What was the termination clause again?\" What should you expect?",
+      "options": [
+        "A correct answer, because uploads are added to its training",
+        "A correct answer, because the model keeps a record per user",
+        "A refusal, because contracts are treated as confidential",
+        "No real answer, because the contract is not in this window"
+      ],
+      "answer": 3,
+      "why": "The model only sees what is in the current window. The contract lives in Monday's chat, so the new chat has nothing to read. It may say so, or it may guess."
+    },
+    {
+      "q": "Two hours into a long chat, the AI's draft ignores a budget limit you stated at the very start. What is the most effective fix?",
+      "options": [
+        "Ask it to concentrate and remember your earlier messages",
+        "Restate the budget in the message that asks for the draft",
+        "Type the request again in capital letters for emphasis",
+        "Wait a few minutes so that its memory has time to refresh"
+      ],
+      "answer": 1,
+      "why": "In a long conversation early details can be dropped or get less attention. Repeating the fact next to the request puts it back where it will be used."
+    },
+    {
+      "q": "Assume no memory feature is switched on. Which of these is NOT in the model's context window when it writes a reply?",
+      "options": [
+        "The system instructions set by the app",
+        "A PDF you attached earlier in this chat",
+        "A chat you had in another window last week",
+        "The model's own earlier replies in this chat"
+      ],
+      "answer": 2,
+      "why": "The window holds the app's instructions, this conversation and its attachments. A separate chat from last week is outside it, so for the model it does not exist."
+    }
+  ]
+}

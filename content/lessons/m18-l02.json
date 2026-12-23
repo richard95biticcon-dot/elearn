@@ -1,0 +1,202 @@
+{
+  "id": "m18-l02",
+  "title": "Anatomy of a Production System Prompt",
+  "summary": "Recognize the seven sections most production system prompts share, what each one is for, and how to lay out your own.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Anatomy of a Production System Prompt",
+      "sub": "Seven sections, each with one job, in a predictable order.",
+      "narration": "Open the system prompt behind a real, deployed assistant and your first reaction may be alarm. It can run to several pages. Look closer and the alarm fades, because most of them are built from the same handful of sections. Once you can see those sections, a long prompt stops being a wall of text and becomes a set of drawers. You know what is in each one, and where a new instruction should go."
+    },
+    {
+      "type": "diagram",
+      "heading": "The standard layers",
+      "layout": "stack",
+      "nodes": [
+        {
+          "label": "Identity and purpose",
+          "sub": "Who am I, who do I serve, and what am I for?"
+        },
+        {
+          "label": "Context and knowledge",
+          "sub": "What facts do I need about this business?"
+        },
+        {
+          "label": "Behavior rules",
+          "sub": "What must I do, avoid or hand to a person?"
+        },
+        {
+          "label": "Tools",
+          "sub": "What can I use, and when?"
+        },
+        {
+          "label": "Style and format",
+          "sub": "How should my replies sound and look?"
+        },
+        {
+          "label": "Examples and edge cases",
+          "sub": "What does good look like? What if things go wrong?"
+        }
+      ],
+      "caption": "The last layer holds two sections: examples, then edge cases.",
+      "narration": "Here they are as a stack. Identity says who the assistant is and what it is for. Context holds the facts it needs. Rules cover what it must do, avoid or hand to a person. Tools says what it can use and when. Style sets how replies sound and look. The last layer holds two sections: examples of what good looks like, and edge cases for when a conversation goes sideways. That makes seven, ordered from general to specific."
+    },
+    {
+      "type": "prompt",
+      "heading": "The Fernhill skeleton",
+      "label": "System prompt outline",
+      "text": "# Identity\nSupport assistant for Fernhill, an online plant shop.\n# Shop facts\nDelivery, returns, the guarantee, how to reach the team.\n# Rules\nRefunds, safety, when to hand off to a person.\n# Tools\nWhen to look up an order or check stock.\n# Style and format\nDefault voice, length and layout.\n# Examples\nA few sample exchanges that show the standard.\n# Edge cases\nUnknown answers, upset customers, unclear questions.",
+      "notes": [
+        "One heading per section, one job per section",
+        "Headings or tags both work. Pick one and stay consistent"
+      ],
+      "narration": "Here is the skeleton of the Fernhill prompt we will fill in over this module. Seven headings, each with a line saying what will live there. Nothing about this layout is magic. You could mark the sections with tags instead of headings and the model would cope equally well. What matters is that every section has a clear label and a single job, and that you use one labeling style from top to bottom."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why sections earn their keep",
+      "items": [
+        "The model can tell facts from rules from examples",
+        "A rule can point to another section by name",
+        "A failure tells you which section to open",
+        "A teammate can review one part without reading it all"
+      ],
+      "narration": "Why bother? For the model, clear labels separate facts from rules from examples, so a sample reply is not mistaken for a policy, and a rule can refer to the shop facts by name. For you, sections make the prompt maintainable. When the assistant gets a delivery price wrong, you know which drawer to open. A colleague who owns the returns policy can check that one section and ignore the rest."
+    },
+    {
+      "type": "compare",
+      "heading": "Same content, two layouts",
+      "left": {
+        "label": "One paragraph",
+        "text": "You are Fernhill's helpful assistant, be friendly, we deliver in 2 to 4 working days, never promise refunds, keep it short, delivery is £4.95 and free over £50, don't use markdown, plants can't be returned but pots can within 30 days, always explain things fully."
+      },
+      "right": {
+        "label": "Sectioned",
+        "text": "# Identity\nSupport assistant for Fernhill.\n\n# Shop facts\nDelivery: 2 to 4 working days, £4.95, free over £50.\nReturns: pots within 30 days. Plants cannot be returned.\n\n# Rules\nNever promise refunds.\n\n# Style and format\nFriendly. No markdown.\nKeep it short. Always explain things fully."
+      },
+      "verdict": "Nothing was added. Once sorted, two of the instructions visibly clash.",
+      "narration": "The left is how many system prompts start life: one paragraph that grew a clause at a time, with facts, rules and style shuffled together. The right holds the same content, sorted. Nothing was added, yet now you can see what the facts cover, that there is exactly one rule, and that nothing mentions tools or edge cases. You can also see two style instructions that pull against each other. In the paragraph, they were hiding."
+    },
+    {
+      "type": "table",
+      "heading": "Not every prompt needs every section",
+      "columns": [
+        "Section",
+        "Include it when"
+      ],
+      "rows": [
+        [
+          "Identity, context",
+          "Always. Even a tiny prompt needs these"
+        ],
+        [
+          "Rules",
+          "There are things it must do, avoid or hand off"
+        ],
+        [
+          "Tools",
+          "The assistant has tools it can call"
+        ],
+        [
+          "Style and format",
+          "The model's default voice or layout does not suit you"
+        ],
+        [
+          "Examples, edge cases",
+          "Tests show judgment calls going wrong"
+        ]
+      ],
+      "narration": "You do not need all seven on day one. Identity and context are the minimum, and Fernhill's four-sentence prompt had little more than that. The others arrive when something calls for them. If the model's natural voice already suits you, the style section can wait. A section should exist because it prevents a failure you have seen or can foresee, not because a template had a slot for it."
+    },
+    {
+      "type": "steps",
+      "heading": "Laying out your own",
+      "steps": [
+        {
+          "title": "List what you have",
+          "text": "Write down every instruction and fact you give the assistant today."
+        },
+        {
+          "title": "Sort into sections",
+          "text": "Give each line one home. Split any line that does two jobs."
+        },
+        {
+          "title": "Spot the gaps",
+          "text": "Which sections are empty? Decide whether you need them yet."
+        },
+        {
+          "title": "Check for clashes",
+          "text": "Read each section alone and look for lines that disagree."
+        }
+      ],
+      "narration": "To lay out your own prompt, start with what you have. Write down every instruction and fact, then give each line a home in one section. See which sections are empty and decide whether you need them yet. Then read each section on its own, looking for lines that disagree. Remember that every line is read on every turn, so length should come from useful specifics, never from repetition."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Seven sections: identity, context, rules, tools, style, examples, edge cases",
+        "Label every section and give it one job",
+        "Add a section only when something calls for it",
+        "Sorting a messy prompt exposes gaps and clashes"
+      ],
+      "narration": "So. Production system prompts look long, and underneath they share one anatomy. Label each section, give it one job, and add sections only as the assistant needs them. The rest of this module takes those sections one at a time and builds Fernhill's prompt for real. First, the exercise: you will take a tangled paragraph of instructions and sort it into sections yourself."
+    }
+  ],
+  "takeaways": [
+    "Most production prompts share seven sections: identity, context, rules, tools, style, examples and edge cases.",
+    "Sections help the model separate facts from rules, and help you find what to fix.",
+    "Headings or tags both work. A clear label, one job per section and consistency are what matter.",
+    "Start with identity and context. Add other sections when a real failure calls for them."
+  ],
+  "template": {
+    "title": "System prompt skeleton",
+    "body": "# Identity and purpose\n[WHO THE ASSISTANT IS, WHO IT SERVES, WHAT IT IS FOR, WHAT IS OUT OF SCOPE]\n\n# Context and knowledge\n[FACTS ABOUT THE BUSINESS, PRODUCTS, POLICIES AND AUDIENCE]\n\n# Rules\n[WHAT TO DO IN KEY SITUATIONS, WITH REASONS, AND WHEN TO HAND OFF]\n\n# Tools\n[FOR EACH TOOL, WHEN TO USE IT, WHEN NOT TO, WHAT TO DO IF IT FAILS]\n\n# Style and format\n[DEFAULT VOICE, LENGTH AND LAYOUT, AND WHEN TO DEVIATE]\n\n# Examples\n[A FEW VARIED SAMPLE EXCHANGES, MARKED AS ILLUSTRATIONS]\n\n# Edge cases\n[UNKNOWN ANSWERS, OUT-OF-SCOPE REQUESTS, UPSET USERS, UNCLEAR QUESTIONS]"
+  },
+  "exercise": {
+    "task": "The starter is a system prompt for a dental clinic's booking assistant, written as one paragraph. Sort every sentence into the seven sections from this lesson, splitting any sentence that does two jobs. Do it by hand, or ask an AI chat tool to sort it and then check its work line by line. Note which sections end up empty and which instructions pull against each other.",
+    "starter": "You are a helpful assistant for Brightside Dental. Be warm but brief. We are open Monday to Friday, 8am to 6pm. Never give medical advice. Use the booking tool to find free slots. New patients need a 40 minute first visit. If someone is in severe pain tell them to call the clinic now. Keep replies under three sentences. Always explain treatment options in detail. Check-ups cost $60.",
+    "checklist": [
+      "Every sentence from the starter sits in exactly one section",
+      "Facts such as hours, prices and visit length are separate from rules",
+      "You found at least one pair of instructions that contradict each other",
+      "You listed which sections are empty, such as examples"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your assistant keeps quoting last year's shipping price. In a sectioned system prompt, where do you look first?",
+      "options": [
+        "The style and format section",
+        "The context and knowledge section",
+        "The identity and purpose section",
+        "The examples and edge cases section"
+      ],
+      "answer": 1,
+      "why": "A price is a fact, and facts live in the context section. Sectioning tells you where a given kind of failure most likely comes from."
+    },
+    {
+      "q": "Which is the best reason to add a new section to a system prompt?",
+      "options": [
+        "The template you copied has a slot for it",
+        "Longer prompts are followed more closely",
+        "Another company's prompt includes one",
+        "Testing showed a failure it would prevent"
+      ],
+      "answer": 3,
+      "why": "Every line is read on every turn, so a section has to earn its place. The test is whether it prevents a failure you have seen or can clearly foresee."
+    },
+    {
+      "q": "A prompt says 'Keep every reply under 50 words' in one place and 'Always give full step-by-step instructions' in another. What is the most likely way to catch this?",
+      "options": [
+        "Sorting lines into sections so related ones sit together",
+        "Adding more emphasis to whichever of the two rules matters more",
+        "Moving both lines to the very top of the prompt",
+        "Asking the assistant to be consistent in its replies"
+      ],
+      "answer": 0,
+      "why": "Contradictions hide when instructions are scattered. Grouping related lines puts them side by side, where the clash is easy to see and resolve."
+    }
+  ]
+}

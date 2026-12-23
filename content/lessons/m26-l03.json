@@ -1,0 +1,152 @@
+{
+  "id": "m26-l03",
+  "title": "Sampling Settings: Temperature and Friends",
+  "summary": "Understand temperature, top-p and maximum output length, choose them by task, and know what to do when a model fixes or ignores them.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Sampling Settings: Temperature and Friends",
+      "sub": "Three dials outside the prompt: temperature, top-p and maximum output length.",
+      "narration": "Picture a small drinks company that uses one model for two jobs. In the morning it reads supplier invoices and pulls out the totals. In the afternoon it brainstorms names for a new sparkling tea. Same model, opposite needs. One job wants the same answer every time. The other wants surprise. Part of that difference is set outside the prompt, with a few numeric settings most people never touch."
+    },
+    {
+      "type": "diagram",
+      "heading": "Where sampling happens",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Text so far" },
+        { "label": "Scores for each next token", "sub": "A few likely, many unlikely" },
+        { "label": "Sampling settings", "sub": "Reshape or trim the options" },
+        { "label": "One token is picked" }
+      ],
+      "caption": "This repeats for every token until the answer ends or reaches the length cap.",
+      "narration": "A quick reminder of the mechanism. At every step the model scores each possible next token, and then one is picked, partly by chance. Sampling settings change how that pick is made. They do not change what the model knows or how well it understood your prompt. They only change how adventurous the choice is, one token at a time, across the whole answer."
+    },
+    {
+      "type": "bullets",
+      "heading": "Three dials in plain words",
+      "items": [
+        "Temperature: low is focused and repeatable, high is varied",
+        "Top-p: trims away the unlikely tail of options",
+        "Adjust one of those two and leave the other at its default",
+        "Max output length: a hard stop, counted in tokens"
+      ],
+      "narration": "Temperature is the main dial. Low values make the model favor its top choices, so answers are focused and repeatable. Higher values spread the odds, so wording and ideas vary more. Top-p works differently: it removes the least likely options and samples from the rest. A common recommendation in provider documentation is to adjust one of the two, not both. The third setting, maximum output length, is a plain cutoff."
+    },
+    {
+      "type": "table",
+      "heading": "Match temperature to the job",
+      "columns": ["Task", "Temperature", "Why"],
+      "rows": [
+        ["Extract, classify, route", "Low", "One right answer; runs should match"],
+        ["Summaries and everyday drafts", "Default", "The prompt matters more than the dial"],
+        ["Brainstorm names or angles", "Somewhat higher", "Range is the point"],
+        ["Any task on a reasoning model", "May be fixed", "Steer with the prompt instead"]
+      ],
+      "narration": "Invoice totals have one right answer, and Tuesday's run should match Monday's, so that job runs low. Naming a sparkling tea has many good answers, so that job runs somewhat higher. Everyday drafting sits in between, and the default is usually fine. Two cautions. Even the lowest temperature does not promise identical output on every run. And change one setting at a time, on the same inputs, or you cannot tell what helped."
+    },
+    {
+      "type": "compare",
+      "heading": "Want variety? Ask for it",
+      "left": {
+        "label": "Dial turned to maximum",
+        "text": "Prompt: Name ideas for a sparkling jasmine tea.\nSetting: temperature at the top of the range.\n\nTypical result: a few fresh names, several that ignore the brief, and some stray word choices."
+      },
+      "right": {
+        "label": "Variety asked for",
+        "text": "Prompt: Give 12 names for a sparkling jasmine tea. Use four angles: place, flavor, feeling, wordplay. Three names per angle, two words at most.\nSetting: default, or slightly above.\n\nTypical result: twelve names that differ on purpose and all fit the brief."
+      },
+      "verdict": "Variety you ask for is more dependable than variety you leave to chance.",
+      "narration": "Now a mistake worth avoiding. When ideas feel samey, the tempting move is to push temperature to the maximum. What you often get is noise: odd word choices and answers that wander off the brief. The stronger move is on the right. Ask for the variety you want, here four angles with three names each. A modest setting with a prompt that demands range beats a wild setting with a vague prompt."
+    },
+    {
+      "type": "prompt",
+      "heading": "The length cap cuts; it does not shorten",
+      "label": "Model output, cut off",
+      "text": "{\n  \"supplier\": \"Hollin Glassworks\",\n  \"invoice_date\": \"2 March\",\n  \"line_items\": [\n    {\"item\": \"330 ml bottles\", \"qty\": 4800},\n    {\"item\": \"Crown caps\", \"qty\"",
+      "notes": [
+        "The cap stopped it in the middle of an item",
+        "The model was never told to be brief",
+        "The response reports why it stopped"
+      ],
+      "narration": "Maximum output length is a hard stop, counted in tokens. It does not ask the model to be concise. The model writes as it normally would, and the answer is cut wherever the limit lands, as in the broken invoice record on screen. So treat the cap as a safety net against runaway cost, set it comfortably above what you expect, and control actual length in the prompt. Responses usually report why generation stopped. Check that field."
+    },
+    {
+      "type": "bullets",
+      "heading": "Some models limit the dials",
+      "items": [
+        "Some reasoning models fix temperature or top-p",
+        "A setting may be ignored, or the request rejected",
+        "Thinking can count against the output cap",
+        "Check the current documentation before relying on a dial"
+      ],
+      "narration": "Some reasoning models restrict these settings. These models run a long internal thinking process, and providers tend to fix the sampling that process was tuned with. So temperature or top-p may be locked, quietly ignored or refused with an error. On many of these models the thinking also counts toward the output limit, so a cap that was generous before can now cut answers short. Read the documentation before a migration, not after."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Temperature: low for one right answer, higher for range",
+        "Adjust temperature or top-p, not both",
+        "Max output length cuts off; it does not make answers concise",
+        "Some reasoning models fix these settings, so check the docs"
+      ],
+      "narration": "Here is what to keep. Temperature trades repeatability for variety, so match it to whether the job has one right answer or many. Adjust temperature or top-p, not both. The output cap is a cutoff, not a request for brevity. And some reasoning models lock these settings. Above all, settings fine-tune a good prompt. They do not rescue a vague one. The exercise lets you see the difference for yourself."
+    }
+  ],
+  "takeaways": [
+    "Lower temperature gives focused, repeatable output; higher gives variety. Match it to the task.",
+    "Top-p trims unlikely options. Adjust it or temperature, and leave the other at its default.",
+    "Maximum output length is a hard cutoff. Control length in the prompt and keep the cap as a safety net.",
+    "Some reasoning models fix or ignore sampling settings, and thinking may count against the output cap."
+  ],
+  "template": {
+    "title": "Variety on request",
+    "body": "Give me [NUMBER] options for [WHAT YOU NEED].\n\nContext: [WHO IT IS FOR AND WHAT IT MUST ACHIEVE]\n\nSpread the options across these angles, [NUMBER PER ANGLE] each:\n- [ANGLE 1]\n- [ANGLE 2]\n- [ANGLE 3]\n\nLimits: [LENGTH OR STYLE RULES]. No two options may share the same key word or the same structure.\n\nAfter the list, mark the two options that are least like the others and say in one line what makes each different."
+  },
+  "exercise": {
+    "task": "Run the starter prompt five times in fresh chats and note how much the answers differ. If you have a playground or API where temperature is adjustable, repeat at a low and a high setting. Then rewrite the prompt so the variety is requested in the prompt itself, with named angles and a count per angle. Finally, write one line for each of two tasks you run often, saying whether it should run low, default or higher, and why.",
+    "starter": "Suggest names for a sparkling jasmine tea.",
+    "checklist": [
+      "You compared at least five runs of the same prompt and noted what varied",
+      "Your rewrite names specific angles and a number of options per angle",
+      "The rewritten prompt gives a wider range in one run than the original did",
+      "You wrote a setting choice and a reason for two of your own recurring tasks"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A nightly job sorts support emails into six categories. The same email sometimes lands in different categories on different runs. Which setting change is a reasonable first step?",
+      "options": [
+        "Raise temperature so the model considers more categories",
+        "Raise the maximum output length so it can explain itself",
+        "Raise both temperature and top-p by a small amount",
+        "Lower temperature so the model favors its top choice"
+      ],
+      "answer": 3,
+      "why": "Classification has one right answer per input. Lower temperature makes the model pick its most likely choice more consistently, though it is not a hard guarantee."
+    },
+    {
+      "q": "Your JSON responses are occasionally cut off halfway through. The prompt asks for full detail and the maximum output length is set low. What is happening?",
+      "options": [
+        "The temperature is too low to finish long answers",
+        "The cap cuts the answer off; it does not shorten it",
+        "Top-p is removing the closing brackets from the output",
+        "The model is refusing the second half of the request"
+      ],
+      "answer": 1,
+      "why": "Maximum output length is a hard stop. The model writes at its usual length and is cut off at the cap, so raise the cap or ask for less in the prompt."
+    },
+    {
+      "q": "You move a brainstorming prompt to a reasoning model, and your high temperature setting seems to have no effect. What is the best next move?",
+      "options": [
+        "Send the request several times until the setting applies",
+        "Add a line to the prompt stating the temperature you want",
+        "Check the docs, then ask for variety in the prompt",
+        "Lower top-p to force the temperature to take effect"
+      ],
+      "answer": 2,
+      "why": "Some reasoning models fix or ignore sampling settings. The documentation confirms it, and the prompt remains a dependable way to request range."
+    }
+  ]
+}

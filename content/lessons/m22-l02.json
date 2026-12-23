@@ -1,0 +1,196 @@
+{
+  "id": "m22-l02",
+  "title": "Tool Use Basics",
+  "summary": "Follow one tool call from start to finish: the model requests it, the application runs it, and the result comes back as text to read.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Tool Use Basics",
+      "sub": "The model asks. The application acts. The result comes back.",
+      "narration": "A language model produces text. That is all it does. So how does an assistant check an order, search the web or add an event to your calendar? It does not. It writes a request, and the software around it does the work. Once you see that handoff clearly, a lot of odd assistant behaviour starts to make sense, and you can do something about it."
+    },
+    {
+      "type": "diagram",
+      "heading": "One tool call, start to finish",
+      "layout": "flow",
+      "nodes": [
+        {
+          "label": "Tools are described",
+          "sub": "The app gives the model a list: name, purpose, inputs"
+        },
+        {
+          "label": "Model requests a call",
+          "sub": "A structured message: which tool, which inputs"
+        },
+        {
+          "label": "App runs the tool",
+          "sub": "Real code, outside the model"
+        },
+        {
+          "label": "Result comes back",
+          "sub": "Added to the conversation as text"
+        },
+        {
+          "label": "Model continues",
+          "sub": "It answers, or asks for another call"
+        }
+      ],
+      "caption": "This is called tool use, or function calling.",
+      "narration": "The handoff has a name: tool use, also called function calling. First, the application gives the model a list of tools, each with a name, a purpose and its inputs. When a tool would help, the model writes a structured request naming the tool and the inputs. The application runs the real code and puts the result back into the conversation. The model reads it, then answers or asks for another call."
+    },
+    {
+      "type": "chat",
+      "heading": "Where is my order?",
+      "turns": [
+        {
+          "role": "system",
+          "text": "Tool: get_order_status(order_number). Looks up a Larkfield Nursery order. Returns status, carrier and expected delivery date."
+        },
+        {
+          "role": "user",
+          "text": "Hi, where's my order? It's number 48213."
+        },
+        {
+          "role": "ai",
+          "text": "Request: get_order_status, order_number 48213"
+        },
+        {
+          "role": "tool",
+          "text": "status: shipped. carrier: ParcelLine. expected: 14 May. items: 2 of 3 shipped, 1 on backorder."
+        },
+        {
+          "role": "ai",
+          "text": "Your order shipped with ParcelLine and should arrive on 14 May. One thing to know: two of your three plants are in this parcel. The third is on backorder."
+        }
+      ],
+      "narration": "Here it is in a plant shop's support assistant. The top line is what the model was told about its one tool. A customer asks about an order. The model cannot know the answer, so it requests a lookup with the order number. The application runs it and returns the result. Only then does the model reply, passing on a detail the customer never asked about, because it was in the result."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model never touches the tool. It only reads descriptions and results.",
+      "sub": "Both are text in its context, so both work like prompts.",
+      "narration": "This is the point to hold on to. The model never touches the tool. It cannot see the code or the database behind it. All it has is text: the description it was given beforehand and the result that comes back. It decides whether to call a tool, and which one, from what that description says. So the description is a prompt, and its quality decides how well the tool gets used."
+    },
+    {
+      "type": "bullets",
+      "heading": "What the model actually sees",
+      "items": [
+        "A name, such as get_order_status",
+        "A description of what the tool is for",
+        "The inputs it takes, and what each one means",
+        "After a call: the text that came back"
+      ],
+      "narration": "Picture the model's view. A name. A sentence or two about what the tool is for. A list of inputs and what each one means. Later, some text that came back. Whoever wrote those descriptions was prompting the model, whether they knew it or not. If you build assistants, that writer is you. The next lesson shows how to do it well."
+    },
+    {
+      "type": "table",
+      "heading": "When tool use goes wrong",
+      "columns": [
+        "What you see",
+        "Likely cause",
+        "What helps"
+      ],
+      "rows": [
+        [
+          "Answers from memory, no lookup",
+          "It did not see a tool as relevant",
+          "Name the tool or source in your request"
+        ],
+        [
+          "Calls the wrong tool",
+          "Two descriptions overlap",
+          "Sharper descriptions, fewer tools"
+        ],
+        [
+          "Call fails or returns nothing",
+          "A wrong or missing input",
+          "Give the exact ID, date or name"
+        ],
+        [
+          "Confident answer, wrong facts",
+          "It misread the result",
+          "Ask it to quote what the tool returned"
+        ]
+      ],
+      "narration": "If you only use assistants, this view explains the common failures. An assistant that answers from memory did not see a tool as relevant, so name the tool or the source. One that picks the wrong tool is often choosing between descriptions that overlap. A failed call usually lacked an exact input, such as an order number. And a confident wrong answer can come from misreading a perfectly good result."
+    },
+    {
+      "type": "prompt",
+      "heading": "Steering a tool call in plain words",
+      "label": "Prompt",
+      "text": "Use the order lookup tool to check order 48213. Do not answer from memory.\n\nTell me:\n1. The current status and the expected delivery date\n2. Anything in the result that looks unusual, quoted exactly\n\nIf the lookup fails or returns nothing, say so and show me the error. Do not guess.",
+      "notes": [
+        "Names the tool and gives the exact input",
+        "Asks for details quoted from the result",
+        "Covers the failure case"
+      ],
+      "narration": "You steer tool use with ordinary words. The prompt on screen names the tool, supplies the exact input, asks for anything unusual to be quoted from the result, and says what to do if the call fails. That last line matters. A model that gets an error back will sometimes cover it with a plausible answer, unless you have given it a better option."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The model requests a tool call. The application runs it",
+        "Tools are chosen from their descriptions, so a description is a prompt",
+        "Results come back as text, which the model can misread",
+        "Name the tool, give exact inputs, plan for failure"
+      ],
+      "narration": "Keep four things. The model requests a call and the application runs it. The model chooses tools from their descriptions, so a description is a prompt. Results come back as text, which the model can misread. And you can steer all of it by naming the tool, giving exact inputs and planning for failure. In the exercise, you will ask an assistant what tools it has, then direct one on purpose."
+    }
+  ],
+  "takeaways": [
+    "In tool use, the model writes a request and the application runs the tool and returns the result.",
+    "The model learns what a tool does from its name and description, so each description is a prompt.",
+    "A tool result is text the model reads; it can be misread, or covered over when a call fails.",
+    "Steer tool use by naming the tool or source, giving exact inputs and saying what to do on failure."
+  ],
+  "template": {
+    "title": "Tool-aware request",
+    "body": "Use [TOOL OR SOURCE NAME] to [WHAT TO LOOK UP OR DO], using [EXACT ID, NAME, DATE RANGE OR FILE].\nDo not answer from memory.\n\nReport:\n- [WHAT YOU WANT TO KNOW]\n- Anything unexpected in the result, quoted exactly\n\nIf the tool fails, returns nothing or returns something unclear, tell me what happened and stop. Do not guess."
+  },
+  "exercise": {
+    "task": "In an assistant that has at least one tool (web search, file reading, a calendar or a connected app), send the starter to see which tools it has. Its list is usually a fair guide, since tool descriptions sit in its context. Then write a request that names one tool, gives the exact input and says what to do if the call fails. Run it, and ask the assistant to show which tool it called and what came back.",
+    "starter": "List the tools you can use in this conversation. For each one, give its name, what it does, and one example of a request where you would use it.",
+    "checklist": [
+      "Your request names the tool or source to use",
+      "It includes the exact input: an ID, a name, a date range or a file",
+      "It says what to do if the call fails or returns nothing",
+      "You can point to the part of the final answer that came from the tool result"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A support assistant has a refund tool. A customer asks for a refund and the assistant replies \"Your refund has been processed\", but no tool call was made. What most likely happened?",
+      "options": [
+        "The tool ran silently inside the model itself",
+        "The model processed the refund directly",
+        "No refund happened; the reply is only text",
+        "The application retried the call in the background"
+      ],
+      "answer": 2,
+      "why": "A model cannot run a tool itself. If no call was requested and run by the application, nothing happened, however confident the text sounds."
+    },
+    {
+      "q": "An assistant has two tools described as \"Searches documents\" and \"Finds files\". It keeps picking the wrong one. What is the most direct fix?",
+      "options": [
+        "Rewrite both descriptions so each says what it covers",
+        "Tell the model in capitals to choose tools carefully",
+        "Switch to a model with a larger context window",
+        "Ask users to word their requests in more detail"
+      ],
+      "answer": 0,
+      "why": "The model chooses from the description text. When two descriptions overlap, the choice is close to a coin flip. Making each one distinct fixes the cause."
+    },
+    {
+      "q": "You ask an assistant with a calendar tool, \"Am I free Thursday afternoon?\" It says yes, but you have a 3 pm meeting. Which follow-up best shows where it went wrong?",
+      "options": [
+        "Are you completely sure about that answer?",
+        "Please try that again and be much more careful this time.",
+        "Why did you make that mistake just now?",
+        "Show me the tool call you made and what came back."
+      ],
+      "answer": 3,
+      "why": "The call and the raw result show whether it skipped the lookup, used the wrong date or misread the result. Asking it to explain itself can produce a convincing but wrong story."
+    }
+  ]
+}

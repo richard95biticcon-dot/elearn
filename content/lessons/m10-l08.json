@@ -1,0 +1,150 @@
+{
+  "id": "m10-l08",
+  "title": "Tree of Thoughts: Exploring Branches",
+  "summary": "Learn to have the model generate several approaches, evaluate each against your criteria, drop the weak ones and develop the strongest.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Tree of Thoughts: Exploring Branches",
+      "sub": "Do not develop the first idea. Develop the best of several.",
+      "narration": "A teacher asks an assistant for a lesson that introduces fractions to a class of nine-year-olds. The assistant picks an approach, pizza slices as it happens, and writes a complete, polished plan. But nobody chose pizza slices. It was simply the first idea, and everything was built on it. Whether a number line or a card game would have suited this class better, nobody will ever know. Tree of thoughts is a way to find out before committing."
+    },
+    {
+      "type": "diagram",
+      "heading": "Branch, evaluate, prune, develop",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Branch", "sub": "Several distinct approaches, briefly" },
+        { "label": "Evaluate", "sub": "Judge each against your criteria" },
+        { "label": "Prune", "sub": "Drop the weak ones and say why" },
+        { "label": "Develop", "sub": "Build out the strongest" }
+      ],
+      "caption": "Explore wide and shallow first. Go deep only on the winner.",
+      "narration": "The method has four moves. Branch: generate a few clearly different approaches, each in a sentence or two. Evaluate: judge each against criteria you care about. Prune: drop the weak ones. Develop: build out the survivor in full. A normal response goes straight down one path. This one explores wide and shallow first, then goes deep once. The full technique can branch again at later stages, which is where the tree in the name comes from."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why not just ask for the best one?",
+      "items": [
+        "A model commits early: the first idea shapes everything after it",
+        "Comparing short sketches is cheap. Rewriting a full plan is not.",
+        "Your criteria decide the winner, not the order ideas arrived in"
+      ],
+      "narration": "A model commits as it writes. Once the first approach is on the page, everything after builds on it, and the alternatives never get considered. Asking for options first keeps the choice open while options are still cheap: short sketches instead of full plans. And when you supply the criteria, the winner is chosen by what matters in your situation, not by which idea happened to come first."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The single-prompt version",
+      "parts": [
+        { "kind": "task", "text": "I need a 45-minute lesson that introduces fractions to a class of 30 nine-year-olds." },
+        { "kind": "context", "text": "Mixed ability. No devices. Several pupils are still learning English." },
+        { "kind": "steps", "label": "Branch", "text": "First propose 3 clearly different teaching approaches, two sentences each." },
+        { "kind": "check", "label": "Evaluate", "text": "Rate each approach against three criteria: every pupil active, works with limited English, under 10 minutes of setup." },
+        { "kind": "priority", "label": "Prune", "text": "Drop the two weakest and give a one-line reason for each." },
+        { "kind": "format", "label": "Develop", "text": "Then write the full lesson plan for the winner as a timed table." }
+      ],
+      "narration": "Here is the whole method in one prompt. After the task and the classroom context come the four moves, each as its own instruction. Three different approaches in two sentences each. A rating against three criteria that describe this particular class. A pruning step with a one-line reason for each loser. Then the full plan for the winner. The reasons matter. They let you overrule the choice if you disagree with the judgment."
+    },
+    {
+      "type": "chat",
+      "heading": "The multi-turn version: you do the pruning",
+      "turns": [
+        { "role": "user", "text": "Propose 3 different approaches for this lesson, two sentences each. Do not write the plan yet." },
+        { "role": "ai", "text": "A. Paper folding: pupils fold strips into halves, quarters and eighths. B. A fraction card game in pairs. C. A number line on the floor that pupils stand on." },
+        { "role": "user", "text": "Rate each for: every pupil active, works with limited English, under 10 minutes of setup." },
+        { "role": "ai", "text": "A: strong on all three. B: active, but the rules need a lot of language. C: needs little language, but only a few pupils move at a time." },
+        { "role": "user", "text": "Drop B. Use A, with the number line as a closing activity. Now write the full plan." }
+      ],
+      "narration": "Across several turns, you become the one who prunes. Ask for the branches and stop. Ask for the evaluation and stop. Then decide. Here the teacher does something the single prompt did not allow for: drops one option and merges the other two, using knowledge of the class that the model lacks. This version takes longer, but you see every option before anything is built."
+    },
+    {
+      "type": "table",
+      "heading": "Which version, when",
+      "columns": ["Version", "Use when", "Trade-off"],
+      "rows": [
+        ["Single prompt", "Your criteria are clear and you want speed", "The model picks the winner"],
+        ["Multi-turn", "The choice matters or needs your knowledge", "More turns, more of your time"],
+        ["Neither", "There is one obvious way to do the task", "Branching would only add length"]
+      ],
+      "narration": "Use the single prompt when your criteria are clear and you mainly want to avoid the first-idea trap. Use the multi-turn version when the choice of approach matters a lot, or depends on things only you know. And use neither when there is one sensible way to do the task. Asking for three approaches to formatting a date gets you two bad ideas and a delay. Branching is for problems with real alternatives."
+    },
+    {
+      "type": "bullets",
+      "heading": "Making the branches worth comparing",
+      "items": [
+        "Ask for approaches that differ in kind, not three versions of one",
+        "Keep each branch short until it has earned more space",
+        "Supply criteria and ask for weaknesses, or you get polite praise",
+        "Three to five branches is usually plenty"
+      ],
+      "narration": "A few things separate real exploration from theatre. Ask for approaches that differ in kind, or you get one idea in three outfits. Keep each branch brief until it has earned more space. Supply the criteria yourself and ask for weaknesses, because an evaluation without criteria turns into polite praise for every option. And three to five branches is plenty."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The first idea is not automatically the best one",
+        "Branch wide and shallow, evaluate, prune, then develop",
+        "Single prompt for speed, multi-turn when the choice should be yours",
+        "Skip it when there is one obvious approach"
+      ],
+      "narration": "To recap. A model left alone develops its first idea. To get the best idea, ask for several short approaches, have each judged against your criteria, drop the weak ones and develop the strongest. Do it in one prompt for speed, or across turns when the choice should be yours. In the exercise, you will try both versions on a problem that has more than one reasonable solution."
+    }
+  ],
+  "takeaways": [
+    "Left alone, a model develops its first idea. Ask for several approaches before anything is built.",
+    "Keep branches short, judge them against your own criteria, and ask for a reason when one is dropped.",
+    "One prompt is faster. Several turns let you prune and combine using what only you know.",
+    "Branching is for problems with real alternatives. Skip it when one approach is obvious."
+  ],
+  "template": {
+    "title": "Branch, evaluate, prune, develop",
+    "body": "Problem: [WHAT YOU NEED SOLVED OR CREATED]\nSituation: [CONTEXT AND CONSTRAINTS THAT MAKE YOUR CASE SPECIFIC]\n\n1. Propose [3 TO 5] approaches that differ in kind, not in detail. Two sentences each.\n2. Evaluate each approach against these criteria: [CRITERION 1], [CRITERION 2], [CRITERION 3]. Be candid about weaknesses.\n3. Drop the weakest approaches and give a one-line reason for each.\n4. Develop the strongest approach in full as [OUTPUT FORMAT]. If two approaches combine well, say so before developing.\n\n(For the multi-turn version, send step 1 alone, then step 2, and do the pruning yourself.)"
+  },
+  "exercise": {
+    "task": "Pick a problem with several reasonable solutions: a workshop format, a way to present results, a gift idea, or the starter. First run the single-prompt version: branch, evaluate against three criteria you choose, prune, develop. Then, in a fresh chat, run it turn by turn and do the pruning yourself. Compare which approach each version ended up developing.",
+    "starter": "I need to welcome 4 new hires who all start on the same Monday. Half the team works remotely. I have a budget of $300 and one afternoon.",
+    "checklist": [
+      "Your prompt asks for approaches that differ in kind",
+      "You supplied at least three evaluation criteria",
+      "Each dropped approach came with a reason",
+      "In the multi-turn run, you made the pruning decision yourself",
+      "You can say why the developed approach beat the first idea"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for three approaches to a fundraising event and get a bake sale, a cake sale and a cookie sale. What should you change in the prompt?",
+      "options": [
+        "Ask for approaches that differ in kind, not in detail",
+        "Ask for ten approaches so there is more to choose from",
+        "Ask the model to develop all three of them in full",
+        "Ask the model to pick its favorite and proceed"
+      ],
+      "answer": 0,
+      "why": "Branching only helps when the branches are real alternatives. Asking for approaches that differ in kind pushes the model beyond variations of its first idea."
+    },
+    {
+      "q": "When is the multi-turn version a better choice than the single-prompt version?",
+      "options": [
+        "When you want the result as quickly as possible",
+        "When the choice depends on things only you know",
+        "When there is only one sensible approach to the task",
+        "When you have no criteria for judging the options"
+      ],
+      "answer": 1,
+      "why": "Pausing after the evaluation lets you prune or combine using knowledge the model lacks. The single prompt is faster but leaves the choice to the model."
+    },
+    {
+      "q": "The model evaluates three options and calls every one of them strong and promising. What is the most likely fix?",
+      "options": [
+        "Tell the model to be more critical in general",
+        "Regenerate the evaluation until one option is rated poorly",
+        "Give criteria and ask for each option's weaknesses",
+        "Increase the number of options from three to five"
+      ],
+      "answer": 2,
+      "why": "Without criteria, an evaluation drifts into praise. Concrete criteria and a request for weaknesses give the model something to measure each option against."
+    }
+  ]
+}

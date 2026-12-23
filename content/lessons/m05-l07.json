@@ -1,0 +1,147 @@
+{
+  "id": "m05-l07",
+  "title": "CRISPE and CREATE",
+  "summary": "Learn the three moves that CRISPE and CREATE add, asking for variants, stating adjustments and requesting extras, and when they pay off.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "CRISPE and CREATE",
+      "sub": "Two longer formulas, and the three extra moves they teach.",
+      "narration": "By now you have seen that most formulas reshuffle the same ingredients. Two of the longer ones are worth a look because they add moves the short formulas lack. One asks the model for several versions. The other gives you a place for corrections and for extra requests. The first is spelled C R I S P E, and I will call it crisp. The second spells create. Here is what their extra letters buy you."
+    },
+    {
+      "type": "anatomy",
+      "heading": "CRISPE, worked example",
+      "parts": [
+        { "kind": "role", "label": "Capacity and Role", "text": "Act as a brand copywriter who names food products for small producers." },
+        { "kind": "context", "label": "Insight", "text": "I bake a low-sugar granola with olive oil and sea salt and sell it at weekend markets. Buyers are parents who read labels. Rival stalls all lean on words like nature, harvest and pure." },
+        { "kind": "task", "label": "Statement", "text": "Propose names for the granola, each with a one-line tagline." },
+        { "kind": "tone", "label": "Personality", "text": "Playful and confident, a little dry. More kitchen table than wellness retreat." },
+        { "kind": "format", "label": "Experiment", "text": "Give me 6 options that take clearly different angles, and label each angle in a few words." }
+      ],
+      "narration": "Crisp stands for capacity and role, insight, statement, personality, experiment. The first four are familiar ingredients under new names: the role, the context, the task and the tone. The fifth is the interesting one. Experiment means asking for several versions in place of one. Here the prompt asks for six names with clearly different angles, each labeled. You are no longer hoping the single answer is right. You are choosing from a spread."
+    },
+    {
+      "type": "bigidea",
+      "text": "It is easier to pick the best of six than to describe the perfect one.",
+      "sub": "Ask for variants that differ on purpose.",
+      "narration": "Why does that help? For open-ended work such as names, headlines or opening lines, you often cannot say what you want until you see it. A single answer gives you the model's most likely idea, which tends to be the obvious one. Asking for several, and requiring them to differ, pushes past it. Your job then changes from describing to choosing, which is far easier. A later module covers this tactic in depth."
+    },
+    {
+      "type": "anatomy",
+      "heading": "CREATE, worked example",
+      "parts": [
+        { "kind": "role", "label": "Character", "text": "You are a copywriter for small food brands." },
+        { "kind": "task", "label": "Request", "text": "Write the back-label text for Second Bowl, my olive oil and sea salt granola." },
+        { "kind": "examples", "text": "A label I like, from a jam maker: \"Made in a kitchen, not a factory. Three ingredients you can pronounce.\"" },
+        { "kind": "constraints", "label": "Adjustments", "text": "Keep it under 40 words. Mention the olive oil and that it is baked in small batches. Full stops only, no exclamation marks." },
+        { "kind": "format", "label": "Type of output", "text": "Two short lines of copy, then a five-word serving suggestion." },
+        { "kind": "check", "label": "Extras", "text": "After the label, tell me which word you would cut first if space gets tight." }
+      ],
+      "narration": "Create stands for character, request, examples, adjustments, type of output, extras. Character is the role and request is the task. Examples and type of output you already know. Two letters are new. Adjustments holds refinements: the tweaks you would otherwise make in a second message, written in advance. Extras is for anything you want alongside the main output. Here it asks which word to cut first if space gets tight."
+    },
+    {
+      "type": "table",
+      "heading": "What the extra letters add",
+      "columns": ["Letter", "The move", "Pays off when"],
+      "rows": [
+        ["Experiment (CRISPE)", "Ask for several different versions", "Taste decides: names, hooks, openings"],
+        ["Adjustments (CREATE)", "State your usual corrections up front", "You know how first drafts go wrong"],
+        ["Extras (CREATE)", "Request something beside the main output", "A rationale or alternative would help"]
+      ],
+      "narration": "Put the three extra moves side by side. Experiment pays off when taste decides the winner and there is no single correct answer. Adjustments pays off when you already know how first drafts tend to go wrong, because you can head off the usual corrections. Extras pays off when something beside the main output would help you decide or check: a rationale, an alternative, a question back to you."
+    },
+    {
+      "type": "compare",
+      "heading": "When the extra structure is clutter",
+      "left": {
+        "label": "Over-built",
+        "text": "Capacity and Role: Act as a world-class unit conversion specialist.\nInsight: I am cooking.\nStatement: Convert 350°F to Celsius.\nPersonality: Friendly.\nExperiment: Give 3 versions."
+      },
+      "right": {
+        "label": "Right-sized",
+        "text": "What is 350°F in Celsius? I'm setting a fan oven."
+      },
+      "verdict": "A factual question has one right answer. Variants and personality add nothing.",
+      "narration": "Now the cost. Long formulas invite you to fill every slot, even when the task has one right answer. The left prompt asks for three versions of a temperature conversion, in a friendly personality. That is noise. The right prompt is one line, plus one detail that could change the advice: the type of oven. The extra moves belong to open-ended and creative work. Elsewhere they bury the request."
+    },
+    {
+      "type": "prompt",
+      "heading": "The three moves as add-on lines",
+      "label": "Add-on lines",
+      "text": "Variants:\nGive me 5 versions that take clearly different angles. Label each angle in a few words.\n\nAdjustments:\nKeep each one under 12 words. Plain language. Lead with the benefit, then the product name.\n\nExtras:\nAfter the list, tell me which version you would pick for a first-time buyer and why.",
+      "notes": [
+        "Different angles, not five rewordings",
+        "Corrections you would otherwise send later",
+        "An extra that helps you choose"
+      ],
+      "narration": "You do not need either acronym to use these moves. Each one is a line or two you can attach to any prompt in this module. One asks for several versions that differ on purpose. One lists the corrections you usually end up making. One asks for something extra beside the main answer. Add them when the task is open-ended enough to deserve them."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "CRISPE: Capacity and Role, Insight, Statement, Personality, Experiment",
+        "CREATE: Character, Request, Examples, Adjustments, Type of output, Extras",
+        "The new moves: variants, up-front corrections, extras",
+        "Use them for open-ended work, not for factual asks"
+      ],
+      "narration": "To recap. Crisp and create mostly rename ingredients you already know. What they add is three moves: ask for variants, state your corrections up front, and request extras. Those moves pay off on open-ended and creative work, where choosing beats describing. On a simple factual ask they are clutter. In the exercise you will write a prompt for something where taste decides, and use all three."
+    }
+  ],
+  "takeaways": [
+    "CRISPE is Capacity and Role, Insight, Statement, Personality, Experiment.",
+    "CREATE is Character, Request, Examples, Adjustments, Type of output, Extras.",
+    "Their useful additions: ask for several different variants, state corrections up front, request extras.",
+    "Longer structure pays off on open-ended or creative work and is clutter on simple factual asks."
+  ],
+  "template": {
+    "title": "Variants, adjustments, extras",
+    "body": "You are [ROLE OR CHARACTER TO WRITE AS].\n\nBackground: [WHO IT IS FOR AND WHAT MAKES YOUR SITUATION DIFFERENT]\n\nRequest: [WHAT TO CREATE]\n\nAdjustments: [THE CORRECTIONS YOU USUALLY MAKE TO FIRST DRAFTS]\n\nGive me [NUMBER] versions that take clearly different angles, and label each angle in a few words.\n\nExtra: after the versions, [ONE ADDITIONAL THING, SUCH AS WHICH YOU WOULD PICK AND WHY]."
+  },
+  "exercise": {
+    "task": "Choose something where taste decides: a name, a headline, a subject line, an opening sentence or a short bio. Write a prompt with a role, background and request, then add the three moves: ask for at least five versions with different angles, list two corrections you usually make to first drafts, and request one extra. Run it and pick a winner.",
+    "checklist": [
+      "Your background says what makes your case different from the typical one",
+      "You asked for versions that differ in angle, not just in wording",
+      "Your adjustments are corrections you have really made before",
+      "The extra gives you something that helps you choose or check",
+      "At least one version surprised you in a useful way"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need a title for a talk and cannot say what you want until you see it. Which element should you add to your prompt?",
+      "options": [
+        "A longer and more impressive role description for the model",
+        "A request for several titles that take different angles",
+        "A firm instruction to produce only the single best title",
+        "A second copy of the task at the end of the prompt"
+      ],
+      "answer": 1,
+      "why": "When taste decides, choosing from a spread is easier than describing the ideal. Asking for different angles pushes the model past its most obvious idea."
+    },
+    {
+      "q": "Every time you ask for social posts, you end up replying \"shorter, and drop the hashtags\". Which CREATE letter is meant to prevent that second message?",
+      "options": [
+        "Adjustments: state your usual corrections in advance",
+        "Character: give the model a detailed persona to write as",
+        "Extras: ask for something beside the main output",
+        "Request: describe the task you want done in more detail"
+      ],
+      "answer": 0,
+      "why": "Adjustments is the place for refinements you already know you will want. Writing them up front saves the correction round."
+    },
+    {
+      "q": "For which task would CRISPE's Experiment step be wasted effort?",
+      "options": [
+        "Brainstorming names for a new true-crime podcast",
+        "Drafting opening lines for a wedding speech",
+        "Working out how many days lie between two dates",
+        "Writing a tagline for a neighborhood bakery's window"
+      ],
+      "answer": 2,
+      "why": "A date calculation has one correct answer, so variants add nothing. The other three are matters of taste where options help you choose."
+    }
+  ]
+}

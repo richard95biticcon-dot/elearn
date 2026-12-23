@@ -1,0 +1,200 @@
+{
+  "id": "m13-l05",
+  "title": "Long-Form: Outline, Draft, Refine",
+  "summary": "Produce long pieces in three stages: agree an outline, draft section by section with your own material, then run a whole-piece edit pass.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Long-Form: Outline, Draft, Refine",
+      "sub": "Why 2,000 words in one request disappoints, and what to do instead.",
+      "narration": "You ask for a two thousand word article about your company's move to a four-day week. A minute later you have it. The structure is the one every article on the topic uses. The middle repeats itself. Your own experience, the part that made it worth writing, is missing, because nobody asked you for it. Fixing the draft means rewriting most of it."
+    },
+    {
+      "type": "bullets",
+      "heading": "What goes wrong in one shot",
+      "items": [
+        "Structure, content and wording are all decided without you",
+        "A wrong structure only shows once 2,000 words exist",
+        "The model fills space with points anyone could make",
+        "Your facts and opinions never get asked for"
+      ],
+      "narration": "A single long request makes the model settle structure, content and wording in one pass, without you. If the structure is wrong, you find out only after the whole thing exists. And with a one-line topic to work from, the model fills the space with what is generally said about it. Length without material produces padding. The fix is to make the big decisions while they are still cheap to change."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three stages, three kinds of decision",
+      "layout": "flow",
+      "nodes": [
+        {
+          "label": "Outline",
+          "sub": "Agree the argument and the order"
+        },
+        {
+          "label": "Draft by section",
+          "sub": "Add your material, one section at a time"
+        },
+        {
+          "label": "Edit pass",
+          "sub": "Read the whole for repeats and flow"
+        }
+      ],
+      "caption": "Each stage is cheap to correct before the next one starts.",
+      "narration": "The work splits into three stages. First an outline, where you agree what the piece argues and in what order. Then the draft, one section at a time, with you supplying the material. Then an edit pass over the assembled text. Each stage settles one kind of decision and gives the next a stable base."
+    },
+    {
+      "type": "prompt",
+      "heading": "Stage one: the outline only",
+      "label": "Prompt",
+      "text": "<notes>\n(my raw notes pasted here)\n</notes>\n\nI am writing a 2,000-word article for a small business association's blog. Readers: owners of firms with 5 to 30 staff, curious about a four-day week and skeptical.\n\nMy point: it worked for our 12-person studio, but only after we fixed meetings first.\n\nDo not draft yet. Propose an outline of 5 to 7 sections. For each: a working title, the one claim it makes, which of my notes it uses and a word budget. Then list what a skeptical owner would ask that my notes do not answer.",
+      "notes": [
+        "One claim per section keeps it an argument",
+        "Word budgets add up to the target length",
+        "Gaps: questions your notes cannot answer"
+      ],
+      "narration": "Here is the outline request. It hands over your raw notes, names the reader and states your point in one sentence. Then it asks for sections with one claim each, the notes each draws on, and a word budget. The last instruction is the valuable one. It asks what a skeptical reader would want to know that your notes cannot answer."
+    },
+    {
+      "type": "chat",
+      "heading": "Fix the outline while it is ten lines long",
+      "turns": [
+        {
+          "role": "ai",
+          "text": "1. Why we tried it (250)\n2. The first month went badly (300)\n3. Fixing meetings first (450)\n4. What we measured (350)\n5. What clients said (300)\n6. Would we do it again? (350)\nGap: no figures on output before and after."
+        },
+        {
+          "role": "user",
+          "text": "Merge 1 and 2 and open with the bad first month. For section 4 I have numbers: projects delivered went from 31 to 33 across six months. Add a section on what it cost us. Then show the revised outline."
+        }
+      ],
+      "narration": "The outline comes back and you edit it like a table of contents. Here the opening is reordered to start with the failure, a section on cost is added, and a gap is filled with real numbers. That took one message. The same changes to a finished draft would mean rewriting a third of it."
+    },
+    {
+      "type": "prompt",
+      "heading": "Stage two: one section at a time",
+      "label": "Prompt",
+      "text": "Draft section 2, Fixing meetings first, about 450 words.\n\nMaterial for this section:\n- We had 14 recurring meetings a week and cut to 5\n- Monday planning went from 90 minutes to 30, with a written agenda\n- Two people hated losing the Friday review, so we kept a 15-minute version\n\nUse only this material and the agreed outline. Where you need a fact I have not given, write [NEED: what is missing] and carry on. End so that it leads into section 3. Do not sum up the article.",
+      "notes": [
+        "Fresh material arrives with each section",
+        "A visible marker replaces invented facts",
+        "The section knows what comes next"
+      ],
+      "narration": "Then draft one section at a time. The prompt on screen names the section, sets a word budget and supplies material for that section only. Two instructions are worth keeping. One tells the model to leave a visible marker wherever a fact is missing, so gaps look like gaps and not like confident inventions. The other says what comes next, so the section ends by leading forward."
+    },
+    {
+      "type": "steps",
+      "heading": "Stage three: the edit pass",
+      "steps": [
+        {
+          "title": "Assemble",
+          "text": "Put every section into one document and paste the whole piece."
+        },
+        {
+          "title": "Ask for a report first",
+          "text": "Repeated points, weak transitions, promises the body does not keep."
+        },
+        {
+          "title": "Apply the fixes you accept",
+          "text": "Name the points you agree with and have only those applied."
+        },
+        {
+          "title": "Write the intro last",
+          "text": "Draft the opening and the title once the body is settled."
+        }
+      ],
+      "narration": "Sections written separately have seams. A point turns up twice, transitions are abrupt, and the introduction promises things the body no longer delivers. So finish with an edit pass. Paste the whole piece and ask for a report on repeats and transitions before any changes are made. Apply the fixes you agree with, and write the introduction last, once you know what the article says."
+    },
+    {
+      "type": "table",
+      "heading": "How much process does it need?",
+      "columns": [
+        "Length",
+        "Approach"
+      ],
+      "rows": [
+        [
+          "Under 400 words",
+          "One prompt with a good brief"
+        ],
+        [
+          "400 to 1,000 words",
+          "Agree the outline, then draft in one go"
+        ],
+        [
+          "Over 1,000 words",
+          "Outline, section by section, edit pass"
+        ],
+        [
+          "Any length, high stakes",
+          "All three stages"
+        ]
+      ],
+      "narration": "This takes more effort than one request, so scale it to the job. A short post needs a good brief and nothing more. Mid-length pieces often need only an agreed outline. The full sequence earns its place on long pieces, or whenever the result matters. Treat the thresholds on screen as starting points. Models differ in how well they hold a long draft together."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Agree the outline before any paragraph is drafted",
+        "Draft section by section and feed in your own material",
+        "Mark missing facts instead of letting them be invented",
+        "Finish with an edit pass over the whole piece"
+      ],
+      "narration": "The short version. Settle the outline first, while a change costs one sentence. Draft section by section, giving each its own material and a marker for anything missing. Then run an edit pass across the whole text. For the exercise, pick a long piece you have been meaning to write and take it as far as an agreed outline and one finished section."
+    }
+  ],
+  "takeaways": [
+    "One-shot long drafts decide structure, content and wording without you, then pad the gaps.",
+    "Agree an outline first: one claim per section, word budgets, and the gaps in your notes.",
+    "Draft one section at a time with its own material, and mark missing facts visibly.",
+    "Finish with a whole-piece edit pass for repeats and transitions. Write the intro last."
+  ],
+  "template": {
+    "title": "Long-form in three stages",
+    "body": "STAGE 1, OUTLINE\n[PASTE YOUR NOTES]\nI am writing a [LENGTH]-word [TYPE OF PIECE] for [READERS]. My main point: [ONE SENTENCE]. Do not draft yet. Propose an outline of [NUMBER] sections. For each: a working title, the one claim it makes, which notes it uses and a word budget. Then list reader questions my notes do not answer.\n\nSTAGE 2, EACH SECTION\nDraft section [NUMBER AND TITLE], about [WORDS] words. Material: [FACTS FOR THIS SECTION]. Use only this material and the agreed outline. Where a fact is missing, write NEED and what is missing, then carry on. End so it leads into [NEXT SECTION].\n\nSTAGE 3, EDIT PASS\n[PASTE THE FULL DRAFT]\nDo not rewrite yet. Report repeated points, weak transitions and anything the introduction promises that the body does not deliver."
+  },
+  "exercise": {
+    "task": "Pick a piece of 1,000 words or more that you need to write: an article, a report, a guide, a long proposal. Jot down your notes, then ask for an outline only, with one claim and a word budget per section. Change at least two things in the outline. Then draft one section, supplying the material for it yourself.",
+    "checklist": [
+      "Your outline prompt states the reader and your main point in one sentence",
+      "You asked for the outline only, with no draft text",
+      "You changed the outline before accepting it",
+      "Your section prompt included material the model could not have known",
+      "Missing facts show up as visible markers, not as invented details"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You requested a 2,500-word report in one prompt, and the draft is organized around the wrong question. What would the staged approach have changed?",
+      "options": [
+        "The model writes more carefully when a task is called a stage",
+        "You would have caught the problem in a ten-line outline",
+        "A longer first prompt would have made review unnecessary",
+        "Each stage runs in a fresh chat, so errors cannot carry over"
+      ],
+      "answer": 1,
+      "why": "The outline exposes structural decisions while they cost one message to change. In a one-shot draft, the same mistake is only visible after everything has been written."
+    },
+    {
+      "q": "While drafting section 4, the model needs a customer retention figure that you have not supplied. Which instruction handles this best?",
+      "options": [
+        "Insert a marker saying what is missing, and continue",
+        "Estimate a realistic figure from typical industry levels",
+        "Leave out the whole section until the data is available",
+        "Write around the gap so that readers will not notice it"
+      ],
+      "answer": 0,
+      "why": "A visible marker keeps the gap honest and easy to find. An estimate reads like a fact and can slip through to publication, and writing around it hides a weakness you should fix."
+    },
+    {
+      "q": "Your article was drafted as six separate sections. What is the final edit pass mainly there to catch?",
+      "options": [
+        "Spelling mistakes inside individual sentences",
+        "Sections that ran a few words over their budget",
+        "Facts the model had no way of knowing at all",
+        "Repeated points and a mismatched introduction"
+      ],
+      "answer": 3,
+      "why": "Sections written apart cannot see each other, so repetition, rough transitions and a mismatched introduction are the typical seams. Those only show when the piece is read whole."
+    }
+  ]
+}

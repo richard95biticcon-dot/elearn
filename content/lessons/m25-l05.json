@@ -1,0 +1,150 @@
+{
+  "id": "m25-l05",
+  "title": "Privacy: What Not to Put in a Prompt",
+  "summary": "Recognize the kinds of information that should stay out of a prompt, and redact a real request so the AI can still help.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Privacy: What Not to Put in a Prompt",
+      "sub": "The AI can help without knowing who it is about.",
+      "narration": "A team lead needs to answer a difficult complaint from one employee about another. She pastes the whole email thread into her AI assistant: full names, a mention of someone's medical leave, a salary figure. She gets a good draft back. She has also just sent three people's private details to an outside service, without their knowledge and possibly against company rules. The draft did not need any of it."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where a prompt goes",
+      "items": [
+        "It leaves your device and is processed on the provider's servers",
+        "It is usually saved in your chat history",
+        "Depending on plan and settings, it may be reviewed or used for training",
+        "Memory features can bring details back in later conversations"
+      ],
+      "narration": "Start with what happens when you press send. With most AI tools, your prompt travels to the provider's servers and is saved in your chat history. Depending on the product, the plan and your settings, conversations may be kept for a period, reviewed by staff for safety or quality, or used to improve future models. Memory features can carry details into later chats. None of this is sinister. It means a prompt is not a private notebook."
+    },
+    {
+      "type": "table",
+      "heading": "Four things to keep out",
+      "columns": ["Category", "Examples", "What to do"],
+      "rows": [
+        ["Secrets and credentials", "Passwords, API keys, access tokens", "Never paste. Use a placeholder"],
+        ["Other people's personal data", "Names, health, addresses, ID numbers", "Remove, or replace with roles"],
+        ["Confidential business info", "Unreleased figures, contracts, client lists", "Only in tools your employer approved"],
+        ["Your own sensitive data", "Bank details, ID numbers, medical records", "Share the minimum the task needs"]
+      ],
+      "narration": "Four categories deserve a pause. Secrets and credentials, such as passwords and keys, never go in a prompt. Other people's personal data: they did not agree to you sharing it. Confidential business information belongs to your employer or client, and should only go into tools they have approved. And your own sensitive details, where less is safer. If you ever paste a password or key by accident, change it. Deleting the chat is not enough."
+    },
+    {
+      "type": "compare",
+      "heading": "The same request, raw and redacted",
+      "left": {
+        "label": "Raw",
+        "text": "Help me reply to this complaint. Dana Whitfield says Marcus Oyelaran keeps reassigning her client calls since she came back from medical leave for surgery in March. Marcus earns 82k and is up for promotion. Full thread below..."
+      },
+      "right": {
+        "label": "Redacted",
+        "text": "Help me reply to a complaint. Employee A says Colleague B has repeatedly reassigned her client calls since she returned from a period of leave. I manage both. I want to acknowledge the concern, avoid taking sides before I have spoken to B, and propose a meeting this week."
+      },
+      "verdict": "The redacted version is safer and, with the goal added, a better prompt.",
+      "narration": "Here is the team lead's request in two versions. The raw one names both people, reveals a medical detail and adds a salary. The redacted one swaps the names for Employee A and Colleague B, turns surgery into a period of leave, and drops the salary, which never mattered. Then it adds what was missing: her role and what the reply should achieve. The model needs the shape of the situation. It rarely needs the identities."
+    },
+    {
+      "type": "steps",
+      "heading": "The pre-send check",
+      "steps": [
+        { "title": "Scan for the four categories", "text": "Secrets, other people's data, confidential business info, your own sensitive details." },
+        { "title": "Apply the need test", "text": "Would the answer get worse without this detail? If not, delete it." },
+        { "title": "Replace what remains", "text": "Names become roles or placeholders. Exact figures become ranges." },
+        { "title": "Check the tool", "text": "Is it approved for this kind of data, and are its data settings what you expect?" }
+      ],
+      "narration": "Make it a four step check. Scan for the four categories. Apply the need test to each detail: would the answer get worse without it? If not, delete it. Replace what remains, so names become roles and exact figures become ranges. Then check the tool. Is it approved by your organization for this kind of information, and do you know what its data settings say?"
+    },
+    {
+      "type": "prompt",
+      "heading": "Placeholders you can restore later",
+      "label": "Prompt",
+      "text": "I have replaced identifying details with placeholders in capitals: CLIENT, PERSON-1, PERSON-2, AMOUNT-1.\n\nKeep every placeholder exactly as written. Do not guess what they stand for.\n\nTask: rewrite the note below as a firm, polite payment reminder of about 90 words.\n\nCLIENT agreed with PERSON-1 on 3 June to pay AMOUNT-1 within 30 days. PERSON-2 at CLIENT now says the invoice never arrived.",
+      "notes": [
+        "You keep the key that maps placeholders to real values",
+        "You fill the real details back in yourself, afterward"
+      ],
+      "narration": "When the result must contain the real details, use placeholders. The prompt on screen says that certain words in capitals stand in for real names and amounts, and asks the model to keep them exactly as written. You hold the key and restore the real values yourself afterward. Notice that the redaction happens before the text reaches the AI. Asking the assistant to anonymize something for you means it has already seen everything."
+    },
+    {
+      "type": "bullets",
+      "heading": "Limits and judgment calls",
+      "items": [
+        "Removing a name is not always enough: rare details identify people",
+        "Your organization's policy and contracts decide what is allowed",
+        "Tool data settings differ and change, so read them",
+        "When unsure, leave it out and ask whoever owns the data"
+      ],
+      "narration": "Two honest limits. Removing a name does not always make someone anonymous. The only cardiologist in a small town is identifiable without one, so generalize rare details too. And the rules that apply to you are specific. Your organization's policy, your contracts and the law where you work decide what is allowed, and tool settings differ and change. When unsure, leave the detail out and ask whoever owns the data."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A prompt leaves your device: treat it as shared, not private",
+        "Keep out secrets, other people's data and confidential business info",
+        "Redact before sending: roles, ranges and placeholders",
+        "Know your tool's data settings and your organization's policy"
+      ],
+      "narration": "To recap. A prompt leaves your device, so treat it as something you are sharing. Keep out secrets, other people's personal data and confidential business information. Redact before you send, with roles, ranges and placeholders. Know your tool's data settings and your organization's policy. In the exercise you will redact a prompt and check that the answer is still just as useful."
+    }
+  ],
+  "takeaways": [
+    "A prompt leaves your device and may be stored, reviewed or used for training, depending on the tool and settings.",
+    "Never paste credentials. Keep other people's personal data and confidential business information out.",
+    "Redact before sending: apply the need test, then use roles, ranges and placeholders.",
+    "Check your organization's policy and the tool's data settings instead of assuming."
+  ],
+  "template": {
+    "title": "Placeholder prompt for sensitive material",
+    "body": "I have replaced identifying details in the text below with placeholders in capitals, such as PERSON-1, COMPANY-A and AMOUNT-1.\n\nRules for placeholders:\n- Keep each one exactly as written, including the number.\n- Do not guess or invent what a placeholder stands for.\n- If you need a detail I removed in order to do the task well, ask me a question instead of assuming.\n\nTask: [WHAT YOU WANT DONE]\nGoal and audience: [WHO WILL READ THE RESULT AND WHAT IT SHOULD ACHIEVE]\n\n[PASTE YOUR REDACTED TEXT HERE]"
+  },
+  "exercise": {
+    "task": "Practice on the invented starter below, then on a real prompt of your own. Before sending anything, run the pre-send check on your own device: delete what the task does not need, replace names with roles or placeholders, turn exact figures into ranges. Send only the redacted version, using the template, and judge whether the answer is still useful. Finally, find the data settings of the AI tool you use most and read what they say.",
+    "starter": "Write a warning letter to Tomasz Bielak in accounts, who has been late 11 times since his divorce in May. His manager Ruth Adeyemi wants it on file before his review. His employee number is 44817.",
+    "checklist": [
+      "No passwords, keys or other credentials appear anywhere in your prompt",
+      "Real names are replaced with roles or numbered placeholders",
+      "Details the task does not need, such as health or family facts, are gone",
+      "The answer is still useful, and you restored real details yourself afterward",
+      "You found your main AI tool's data settings and know what they say"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You want help debugging a script that connects to your company database. The script contains the database password. What should you do?",
+      "options": [
+        "Paste it as it is, then delete the conversation afterward",
+        "Paste it and ask the AI not to remember the password",
+        "Replace the password with a placeholder before pasting",
+        "Paste it only if you are on a paid plan of the tool"
+      ],
+      "answer": 2,
+      "why": "Credentials never belong in a prompt. The model can debug the script with a placeholder, and deleting a chat or asking it to forget does not undo the exposure."
+    },
+    {
+      "q": "A colleague says: \"I always ask the AI to anonymize the document first, then I work with the anonymized version.\" What is the flaw?",
+      "options": [
+        "AI models are not capable of removing names from text",
+        "Anonymized documents always give much worse answers",
+        "The anonymized version will be stored for longer",
+        "The original was already sent to the tool in the first step"
+      ],
+      "answer": 3,
+      "why": "Redaction has to happen before the text reaches the AI service. Asking the tool to anonymize means it has already received everything you hoped to protect."
+    },
+    {
+      "q": "You are asking an AI for help writing feedback to an underperforming employee. Which detail passes the need test?",
+      "options": [
+        "The specific behaviors and deadlines that were missed",
+        "The employee's full name and employee number",
+        "The employee's recent medical history",
+        "The employee's salary and home address"
+      ],
+      "answer": 0,
+      "why": "The feedback gets worse without the specific behaviors, so they pass the need test. Identity, health and pay details do not change the quality of the draft."
+    }
+  ]
+}

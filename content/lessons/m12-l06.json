@@ -1,0 +1,138 @@
+{
+  "id": "m12-l06",
+  "title": "Fixing Too-Literal and Overeager Answers",
+  "summary": "Fix answers that follow your words but miss your intent, or do far more than asked, by stating the goal, setting scope and naming what to leave alone.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Fixing Too-Literal and Overeager Answers",
+      "sub": "One did exactly what you said. The other did far more. Same root cause.",
+      "narration": "Maya is a freelance web designer with a proposal due at a dental clinic tomorrow. She asks an AI: can you suggest ways to tighten the intro? It replies with five suggestions and changes nothing. Fine, she says, fix the typos. This time it fixes the typos, rewrites her pricing section and adds a paragraph about synergy. Two opposite failures in two minutes, and they share a root cause."
+    },
+    {
+      "type": "table",
+      "heading": "Two symptoms, one cause",
+      "columns": ["Symptom", "Looks like", "Why"],
+      "rows": [
+        ["Too literal", "Did the words, missed the point", "The goal behind the task was never stated"],
+        ["Overeager", "Did the task, plus extras", "No edge was drawn around the task"]
+      ],
+      "narration": "Too literal means the model did what the words said and missed what you were after. Maya asked whether it could suggest, so it suggested. Overeager means it did the task and kept going, because improving things looked helpful. In both cases the model had to guess where the job begins and ends. Once it guessed narrow, and once wide. Which way a given model leans varies, so do not leave it to the guess."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model cannot see your intent, only your words. So put the intent in the words.",
+      "sub": "Goal, scope, and what to leave alone.",
+      "narration": "A human colleague fills this in from context. They know the proposal goes out tomorrow, that the pricing was agreed with the client and that you want changes made, not discussed. The model knows none of that unless you write it down. Three short additions cover it: the goal behind the task, the scope of the work, and what to leave alone."
+    },
+    {
+      "type": "steps",
+      "heading": "The fixes",
+      "steps": [
+        { "title": "State the goal", "text": "Say what the result is for, so the model can serve the intent." },
+        { "title": "Set the scope", "text": "Suggest or apply? Which section? How much change?" },
+        { "title": "Say what to leave alone", "text": "Name the parts that must come back untouched." },
+        { "title": "Ask for a change list", "text": "Have it report what it changed, so extras are easy to spot." }
+      ],
+      "narration": "State the goal: what the result is for. A model that knows the proposal must win over a cautious client can tell which cuts would hurt. Set the scope: suggest or apply, which section, how much change. Say what to leave alone, by name. A fourth move makes checking easy. Ask for a list of what was changed. If something shows up in that list that you never asked for, you have caught it in seconds."
+    },
+    {
+      "type": "compare",
+      "heading": "Before and after: too literal",
+      "left": { "label": "Before", "text": "Can you suggest ways to tighten the intro?" },
+      "right": { "label": "After", "text": "Rewrite the intro below so it is under 80 words. Apply the changes yourself.\n\nGoal: the reader is a clinic owner who is nervous about cost. The intro should make her want to read the pricing page.\n\nKeep the sentence about finishing before her March reopening. That date is why she is hiring.\n\n[intro]" },
+      "verdict": "A question got an answer. A task with a goal got the work done.",
+      "narration": "Here is the too-literal fix. The before version is a question, and it got an answer to the question. The after version is a task: rewrite, and apply the changes. It adds the goal, a nervous reader who should want to keep going. And it protects the one sentence that must survive, with the reason. Giving the reason helps the model treat similar details with the same care."
+    },
+    {
+      "type": "prompt",
+      "heading": "After: the overeager fix",
+      "label": "Prompt",
+      "text": "Proofread the proposal below.\n\nScope: fix spelling, grammar and punctuation only.\n\nLeave alone: wording, tone, structure and every number in the Pricing section. If something outside the scope looks wrong, do not change it. List it under \"Noticed\" at the end.\n\nReturn the corrected text, then a list of each change you made.\n\n<proposal>\n[proposal text]\n</proposal>",
+      "notes": [
+        "Scope stated in one line",
+        "No-go areas named",
+        "An outlet for everything else it notices"
+      ],
+      "narration": "And the overeager fix. Maya's before prompt was three words: fix the typos. The version on screen sets the scope in one line and names what to leave alone. Then it does something smart. It gives the model a place to put everything else it notices. An eager model wants to be useful. A noticed list lets it flag an awkward sentence without touching it, and Maya decides what happens next."
+    },
+    {
+      "type": "bullets",
+      "heading": "Scope is a dial",
+      "items": [
+        "Want initiative? Ask for it: go beyond the basics where it helps",
+        "Want restraint? Ask for the smallest change that works",
+        "A question tends to get an answer. A task gets the work.",
+        "A change list speeds up checking. It does not replace it."
+      ],
+      "narration": "Scope is a dial, and you can turn it either way. If you want initiative, ask for it in words, and the model will go further. If you want restraint, ask for the smallest change that works. Watch your phrasing too: a question tends to get an answer, and a task gets the work. Finally, treat the change list as a convenience. A model's report of its own edits can miss things, so compare the text yourself when it matters."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Too literal and overeager are both scope guesses",
+        "State the goal so the model serves the intent",
+        "Set the scope and name what to leave alone",
+        "Give extra ideas an outlet: a Noticed list"
+      ],
+      "narration": "The short version. Too literal and overeager are one problem: the model guessed where the job ends. State the goal so it can serve your intent. Set the scope. Name what to leave alone. And give extra ideas an outlet, so they arrive as notes and not as edits. In the exercise you will write one scoped editing prompt and check whether the model stayed inside the lines."
+    }
+  ],
+  "takeaways": [
+    "Too literal and overeager share a cause: the model had to guess where the task begins and ends.",
+    "State the goal behind the task so the model can serve your intent, not just your wording.",
+    "Set the scope and name what must come back untouched. A question gets an answer; a task gets work.",
+    "Give extra ideas an outlet, such as a Noticed list, and ask for a list of the changes made."
+  ],
+  "template": {
+    "title": "The scoped edit",
+    "body": "[TASK VERB: PROOFREAD, SHORTEN OR REWRITE] the text below.\n\nGoal: [WHAT THE RESULT IS FOR AND WHO WILL READ IT]\n\nScope: [EXACTLY WHAT TO CHANGE]. Apply the changes yourself.\n\nLeave alone: [PARTS, FACTS OR WORDING THAT MUST COME BACK UNTOUCHED]\n\nIf you notice a problem outside the scope, do not fix it. List it under \"Noticed\" at the end.\n\nReturn the revised text, then a short list of every change you made.\n\n<text>\n[YOUR TEXT]\n</text>"
+  },
+  "exercise": {
+    "task": "Take a piece of your own writing of 150 words or more. First run the starter on it and note everything the model changed that you did not ask for, and anything you wanted that it did not do. Then write a scoped version: add the goal, the scope, what to leave alone and a Noticed list. Run it in a fresh chat and compare the two results.",
+    "starter": "Can you clean this up?\n\n[paste your text]",
+    "checklist": [
+      "Your prompt says what the text is for and who will read it",
+      "It states the scope in one line and is phrased as a task, not a question",
+      "It names at least one thing that must come back unchanged",
+      "Out-of-scope ideas arrived as notes, not as edits",
+      "You checked the protected part yourself and it is intact"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask: 'Any thoughts on my presentation outline?' The model returns three polite observations. You wanted a reordered outline you could use. What is the best revision?",
+      "options": [
+        "Any deeper thoughts on my presentation outline? Please be detailed and thorough.",
+        "Reorder this outline so the recommendation comes first. Return the full outline.",
+        "Your last answer was too literal. Please try again and do better.",
+        "Do you have any more thoughts on how the outline could be improved?"
+      ],
+      "answer": 1,
+      "why": "The original was a question, so it got observations. A direct task that names the result you want tells the model what work to produce."
+    },
+    {
+      "q": "You ask a model to fix one awkward sentence in your bio. It rewrites the whole bio in a new voice. Which addition best prevents this next time?",
+      "options": [
+        "Change only the second sentence. Return the rest as written.",
+        "Please be careful and thoughtful when you work on my bio.",
+        "You are a world-class editor with decades of experience at top magazines.",
+        "IMPORTANT: DO NOT OVERDO IT UNDER ANY CIRCUMSTANCES."
+      ],
+      "answer": 0,
+      "why": "It sets the scope and names what to leave alone. The other options add tone, a role or emphasis without telling the model where the job ends."
+    },
+    {
+      "q": "Why does a 'Noticed' list at the end of an editing prompt tend to reduce unwanted changes?",
+      "options": [
+        "It makes the model slower and therefore more careful with edits",
+        "It hides the model's suggestions from the final output",
+        "It forces the model to read the text a second time",
+        "It gives out-of-scope observations somewhere else to go"
+      ],
+      "answer": 3,
+      "why": "A model that spots a problem tends to act on it. A place to report it lets the model be helpful without stepping outside the scope."
+    }
+  ]
+}

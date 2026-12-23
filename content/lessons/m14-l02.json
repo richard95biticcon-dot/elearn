@@ -1,0 +1,153 @@
+{
+  "id": "m14-l02",
+  "title": "Prompting Deep Research Tools",
+  "summary": "Write a research brief that steers a long-running research tool before it starts, then read the report it returns with a critical eye.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Prompting Deep Research Tools",
+      "sub": "It works on its own for a long stretch. Brief it before it leaves.",
+      "narration": "Sam wants to know whether a heat pump makes sense for his sixty-year-old brick house. He opens the research mode in his assistant, types should I get a heat pump, and goes to make dinner. He comes back to a long, well formatted report on heat pumps in general: new builds, warm climates, prices from other countries. Impressive, and mostly beside the point. The tool spent its whole run on a question he did not mean to ask."
+    },
+    {
+      "type": "diagram",
+      "heading": "What a research run does",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Your brief", "sub": "The one input you control" },
+        { "label": "Plan", "sub": "Splits the question into sub-questions" },
+        { "label": "Search and read", "sub": "Many queries, many pages" },
+        { "label": "Synthesize", "sub": "Combines what it found" },
+        { "label": "Cited report", "sub": "Long, confident, needs checking" }
+      ],
+      "caption": "Everything after the first box runs on what you put into it.",
+      "narration": "Many assistants now offer a research mode. Instead of answering from memory, the tool plans, runs many searches, reads pages and writes a cited report. That can take many minutes, and in most tools you have little or no chance to steer once it starts. So a vague first message cannot be fixed with a quick follow-up, as it can in chat. The misunderstanding gets built into every search. Your brief is the one moment of control you have."
+    },
+    {
+      "type": "bullets",
+      "heading": "Five parts of a research brief",
+      "items": [
+        "Question: one, answerable, with your situation in it",
+        "Purpose: the decision or document it feeds",
+        "Scope: place, time frame, what to include and exclude",
+        "Sources: which kinds to prefer, which to avoid",
+        "Output: the sections, tables and length you want"
+      ],
+      "narration": "A good brief has five parts. The question, scoped the way you learned in the last lesson. The purpose, so the tool knows which details matter. The scope: place, time frame, what is in and what is out. Source preferences, because left alone the tool reads whatever ranks well, including pages written to sell you something. And the output, so the report arrives in a shape you can use."
+    },
+    {
+      "type": "prompt",
+      "heading": "The brief Sam should have sent",
+      "label": "Research brief",
+      "text": "Question: Would an air-source heat pump keep a 1960s brick semi near Leeds, UK warm in winter and cut heating costs, compared with our 12-year-old gas boiler?\n\nPurpose: decide this year whether to replace the boiler.\n\nScope: UK homes built before 1980, evidence from the last 5 years. Include upgrades usually needed. Exclude new builds and ground-source systems.\n\nSources: prefer government and energy agency data, independent field trials and consumer testing bodies. Do not rely on installer or manufacturer marketing.\n\nOutput: short answer first, a cost table, open questions. Flag claims with only one source.",
+      "notes": [
+        "His situation sits inside the question",
+        "Names sources to distrust, not only to trust",
+        "Single-source claims get flagged"
+      ],
+      "narration": "Now the better version. His house, his location and his current boiler sit inside the question, so every search inherits them. The scope rules out new builds, which filled half of the first report. The source line names what he trusts and what he does not. The output line asks for the short answer first, plus a flag on any claim that rests on a single source. That flag shows him where to look hardest."
+    },
+    {
+      "type": "chat",
+      "heading": "If the tool asks first, answer properly",
+      "turns": [
+        { "role": "user", "text": "Question: Would an air-source heat pump keep a 1960s brick semi near Leeds warm and cut heating costs? (full brief follows)" },
+        { "role": "ai", "text": "Before I start: 1. Is there a budget ceiling? 2. Should I cover grants? 3. Running costs only, or installation too?" },
+        { "role": "user", "text": "1. 12,000 pounds at most. 2. Yes, current grants and their conditions. 3. Both, shown separately. Skip anything about cooling; we do not need it." },
+        { "role": "ai", "text": "Understood. Plan: costs and grants, performance in older UK homes, upgrades usually needed, open questions. Starting now." }
+      ],
+      "narration": "Some research tools ask clarifying questions or show a plan before they begin. Treat that as part of the brief. It is your last chance to correct the direction, so do not wave it through with a quick yes. Answer each question specifically, and if the plan includes something you do not need, say so. If your tool asks nothing, the brief has to carry everything."
+    },
+    {
+      "type": "steps",
+      "heading": "Read the report like an editor",
+      "steps": [
+        { "title": "Pick the load-bearing claims", "text": "The three or four statements your decision actually rests on." },
+        { "title": "Open their sources", "text": "Does the page say what the report says it says?" },
+        { "title": "Judge the sources", "text": "Who published it, when, and what do they gain?" },
+        { "title": "Look for gaps", "text": "What did you ask for that is thin or missing?" },
+        { "title": "Follow up", "text": "Ask for more on the weak spots, or run a narrower brief." }
+      ],
+      "narration": "Then the report arrives, long and confident. Length is not evidence. Read it like an editor. Pick the three or four claims your decision rests on and open their sources. Check that each page says what the report claims, because research tools can misread a source or stretch it. Look at who published it and when. Then ask what is thin or missing compared with your brief, and send a follow-up on exactly that."
+    },
+    {
+      "type": "table",
+      "heading": "Warning signs in a research report",
+      "columns": ["What you see", "What to do"],
+      "rows": [
+        ["A key number with a single source", "Find a second source, or treat it as unconfirmed"],
+        ["A source that sells the product", "Look for an independent source for that claim"],
+        ["A link that does not support the claim", "Set the claim aside until you find it elsewhere"],
+        ["Silence on something you asked about", "Ask directly. Silence is not a finding."]
+      ],
+      "narration": "A few warning signs are worth knowing. A key number that rests on one source. A source with something to sell. A link that leads nowhere, or to a page that never mentions the claim. Silence on something you asked about. None of these makes the report worthless. Each marks a spot to verify before you act, especially where money, health or legal obligations are involved."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "You can barely steer mid-run, so the brief does the steering",
+        "Brief: question, purpose, scope, sources, output",
+        "Answer clarifying questions with care",
+        "Open the sources behind the claims you will act on"
+      ],
+      "narration": "To sum up. A research run is long and mostly hands-off, so the brief does the steering: question, purpose, scope, sources and output. Answer any clarifying questions with care. When the report lands, open the sources behind the claims you plan to act on. In the exercise you will write a full brief of your own. No research mode? The same brief improves an ordinary chat too."
+    }
+  ],
+  "takeaways": [
+    "Research modes run for a long time with little chance to steer, so the brief carries the direction.",
+    "A brief has five parts: question, purpose, scope, source preferences and output format.",
+    "Answer the tool's clarifying questions specifically. It is your last chance to correct course.",
+    "A long report is not proof. Open the sources behind the claims you plan to act on."
+  ],
+  "template": {
+    "title": "The deep research brief",
+    "body": "Question: [ONE SCOPED QUESTION, WITH YOUR SITUATION IN IT]\n\nPurpose: [THE DECISION OR DOCUMENT THIS FEEDS, AND BY WHEN]\n\nScope:\n- Include: [PLACES, TIME FRAME, CASES THAT COUNT]\n- Exclude: [WHAT TO LEAVE OUT]\n\nSources:\n- Prefer: [SOURCE TYPES YOU TRUST]\n- Avoid or treat as weak: [SOURCE TYPES YOU DISTRUST]\n\nOutput: [SECTIONS, TABLES, LENGTH]. Put the short answer first. Cite a source for every factual claim. Flag claims supported by only one source, and list what you could not find or confirm.\n\nIf anything in this brief is unclear, ask me before you start."
+  },
+  "exercise": {
+    "task": "Choose a question that would take you an afternoon to research yourself, such as a purchase, a market or a policy at work. Write a brief with all five parts: question, purpose, scope, sources and output. Run it in a research mode if your assistant has one, or in a search-enabled chat if not. Then pick the two claims that matter most to you, open their sources and check that each one says what the report claims.",
+    "starter": "Research the best project management software for a small team.",
+    "checklist": [
+      "Your brief contains your own situation, not only the topic",
+      "It names at least one source type to prefer and one to avoid",
+      "It says what to leave out",
+      "It specifies the sections or tables you want back",
+      "You opened the sources for two key claims and compared them with the report"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Why does a vague first message cost more in a research mode than in an ordinary chat?",
+      "options": [
+        "Research modes ignore prompts under a certain length",
+        "The whole run builds on it before you can correct it",
+        "Research modes cannot use the context that you give them",
+        "Vague prompts make the tool skip its search step entirely"
+      ],
+      "answer": 1,
+      "why": "In chat you can correct course after one reply. A research run plans and searches on your first message for a long time, so a misunderstanding spreads through the whole report."
+    },
+    {
+      "q": "Your research report says a product cuts energy bills by a third and cites one page from the manufacturer. What is the best next step?",
+      "options": [
+        "Accept it, since the report included a citation",
+        "Rerun the same brief and see whether the number repeats",
+        "Ask the tool whether it is confident in the figure",
+        "Look for an independent source before relying on it"
+      ],
+      "answer": 3,
+      "why": "A single source with something to sell is weak support for a key number. A citation shows where a claim came from, not that it is true."
+    },
+    {
+      "q": "Before starting, your research tool shows a plan that includes a section on a region you do not care about. What should you do?",
+      "options": [
+        "Tell it to drop that section and what to cover instead",
+        "Approve the plan, then delete the section from the report",
+        "Cancel and switch to a regular chat for this question",
+        "Approve it, since more coverage makes a report stronger"
+      ],
+      "answer": 0,
+      "why": "The plan is your last chance to steer. Effort spent on an irrelevant section is effort not spent on what you need, so correct it before the run begins."
+    }
+  ]
+}

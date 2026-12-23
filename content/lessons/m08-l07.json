@@ -1,0 +1,131 @@
+{
+  "id": "m08-l07",
+  "title": "Hunting Contradictions",
+  "summary": "Audit a long prompt for instructions that cannot both be followed, and resolve each conflict yourself before the model has to guess.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Hunting Contradictions",
+      "sub": "Two rules that cannot both be followed: the hidden bug in long prompts.",
+      "narration": "Picture a teacher with a prompt that writes feedback on student essays. Some days the feedback is gentle and brief. Other days it is a wall of blunt corrections. Same prompt, same model. She starts to think the AI is moody. The real cause is on the page. Her prompt says be encouraging in one place and point out every error in another, and each time it runs, the model has to pick."
+    },
+    {
+      "type": "bigidea",
+      "text": "When two instructions conflict, the model does not ask. It quietly picks one.",
+      "sub": "Inconsistent output is often a contradiction you wrote.",
+      "narration": "This is why contradictions cost so much. A human assistant handed two clashing rules would come back and ask which one you meant. A model usually resolves the conflict on its own and carries on. It might favor the later rule, or the more specific one, or blend the two into something neither rule wanted. You get no error message. You get output that seems unreliable, and the model takes the blame."
+    },
+    {
+      "type": "prompt",
+      "heading": "Can you spot the conflicts?",
+      "label": "Prompt",
+      "text": "Give feedback on the student essay below.\n\n- Be warm and encouraging. These are 14-year-olds.\n- Point out every grammar and spelling error.\n- Keep feedback under 120 words.\n- Comment on thesis, structure, evidence and style.\n- Never rewrite the student's sentences for them.\n- For each weak sentence, show a stronger version.\n- Always end with one thing they did well.\n- If the essay is off-topic, only say so and stop.",
+      "notes": [
+        "Under 120 words, yet every error plus four topics",
+        "Never rewrite, yet show a stronger version",
+        "Always end with praise, yet stop if off-topic"
+      ],
+      "narration": "Here is her prompt. Every line was added for a good reason, probably on different days. Pause and look for pairs that fight. There are at least three. Every error plus four areas of comment will not fit in a hundred and twenty words. Never rewrite the student's sentences collides with show a stronger version. And always end with praise runs into the last line, which says to stop early."
+    },
+    {
+      "type": "steps",
+      "heading": "The contradiction audit",
+      "steps": [
+        { "title": "List every rule", "text": "One per line, pulled out of paragraphs. Include rules your examples imply." },
+        { "title": "Check them in pairs", "text": "For each pair, ask: is there an input where I cannot satisfy both?" },
+        { "title": "Decide which wins", "text": "This is your decision. Do not leave it to the model." },
+        { "title": "Rewrite so the choice shows", "text": "Delete a rule, add a condition, or state the priority." },
+        { "title": "Run it several times", "text": "Check that the output is now steady from run to run." }
+      ],
+      "narration": "The audit follows a fixed routine. First, list every rule, one per line, pulling them out of paragraphs. Include rules that your examples imply. Second, compare them in pairs and ask one question: is there an input where I could not satisfy both? Third, decide which one wins. This is your call, and it is the step people skip. Fourth, rewrite so your decision is on the page. Then run the prompt a few times and see whether the wobble is gone."
+    },
+    {
+      "type": "table",
+      "heading": "Three ways to resolve a conflict",
+      "columns": ["Fix", "Before", "After"],
+      "rows": [
+        ["Delete a rule", "Never rewrite. Show a stronger version.", "Show a stronger version of one weak sentence."],
+        ["Add a condition", "Always end with praise. Stop if off-topic.", "End with praise, unless the essay is off-topic."],
+        ["State the priority", "Every error. Under 120 words.", "Under 120 words. Name the 3 errors that matter most."]
+      ],
+      "narration": "You have three ways to resolve a conflict. Delete the rule you no longer mean. Add a condition, so each rule gets its own territory: praise at the end, unless the essay is off-topic. Or state the priority, so the model knows which rule bends: the word limit holds, and the list of errors shrinks to the three that matter most. Each fix replaces a silent guess with a decision you made."
+    },
+    {
+      "type": "chat",
+      "heading": "Let the model help you look",
+      "turns": [
+        { "role": "user", "text": "Below is a prompt I use. List every instruction as a numbered list. Then list any pairs that could conflict, with an example input where both cannot be satisfied. Do not fix anything.\n\n<prompt>...</prompt>" },
+        { "role": "ai", "text": "Possible conflicts:\n1. Under 120 words vs every error plus four comment areas: a long essay with 15 errors.\n2. Never rewrite vs show a stronger version: any weak sentence.\n3. Always end with praise vs stop if off-topic: an off-topic essay." },
+        { "role": "user", "text": "For 1, the word limit wins. For 2, drop the never rewrite rule. For 3, off-topic wins and the praise is skipped." }
+      ],
+      "narration": "You do not have to hunt alone. Paste your prompt into a fresh chat and ask the model to list every instruction, then every pair that could conflict, with an example input for each. Tell it not to fix anything yet. Models are often good at this kind of close reading, though they can miss a conflict or report one that is not real. Treat the list as leads. The decisions about which rule wins stay with you."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Conflicting rules make the model guess, and guesses vary",
+        "Audit: list rules, check pairs, decide, rewrite",
+        "Fix by deleting, adding a condition or stating a priority",
+        "The model can find leads. You decide which rule wins."
+      ],
+      "narration": "To close. When rules conflict, the model guesses, and the guess can change from run to run. So audit your long prompts: list every rule, check them in pairs, decide which wins, and rewrite so the decision shows. Resolve each clash by deleting, adding a condition, or stating a priority. In the exercise you will audit a prompt with planted conflicts, and then, more usefully, one of your own."
+    }
+  ],
+  "takeaways": [
+    "A model facing two conflicting rules rarely asks. It picks one, and the pick can vary between runs.",
+    "Audit long prompts: list every rule, test pairs for clashes, decide the winner, rewrite.",
+    "Resolve a conflict by deleting a rule, adding a condition, or stating which rule takes priority.",
+    "A model can list possible conflicts for you, but the decisions are yours."
+  ],
+  "template": {
+    "title": "Contradiction audit",
+    "body": "Below is a prompt I use. Audit it. Do not rewrite it.\n\n<prompt>\n[PASTE YOUR PROMPT]\n</prompt>\n\n1. List every instruction in the prompt as a numbered list, one per line. Include instructions implied by any examples.\n2. List every pair of instructions that could conflict. For each pair, give one realistic input where both cannot be satisfied.\n3. List any instruction that is vague enough to be read in two ways.\n\nDo not suggest fixes. I will decide which instruction wins in each case."
+  },
+  "exercise": {
+    "task": "Audit the starter prompt by hand. Write each rule on its own line, find at least three pairs that cannot both be satisfied, and decide which rule wins in each pair. Rewrite the prompt so your decisions are visible. Then run the audit template on a long prompt of your own, such as your custom instructions, and see what it finds.",
+    "starter": "You write replies to customer reviews for a hotel.\nAlways reply in under 60 words.\nThank the guest, address each point they raised in detail, and explain what we are changing.\nNever admit fault.\nApologize sincerely for anything that went wrong.\nAlways sign off with the manager's name, Elena Marsh.\nKeep replies anonymous and never name staff.\nUse a formal tone. Be chatty and fun.",
+    "checklist": [
+      "You listed every rule separately before looking for conflicts",
+      "You found at least three conflicting pairs and can name an input that triggers each",
+      "For each pair you chose a winner, a condition or a priority",
+      "Your rewritten prompt contains no pair of rules that can clash",
+      "You ran the rewritten prompt more than once and the replies were consistent"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt produces formal replies on some runs and casual ones on others. Nothing else has changed. What should you check first?",
+      "options": [
+        "Whether the model was updated since yesterday",
+        "Whether the prompt is long enough for the model to take seriously",
+        "Whether capital letters would make the tone rule stick",
+        "Whether two instructions in the prompt conflict about tone"
+      ],
+      "answer": 3,
+      "why": "Output that flips between two behaviors often traces back to two conflicting rules. The model can resolve the conflict differently on different runs."
+    },
+    {
+      "q": "Your prompt says \"Reply in the customer's language\" and also \"Always write in English.\" Most customers write in English, so the clash rarely shows. What is the best resolution?",
+      "options": [
+        "Leave both in place, since the conflict almost never comes up",
+        "Put the English rule in capitals so that it wins",
+        "Decide which you want and write one rule that says so",
+        "Move the two rules further apart in the prompt"
+      ],
+      "answer": 2,
+      "why": "A rare conflict is still a guess waiting to happen. Decide the behavior you want and write a single rule that covers the non-English case."
+    },
+    {
+      "q": "You ask a model to audit your prompt and it reports four conflicts. What is the right way to use that list?",
+      "options": [
+        "Apply every fix it implies, since it reads more closely than you",
+        "Check each one yourself, then decide which rule should win",
+        "Ignore it, because a model cannot analyze a prompt",
+        "Ask it to pick the winners so the prompt stays consistent"
+      ],
+      "answer": 1,
+      "why": "The audit is a list of leads. It can miss or invent conflicts, and only you know which behavior you actually want."
+    }
+  ]
+}

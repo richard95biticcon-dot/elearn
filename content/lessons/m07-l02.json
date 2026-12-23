@@ -1,0 +1,131 @@
+{
+  "id": "m07-l02",
+  "title": "Structure: Headings, Bullets, Tables",
+  "summary": "Choose the output shape from the content: steps for sequence, tables for comparison, prose for reasoning, and get paragraphs when you ask for them.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Structure: Headings, Bullets, Tables",
+      "sub": "Pick the shape that matches what the content is.",
+      "narration": "You ask why a plan might fail and get back twelve bullet points, each four words long, none connected to the next. The facts may all be there, but the thinking has been chopped into confetti. Structure is not decoration. The shape of an answer can make it easier to use, or it can quietly remove the reasoning. So choose the shape on purpose."
+    },
+    {
+      "type": "table",
+      "heading": "Match the shape to the content",
+      "columns": ["Content", "Best shape", "Why"],
+      "rows": [
+        ["A sequence to follow", "Numbered steps", "Order matters and readers keep their place"],
+        ["Options on the same criteria", "Table", "The eye compares along rows and columns"],
+        ["Reasoning or a trade-off", "Prose paragraphs", "Connecting words carry the logic"],
+        ["Separate, parallel items", "Bullets", "Each item stands alone"],
+        ["A long reference document", "Headings", "Readers jump to the part they need"]
+      ],
+      "narration": "Start with what the content is. A sequence wants numbered steps, because order matters and the reader needs to keep their place. A comparison of options on the same criteria wants a table. Reasoning, an argument or a trade-off wants prose, because connecting words such as because, so and however are where the logic lives. Bullets suit items that stand alone, like a packing list. Headings suit long documents that people navigate instead of reading straight through."
+    },
+    {
+      "type": "bigidea",
+      "text": "Bullets list things. Prose connects them.",
+      "sub": "When the links between points are the answer, ask for paragraphs.",
+      "narration": "Why does this matter so much with AI? Many chat assistants lean toward headings and bullets by default, though this varies by model. It looks organized, and for lists it is. But a bullet has no room for the word because. Ask for a recommendation, get bullets, and you often receive a list of considerations with the actual weighing left out. When the relationships between points are the answer, paragraphs are the right container."
+    },
+    {
+      "type": "anatomy",
+      "heading": "One request, three shapes",
+      "parts": [
+        { "kind": "task", "text": "Compare the three card payment providers in my notes below for a 30-seat café." },
+        { "kind": "format", "label": "Table", "text": "Start with a table: one row per provider, with columns for monthly fee, fee per transaction, hardware cost and payout time." },
+        { "kind": "format", "label": "Prose", "text": "Then recommend one in two short paragraphs of plain prose that explain the trade-off you weighed. No bullets in this part." },
+        { "kind": "format", "label": "Steps", "text": "Finish with numbered steps for switching to it, one action per step." },
+        { "kind": "constraints", "text": "Use only the figures in my notes. Where a figure is missing, write \"not stated\"." }
+      ],
+      "narration": "Here is one request that uses three shapes, each for the right job. A café owner is choosing a card payment provider. The comparison goes in a table, with the columns named so the model does not pick its own. The recommendation goes in prose, because it is a judgment with a trade-off inside. The switch goes in numbered steps. The prompt never says format this nicely. It assigns a shape to each part and says what the rows, columns and steps contain."
+    },
+    {
+      "type": "compare",
+      "heading": "Asking for prose so you get prose",
+      "left": { "label": "A bare ban", "text": "Don't use bullet points. Explain whether I should lease or buy the espresso machine." },
+      "right": { "label": "A described shape", "text": "Explain whether I should lease or buy the espresso machine. Write three short paragraphs of flowing prose, the way you would in a letter to a friend who runs a café. No headings or lists, because I want to follow the reasoning from one point to the next." },
+      "verdict": "Describe the shape you want and why. A bare ban tends to slip.",
+      "narration": "When you want paragraphs, ask in positive terms. A bare instruction not to use bullets says what to avoid and leaves the replacement open, and the habit can creep back a few messages later. The stronger version names the target: three short paragraphs of flowing prose. It adds a picture, a letter to a friend, and a reason. Writing your own prompt in plain paragraphs helps as well, since models often mirror the style of the prompt they are given."
+    },
+    {
+      "type": "bullets",
+      "heading": "Make any structure specific",
+      "items": [
+        "Tables: name the columns and say what one row is",
+        "Steps: one action per step",
+        "Bullets: say how many and how long",
+        "Headings: give the section names in order",
+        "Say where it will be pasted: chat, email, document, slides"
+      ],
+      "narration": "Whatever shape you choose, specify it. For a table, name the columns and say what one row represents. For steps, ask for one action per step. For bullets, say how many and how long. For headings, list the section names in order. And say where the answer is going. Tables and bold text look tidy in a chat window and can turn into stray symbols when pasted into an email or a messaging app. If that is the destination, ask for plain text."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Steps for sequence, tables for comparison, prose for reasoning",
+        "Bullets drop the connecting logic; ask for paragraphs when it matters",
+        "Name the columns, the section titles and the step size",
+        "Say where the output will be pasted"
+      ],
+      "narration": "So, the points to keep. Choose the shape from the content: steps for a sequence, a table for a comparison, prose for reasoning. When you want paragraphs, describe them and give a reason. Spell out columns, sections and step size instead of hoping. And a two-line answer needs no structure at all. In the exercise you will take one request and assign a shape to each part."
+    }
+  ],
+  "takeaways": [
+    "Pick structure from the content: steps for sequence, a table for comparison, prose for reasoning.",
+    "Bullets cut the connecting words, so recommendations and arguments belong in paragraphs.",
+    "To get prose, describe the paragraphs you want and give a reason. A bare ban on bullets slips.",
+    "Specify the structure: column names, section titles, one action per step, and the destination."
+  ],
+  "template": {
+    "title": "A shape for each part",
+    "body": "[TASK, AND THE MATERIAL TO WORK FROM]\n\nStructure the answer in this order:\n1. A table comparing [OPTIONS]. One row per [ITEM]. Columns: [COLUMN 1], [COLUMN 2], [COLUMN 3].\n2. [NUMBER] short paragraphs of plain prose giving your recommendation and the trade-off behind it. No bullets or headings in this part, because I want to follow the reasoning.\n3. Numbered steps for [WHAT HAPPENS NEXT], one action per step.\n\nThe answer will be pasted into [CHAT, EMAIL, DOCUMENT OR SLIDES], so use [MARKDOWN OR PLAIN TEXT]."
+  },
+  "exercise": {
+    "task": "Pick a real decision you are facing with two or three options, such as a phone plan, a course or a tool for work. Write one prompt that asks for a comparison table with columns you name, a recommendation in prose paragraphs with your reason for wanting prose, and numbered next steps. Run it. Then ask for the recommendation again as bullets and notice which reasoning disappears.",
+    "starter": "Help me choose between [OPTION A], [OPTION B] and [OPTION C]. Here is what I know about each: [YOUR NOTES]",
+    "checklist": [
+      "Each part of the answer has a shape that matches its content",
+      "Your table request names the columns and says what one row is",
+      "You asked for prose by describing it, not only by banning bullets",
+      "The steps came back with one action each",
+      "You can point to reasoning in the prose that the bullet version lost"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You want the AI to explain why your team should delay a launch by two weeks. Which output shape fits best?",
+      "options": [
+        "A table with one row for each reason",
+        "A few paragraphs of connected prose",
+        "A bulleted list of short reasons",
+        "Numbered steps, one reason per step"
+      ],
+      "answer": 1,
+      "why": "An argument depends on how the reasons connect and outweigh each other. Prose keeps the because and the however that lists and tables strip out."
+    },
+    {
+      "q": "You asked for a comparison of four laptops and got four long paragraphs that are hard to compare. What should you ask for?",
+      "options": [
+        "The same text, but more organized and easier to read",
+        "A bulleted list of specifications under each laptop",
+        "A bold heading above each of the four paragraphs",
+        "A table with one row per laptop and columns you name"
+      ],
+      "answer": 3,
+      "why": "Comparing options on the same criteria is what a table is for. Naming the columns makes sure every laptop is described on the same terms."
+    },
+    {
+      "q": "An assistant keeps answering in bullets even though you wrote \"no bullets\". Which change is most likely to work?",
+      "options": [
+        "Describe the paragraphs you want and say why",
+        "Write NO BULLETS in capitals at the start and at the end",
+        "Ask the same question again in a brand new conversation",
+        "Tell it that bullet points are unprofessional and lazy"
+      ],
+      "answer": 0,
+      "why": "Saying what to produce, with a reason, gives the model a target to aim at. A ban only names what to avoid, and heavy emphasis is unreliable."
+    }
+  ]
+}

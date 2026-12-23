@@ -1,0 +1,140 @@
+{
+  "id": "m06-l09",
+  "title": "Scope Commands: Only, Exactly, At Most",
+  "summary": "Bound a job with limiters such as exactly, only and at most, so the model returns the amount you need from the source you allow.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Scope Commands: Only, Exactly, At Most",
+      "sub": "Small words that draw the edges of the job.",
+      "narration": "Ask for some dinner ideas and you might get five, or twelve, with ingredients you do not own and instructions that run to a page each. Nothing in the request said how many, from what, or how long. Three small words would have: exactly, only and at most. They are the cheapest precision you can add to a prompt, and this lesson shows where to put them."
+    },
+    {
+      "type": "compare",
+      "heading": "Dinner from the fridge",
+      "left": { "label": "Unbounded", "text": "Here's what's in my fridge. Give me some dinner ideas, nothing too complicated." },
+      "right": { "label": "Bounded", "text": "Suggest exactly three dinners using only the ingredients listed below, plus salt, pepper and oil.\nEach one takes at most 30 minutes.\nDescribe each in at most two sentences." },
+      "verdict": "Some and not too are guesses. Exactly, only and at most are edges.",
+      "narration": "Kofi has a list of what is in his fridge and wants dinner. The left prompt leans on two phrases, some and nothing too complicated, and both invite a guess. The right prompt sets four edges. Exactly three dinners. Only the listed ingredients, with a short stated exception. At most thirty minutes. At most two sentences each. Every edge is something he can check in seconds."
+    },
+    {
+      "type": "table",
+      "heading": "The limiter vocabulary",
+      "columns": ["Limiter", "What it bounds", "Example"],
+      "rows": [
+        ["Exactly", "A fixed count", "Give exactly three options"],
+        ["At most, at least", "A ceiling or a floor", "At most one sentence each"],
+        ["Only", "The allowed source or material", "Use only the text provided"],
+        ["Each, every, per", "Where a limit applies", "One example per section"],
+        ["Nothing else", "Everything outside the job", "Change the title and nothing else"]
+      ],
+      "narration": "Here is the vocabulary. Exactly fixes a count. At most and at least set a ceiling or a floor. Only restricts the source or the material: only these ingredients, only the text provided. Each and per say where a limit applies. That matters more than it seems, since at most two sentences could mean in total or for each item. And nothing else closes the job, so the model does not add helpful extras."
+    },
+    {
+      "type": "bigidea",
+      "text": "Without a stated edge, the model picks what is typical. Typical is rarely what you needed.",
+      "sub": "Some, a few, brief and short mean something different every time.",
+      "narration": "Small words do this much work because the alternatives have no fixed size. Some, a few, brief and several get filled with whatever is typical for that kind of request, and typical shifts from one run to the next. A limiter replaces the typical with your number. And because current models tend to follow instructions closely, the number is usually respected. Ask for exactly three and three is what you will normally get."
+    },
+    {
+      "type": "prompt",
+      "heading": "Only: fencing the source",
+      "label": "Prompt",
+      "text": "[CLUB RULEBOOK PASTED HERE]\n\nAnswer the question using only the rulebook above.\nQuote the one rule that supports your answer.\nIf the rulebook does not cover it, say so in one sentence and add nothing else.\n\nQuestion: can a junior member bring a guest at weekends?",
+      "notes": [
+        "Only: limits where the answer comes from",
+        "The one rule: limits the evidence",
+        "Nothing else: closes the job"
+      ],
+      "narration": "Only has a second use that matters for accuracy: fencing the source. This prompt is about a sports club rulebook. It restricts the answer to the pasted text, asks for the one supporting rule, and says what to do if the rulebook is silent. Without that fence, a model may blend in what clubs generally do. The answer will sound right and may be wrong for this club."
+    },
+    {
+      "type": "chat",
+      "heading": "Only, for edits",
+      "turns": [
+        { "role": "user", "text": "Here is my recipe write-up. Make the method clearer." },
+        { "role": "ai", "text": "Here is an improved version. I gave it a new title, reordered the ingredients, tightened the intro and rewrote the method..." },
+        { "role": "user", "text": "Go back to my original. Rewrite only the method section. Leave the title, the ingredient list and the intro exactly as they are." },
+        { "role": "ai", "text": "Done. Only the method has changed: the steps are now numbered and each one starts with the action." }
+      ],
+      "narration": "Scope words are just as useful for edits. Ask a model to improve one part and it will often tidy the neighbors too. In this exchange the first request gets a full rewrite, new title included. The second names the one section to change and lists what stays exactly as it is. When you want a small edit, say only, and name what is off limits."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where limiters slip",
+      "items": [
+        "Item counts hold up better than exact word counts",
+        "Say what a limit covers: each item, or the whole answer",
+        "Only can make a task impossible: state the exceptions",
+        "Tight ceilings cost detail: raise them if answers feel thin"
+      ],
+      "narration": "Some honesty about limits. Models handle counts of items well: three options, five bullets, one paragraph. Exact word counts are shakier, so treat a word limit as approximate, or set the limit in sentences or paragraphs. Say what each limit covers. Check that only does not make the task impossible, which is why Kofi allowed salt, pepper and oil. And if answers come back thin, your ceiling may be too low."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Replace some, a few and brief with a number",
+        "Exactly for counts; at most and at least for limits",
+        "Only fences the source or the part being edited",
+        "Say what each limit applies to"
+      ],
+      "narration": "Keep these. Swap vague quantities for numbers. Use exactly for counts, and at most or at least for ceilings and floors. Use only to fence the source material or the part being edited. And say what each limit applies to. In the exercise you will add edges to an unbounded prompt and check the reply against each one."
+    }
+  ],
+  "takeaways": [
+    "Words such as some, a few and brief have no fixed size, so the model fills them with a typical amount.",
+    "Exactly fixes a count; at most and at least set a ceiling or floor; only fences the source or the edit.",
+    "State what each limit applies to: per item or for the whole answer.",
+    "Item counts are followed more reliably than exact word counts."
+  ],
+  "template": {
+    "title": "Bounded request",
+    "body": "[TASK]\n\nGive exactly [NUMBER] [ITEMS].\nUse only [ALLOWED SOURCE OR MATERIAL]. Exception: [ANYTHING ELSE THAT IS ALLOWED].\nEach item: at most [LENGTH LIMIT PER ITEM].\nEach item includes at least [MINIMUM REQUIRED ELEMENT].\nReturn the items and nothing else: no introduction and no closing remarks."
+  },
+  "exercise": {
+    "task": "Rewrite the starter prompt with at least four limiters: one exact count, one at most, one only, and one word that says what a limit applies to, such as each. Run it in any AI chat tool with real notes or any text of your own, then check the reply against every limit. If the model broke one, tighten the wording and try again.",
+    "starter": "Here are my notes from this week's lectures. Give me some practice questions, not too long, based on the notes.\n\n[PASTE YOUR NOTES]",
+    "checklist": [
+      "Your prompt uses exactly, at most and only, each attached to something specific",
+      "No vague quantity words remain, such as some, a few, short or brief",
+      "It is clear whether each limit is per item or for the whole answer",
+      "You checked the reply against each limit, and it held or you tightened the wording"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt says: \"List some risks for this project, briefly.\" You need three risks of one sentence each. Which rewrite bounds the job?",
+      "options": [
+        "List the main risks for this project in a brief way.",
+        "List exactly three risks, at most one sentence each.",
+        "List a few of the key risks, and keep it quite short.",
+        "List several risks, but please do not write too much."
+      ],
+      "answer": 1,
+      "why": "Exactly three fixes the count, and at most one sentence each sets a ceiling per item. The other versions still rely on words with no fixed size."
+    },
+    {
+      "q": "You ask: \"Summarize the five articles in at most 100 words.\" You get 100 words covering all five together, but wanted 100 words per article. What was missing?",
+      "options": [
+        "A word saying what the limit applies to, such as each",
+        "A stronger limiter than at most, such as exactly",
+        "Capital letters on the number to make it stand out",
+        "A reason explaining why the summaries must be short"
+      ],
+      "answer": 0,
+      "why": "The limit was real but its target was ambiguous. Adding each, or per article, tells the model where the ceiling applies."
+    },
+    {
+      "q": "You paste a contract and ask what the cancellation fee is. Which instruction best keeps the model from mixing in general knowledge about contracts?",
+      "options": [
+        "Answer as accurately and carefully as you can.",
+        "Answer in at most two short sentences.",
+        "Answer using only the contract text above.",
+        "Answer exactly as a lawyer would answer."
+      ],
+      "answer": 2,
+      "why": "Only fences the source. Length limits and calls for accuracy do not tell the model where its answer is allowed to come from."
+    }
+  ]
+}

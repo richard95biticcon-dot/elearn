@@ -1,0 +1,136 @@
+{
+  "id": "m03-l06",
+  "title": "Examples: Show, Don't Just Tell",
+  "summary": "Use a sample to convey what a description cannot, and keep the model from copying your example too closely.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Examples: Show, Don't Just Tell",
+      "sub": "One good sample can do the work of a paragraph of description.",
+      "narration": "Try describing the style of your favorite podcast's episode blurbs. Short, a bit wry, opens with a hook, never says in this episode. You can go on for a paragraph and still not capture it. Now imagine pasting one blurb and saying, like this. Done. Some things are far easier to show than to explain, and models are very good at picking up a pattern from a sample. That is the examples block."
+    },
+    {
+      "type": "compare",
+      "heading": "Tell versus show",
+      "left": {
+        "label": "Described",
+        "text": "Write an episode description for my podcast. Keep it short and intriguing, conversational but not cheesy, with a hook at the start and a hint of what listeners will learn."
+      },
+      "right": {
+        "label": "Shown",
+        "text": "Write an episode description for my podcast, in the style of this one:\n\n\"She spent 11 years as a tax lawyer. Then she bought a bakery. Nadia Rahman on the spreadsheet that made her quit, and why croissants are harder than contracts.\""
+      },
+      "verdict": "The sample carries length, rhythm and attitude in one go.",
+      "narration": "Here are both approaches. The left prompt piles up adjectives: short, intriguing, conversational, not cheesy. Each of those means something slightly different to everyone. The right prompt shows one real description. From it the model reads the length, the sentence rhythm, the dry humor, and the way it names the guest and teases two specifics. You would need a long paragraph to spell all that out, and you would still miss things you do not consciously know about your own style."
+    },
+    {
+      "type": "bigidea",
+      "text": "An example is the most specific instruction you can give.",
+      "sub": "The model imitates what it sees, including what you did not intend.",
+      "narration": "Why does this work so well? A description has to be interpreted, and interpretation is where things drift. An example needs no interpreting. It is a direct sample of the target, which makes it one of the strongest signals you can put in a prompt. It is also a blunt one. The model cannot tell which features of your sample you care about, so it tends to copy all of them."
+    },
+    {
+      "type": "prompt",
+      "heading": "The risk: a clone of your sample",
+      "label": "Model output",
+      "text": "She spent 14 years as an ICU nurse. Then she learned to code. Maria Okafor on the night shift that made her quit, and why debugging is harder than triage.",
+      "notes": [
+        "Same two-sentence opening",
+        "Same \"made her quit\" beat",
+        "Same \"harder than\" joke"
+      ],
+      "narration": "And here is the cost. This came back for a different episode, about a nurse who became a software developer. Look how closely it tracks the sample. The same opening shape, the same line about what made her quit, the same harder than joke. One description like this is fine. Twenty in a row, and your feed reads like a form letter. With a single example, the model has no way to know which parts were the pattern and which were a one-off."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Two varied examples, plus what to copy",
+      "parts": [
+        { "kind": "task", "text": "Write a description for the episode in the notes below." },
+        { "kind": "examples", "label": "Example 1", "text": "\"She spent 11 years as a tax lawyer. Then she bought a bakery. Nadia Rahman on the spreadsheet that made her quit, and why croissants are harder than contracts.\"" },
+        { "kind": "examples", "label": "Example 2", "text": "\"What do you do when the job you trained ten years for disappears? Former travel agent Dev Shah rebuilt his career from a garage, one custom itinerary at a time.\"" },
+        { "kind": "constraints", "label": "What to copy", "text": "Match the examples' length, plain wording and dry tone. Do not reuse their sentence structures or phrases." },
+        { "kind": "input", "text": "EPISODE NOTES:\nGuest: Maria Okafor, ICU nurse for 14 years, now a software developer. Topics: learning to code after night shifts, her first failed interview." }
+      ],
+      "narration": "The fix has two parts. First, give more than one example and make them different from each other. Here the second sample opens with a question and has another shape entirely. What the two share is now the pattern: the length, the plain words, the dry tone. Second, say what to copy and what to leave alone. This prompt names the qualities to match and tells the model not to reuse structures or phrases. That one sentence does a lot of work."
+    },
+    {
+      "type": "table",
+      "heading": "When to reach for an example",
+      "columns": ["Situation", "Add an example?"],
+      "rows": [
+        ["A style, voice or layout that is hard to put into words", "Yes. Show a sample"],
+        ["You need the same shape many times over", "Yes. Two or three varied ones"],
+        ["A plain instruction already gets the result", "No. Skip it"],
+        ["You want something fresh, unlike past work", "Careful. Samples pull toward themselves"]
+      ],
+      "narration": "Examples are optional, and sometimes unwise. Reach for one when the quality you want is hard to put into words, such as a voice, a layout or a level of detail. Reach for a few when you need the same shape again and again. Skip them when a plain instruction already gets the result. Think twice when you want something fresh, because every sample pulls the output toward itself. And check your examples for flaws. The model will faithfully copy a typo or a weak ending."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "One example can replace a paragraph of description",
+        "Models imitate examples closely, quirks included",
+        "Use a few varied examples and say what to copy",
+        "Skip examples when a plain instruction already works"
+      ],
+      "narration": "Keep these. An example shows in one go what a description struggles to say. Because the model imitates closely, a single sample invites a near copy. A few varied examples, plus a line about what to match and what to vary, keep the pattern and lose the cloning. A later module covers examples in depth. For now, do the exercise: you will write one prompt with a description and one with samples, and compare."
+    }
+  ],
+  "takeaways": [
+    "Showing one sample often conveys style, format and detail better than a paragraph of adjectives.",
+    "Examples are a strong signal, so the model copies them closely, quirks included.",
+    "Use two or three varied examples and say which qualities to match and what to vary.",
+    "Skip examples when a plain instruction works, and check samples for flaws before pasting."
+  ],
+  "template": {
+    "title": "Show, then steer",
+    "body": "[WHAT TO WRITE OR PRODUCE]\n\nHere are examples of the kind of result I want.\n\nExample 1:\n\"\"\"\n[FIRST SAMPLE]\n\"\"\"\n\nExample 2:\n\"\"\"\n[SECOND SAMPLE, DIFFERENT IN TOPIC AND STRUCTURE]\n\"\"\"\n\nMatch their [QUALITIES TO COPY, SUCH AS LENGTH, TONE, LAYOUT]. Do not reuse their [WHAT TO VARY, SUCH AS OPENINGS, PHRASES, TOPICS].\n\nNow do it for this:\n[THE NEW INPUT]"
+  },
+  "exercise": {
+    "task": "Pick something you write repeatedly: product listings, social posts, meeting invites, feedback comments. First ask the AI for a new one using only a description of the style, as in the starter. Then, in a fresh chat, paste two real samples that differ from each other, say what to match and what to vary, and ask again. Compare both results with how you actually write.",
+    "starter": "Write a short post announcing that our shop is closed next Monday for inventory. Make it friendly and brief, in our usual style.",
+    "checklist": [
+      "Your second prompt includes two samples that differ in topic and structure",
+      "It names the qualities to match, such as length or tone",
+      "It says what must not be reused from the samples",
+      "You checked the samples for errors before pasting them",
+      "You can say which version sounds more like you, and why"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You give one sample product listing and ask for 15 more. All 15 open with the same phrase as your sample. What is the best fix?",
+      "options": [
+        "Tell the model more firmly to be creative and original",
+        "Add a different sample and say the openings must vary",
+        "Remove the sample and describe the style in adjectives",
+        "Ask for 30 listings and delete the repetitive ones"
+      ],
+      "answer": 1,
+      "why": "With one sample the model cannot tell the pattern from the one-off. Varied samples plus a note on what to vary keep the style without the cloning."
+    },
+    {
+      "q": "When is an example most worth adding to a prompt?",
+      "options": [
+        "When the style or format you want is hard to put into words",
+        "When the task is a simple factual question with one answer",
+        "When you want output unlike anything you have written before",
+        "Whenever the prompt would otherwise be under fifty words"
+      ],
+      "answer": 0,
+      "why": "Examples carry qualities that resist description, such as voice and layout. For simple questions or deliberately fresh output they add little or pull the wrong way."
+    },
+    {
+      "q": "Your sample email is twice as long as you would like and ends with \"Cheers!!\". You paste it as a style example. What should you expect?",
+      "options": [
+        "Shorter emails, because models prefer brevity",
+        "Only the vocabulary of the sample will carry over",
+        "The model will ask which features you want kept",
+        "New emails of similar length with a similar sign-off"
+      ],
+      "answer": 3,
+      "why": "The model cannot tell which features you care about, so it tends to reproduce all of them. Fix the sample, or say what not to copy."
+    }
+  ]
+}

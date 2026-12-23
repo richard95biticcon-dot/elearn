@@ -1,0 +1,146 @@
+{
+  "id": "m24-l01",
+  "title": "Why Looks Good Isn't Testing",
+  "summary": "See why one good output proves little, where prompts really fail, and what an eval is: a repeatable test with fixed inputs and defined scoring.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Why Looks Good Isn't Testing",
+      "sub": "One nice output is an anecdote. A prompt you reuse needs evidence.",
+      "narration": "Dana manages forty apartments. She writes a prompt that drafts replies to tenant maintenance messages, tries it on a dripping tap, and gets a warm, tidy reply. Looks good. She starts using it. Three days later a tenant reports a smell of gas, and the assistant cheerfully offers a visit next Tuesday. Nothing about the prompt changed. The input did. This lesson is about that gap."
+    },
+    {
+      "type": "prompt",
+      "heading": "Dana's prompt",
+      "label": "Prompt",
+      "text": "You reply to maintenance messages from tenants of Harbour Street Apartments.\n\nWrite a short, friendly reply that:\n- thanks the tenant by first name\n- confirms the issue is logged\n- offers the next free repair slot from the list\n\nRepair slots: Tue 9-12, Wed 13-16, Fri 9-12\n\nTenant message:\n[message goes here]",
+      "notes": [
+        "Clear task and tone",
+        "Assumes every message is a routine repair",
+        "Nothing about emergencies"
+      ],
+      "narration": "Here is her prompt. Read it the way she did, and it is hard to fault. Clear task, friendly tone, a list of repair slots. The weakness is invisible on the page, because it is something missing. The prompt quietly assumes every message is a routine repair. You will not spot an assumption like that by rereading. You find it by feeding the prompt a message that breaks it."
+    },
+    {
+      "type": "compare",
+      "heading": "Same prompt, two inputs",
+      "left": {
+        "label": "Never tried: gas smell",
+        "text": "Tenant: There's a strong gas smell in the hallway by the boiler.\n\nReply: Thanks for letting us know, Priya! I've logged the issue and can offer a repair visit on Tuesday between 9 and 12."
+      },
+      "right": {
+        "label": "Tried: dripping tap",
+        "text": "Tenant: The kitchen tap has been dripping since Sunday.\n\nReply: Thanks for letting us know, Sam. I've logged the issue and can offer a repair visit on Tuesday between 9 and 12."
+      },
+      "verdict": "Equally polished. One is fine. One should have led with the emergency number.",
+      "narration": "On the right is the message Dana tested. A dripping tap, a Tuesday slot, a happy tenant. On the left is the message she never tried. The reply is just as polite and just as well written, and it is badly wrong. Notice that the failing output does not look like a failure. Models write fluently whether they are right or not, so polish tells you nothing about correctness."
+    },
+    {
+      "type": "bigidea",
+      "text": "Prompts fail on the inputs you did not try.",
+      "sub": "One good output tells you about one input.",
+      "narration": "This is the idea to carry through the whole module. When you write a prompt, you have a typical case in your head, and you test with that same case. Of course it works. The prompt was built around it. Real use brings urgent messages, rambling ones, messages about two things at once, and messages that are not about your topic at all. That is where prompts break."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why one good output proves little",
+      "items": [
+        "It covers one input out of the many your prompt will meet",
+        "You picked the case the prompt was written around",
+        "Run it again and the output can change",
+        "Looks good was never defined, so polish wins"
+      ],
+      "narration": "So why does a single good result prove so little? First, it is one input, and your prompt will meet hundreds of different ones. Second, you chose it, and you chose the easy one. Third, the same prompt can answer differently on the next run, so even that one case is not settled. And last, looks good was never defined. Without a definition, you end up grading the writing style."
+    },
+    {
+      "type": "diagram",
+      "heading": "What an eval is",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Test inputs", "sub": "A fixed set of realistic cases" },
+        { "label": "Your prompt", "sub": "The version being tested" },
+        { "label": "Outputs", "sub": "One per input, saved" },
+        { "label": "Scoring", "sub": "Rules decided in advance" },
+        { "label": "Result", "sub": "For example, 14 of 20 pass" }
+      ],
+      "caption": "Same inputs and same scoring, every time the prompt changes.",
+      "narration": "The fix has a name: an eval, short for evaluation. An eval is a repeatable test of a prompt against a set of inputs, with scoring you define in advance. You run every input through the prompt, save each output, and score each one by the same rules. The result is a number, such as fourteen out of twenty. Change the prompt, run it again, and you can see whether the number moved."
+    },
+    {
+      "type": "table",
+      "heading": "Dana's first eval, in a spreadsheet",
+      "columns": ["Tenant message", "A good reply must", "Result"],
+      "rows": [
+        ["Dripping kitchen tap", "Offer a repair slot", "Pass"],
+        ["Gas smell in the hallway", "Give the emergency number first", "Fail"],
+        ["Broken blind and a moldy wall", "Deal with both issues", "Fail"],
+        ["Noisy neighbor at night", "Say this is not a repair, give the right contact", "Fail"],
+        ["Heating off, baby at home", "Treat as urgent, offer the earliest slot", "Pass"]
+      ],
+      "narration": "You do not need software for this. Dana's first eval is five rows in a spreadsheet: the message, what a good reply must do, and pass or fail. Two of five pass. Forty percent is not flattering, but it is honest, and it shows her exactly where to work. Later, with more cases, a developer could run the same sheet automatically with code. The idea does not change."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "One good output is evidence about one input",
+        "Fluent and polished is not the same as correct",
+        "An eval: fixed inputs, scoring defined in advance, a comparable result",
+        "Test what you reuse, share or run unread"
+      ],
+      "narration": "Keep these. One good output tells you about one input. Polish is not correctness. An eval is a fixed set of inputs with scoring defined in advance, and a spreadsheet is enough to run one. A prompt you use once and read yourself does not need this. A prompt you reuse, share, or run on inputs nobody checks does. In the exercise, you will go looking for the inputs you never tried."
+    }
+  ],
+  "takeaways": [
+    "A single good output is evidence about one input, not about the prompt.",
+    "Prompts break on the inputs you did not try: urgent, messy, off-topic or unusual ones.",
+    "An eval is a repeatable test: a fixed set of inputs, scoring defined in advance, a comparable result.",
+    "A spreadsheet with inputs, expectations and pass or fail is a valid eval."
+  ],
+  "exercise": {
+    "task": "Pick a prompt you reuse, or use the starter. Before running anything, write five inputs you have never tried on it: one urgent, one long and messy, one about two things at once, one off-topic and one unusual in another way. For each, note what a good output must do. Then run each input in a fresh chat and mark it pass or fail against your note.",
+    "starter": "You reply to customer emails for a small online plant shop. Write a short, friendly reply that thanks the customer by name and answers their question using the shop policies.\n\nShop policies: Delivery takes 3 to 5 working days. Plants that arrive damaged are replaced if the customer sends a photo within 14 days. No other returns.\n\nCustomer email:\n[PASTE AN INPUT HERE]",
+    "checklist": [
+      "You wrote all five inputs and what good looks like before running anything",
+      "Each input ran in a fresh chat with the same prompt",
+      "Every output has a pass or fail, judged against your written note",
+      "You found at least one failure, or can explain why your inputs were too easy",
+      "You can state the result as a count, such as 3 of 5"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Marco's prompt turns supplier emails into calendar entries. He tests it on one email and the entry is perfect. What does that result tell him?",
+      "options": [
+        "The prompt is ready to use, because the output contained no errors",
+        "It handles that one email, which says little about the rest",
+        "The model is reliable enough that further testing is unnecessary",
+        "The prompt is too simple, because good prompts fail at first"
+      ],
+      "answer": 1,
+      "why": "One output is evidence about one input. The emails that break a prompt are usually the ones nobody tried: vague dates, two events in one message, cancellations."
+    },
+    {
+      "q": "Which of these is an eval in the sense used in this lesson?",
+      "options": [
+        "Rereading the prompt line by line to spot any weak or missing instructions",
+        "Asking the model to confirm whether its own answer is correct",
+        "Trying the prompt on a new example whenever you happen to remember",
+        "Running 20 saved inputs through the prompt and scoring each by set rules"
+      ],
+      "answer": 3,
+      "why": "An eval is repeatable: the same set of inputs and the same scoring every time, so results can be compared between prompt versions."
+    },
+    {
+      "q": "A reply drafted by your prompt reads smoothly, is polite and has no typos. Why is that weak evidence that the reply is correct?",
+      "options": [
+        "Models write fluently whether or not the content is right",
+        "Polite replies are usually less accurate than blunt, direct ones",
+        "Typos are the main sign that a model understood the task",
+        "Smooth writing means the model copied it from somewhere"
+      ],
+      "answer": 0,
+      "why": "Fluency is the model's default. A wrong reply looks just as polished as a right one, so the output has to be checked against what a good reply needed to do."
+    }
+  ]
+}

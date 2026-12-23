@@ -1,0 +1,143 @@
+{
+  "id": "m05-l04",
+  "title": "RISEN",
+  "summary": "Use RISEN for process-heavy tasks: give the model your method, a clear finish line and firm limits, and know when to leave the steps out.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "RISEN",
+      "sub": "For tasks where the method matters as much as the result.",
+      "narration": "Some tasks are a single act of writing. Others are a procedure: gather this, sort it, check it against that, then produce the thing. Hand a procedure to a model as a one-line request and it will invent its own method, which may not be yours. Risen is a formula for those jobs. Two of its five letters exist to pin down how the work is done and where its edges are."
+    },
+    {
+      "type": "diagram",
+      "heading": "Role, Instructions, Steps, End goal, Narrowing",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Role", "sub": "The expertise and viewpoint to take" },
+        { "label": "Instructions", "sub": "The task, stated plainly" },
+        { "label": "Steps", "sub": "The procedure, in order" },
+        { "label": "End goal", "sub": "What success looks like at the end" },
+        { "label": "Narrowing", "sub": "Limits, scope and what to leave out" }
+      ],
+      "caption": "Steps, End goal and Narrowing are what set this formula apart.",
+      "narration": "The five letters. Role is the viewpoint to take. Instructions is the task itself, stated plainly. Steps is the procedure you want followed, in order. End goal is the outcome the whole thing serves, so the model knows what success means. Narrowing is the fence: limits, scope, and what to leave out. Role and instructions you have seen before. Steps, end goal and narrowing are what make this formula different."
+    },
+    {
+      "type": "anatomy",
+      "heading": "RISEN, worked example",
+      "parts": [
+        { "kind": "role", "text": "You are an operations lead who has onboarded many remote customer support agents." },
+        { "kind": "task", "label": "Instructions", "text": "Build a first-week onboarding plan for Dario, who joins our 4-person support team on Monday." },
+        { "kind": "steps", "text": "1. List what he must be able to do alone by Friday.\n2. Order those skills from simplest to hardest.\n3. Spread them across five days, one owner per session.\n4. Flag anything that has no owner or no material yet." },
+        { "kind": "goal", "label": "End goal", "text": "By Friday afternoon Dario answers simple billing and login tickets without help." },
+        { "kind": "constraints", "label": "Narrowing", "text": "Fully remote. At most 2 hours of calls per day. No paid courses. Leave out HR paperwork, which is handled separately." }
+      ],
+      "narration": "Here it is for a real job: planning a new support agent's first week. The steps are the heart of it. They tell the model to start from what the new hire must be able to do by Friday and work backwards, and to flag gaps instead of papering over them. The end goal gives every step a target. The narrowing section keeps the plan realistic: remote, limited call time, no paid courses, and paperwork out of scope."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why spelling out the method works",
+      "items": [
+        "The model follows your method instead of inventing one",
+        "Each step leaves a visible result you can check",
+        "The end goal settles choices the steps did not cover",
+        "Narrowing removes plausible extras you would have deleted"
+      ],
+      "narration": "Here is why this helps. Current models follow explicit instructions closely. Give a procedure and you get your method applied, not a generic one. The steps also make the work inspectable. When each stage leaves a visible result, you can see where things went wrong and fix that stage alone. The end goal covers the gaps, because no list of steps anticipates everything. And narrowing cuts the reasonable-sounding extras that you would otherwise delete by hand."
+    },
+    {
+      "type": "table",
+      "heading": "Should you write the steps?",
+      "columns": ["Situation", "What to do"],
+      "rows": [
+        ["You have a method that works", "Write it as numbered steps"],
+        ["You know the outcome, not the method", "Give the end goal, ask for a proposed plan first"],
+        ["The task is one simple action", "Skip the steps; they add nothing"],
+        ["An open problem for a reasoning model", "State goal and limits, let it choose the route"]
+      ],
+      "narration": "A caution about the steps. They are your procedure, and the model will follow it even when a better one exists. So write steps when you have a method you trust. When you know the outcome but not the route, give the end goal and the narrowing, and ask the model to propose a plan before it starts. This matters most with reasoning models, which are often good at finding a route. Tell them the goal and the limits, and prescribe the method only when you need yours."
+    },
+    {
+      "type": "compare",
+      "heading": "Narrowing the model can check",
+      "left": {
+        "label": "Loose",
+        "text": "Keep it realistic and don't make it too long."
+      },
+      "right": {
+        "label": "Narrowed",
+        "text": "At most 2 hours of calls per day. No paid courses. One page. Leave out HR paperwork, which is handled separately."
+      },
+      "verdict": "A good narrowing line is a number, a boundary or a named exclusion.",
+      "narration": "Narrowing deserves a closer look, because it is easy to fill badly. The left version sounds like a limit and gives the model nothing to measure against. The right version uses numbers, a boundary and a named exclusion with its reason. A model can check its own draft against two hours of calls a day. It cannot check a draft against the word realistic."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "RISEN: Role, Instructions, Steps, End goal, Narrowing",
+        "Use it when the method matters, not just the result",
+        "Write steps only when you trust your procedure",
+        "Narrow with numbers, boundaries and named exclusions"
+      ],
+      "narration": "That is Risen. Reach for it when a task is a procedure, when you care how the work gets done, and when the result needs firm edges. Write the steps if you have a method worth following, and lean on the end goal when you do not. Narrow with things the model can measure. In the exercise you will take a process you run at work or at home and turn it into a five-part prompt."
+    }
+  ],
+  "takeaways": [
+    "RISEN is Role, Instructions, Steps, End goal, Narrowing.",
+    "Its strength is procedure and limits: your method, a clear finish line, firm edges.",
+    "Write steps when you trust your method. Otherwise give the end goal and ask for a plan first.",
+    "Good narrowing uses numbers, boundaries and named exclusions the model can check against."
+  ],
+  "template": {
+    "title": "RISEN prompt",
+    "body": "Role: You are [EXPERTISE AND VIEWPOINT THE TASK NEEDS].\nInstructions: [THE TASK, STATED PLAINLY].\nSteps:\n1. [FIRST STEP]\n2. [SECOND STEP]\n3. [THIRD STEP]\nEnd goal: [WHAT MUST BE TRUE WHEN THIS IS DONE WELL]\nNarrowing: [LIMITS IN NUMBERS, SCOPE, AND WHAT TO LEAVE OUT]\n\n(No method you trust? Delete the steps and write instead: Propose your plan in five lines before you start.)"
+  },
+  "exercise": {
+    "task": "Choose a process you run repeatedly: planning a trip, preparing a weekly report, reviewing applications, organizing an event. Write a RISEN prompt for it with all five parts, using three to five numbered steps that reflect how you really do it. Run it. Then check the output against your End goal and Narrowing lines, and note any step the model handled differently from how you would.",
+    "starter": "Role:\nInstructions:\nSteps:\n1.\n2.\n3.\nEnd goal:\nNarrowing:",
+    "checklist": [
+      "Your steps are in the order you would really do them",
+      "The End goal describes an outcome, not an activity",
+      "Narrowing includes at least one number and one thing to leave out",
+      "The output visibly follows your steps in order",
+      "You can name one step you would now reword or remove"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need a competitor comparison but have no idea how a good analyst would approach it. How should you adapt RISEN?",
+      "options": [
+        "Give the end goal and limits, and ask for a plan first",
+        "Invent five steps anyway so that every letter is filled in",
+        "Drop the end goal, since you cannot define the method",
+        "Repeat the instructions twice to make up for the missing steps"
+      ],
+      "answer": 0,
+      "why": "Steps lock the model into your procedure. Without a method you trust, the goal and limits plus a proposed plan let the model find a route you can review."
+    },
+    {
+      "q": "Which line is the strongest Narrowing section for a prompt that plans a team workshop?",
+      "options": [
+        "Keep it practical and do not let it run too long",
+        "Make sure the plan is high quality, realistic and achievable",
+        "Half a day, 12 people, one room, no outside speakers",
+        "Think carefully about what the team needs most right now"
+      ],
+      "answer": 2,
+      "why": "It gives numbers and a named exclusion that the model can check a draft against. The others sound like limits but offer nothing measurable."
+    },
+    {
+      "q": "Which task is the best fit for RISEN rather than a shorter formula?",
+      "options": [
+        "Suggesting a few possible names for a new pet goldfish",
+        "Translating one short sentence into French",
+        "Rewriting a headline to make it a little shorter",
+        "Grouping, counting and reporting on 30 survey comments"
+      ],
+      "answer": 3,
+      "why": "It is a multi-stage procedure where the method and its order matter, which is what Steps, End goal and Narrowing are for. The others are single actions."
+    }
+  ]
+}

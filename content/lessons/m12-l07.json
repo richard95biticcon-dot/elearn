@@ -1,0 +1,140 @@
+{
+  "id": "m12-l07",
+  "title": "Fixing Ignored Instructions",
+  "summary": "Find out why a model skipped a rule you clearly wrote, then fix it in order: move it, resolve conflicts, simplify, and emphasize only as a last resort.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Fixing Ignored Instructions",
+      "sub": "The rule is right there in the prompt. So why was it skipped?",
+      "narration": "Kofi produces a gardening podcast and uses a long prompt to draft the show notes for each episode. The prompt says, in plain words, no exclamation marks. The notes come back with four of them. So he types the rule again in capital letters, and still gets two. Shouting at a prompt is the most common response to an ignored instruction, and rarely the right first move. There are four likelier causes to check."
+    },
+    {
+      "type": "table",
+      "heading": "Four causes to check",
+      "columns": ["Cause", "How to spot it"],
+      "rows": [
+        ["Buried in the middle", "The rule sits deep inside a long block of other text"],
+        ["Contradicted elsewhere", "Another line asks for the opposite, even loosely"],
+        ["Contradicted by an example", "Your sample output breaks the rule itself"],
+        ["Too many rules", "The rule is one of twenty, all presented as equal"]
+      ],
+      "narration": "Check these four. Buried: the rule sits in the middle of a long prompt, where instructions tend to get less weight than those near the start or the end. Contradicted elsewhere: another line pulls the opposite way, even loosely. Contradicted by an example: your sample output breaks the rule, and the model follows the sample. Too many rules: yours is one of twenty, all presented as equally important."
+    },
+    {
+      "type": "prompt",
+      "heading": "Kofi's prompt, with the problems marked",
+      "label": "Prompt (excerpt)",
+      "text": "Write show notes for this episode of Late Bloomers.\nMake them lively and full of energy so people click play!\n\nRules: summary first. Three takeaways. Link the sponsor. No exclamation marks. Mention the guest's book. Keep under 150 words. Add timestamps. [14 more rules]\n\nExample:\n\"This week we dig into tomatoes! Guest Ana Ruiz shares her top tips!\"",
+      "notes": [
+        "Line 2 pulls toward exclamation marks",
+        "The rule is fourth of 21 in one block",
+        "The example breaks the rule twice"
+      ],
+      "narration": "Here is an excerpt of his prompt. Look at what the rule is up against. The second line asks for lively, energetic notes, and ends in an exclamation mark itself. The rule is fourth in a run of twenty-one, packed into a single block. And the example, one of the strongest signals in any prompt, contains two exclamation marks. Three parts of the prompt are voting against one short rule."
+    },
+    {
+      "type": "bigidea",
+      "text": "An ignored instruction was usually outvoted, not unread.",
+      "sub": "Find what it lost to before you make it louder.",
+      "narration": "That is the idea to hold on to. A model weighs everything in the prompt together: instructions, tone, examples and position. A rule that loses is usually losing to something specific. So before you make it louder, find what it lost to. Volume leaves the conflict in place, and a prompt with a live conflict behaves unpredictably from one run to the next."
+    },
+    {
+      "type": "steps",
+      "heading": "Fix in this order",
+      "steps": [
+        { "title": "Move", "text": "Put the rule near the top or right before the task, on its own line." },
+        { "title": "Resolve", "text": "Rewrite any line or example that pulls against it." },
+        { "title": "Simplify", "text": "Cut or merge rules until each one left is worth following." },
+        { "title": "Emphasize, last", "text": "If it still slips, add one calm sentence of weight, with the reason." }
+      ],
+      "narration": "Move the rule out of the pile, to the top or to the end, on its own line. Resolve whatever contradicts it, including the example. Simplify: cut and merge rules until the survivors are ones you would truly miss. Only then, if the rule still slips, add emphasis. One calm sentence with a reason will do more than a wall of capitals. Emphasis comes last because it treats the symptom and leaves the cause where it was."
+    },
+    {
+      "type": "compare",
+      "heading": "Before and after",
+      "left": { "label": "Before", "text": "Make them lively and full of energy so people click play!\n\nRules: summary first. Three takeaways. Link the sponsor. No exclamation marks. Mention the guest's book. [16 more]\n\nExample: \"This week we dig into tomatoes!\"" },
+      "right": { "label": "After", "text": "Voice: warm and dry, like a knowledgeable neighbor. Energy comes from specific details.\n\nPunctuation: end sentences with full stops or question marks. Our listeners find exclamation marks salesy.\n\nFormat: summary, three takeaways, sponsor link. Under 150 words.\n\nExample: \"This week: why your tomatoes split, and the two-minute fix.\"" },
+      "verdict": "The rule moved up, gained a reason, and the example now obeys it.",
+      "narration": "On the right is the repaired version. The voice line now describes energy in a way that does not invite exclamation marks. The rule is stated as what to do, with full stops and question marks, and it comes with a reason. The twenty-one rules have shrunk to a short format line. And the example has been rewritten to obey the rule. Nothing is in capitals, and nothing needs to be."
+    },
+    {
+      "type": "bullets",
+      "heading": "If it still slips",
+      "items": [
+        "Restate the rule at the very end of the prompt",
+        "In a long chat, repeat it: early instructions can fade",
+        "Capitals on one rule at most, and watch for over-application",
+        "Some rules are simply hard, like exact word counts. Check those."
+      ],
+      "narration": "If a rule still slips after all that, you have a few more tools. Restate it at the very end of the prompt. In a long conversation, repeat it, since instructions from many turns ago can lose their grip. If you do reach for capitals, use them on one rule only. Heavy emphasis can make a model apply a rule far too widely. And some rules are simply hard for models, such as an exact word count. Check those yourself."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Causes: buried, contradicted, contradicted by example, too many",
+        "Fix order: move, resolve, simplify, then emphasize",
+        "Make every example obey your rules",
+        "State the rule as what to do, with a reason"
+      ],
+      "narration": "To close. When a rule is skipped, check four causes: buried in the middle, contradicted by another line, contradicted by an example, or lost among too many rules. Fix in order: move, resolve, simplify, and emphasize last. Make sure your examples obey your own rules. In the exercise you will repair a prompt where a rule keeps getting broken, without a single capital letter for emphasis."
+    }
+  ],
+  "takeaways": [
+    "A skipped rule is usually buried, contradicted by a line or an example, or lost among too many rules.",
+    "Fix in order: move the rule, resolve what contradicts it, simplify the rule list, emphasize last.",
+    "Examples are imitated closely. A sample that breaks a rule will often beat the rule.",
+    "State the rule as what to do, with a reason. Heavy emphasis can cause over-application."
+  ],
+  "template": {
+    "title": "Ignored-rule audit",
+    "body": "<prompt>\n[YOUR PROMPT]\n</prompt>\n\nThe model keeps breaking this rule from the prompt above: [THE RULE]\n\nDo not rewrite the prompt yet. First report:\n1. Where the rule sits and what surrounds it\n2. Any line that pulls against the rule, even loosely. Quote it.\n3. Any example that breaks the rule. Quote it.\n4. How many separate rules the prompt contains, and which could be cut or merged\n\nThen suggest the smallest set of edits, in this order: move the rule, resolve conflicts, simplify. Suggest added emphasis only if none of those apply."
+  },
+  "exercise": {
+    "task": "Run the starter with any short article pasted in, and see whether the three-bullet rule survives. Then repair the prompt in the order from the lesson: move the rule, resolve what contradicts it (check the example too), and cut rules you do not need. Use no capitals and no 'important' labels. Run the repaired version three times in fresh chats.",
+    "starter": "Summarize the article below in an engaging, flowing way that reads like a story. Keep it short. Use exactly three bullet points. Mention the author. Add a headline. Be thorough.\n\nExample summary: \"In this sweeping piece, the author takes us on a journey through...\"\n\n[paste any article]",
+    "checklist": [
+      "You found the line and the example that pull against the bullet rule",
+      "The rule now sits on its own line near the start or the end of the prompt",
+      "Your example follows the format you are asking for",
+      "The repaired prompt has fewer rules than the starter and no emphasis words",
+      "Three runs in a row returned exactly three bullets"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your prompt says 'Reply in British English' and includes two sample replies written with American spelling. The outputs use American spelling. What is the most likely cause?",
+      "options": [
+        "The model cannot write British English reliably",
+        "The instruction is too polite and needs capital letters to register",
+        "The prompt is too short for the rule to register",
+        "The samples break the rule, and the model follows them"
+      ],
+      "answer": 3,
+      "why": "Examples are imitated closely. When a sample breaks a rule, the sample often wins, so fix the samples before touching the rule."
+    },
+    {
+      "q": "A rule in the middle of a two-page prompt keeps being missed. Nothing in the prompt contradicts it. What should you try first?",
+      "options": [
+        "Write the rule three times in a row where it currently sits",
+        "Add a warning that mistakes will have serious consequences",
+        "Move it to its own line near the top or just before the task",
+        "Switch to a different model and keep the prompt as it is"
+      ],
+      "answer": 2,
+      "why": "With no conflict to resolve, position is the likely cause. Instructions near the start or end of a long prompt tend to get more weight than ones buried in the middle."
+    },
+    {
+      "q": "You marked nine rules in a prompt as CRITICAL. The model now applies some of them rigidly where they do not belong, and still misses others. What is the best fix?",
+      "options": [
+        "Drop the emphasis, keep only the rules that matter, add reasons",
+        "Mark the rules it still misses as EXTREMELY CRITICAL so they stand out",
+        "Add a tenth rule telling the model to follow the other nine",
+        "Repeat the entire rule list at both the start and the end of the prompt"
+      ],
+      "answer": 0,
+      "why": "Emphasis on everything sets no real priority and can make a model over-apply rules. Fewer rules, calm wording and reasons are easier to follow well."
+    }
+  ]
+}

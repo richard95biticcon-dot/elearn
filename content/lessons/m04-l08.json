@@ -1,0 +1,143 @@
+{
+  "id": "m04-l08",
+  "title": "Multi-Turn Conversation as a Format",
+  "summary": "Decide when to build context over several turns and when to write one complete prompt, and turn a good chat into a reusable brief.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Multi-Turn Conversation as a Format",
+      "sub": "One complete prompt, or several turns? Both are formats.",
+      "narration": "Nadia runs a youth orchestra and has a grant application due in ten days. She could spend an hour composing one enormous prompt with everything in it. Or she could open a chat and start talking. Most people pick one of these out of habit. It is better treated as a choice, because a conversation is a prompt format too, with its own strengths and its own costs."
+    },
+    {
+      "type": "bigidea",
+      "text": "The whole conversation is the prompt.",
+      "sub": "Each new message is read together with everything above it.",
+      "narration": "Start with what actually happens in a chat. When you send your fifth message, the model does not read only that message. It reads the conversation so far, your turns and its own, and then continues. So a multi-turn chat is a prompt you are assembling one piece at a time. That explains both its power and its problems. Everything useful you said earlier still counts. So does everything you have since abandoned."
+    },
+    {
+      "type": "chat",
+      "heading": "Building context in turns",
+      "turns": [
+        { "role": "user", "text": "I'm applying to the Harbour Arts Fund for our youth orchestra. Which of their four scoring criteria will be hardest for us to evidence?\n\n[criteria and our fact sheet pasted]" },
+        { "role": "ai", "text": "Criterion 3, measurable community impact. You have attendance numbers but no outcomes. Do you know what your students go on to do?" },
+        { "role": "user", "text": "Some. 14 of last year's 40 joined their school ensembles, and we play free concerts at two care homes. Outline the impact section around that." },
+        { "role": "ai", "text": "Outline: 1. Who we reach. 2. What changes for students, led by the 14 of 40 figure. 3. Community benefit: the care home concerts. 4. How we will measure outcomes next year." }
+      ],
+      "narration": "Here is the grant conversation. Nadia does not open by asking for an application. She asks which of the funder's criteria will be hardest to meet. The answer raises something she had not considered: outcomes. Her reply adds facts she would never have thought to include up front. Only then does she ask for an outline. Each turn used the previous answer to decide what to say next. A single prompt cannot do that."
+    },
+    {
+      "type": "table",
+      "heading": "Which format when?",
+      "columns": ["Situation", "Better format"],
+      "rows": [
+        ["You are still working out what you want", "Multi-turn"],
+        ["Each result will shape your next request", "Multi-turn"],
+        ["You know exactly what you want", "One complete prompt"],
+        ["You will repeat the task or hand it on", "One complete prompt"],
+        ["Results need to be compared fairly", "One complete prompt"]
+      ],
+      "narration": "So when is each better? Go multi-turn when you are still working out what you want, or when each result will shape your next request. Write one complete prompt when you already know what you want, when you will repeat the task, when someone else needs to run it, or when you want to compare results fairly. A complete prompt can be saved, shared and rerun. A conversation is much harder to reproduce."
+    },
+    {
+      "type": "bullets",
+      "heading": "The costs of a long conversation",
+      "items": [
+        "Abandoned ideas stay in the context and can resurface",
+        "Early instructions can lose their grip as the chat grows",
+        "Your best details end up scattered across many messages",
+        "There is nothing tidy to reuse next time"
+      ],
+      "narration": "Conversations have costs. The tone you rejected in turn three is still sitting there and can creep back. Instructions from early on can lose their grip as the chat grows long. The details that made the result good are scattered across many messages. And when the next grant comes round, you have nothing to reuse except a long scroll. None of this is a reason to avoid chatting. It is a reason to finish properly."
+    },
+    {
+      "type": "steps",
+      "heading": "Combine them: explore, then consolidate",
+      "steps": [
+        { "title": "Explore in turns", "text": "Question, react, add facts. Let the answers show you what matters." },
+        { "title": "Ask for a brief", "text": "Have the model write one prompt that captures every decision so far." },
+        { "title": "Check and correct it", "text": "Summaries drop things. Add what is missing, delete what you rejected." },
+        { "title": "Run it fresh", "text": "Paste the brief into a new chat and continue from a clean context." },
+        { "title": "Save it", "text": "Next time, start from the brief instead of from zero." }
+      ],
+      "narration": "The best approach often uses both. Explore in turns until you know what you want. Then ask the model to write a single brief that captures every decision. Check it, because summaries drop things. Paste the corrected brief into a new chat, where the context is clean and nothing abandoned can leak back in. And save it. The next application starts from that brief, not from a blank box."
+    },
+    {
+      "type": "prompt",
+      "heading": "The consolidation prompt",
+      "label": "Prompt",
+      "text": "We have made a lot of decisions in this conversation. Write a single, self-contained brief that I could paste into a new chat to draft the full application.\n\nInclude: the funder and its four criteria, the facts and figures I gave you, the outline we agreed, and the tone we settled on. Leave out any ideas I rejected. At the end, list anything you are not sure I decided.",
+      "notes": [
+        "Self-contained: assumes no memory of this chat",
+        "Names what must be carried over",
+        "Asks for open questions"
+      ],
+      "narration": "The step that makes this work is the consolidation prompt on screen. It asks for a brief that stands on its own, names what must be carried over, tells the model to drop rejected ideas, and asks it to flag anything undecided. Read the result with care. A summary can lose a detail, or keep one you threw out. Once corrected, that brief is your complete prompt."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A conversation is a prompt built one turn at a time",
+        "Explore in turns when you do not yet know what you want",
+        "Use one complete prompt for repeatable, shareable work",
+        "Finish a long chat by consolidating it into a brief"
+      ],
+      "narration": "To recap. A conversation is a prompt assembled turn by turn, and all of it counts. Use turns to explore and react. Use one complete prompt when you know what you want and need to repeat or share it. Bridge the two by consolidating a good conversation into a brief. In the exercise you will do exactly that with a real chat of your own."
+    }
+  ],
+  "takeaways": [
+    "The model reads the whole conversation on every turn, so a chat is a prompt built in pieces.",
+    "Multi-turn suits exploration. One complete prompt suits repeatable, shareable, testable work.",
+    "Long chats carry baggage: rejected ideas linger and good details get scattered.",
+    "Explore in turns, then ask for a self-contained brief and run it in a fresh chat."
+  ],
+  "template": {
+    "title": "Consolidate this chat into a brief",
+    "body": "Write a single, self-contained brief that I could paste into a new chat to [WHAT THE NEW CHAT SHOULD PRODUCE].\n\nAssume the reader has not seen this conversation. Include:\n- The goal and who it is for\n- Every fact, figure and constraint I gave you\n- The decisions we reached, including [SPECIFIC DECISIONS TO KEEP]\n- The tone and format we settled on\n\nLeave out ideas I rejected. End with a short list of anything still undecided."
+  },
+  "exercise": {
+    "task": "Open a recent conversation of at least six turns where you ended up with a good result, or have a new one about a real task you are still figuring out. Use the consolidation prompt to turn it into a self-contained brief. Correct the brief by hand, then paste it into a fresh chat and run it. Compare the fresh result with what the long conversation produced.",
+    "checklist": [
+      "The brief makes sense to someone who never saw the conversation",
+      "It contains the key facts and figures from your earlier turns",
+      "You removed something you had rejected, or added something that was missing",
+      "The fresh chat produced a usable result from the brief alone"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need to produce the same style of monthly report for a year, and a colleague will take it over in June. Which format fits best?",
+      "options": [
+        "One complete, saved prompt that anyone can rerun",
+        "A fresh exploratory conversation every month",
+        "One very long conversation kept open all year",
+        "A series of short follow-ups with no opening prompt"
+      ],
+      "answer": 0,
+      "why": "Repeatable work that must be handed over needs a prompt that can be saved, shared and rerun. A conversation is hard to reproduce."
+    },
+    {
+      "q": "Twenty turns into planning a product launch, the model reintroduces a slogan you rejected in turn four. Why does this happen?",
+      "options": [
+        "The model is ignoring you in order to save effort",
+        "The rejected slogan is still part of the context it reads",
+        "Slogans are stored permanently once they are generated",
+        "The model can only remember its own messages, not yours"
+      ],
+      "answer": 1,
+      "why": "Every turn is read along with the earlier turns. Material you abandoned remains in view and can influence later answers."
+    },
+    {
+      "q": "You are unsure what angle your conference talk should take. What is the most sensible way to start?",
+      "options": [
+        "Write a complete, detailed prompt for the finished talk",
+        "Ask for the final slides with no further input",
+        "Wait until you have decided before using the AI at all",
+        "Use a few turns to explore angles, then consolidate into a brief"
+      ],
+      "answer": 3,
+      "why": "When you do not yet know what you want, turns let each answer inform your next request. Consolidating afterward gives you a clean prompt for the real work."
+    }
+  ]
+}

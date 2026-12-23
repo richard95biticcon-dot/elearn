@@ -1,0 +1,172 @@
+{
+  "id": "m12-l02",
+  "title": "Read the Output Like a Diagnosis",
+  "summary": "Trace a disappointing output back to the words that caused it by asking what the model thought you wanted and what told it that.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Read the Output Like a Diagnosis",
+      "sub": "A bad answer shows you exactly how your prompt was read.",
+      "narration": "Tomas is a nursing student with a pharmacology exam on Friday. He pastes in his notes and types: quiz me on this. The model replies with fifteen questions, each with the answer printed directly underneath. Useless for testing himself. His first instinct is to call the model dumb. A better instinct is to treat that output as a clue, because it shows how his prompt was read."
+    },
+    {
+      "type": "bigidea",
+      "text": "A bad output is information about the prompt.",
+      "sub": "Ask: what did the model think I wanted, and what in my prompt told it that?",
+      "narration": "The model did not misbehave at random. It produced a reasonable response to some reading of your words. So when an output disappoints, ask two questions. First, what did the model think I wanted? Second, what in my prompt told it that? The first question describes the misunderstanding. The second finds its source, and the source is usually something you can point to."
+    },
+    {
+      "type": "table",
+      "heading": "Tomas asks the two questions",
+      "columns": [
+        "What the output shows",
+        "What the model assumed",
+        "Where that came from"
+      ],
+      "rows": [
+        [
+          "All 15 questions at once",
+          "He wants a quiz sheet",
+          "Nothing said one at a time"
+        ],
+        [
+          "Answers printed under each",
+          "A sheet needs an answer key",
+          "Nothing said to wait for his reply"
+        ],
+        [
+          "Only definition questions",
+          "Any question type will do",
+          "No exam style was described"
+        ]
+      ],
+      "narration": "Watch Tomas work through it. All fifteen questions arrived at once, so the model assumed he wanted a quiz sheet. Why? Nothing in the prompt said one question at a time. The answers sit under each question because a sheet normally comes with a key, and nothing told the model to wait. Every question is a definition because no exam style was described. Three symptoms, each traced to a gap in a four word prompt."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where the cause usually hides",
+      "items": [
+        "A word with two readings: quiz, summarize, review, shorter",
+        "A gap the model filled with the most common default",
+        "An example it copied more closely than you meant",
+        "Two instructions pulling against each other",
+        "Something earlier in the chat that is still in play"
+      ],
+      "narration": "When you go looking for what told the model that, the cause tends to hide in one of a few places. A word with more than one reading. A gap, which the model fills with the most common default. An example it imitated more closely than you intended. Two instructions that pull in different directions. Or something from earlier in the conversation that is still shaping the answers. Check those before you blame the model."
+    },
+    {
+      "type": "compare",
+      "heading": "From diagnosis to revision",
+      "left": {
+        "label": "Before",
+        "text": "[pharmacology notes]\n\nQuiz me on this."
+      },
+      "right": {
+        "label": "After the diagnosis",
+        "text": "[pharmacology notes]\n\nQuiz me on the notes above, the way an oral exam would.\n\nAsk one question at a time, then stop and wait for my answer. After I answer, say if I was right, correct me in two sentences if not, then ask the next.\n\nMix definitions, dose calculations and what-would-you-do cases. 10 questions in total."
+      },
+      "verdict": "Each new line says what the first prompt left out. No role, no shouting.",
+      "narration": "Here is the revision. Hold it against the table. One at a time, then stop and wait: that closes the first two gaps. Mixed question types closes the third. Notice what Tomas left out. He added no grand role, no capital letters and no plea to be smarter. The diagnosis told him which things were missing, so those are the only things he wrote."
+    },
+    {
+      "type": "steps",
+      "heading": "The diagnostic read",
+      "steps": [
+        {
+          "title": "Describe the miss",
+          "text": "Say exactly how the output differs from what you needed."
+        },
+        {
+          "title": "Name the assumption",
+          "text": "What would someone have to believe to write this answer?"
+        },
+        {
+          "title": "Find the source",
+          "text": "Point to the word, gap or example that supports that belief."
+        },
+        {
+          "title": "Fix the source",
+          "text": "Change that part of the prompt, and only that part."
+        }
+      ],
+      "narration": "As a routine, it goes like this. Describe the miss as precisely as you can. Name the assumption a sensible person would need to hold in order to write this answer. Find the source: the exact word, gap or example in your prompt that supports that belief. Then fix the source and leave the rest alone. If an honest search finds no source, that is useful too. You may have hit a limit of the model, which calls for a different approach."
+    },
+    {
+      "type": "prompt",
+      "heading": "A shortcut: ask for the reading first",
+      "label": "Prompt",
+      "text": "Before you start, tell me in three short bullets:\n1. What you think I am asking for\n2. Who it is for and what it will be used for\n3. Any assumptions you are making to fill gaps\n\nThen wait for my go-ahead.",
+      "notes": [
+        "Shows the model's reading before it writes",
+        "Correct a wrong assumption in one line, then say go"
+      ],
+      "narration": "For bigger tasks, you can see the reading before the output exists. The prompt on screen asks the model to state what it thinks you want and which assumptions it is making, then wait. A wrong assumption is far cheaper to correct in one line than in a finished draft. One caution. This shows how the model reads your words. It does not guarantee the final output will match, so still read the result."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A bad output shows how your prompt was read",
+        "Ask what the model thought you wanted",
+        "Find what in the prompt told it that",
+        "Fix that source and leave the rest alone"
+      ],
+      "narration": "To sum up. A disappointing output is evidence of how your prompt was read. Ask what the model thought you wanted, then find what told it that. Fix the source, and only the source. In the exercise you will take a real miss, fill in the three-column table for it and write the revision that follows. The next lesson gives you names for the most common kinds of miss."
+    }
+  ],
+  "takeaways": [
+    "A bad output is a reasonable answer to some reading of your prompt. Find that reading.",
+    "Two questions: what did the model think I wanted, and what in my prompt told it that?",
+    "Causes hide in ambiguous words, unfilled gaps, copied examples, conflicts and earlier turns.",
+    "Revise only the part the diagnosis points to."
+  ],
+  "template": {
+    "title": "Show me your reading first",
+    "body": "[YOUR TASK OR DRAFT PROMPT]\n\nBefore you start, reply with three short bullets:\n1. What you think I am asking for\n2. Who it is for and what it will be used for\n3. The assumptions you are making to fill gaps in my request\n\nThen stop and wait for my go-ahead. Do not begin the task yet."
+  },
+  "exercise": {
+    "task": "Take a recent output that disappointed you, or run the starter on a piece of your own writing. Make a three-column table: what the output shows, what the model must have assumed, and what in your prompt (a word, a gap or an example) led to that assumption. Fill in at least two rows. Then rewrite the prompt so each row is fixed, and run it again.",
+    "starter": "Review my cover letter.\n\n[paste a cover letter or any short piece of your own writing]",
+    "checklist": [
+      "Each row names a visible feature of the output, not a general feeling",
+      "Each assumption is traced to a specific word, gap or example in your prompt",
+      "Your revision changes only what the table points to",
+      "The new output no longer shows the features you listed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask: 'Summarize this report for my manager.' The result is a neutral, section-by-section recap. You wanted the three decisions she has to make. What is the most useful diagnosis?",
+      "options": [
+        "The model is weak at summarizing long business reports like this one",
+        "The report was too long for the model to read properly",
+        "'Summarize' was read as 'recap', and nothing mentioned decisions",
+        "The model ignored the instruction about your manager"
+      ],
+      "answer": 2,
+      "why": "The output is a fair reading of the word summarize. The prompt never said the manager needs decisions, so the model filled that gap with the most common kind of summary."
+    },
+    {
+      "q": "Every product blurb the model writes opens with a question, just like the single sample blurb you pasted in. Where is the most likely source?",
+      "options": [
+        "The sample, which the model is imitating closely",
+        "The model's training data, which you cannot change",
+        "A hidden setting in the tool that favors questions",
+        "The length of the conversation so far"
+      ],
+      "answer": 0,
+      "why": "Examples are a strong signal and are copied closely. When every output shares a feature with your sample, the sample is the first place to look."
+    },
+    {
+      "q": "A diagnostic read finds three gaps in your prompt. What should the revision look like?",
+      "options": [
+        "A full rewrite in a prompt framework, to be on the safe side",
+        "The same prompt with 'read this carefully' added at the top",
+        "The same prompt plus an expert role and stronger wording",
+        "The same prompt with those three gaps filled, nothing more"
+      ],
+      "answer": 3,
+      "why": "The diagnosis identified what was missing. Fixing only those points keeps the change targeted and shows you whether the diagnosis was right."
+    }
+  ]
+}

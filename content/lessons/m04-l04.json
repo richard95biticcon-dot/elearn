@@ -1,0 +1,172 @@
+{
+  "id": "m04-l04",
+  "title": "Markdown-Structured Prompts",
+  "summary": "Use headings and bullets to organize a longer prompt, and manage the side effect: answers tend to mirror the prompt's style.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Markdown-Structured Prompts",
+      "sub": "Headings and bullets give a long prompt a skeleton.",
+      "narration": "A prompt of two sentences needs no formatting. A prompt of two hundred words written as one block is another matter. Somewhere in that wall of text are the audience, the rules, the length and the thing you actually want, and both you and the model have to dig for them. Markdown, the simple notation of pound sign headings and dash bullets, is the lightest way to give a long prompt a visible structure."
+    },
+    {
+      "type": "compare",
+      "heading": "Same content, block versus structure",
+      "left": {
+        "label": "One block",
+        "text": "I need show notes for episode 48 of Switch Lanes, our podcast for career changers, the guest is Priya Nair who went from nursing to UX design, keep it around 150 words, don't use hype words, include three timestamps and a pull quote, listeners are mostly 30 to 45, put the guest's links at the end, oh and British spelling."
+      },
+      "right": {
+        "label": "Markdown",
+        "text": "## Task\nWrite show notes for episode 48 of Switch Lanes.\n\n## Show and audience\n- Podcast for career changers aged 30 to 45\n- Guest: Priya Nair, nurse turned UX designer\n\n## Include\n- Summary, about 150 words\n- Three timestamps, one pull quote\n- Guest links last\n\n## Style\n- British spelling, no hype words"
+      },
+      "verdict": "Nothing was added. The content was sorted into labeled sections.",
+      "narration": "Compare these. The left side has everything in one breathless sentence. The right side has exactly the same information, sorted under four headings. Nothing was added. But now each kind of content has a home: the task, the audience, what to include, the style. When the output is missing a timestamp, you know which section to check. When the audience changes, you know which line to edit."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why structure helps the model too",
+      "items": [
+        "Headings mark where one kind of content ends and the next begins",
+        "Bullets keep separate rules from blurring into each other",
+        "Models have seen a great deal of Markdown and read it fluently",
+        "You can find and edit one part without rereading everything"
+      ],
+      "narration": "This helps the model as well as you. Headings act as boundaries. They signal that the audience description has ended and the rules have begun, so a detail from one is less likely to leak into the other. Bullets keep each rule distinct, instead of letting five requirements blur into one long sentence. And models have seen a great deal of Markdown in training, so they read it fluently with no special setup."
+    },
+    {
+      "type": "steps",
+      "heading": "Structuring a long prompt",
+      "steps": [
+        {
+          "title": "Sort before you format",
+          "text": "Group every sentence by its job: task, background, rules, material."
+        },
+        {
+          "title": "One heading per job",
+          "text": "Short plain names such as Task, Audience, Rules, Output format."
+        },
+        {
+          "title": "Bullets for parallel items",
+          "text": "Rules and required elements, one idea per bullet."
+        },
+        {
+          "title": "Sentences where reasons matter",
+          "text": "Reasons and trade-offs read better as prose than as fragments."
+        }
+      ],
+      "narration": "Here is the method. Sort first, then format: group your sentences by the job they do. Give each group a short, plain heading. Use bullets for things that are parallel, such as rules or required elements, one idea each. And keep full sentences where reasoning matters. A bullet that simply says British spelling works well. A rule about not naming the guest's former employer needs a sentence with its reason, so the model can apply it sensibly."
+    },
+    {
+      "type": "bigidea",
+      "text": "The answer tends to mirror the prompt.",
+      "sub": "Bullets in, bullets out. Prose in, prose out.",
+      "narration": "Now the side effect. Models tend to pick up the style of the prompt and hand it back. Write your prompt as headings and bullets, and the answer is more likely to arrive as headings and bullets. Sometimes that is exactly what you want. For show notes that should read as two warm paragraphs, it is a problem you created yourself. This is a tendency, not a law, and it varies by model."
+    },
+    {
+      "type": "prompt",
+      "heading": "Steering the mirror effect",
+      "label": "Prompt, last section",
+      "text": "## Output format\nWrite the summary as two short paragraphs of flowing prose, the way a host would describe the episode to a friend. No headings and no bullet points in the summary.\n\nAfter the summary, put the three timestamps on separate lines, then the pull quote in quotation marks, then the guest's links.",
+      "notes": [
+        "Says what shape the output should take",
+        "Describes prose in prose",
+        "Allows a list only where one belongs"
+      ],
+      "narration": "The fix is to say what shape you want, in the last section. The example on screen asks for flowing paragraphs and describes them in a flowing sentence, then allows a list only where a list belongs. Describing the format you want works better than only banning the one you do not. If you want prose from top to bottom, consider writing the whole prompt as plain paragraphs."
+    },
+    {
+      "type": "table",
+      "heading": "When Markdown earns its place",
+      "columns": [
+        "Situation",
+        "Use Markdown?"
+      ],
+      "rows": [
+        [
+          "Two or three sentences",
+          "No. Plain text is clearer"
+        ],
+        [
+          "A long prompt with several kinds of content",
+          "Yes. One heading per kind"
+        ],
+        [
+          "Pasted material that has its own headings",
+          "Careful. Tags separate it more safely"
+        ],
+        [
+          "You want the answer as prose",
+          "Yes, but state the output shape"
+        ]
+      ],
+      "narration": "When should you bother? Not for two or three sentences, where a heading is only noise. Yes for longer prompts with several kinds of content. Take care when you paste in material that has headings of its own, such as an article or a report, because the model may struggle to tell your sections from the document's. The next lesson covers tags, which handle that case more cleanly."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Sort content by job, then add headings and bullets",
+        "Keep reasons and nuance in full sentences",
+        "Expect the answer to mirror the prompt's style",
+        "State the output shape you want"
+      ],
+      "narration": "To recap. Markdown gives a long prompt a skeleton: sort by job, add a heading per job, bullet the parallel items and keep reasoning in sentences. Expect the answer to mirror the style of the prompt, and steer that by stating the output shape you want. In the exercise you will restructure a messy prompt and watch the mirror effect for yourself."
+    }
+  ],
+  "takeaways": [
+    "Headings and bullets give a long prompt visible sections that you and the model can navigate.",
+    "Sort content by job first. Formatting a muddle only produces a tidy muddle.",
+    "Models tend to mirror prompt style: a bulleted prompt invites a bulleted answer.",
+    "Say what shape the output should take, especially when you want prose."
+  ],
+  "template": {
+    "title": "Markdown prompt skeleton",
+    "body": "## Task\n[WHAT TO PRODUCE, IN ONE OR TWO SENTENCES]\n\n## Background\n[WHO IT IS FOR AND WHY IT MATTERS]\n\n## Requirements\n- [REQUIREMENT 1]\n- [REQUIREMENT 2]\n- [REQUIREMENT 3]\n\n## Style\n[TONE, SPELLING, WORDS TO USE OR AVOID]\n\n## Output format\n[THE SHAPE OF THE ANSWER, PROSE OR LIST, LENGTH, ORDER OF PARTS]"
+  },
+  "exercise": {
+    "task": "Take the starter below, or a long prompt of your own that is one block of text. Sort its content by job, then rewrite it with Markdown headings and bullets. Run it and note the shape of the answer. Then add an output format section asking for plain paragraphs with no bullets, run it again, and compare the two answers.",
+    "starter": "I run a neighborhood book club and need an email for next month, we're reading Piranesi, meeting is Thursday the 14th at 7pm at Marta's place, people should bring a snack, keep it short and friendly, mention that new members are welcome, we have 12 members mostly in their 50s and 60s, don't give away the ending, and remind them to vote on the next book by replying.",
+    "checklist": [
+      "Every sentence of the original landed under a heading",
+      "Rules and requirements are separate bullets, one idea each",
+      "You noted whether the first answer picked up your prompt's formatting",
+      "Your output format section says what you want, not only what to avoid"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your bulleted, heading-heavy prompt asks for a heartfelt thank-you letter. The letter comes back as bullet points. What is the most likely cause and fix?",
+      "options": [
+        "The headings confused the model, so rename every heading",
+        "The prompt was too long, so delete half of the sections",
+        "Bullets always override instructions, so never use them",
+        "The answer mirrored the prompt, so ask for flowing paragraphs"
+      ],
+      "answer": 3,
+      "why": "Models tend to echo the style of the prompt. An explicit description of the output shape redirects that tendency."
+    },
+    {
+      "q": "Which prompt gains the most from Markdown structure?",
+      "options": [
+        "A request for a synonym for the word reliable",
+        "A 250-word brief with an audience, six rules and a style guide",
+        "A request to translate good morning into Italian",
+        "A one-line request to shorten a pasted sentence"
+      ],
+      "answer": 1,
+      "why": "Structure pays off when a prompt holds several kinds of content. On a one-line request, headings add noise without adding clarity."
+    },
+    {
+      "q": "You are turning a rule into a bullet: the guest's former employer must not be named, because of a legal agreement. What is the best way to write it?",
+      "options": [
+        "As a two-word bullet that says no employer",
+        "In capital letters with three exclamation marks",
+        "As a full sentence that keeps the reason",
+        "As a heading of its own with nothing under it"
+      ],
+      "answer": 2,
+      "why": "The reason lets the model apply the rule sensibly to cases you did not list. Compressing it to a fragment throws that away."
+    }
+  ]
+}

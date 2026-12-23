@@ -1,0 +1,176 @@
+{
+  "id": "m15-l05",
+  "title": "Defaults and Tie-Breakers",
+  "summary": "Give the model a default action, a default format and a default assumption, plus a tie-breaker, so it knows what to do when your rules run out.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Defaults and Tie-Breakers",
+      "sub": "What the model should do when none of your rules apply.",
+      "narration": "Marta is a freelance photographer. Every month she pastes her receipts into an AI and asks it to sort them into expense categories. Most land fine. Then comes a receipt from a hardware store, for gaffer tape and a phone charger. No rule covers it. The model files it under Equipment with total confidence, and Marta finds out months later. Her rules were fine. They just ran out."
+    },
+    {
+      "type": "bigidea",
+      "text": "When your instructions run out, the model does not stop. It falls back on its own defaults.",
+      "sub": "Write the fallback yourself, and make it the safe one.",
+      "narration": "Every prompt has an edge where the instructions stop. Past that edge the model keeps going. It picks the most plausible option, in the most typical format, under the most common assumption, often without telling you it has left your rules behind. Those fallbacks come from its training, and they are reasonable in general. They are simply not yours. A default is you deciding in advance what happens past the edge."
+    },
+    {
+      "type": "table",
+      "heading": "Three defaults worth writing",
+      "columns": [
+        "Default",
+        "Answers the question",
+        "Marta's version"
+      ],
+      "rows": [
+        [
+          "Action",
+          "What do I do when unsure?",
+          "File under Needs review, with a note"
+        ],
+        [
+          "Format",
+          "What shape if none is asked for?",
+          "One row per receipt, five columns"
+        ],
+        [
+          "Assumption",
+          "What do I take as given?",
+          "Euros, VAT included, this tax year"
+        ]
+      ],
+      "narration": "Three defaults cover most gaps. A default action says what to do when the model is unsure. Marta's is to file the receipt under Needs review with a note, which costs her ten seconds and never corrupts her books. A default format fixes the shape of the output. A default assumption states what to take as given: here the currency, the tax treatment and the year."
+    },
+    {
+      "type": "prompt",
+      "heading": "Defaults in a working prompt",
+      "label": "Prompt",
+      "text": "<receipts>\n[receipts pasted here]\n</receipts>\n\nSort each receipt above into one category: Equipment, Travel, Software, Studio costs, Client entertainment.\n\nDefaults:\n- Unsure, or no category fits: use Needs review and say why in the note.\n- Two categories fit: decide by what the item is, not where it was bought.\n- Assume euros, VAT included, current tax year, unless the receipt shows otherwise.\n- Output one row per receipt: date, vendor, amount, category, note.\n\nWhen you rely on an assumption, write it in the note.",
+      "notes": [
+        "A safe action for the unsure case",
+        "A tie-breaker for two-way fits",
+        "Assumptions get written down"
+      ],
+      "narration": "Here is the prompt with its defaults in place. They sit together in one short block, so they are easy to find and easy to change. The first line handles the unsure case. The second is a tie-breaker, which we will come to. The third states the assumptions and when a receipt may override them. The last line asks the model to note any assumption it relied on, so the fallback is visible instead of buried."
+    },
+    {
+      "type": "bullets",
+      "heading": "Choosing a good default action",
+      "items": [
+        "Pick the option that is cheapest to undo",
+        "Flag, ask or leave blank beats a confident guess",
+        "In a live chat, the default can be one clarifying question",
+        "In a batch job, the default should never stop the run"
+      ],
+      "narration": "How do you choose the default action? Pick the option that is cheapest to undo. A flagged receipt costs a glance. A wrongly filed one costs an afternoon later. In a live conversation, a good default is often a single clarifying question. In a batch job with two hundred receipts and nobody watching, a question stalls everything, so the better default is to mark the item and move on. Match the default to who is there to catch it."
+    },
+    {
+      "type": "compare",
+      "heading": "Tie-breakers: when two rules fit equally",
+      "left": {
+        "label": "No tie-breaker",
+        "text": "Categories: Equipment, Travel, Software, Studio costs.\n\nReceipt: airport shop, 64 euros, camera battery bought on the way to a shoot in Porto."
+      },
+      "right": {
+        "label": "Tie-breaker stated",
+        "text": "Categories: Equipment, Travel, Software, Studio costs.\n\nIf two categories fit, decide by what the item is, not where it was bought.\n\nReceipt: airport shop, 64 euros, camera battery bought on the way to a shoot in Porto."
+      },
+      "verdict": "Without the rule: a coin flip between Travel and Equipment. With it: a consistent Equipment.",
+      "narration": "A tie-breaker handles a different gap. No rule is missing here. Two rules both apply: a camera battery bought at an airport is equipment and also a travel purchase. Without guidance the model picks one, and next month it may pick the other, which is worse than either choice made consistently. One sentence fixes it. Any sensible rule works, as long as it gives the same answer every time."
+    },
+    {
+      "type": "steps",
+      "heading": "Add defaults to any prompt",
+      "steps": [
+        {
+          "title": "Find the edge",
+          "text": "Ask which inputs your rules do not cover, or check where past runs went wrong."
+        },
+        {
+          "title": "Write the default action",
+          "text": "Name the safe move for unsure cases: flag, ask or leave blank."
+        },
+        {
+          "title": "Fix format and assumptions",
+          "text": "State the shape of the output and what to take as given."
+        },
+        {
+          "title": "Add a tie-breaker",
+          "text": "One rule for when two options fit equally well."
+        },
+        {
+          "title": "Make it visible",
+          "text": "Ask the model to say when it used a default or an assumption."
+        }
+      ],
+      "narration": "To add defaults to your own prompt, start by finding the edge. Look at past outputs that surprised you, or ask what kind of input your rules do not cover. Write the safe action for those cases, state the format and the assumptions, and add one tie-breaker. You do not need a default for everything. Write them for the gaps you have seen or can clearly predict."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Past the edge of your rules, the model uses its own defaults",
+        "Write a default action, a default format and a default assumption",
+        "Make the default action the one that is cheapest to undo",
+        "Add a tie-breaker and ask for fallbacks to be noted"
+      ],
+      "narration": "In short. When your rules run out, the model falls back on its own habits unless you supply better ones. Write a default action, a default format and a default assumption. Choose the action that is cheapest to undo, add a tie-breaker for two-way fits, and have fallbacks noted. In the exercise, you will find the edge of one of your own prompts."
+    }
+  ],
+  "takeaways": [
+    "When no instruction applies, the model falls back on its own defaults, often without saying so.",
+    "Write three defaults: the action when unsure, the output format, and the assumptions to make.",
+    "A good default action is the one that is cheapest to undo: flag, ask or leave blank.",
+    "A tie-breaker steers the model to the same answer whenever two options fit equally."
+  ],
+  "template": {
+    "title": "Defaults block",
+    "body": "[TASK AND RULES]\n\nDefaults, for anything the rules above do not cover:\n- When unsure: [SAFE ACTION, SUCH AS FLAG IT, ASK ONE QUESTION OR LEAVE IT BLANK]\n- When two options fit equally: [TIE-BREAKER RULE]\n- Assume [DEFAULT ASSUMPTIONS, SUCH AS CURRENCY, DATE FORMAT OR AUDIENCE] unless the input shows otherwise.\n- Format, unless I ask for another: [DEFAULT OUTPUT FORMAT]\n\nWhen you use a default or an assumption, say so in [WHERE TO NOTE IT]."
+  },
+  "exercise": {
+    "task": "Take a prompt you use on varying inputs, such as sorting, tagging, replying or summarizing, or use the starter. Write a defaults block for it: a default action for unsure cases, a tie-breaker, the assumptions to make and a default format. Then test it with three inputs: a normal one, one that fits no rule, and one that fits two rules. Check that the model used your fallbacks and said so.",
+    "starter": "Label each customer message as Billing, Technical, Shipping or Feedback.",
+    "checklist": [
+      "Your default action is safe to undo and does not require a confident guess",
+      "A tie-breaker gives one clear answer for an input that fits two labels",
+      "At least one assumption is stated, with permission for the input to override it",
+      "The output for your odd inputs shows the fallback was used and noted"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An AI processes 300 survey comments overnight with nobody watching. What is the best default for a comment it cannot classify?",
+      "options": [
+        "Stop and ask the user which category to use",
+        "Choose the most common category so nothing is left out",
+        "Label it Unclear, add a short reason and continue",
+        "Skip the comment and leave it out of the results"
+      ],
+      "answer": 2,
+      "why": "In an unattended batch, a question stalls the run and a guess corrupts the data. A flag with a reason is cheap to review later and keeps every item accounted for."
+    },
+    {
+      "q": "A prompt tags support tickets. A ticket about a refund for a late delivery fits both Billing and Shipping, and its tag varies between runs. What is missing?",
+      "options": [
+        "A default output format for the ticket tags",
+        "A stronger instruction to be accurate",
+        "A longer list of possible categories",
+        "A tie-breaker for tickets that fit two tags"
+      ],
+      "answer": 3,
+      "why": "No rule is missing: two rules apply at once. A tie-breaker, for example tag by what the customer is asking for, gives the same answer every time."
+    },
+    {
+      "q": "Why ask the model to note when it relied on a default assumption?",
+      "options": [
+        "So you can see where it left your rules and check those cases",
+        "So the model will make fewer assumptions the next time you run it",
+        "Because assumptions that are noted are always correct",
+        "Because it makes the output look more professional"
+      ],
+      "answer": 0,
+      "why": "A fallback is a decision made without specific guidance. Having it noted shows you exactly which items deserve a second look."
+    }
+  ]
+}

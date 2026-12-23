@@ -1,0 +1,174 @@
+{
+  "id": "m20-l03",
+  "title": "Stage 2: The Minimal First Draft",
+  "summary": "Write the simplest prompt that could work, run it on real input, and turn the output into a baseline and a ranked bug list.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Stage 2: The Minimal First Draft",
+      "sub": "The simplest prompt that could work, run on real input.",
+      "narration": "Dana has her spec: four success criteria and three failures she cannot afford. The natural next move is to write a prompt that covers all of it. A paragraph for each criterion, a rule for each failure. Stage two asks for the opposite. Write the simplest prompt that could possibly work, and run it. You are not trying to succeed yet. You are trying to find out what the model does when left alone."
+    },
+    {
+      "type": "prompt",
+      "heading": "Prompt version 1",
+      "label": "Prompt v1",
+      "text": "<feedback>\n[this week's 142 feedback items, pasted]\n</feedback>\n\nAbove is this week's customer feedback for Joblark, a job scheduling app for small trades businesses.\n\nSummarize the main themes in a short report for our product team.",
+      "notes": [
+        "One sentence of context",
+        "One sentence of task",
+        "No rules, no format, no examples"
+      ],
+      "narration": "Here is version one. The week's feedback goes in first, fenced off so the model can tell material from request. Then one sentence of context and one sentence of task. No format, no rules, no examples. It takes two minutes to write. Use real input, by the way: an actual past week at its actual size. A tidy sample of ten items would hide exactly the problems you need to see."
+    },
+    {
+      "type": "prompt",
+      "heading": "The baseline output",
+      "label": "Model output",
+      "text": "Weekly Feedback Summary\n\nOverall, customers are largely satisfied with Joblark but have raised several areas for improvement.\n\n1. Performance and reliability\nMany users reported that the app can be slow or buggy at times.\n\n2. Calendar and scheduling\nSeveral customers would like improvements to the calendar experience.\n\n3. Pricing\nSome users feel the pricing could be more flexible.\n\nRecommendation: prioritize performance, improve onboarding and consider a loyalty program.",
+      "notes": [
+        "Many, several, some: no counts",
+        "No quotes, so nothing can be checked",
+        "A loyalty program? No customer asked"
+      ],
+      "narration": "And here is what comes back. It is fluent and tidy, and it would pass a quick glance. Now read it against the spec. Many, several, some: there is not one count. There is not one quote, so nothing can be traced to a real customer. The themes are so broad they would fit any app. And the recommendation at the bottom includes a loyalty program that no customer mentioned. The model filled the gaps with plausible material."
+    },
+    {
+      "type": "table",
+      "heading": "Baseline versus spec: the bug list",
+      "columns": [
+        "Criterion",
+        "Baseline did",
+        "Cost"
+      ],
+      "rows": [
+        [
+          "Quotes word for word",
+          "No quotes at all",
+          "High"
+        ],
+        [
+          "Counts within 1",
+          "Many, several, some",
+          "High"
+        ],
+        [
+          "Bugs and requests apart",
+          "Mixed inside one theme",
+          "Medium"
+        ],
+        [
+          "Same headings weekly",
+          "New headings on each run",
+          "Medium"
+        ],
+        [
+          "Under 400 words",
+          "Passed: well under",
+          "None"
+        ]
+      ],
+      "narration": "Turn that reading into a bug list. Go through the spec one criterion at a time and write down what the baseline did. Then rank the bugs by the cost you set in stage one. Dana ran the prompt three times, and the headings changed on every run. That is worth knowing. When output differs between runs of the same prompt, the prompt left that decision open. The differences point straight at what you have not yet specified."
+    },
+    {
+      "type": "bigidea",
+      "text": "The baseline shows which instructions you need, and which ones you can skip.",
+      "sub": "It already writes clearly and stays short. No rule needed.",
+      "narration": "The baseline also tells you what is already fine. The writing is clear. The length is under the limit. The model found the calendar problem without being told where to look. So Dana needs no instructions about clear writing or brevity. Every rule you leave out is one less thing for the model to over-apply and one less line for you to maintain. And sometimes the baseline simply meets the spec. Then you are done, and you saved an afternoon."
+    },
+    {
+      "type": "steps",
+      "heading": "How to run a baseline",
+      "steps": [
+        {
+          "title": "Use real input",
+          "text": "A real past case at full size, mess included."
+        },
+        {
+          "title": "Run it three times",
+          "text": "What changes between runs is what the prompt left open."
+        },
+        {
+          "title": "Read it against the spec",
+          "text": "One criterion at a time. Note passes as well as failures."
+        },
+        {
+          "title": "Rank the bugs by cost",
+          "text": "The spec's failure costs decide what gets fixed first."
+        },
+        {
+          "title": "Save it as version 1",
+          "text": "Keep the prompt, the input and the output together."
+        }
+      ],
+      "narration": "Here is the routine. Use a real input. Run the prompt three times, because one run can be lucky. Read the output against each criterion and write down passes as well as failures. Rank the bugs by cost. Then save the prompt, the input and the output together as version one. That saved baseline is what every later version has to beat. Without it, you will not know whether a longer prompt is a better one."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Write the simplest prompt that could work, then run it",
+        "Use real input and run it more than once",
+        "Read the output against the spec to get a ranked bug list",
+        "Keep what already works: it needs no instructions"
+      ],
+      "narration": "That is stage two. Write the simplest prompt that could work. Run it on real input, more than once. Read the result against your spec, turn it into a ranked bug list, and note what the model got right unprompted. Dana now has a ranked bug list with two costly items at the top. In the next lesson she starts fixing it with context and examples. Your turn first: write your own two-sentence draft in the exercise and collect your baseline."
+    }
+  ],
+  "takeaways": [
+    "Stage 2 is the simplest prompt that could work, run on real input.",
+    "The output is your baseline: every later version has to beat it.",
+    "Read the baseline against the spec, criterion by criterion, to get a ranked bug list.",
+    "What the model already does well needs no instruction."
+  ],
+  "template": {
+    "title": "Minimal draft and bug list",
+    "body": "STEP 1. Run this on a real input, three times:\n\n<input>\n[REAL INPUT AT FULL SIZE]\n</input>\n\n[ONE SENTENCE OF CONTEXT] [THE TASK IN ONE SENTENCE]\n\nSTEP 2. Read the outputs yourself first. Then, for a second opinion, run this in a new chat:\n\nBelow are my job spec and three outputs from my first-draft prompt. Compare the outputs with each success criterion. For each one, say pass or fail and quote the evidence. Then list what differs between the three outputs. Do not suggest fixes.\n\n<spec>\n[YOUR JOB SPEC]\n</spec>\n<outputs>\n[THE THREE OUTPUTS]\n</outputs>"
+  },
+  "exercise": {
+    "task": "Using the spec you wrote in the last lesson, write a minimal first draft: one sentence of context, one sentence of task, and a real input. Run it three times in any AI chat tool. Read each output against your success criteria and write a bug list, ranked by cost. Also list two things the model got right without being told.",
+    "starter": "<notes>\n[PASTE REAL MEETING NOTES]\n</notes>\n\nAbove are my notes from a project meeting. Write a follow-up email for the attendees.",
+    "checklist": [
+      "Your draft has no more than two sentences of instruction",
+      "You ran it on a real input at its real size",
+      "You ran it at least three times and noted what changed between runs",
+      "Each bug on your list points to a criterion from your spec",
+      "You saved the prompt, input and outputs together as version 1"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You run your minimal draft three times. The outputs use three different layouts. What does this tell you?",
+      "options": [
+        "The prompt leaves layout undecided, so it is something to specify later",
+        "The model is unreliable and you should switch to another one",
+        "You should rerun it until two of the outputs happen to match",
+        "Minimal drafts are a waste of time for structured tasks"
+      ],
+      "answer": 0,
+      "why": "Variation between runs of the same prompt marks decisions the prompt left open. That is a finding for the bug list, not a fault in the model."
+    },
+    {
+      "q": "Your baseline output is already clear and well within the length limit. What should the next version of the prompt say about clarity and length?",
+      "options": [
+        "Add both as rules so the behavior is locked in",
+        "Add them in capital letters to be on the safe side",
+        "Nothing, unless a later run shows a problem",
+        "Ask the model to explain why it wrote so clearly"
+      ],
+      "answer": 2,
+      "why": "Instructions for things the model already does add length and can be over-applied. Add rules in response to observed failures."
+    },
+    {
+      "q": "Why run the minimal draft on a real, full-size input instead of a small tidy sample?",
+      "options": [
+        "Longer inputs make the model work harder and write better",
+        "A tidy sample hides the failures that real volume and mess produce",
+        "Small samples are refused by most AI chat tools",
+        "The model needs a hundred items before it can find themes"
+      ],
+      "answer": 1,
+      "why": "A baseline is only useful if it shows how the prompt behaves on what it will really face. Problems such as lost counts or mixed themes appear with real size and mess."
+    }
+  ]
+}

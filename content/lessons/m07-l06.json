@@ -1,0 +1,195 @@
+{
+  "id": "m07-l06",
+  "title": "Reading Level and Audience Tuning",
+  "summary": "Pitch the same content at a child, an executive or a specialist by setting three dials: jargon, assumed knowledge and depth.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Reading Level and Audience Tuning",
+      "sub": "Same facts, three readers, three different answers.",
+      "narration": "Ask an AI how a heat pump works and you get an answer pitched at nobody in particular. Too technical for a curious ten year old. Too slow for a director who has to approve a budget. Too shallow for the engineer who installs them. The facts are the same for all three. What changes is which facts you include, which words you use and how far down you go."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three dials for any audience",
+      "layout": "hub",
+      "nodes": [
+        {
+          "label": "The reader",
+          "sub": "Who they are and what they need this for"
+        },
+        {
+          "label": "Jargon",
+          "sub": "Avoid it, define it, or use it freely"
+        },
+        {
+          "label": "Assumed knowledge",
+          "sub": "What you can skip because they know it"
+        },
+        {
+          "label": "Depth",
+          "sub": "How far into the mechanism to go"
+        }
+      ],
+      "caption": "Reading level is three settings, not one.",
+      "narration": "Reading level sounds like one setting. It is really three. Jargon: do you avoid technical terms, define them as you go, or use them freely? Assumed knowledge: what can you skip because this reader already knows it? And depth: how far into the how and why you go. A specialist wants all three turned up. A newcomer wants the reverse. An executive is the interesting case: plenty of background, yet little depth, because they need the decision and not the mechanism."
+    },
+    {
+      "type": "table",
+      "heading": "One topic, three readers",
+      "columns": [
+        "Reader",
+        "Jargon",
+        "Assume",
+        "Depth"
+      ],
+      "rows": [
+        [
+          "Ten-year-old",
+          "None. Everyday comparisons",
+          "Knows what a fridge does",
+          "One idea: it moves heat"
+        ],
+        [
+          "Facilities director",
+          "Business terms only",
+          "Knows the buildings and budget",
+          "Cost, risk, the decision"
+        ],
+        [
+          "Heating engineer",
+          "Full technical terms",
+          "Knows the refrigeration cycle",
+          "Sizing, defrost, edge cases"
+        ]
+      ],
+      "narration": "Here are the settings for three readers. For a ten year old: no jargon, almost nothing assumed, and one idea, that a heat pump moves heat instead of making it. For a facilities director: business language, the buildings and budget taken as known, and depth only where it touches cost, risk and the decision. For a heating engineer: full vocabulary, the basic cycle assumed, and depth in the awkward details."
+    },
+    {
+      "type": "compare",
+      "heading": "A level word versus a described reader",
+      "left": {
+        "label": "Level word",
+        "text": "Explain how a heat pump works in simple terms."
+      },
+      "right": {
+        "label": "Described reader",
+        "text": "Explain how a heat pump works to a ten-year-old who knows what a fridge does. No technical terms. Use one everyday comparison and stick with it. Stop once she understands that it moves heat from outside to inside instead of making heat. Four or five sentences."
+      },
+      "verdict": "Simple for whom? Describe the reader and say where to stop.",
+      "narration": "A level word such as simple or advanced is relative: simple for a physics graduate is not simple for a child. The prompt on the right describes the reader, says what she already knows, sets the jargon rule and says where to stop. That stopping point matters, because models tend to keep going and tack the technical version on the end. An age works as shorthand, as long as you add what the reader already knows."
+    },
+    {
+      "type": "prompt",
+      "heading": "The executive version",
+      "label": "Prompt",
+      "text": "Rewrite the technical note below for our facilities director. She knows our buildings and budget, is not an engineer, and has two minutes.\n\nLead with the recommendation in one sentence. Then four short labeled lines: cost, savings, risks, and the decision you need from her. Use the figures from the note and add no new ones. Skip how the technology works. Spell out any abbreviation the first time.\n\n<note>\n[ENGINEER'S NOTE]\n</note>",
+      "notes": [
+        "Says what she knows and what she does not",
+        "Depth follows the decision, not the science",
+        "Figures come from the source only"
+      ],
+      "narration": "For the director, the same source becomes a different document. The prompt says what she knows and what she does not. It says how little time she has, puts the recommendation first and limits depth to what the decision turns on. One line deserves attention: the instruction about figures. When a model simplifies, it can round, generalize or supply a number that merely sounds right, so say where the facts must come from."
+    },
+    {
+      "type": "chat",
+      "heading": "Tuning after the first draft",
+      "turns": [
+        {
+          "role": "user",
+          "text": "She will not know what COP means, and paragraph two is more detail than she needs."
+        },
+        {
+          "role": "ai",
+          "text": "Done. COP now reads \"heat delivered per unit of electricity used\", and paragraph two is one line on running cost."
+        },
+        {
+          "role": "user",
+          "text": "Now a version for the installing engineer. Assume the refrigeration cycle, keep the abbreviations, add the sizing and defrost details from the note."
+        },
+        {
+          "role": "ai",
+          "text": "Engineer version: basics removed, abbreviations kept, and two sections added on sizing and on defrost behavior at low outdoor temperatures."
+        }
+      ],
+      "narration": "After the first draft, the three dials tell you what to say. The first follow-up moves jargon and depth: one term she will not know, one paragraph deeper than she needs. The second switches reader entirely, raising assumed knowledge and adding depth. Because the dials have names, your feedback can be precise. Saying it is too technical is vague. Saying she does not know this term gives the model something to act on."
+    },
+    {
+      "type": "bullets",
+      "heading": "Simpler must not mean wrong",
+      "items": [
+        "Simplifying drops detail: check nothing became false",
+        "Ask what the simple version leaves out or glosses over",
+        "Ask the model to reread as that reader and flag hard terms",
+        "Best test: show it to someone from the audience"
+      ],
+      "narration": "One caution. Simplifying means leaving things out, and sometimes what remains is no longer quite true. For anything that matters, ask the model to list what the simple version leaves out or glosses over, and decide whether that is acceptable. You can also ask it to reread the draft as the intended reader and flag unfamiliar terms. That is a quick check, not proof. The real test is a person from the audience."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Reading level is three dials: jargon, assumed knowledge, depth",
+        "Describe the reader and what they already know",
+        "Say where the explanation should stop",
+        "Check that the simple version is still true"
+      ],
+      "narration": "To close. Reading level is three dials: jargon, assumed knowledge and depth. Set them by describing the reader, what they already know and what they need the answer for. Say where to stop, and check that a simpler version has not become a wrong one. In the exercise you will produce one explanation for three readers and watch the dials move."
+    }
+  ],
+  "takeaways": [
+    "Reading level is three separate settings: jargon, assumed knowledge and depth.",
+    "Describe the reader and what they already know. Words such as simple are relative.",
+    "Give a stopping point, or the model tends to keep adding depth.",
+    "Simplifying removes detail. Ask what was left out and check the result is still true."
+  ],
+  "template": {
+    "title": "Audience-tuned explanation",
+    "body": "Explain [TOPIC] for this reader: [WHO THEY ARE].\n\nThey already know: [WHAT YOU CAN ASSUME]\nThey do not know: [WHAT TO EXPLAIN OR AVOID]\nThey need this in order to: [DECISION, TASK OR CURIOSITY]\n\nJargon: [AVOID IT, DEFINE EACH TERM ONCE, OR USE IT FREELY]\nDepth: go as far as [STOPPING POINT] and stop there.\nLength: [LENGTH]\n\nUse only facts from the material below. After the explanation, list anything important you simplified or left out.\n\n[SOURCE MATERIAL, IF ANY]"
+  },
+  "exercise": {
+    "task": "Choose a topic you know well from your job, studies or a hobby. Write three prompts that explain it to three readers: a ten-year-old, a busy senior manager who must make a decision about it, and a specialist in the field. For each, state what the reader already knows, the jargon rule and where to stop. Run all three and compare. Then ask the model what the child version left out.",
+    "checklist": [
+      "Each prompt describes the reader instead of using a word such as simple",
+      "Each states what the reader already knows",
+      "Each sets a jargon rule and a stopping point",
+      "The three answers differ in vocabulary and in depth",
+      "You checked the simplest version for anything that became untrue"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are writing for a finance director who knows the business well, has no technical background and has little time. How should the three dials be set?",
+      "options": [
+        "Heavy jargon, very little assumed, full technical depth throughout",
+        "Plain terms, business context assumed, depth on the decision",
+        "No jargon, nothing at all assumed, one basic idea and no more",
+        "Full terminology, basics assumed, edge cases and exceptions included"
+      ],
+      "answer": 1,
+      "why": "An executive usually has the background but needs little of the mechanism. Avoid technical jargon, skip what they know and go deep only where the decision depends on it."
+    },
+    {
+      "q": "You ask for a \"simple\" explanation of inflation for your nephew, and the answer ends with two paragraphs on monetary policy. What was missing from the prompt?",
+      "options": [
+        "A request to think more carefully first",
+        "A statement that he is very clever for his age",
+        "A longer and more detailed question",
+        "A described reader and a stopping point"
+      ],
+      "answer": 3,
+      "why": "Simple is relative, and without a stopping point the model tends to keep adding depth. Naming the reader, what he knows and where to stop sets the level."
+    },
+    {
+      "q": "A simplified summary of a medical leaflet reads beautifully. What should you do before sharing it?",
+      "options": [
+        "Ask what was left out and check it against the source",
+        "Ask the model whether it feels confident about the summary",
+        "Run it a second time and use the shorter version",
+        "Add a few technical terms so that it sounds expert"
+      ],
+      "answer": 0,
+      "why": "Simplifying removes detail and can leave a statement untrue or unsafe. Seeing what was dropped and checking the source catches that. A model's confidence does not."
+    }
+  ]
+}

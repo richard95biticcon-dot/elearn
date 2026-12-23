@@ -1,0 +1,135 @@
+{
+  "id": "m01-l01",
+  "title": "What a Language Model Really Is",
+  "summary": "Understand that a model predicts text rather than looking answers up, and see why that makes your wording the main lever you control.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "What a Language Model Really Is",
+      "sub": "It predicts text. It does not look things up.",
+      "narration": "You type a question, and a few seconds later a confident, well-written answer appears. It is natural to assume the AI found that answer somewhere, the way a search engine finds a page. It did not. Nothing was looked up. The answer was written on the spot, one small piece at a time. Once you see how that works, most of the odd things AI does start to make sense."
+    },
+    {
+      "type": "diagram",
+      "heading": "One piece at a time",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Your prompt", "sub": "The text so far" },
+        { "label": "Predict the next piece", "sub": "What is likely to come next?" },
+        { "label": "Add it to the text", "sub": "The text is now one piece longer" },
+        { "label": "Repeat", "sub": "Until the answer is complete" }
+      ],
+      "caption": "Every answer, from one line to a full report, is built this way.",
+      "narration": "A language model does one job. Given some text, it predicts what should come next. Not the whole answer at once: one small piece, called a token, which is roughly a word or part of a word. It adds that piece, looks at everything again, and predicts the next one. A one-page letter is several hundred of these small predictions in a row."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where the predictions come from",
+      "items": [
+        "Trained on an enormous amount of written text",
+        "Practised one task: predict what comes next",
+        "Picked up patterns: grammar, facts, styles, ways of reasoning",
+        "Keeps the patterns, not a library of the pages"
+      ],
+      "narration": "Its sense of what comes next was built in training. Before you ever met it, the model was shown an enormous amount of text and adjusted, over and over, to get better at predicting the next piece. To do that well it had to absorb patterns: how sentences work, which facts go together, what a legal letter or a recipe sounds like. It keeps those patterns. It does not keep a filing cabinet of the original pages to check against."
+    },
+    {
+      "type": "table",
+      "heading": "Looking up versus predicting",
+      "columns": ["What happens", "Lookup tool", "Language model"],
+      "rows": [
+        ["How it answers", "Finds a stored record or page", "Writes new text, piece by piece"],
+        ["When the fact is missing", "Returns nothing", "May still write a plausible answer"],
+        ["Same request twice", "Same record", "Wording can differ"],
+        ["Best at", "Exact retrieval", "Explaining, drafting, reshaping text"]
+      ],
+      "narration": "Compare that with a lookup tool such as a database. A database finds a stored record, or tells you there is none. A model writes fresh text every time. That is why it can explain one idea five different ways, or draft an email that has never existed. It is also why, when it lacks a fact, it may still produce something that reads well. Some assistants can search the web too. That comes later in this module."
+    },
+    {
+      "type": "bigidea",
+      "text": "Your prompt is the start of the text. The model writes what most plausibly comes next.",
+      "sub": "Change the start and you change what follows.",
+      "narration": "Here is the consequence that matters for you. Your prompt is not a query sent to an archive. It is the opening of a text that the model continues. Every word in it is evidence about what kind of continuation fits: the topic, the level, the tone, how careful the answer should be. A loose opening can be continued in many ways. A precise one narrows the field."
+    },
+    {
+      "type": "compare",
+      "heading": "Same topic, two different openings",
+      "left": { "label": "Loose opening", "text": "How do I cook rice?" },
+      "right": { "label": "Steering opening", "text": "I have burned my last two pots of basmati on an electric hob. Walk me through cooking 2 cups for 4 people in an ordinary pot with a lid. Give the exact water amount and timings, and tell me what the burning suggests I got wrong." },
+      "verdict": "The model did not get smarter. The opening made a better answer the likely one.",
+      "narration": "Look at the two prompts on screen. The left one could be the start of a children's cookbook, a food science article or a rice cooker manual. The model has to pick, so it lands on something general. The right one mentions basmati, an electric hob, a burned pot and four people. Now the most plausible continuation is a specific, practical walkthrough with a diagnosis. Same model, different opening, different prediction."
+    },
+    {
+      "type": "steps",
+      "heading": "So when you prompt",
+      "steps": [
+        { "title": "Write the opening you mean", "text": "Topic, level and tone in your prompt steer the answer. Choose them on purpose." },
+        { "title": "Supply the facts", "text": "The model cannot look up what it was never shown. Put key facts in the prompt." },
+        { "title": "Read fluent as unverified", "text": "Smooth writing shows the model predicts well, not that each claim is true." },
+        { "title": "Fix the input first", "text": "When an answer misses, change your wording before blaming the model." }
+      ],
+      "narration": "Four habits follow. Write the opening you actually mean, because the model takes its cues from your wording. Hand over the facts that matter, since it is predicting and not checking a record. Treat a smooth answer as a draft to verify when the details are important. And when an answer misses, look at your input first. Changing the prompt is the fastest lever you have."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A model predicts the next piece of text. It does not look answers up",
+        "It learned patterns in training, not a store of pages",
+        "Your prompt is the opening. Your wording steers what follows"
+      ],
+      "narration": "To recap. A language model writes by predicting the next piece of text, again and again. Its skill comes from patterns learned in training, not from a store of documents. And your prompt is the opening it continues, so your wording steers the result. Now see it for yourself. In the exercise, you will ask about one topic three different ways and watch the answers change."
+    }
+  ],
+  "takeaways": [
+    "A language model generates text by predicting the next token, over and over. It does not retrieve stored answers.",
+    "Its ability comes from patterns learned in training, so it can write fluently about things it does not actually know.",
+    "Your prompt is the start of the text it continues. The topic, level and tone of your wording steer the output.",
+    "When an answer misses, change the input first."
+  ],
+  "exercise": {
+    "task": "Pick a topic you know well, or use the starter. Ask about it three times, each in a fresh chat: once in five words or fewer, once as a casual text to a friend, and once as a precise request that says who is asking and what kind of answer you want. Put the three answers side by side and note what changed in tone, length and depth.",
+    "starter": "Why do we dream?",
+    "checklist": [
+      "You used a fresh chat for each version",
+      "All three prompts ask about the same topic in different words",
+      "You can name at least two differences in tone, length or depth between the answers",
+      "You can point to the words in each prompt that caused a difference"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A friend says: \"The AI just looks up answers in its database.\" Which description is more accurate?",
+      "options": [
+        "It searches the web for the best matching page and then rewrites that page",
+        "It writes text piece by piece, predicting what plausibly comes next",
+        "It retrieves the closest stored answer from its training documents",
+        "It follows rules that programmers wrote for each type of question"
+      ],
+      "answer": 1,
+      "why": "A model generates new text by repeated next-token prediction from learned patterns. There is no stored answer to retrieve and no hand-written rule per question."
+    },
+    {
+      "q": "You ask a model with no web access for the opening hours of a small local museum. It answers instantly and confidently. How should you treat that answer?",
+      "options": [
+        "Trust it, because it would have told you if it did not know the hours",
+        "Trust it, because opening hours are simple factual data",
+        "Discard it, because models are unable to state any facts",
+        "Verify it, because a plausible answer needs no real knowledge"
+      ],
+      "answer": 3,
+      "why": "The model predicts plausible text. For a niche detail it may never have learned, it can still produce confident-sounding hours, so check with the museum itself."
+    },
+    {
+      "q": "You type \"Tell me about mercury\" for chemistry homework and get an article about the planet. Based on how models work, what is the best fix?",
+      "options": [
+        "Add words that make the chemistry meaning the likely one",
+        "Press regenerate until the element happens to come up",
+        "Tell the model it made an error and must be more careful",
+        "Switch to a larger model, which will know which meaning you intended"
+      ],
+      "answer": 0,
+      "why": "The prompt is the opening the model continues. Mentioning the element, chemistry or homework makes the intended reading the most plausible one."
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "m13-l06",
+  "title": "Marketing Copy and Variations",
+  "summary": "Write a four-part copy brief and ask for labeled variations that argue from different angles, so you can test reasons, not wordings.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Marketing Copy and Variations",
+      "sub": "A tight brief, then options that test different reasons to care.",
+      "narration": "Ask an AI for five ad headlines for your bike repair service and you will get five. Fast, reliable bike repair. Reliable bike repair, fast. Bike repair you can rely on. It is one headline in five outfits. You cannot test them against each other, because they all make the same argument. Useful variations need two things from you: a brief with one message in it, and a request for different angles."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The four-part copy brief",
+      "parts": [
+        {
+          "kind": "task",
+          "text": "Write a paid social ad for Spoke Call."
+        },
+        {
+          "kind": "context",
+          "label": "Product",
+          "text": "Spoke Call is a mobile bike mechanic. We service your bike in your office car park while you work. A standard service costs 65 and is booked online."
+        },
+        {
+          "kind": "context",
+          "label": "Audience",
+          "text": "People who cycle to work in Leeds, own one bike, and keep putting off a service because a shop keeps the bike for two days."
+        },
+        {
+          "kind": "goal",
+          "label": "Single message",
+          "text": "Your bike gets serviced while you sit at your desk."
+        },
+        {
+          "kind": "format",
+          "label": "Channel",
+          "text": "Headline max 40 characters. Body max 125 characters. One call to action: Book a slot."
+        },
+        {
+          "kind": "constraints",
+          "text": "Use only the facts above."
+        }
+      ],
+      "narration": "Start with the brief. It has four core parts. The product, in plain facts including the price. The audience, described by their situation and what holds them back, which is more useful than an age range. The channel, with its real limits. And the hardest line to write: the single message. One sentence, one promise. If you cannot choose, the model will try to fit every benefit into forty characters, and none of them will land."
+    },
+    {
+      "type": "compare",
+      "heading": "Wording versus angle",
+      "left": {
+        "label": "Five wordings",
+        "text": "1. Fast, reliable bike repair at work\n2. Reliable bike servicing, fast\n3. Bike repair that comes to you\n4. Convenient bike repair at the office\n5. Quick and easy bike servicing"
+      },
+      "right": {
+        "label": "Five angles",
+        "text": "TIME: Serviced before you clock off.\nWORRY: That clicking will not fix itself.\nMONEY: A standard service for 65.\nEASE: Lock it up. We do the rest.\nPRIDE: Ride home on a bike that feels new."
+      },
+      "verdict": "Angles test reasons to care. Rewordings test nothing.",
+      "narration": "Here is the difference between wording and angle. On the left, five versions shuffle adjectives around the same claim. Whichever wins, you learn nothing. On the right, each line argues from a different reason: time, a worry, money, effort, pride. Test those and the result tells you something about your customers. Models drift toward the left column because close paraphrases are the most likely way to vary a sentence. You have to ask for the right column by name."
+    },
+    {
+      "type": "prompt",
+      "heading": "Asking for labeled variations",
+      "label": "Prompt",
+      "text": "Using the brief above, write 5 ad variations. Each must argue from a different angle:\n1. Time saved\n2. A worry it removes\n3. Money\n4. Effort\n5. One angle of your own choosing\n\nFor each: an angle label, a headline (max 40 characters), body text (max 125 characters) and one line on who this angle suits best.\n\nAll five must deliver the single message. Use only facts from the brief. Do not invent reviews, statistics or discounts.",
+      "notes": [
+        "Angles are named, so the differences are real",
+        "A free slot invites one you had not thought of",
+        "Labels let you track which angle wins"
+      ],
+      "narration": "The request on screen builds on the brief. It names four angles and leaves a fifth open, which sometimes surfaces a reason you had not considered. Every variation carries a label, so when you test them you know which idea won. And it closes with a fence: only facts from the brief, no invented reviews, statistics or discounts. A model will happily supply a glowing customer quote, and the ad runs under your name."
+    },
+    {
+      "type": "table",
+      "heading": "Angles worth asking for",
+      "columns": [
+        "Angle",
+        "The argument it makes"
+      ],
+      "rows": [
+        [
+          "Time",
+          "You get hours back"
+        ],
+        [
+          "Worry",
+          "A risk or a hassle goes away"
+        ],
+        [
+          "Money",
+          "It costs less, or prevents a bigger cost later"
+        ],
+        [
+          "Ease",
+          "Almost no effort is needed from you"
+        ],
+        [
+          "Belonging",
+          "People like you already do this"
+        ]
+      ],
+      "narration": "You do not need a marketing background to choose angles. A handful cover most products: time, worry, money, ease and belonging. Not all will fit yours. If your service is not cheap, drop the money angle instead of forcing it. Be careful with belonging, the claim that people like the reader already buy from you. It needs real customers and real numbers. If you have them, put them in the brief."
+    },
+    {
+      "type": "chat",
+      "heading": "Narrow, then go deeper",
+      "turns": [
+        {
+          "role": "user",
+          "text": "The worry angle fits best. Give me 6 more headlines on that angle only, each built on a different specific worry a bike commuter has. Max 40 characters."
+        },
+        {
+          "role": "ai",
+          "text": "1. Brakes squealing? We come to you.\n2. Do not find out on the hill home.\n3. That wobble is not going away.\n4. Winter is hard on a chain.\n5. Dark evenings need working lights.\n6. Skipping gears? Fixed by home time."
+        },
+        {
+          "role": "user",
+          "text": "2 and 3 are closest to how I talk. Write body text for those two."
+        }
+      ],
+      "narration": "Variations are the start of a conversation. Once one angle looks promising, ask for depth inside it. In this exchange, the follow-up requests six headlines on the worry angle, each built on a different specific worry. Same reason, different concrete detail. Then you pick the ones that sound like you. The model supplies range. Choosing stays with you, because you know the customers and it does not."
+    },
+    {
+      "type": "bullets",
+      "heading": "What the model cannot tell you",
+      "items": [
+        "Which variation will perform: only a real test shows that",
+        "Whether a claim is true, or allowed in your industry",
+        "Exact character counts: check them yourself",
+        "How your customers have reacted to past campaigns"
+      ],
+      "narration": "A few limits. The model can say which version it thinks is strongest, but that is an informed guess. Only your real audience can settle it, so test where you can. It does not know whether a claim is true or permitted in your field, so check anything factual. And models are unreliable at counting characters. If a headline has a hard limit, count it yourself before you commit."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Brief four things: product, audience, single message, channel",
+        "Ask for variations by angle, each one labeled",
+        "Fence it in: only facts from your brief",
+        "Narrow to the best angle, then ask for depth"
+      ],
+      "narration": "Pulling it together. Write a brief with the product, the audience, one message and the channel. Ask for variations that differ by angle and carry labels. Limit the copy to facts you supplied. Then narrow to the angle that fits and ask for more inside it. The exercise has you do this for something you really need to promote, even if that is only your own skills."
+    }
+  ],
+  "takeaways": [
+    "A copy brief needs four things: product facts, audience, one message and the channel's limits.",
+    "Unprompted variations are rewordings. Ask for named angles to get real differences.",
+    "Label each variation so a test tells you which reason to care won.",
+    "Allow only facts from your brief, and check claims and character counts yourself."
+  ],
+  "template": {
+    "title": "Copy brief with angle variations",
+    "body": "Product: [WHAT IT IS, KEY FACTS, PRICE]\nAudience: [WHO THEY ARE, THEIR SITUATION, WHAT HOLDS THEM BACK]\nSingle message: [THE ONE PROMISE, IN ONE SENTENCE]\nChannel: [WHERE IT RUNS, LENGTH LIMITS, CALL TO ACTION]\n\nWrite [NUMBER] variations. Each must argue from a different angle: [ANGLES, SUCH AS TIME, WORRY, MONEY, EASE], plus one angle you choose.\n\nFor each, give an angle label, the copy, and one line on who it suits best. Every variation must deliver the single message. Use only the facts above. Do not invent reviews, statistics, awards or discounts."
+  },
+  "exercise": {
+    "task": "Pick something real to promote: your business, an event, a product, or your own services. Write the four-part brief and force yourself to state one single message. Ask for five labeled variations with different angles. Pick the strongest angle and ask for five more headlines inside it. Check every claim against what you supplied.",
+    "starter": "Product: \nAudience: \nSingle message: \nChannel: \n\nWrite 5 variations, each arguing from a different angle: time, worry, money, ease, and one you choose. Label each angle. Use only the facts above.",
+    "checklist": [
+      "Your single message is one sentence with one promise",
+      "The audience is described by situation, not only by age or job title",
+      "Each variation carries an angle label, and the angles argue different reasons",
+      "No variation contains a fact, number or quote you did not supply",
+      "You counted characters yourself wherever there is a hard limit"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for ten subject lines for a sale email and they all read like rewordings of one line. What should you change in the prompt?",
+      "options": [
+        "Ask for twenty lines, so that a few will differ",
+        "Tell the model to be bolder and more creative",
+        "Name the angles and ask for one line per angle",
+        "Add more adjectives describing the brand's voice"
+      ],
+      "answer": 2,
+      "why": "Close paraphrases are the default way to vary a sentence. Naming the angles forces each line to argue from a different reason, which more volume or a request for creativity does not."
+    },
+    {
+      "q": "A draft ad includes the line: Rated 4.9 stars by over 2,000 riders. You never supplied that. What is the right reaction?",
+      "options": [
+        "Keep it, since the model probably found it online",
+        "Soften it to highly rated by thousands of riders",
+        "Ask the model whether the rating is accurate",
+        "Remove it and allow only facts from your brief"
+      ],
+      "answer": 3,
+      "why": "The model produced a plausible claim with no source. Softening keeps the invention, and asking the model to confirm its own fabrication proves nothing."
+    },
+    {
+      "q": "Why does the brief insist on a single message?",
+      "options": [
+        "Without one, the model spreads the copy thinly across every benefit",
+        "A model can only process one product benefit in each prompt",
+        "It makes the ad shorter, and shorter ads always perform better",
+        "It lets you skip describing the audience and the channel"
+      ],
+      "answer": 0,
+      "why": "Given several benefits and a tight space, the model tries to mention them all and none gets room to land. One promise gives every variation the same job to do."
+    }
+  ]
+}

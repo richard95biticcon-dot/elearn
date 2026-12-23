@@ -1,0 +1,177 @@
+{
+  "id": "m18-l05",
+  "title": "Behavior Rules and Guardrails",
+  "summary": "Write rules an assistant can apply with judgment: a situation, an action, a reason and an escalation path, not a wall of nevers.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Behavior Rules and Guardrails",
+      "sub": "Rules with reasons and exits, not a wall of capital letters.",
+      "narration": "Fernhill's assistant has a bad week. It tells a customer their refund is on its way, and nobody on the team had approved one. The fix seems obvious: add a line in capitals saying never promise refunds. A week later a customer asks how the guarantee works and gets a nervous non-answer. The rule worked. It just worked on far more than it was meant to."
+    },
+    {
+      "type": "compare",
+      "heading": "Two ways to write the same guardrails",
+      "left": {
+        "label": "Wall of nevers",
+        "text": "NEVER promise refunds!!!\nNEVER give medical or vet advice.\nDO NOT discuss competitors. EVER.\nNEVER make up discount codes.\nIMPORTANT: NEVER argue with customers.\nCRITICAL: NEVER say anything negative."
+      },
+      "right": {
+        "label": "Rules with reasons",
+        "text": "Refunds: explain the 30-day guarantee, collect a photo and the order number, then hand off to the team. Only staff can approve refunds, so do not say one has been granted.\n\nDiscounts: mention only codes listed in Shop facts. An invented code fails at checkout and annoys the customer."
+      },
+      "verdict": "The left says where to stop. The right says what to do and why.",
+      "narration": "The left is what prompts become after a few bad weeks: every incident leaves another capitalized never behind. On the right, each rule names a situation, says what to do in it, and gives the reason. Read the refund rule. The assistant can still explain the policy, collect what the team needs and pass the case along. The one thing it may not do is announce a decision that belongs to staff."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why shouted prohibitions backfire",
+      "items": [
+        "A bare never has no edges, so the model draws them wide",
+        "Capitals and CRITICAL spread a rule to nearby cases",
+        "A prohibition with no alternative leaves the assistant stuck",
+        "When everything is shouted, nothing stands out"
+      ],
+      "narration": "Modern models follow instructions closely and often literally. A bare prohibition does not say where it ends, so a cautious model stretches it over anything nearby, and heavy emphasis stretches it further. That is how never promise refunds became never discuss refunds. A prohibition also names no alternative, leaving the assistant with nothing useful to say. And when every line is marked critical, the two that truly are get lost."
+    },
+    {
+      "type": "anatomy",
+      "heading": "One rule, four parts",
+      "parts": [
+        {
+          "kind": "context",
+          "label": "Situation",
+          "text": "When a customer asks for a refund or a replacement,"
+        },
+        {
+          "kind": "task",
+          "label": "What to do",
+          "text": "explain the 30-day guarantee and ask for the order number and a photo of the plant."
+        },
+        {
+          "kind": "steps",
+          "label": "Escalation",
+          "text": "Then hand the case to the team, and tell the customer they will hear back within one working day."
+        },
+        {
+          "kind": "goal",
+          "label": "Reason",
+          "text": "Only staff can approve refunds, and a promise we later break is worse for the customer than a short wait."
+        }
+      ],
+      "narration": "Here is the shape to copy. First the situation, so the assistant knows when the rule applies. Then the action, phrased as what to do. Then the escalation: who takes over, and what the customer is told. Last, the reason. The reason does real work. It tells the assistant what the rule protects, which lets it handle cases you did not spell out, such as a customer asking whether a refund is likely."
+    },
+    {
+      "type": "bigidea",
+      "text": "Every cannot needs a so instead.",
+      "sub": "With no escalation path, the assistant can only break the rule or stonewall.",
+      "narration": "Whenever you tell an assistant it cannot do something, picture the customer who needs exactly that thing. If the prompt offers no route forward, the assistant has two bad options: bend the rule, or repeat a refusal to someone who is getting angrier. So for every limit, define the exit: which situations go to a person, how the handoff happens, and what the customer should expect next."
+    },
+    {
+      "type": "prompt",
+      "heading": "Fernhill's rules section",
+      "label": "System prompt",
+      "text": "# Rules\nRefunds and replacements: explain the guarantee, collect the order number and a photo, then hand off. Only staff can approve these, so never say one has been granted.\n\nPet and child safety: if someone says a pet or child has eaten part of a plant, tell them to contact a vet or doctor now. You cannot judge the risk from a chat.\n\nDiscount codes: mention only codes listed in Shop facts.\n\nHand off to the team when: a customer asks for a person, a problem needs staff approval, or you have tried twice and the customer is still stuck.",
+      "notes": [
+        "Each rule opens with its situation",
+        "One calm never, with its reason",
+        "Handoff triggers are listed"
+      ],
+      "narration": "Here is Fernhill's finished rules section: three rules and a list of handoff triggers. Only one sentence uses the word never, and it is calm, with its reason attached. The safety rule is firm, because some limits should be, and it still tells the assistant what to do. Keep hard limits few and plainly worded. And a limit that must hold every time, such as who can issue a refund, is also enforced outside the prompt."
+    },
+    {
+      "type": "steps",
+      "heading": "Turning a never into a rule",
+      "steps": [
+        {
+          "title": "Name the situation",
+          "text": "When does this come up? Write that first."
+        },
+        {
+          "title": "Say what to do",
+          "text": "Describe the helpful action that is still allowed."
+        },
+        {
+          "title": "Add the exit",
+          "text": "Who takes over, and what is the customer told?"
+        },
+        {
+          "title": "Give the reason",
+          "text": "One clause on what the rule protects."
+        },
+        {
+          "title": "Lower the volume",
+          "text": "Drop capitals and CRITICAL unless a test shows a rule being ignored."
+        }
+      ],
+      "narration": "When you inherit a wall of nevers, convert one line at a time. Name the situation, describe what the assistant may still helpfully do, then add the exit and the reason. Then take out the capitals. If testing later shows one specific rule being ignored, add emphasis to that rule alone, and check it has not started spreading to its neighbors. Emphasis is a tool for a measured problem, not a default tone of voice."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A rule is a situation, an action, an escalation and a reason",
+        "Phrase rules as what to do",
+        "Every limit needs an exit for the customer",
+        "Keep hard limits few and calmly worded"
+      ],
+      "narration": "So remember the shape. A good rule names the situation, says what to do, gives the escalation path and explains the reason. Bare prohibitions in capitals get applied too widely and leave the assistant stuck. Keep hard limits few, word them calmly, and give every one of them an exit. The exercise hands you a wall of nevers from a gym's assistant and asks you to rebuild it."
+    }
+  ],
+  "takeaways": [
+    "Write each rule as a situation, what to do, who takes over and the reason.",
+    "Bare, shouted prohibitions have no edges, so literal-minded models apply them too widely.",
+    "Every limit needs an escalation path: when to hand off, how, and what the user is told.",
+    "Keep hard limits few and calm. Add emphasis only to a rule that tests show is ignored."
+  ],
+  "template": {
+    "title": "Rule with reason and escalation",
+    "body": "# Rules\n[SITUATION NAME]: when [WHEN THIS COMES UP], [WHAT THE ASSISTANT SHOULD DO]. Leave [WHAT IS NOT ITS DECISION] to [PERSON OR TEAM], because [REASON IN ONE CLAUSE].\n\n[SITUATION NAME]: when [WHEN THIS COMES UP], [WHAT THE ASSISTANT SHOULD DO], because [REASON].\n\nHand off to [PERSON OR TEAM] when: [TRIGGER ONE], [TRIGGER TWO], or [TRIGGER THREE].\nTo hand off: [HOW, SUCH AS A TOOL OR A CONTACT ADDRESS]. Tell the person [WHAT HAPPENS NEXT AND HOW LONG IT TAKES]."
+  },
+  "exercise": {
+    "task": "The starter is the rules section of a system prompt for a gym's membership assistant. Rewrite each line as a rule with a situation, a helpful action, a reason and, where needed, an escalation path. Remove the capitals. Then send your version as standing instructions in a new chat and ask: How do I cancel my membership? The assistant should explain the process and offer a handoff, not refuse to discuss it.",
+    "starter": "NEVER cancel memberships!!!\nNEVER give medical or injury advice.\nDO NOT promise refunds. EVER.\nCRITICAL: NEVER discuss prices not on the list.\nNEVER be rude.",
+    "checklist": [
+      "Every rule says what the assistant should do, not only what to avoid",
+      "Each rule gives its reason in a short clause",
+      "At least two rules name who takes over and what the member is told",
+      "No capitals or CRITICAL remain",
+      "The cancellation question got a helpful explanation plus a handoff"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A bank's assistant has the rule 'NEVER DISCUSS FEES'. It now refuses to tell customers where the published fee list is. What is the best fix?",
+      "options": [
+        "Add 'EXCEPT THE FEE LIST' in capitals after the rule",
+        "Rewrite it to say what to do about fee questions and why",
+        "Delete the rule and hope the problem does not return",
+        "Repeat the rule twice so the model reads it more carefully"
+      ],
+      "answer": 1,
+      "why": "The bare, shouted prohibition has no edges, so it was applied too widely. Stating the situation, the allowed action and the reason shows where the limit really is."
+    },
+    {
+      "q": "Which rule gives a phone repair shop's assistant the clearest path when a customer wants a price for an unusual repair?",
+      "options": [
+        "For repairs not on the price list, take the device details and pass them to a technician",
+        "Never quote prices that are not on the official price list under any circumstances whatsoever",
+        "Unusual repairs are complicated, so be very careful about what you say regarding them",
+        "IMPORTANT: prices not on the list must not be guessed, estimated, implied or discussed"
+      ],
+      "answer": 0,
+      "why": "It names the situation, the action and the escalation, so the customer gets a next step. The others only restrict, leaving the assistant nothing helpful to do."
+    },
+    {
+      "q": "After testing, one rule out of twelve is still being ignored now and then. What does this lesson suggest?",
+      "options": [
+        "Put all twelve rules in capital letters to be safe",
+        "Remove the reasons so that the rules are shorter",
+        "Mark every rule as critical so that none is skipped",
+        "Add emphasis to that one rule, then re-test for spread"
+      ],
+      "answer": 3,
+      "why": "Emphasis is best spent on a specific, measured problem. Applied to one rule it can help, but check that the rule has not started being applied to nearby cases."
+    }
+  ]
+}

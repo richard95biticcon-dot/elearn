@@ -1,0 +1,142 @@
+{
+  "id": "m19-l05",
+  "title": "Iterating on Images",
+  "summary": "Refine a generated image in controlled rounds: change one element at a time, describe edits relative to the current image and protect what works.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Iterating on Images",
+      "sub": "The first image is a draft. Steer it one change at a time.",
+      "narration": "Asha is designing the cover for her mystery novel. The first image is close: a lighthouse on a cliff at dusk, in a moody painted style. But the sky is too cheerful and the lighthouse too small. She rewrites the whole prompt with five improvements and generates again. Now the sky is perfect, the lighthouse has moved, the painted style has turned glossy, and she cannot tell which of her five changes did the damage."
+    },
+    {
+      "type": "bigidea",
+      "text": "Each new generation rerolls everything you did not pin down.",
+      "sub": "So change little, and say what must stay.",
+      "narration": "Here is what happened. A prompt never describes every detail, so the model fills the gaps by chance, and fills them differently each time. Rewrite the whole prompt and you have changed your words and rolled the dice again, both at once. Two habits put you back in control. Change one element per round, so you can see what your words did. And say what to keep, because anything you do not protect is free to move."
+    },
+    {
+      "type": "chat",
+      "heading": "Edit relative to the current image",
+      "turns": [
+        { "role": "user", "text": "Keep the lighthouse, the cliff, the painted style and the layout exactly as they are. Change only the sky: heavy storm clouds, darker, with one break of pale light on the horizon." },
+        { "role": "ai", "text": "[Image: same lighthouse and cliff, stormy sky with a pale gap at the horizon]" },
+        { "role": "user", "text": "Good. Keep everything. Now make the lighthouse about twice as tall, so its top reaches the upper third of the frame." },
+        { "role": "ai", "text": "[Image: taller lighthouse, storm sky unchanged]" }
+      ],
+      "narration": "In a chat-based image tool, the current image is your starting point, so describe each edit relative to it. Asha's first message has two halves: what stays, then the single thing that changes, described as something visible. Her second message does the same for the lighthouse. Relative words such as taller, darker or further left work here because the model has the current image to measure against."
+    },
+    {
+      "type": "compare",
+      "heading": "A reaction versus an edit instruction",
+      "left": { "label": "Reaction", "text": "It's not quite right. Make it better and more dramatic." },
+      "right": { "label": "Edit instruction", "text": "Keep everything as it is. Change only the lighthouse beam: make it a single bright cone of light sweeping to the left across the clouds." },
+      "verdict": "Say what stays, what changes, and what the new version looks like.",
+      "narration": "Feedback like make it better gives the model nothing to hold, so it changes a little of everything. An edit instruction names the element, describes the new version and fences off the rest. If you cannot say what is wrong, walk through the ingredients you know: subject, setting, style, composition, light. One of them is usually the culprit, and naming it is half the fix."
+    },
+    {
+      "type": "diagram",
+      "heading": "The iteration loop",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Generate", "sub": "Run the prompt, several variations if you can" },
+        { "label": "Judge", "sub": "Name what works and the one biggest problem" },
+        { "label": "Edit one element", "sub": "Keep the rest, describe the change" },
+        { "label": "Save", "sub": "Keep the image and the wording that made it" }
+      ],
+      "caption": "If a round makes things worse, return to the last saved version.",
+      "narration": "The loop looks like this. Generate, ideally several variations, because choosing the best of four is faster than polishing a weak one. Judge: note what works and the single biggest problem. Edit that one element. Then save the image and the words that produced it. Saving is what lets you retreat. When a round makes things worse, go back to the last good version and give a different instruction."
+    },
+    {
+      "type": "table",
+      "heading": "Edit, regenerate or rewrite?",
+      "columns": ["Situation", "Best move"],
+      "rows": [
+        ["Right image, one element off", "Edit: keep everything, change that element"],
+        ["Right idea, weak execution", "Regenerate the same prompt a few times"],
+        ["Wrong concept or composition", "Rewrite the prompt and start fresh"],
+        ["Edits keep disturbing other parts", "Fold all changes into one full prompt"],
+        ["One small area needs a fix", "Select just that region, if your tool allows"]
+      ],
+      "narration": "Not every problem calls for an edit. If the idea is right and the execution is weak, run the same prompt again. If the concept is wrong, rewrite. And know the limit of editing: many tools redraw the whole image each time, so even with a keep instruction, small details drift. A window shifts, a color changes. After several rounds the drift adds up. Some tools let you select a region and change only that area, which helps with small fixes."
+    },
+    {
+      "type": "prompt",
+      "heading": "Fold what you learned into one prompt",
+      "label": "Consolidated prompt",
+      "text": "A tall white lighthouse on a dark rocky cliff, its top reaching the upper third of the frame. A single bright cone of light sweeps left across the clouds.\n\nSky: heavy storm clouds at dusk, one break of pale light on the horizon.\n\nStyle: moody painted illustration, visible brushstrokes, deep blues and greys with one warm light.\n\nComposition: tall book-cover frame. Lighthouse right of center. Dark sea in the lower third, kept clear for the title.",
+      "notes": [
+        "Every edit that survived is written in",
+        "Works without the chat history"
+      ],
+      "narration": "When drift sets in, consolidate. Take every change that survived and write one complete prompt, like the one on screen, then generate fresh. This version does not depend on a long chat history. You can rerun it, hand it to someone else, or reuse it for the sequel. Treat the prompt as the thing you are really making. The image is one result of it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Change one element per round",
+        "Say what stays before you say what changes",
+        "Describe edits as visible differences from the current image",
+        "Save good versions and consolidate when details drift"
+      ],
+      "narration": "Four things to keep. Change one element per round. Say what stays before you say what changes. Describe the change as a visible difference from the image in front of you. Save your good versions, and when details begin to drift, fold everything into one fresh prompt. The exercise takes you through three edit rounds and a consolidation."
+    }
+  ],
+  "takeaways": [
+    "Every generation rerolls what the prompt did not specify, so change one element per round.",
+    "State what to keep first, then the one change, described relative to the current image.",
+    "Save each good image with its wording so you can go back when a round makes things worse.",
+    "When edits cause drift, write one consolidated prompt and generate fresh."
+  ],
+  "template": {
+    "title": "One-change image edit",
+    "body": "Keep exactly as they are: [ELEMENTS THAT WORK, FOR EXAMPLE SUBJECT, STYLE, COLORS, LAYOUT].\n\nChange only: [THE ONE ELEMENT].\n\nNew version: [WHAT IT SHOULD LOOK LIKE, DESCRIBED RELATIVE TO THE CURRENT IMAGE, FOR EXAMPLE TWICE AS TALL, DARKER, FURTHER LEFT].\n\nLeave everything else untouched."
+  },
+  "exercise": {
+    "task": "Generate an image from a prompt of your own, or use the starter. Then run three edit rounds. In each round, say what stays, change exactly one element, and describe the change relative to the current image. Save the image after each round. Finish by writing one consolidated prompt that contains all three changes, and generate it fresh.",
+    "starter": "A small sailboat on a calm lake at sunrise, mountains behind, soft painted illustration, wide frame.",
+    "checklist": [
+      "Each edit message says what to keep before it says what to change",
+      "Each round changed one element only",
+      "Changes are described as visible differences, not as better or nicer",
+      "You saved each version so you could go back",
+      "Your consolidated prompt contains all three changes in one description"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your poster image is nearly right, but the dog should be on the left instead of the right. Which message is the best next step?",
+      "options": [
+        "Try again, the dog is in the wrong place in this one",
+        "A fully rewritten prompt with several other improvements added",
+        "Keep everything the same. Move the dog to the left side",
+        "Make the whole composition better balanced and more appealing"
+      ],
+      "answer": 2,
+      "why": "It protects what works and changes one element, described relative to the current image. The others either change too much or give nothing specific."
+    },
+    {
+      "q": "After six rounds of chat edits, the character's jacket has changed color twice, although you never asked for that. What is the most reliable fix?",
+      "options": [
+        "Send a seventh edit in capital letters about the jacket color",
+        "Keep editing until the color returns by chance",
+        "Ask the model to explain why it changed the jacket",
+        "Write one full prompt with all kept changes, generate fresh"
+      ],
+      "answer": 3,
+      "why": "Many tools redraw the whole image on each edit, so drift accumulates. A consolidated prompt states every detail once and no longer depends on the edit history."
+    },
+    {
+      "q": "You changed the lighting, the style and the camera angle in one new prompt, and the result is worse. What is the core problem with that approach?",
+      "options": [
+        "You cannot tell which change caused the damage",
+        "Image tools accept only one instruction per prompt",
+        "Lighting and style can never be changed together",
+        "Prompts that are edited often give weaker images"
+      ],
+      "answer": 0,
+      "why": "With several changes plus the usual randomness, you cannot attribute the result to any one of them. Single changes show what each one does."
+    }
+  ]
+}

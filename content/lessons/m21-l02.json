@@ -1,0 +1,182 @@
+{
+  "id": "m21-l02",
+  "title": "Prompt Chaining",
+  "summary": "Break a task into a fixed sequence of prompts where each checked output feeds the next, and know when a chain is worth its cost.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Prompt Chaining",
+      "sub": "One job per link. Each output becomes the next input.",
+      "narration": "Ask for a finished article from two pages of messy notes and you get something that looks finished. Then you read it. A figure nobody said, the deadline buried in paragraph six, a chirpy tone. Everything went wrong at once, so you cannot tell where. A professional writer would work in passes: sort the facts, outline, draft, edit. You can run a model the same way."
+    },
+    {
+      "type": "diagram",
+      "heading": "The chain: four links",
+      "layout": "flow",
+      "nodes": [
+        {
+          "label": "Notes",
+          "sub": "Two messy pages"
+        },
+        {
+          "label": "1. Facts",
+          "sub": "What the notes actually say"
+        },
+        {
+          "label": "2. Outline",
+          "sub": "The order that suits this reader"
+        },
+        {
+          "label": "3. Draft",
+          "sub": "Written from the outline only"
+        },
+        {
+          "label": "4. Edit",
+          "sub": "Cut, check against the facts, polish"
+        }
+      ],
+      "caption": "Each link gets one job, plus the checked output of the link before.",
+      "narration": "This is prompt chaining. You break a task into a fixed sequence of steps, and each step's output becomes the next step's input. Our example: Priya is writing a seven hundred word piece for her neighbourhood newsletter about a new food-waste collection, from notes she took at a council briefing. Four links: facts, outline, draft, edit."
+    },
+    {
+      "type": "prompt",
+      "heading": "Link 1: notes to facts",
+      "label": "Prompt",
+      "text": "<notes>\n[two pages of notes from the council briefing]\n</notes>\n\nFrom the notes above, list every fact a resident would need about the new food-waste collection. One fact per line. After each, quote the words from my notes that support it.\n\nIf the notes are unclear or contradict themselves, put that under \"Unclear\" instead of guessing.\n\nDo not write the article yet.",
+      "notes": [
+        "One job: extraction",
+        "A quote per fact makes checking fast",
+        "\"Unclear\" is better than a confident guess"
+      ],
+      "narration": "The first link only reads. It lists what the notes actually say, with the supporting words quoted, and it has a place to put anything unclear instead of guessing. It is also told not to write the article yet. Priya checks this list in a minute. That is the cheapest moment to catch a mistake, before it is woven into paragraphs."
+    },
+    {
+      "type": "prompt",
+      "heading": "Link 2: facts to outline",
+      "label": "Prompt",
+      "text": "<facts>\n[checked fact list]\n</facts>\n\nUsing only the facts above, outline a 700-word article for the Elm Park newsletter.\n\nReader: residents who have not heard of the scheme and will skim.\nPut what they must do, and by when, in the first two sections.\nGive 4 to 6 sections. For each: a one-line point and the facts it uses.",
+      "notes": [
+        "Input is the checked list, not the raw notes",
+        "The reader and the priority are named"
+      ],
+      "narration": "The second link decides structure. Its input is the checked fact list, not the raw notes, so nothing unverified can sneak back in. The prompt names the reader and says what must come first. An outline is cheap to change. Moving a section now takes seconds. Moving it after the draft exists means a rewrite."
+    },
+    {
+      "type": "prompt",
+      "heading": "Links 3 and 4: draft, then edit",
+      "label": "Links 3 and 4",
+      "text": "LINK 3\n[approved outline]\n\nWrite the article from the outline above. Use only the facts it lists. Plain, neighbourly tone. About 700 words.\n\nLINK 4 (new chat)\n[draft]\n[checked fact list]\n\nEdit the draft above for a reader who skims. Cut anything repeated. Check every date and number against the fact list and flag any mismatch. Return the edited article, then a list of what you changed.",
+      "notes": [
+        "The fact list travels to the last link",
+        "The edit reports its changes"
+      ],
+      "narration": "Link three writes, and writing is the only thing on its plate. Link four edits in a new chat, with the fact list beside the draft. It checks dates and numbers against the list and flags mismatches. Notice the fact list travels all the way down the chain. The edit also reports what it changed, so Priya can review the changes without rereading everything."
+    },
+    {
+      "type": "bigidea",
+      "text": "A chain trades speed for control: more calls and more waiting, in exchange for one job per step and a look at the work in between.",
+      "narration": "Why does this beat one big prompt? Each link has one job, so the instructions for that job get the model's full attention. And the middle of the work becomes visible. When the article is wrong, you can see whether the facts, the structure or the writing failed, and fix that one prompt. The price is real: four calls and more waiting."
+    },
+    {
+      "type": "bullets",
+      "heading": "When to chain, and when not to",
+      "items": [
+        "Chain: the task splits into clean, fixed stages",
+        "Chain: an early mistake would be costly later",
+        "Skip: one clear prompt already passes your test",
+        "Skip: the stages need to keep informing each other"
+      ],
+      "narration": "So chain when a task splits into clean stages and an early mistake would be expensive later. Skip the chain when one clear prompt already passes your test. And skip it when the stages keep informing each other, as in a loose brainstorm where ideas and structure change together. That work suits a conversation better than a fixed sequence."
+    },
+    {
+      "type": "steps",
+      "heading": "Running a chain by hand",
+      "steps": [
+        {
+          "title": "Write the prompts once",
+          "text": "One prompt per link, saved together as a set."
+        },
+        {
+          "title": "Run link one and read it",
+          "text": "Correct the output yourself before it goes any further."
+        },
+        {
+          "title": "Pass on only what is needed",
+          "text": "Paste the checked output into the next link, not the whole history."
+        },
+        {
+          "title": "Repeat to the end",
+          "text": "If the result disappoints, find the link that caused it and tune that one."
+        }
+      ],
+      "narration": "To run a chain by hand, write each link's prompt once and save them as a set. Run link one, read the output, correct it, then paste only what the next link needs. One conversation with a message per link works. Separate chats give you more control over what each link sees. A no-code automation tool does the same thing with the pasting done for you."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A chain is a fixed sequence: each output feeds the next link",
+        "One job per link, and a checkpoint between links",
+        "Carry the checked facts all the way down",
+        "It costs calls and time: use it when one prompt falls short"
+      ],
+      "narration": "So, what to keep. A chain is a fixed sequence where each output feeds the next link. It works because every link has one job and you can inspect the work between links. It costs extra calls and time, so use it when a single prompt falls short. In the exercise, you will build a three-link chain for something you need to write this week."
+    }
+  ],
+  "takeaways": [
+    "Prompt chaining splits a task into fixed steps where each output becomes the next input.",
+    "One job per link focuses the model and shows you which step failed.",
+    "Check each link's output before passing it on; early errors are the cheapest to fix.",
+    "A chain adds calls and waiting. Skip it when one clear prompt already passes."
+  ],
+  "template": {
+    "title": "Four-link chain: extract, plan, make, check",
+    "body": "LINK 1: EXTRACT\n[PASTE THE MATERIAL]\n\nFrom the material above, list every [FACT, FINDING OR REQUIREMENT] relevant to [GOAL]. One per line, each followed by the source words that support it. Put anything unclear under \"Unclear\". Do not [DO THE LATER JOB] yet.\n\nLINK 2: PLAN\n[PASTE THE CHECKED LIST]\n\nUsing only the list above, plan a [OUTPUT TYPE] for [READER]. Give [NUMBER] sections, each with its point and the items it uses.\n\nLINK 3: MAKE\n[PASTE THE APPROVED PLAN]\n\nWrite the [OUTPUT TYPE] from the plan above. Use only what it lists. Tone: [TONE]. Length: [LENGTH].\n\nLINK 4: CHECK (NEW CHAT)\n[PASTE THE DRAFT AND THE CHECKED LIST]\n\nEdit the draft for [READER]. Check every name, date and number against the list and flag mismatches. Return the final version, then a list of what you changed."
+  },
+  "exercise": {
+    "task": "Pick something you need to write this week from existing material: meeting notes, a report, a long email thread. Build a three-link chain. Link 1 extracts the key facts with supporting quotes. Link 2 outlines for a named reader using only those facts. Link 3 drafts from the outline. Run each link, and correct its output before you pass it on.",
+    "starter": "[paste your notes]\n\nFrom the notes above, list every fact a [reader] would need. One fact per line, each followed by the words from my notes that support it. Put anything unclear under \"Unclear\" instead of guessing. Do not write the [document] yet.",
+    "checklist": [
+      "Each link's prompt asks for one kind of work",
+      "You read and corrected link 1's output before using it",
+      "Links 2 and 3 received only the previous link's checked output",
+      "The draft contains no fact that is missing from your fact list",
+      "You can name the link you would tune if the result disappointed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your four-link chain produces an article with a wrong deadline in it. The fact list from link 1 shows the right date. Where should you look first?",
+      "options": [
+        "Link 1, since extraction is where facts enter the chain",
+        "Links 2 to 4, since the fact was still right after link 1",
+        "The whole chain, which should become a single prompt",
+        "The original notes, which probably held the wrong date"
+      ],
+      "answer": 1,
+      "why": "Intermediate outputs let you locate a failure. The fact list was correct, so the error entered in a later link: the outline, the draft or the edit."
+    },
+    {
+      "q": "Which task is the best fit for a prompt chain?",
+      "options": [
+        "Rewording one sentence so it sounds more formal",
+        "A loose brainstorm where ideas and structure keep shifting as you talk",
+        "Answering a quick question about one pasted paragraph",
+        "Turning transcripts into quotes, then an outline, then a profile"
+      ],
+      "answer": 3,
+      "why": "Chains suit tasks that split into clean, fixed stages where each output feeds the next. The others are single-step jobs or too fluid to fix in advance."
+    },
+    {
+      "q": "Why does link 1 in the lesson say \"Do not write the article yet\"?",
+      "options": [
+        "So its effort goes into extraction you can check first",
+        "Because a model cannot extract and write in one response",
+        "To keep the output short enough for the context window",
+        "Because the article must be written by a different model"
+      ],
+      "answer": 0,
+      "why": "Keeping the link to one job focuses the model on extraction and gives you a checkpoint before errors get woven into prose. Models can do both at once; quality and traceability are the reasons to separate them."
+    }
+  ]
+}

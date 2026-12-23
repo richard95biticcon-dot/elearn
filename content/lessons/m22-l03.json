@@ -1,0 +1,192 @@
+{
+  "id": "m22-l03",
+  "title": "Writing Great Tool Descriptions",
+  "summary": "Write a tool description that tells a model what the tool does, when to use it, when not to, what each input means and what comes back.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Writing Great Tool Descriptions",
+      "sub": "Five things a model needs to know before it picks up a tool.",
+      "narration": "Imagine starting a new job and finding a drawer of unlabeled keys. You would try them at random, or leave the drawer shut. A model facing a tool described in three words is in the same position. The last lesson showed that a tool description is a prompt. This one shows how to write a good one, using a tool from an accounting assistant as the example."
+    },
+    {
+      "type": "compare",
+      "heading": "Same tool, two descriptions",
+      "left": {
+        "label": "Weak",
+        "text": "search_invoices\nSearches invoices.\nInputs: query, status, from, to"
+      },
+      "right": {
+        "label": "Strong",
+        "text": "search_invoices\nFinds invoices we issued to customers. Use it when someone asks what a customer was billed or whether they have paid. Not for supplier bills (use search_bills) or quotes.\ncustomer: full or partial name, such as \"Hartley Foods\"\nstatus: paid, unpaid or overdue\nfrom, to: dates as YYYY-MM-DD\nReturns up to 20 matches, newest first. No match returns an empty list."
+      },
+      "verdict": "The strong one answers the questions the model would otherwise have to guess.",
+      "narration": "Compare the two. The weak one is accurate and nearly useless. Which invoices? What goes in query? What values does status accept? The model has to guess, and it may guess differently each time. The strong version reads like a note to a new colleague. It says what the tool covers, when to reach for it, what to use for the near misses, what the inputs look like and what to expect back."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The five parts, labeled",
+      "parts": [
+        {
+          "kind": "task",
+          "label": "What it does",
+          "text": "Finds invoices we issued to customers, by customer name, status or date."
+        },
+        {
+          "kind": "context",
+          "label": "When to use",
+          "text": "Use it when someone asks what a customer was billed, or whether an invoice has been paid."
+        },
+        {
+          "kind": "constraints",
+          "label": "When not to",
+          "text": "Not for supplier bills (use search_bills) or for quotes that were never invoiced."
+        },
+        {
+          "kind": "input",
+          "label": "Inputs",
+          "text": "customer: full or partial name, such as \"Hartley Foods\". status: paid, unpaid or overdue. from, to: dates as YYYY-MM-DD, such as 2025-03-01."
+        },
+        {
+          "kind": "format",
+          "label": "What comes back",
+          "text": "Up to 20 invoices, newest first: number, date, amount, status. An empty list means no match. Say so, and do not guess."
+        }
+      ],
+      "narration": "Here are the five parts, labeled. What it does, in one plain sentence. When to use it, phrased the way a user would ask. When not to use it, with a pointer to the right tool, which prevents most wrong picks. The inputs: meaning, format and an example value, because models imitate examples closely. And what comes back, including what an empty result means, so the model does not fill a gap with a guess."
+    },
+    {
+      "type": "table",
+      "heading": "Small wording choices that change behaviour",
+      "columns": [
+        "Instead of",
+        "Write",
+        "Why"
+      ],
+      "rows": [
+        [
+          "query",
+          "customer: full or partial name",
+          "The name says what belongs in it"
+        ],
+        [
+          "date",
+          "from: start date, YYYY-MM-DD",
+          "A stated format prevents malformed calls"
+        ],
+        [
+          "Searches invoices",
+          "Finds invoices we issued to customers",
+          "Says what is covered and what is not"
+        ],
+        [
+          "Error 400",
+          "No customer matches. Closest: Hartley Foods",
+          "The model can recover instead of guessing"
+        ]
+      ],
+      "narration": "Small wording choices matter too. An input called query invites anything. An input called customer invites a customer name. State formats, because a model will otherwise invent one. And treat error messages as part of the description. An error that says what went wrong and offers the closest match lets the model recover on its next step, instead of stalling or making something up."
+    },
+    {
+      "type": "steps",
+      "heading": "Test it like a prompt",
+      "steps": [
+        {
+          "title": "Write realistic requests",
+          "text": "Include some that should use the tool and some near misses that should not."
+        },
+        {
+          "title": "Watch what gets picked",
+          "text": "Note wrong picks, skipped calls and badly formed inputs."
+        },
+        {
+          "title": "Find the sentence at fault",
+          "text": "Usually a missing boundary or an unclear input."
+        },
+        {
+          "title": "Edit, then rerun them all",
+          "text": "A fix for one request can break another."
+        }
+      ],
+      "narration": "A description is a prompt, so test it like one. Write a set of realistic requests, including near misses that belong to a different tool. Watch which tool the model picks and what inputs it sends. When it goes wrong, look for the sentence that misled it, or the one that is missing. Then rerun everything, because descriptions interact. Sharpening one tool can pull requests away from its neighbour."
+    },
+    {
+      "type": "bullets",
+      "heading": "Honest limits",
+      "items": [
+        "Every description takes up context, so keep each one tight",
+        "Overlap between tools hurts more than a few extra sentences",
+        "Describe what the tool really does, limits included",
+        "Explain a boundary calmly instead of shouting it"
+      ],
+      "narration": "Some honest limits. Descriptions take up room in the context, so length is not free. In practice, though, vagueness and overlap cause more trouble than a few extra sentences. If two tools do nearly the same job, consider merging them. Describe what the tool really does, limits included, or the model will promise things the tool cannot deliver. And skip the capitals. A boundary explained calmly works better than a warning."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Five parts: what it does, when to use, when not to, inputs, what comes back",
+        "Give each input a clear name, a format and an example value",
+        "Say what an empty result or an error means",
+        "Test with real requests, including near misses"
+      ],
+      "narration": "So, a strong description answers five questions: what the tool does, when to use it, when not to, what each input means and what comes back. Name inputs clearly, show an example value, and say what an empty result means. Then test with real requests. In the exercise you will write descriptions for two tools of your own and have an AI try to choose between them. No code needed."
+    }
+  ],
+  "takeaways": [
+    "A tool description needs five parts: what it does, when to use it, when not to, the inputs and what comes back.",
+    "A when-not-to-use line that points to the right tool prevents most wrong tool picks.",
+    "Give every input a meaning, a format and an example value; models imitate the example.",
+    "Test descriptions with realistic requests and near misses, then rerun all of them after each edit."
+  ],
+  "template": {
+    "title": "Tool description",
+    "body": "[TOOL NAME]\n\nWhat it does: [ONE PLAIN SENTENCE]\n\nUse it when: [THE SITUATIONS OR USER REQUESTS THAT SHOULD TRIGGER IT]\n\nDo not use it for: [NEAR MISSES, AND WHICH TOOL TO USE INSTEAD]\n\nInputs:\n- [INPUT NAME]: [WHAT IT MEANS, FORMAT, EXAMPLE VALUE]\n- [INPUT NAME]: [WHAT IT MEANS, ALLOWED VALUES]\n\nReturns: [WHAT COMES BACK, HOW MUCH, IN WHAT ORDER]\nIf nothing is found: [WHAT THE RESULT LOOKS LIKE AND WHAT TO DO NEXT]"
+  },
+  "exercise": {
+    "task": "Invent two related tools for an assistant you would like to have, for example one that searches your notes and one that searches your email. Write a description for each with the template. Then use the starter: the AI plays an assistant that has only those two tools, and you give it eight varied requests. See which tool it picks, with what inputs, and where it was unsure. Revise the weakest sentence and run the test again.",
+    "starter": "Here are two tool descriptions. Act as an assistant that has only these tools. For each request below, say which tool you would call and with what inputs, or say that neither fits. Then list every place where the descriptions were unclear or overlapped.\n\nTools:\n[PASTE YOUR TWO DESCRIPTIONS]\n\nRequests:\n[PASTE EIGHT REQUESTS]",
+    "checklist": [
+      "Each description says when to use the tool and when not to",
+      "Every input has a meaning, a format and an example value",
+      "Each description says what comes back, including when nothing is found",
+      "At least two test requests were near misses that belong to the other tool",
+      "You changed at least one sentence because of what the test showed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An assistant has search_customers and search_leads. It often searches customers when the user asks about a prospect. Which addition to the search_customers description helps most?",
+      "options": [
+        "IMPORTANT: always choose the correct tool",
+        "This is the most powerful search tool available",
+        "Searches the customer database quickly and accurately",
+        "Not for prospects: use search_leads for those"
+      ],
+      "answer": 3,
+      "why": "A when-not-to-use line with a pointer to the right tool draws the boundary the model was missing. Emphasis and praise add no information."
+    },
+    {
+      "q": "A tool input is described as \"date: the date\". The model sends \"next Friday\" and the call fails. Which rewrite is best?",
+      "options": [
+        "date: the date, which is a required field",
+        "due_date: deadline as YYYY-MM-DD, such as 2025-06-13",
+        "date: please be very careful with this field",
+        "date: a valid date, always supplied in the correct format"
+      ],
+      "answer": 1,
+      "why": "It names what the date means, states the format and shows an example value the model will imitate. The others still leave the format to guesswork."
+    },
+    {
+      "q": "A tool returns an empty list when nothing matches, and the assistant then invents a plausible record. Which part of the description was missing?",
+      "options": [
+        "A longer account of how the tool works inside",
+        "A second example value for each of the inputs",
+        "What an empty result means and what to do then",
+        "A warning that the tool can sometimes be slow to respond"
+      ],
+      "answer": 2,
+      "why": "Without being told that an empty list means no match, the model may fill the gap. Describing what comes back, including the nothing-found case, gives it a correct next move."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "m09-l10",
+  "title": "When Examples Backfire",
+  "summary": "Spot leaked content, surface copying and anchoring, know when a description beats examples, and mark examples as illustrative.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "When Examples Backfire",
+      "sub": "Leaks, surface copying, and tasks that are better described.",
+      "narration": "Say you are launching a hot sauce and want name ideas. To get things moving, you mention two names you like: Inferno Kiss and Dragon Tears. The AI returns thirty names. Volcano Hug. Phoenix Sweat. Lava Whisper. Every one is something fiery followed by something soft. You asked for ideas and received thirty copies of your own. This whole module has argued for examples. This lesson is about the times they hurt."
+    },
+    {
+      "type": "table",
+      "heading": "Three ways examples backfire",
+      "columns": ["Problem", "What you see", "Typical cause"],
+      "rows": [
+        ["Content leakage", "Names, facts or phrases from examples appear in outputs", "Examples treated as source material"],
+        ["Surface overfitting", "Length, opening or structure copied too rigidly", "Examples share accidental features"],
+        ["Anchoring", "Ideas cluster around the examples", "Examples given on an open-ended task"]
+      ],
+      "narration": "There are three patterns to recognize. Content leakage: details from an example, a name, a number, a phrase, turn up in an output where they do not belong. Surface overfitting: the model copies shallow features such as length or sentence shape and misses the deeper point. And anchoring: on an open task, the examples pull every idea into their own neighborhood. All three come from the same strength. The model takes your examples very seriously."
+    },
+    {
+      "type": "compare",
+      "heading": "An open task, anchored and described",
+      "left": {
+        "label": "Anchored by examples",
+        "text": "Suggest 30 names for my hot sauce brand. I like names such as Inferno Kiss and Dragon Tears.\n\nOutput: Volcano Hug, Phoenix Sweat, Lava Whisper, Ember Lullaby..."
+      },
+      "right": {
+        "label": "Described instead",
+        "text": "Suggest 30 names for my hot sauce brand. It is fruit-forward, medium heat, made in small batches in Lisbon. Buyers are home cooks, not heat chasers. Give a wide range: some one-word, some playful, some plain and premium. Group them by approach."
+      },
+      "verdict": "For a wide range of ideas, describe the brief. Examples narrow the field.",
+      "narration": "Here is that prompt, and a rewrite. The rewrite contains no examples at all. It describes the product, the buyer and the range wanted, and it asks for names grouped by approach. For open-ended work such as brainstorming, naming or exploring options, this is often the better route. An example tells the model more like this. When more like this is the opposite of what you want, describe the destination and leave the examples out."
+    },
+    {
+      "type": "bullets",
+      "heading": "When a description works better",
+      "items": [
+        "You want range, not resemblance",
+        "The rule is easy to state exactly, such as a word limit",
+        "The task is familiar and the model's default is fine",
+        "Your only example is a mediocre one"
+      ],
+      "narration": "A description beats examples in a few situations. When you want variety, as we just saw. When the rule is simple to state precisely: under fifty words is clearer as a sentence than as three samples that happen to be short. When the task is so familiar that the model's default is already what you want. And when your only example is mediocre. A weak example can be worse than none, because the model will faithfully reproduce the weakness."
+    },
+    {
+      "type": "prompt",
+      "heading": "Marking examples as illustrative",
+      "label": "Prompt",
+      "text": "Write a welcome message for a new member of our climbing gym.\n\n<examples>\n(two past welcome messages)\n</examples>\n\nThe examples are illustrations, not templates. Take from them only the warm, plain tone and the rough length of 60 to 80 words. Do not reuse their names, details, opening lines or structure.\n\nNew member: Jonas, joined for bouldering, first visit is Thursday evening.",
+      "notes": [
+        "Says what the examples are for",
+        "Lists what to take and what to leave",
+        "Gives real content for the new piece"
+      ],
+      "narration": "When you do keep examples, you can loosen their grip by saying what they are for. The prompt on screen calls them illustrations, names the two things to take from them, tone and rough length, and lists what to leave behind. Being specific is what makes this work. A vague note such as do not copy the examples helps less than naming the features that are free. Expect improvement, not immunity: a strong pattern still pulls."
+    },
+    {
+      "type": "steps",
+      "heading": "Testing a suspect example set",
+      "steps": [
+        { "title": "Search for leaks", "text": "Look in the output for names, numbers and phrases from the examples." },
+        { "title": "Run it without examples", "text": "If the output is as good or better, the examples were not helping." },
+        { "title": "Swap one example", "text": "If outputs lurch to match the new one, you have surface copying." },
+        { "title": "Check for conflicts", "text": "Make sure no example breaks a rule stated in your instructions." }
+      ],
+      "narration": "If you suspect your examples, test them. Scan outputs for names, numbers or phrases lifted from the examples. Run the prompt with the examples removed. If the result is as good or better, they were not earning their place. Swap one example for a very different one and see whether outputs lurch to follow it. And check that no example breaks your own stated rules, because in a conflict the example tends to win."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Watch for leaks, surface copying and anchoring",
+        "Describe instead when you want range or a simple rule",
+        "Say what examples are for and what to ignore",
+        "Test by removing or swapping examples"
+      ],
+      "narration": "Examples are powerful, which is exactly why they can backfire. Watch for leaked content, copied surface features and anchored ideas. Use a description when you want range or the rule is easy to state. When you keep examples, say what they illustrate and what to ignore. And test by taking them out. The exercise asks you to find one prompt of yours where the examples are doing harm, and fix it."
+    }
+  ],
+  "takeaways": [
+    "Examples can leak content, be copied on surface features, or anchor ideas on open-ended tasks.",
+    "Use a clear description when you want range, when the rule is easy to state, or the default is fine.",
+    "To loosen examples, say what they illustrate and name the features that must not be reused.",
+    "Test suspect examples by removing them or swapping one, and compare the outputs."
+  ],
+  "template": {
+    "title": "Illustrative examples note",
+    "body": "[TASK IN ONE SENTENCE]\n\n<examples>\n[EXAMPLE 1]\n\n[EXAMPLE 2]\n</examples>\n\nThe examples are illustrations, not templates.\nTake from them only: [THE FEATURES TO MATCH, SUCH AS TONE, FORMAT, LEVEL OF DETAIL]\nDo not reuse: their topics, names, numbers, opening lines or [ANY OTHER FEATURE THAT MUST VARY]\n\nContent for this one: [THE FACTS OR BRIEF FOR THE NEW OUTPUT]"
+  },
+  "exercise": {
+    "task": "Find a prompt of yours that includes examples, or use the starter. Run it and check the output for the three problems: leaked content, copied surface features and ideas that cluster around the examples. Then make two new versions: one that replaces the examples with a clear description, and one that keeps them but states what they illustrate and what must not be reused. Run both in fresh chats and keep the better one.",
+    "starter": "Give me 15 title ideas for my podcast about personal finance for freelancers. Examples of titles I like: Money Moves, Cash Chat, Wealth Waves.",
+    "checklist": [
+      "You identified which of the three problems appeared in the first output",
+      "Your description-only version states the audience, the aim and the range you want",
+      "Your labeled version names what to take from the examples and what to leave",
+      "You compared all three outputs and can say which approach suited this task"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for twenty tagline ideas and include two you like, both rhyming. All twenty come back rhyming. What is the best change for a wider range?",
+      "options": [
+        "Add five more rhyming examples so that the style becomes clearer",
+        "Ask the model to be twice as creative with its answers",
+        "Drop the examples and describe the brand and the range wanted",
+        "Request fifty taglines this time instead of only twenty"
+      ],
+      "answer": 2,
+      "why": "On an open task, examples anchor the ideas. A description of the brief and the range wanted gives direction without narrowing the field."
+    },
+    {
+      "q": "You suspect the three examples in your prompt are not helping. What is the quickest reliable way to find out?",
+      "options": [
+        "Run the prompt without them and compare the outputs",
+        "Ask the model whether it found the examples useful",
+        "Add three more examples and see whether quality rises",
+        "Rewrite the same examples in a more formal style"
+      ],
+      "answer": 0,
+      "why": "Removing the examples is a direct test. If results are as good or better without them, they were not earning their place. A model's own account of what helped it is not reliable."
+    },
+    {
+      "q": "A customer reply drafted from your examples includes an order number that belongs to one of the example customers. Which added note would best reduce this?",
+      "options": [
+        "Please take extra care to be accurate in every single reply",
+        "Be original, and avoid copying anything that you have seen",
+        "Follow the examples below as closely as you possibly can",
+        "Examples show tone and layout only. Take all details from the customer data"
+      ],
+      "answer": 3,
+      "why": "It says what the examples are for and where real content must come from. Vague requests for care or originality do not tell the model which features are off limits."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "m11-l07",
+  "title": "Edit Beats Create: Start from a Draft",
+  "summary": "Start from your own rough draft and give targeted editing instructions, so the result keeps your facts, your ideas and your voice.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Edit Beats Create: Start from a Draft",
+      "sub": "Your rough draft carries what the model cannot guess.",
+      "narration": "Sam has to tell forty colleagues that the app launch is slipping by two weeks. He asks his assistant to write the announcement. It comes back polished and oddly hollow. It regrets any inconvenience and thanks everyone for their patience. It does not mention the payment certification, the new date, or the thing Sam most wanted to say: that the team caught the problem early. He would have been better off starting badly, on his own."
+    },
+    {
+      "type": "compare",
+      "heading": "Two ways to start",
+      "left": { "label": "Create from scratch", "text": "Write an announcement to the company that our app launch is delayed by two weeks. Professional but warm." },
+      "right": { "label": "Edit my draft", "text": "Here is my rough draft of a launch delay announcement. Keep my wording wherever it already works.\n\nChange only this:\n1. Put the new date, March 17, in the first sentence.\n2. Cut it to under 120 words.\n3. The middle sounds defensive. Make it matter-of-fact.\n\nDo not add facts or reassurances I did not write. List what you changed." },
+      "verdict": "The draft supplies the facts and the voice. The instructions supply the direction.",
+      "narration": "Compare the two starts. On the left, the model has one sentence to work from, so everything else comes from its idea of a typical delay announcement. On the right, Sam pastes his own clumsy draft and names three specific changes. The model now starts from his facts, his emphasis and his way of talking. Its job has shrunk from inventing a message to repairing one, which leaves far less room for generic filler."
+    },
+    {
+      "type": "bigidea",
+      "text": "A rough draft is the richest context you can give.",
+      "sub": "It holds your facts, your priorities and your voice in one paste.",
+      "narration": "Think about what a draft contains, even a bad one. The facts you consider important. The order you would put them in. The words you naturally use. What you chose to leave out. Describing all of that in a prompt would take longer than writing the draft. So write it rough. Bullet fragments count. Your own words are the part that matters, and polish is the part you can delegate."
+    },
+    {
+      "type": "table",
+      "heading": "Name the level of edit",
+      "columns": ["Level", "What changes", "Say this"],
+      "rows": [
+        ["Proofread", "Typos, grammar, punctuation", "Fix errors only. Change nothing else."],
+        ["Tighten", "Fewer words, same sentences and order", "Cut by a third. Keep my phrasing."],
+        ["Restructure", "Order and paragraphing", "Reorder for clarity. Keep my sentences."],
+        ["Rewrite", "The wording, not the ideas", "Rewrite freely. Keep every fact."]
+      ],
+      "narration": "The word improve is a blank check, and many models cash it by rewriting everything. So name the level of edit you want. Proofreading touches errors only. Tightening removes words but keeps your sentences. Restructuring moves things around. A full rewrite keeps the ideas and replaces the wording. These are different jobs. If you want the second and say nothing, you will often get the fourth, and your voice goes with it."
+    },
+    {
+      "type": "prompt",
+      "heading": "What a good edit returns",
+      "label": "Model output",
+      "text": "The launch moves to March 17, two weeks later than planned. Payment certification is taking longer than our provider estimated, and we will not ship checkout without it. We caught this in testing, not in production, which is the good news. Nothing else in the release has changed.\n\nChanges made:\n1. Moved the new date to the first sentence.\n2. Cut the length by more than half: removed two apologies and the timeline history.\n3. Replaced \"unfortunately we had no choice\" with a plain statement of the cause.\nKept as written: your line about catching it in testing.",
+      "notes": [
+        "His facts and his best line, intact",
+        "A change list makes review quick"
+      ],
+      "narration": "Here is what comes back. The new date leads. The cause is stated plainly. And the line Sam cared about, that the team caught this in testing, is still there in his words. Below the text is a change list. Ask for one every time. It turns review from rereading two versions side by side into checking a few items. It also shows at a glance whether the model stayed inside the job you gave it."
+    },
+    {
+      "type": "bullets",
+      "heading": "Four lines for any editing request",
+      "items": [
+        "Say what to keep, not only what to change",
+        "Do not add facts, claims or reassurances I did not write",
+        "If something is unclear, flag it instead of guessing",
+        "List what you changed so I can review it"
+      ],
+      "narration": "Four lines belong in almost every editing request. Say what to keep, because a model told only what to change treats the rest as fair game. Forbid new facts: an editor that invents a reassurance has put words in your mouth. Ask it to flag anything unclear instead of guessing at your meaning. And ask for the change list. Together these keep the model in the role of editor, with you as the author."
+    },
+    {
+      "type": "steps",
+      "heading": "The edit-first habit",
+      "steps": [
+        { "title": "Write it rough", "text": "Five minutes, your own words. Fragments and bullets are fine." },
+        { "title": "Name the problems", "text": "Two or three things you can see are wrong with it." },
+        { "title": "Set the level", "text": "Proofread, tighten, restructure or rewrite." },
+        { "title": "Review the change list", "text": "Accept, reject or adjust each change. You have the final say." }
+      ],
+      "narration": "As a habit, this takes about five minutes. Write it rough, name what is wrong, set the level, review the changes. One honest exception: when you have nothing to say yet, or the text is routine and your voice does not matter, let the model draft first. You can still edit from there. But when a message carries your name and your judgment, start from your own rough version."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A rough draft carries your facts, priorities and voice",
+        "Name the level of edit and the specific changes",
+        "Say what to keep and forbid added facts",
+        "Ask for a change list and review it"
+      ],
+      "narration": "So remember: your draft is context that no prompt can match. Name the level of edit and the specific changes. Say what to keep, forbid new facts, and ask for a change list. In the exercise you will write a rough message of your own and direct the edit, then compare it with a version created from scratch."
+    }
+  ],
+  "takeaways": [
+    "Your rough draft holds facts, emphasis and voice that the model cannot guess from a one-line request.",
+    "\"Improve this\" invites a full rewrite. Name the level of edit and the specific changes you want.",
+    "Say what to keep, forbid new facts, and ask the model to flag unclear parts instead of guessing.",
+    "Ask for a list of changes so that reviewing the edit takes seconds."
+  ],
+  "template": {
+    "title": "Targeted edit",
+    "body": "Here is my draft. I am the author and you are the editor.\n\n<draft>\n[PASTE YOUR ROUGH DRAFT]\n</draft>\n\nLevel of edit: [PROOFREAD / TIGHTEN / RESTRUCTURE / REWRITE]\n\nChange only this:\n1. [SPECIFIC CHANGE]\n2. [SPECIFIC CHANGE]\n3. [SPECIFIC CHANGE]\n\nKeep: [WHAT MUST STAY, SUCH AS A PHRASE, THE TONE OR THE ORDER]. Keep my wording wherever it already works.\n\nDo not add facts, claims or reassurances I did not write. If something is unclear, flag it instead of guessing.\n\nReturn the edited text, followed by a numbered list of what you changed and why."
+  },
+  "exercise": {
+    "task": "Write a rough draft of a message you actually need to send this week. Give yourself five minutes and do not polish it. Then write an edit request that names the level of edit, lists two or three specific changes, says what to keep and asks for a change list. Compare the result with what you get when you ask the AI to write the same message from scratch.",
+    "checklist": [
+      "You wrote the first draft yourself, however rough",
+      "Your request names a level of edit and lists specific changes",
+      "It says what to keep and forbids added facts",
+      "The result came with a list of changes you could check",
+      "The edited version still sounds like you"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You paste a draft and write \"improve this\". The reply is a complete rewrite in a voice that is not yours. What is the most effective change to the request?",
+      "options": [
+        "Add \"please keep it good\" just before the draft text",
+        "Ask the model to improve it more carefully next time",
+        "Paste the draft twice so that it carries more weight",
+        "Name the specific changes and what must be kept"
+      ],
+      "answer": 3,
+      "why": "\"Improve\" sets no limits, so the model changes everything. Specific changes plus an instruction about what to keep define the editing job."
+    },
+    {
+      "q": "You want your email shorter, with your own sentences and their order left intact. Which level of edit should you ask for?",
+      "options": [
+        "A proofread",
+        "A restructure",
+        "A tightening",
+        "A full rewrite"
+      ],
+      "answer": 2,
+      "why": "Tightening removes words while keeping your sentences and order. Proofreading would not shorten it, and the other levels change more than you want."
+    },
+    {
+      "q": "Why does a rough draft of your own usually lead to a better result than a one-line request to write the message?",
+      "options": [
+        "Models put more effort into editing than into writing",
+        "The draft carries your own facts, priorities and voice",
+        "Longer prompts always produce better answers than short ones",
+        "Editing requests are handled by a more accurate model"
+      ],
+      "answer": 1,
+      "why": "The draft is dense context: what you know, what you think matters and how you talk. A one-line request leaves the model to fill all of that with typical content."
+    }
+  ]
+}

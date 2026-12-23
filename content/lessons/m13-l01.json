@@ -1,0 +1,190 @@
+{
+  "id": "m13-l01",
+  "title": "Emails and Messages That Sound Like You",
+  "summary": "Brief the AI with the situation, the relationship, the outcome you want and a sample of your writing, then choose between two lengths.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Emails and Messages That Sound Like You",
+      "sub": "Four things the AI needs before it can write as you.",
+      "narration": "You ask an AI for a quick email to a client. Back comes a message that hopes the email finds him well and apologizes for any inconvenience. You have worked with this person for three years. You would never write that, and he would know it. The model can write a good email. It was never told who the two of you are to each other."
+    },
+    {
+      "type": "compare",
+      "heading": "The gap you are trying to close",
+      "left": {
+        "label": "From a one-line request",
+        "text": "Dear Marcus, I hope this email finds you well. I am writing to inform you that, due to unforeseen circumstances, the launch of your website will unfortunately be delayed. We sincerely apologize for any inconvenience this may cause and appreciate your patience and understanding."
+      },
+      "right": {
+        "label": "Your real email, last month",
+        "text": "Marcus, quick one. Photos are in and they look great, the blue glaze ones especially. Two product pages still need prices from you. Send those by Wednesday and we stay on track. Priya"
+      },
+      "verdict": "The model did not get you wrong. It was never told who you are.",
+      "narration": "Look at the gap. On the left is the draft you get from a one-line request about a delayed website launch. On the right is a real email you sent the same client last month. Short sentences, first name, straight to the point. The left draft is correct and anonymous: the average business email, written for the average client. To close the gap, the model needs four things it cannot see."
+    },
+    {
+      "type": "bullets",
+      "heading": "What the model cannot see",
+      "items": [
+        "The situation: what happened and what is still true",
+        "The relationship: who they are to you and how things stand",
+        "The outcome: what you want them to do or feel",
+        "Your voice: a short sample of how you really write"
+      ],
+      "narration": "First, the situation: what happened and what is still true. Second, the relationship: who this person is to you and how things stand right now. Third, the outcome, meaning what you want them to do or feel after reading. Fourth, your voice, shown through a short sample of your own writing. Leave one out and the model fills that gap with the most common version."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The brief, labeled",
+      "parts": [
+        {
+          "kind": "task",
+          "text": "Draft a message from me to my client Marcus, owner of Saltmarsh Ceramics."
+        },
+        {
+          "kind": "context",
+          "label": "Situation",
+          "text": "The shop launch moves from 14 March to 21 March. The payment provider approved the account a week late. Design, content and testing are on schedule."
+        },
+        {
+          "kind": "context",
+          "label": "Relationship",
+          "text": "Client for three years. First-name terms, direct and friendly. He dislikes surprises and long emails."
+        },
+        {
+          "kind": "goal",
+          "label": "Outcome",
+          "text": "He accepts the new date and chooses homepage option A or B by Thursday."
+        },
+        {
+          "kind": "format",
+          "label": "Two lengths",
+          "text": "Give two versions: a chat message under 50 words and an email under 120 words. List anything you had to assume."
+        },
+        {
+          "kind": "examples",
+          "label": "My writing",
+          "text": "Match the tone, sentence length and sign-off of this email I sent him last month. Do not reuse its content: (email pasted here)"
+        }
+      ],
+      "narration": "Here is the full brief, labeled. Notice how plain it is. The situation is three facts. The relationship takes three short sentences, including the useful detail that Marcus dislikes surprises. The outcome is one line, and it matters most, because it tells the model what the email is for. Last comes your pasted sample, with an instruction to match its tone and rhythm and leave its content alone. Without that clause, models tend to borrow phrases and topics along with the style."
+    },
+    {
+      "type": "prompt",
+      "heading": "Two lengths, one message",
+      "label": "Model output",
+      "text": "CHAT VERSION\nMarcus, heads up: launch moves to 21 March. The payment provider signed off a week late. Everything else is on track. Can you pick homepage A or B by Thursday so the new date holds?\n\nEMAIL VERSION\nSubject: Launch moving to 21 March\n\nMarcus, straight to it. We are moving the launch from 14 to 21 March. The payment provider approved the account a week late, and I will not open a shop that cannot take payments. Design, content and testing are on schedule.\n\nOne thing from you: homepage A or B by Thursday keeps 21 March safe.\n\nPriya",
+      "notes": [
+        "The short version shows which facts are essential",
+        "Same facts and the same ask in both"
+      ],
+      "narration": "The brief also asked for two lengths, and here is why. The short version forces a choice about what is essential, so it shows you the core of the message: the new date, the cause and the ask. The longer one shows what extra detail buys you. Often the short one is the better email. Either way you are choosing between drafts, which is quicker than repairing one."
+    },
+    {
+      "type": "table",
+      "heading": "Same news, different reader",
+      "columns": [
+        "Reader",
+        "What changes"
+      ],
+      "rows": [
+        [
+          "Client of three years",
+          "Short and direct, clear ask, no formal apology"
+        ],
+        [
+          "New client, first project",
+          "More context, an apology, reassurance about what is on track"
+        ],
+        [
+          "Your manager",
+          "Cause, effect on other work, what you need from them"
+        ],
+        [
+          "The project team",
+          "New dates per person, no blame, where to send questions"
+        ]
+      ],
+      "narration": "The relationship line deserves more care than it usually gets. The same delay, told to four different readers, is four different messages. A long-standing client wants it short and straight. A new client needs reassurance, because they have no history to judge you by. So when a draft feels off, check the relationship line first. One sentence about your history often fixes more than five instructions about tone."
+    },
+    {
+      "type": "bullets",
+      "heading": "Before you send",
+      "items": [
+        "Check every fact, date and promise in the draft",
+        "Look for commitments you never made",
+        "Change a phrase or two so it is unmistakably yours",
+        "For a two-line reply, just write it yourself"
+      ],
+      "narration": "Some honest limits. The message goes out under your name, so read every word. Models sometimes add a promise you never made, such as a discount or a guaranteed date, so look for those. A single sample gets you closer to your voice, not all the way, so adjust a phrase or two by hand. And if the message is two lines long, just write it. Briefing takes longer."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Give the situation, the relationship, the outcome and a sample",
+        "The outcome line tells the model what the message is for",
+        "Ask for two lengths and choose",
+        "Read it before it goes out under your name"
+      ],
+      "narration": "To sum up. A message that sounds like you needs four inputs: the facts, who the reader is to you, the outcome you want, and a sample of your real writing. Ask for a short and a longer version, then choose. Check facts and promises before sending. In the exercise you will brief a message you really need to write this week, so pick one you have been avoiding."
+    }
+  ],
+  "takeaways": [
+    "Generic emails come from missing inputs: situation, relationship, outcome and voice.",
+    "State the outcome you want. It tells the model what every sentence should serve.",
+    "Paste a sample of your writing and ask for its style, not its content.",
+    "Ask for two lengths, pick the better one, and check facts and promises before sending."
+  ],
+  "template": {
+    "title": "The sounds-like-me message brief",
+    "body": "Draft a [EMAIL OR CHAT MESSAGE] from me to [NAME AND ROLE].\n\nSituation: [WHAT HAPPENED, THE FACTS, WHAT IS STILL TRUE]\nRelationship: [HOW LONG YOU HAVE KNOWN THEM, HOW FORMAL, HOW THINGS STAND NOW]\nOutcome I want: [WHAT THEY SHOULD DO, DECIDE OR FEEL AFTER READING]\n\nHere is something I wrote recently. Match its tone, sentence length and sign-off, but do not reuse its content:\n[PASTE 100 TO 200 WORDS OF YOUR OWN WRITING]\n\nGive me two versions: one under [SHORT LIMIT] words and one under [LONGER LIMIT] words. Use only the facts above. List anything you had to assume."
+  },
+  "exercise": {
+    "task": "Pick a real message you need to send this week, ideally one you have been putting off. Write a brief with four parts: the situation, your relationship with the reader, the outcome you want, and a pasted sample of your own writing. Ask for two lengths. Then send a bare one-line request for the same message, like the starter, and compare the drafts.",
+    "starter": "Write an email to my landlord asking if I can end my lease two months early.",
+    "checklist": [
+      "Your brief states the facts, so the model does not need to invent any",
+      "One or two sentences describe the relationship and how things stand",
+      "The outcome names what the reader should do, decide or feel",
+      "You pasted a real sample and asked for its style, not its content",
+      "You checked both drafts for facts or promises you did not supply"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for an email declining a vendor's proposal. The draft is stiff and far too apologetic, although you have worked with this vendor for years. What should you add first?",
+      "options": [
+        "An instruction to sound more casual and relaxed",
+        "A request to cut the draft to half its length",
+        "A sentence on your history with this vendor",
+        "A role, such as expert business communicator"
+      ],
+      "answer": 2,
+      "why": "Formality and the amount of apology follow from the relationship. A sentence about your history lets the model set both, which a general request to be casual does far less precisely."
+    },
+    {
+      "q": "Why ask for a short version and a longer version of the same message?",
+      "options": [
+        "The short one shows what is essential, and you choose instead of repair",
+        "The model checks its facts more carefully when it writes two drafts",
+        "Two versions cancel out any details the model happened to invent",
+        "Longer drafts are the safer choice for professional messages"
+      ],
+      "answer": 0,
+      "why": "Compressing forces a decision about what matters, and picking between two drafts is faster than fixing one. Two versions do nothing for accuracy; you still check the facts."
+    },
+    {
+      "q": "You paste a past email as a voice sample. The new draft reuses a joke and a project name from it. What is the best fix?",
+      "options": [
+        "Remove the sample and describe your tone in adjectives",
+        "Paste three more emails so the copied parts are diluted",
+        "Tell the model to be original and creative this time",
+        "Ask for its tone and rhythm only, not its content"
+      ],
+      "answer": 3,
+      "why": "Models imitate examples closely, content included. Stating what to copy and what to leave alone keeps the voice signal while stopping the borrowing."
+    }
+  ]
+}

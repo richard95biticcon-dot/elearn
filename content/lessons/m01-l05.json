@@ -1,0 +1,145 @@
+{
+  "id": "m01-l05",
+  "title": "Why the Same Prompt Gives Different Answers",
+  "summary": "Understand sampling and temperature, use regeneration on purpose, and tighten a prompt when you need the same answer every time.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Why the Same Prompt Gives Different Answers",
+      "sub": "Variation is built in. You can use it or reduce it.",
+      "narration": "You ask an AI for a name for your new newsletter column. It suggests a good one. You forget to copy it, send the identical prompt again, and get a completely different name. Nothing is broken, and the model has not changed its mind. A little randomness is part of how these systems write. Once you know where it comes from, you can use it for variety and squeeze it out for consistency."
+    },
+    {
+      "type": "diagram",
+      "heading": "How the next token gets picked",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Text so far", "sub": "Your prompt plus what is written" },
+        { "label": "Score the options", "sub": "Every possible next token gets a likelihood" },
+        { "label": "Draw one", "sub": "Likely tokens win most often, not always" },
+        { "label": "Repeat", "sub": "Each pick changes what comes after" }
+      ],
+      "caption": "One different pick early on can send the whole answer down another path.",
+      "narration": "At each step, the model does not produce a single next token. It produces a ranking of many possible next tokens, each with a likelihood. Then one is drawn from that ranking. Likely tokens are chosen most of the time, but not every time. This is called sampling. Each choice becomes part of the text the next choice builds on, so one small difference near the start can lead to a very different answer."
+    },
+    {
+      "type": "table",
+      "heading": "Temperature: the variety dial",
+      "columns": ["Setting", "Behaviour", "Suits"],
+      "rows": [
+        ["Low", "Sticks close to the most likely wording", "Sorting, extracting, factual answers"],
+        ["Medium", "Some variety, stays on track", "Everyday chat and writing"],
+        ["High", "More surprising picks, more risk of drift", "Brainstorming, names, fiction"]
+      ],
+      "narration": "The amount of randomness is controlled by a setting called temperature. Low temperature keeps the model close to its top choices, so answers are steadier. High temperature lets less likely choices through, which gives more variety and more risk of wandering. Most chat apps choose the setting for you. Developer tools usually let you change it. Even at the lowest setting, small differences between runs can remain."
+    },
+    {
+      "type": "bullets",
+      "heading": "Regenerating is a tool",
+      "items": [
+        "Creative work: ask again, or ask for many options at once",
+        "Important answers: run twice. Disagreement is a warning sign",
+        "One odd answer may be chance. Regenerate once to find out",
+        "The same miss every time means the prompt needs fixing"
+      ],
+      "narration": "This makes the regenerate button more useful than it looks. For creative work, another run is another idea. For answers that matter, run the prompt twice. If the two runs disagree on a fact, treat that as a warning and check. Agreement is not proof, but disagreement is a clear signal. And when an answer is off, one more run tells you something. If the second try is fine, you hit bad luck. If every try fails the same way, the prompt is the problem."
+    },
+    {
+      "type": "prompt",
+      "heading": "Using variation on purpose",
+      "label": "Prompt",
+      "text": "I edit a neighbourhood newsletter for about 900 households in an old mill town. We are starting a monthly column where long-time residents share a memory of the area.\n\nGive me 12 name ideas for the column. Make them clearly different from each other: some warm, some playful, some plain. 4 words at most.\n\nThen mark the 3 you would shortlist, with one line of reasoning each.",
+      "notes": [
+        "Asks for many options in one go",
+        "Asks for variety outright",
+        "Choosing comes after generating"
+      ],
+      "narration": "When you want variety, ask for it directly. The editor in this prompt does not ask for one name and hope. She asks for twelve, tells the model to make them differ in style, and only then asks for a shortlist. That gives the spread of several regenerations in a single reply, with the options side by side."
+    },
+    {
+      "type": "compare",
+      "heading": "Reducing variation with structure",
+      "left": { "label": "Open", "text": "Where should this go in the newsletter?\n\n\"Grey tabby cat missing since Tuesday near Elm Road. Answers to Biscuit.\"" },
+      "right": { "label": "Closed", "text": "Sort the submission into one section: Events, For Sale, Lost and Found, Notices.\nReply with the section name only.\n\nExamples:\n\"Piano, good condition, 150 or nearest offer\" -> For Sale\n\"Street party on Mill Lane, 12 July, 2 pm\" -> Events\n\nSubmission: \"Grey tabby cat missing since Tuesday near Elm Road. Answers to Biscuit.\"" },
+      "verdict": "Fewer open choices means fewer ways for two runs to differ.",
+      "narration": "The same editor also sorts reader submissions, and there she wants the same answer every time. The open prompt on the left can come back as a sentence, a paragraph or a suggestion for a brand new section. The prompt on the right closes the choices: four allowed sections, a reply of the section name only, and two examples of the pattern. Very little is left for chance to change."
+    },
+    {
+      "type": "steps",
+      "heading": "When you need the same answer twice",
+      "steps": [
+        { "title": "Narrow the task", "text": "One job per prompt. Fewer decisions, fewer differences." },
+        { "title": "Limit the choices", "text": "Give a closed list of allowed answers where you can." },
+        { "title": "Fix the format", "text": "Spell out the exact shape of the reply." },
+        { "title": "Show an example or two", "text": "The model copies the pattern it is shown." },
+        { "title": "Lower the temperature", "text": "If your tool exposes the setting, turn it down for repeatable tasks." }
+      ],
+      "narration": "Those moves work in general. Narrow the task. Limit the allowed answers. Fix the format. Show an example or two, because models imitate examples closely. And if your tool exposes temperature, lower it for repeatable work. Later modules go much further on structure and examples. For now, know the honest limit: these steps shrink the variation a great deal, but they do not guarantee identical output."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Models sample each token, so identical prompts can give different answers",
+        "Use it: regenerate, or ask for many varied options",
+        "Reduce it: closed choices, fixed format, examples, lower temperature"
+      ],
+      "narration": "The short version. A model samples its words, so the same prompt can produce different answers. That is useful when you want ideas: regenerate, or ask for many options at once. When you want consistency, close the choices, fix the format and show examples. In the exercise you will do both: watch a creative prompt vary, then write a sorting prompt that gives the same answer three times running."
+    }
+  ],
+  "takeaways": [
+    "Models pick each token with some randomness, called sampling, so the same prompt can give different answers.",
+    "Temperature sets how much variety there is. Chat apps usually choose it for you.",
+    "Regenerate for fresh ideas, and to test whether a bad answer was chance or a prompt problem.",
+    "For consistency: narrow the task, close the choices, fix the format and show examples."
+  ],
+  "template": {
+    "title": "Low-variation sorting prompt",
+    "body": "[TASK IN ONE SENTENCE]\n\nAllowed answers: [CLOSED LIST OF OPTIONS]\nIf none fit, answer: [FALLBACK ANSWER]\n\nReply in exactly this form, with nothing else:\n[EXACT OUTPUT FORMAT]\n\nExamples:\n[EXAMPLE INPUT 1] -> [EXAMPLE OUTPUT 1]\n[EXAMPLE INPUT 2] -> [EXAMPLE OUTPUT 2]\n\nInput: [THE ITEM TO PROCESS]"
+  },
+  "exercise": {
+    "task": "Part one: send the starter prompt three times, using regenerate or three fresh chats, and note how the answers differ. Part two: write a sorting prompt for something you really sort, such as emails, expenses or feedback. Give a closed list of categories, an exact reply format and two examples. Run it three times on the same input and check whether the answers match.",
+    "starter": "Suggest a name for a neighbourhood running club.",
+    "checklist": [
+      "You ran the creative prompt at least three times and saw different answers",
+      "Your sorting prompt gives a closed list of allowed answers",
+      "It states the exact reply format and includes two examples",
+      "Three runs on the same input returned the same category"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You run the same prompt twice and get two differently worded answers. What is the best explanation?",
+      "options": [
+        "The model learned from your first attempt and improved on it",
+        "The model samples among likely next tokens, so runs can differ",
+        "The second request was routed to a weaker version of the model",
+        "The app quietly rewrote your prompt before sending it again"
+      ],
+      "answer": 1,
+      "why": "Each token is drawn from a ranking of likely options with some randomness. A different early pick leads to different wording, with no learning involved."
+    },
+    {
+      "q": "You need 500 invoices tagged with one of four expense categories, and the same invoice must always get the same tag. Which change helps most?",
+      "options": [
+        "Ask the model to think creatively about each invoice that it reads",
+        "Regenerate each answer until the tag looks right to you",
+        "Add the words 'please be consistent' at the end of the prompt",
+        "List the four tags, fix the reply format and show two examples"
+      ],
+      "answer": 3,
+      "why": "Closing the choices, fixing the format and showing examples leaves little room for runs to differ. Asking for consistency without structure changes little."
+    },
+    {
+      "q": "You ask a factual question twice. One answer says a bridge opened in 1932, the other says 1937. What should you conclude?",
+      "options": [
+        "The second answer is right, because it is the more recent one",
+        "The first answer is right, because first answers are the best",
+        "The model is unsure, so confirm the date in a reliable source",
+        "The real date is probably about halfway between the two"
+      ],
+      "answer": 2,
+      "why": "When repeated runs disagree on a fact, the model has no firm answer. Treat the disagreement as a signal to verify elsewhere."
+    }
+  ]
+}

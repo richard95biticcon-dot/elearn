@@ -1,0 +1,134 @@
+{
+  "id": "m14-l10",
+  "title": "Critical Reading: Finding the Flaws",
+  "summary": "Have an AI test whether an argument holds up by surfacing its assumptions, missing evidence and alternative explanations, each tied to a quoted passage.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Critical Reading: Finding the Flaws",
+      "sub": "True facts can still add up to a weak argument.",
+      "narration": "Elena reads an opinion piece in her local paper. A middle school banned phones, math scores went up, fights went down, and the writer concludes that every school in the district should do the same. It is persuasive, and she agrees with it, which is exactly when a second look is hardest. Suppose every number in the piece is accurate. Does the conclusion follow? That is a different question from fact-checking, and an AI can help you ask it well."
+    },
+    {
+      "type": "prompt",
+      "heading": "The article",
+      "label": "Article excerpt",
+      "text": "Phone ban proves itself\n\nLast September, Westbrook Middle School banned phones during the school day. The results are in: average math scores rose six points and reported fights fell by a third. Teachers say students are \"finally paying attention.\"\n\nCritics said a ban could not be enforced. They were wrong. The same year, Westbrook welcomed a new principal and a revised math curriculum, and the school has never been stronger.\n\nThe lesson is obvious. Every school in the district should ban phones now.",
+      "notes": [
+        "Evidence: before and after, one school",
+        "Two other changes, mentioned in passing",
+        "One school, district-wide conclusion"
+      ],
+      "narration": "Here is the core of the piece. Read it the way most of us read: quickly, for the gist. Phones banned, results better, case closed. Now look at what the margin notes point to. The evidence is a before and after comparison at one school. Two other changes happened the same year and get a passing mention. And the conclusion jumps from one school to a whole district. A skilled reader spots these. A good prompt gets the model to look for them on purpose."
+    },
+    {
+      "type": "compare",
+      "heading": "Ask for an analysis, not an opinion",
+      "left": { "label": "Opinion request", "text": "What do you think of this article?" },
+      "right": { "label": "Analysis request", "text": "Analyze the argument in this article. State its main claim and the evidence offered. Then list the assumptions it depends on, the evidence that is missing, and other explanations for the results. Quote the passage each point refers to." },
+      "verdict": "Name the checks you want run.",
+      "narration": "Ask what do you think, and you tend to get a summary followed by polite balance: some strengths, some limitations, more research needed. Hint that you liked the piece, and the reply often leans your way. The request on the right names the checks. It asks the model to lay out the argument, then look for three things: unstated assumptions, missing evidence and other explanations. And it requires a quote for every point."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three questions for any argument",
+      "layout": "hub",
+      "nodes": [
+        { "label": "The claim", "sub": "The ban caused the gains" },
+        { "label": "Assumptions", "sub": "What must be true for this to follow?" },
+        { "label": "Missing evidence", "sub": "What would a careful reader need to see?" },
+        { "label": "Other explanations", "sub": "What else could produce these results?" }
+      ],
+      "caption": "Each answer should point at a quoted passage.",
+      "narration": "Those three questions do most of the work in critical reading. Assumptions: what has to be true for the conclusion to follow, though the writer never says it? Missing evidence: what would a careful reader need to see, such as results from similar schools that kept their phones? Other explanations: what else could have produced the same numbers? You can put these questions to a news article, a sales deck, a research summary or your own draft."
+    },
+    {
+      "type": "prompt",
+      "heading": "What the analysis finds",
+      "label": "Model output",
+      "text": "Main claim: the phone ban caused higher scores and fewer fights.\n\n1. Other explanation. \"Westbrook welcomed a new principal and a revised math curriculum\". Either could account for the math gains. The article does not separate them from the ban.\n\n2. Missing evidence. \"average math scores rose six points\". No comparison with schools that kept phones, and no earlier years to show normal variation.\n\n3. Assumption. \"Every school in the district should ban phones\". Assumes one school's result will hold everywhere.\n\nMost serious: point 1. It alone could explain the score gains.",
+      "notes": [
+        "Every point starts from a quote",
+        "Flaws ranked by how much they matter"
+      ],
+      "narration": "The analysis comes back anchored to the text. The strongest point uses the writer's own sentence: a new principal and a new math curriculum arrived the same year, and either could explain the scores. The second notes that there is no comparison school and no earlier years. The third flags the jump from one school to all of them. Because each point starts with a quote, Elena can check that the model is criticizing this article and not one it imagined."
+    },
+    {
+      "type": "bullets",
+      "heading": "Make the critique fair",
+      "items": [
+        "Ask for the argument in its strongest form before the flaws",
+        "Ask which flaws would change the conclusion and which are minor",
+        "Ask what evidence would make the argument convincing",
+        "Treat other explanations as questions to check, not findings"
+      ],
+      "narration": "A warning about this technique. Ask a model for flaws and it will find some in anything, including sound work. So build in fairness. Have it state the argument in its strongest form first. Ask it to rank the flaws by whether they would change the conclusion. Ask what evidence would make the case convincing. And remember that an alternative explanation is a possibility to investigate. The ban may well have worked. The article has simply not shown it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask whether the conclusion follows, not only whether facts are true",
+        "Name the checks: assumptions, missing evidence, other explanations",
+        "Require a quote for every point, and check the quotes",
+        "Rank the flaws, and test the pieces you agree with"
+      ],
+      "narration": "Keep these. Critical reading asks whether the conclusion follows from the evidence. Name the three checks: assumptions, missing evidence, other explanations. Require a quoted passage for each point and confirm the quotes are really in the text. Have the flaws ranked, so small ones do not bury the big one. And use this most on writing you already agree with, since that is where your guard is lowest. The exercise gives you an argument to practice on."
+    }
+  ],
+  "takeaways": [
+    "Critical reading asks whether the conclusion follows, even if every fact is true.",
+    "Name the checks: unstated assumptions, missing evidence and alternative explanations.",
+    "Require a quoted passage for every point, then confirm the quotes are in the text.",
+    "Have flaws ranked by impact. A model asked for flaws will find some in anything."
+  ],
+  "template": {
+    "title": "The argument audit",
+    "body": "<article>\n[PASTE THE ARTICLE OR ARGUMENT]\n</article>\n\nAnalyze the argument in the article above. I want to know whether the conclusion follows from the evidence, not whether you agree with it.\n\n1. Main claim and the evidence offered for it, stated in the strongest fair form.\n2. Assumptions: what must be true for the conclusion to follow, but is not stated or supported.\n3. Missing evidence: what a careful reader would need to see.\n4. Other explanations: what else could account for the evidence presented.\n\nFor every point in 2 to 4, quote the exact passage it refers to. Then rank the points by how much each would change the conclusion, and say what evidence would make the argument convincing. Where the argument is sound, say so."
+  },
+  "exercise": {
+    "task": "Find a short opinion piece, product case study or persuasive post, ideally one you agree with, or use the starter. Write a prompt asking for the main claim, the assumptions, the missing evidence and other explanations, with a quote for every point and the flaws ranked by importance. Run it, check that each quote really appears in the text, and decide which single flaw matters most.",
+    "starter": "Since our cafe started playing classical music in March, the average spend per customer has gone up by a tenth. We also launched a new lunch menu that month. Clearly the music makes people spend more, and every cafe should try it.",
+    "checklist": [
+      "Your prompt names assumptions, missing evidence and other explanations",
+      "Every point in the answer quotes a passage that is really in the text",
+      "The flaws are ranked by how much they affect the conclusion",
+      "You asked what evidence would make the argument convincing"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A report says: \"After we redesigned the website in November, sales rose 20 percent in December. The redesign worked.\" Which question exposes the biggest weakness?",
+      "options": [
+        "Is the 20 percent figure rounded correctly?",
+        "What else could explain a sales rise in December?",
+        "Who was responsible for designing the new website?",
+        "Is the report written in a professional tone?"
+      ],
+      "answer": 1,
+      "why": "The argument assumes the redesign caused the rise. December often brings seasonal buying, so an alternative explanation could account for the whole result."
+    },
+    {
+      "q": "An AI critique of an article says, \"The author ignores economic factors.\" You cannot find where in the article that applies. What would have prevented this?",
+      "options": [
+        "Requiring a quoted passage for every point it makes",
+        "Asking the model to write a much longer critique",
+        "Telling the model that the article is controversial",
+        "Asking for the critique in the form of a table"
+      ],
+      "answer": 0,
+      "why": "A required quote anchors each criticism to the text. Without it the model can produce generic objections that would fit any article."
+    },
+    {
+      "q": "You ask an assistant to find the flaws in a well-argued report, and it returns eight. What is the best next step?",
+      "options": [
+        "Reject the report, since eight flaws is a lot",
+        "Ignore the list, since the model was told to find flaws",
+        "Ask for eight more, to be thorough",
+        "Ask which of them would change the conclusion, and why"
+      ],
+      "answer": 3,
+      "why": "A model asked for flaws will supply some for almost any text. Ranking them by their effect on the conclusion separates the serious ones from the noise."
+    }
+  ]
+}

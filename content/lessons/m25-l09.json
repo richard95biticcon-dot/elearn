@@ -1,0 +1,134 @@
+{
+  "id": "m25-l09",
+  "title": "Human Oversight for High-Stakes Work",
+  "summary": "Design a human review step for medical, legal, financial and safety-relevant AI output that catches errors instead of rubber-stamping them.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Human Oversight for High-Stakes Work",
+      "sub": "A review only counts if the reviewer had a fair chance to say no.",
+      "narration": "A physiotherapy clinic uses AI to turn therapists' notes into after-care instructions for patients. A clinician approves every draft before it goes out, so there is human oversight. In practice the clinician has forty drafts and ten spare minutes, the drafts read well, and the approve button is right there. One day a draft tells a patient to do an exercise their notes ruled out. It was approved in four seconds. The process had a human in it. It did not have a check."
+    },
+    {
+      "type": "table",
+      "heading": "Where qualified review is not optional",
+      "columns": ["Domain", "Example output", "Who reviews"],
+      "rows": [
+        ["Medical", "Patient instructions, symptom advice", "A licensed clinician"],
+        ["Legal", "Contracts, filings, legal advice", "A qualified lawyer"],
+        ["Financial", "Tax positions, investment advice", "A qualified accountant or adviser"],
+        ["Safety", "Procedures for machinery, chemicals, sites", "A competent safety professional"]
+      ],
+      "narration": "Some outputs can hurt people when they are wrong: medical instructions, legal documents, financial advice, safety procedures. In these areas a fluent draft is the easy part. Someone qualified has to check it, and that person carries the responsibility. The AI holds no license and cannot be accountable. This applies to personal use as well. For your own health, legal or money questions, use AI to understand terms and prepare questions, then take the decision to a professional."
+    },
+    {
+      "type": "bigidea",
+      "text": "The more often the AI is right, the harder it gets to keep checking it properly.",
+      "sub": "This pull toward trusting the machine is called automation bias.",
+      "narration": "Here is the trap. When a system is right most of the time, people stop looking closely. The drafts read smoothly, yesterday's forty were fine, and attention drifts. This tendency has a name: automation bias. It means the review step tends to get weaker as the AI gets better, while the rare error stays just as harmful. So you cannot rely on reviewers trying harder. You have to design the review so that a real check is the easy path."
+    },
+    {
+      "type": "compare",
+      "heading": "Rubber stamp versus real check",
+      "left": {
+        "label": "Rubber stamp",
+        "text": "Reviewer sees only the polished draft\nOne Approve button\n40 drafts in 10 minutes\nNo record of what was checked\nNobody knows how often drafts get changed"
+      },
+      "right": {
+        "label": "Real check",
+        "text": "Reviewer sees the draft beside the source notes\nUncertain points are flagged at the top\nA short list of items to confirm, such as restrictions and repetitions\nRealistic time per draft\nEdits and rejections are counted"
+      },
+      "verdict": "If approving takes one click and checking takes ten minutes, you will get clicks.",
+      "narration": "Two designs, side by side. On the left the reviewer sees a finished draft and a single button, with far too little time. On the right the draft sits next to the therapist's original notes. The uncertain points are pulled to the top. The reviewer confirms a few named items, such as restrictions and repetitions, and has realistic time to do it. Changes and rejections are counted. Both have a human in the loop. Only one gives that human a fair chance."
+    },
+    {
+      "type": "prompt",
+      "heading": "Make the AI prepare the review",
+      "label": "System prompt",
+      "text": "Draft after-care instructions from the therapist's notes. Then add a section called For the reviewer:\n\n1. Source check: for each instruction, the line of the notes it is based on.\n2. Not in the notes: anything you added that the notes do not state.\n3. Uncertain: anything ambiguous in the notes, and how you read it.\n4. Must confirm: every restriction, number of repetitions and warning sign.\n\nDo not present the draft as final. A clinician reviews and signs every version.",
+      "notes": [
+        "The draft arrives with its own checklist",
+        "Additions and guesses are surfaced, not buried"
+      ],
+      "narration": "The prompt can do part of this work. On screen, the model is asked to add a section for the reviewer after the draft: which line of the notes each instruction comes from, anything it added that the notes do not say, anything it found ambiguous, and the specific items that must be confirmed. Reviewing stops being a pleasant read and becomes checking a list against a source. It does not replace the clinician's judgment, and the model's list of its own doubts may be incomplete."
+    },
+    {
+      "type": "steps",
+      "heading": "Designing a check that is real",
+      "steps": [
+        { "title": "Name a qualified reviewer", "text": "Someone with the expertise and the authority to reject." },
+        { "title": "Show the source", "text": "Put the evidence beside the draft, so checking is easy." },
+        { "title": "Make approval specific", "text": "Confirm named items. Avoid a single approve-all button." },
+        { "title": "Match volume to attention", "text": "Fewer, better reviews. Route the riskiest items to people first." },
+        { "title": "Measure the review", "text": "Track edits and rejections. Zero changes for months is a warning." }
+      ],
+      "narration": "Five design choices make the difference. Name a reviewer who is qualified and has the authority to say no. Put the source beside the draft. Make approval specific, so the reviewer confirms named items. Keep the volume within what a person can really attend to, and send the riskiest items to people first. And measure the review itself. If reviewers have changed nothing for three months, either the AI is perfect or nobody is looking. Bet on the second."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "High-stakes output needs review by a qualified, accountable person",
+        "Automation bias turns easy approvals into rubber stamps",
+        "Show sources, flag doubts and confirm specific items",
+        "Measure the review: no changes ever is a warning sign"
+      ],
+      "narration": "To recap. Medical, legal, financial and safety-relevant output needs review by a qualified person who is accountable for it. Because people drift toward trusting a system that is usually right, design the check: sources beside the draft, doubts flagged, specific items confirmed, realistic volume, and a count of what reviewers change. In the exercise you will write a prompt that makes an AI draft arrive ready for a real review."
+    }
+  ],
+  "takeaways": [
+    "Medical, legal, financial and safety-relevant output needs review by a qualified, accountable person.",
+    "Automation bias makes people approve fluent drafts without checking. Plan for it.",
+    "Design the review: source beside the draft, doubts flagged, named items to confirm, realistic volume.",
+    "Measure the review. If nothing is ever changed, nobody is really checking."
+  ],
+  "template": {
+    "title": "Draft with a reviewer packet",
+    "body": "Draft [THE DOCUMENT] based only on the source material inside the source tags. A qualified [REVIEWER ROLE] will review it before it is used, so do not present it as final.\n\nAfter the draft, add a section called For the reviewer:\n1. Source check: for each key statement, the part of the source it is based on.\n2. Not in the source: anything you added, assumed or inferred.\n3. Uncertain: anything ambiguous or missing in the source, and how you handled it.\n4. Must confirm: every [HIGH-RISK ITEMS, FOR EXAMPLE DOSES, DEADLINES, AMOUNTS, LEGAL CLAUSES, SAFETY LIMITS].\n\n<source>\n[PASTE THE SOURCE MATERIAL, WITH PERSONAL DETAILS REMOVED]\n</source>"
+  },
+  "exercise": {
+    "task": "Choose a piece of work where a mistake would matter: a summary of contract terms, safety steps for a piece of equipment, a note about a financial decision. Use the template to produce a draft with a reviewer packet from a source document you have. Then act as the reviewer: check every item under Must confirm against the source, and note anything the packet missed. Finally, write down who the qualified reviewer would be in real use.",
+    "checklist": [
+      "The draft is based on a source you pasted, not on the model's memory",
+      "The reviewer section lists additions and uncertain points separately",
+      "You checked each must-confirm item against the source yourself",
+      "You read the source directly to see whether the packet missed anything",
+      "You named the qualified person who would review this in real use"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A senior accountant approves AI-drafted client tax summaries. Reviewers get through about 60 an hour and have not changed a single one in months. What does this suggest?",
+      "options": [
+        "The AI is now accurate enough to remove the review step",
+        "The reviewers should be replaced by a second AI model",
+        "The review has likely become a rubber stamp and needs redesign",
+        "The firm should add a second approve button for safety"
+      ],
+      "answer": 2,
+      "why": "Very high volume with zero changes is the signature of automation bias. The check exists on paper only; it needs sources, specific items to confirm and realistic volume."
+    },
+    {
+      "q": "Which change does the most to make human review of AI-drafted safety procedures meaningful?",
+      "options": [
+        "Adding a note to each draft saying it was written with care",
+        "Asking the AI to state how confident it is in the draft",
+        "Giving reviewers a larger approve button and a shorter form",
+        "Showing the source beside the draft with listed items to confirm"
+      ],
+      "answer": 3,
+      "why": "A real check compares the draft against evidence. Sources beside the draft and named items to confirm make checking the easy path; reassurance and confidence statements do not."
+    },
+    {
+      "q": "You have a worrying symptom and an AI chat tool. What is the most appropriate use of the tool?",
+      "options": [
+        "Ask it for a diagnosis and follow the treatment it suggests",
+        "Use it to understand terms and prepare questions for a doctor",
+        "Ask it three times and go with the majority answer",
+        "Avoid it completely, since it cannot discuss health at all"
+      ],
+      "answer": 1,
+      "why": "For personal high-stakes questions, AI is useful for understanding and preparation. The decision belongs with a qualified professional who can examine you and is accountable."
+    }
+  ]
+}

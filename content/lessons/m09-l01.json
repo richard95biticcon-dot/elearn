@@ -1,0 +1,147 @@
+{
+  "id": "m09-l01",
+  "title": "Why Examples Are the Strongest Signal",
+  "summary": "See why a model follows a pattern more readily than a description, and add real examples to prompts that words alone cannot pin down.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Why Examples Are the Strongest Signal",
+      "sub": "A description has to be interpreted. An example only has to be matched.",
+      "narration": "Say you run a small online plant shop. You ask an AI for product blurbs and describe what you want: short, warm, a little funny, practical. Back comes cheerful marketing copy that could belong to any shop on the internet. You add more adjectives. It gets more cheerful. What finally works is pasting in three of your old blurbs. This lesson explains why that beats every adjective you tried."
+    },
+    {
+      "type": "bigidea",
+      "text": "A model continues patterns. Hand it the pattern and there is far less left to guess.",
+      "sub": "Describing asks the model to translate. Showing does not.",
+      "narration": "A language model produces text by predicting what plausibly comes next, given everything in front of it. A description such as warm and a little funny still has to be turned into actual sentences, and there are thousands of ways to do that. An example already is a sentence. The model does not have to interpret it, only continue the pattern. That is why a pattern to match usually outweighs a description of the pattern."
+    },
+    {
+      "type": "compare",
+      "heading": "Described versus shown",
+      "left": {
+        "label": "Description only",
+        "text": "Write a product blurb for a snake plant. Keep it short, warm and a little funny, with practical care info."
+      },
+      "right": {
+        "label": "With examples",
+        "text": "Write a product blurb for a snake plant in the style of these.\n\nPothos: Forgives everything. Missed a watering? It shrugs. Low light to bright shade, water when the top inch is dry.\n\nFiddle leaf fig: Gorgeous and dramatic about it. Bright light, no drafts, and do not move it once it is happy."
+      },
+      "verdict": "The examples settle length, rhythm, humor and how care info is given, all at once.",
+      "narration": "Here are both versions. The left one is a reasonable description, and the model will write something short, warm and funny by its own definition of those words. The right one shows two real blurbs. Look at what they settle without a word of instruction: about twenty words, a line of personality first, clipped sentences, care details last, no exclamation marks. You would never think to write all of that down."
+    },
+    {
+      "type": "diagram",
+      "heading": "What one example carries",
+      "layout": "hub",
+      "nodes": [
+        { "label": "One example" },
+        { "label": "Length", "sub": "About twenty words" },
+        { "label": "Structure", "sub": "Personality first, care last" },
+        { "label": "Voice", "sub": "Dry, clipped, affectionate" },
+        { "label": "Detail level", "sub": "Two or three care facts" },
+        { "label": "Punctuation", "sub": "No exclamation marks" }
+      ],
+      "caption": "Each of these would need its own instruction. The example delivers them together.",
+      "narration": "This is the real advantage. A single example carries many decisions at once: length, structure, voice, level of detail, even punctuation habits. Spelling out each of those takes a paragraph of rules, and you would still miss some, because much of what you know about good output is hard to put into words. You recognize the right blurb when you see it. Examples let you hand that recognition straight to the model."
+    },
+    {
+      "type": "bullets",
+      "heading": "When showing beats telling",
+      "items": [
+        "A voice or style you can recognize but not define",
+        "A house format with many small conventions",
+        "Judgment calls: what counts as good here",
+        "Output that must arrive in an exact shape"
+      ],
+      "narration": "Reach for examples when what you want is easier to recognize than to define. Voice is the classic case. So is a house format with lots of small conventions, such as the way your team writes ticket titles. Examples also help with judgment calls, where good depends on local taste, and with output that must arrive in an exact shape. For a plain, familiar task, a clear description is often enough, and you can skip examples entirely."
+    },
+    {
+      "type": "prompt",
+      "heading": "Describe and show together",
+      "label": "Prompt",
+      "text": "Write a product blurb for the plant below.\n\nBlurbs are about 20 words: one line of personality, then light and watering needs.\n\n<examples>\nPothos: Forgives everything. Missed a watering? It shrugs. Low light to bright shade, water when the top inch is dry.\n\nFiddle leaf fig: Gorgeous and dramatic about it. Bright light, no drafts, and do not move it once it is happy.\n</examples>\n\nPlant: ZZ plant. Tolerates low light, water every 2 to 3 weeks, toxic to pets.",
+      "notes": [
+        "A short description states the rule",
+        "Examples show the rule in action",
+        "The real input sits apart, at the end"
+      ],
+      "narration": "The strongest prompts do both. A short description states the rule, so the model knows which features of the examples matter. The examples show what following the rule looks like. The real input sits apart at the end. One caution: make sure the two agree. If the description says twenty words and the examples run to sixty, the model will tend to follow the examples."
+    },
+    {
+      "type": "bullets",
+      "heading": "The price of a strong signal",
+      "items": [
+        "Examples are copied closely, quirks included",
+        "A flaw in one example can spread to every output",
+        "Examples take up space in the prompt"
+      ],
+      "narration": "A strong signal cuts both ways. The model imitates examples closely, including things you never meant to teach: a repeated opening word, a topic, a typo. If every example mentions watering, expect watering in every output, whether it fits or not. Examples also take up room in the prompt. So choose them as you would choose samples for a new colleague: real, clean and typical of what you want more of."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A pattern to match outweighs a description of it",
+        "One example carries many decisions at once",
+        "State the rule briefly, then show it",
+        "Make sure examples and instructions agree"
+      ],
+      "narration": "Keep these. A model continues patterns, so showing usually beats describing. One example carries decisions you would struggle to list. Pair a short description with a few examples, and check that they agree, because the examples tend to win a disagreement. Now the exercise: take something you keep describing to an AI, and show it instead."
+    }
+  ],
+  "takeaways": [
+    "Models continue patterns, so an example to match usually outweighs a description of what you want.",
+    "One example settles length, structure, voice and detail at once, including things you would never write down.",
+    "Combine a one-line description of the rule with a few real examples, and keep the real input separate.",
+    "If examples and instructions disagree, the model tends to follow the examples. Fix the examples."
+  ],
+  "template": {
+    "title": "Describe, then show",
+    "body": "[TASK IN ONE SENTENCE]\n\nWhat good output looks like: [ONE OR TWO SENTENCES ON LENGTH, STRUCTURE AND TONE]\n\n<examples>\n[EXAMPLE 1, A REAL PIECE YOU WERE HAPPY WITH]\n\n[EXAMPLE 2, ON A DIFFERENT SUBJECT]\n\n[EXAMPLE 3, OPTIONAL]\n</examples>\n\nThe examples show the style and shape to match. Do not reuse their content.\n\nNow write one for: [THE NEW INPUT]"
+  },
+  "exercise": {
+    "task": "Pick something you regularly ask an AI to write in a particular way: a status update, a product listing, a social post, a meeting summary. First run a description-only prompt, or use the starter. Then add two or three real examples you were happy with, keep one line of description, and run it again in a fresh chat. Compare both outputs with what you would have written yourself.",
+    "starter": "Write a weekly status update for my manager about the website redesign. Keep it brief, clear and honest about risks.",
+    "checklist": [
+      "Your second prompt contains two or three real examples of output you liked",
+      "The examples are clearly separated from the new input",
+      "Your one-line description agrees with what the examples show",
+      "You can name two things the second output got right that you never stated"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You tell an AI to write in a 'crisp, confident, understated' voice and the result still sounds generic. What is the most likely reason?",
+      "options": [
+        "The model does not understand adjectives about tone",
+        "Many styles fit those words, so the model picks a common one",
+        "The prompt is too short for the model to take the request seriously",
+        "Voice instructions only take effect in a system prompt"
+      ],
+      "answer": 1,
+      "why": "A description has to be turned into sentences, and many styles fit the same adjectives. An example removes that guesswork by showing the actual pattern."
+    },
+    {
+      "q": "Your prompt says 'keep each summary under 40 words', but the three example summaries you pasted are about 90 words each. What will the model most likely produce?",
+      "options": [
+        "Summaries under 40 words, since rules outrank examples",
+        "An error message that points out the conflict",
+        "Alternating short and long summaries",
+        "Summaries near 90 words, following the examples"
+      ],
+      "answer": 3,
+      "why": "When a description and the examples disagree, models tend to follow the pattern they were shown. Fix the examples so they obey your own rule."
+    },
+    {
+      "q": "For which task is adding examples likely to help the most?",
+      "options": [
+        "Writing release notes in your team's house style",
+        "Converting a temperature of 68 degrees Fahrenheit to Celsius",
+        "Listing the capital cities of five European countries",
+        "Translating one short sentence from English into Spanish"
+      ],
+      "answer": 0,
+      "why": "A house style is easy to recognize and hard to define, which is where examples earn their place. The other tasks are familiar, and a plain request is enough."
+    }
+  ]
+}

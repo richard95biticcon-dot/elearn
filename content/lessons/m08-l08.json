@@ -1,0 +1,141 @@
+{
+  "id": "m08-l08",
+  "title": "Dense but Clear: Trimming a Prompt",
+  "summary": "Cut filler, hedges and repetition from a prompt without cutting meaning, and avoid shorthand that the model has to decode.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Dense but Clear: Trimming a Prompt",
+      "sub": "Every sentence should change the answer. Cut the ones that do not.",
+      "narration": "Long prompts have a reputation for being better prompts. Sometimes they are. But many long prompts are long the way a nervous email is long: full of throat-clearing, apologies and the same request made three different ways. All of that is text the model has to read and weigh, and none of it changes the answer. This lesson is about cutting what carries no meaning, and knowing when to stop."
+    },
+    {
+      "type": "compare",
+      "heading": "Fewer words, more information",
+      "left": {
+        "label": "Bloated",
+        "text": "Hi! I hope this is okay to ask. I was wondering if you could possibly help me write a weekly status update? It's really important that it's short. I basically need it for my project sponsor, who is very busy, so please make sure to keep it brief and concise and not too long. If possible, try to maybe include risks. Thanks so much!!"
+      },
+      "right": {
+        "label": "Trimmed",
+        "text": "Write a weekly status update for my project sponsor, using the notes below. She reads it on her phone between meetings, so keep it under 100 words. Include: progress this week, the top risk, one decision I need from her."
+      },
+      "verdict": "The trimmed version is shorter and says things the long one never did.",
+      "narration": "Compare these two. The left one runs past sixty words and holds about four facts: a status update, short, for a busy sponsor, maybe risks. Shortness is requested four separate times. The right one is roughly two thirds the length and tells the model more: why brevity matters, an actual word limit, and exactly what to include. Trimming does not mean making a prompt terse. It means spending your words on information."
+    },
+    {
+      "type": "table",
+      "heading": "What to cut",
+      "columns": ["Cut", "Example", "Why"],
+      "rows": [
+        ["Preamble and apology", "I hope this is okay to ask", "Carries no instruction"],
+        ["Hedges", "if possible, maybe, try to", "Makes a requirement sound optional"],
+        ["Repetition", "brief, concise, not too long", "One clear limit does the job"],
+        ["Empty intensifiers", "really, very, super important", "Adds pressure, not information"]
+      ],
+      "narration": "Four kinds of words can usually go. Preamble and apology, which carry no instruction. A plain please is harmless, so keep it if you like. Hedges such as if possible and maybe do real damage, because a model that follows wording closely may treat a hedged requirement as optional. Repetition, where one clear limit would do. And empty intensifiers. Calling something really, very important adds pressure without adding information. A reason does that job better."
+    },
+    {
+      "type": "prompt",
+      "heading": "Trimmed too far",
+      "label": "Prompt",
+      "text": "wkly upd f/ sponsor. <100w. RAG + top rsk + 1 dec. src: notes. no fluff.",
+      "notes": [
+        "RAG: red, amber, green? Or retrieval-augmented generation?",
+        "\"1 dec\": one decision, or the first of December?",
+        "A few words saved, and a guessing game bought"
+      ],
+      "narration": "Now the opposite mistake. This version is tiny, and it is worse. Look at the three capital letters in the middle. In project management they stand for a red, amber or green status. In AI circles the same letters mean something else entirely. And does the next item ask for one decision, or point to the first of December? Shorthand is clear only to the person who wrote it. The model has to decode it, and decoding is guessing."
+    },
+    {
+      "type": "bullets",
+      "heading": "The trimming test",
+      "items": [
+        "For each sentence, ask: would the answer change if I deleted this?",
+        "If not, delete it",
+        "If so, keep it, and keep it in full words",
+        "Reasons and context are not filler: they shape every choice"
+      ],
+      "narration": "Here is the test to run on each sentence. Would the answer change if I deleted this? If not, it goes. If it would, it stays, written in full words. Be careful with one category. Reasons and context often look like padding, because they are not commands. The line about the sponsor reading on her phone gives no order, yet it shapes every choice the model makes. Cut filler. Keep reasons."
+    },
+    {
+      "type": "steps",
+      "heading": "A trimming pass, in order",
+      "steps": [
+        { "title": "Delete the warm-up", "text": "Greetings, apologies, thanks in advance. A plain please can stay." },
+        { "title": "Merge repeats", "text": "Find rules stated twice. Keep the clearest wording, once." },
+        { "title": "Swap adjectives for facts", "text": "Short becomes under 100 words. Soon becomes by Friday." },
+        { "title": "Remove hedges", "text": "Say include, not try to include, unless it really is optional." },
+        { "title": "Read it as a stranger", "text": "Expand any abbreviation or inside reference a newcomer would not know." }
+      ],
+      "narration": "Do it as a single pass, in this order. Delete the warm-up. Merge anything stated twice. Swap vague adjectives for facts, so short becomes a word count. Remove hedges, unless the thing really is optional, in which case say so plainly. Last, read the prompt as a stranger would, and expand every abbreviation and inside reference. When a new colleague could act on it without asking a question, stop. A prompt can be long and still have nothing left to cut."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Cut preamble, hedges, repeats and empty intensifiers",
+        "Keep the reasons and context that change the answer",
+        "Use full words, not shorthand the model must decode",
+        "Test each sentence: would the answer change without it?"
+      ],
+      "narration": "To finish. Cut the preamble, the hedges, the repeats and the empty intensifiers. Keep the reasons and context that shape the answer, even though they are not commands. Write in full words, since shorthand turns reading into guessing. Test each sentence by asking whether the answer would change without it. In the exercise, you will trim a bloated prompt by at least a third without losing a single requirement."
+    }
+  ],
+  "takeaways": [
+    "Filler, hedges, repetition and intensifiers add words the model must weigh without adding information.",
+    "Hedges such as maybe and if possible can make a requirement read as optional.",
+    "Do not compress a prompt into abbreviations and shorthand. Decoding is guessing.",
+    "Keep reasons and context. Test each sentence by asking if the answer would change without it."
+  ],
+  "template": {
+    "title": "Trim this prompt",
+    "body": "Below is a prompt I wrote. Trim it without changing what it asks for.\n\n<prompt>\n[PASTE YOUR PROMPT]\n</prompt>\n\nRemove greetings, apologies, hedges, repeated instructions and intensifiers. Merge rules that say the same thing. Keep every fact, number, reason and constraint. Write in full words, with no abbreviations.\n\nReturn the trimmed prompt. Then list everything you removed, so I can check that nothing important was lost."
+  },
+  "exercise": {
+    "task": "Trim the starter prompt by at least a third. Run the test on every sentence: would the answer change if this were deleted? Remove the warm-up, hedges, repeats and intensifiers, replace vague wording with specific facts of your own, and keep every real requirement in full words. Run the original and your trimmed version in any AI chat tool and compare the results.",
+    "starter": "Hello, sorry to bother you! I was hoping you might be able to help me out with something. I need to write a message to my team about the new expense policy, and it's super important that it's clear. Basically, could you maybe try to write something that's not too long and fairly friendly? It should probably mention the new 50 dollar meal limit. Also please make sure it is clear and easy to understand and not confusing. If you can, mention receipts are needed. It needs to be really really clear. Thank you so much in advance!",
+    "checklist": [
+      "Your version is at least a third shorter than the starter",
+      "The meal limit and the receipt requirement both survived",
+      "Vague wording such as not too long was replaced with a specific fact",
+      "No hedges remain on things that are actually required",
+      "It contains no abbreviation that a stranger would need explained"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which sentence should survive a trimming pass?",
+      "options": [
+        "The readers are new hires, so define any internal term",
+        "I hope you can help me with this, thanks in advance",
+        "This is really, really important to get exactly right",
+        "As I said above, it needs to be brief and to the point"
+      ],
+      "answer": 0,
+      "why": "It gives context and a reason that change the output. The others are warm-up, pressure or a repeat, and carry no new information."
+    },
+    {
+      "q": "A prompt says: \"If possible, maybe try to include the delivery date.\" The date is required. What is the problem with this wording?",
+      "options": [
+        "It is too short for a model to understand",
+        "The hedges make a requirement read as optional",
+        "Dates are something models cannot handle reliably",
+        "It should have been written in capital letters"
+      ],
+      "answer": 1,
+      "why": "Models tend to follow wording closely. The hedges signal that leaving the date out is acceptable. Say \"Include the delivery date.\""
+    },
+    {
+      "q": "You shorten a prompt to: \"Sum Q3 perf for ELT, 5 bul, no jarg.\" What is the main risk?",
+      "options": [
+        "The model will refuse a prompt made of abbreviations",
+        "A short prompt always produces a short answer",
+        "The model has to guess what the abbreviations mean",
+        "The prompt no longer has a greeting or a thank you"
+      ],
+      "answer": 2,
+      "why": "Shorthand is clear only to its author. \"Sum\" could mean summarize or add up, and \"ELT\" has several meanings. Full words remove the guess."
+    }
+  ]
+}

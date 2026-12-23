@@ -1,0 +1,142 @@
+{
+  "id": "m11-l06",
+  "title": "Rubrics: Grade Against Criteria",
+  "summary": "Write a short scoring rubric, have the AI grade a draft against it with evidence, then improve only the lowest-scoring dimension.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Rubrics: Grade Against Criteria",
+      "sub": "Turn \"make it better\" into a score you can act on.",
+      "narration": "Mei has a cover letter for a museum education job. It is decent. She asks her assistant to improve it and gets a new letter: smoother, longer, and somehow less hers. She asks again and gets a third. Which of the three is best? She cannot say, and neither can the model, because nobody ever said what better means. A rubric says it."
+    },
+    {
+      "type": "bigidea",
+      "text": "\"Better\" is not an instruction. A rubric is.",
+      "sub": "Named criteria give the model a target and give you a reason.",
+      "narration": "A request to make it better gives the model no direction, so it changes a little of everything and hopes. A rubric breaks quality into a few named dimensions, each with a scale. Now the model has something specific to check the draft against, and you can see where the draft is weak instead of sensing it vaguely. You have met rubrics from the other side. Teachers use them to mark essays. The same tool works here."
+    },
+    {
+      "type": "table",
+      "heading": "A four-row rubric for a cover letter",
+      "columns": ["Dimension", "A 1 looks like", "A 5 looks like"],
+      "rows": [
+        ["Evidence", "Claims with no examples", "Two specific results with numbers"],
+        ["Fit to the posting", "Could be sent to any employer", "Answers three stated requirements"],
+        ["Voice", "Stiff, full of stock phrases", "Sounds like a person talking"],
+        ["Length", "Over a page, or rambling", "Under 250 words, no filler"]
+      ],
+      "narration": "Here is Mei's rubric. Four dimensions, because these are what she cares about in this letter: evidence, fit to the job posting, voice and length. The key detail is the description at each end of the scale. A bare instruction to score voice from one to five means little. Saying what a one looks like and what a five looks like anchors the numbers, so the scores carry meaning and are easier to compare between runs."
+    },
+    {
+      "type": "prompt",
+      "heading": "The grading prompt",
+      "label": "Prompt",
+      "text": "Grade the cover letter below against the rubric. Do not rewrite anything yet.\n\n<rubric>\n[four dimensions, each with a 1 and a 5 described]\n</rubric>\n<letter>\n[the draft]\n</letter>\n\nFor each dimension:\n1. Quote the sentence that best shows the current level.\n2. Give a score from 1 to 5.\n3. Say in one line what a 5 would need.\n\nBe a strict grader: a 5 should be rare. Then name the lowest-scoring dimension.",
+      "notes": [
+        "Grade first, no rewriting",
+        "A quote before every score",
+        "Strictness is requested, calmly"
+      ],
+      "narration": "The grading prompt has three features worth copying. It forbids rewriting, so grading and fixing stay separate. It asks for a quoted sentence before each score, which makes the model point at evidence in the text instead of handing out a number on impression. And it asks for strictness. Models are often lenient graders, especially of a draft they have just written, so say plainly that top marks should be rare."
+    },
+    {
+      "type": "chat",
+      "heading": "Grade, then fix one thing",
+      "turns": [
+        { "role": "ai", "text": "Evidence: 2. \"I am passionate about engaging young audiences.\" Nothing backs this up. A 5 needs two concrete results.\nFit: 4. Voice: 4. Length: 5.\nLowest: Evidence." },
+        { "role": "user", "text": "Improve Evidence only. Facts you can use: I ran 14 school workshops last year, and the number of schools rebooking went from 3 to 9. Change as little else as possible." },
+        { "role": "ai", "text": "Revised second paragraph: \"Last year I ran 14 school workshops. Nine schools booked again, up from three the year before.\" Nothing else was changed." },
+        { "role": "user", "text": "Now grade the new version against the same rubric." }
+      ],
+      "narration": "Now the payoff. The grade names evidence as the weak spot, and the quoted sentence shows why. Mei does not ask for a better letter. She asks for a better score on one dimension, supplies the facts the model was missing, and tells it to leave the rest alone. One paragraph changes. The voice she liked survives. Then she grades again, to confirm the fix landed and nothing else slipped."
+    },
+    {
+      "type": "steps",
+      "heading": "The rubric loop",
+      "steps": [
+        { "title": "Write the rubric", "text": "Three to five dimensions. Describe the low end and the high end of each." },
+        { "title": "Grade with evidence", "text": "A quote, a score, and what a top score would need. No rewriting." },
+        { "title": "Fix the lowest", "text": "Improve that one dimension. Supply missing facts. Keep the rest." },
+        { "title": "Grade again", "text": "Confirm the fix worked and nothing else dropped. Then stop." }
+      ],
+      "narration": "Put together, it is a loop of four steps. Fixing one dimension at a time keeps each change small enough to review, and it protects the parts that already work. Two rounds are usually plenty. If the scores stop moving, the letter probably needs information from you, not another pass from the model. A rubric can tell you the evidence is thin. Only you know what the evidence is."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keeping the grader honest",
+      "items": [
+        "Scores point to the weak spot. They are not a measurement",
+        "The same draft can get different scores on different runs",
+        "For a more independent read, grade in a fresh chat",
+        "The rubric is yours: wrong criteria, wrong improvements"
+      ],
+      "narration": "Some honesty about the numbers. A model's score is a judgment, and it can shift when you run the same grading twice. Use scores to find the weakest dimension, not to certify the letter as excellent. For a more independent read, paste the draft into a fresh chat, where the model is not grading work it just produced. And remember the rubric is yours. If it rewards the wrong things, the loop will faithfully improve the wrong things."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A rubric turns \"better\" into named dimensions with a scale",
+        "Describe the low and high end so scores mean something",
+        "Grade with quotes first, then fix only the lowest dimension",
+        "Treat scores as a pointer, and grade again after the fix"
+      ],
+      "narration": "In short: say what better means before you ask for it. A rubric with described levels gives the model a target. Grading with quotes keeps it honest. Fixing only the lowest dimension keeps your draft intact. Head to the exercise and build a rubric for a draft that matters to you this week."
+    }
+  ],
+  "takeaways": [
+    "\"Make it better\" has no direction. A rubric names the dimensions of quality and scales them.",
+    "Describe what a low and a high score look like, and ask for a quote as evidence for each score.",
+    "Improve only the lowest-scoring dimension so the parts that work stay intact, then grade again.",
+    "Model scores vary and lean generous. Use them to find weak spots, not to certify quality."
+  ],
+  "template": {
+    "title": "Rubric: grade, then fix the lowest",
+    "body": "Grade the draft below against my rubric. Do not rewrite anything yet.\n\n<rubric>\n[DIMENSION 1]: 1 = [WHAT WEAK LOOKS LIKE], 5 = [WHAT EXCELLENT LOOKS LIKE]\n[DIMENSION 2]: 1 = [WEAK], 5 = [EXCELLENT]\n[DIMENSION 3]: 1 = [WEAK], 5 = [EXCELLENT]\n</rubric>\n\n<draft>\n[PASTE THE DRAFT]\n</draft>\n\nFor each dimension: quote the passage that best shows the current level, give a score from 1 to 5, and say in one line what a 5 would need. Be a strict grader: a 5 should be rare. Then name the lowest-scoring dimension.\n\nFollow-up message:\nImprove [LOWEST DIMENSION] only. Facts you can use: [FACTS]. Change as little else as possible, then grade the new version against the same rubric."
+  },
+  "exercise": {
+    "task": "Take a draft that matters to you: a cover letter, a proposal paragraph, a difficult email. Write a rubric of three or four dimensions, with a description of what a 1 and a 5 look like for each. Have the AI grade the draft with a quote for every score and no rewriting. Then ask it to improve only the lowest-scoring dimension and grade again.",
+    "checklist": [
+      "Your rubric has 3 to 5 dimensions, each with a described low and high end",
+      "The grade quoted the draft as evidence for every score",
+      "You asked for an improvement to one dimension, not a rewrite",
+      "The parts of the draft you liked are still there after the fix",
+      "The second grade moved on the dimension you targeted"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An AI grades your proposal 5 out of 5 on every dimension, with no comments. What is the best fix to the grading prompt?",
+      "options": [
+        "Ask it to grade on a scale of 1 to 10 for extra precision",
+        "Require a quote for each score and describe what a 5 means",
+        "Add CRITICAL: BE HARSH in capitals at the top of the prompt",
+        "Ask it to grade the same proposal three times in a row"
+      ],
+      "answer": 1,
+      "why": "Evidence and anchored levels make the model check the text against a standard. A wider scale, shouting or repetition does not make a lenient grader careful."
+    },
+    {
+      "q": "A rubric grade comes back: Clarity 4, Evidence 2, Tone 4. What should your next prompt ask for?",
+      "options": [
+        "Improve Evidence only and leave the rest as it is",
+        "Rewrite the whole draft so that it scores 5 on everything",
+        "Raise Clarity and Tone to 5, since they are already close",
+        "Explain why the scores are not all higher than this"
+      ],
+      "answer": 0,
+      "why": "Targeting the weakest dimension gives the biggest gain for the smallest change, and it protects the parts that already work."
+    },
+    {
+      "q": "Why describe what a 1 and a 5 look like for each rubric dimension?",
+      "options": [
+        "It makes the prompt longer, which improves the grading",
+        "The model will refuse to give scores without them",
+        "It guarantees the same score on every single run",
+        "It anchors the numbers so that a score means something"
+      ],
+      "answer": 3,
+      "why": "Without descriptions, a number is only an impression. Anchors tell the model what each end of the scale means. Scores can still vary between runs."
+    }
+  ]
+}

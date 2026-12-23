@@ -1,0 +1,145 @@
+{
+  "id": "m10-l05",
+  "title": "Step-Back Prompting",
+  "summary": "Learn to ask for the general principle behind a specific problem first, then apply it, so the model stops jumping to the wrong detail.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Step-Back Prompting",
+      "sub": "Before solving the specific problem, ask what kind of problem it is.",
+      "narration": "You test two email subject lines on a thousand subscribers each. The first gets 200 opens, the second gets 220. You ask your assistant which one won, and it says the second got ten percent more opens, so roll it out. The arithmetic is correct, and the advice may still be wrong. The model grabbed the numbers and skipped the question an experienced analyst would ask first. Step-back prompting is how you get that first question asked."
+    },
+    {
+      "type": "bigidea",
+      "text": "Step back: ask for the principle first, then apply it to your case.",
+      "sub": "General question, then specific answer.",
+      "narration": "Why does the model jump? A specific question pulls it toward the surface details. The relevant general knowledge is available, but nothing in the prompt called for it. When you ask for the principle first, the model writes that knowledge onto the page. Now it sits in the context, and the specific answer is built on top of it. It is the mechanism behind chain of thought, pointed at principles instead of steps."
+    },
+    {
+      "type": "compare",
+      "heading": "The direct question and the step-back version",
+      "left": {
+        "label": "Direct",
+        "text": "Subject line A: 1,000 sends, 200 opens.\nSubject line B: 1,000 sends, 220 opens.\n\nWhich one won?"
+      },
+      "right": {
+        "label": "Step back first",
+        "text": "Subject line A: 1,000 sends, 200 opens.\nSubject line B: 1,000 sends, 220 opens.\n\nBefore judging: what has to be true before a difference between two test groups can be trusted? List the principles.\n\nThen apply each one to my numbers and tell me what I can conclude."
+      },
+      "verdict": "The right side makes the model recall how tests are judged before it judges this one.",
+      "narration": "Here are both versions. The direct prompt invites a quick comparison of two numbers. The step-back prompt adds a general question before the specific one: what has to be true before a difference between two test groups can be trusted? That question is not about these particular emails. It is about the class of problem. Then the prompt asks for each principle to be applied to the numbers at hand."
+    },
+    {
+      "type": "prompt",
+      "heading": "What the step back surfaces",
+      "label": "Model output",
+      "text": "Principles\n1. The gap must be larger than chance would produce at this sample size.\n2. The groups must be comparable: split at random, sent at the same time.\n3. The measure must reflect the real goal.\n\nApplied\n1. 200 vs 220 opens out of 1,000 each is a small gap. It could easily be chance.\n2. Were the groups split at random and sent together?\n3. Opens are not clicks or sales.\n\nConclusion: not enough evidence to call a winner. Rerun the test on a larger group.",
+      "notes": [
+        "Principles stated before any verdict",
+        "Each one applied to the actual numbers"
+      ],
+      "narration": "Here is the shape of what comes back. First the principles: the gap has to beat chance, the groups have to be comparable, and the measure has to match the goal. Then each is applied. Twenty extra opens out of a thousand is a small gap that chance could easily explain. The conclusion flips from roll it out to keep testing. The direct question never asked for any of this."
+    },
+    {
+      "type": "steps",
+      "heading": "How to write a step-back prompt",
+      "steps": [
+        { "title": "State the specific problem", "text": "Give the case and its details as usual." },
+        { "title": "Ask the general question", "text": "What principle, rule or method governs problems like this?" },
+        { "title": "Ask for the application", "text": "Point by point, to your case, before any conclusion." },
+        { "title": "Check the principle yourself", "text": "If the principle is wrong, everything built on it is wrong too." }
+      ],
+      "narration": "The recipe has four parts. Describe your specific problem as you normally would. Then ask the general question: what principle, rule or method governs problems of this kind? Ask the model to apply that principle to your case, point by point. And read the principle before you read the conclusion. It is short, general and usually easy to verify, which makes it the cheapest place to catch a mistake."
+    },
+    {
+      "type": "table",
+      "heading": "Finding the step-back question",
+      "columns": ["Specific question", "Step-back question"],
+      "rows": [
+        ["Why does this lookup formula return zero?", "What commonly makes a lookup formula return zero?"],
+        ["Should I cut this scene from chapter 3?", "What does a scene need to earn its place in a story?"],
+        ["Is 9 percent a good rate for this loan?", "What determines whether a loan rate is good?"],
+        ["Which of these two CVs is stronger?", "What makes a CV strong for this kind of role?"]
+      ],
+      "narration": "The skill is in finding the right general question. A few patterns help. For something broken, ask what commonly causes that failure. For a creative choice, ask what a piece like this needs in order to work. For a judgment call, ask what makes any option good before asking which one is. Aim one level above your problem. Go much higher and you get a philosophy lecture that helps nobody."
+    },
+    {
+      "type": "bullets",
+      "heading": "When stepping back helps",
+      "items": [
+        "The answer fixates on a detail and misses the bigger picture",
+        "The problem turns on a rule, a formula or a method",
+        "You are not sure what a good approach even looks like",
+        "Little gain for simple facts and tasks with no principle behind them"
+      ],
+      "narration": "Reach for this when an answer fixates on a detail and misses the frame around it, when the problem turns on a rule or a method, or when you are unsure what a good approach looks like. It adds little for simple factual questions. Reasoning models may do some of this unprompted, but asking still puts the principle on the page where you can check it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Specific questions pull the model toward surface details",
+        "Ask for the governing principle first, then its application",
+        "Aim one level up, not ten",
+        "Verify the principle: everything else rests on it"
+      ],
+      "narration": "So remember the order. General first, specific second. Ask what principle or method governs this kind of problem, have the model apply it to your case, and check the principle yourself, because the rest stands on it. Aim one level above your problem, no higher. In the exercise, you will take a question where the answer felt shallow and write the step-back question that should have come first."
+    }
+  ],
+  "takeaways": [
+    "A specific question can pull the model to surface details and past the knowledge that matters.",
+    "Ask first for the principle, rule or method behind the problem, then for its application to your case.",
+    "Pitch the step-back question one level above the problem. Too abstract is as useless as too narrow.",
+    "Check the principle before the conclusion. It is short, general and the cheapest place to catch an error."
+  ],
+  "template": {
+    "title": "Step back, then apply",
+    "body": "My specific problem: [THE CASE, WITH ITS DETAILS AND NUMBERS]\n\nBefore you address it, step back.\n1. What general principles, rules or methods govern [THE TYPE OF PROBLEM THIS IS]? List the 2 to 4 that matter most, briefly.\n2. Apply each one to my case, point by point. Say where my case meets it, where it fails it, and where you lack the information to tell.\n3. Only then give your conclusion: [THE ANSWER, DECISION OR FIX YOU NEED]."
+  },
+  "exercise": {
+    "task": "Choose a question where an AI answer felt shallow or fixated on the wrong detail, or use the starter. Write the step-back question one level above it. Build a prompt that asks for the principles first, then their application to your case, then the conclusion. Run the direct question and the step-back version in separate chats and compare.",
+    "starter": "Our team's weekly meeting keeps running 30 minutes over. Should we appoint a timekeeper?",
+    "checklist": [
+      "Your step-back question is about the type of problem, not your case",
+      "The prompt asks for principles before any conclusion",
+      "Each principle is applied to your details, point by point",
+      "You read the principles and they hold up",
+      "The step-back answer considers something the direct answer missed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are about to ask: Should I take the fixed-rate or the variable-rate offer from these two mortgage quotes? Which step-back question should come first?",
+      "options": [
+        "Which of the two quotes has the lower monthly payment this year?",
+        "What is the role of money in a household?",
+        "What makes a fixed or variable rate suit a borrower?",
+        "Can you compare the two quotes again, more carefully?"
+      ],
+      "answer": 2,
+      "why": "A step-back question sits one level above the case and asks what governs this type of decision. The payment question stays in the details, and the role-of-money question is too abstract to apply."
+    },
+    {
+      "q": "A step-back prompt returns three principles, their application and a conclusion. Where is the most efficient place to check for errors?",
+      "options": [
+        "The conclusion, since it is what you will act on",
+        "The wording of your original question",
+        "Nowhere, since principles are general knowledge",
+        "The principles, since the conclusion is built on them"
+      ],
+      "answer": 3,
+      "why": "The principles are short, general and usually easy to verify. If one is wrong, the application and the conclusion inherit the error."
+    },
+    {
+      "q": "For which request is step-back prompting least useful?",
+      "options": [
+        "Convert 5 kilometers to miles",
+        "Decide whether a survey result can be trusted",
+        "Work out why a budget formula gives a wrong total",
+        "Judge whether a draft opening paragraph works"
+      ],
+      "answer": 0,
+      "why": "A simple conversion has no deeper frame to recover. The other three depend on principles or methods that a direct question may skip."
+    }
+  ]
+}

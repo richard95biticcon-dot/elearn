@@ -1,0 +1,146 @@
+{
+  "id": "m19-l09",
+  "title": "Audio and Music Generation",
+  "summary": "Brief a music or audio generator the way you would brief a musician: genre, mood, tempo, instruments, structure and vocal style.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Audio and Music Generation",
+      "sub": "Describe the feel and the arrangement, not just the genre.",
+      "narration": "Priya hosts a podcast about home cooking and wants a short intro theme. She types: upbeat podcast intro music. What comes back is bright, busy and sounds like every corporate explainer video ever made. It is also a full minute of melody with nowhere for her to speak. Nothing about it is wrong for those four words. She needed to brief it the way she would brief a musician."
+    },
+    {
+      "type": "bigidea",
+      "text": "A genre names the shelf. The arrangement is what you actually hear.",
+      "sub": "Say who plays, how fast, how it feels and how it unfolds.",
+      "narration": "A music model, like an image model, fills every gap with the most typical choice. A genre word alone covers an enormous range, and a word like upbeat pulls toward the most common thing that matches. A musician you hired would ask questions. How fast? Which instruments? How does it start and end? Is anyone singing? Answer those in advance and you have a real music prompt, in six parts."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A music prompt, labeled",
+      "parts": [
+        { "kind": "task", "label": "Genre", "text": "Warm acoustic folk-jazz intro theme for a home cooking podcast." },
+        { "kind": "tone", "label": "Mood", "text": "Cozy, friendly and a little playful, like a kitchen on a Sunday morning." },
+        { "kind": "constraints", "label": "Tempo", "text": "Relaxed mid-tempo, around 95 beats per minute, with a gentle swing." },
+        { "kind": "context", "label": "Instruments", "text": "Fingerpicked nylon-string guitar carries the melody. Upright bass, soft brushed drums and a few notes of muted trumpet." },
+        { "kind": "format", "label": "Structure", "text": "About 30 seconds. Guitar alone at first, then the band enters and the melody plays once. It drops to quiet bass and brushes, and ends on one clean chord." },
+        { "kind": "steps", "label": "Vocals", "text": "Instrumental only. No singing and no spoken words." }
+      ],
+      "narration": "Here is Priya's brief, labeled. The genre blends two styles and is tied to a purpose. The mood is given as a scene. Tempo is a word plus a rough number. The instruments have roles: one carries the melody, the others support. Structure is where her real problem gets solved: the track thins out to leave room for her voice and ends on a clean chord. Vocals are stated, even though the answer is none."
+    },
+    {
+      "type": "table",
+      "heading": "From vague to specific",
+      "columns": ["Part", "Vague", "Specific"],
+      "rows": [
+        ["Mood", "Happy", "Hopeful and bright, building to a confident finish"],
+        ["Tempo", "Fast", "Driving, about 140 beats per minute"],
+        ["Instruments", "Some guitar", "Clean electric guitar playing short muted chords"],
+        ["Texture", "Nice sound", "Sparse and intimate, lots of space between notes"],
+        ["Vocals", "A singer", "Low, breathy female voice, close and conversational"]
+      ],
+      "narration": "Most people run out of words for sound quickly, so borrow these patterns. For mood, describe how the feeling changes over time. For tempo, pair a word with an approximate number, and do not expect it to be hit exactly. For instruments, say how they are played as well as which ones. Texture words such as sparse, lush or polished control how full the track feels. For a voice, give pitch, tone and delivery."
+    },
+    {
+      "type": "bullets",
+      "heading": "Structure and vocals: the parts people skip",
+      "items": [
+        "Give a length and say how the track should end",
+        "Name the sections in order: intro, verse, chorus, bridge, outro",
+        "Music under speech: steady, no vocals, no strong melody",
+        "For songs: supply lyrics, or describe the theme and point of view",
+        "Describe a sound in words instead of naming a living artist"
+      ],
+      "narration": "Structure matters most when the music has a job. Music under a voiceover has to stay out of the way: steady, with no vocals or big melody competing with speech. For a song, many tools let you supply lyrics and mark sections such as verse and chorus. How you mark them varies by tool. And describe the sound you want in words. Naming a living artist is blocked by many tools, leans on that person's work, and is less precise than a good description."
+    },
+    {
+      "type": "prompt",
+      "heading": "Beyond music: sound effects and voices",
+      "label": "Sound effect prompt",
+      "text": "A heavy wooden door creaks open slowly in a large stone hall, with a long echo. Then two slow footsteps on stone. About 4 seconds. No music, no voices.",
+      "notes": [
+        "Source, action, space and length",
+        "The space shapes the sound"
+      ],
+      "narration": "Other audio works the same way. For a sound effect, describe the source, the action, the space it happens in and the length. The space matters: a door in a stone hall and a door in a carpeted bedroom are different sounds. For generated speech, the script is most of the prompt. Write short sentences for the ear, let punctuation set the pacing, and describe the delivery if your tool accepts that."
+    },
+    {
+      "type": "bullets",
+      "heading": "Working with what you get",
+      "items": [
+        "Generate a few takes and choose by ear",
+        "Change one part of the brief between takes",
+        "Expect length and tempo to be approximate: trim in an editor",
+        "Read the tool's terms before any commercial use"
+      ],
+      "narration": "Expect to audition. Generate a few takes, pick the closest, and change one part of the brief at a time so you can hear what each word does. Length and tempo are usually approximated, so plan to trim and fade in an audio editor. One practical point: the rights you get to generated music differ between tools and plans. Read the terms before you use a track commercially."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Brief six parts: genre, mood, tempo, instruments, structure, vocals",
+        "Give instruments roles and the track a shape",
+        "Describe sounds in words, not by artist name",
+        "Audition several takes and trim the winner"
+      ],
+      "narration": "A music prompt has six parts: genre, mood, tempo, instruments, structure and vocals. Give the instruments roles and give the track a shape, including how it ends. Describe the sound in your own words. Then audition several takes and trim the best one. In the exercise you will write a lazy prompt and a full brief for the same piece of music."
+    }
+  ],
+  "takeaways": [
+    "A genre alone gets the most typical track. Brief genre, mood, tempo, instruments, structure and vocals.",
+    "Give instruments roles, and say how the track starts, develops and ends.",
+    "Describe the sound in words: era, instruments, texture, voice. Do not name a living artist.",
+    "Length and tempo are approximate. Generate several takes and check the terms before commercial use."
+  ],
+  "template": {
+    "title": "Music brief",
+    "body": "Genre: [ONE OR TWO GENRES] for [WHAT THE TRACK IS FOR].\nMood: [HOW IT FEELS, AND HOW THAT CHANGES FROM START TO END].\nTempo: [SLOW, MID-TEMPO OR FAST], around [NUMBER] beats per minute.\nInstruments: [LEAD INSTRUMENT AND HOW IT IS PLAYED], supported by [OTHER INSTRUMENTS].\nStructure: about [LENGTH]. [HOW IT STARTS], [WHAT HAPPENS IN THE MIDDLE], [HOW IT ENDS].\nVocals: [INSTRUMENTAL, OR VOICE TYPE, TONE AND DELIVERY].\nLeave out: [SOUNDS YOU DO NOT WANT]."
+  },
+  "exercise": {
+    "task": "Choose a real use for a short piece of music: a video intro, a workout timer, a birthday slideshow. Write the lazy two or three word version first. Then write a full brief covering all six parts: genre, mood, tempo, instruments, structure and vocals. With a music tool, generate both and compare. Without one, paste your brief into a chat assistant and ask which part is still vague and what a musician would ask you.",
+    "starter": "Chill background music.",
+    "checklist": [
+      "Your brief says what the track is for and how long it should be",
+      "Tempo is given as a word plus an approximate number",
+      "At least two instruments are named, each with a role or playing style",
+      "The structure says how the track starts and how it ends",
+      "Vocals are specified, even if the answer is none"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need music to sit under a narrated tutorial video. Which instruction matters most for that job?",
+      "options": [
+        "A catchy lead melody that listeners will hum afterward",
+        "Powerful vocals with a big emotional chorus",
+        "Steady and sparse, with no vocals or strong melody",
+        "As many instruments as possible for a rich sound"
+      ],
+      "answer": 2,
+      "why": "Music under speech has to stay out of the way. Vocals and prominent melodies compete with the narrator for the listener's attention."
+    },
+    {
+      "q": "Your prompt says \"chill electronic track\" and the result is far busier than you imagined. Which revision gives the model the most useful direction?",
+      "options": [
+        "Chill electronic track, but much better and far more chill",
+        "Very chill electronic track, extremely relaxing, top quality",
+        "Chill electronic track, please follow the prompt exactly",
+        "Slow electronic, around 80 beats per minute, soft sparse pads"
+      ],
+      "answer": 3,
+      "why": "It adds tempo, instruments and texture, which are things the model can act on. The other options repeat the same vague word with more force."
+    },
+    {
+      "q": "You want a track with the feel of a currently famous singer's ballads. What is the best way to prompt for it?",
+      "options": [
+        "Put the singer's name first so the model gives it the most weight",
+        "Describe the sound: slow piano ballad, soft high voice, strings",
+        "Name three similar singers so the model can blend their styles",
+        "Paste in the lyrics of one of the singer's songs as a guide"
+      ],
+      "answer": 1,
+      "why": "A description of tempo, instruments and voice is more precise than a name, is not blocked, and does not lean on a living artist's work."
+    }
+  ]
+}

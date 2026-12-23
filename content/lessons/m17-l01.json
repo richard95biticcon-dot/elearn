@@ -1,0 +1,148 @@
+{
+  "id": "m17-l01",
+  "title": "From Prompt Engineering to Context Engineering",
+  "summary": "See the model's input as one whole context, name its parts, and start curating what the model sees instead of only polishing your last message.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "From Prompt Engineering to Context Engineering",
+      "sub": "The model answers everything it can see, not only your last message.",
+      "narration": "You write a careful prompt, and the answer comes back in the wrong tone, quoting a price from a document you pasted an hour ago. Nothing in your message asked for that. But your message was never the only thing the model read. It read everything in front of it. This lesson is about that everything, and why managing it becomes the main skill as your work with AI grows."
+    },
+    {
+      "type": "bigidea",
+      "text": "Everything the model sees is the prompt.",
+      "sub": "Your last message is one part of a much larger input.",
+      "narration": "Here is the shift. On every turn, the model receives one long block of text: instructions set up in advance, the whole conversation so far, any files, any tool results, and finally your newest message. It does not treat the last part as the real prompt and the rest as background. All of it shapes the answer. Prompt engineering is wording one message well. Context engineering is deciding what goes into that whole block."
+    },
+    {
+      "type": "diagram",
+      "heading": "What is actually in the context",
+      "layout": "hub",
+      "nodes": [
+        { "label": "The context window", "sub": "Everything the model reads this turn" },
+        { "label": "Instructions", "sub": "System prompt, custom instructions" },
+        { "label": "History", "sub": "Earlier turns, plus your newest message" },
+        { "label": "Documents", "sub": "Files and text you supplied" },
+        { "label": "Tool results", "sub": "Search hits, lookups, code output" },
+        { "label": "Examples and memory", "sub": "Samples to imitate, saved notes" }
+      ],
+      "caption": "Some of this you typed. Some of it the app added for you.",
+      "narration": "Six kinds of material usually share that space. Standing instructions, such as a system prompt or your custom instructions. The conversation history, including the model's own earlier answers. Documents you attached. Results from tools, such as a web search. Examples to imitate. And memory, meaning notes saved from earlier sessions and loaded back in. Some of these you typed. Others were added by the app without you seeing them."
+    },
+    {
+      "type": "compare",
+      "heading": "Same last message, two contexts",
+      "left": {
+        "label": "Cluttered context",
+        "text": "Instructions: none\nEarlier: 40 messages about a supplier dispute, in a formal legal tone\nPasted: last year's returns policy (14 days)\n\nLast message:\nDraft the reply."
+      },
+      "right": {
+        "label": "Curated context",
+        "text": "Instructions: you write replies for Pedal Works bike shop. Warm and brief.\nPasted: current returns policy (30 days, unused items)\nTool result: order 4471, delivered 9 days ago\n\nLast message:\nDraft the reply."
+      },
+      "verdict": "The last message is identical. The answers will not be.",
+      "narration": "Two conversations end with the same three words. On the left, the model sees forty messages about a supplier dispute and an outdated policy, so it writes a stiff reply that cites fourteen days. On the right, it sees the shop's voice, the current policy and the order status, so it writes a short, friendly reply with the right deadline. No rewording of those three words would close that gap."
+    },
+    {
+      "type": "table",
+      "heading": "Two jobs, two questions",
+      "columns": ["Compare", "Prompt engineering", "Context engineering"],
+      "rows": [
+        ["Unit of work", "One message", "The whole window, every turn"],
+        ["Main question", "How should I word this?", "What should the model see right now?"],
+        ["Typical fix", "Rewrite the instruction", "Add, remove or reorder material"],
+        ["Matters most for", "Single, self-contained requests", "Long chats, files, tools, agents"]
+      ],
+      "narration": "So there are two jobs. Prompt engineering asks how to word the request. Context engineering asks what the model should be looking at when it reads it. The first still matters, and everything you have learned so far still applies. But once a task involves long conversations, attached files, tools or agents, many failures trace back to the second job. The wording was fine. The surroundings were wrong."
+    },
+    {
+      "type": "steps",
+      "heading": "Four moves of a context curator",
+      "steps": [
+        { "title": "Take inventory", "text": "List what the model can see: instructions, history, files, tool output, memory." },
+        { "title": "Add what is missing", "text": "Supply the fact, document or example the answer depends on." },
+        { "title": "Remove what misleads", "text": "Drop stale versions, old tangents and material for other tasks." },
+        { "title": "Arrange the rest", "text": "Reference material first and labeled. The request last and easy to find." }
+      ],
+      "narration": "Curating a context comes down to four moves. Take inventory of what the model can see right now. Add what is missing, usually a fact or a document the answer depends on. Remove what misleads: an old version, a long tangent, material for another task. Then arrange what is left, so reference material is labeled and the request is easy to find. The rest of this module works through these moves."
+    },
+    {
+      "type": "prompt",
+      "heading": "An inventory you can run today",
+      "label": "Prompt",
+      "text": "Before you answer my next request, list what you are working from in this conversation:\n\n1. Standing instructions you were given\n2. Documents or data I supplied, one line each\n3. Decisions or preferences from earlier turns that you will apply\n4. Anything that looks outdated or in conflict\n\nShort bullets only. Do not start the task yet.",
+      "notes": [
+        "Shows what the model treats as relevant",
+        "Surfaces stale files and old decisions",
+        "Self-reports can be incomplete. Verify."
+      ],
+      "narration": "Here is a quick way to take inventory. The prompt on screen asks the model to list what it is working from before it starts: instructions, documents, earlier decisions and anything that conflicts. A stale file or a forgotten preference often shows up in that list. One caution. A model's account of its own context can be incomplete, and it may not reveal instructions set by the app. Treat the list as a hint and check the conversation yourself."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The model answers its whole context, not only your last message",
+        "Six parts: instructions, history, documents, tool results, examples, memory",
+        "Wording fine but answer off? Inspect the context",
+        "Curate: take inventory, add, remove, arrange"
+      ],
+      "narration": "Keep these points. The model responds to its entire context, and your last message is only one part of it. When the wording is fine and the answer is still off, look at what surrounds it. Curating means taking inventory, adding what is missing, removing what misleads and arranging the rest. In the exercise, you will audit one of your own conversations and rebuild it as a clean context."
+    }
+  ],
+  "takeaways": [
+    "Each turn, the model reads one combined input: instructions, history, documents, tool results, examples, memory and your message.",
+    "Prompt engineering words one message. Context engineering decides what the model sees when it reads it.",
+    "When a well-worded prompt still fails, look for missing, stale or misleading material around it.",
+    "Curate in four moves: take inventory, add what is missing, remove what misleads, arrange the rest."
+  ],
+  "template": {
+    "title": "Context inventory check",
+    "body": "Before you work on [TASK], list what you are working from in this conversation:\n\n1. Standing instructions you were given\n2. Documents or data I supplied, one line each\n3. Decisions and preferences from earlier turns that you plan to apply\n4. Anything that looks outdated, duplicated or in conflict\n\nShort bullets only. Do not start [TASK] yet. I will tell you what to keep, drop or replace."
+  },
+  "exercise": {
+    "task": "Open a recent AI conversation that ran longer than ten turns, or one where you attached a file. Write an inventory of its context under four headings: instructions, history, documents and tool results, memory. Mark each item keep, drop or missing. Then start a fresh chat, supply only the keep items plus anything missing, repeat your last request and compare the two answers.",
+    "checklist": [
+      "Your inventory includes items you did not type, such as custom instructions or saved memory",
+      "At least one item is marked drop and at least one fact is marked missing",
+      "The fresh chat contains only material the current task needs",
+      "You can name the context change behind a difference between the two answers"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask an assistant for a cover letter and it keeps mentioning a job you applied for last month. Your message says nothing about that job. What is the most likely cause?",
+      "options": [
+        "The model was trained on your earlier job applications, so it recalls them",
+        "Earlier turns or a saved memory entry in the context mention that job",
+        "Your prompt is too short for the model to stay focused on the new role",
+        "The model invents details at random whenever a prompt leaves space"
+      ],
+      "answer": 1,
+      "why": "The model responds to everything in its context. Earlier turns or a memory entry about the old job are part of the input even though your latest message does not mention it."
+    },
+    {
+      "q": "A support assistant gives the wrong refund deadline. Its instruction says: answer from the policy below. Which fix addresses the context and not the wording?",
+      "options": [
+        "Rephrase the instruction as a firmer command",
+        "Add the word important in front of the instruction",
+        "Ask the model to double-check its answer before replying",
+        "Replace the outdated policy text with the current one"
+      ],
+      "answer": 3,
+      "why": "The instruction was followed. The material it pointed to was stale. Stronger wording would only make the model follow the old policy more faithfully; changing what it sees fixes the answer."
+    },
+    {
+      "q": "Which statement best describes what a model works from on each turn of a chat?",
+      "options": [
+        "One input: instructions, the conversation so far, supplied material, your message",
+        "Your newest message only, because earlier turns are already stored inside the model",
+        "The system prompt first, and your message only if the system prompt permits it",
+        "Your newest message, plus whatever it chose to memorize from the earlier turns"
+      ],
+      "answer": 0,
+      "why": "Each turn the model reads the whole context again: standing instructions, history, documents, tool results and the latest message together. Nothing is stored inside the model between turns."
+    }
+  ]
+}

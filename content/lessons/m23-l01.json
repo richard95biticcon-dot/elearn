@@ -1,0 +1,140 @@
+{
+  "id": "m23-l01",
+  "title": "Coding Prompts: Specs, Not Wishes",
+  "summary": "Turn coding requests into short specs that state behavior, inputs, outputs, edge cases, constraints and how the result will be verified.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Coding Prompts: Specs, Not Wishes",
+      "sub": "Every decision you leave out of the prompt still gets made.",
+      "narration": "Ask an AI to make a login page and you will have one in seconds. An email field, a password field, a button. What happens after five wrong passwords? Where does the user land after signing in? You never said, so the model decided for you. With code, every decision you skip still gets made. This lesson is about making those decisions yourself, in a few lines."
+    },
+    {
+      "type": "bigidea",
+      "text": "A wish names the feature. A spec describes the behavior.",
+      "sub": "Code that runs can still do the wrong thing.",
+      "narration": "In writing, a vague prompt gives you a bland answer, and you can see that it is bland. In code, a vague prompt gives you something that runs, looks finished and hides its guesses. The model fills each gap with the most common choice it has seen in other people's code. Common is often wrong for your project. A spec closes those gaps before the model reaches them."
+    },
+    {
+      "type": "compare",
+      "heading": "Make a login page, two ways",
+      "left": { "label": "Wish", "text": "Make a login page." },
+      "right": { "label": "Short spec", "text": "Build the login page for our climbing gym's booking site.\nBehavior: sign in with email and password. Success goes to /bookings. Failure shows \"Email or password is incorrect\".\nEdge cases: empty fields; 5 failed attempts lock sign-in for 15 minutes.\nConstraints: use the existing auth module. No new libraries.\nVerify: tests for success, failure and lockout." },
+      "verdict": "Each line of the spec is a decision the model no longer makes for you.",
+      "narration": "Here is the login page, requested twice. The wish on the left is four words. The spec on the right is five short lines, and each line removes a guess. It says what happens on success and on failure, down to the error message. It covers empty fields and repeated failures. It limits the work to the existing sign-in code. And it ends with how the result will be checked."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Six parts of a coding spec",
+      "parts": [
+        { "kind": "task", "label": "Behavior", "text": "Write a Python script that renames every photo in a folder by the date it was taken." },
+        { "kind": "input", "label": "Inputs", "text": "Input: a folder path given on the command line. Photos are JPG files. Ignore everything else." },
+        { "kind": "format", "label": "Outputs", "text": "Output: files renamed like 2024-06-01_001.jpg, plus a printed list of old and new names." },
+        { "kind": "context", "label": "Edge cases", "text": "A photo with no date: leave it and list it at the end. Several photos on one date: number them. Never overwrite a file." },
+        { "kind": "constraints", "text": "Do not move or delete anything. Ask before adding more than one library." },
+        { "kind": "check", "label": "Verify", "text": "Include a dry-run option that prints the planned names without renaming, so I can check first." }
+      ],
+      "narration": "The same structure works for any software. On screen is a spec for a small photo renaming script, in six labeled parts. Behavior is what it does. Inputs and outputs say what goes in and what comes out, with a real example of a new file name. Edge cases cover the files that do not fit. Constraints fence the work, and verify says how you will check it. None of this requires knowing how to code. It requires knowing what you want."
+    },
+    {
+      "type": "bullets",
+      "heading": "Edge cases: where wishes break",
+      "items": [
+        "Empty, missing or oversized input",
+        "Input in the wrong format",
+        "The same action performed twice",
+        "A step that fails halfway through"
+      ],
+      "narration": "The part people skip is edge cases, the unusual situations where software misbehaves. Four families catch most of them: empty or oversized input, the wrong format, the same action done twice, and a failure halfway through. You do not have to find them alone. Ask the model to list the edge cases it sees, then wait. It is good at spotting gaps. Deciding what your product does in each one is your call."
+    },
+    {
+      "type": "prompt",
+      "heading": "Say how it will be verified",
+      "label": "Add to any spec",
+      "text": "Done means:\n- All existing tests still pass\n- New tests cover: valid sign-in, wrong password, lockout after 5 failures\n- I can sign in locally as the seeded test member\n\nIf anything in this spec is unclear or conflicts with the existing code, ask before writing.",
+      "notes": [
+        "Checks that pass or fail, not \"works well\"",
+        "Permission to ask beats a silent guess"
+      ],
+      "narration": "The last part does the most work. A definition of done turns works well into checks that pass or fail. A coding tool that can run commands will often run those checks and repair failures before reporting back. A chat assistant cannot run anything, but it still writes toward the target, and you get a list to test against. The final line lets the model ask a question instead of guessing in silence."
+    },
+    {
+      "type": "table",
+      "heading": "Match the spec to the stakes",
+      "columns": ["Task", "Spec that fits"],
+      "rows": [
+        ["One-off script you will read before running", "A sentence or two and one example"],
+        ["Function that other code will call", "Inputs, outputs and edge cases"],
+        ["Feature that touches users, money or data", "All six parts, with tests"]
+      ],
+      "narration": "A full spec is not always worth writing. For a throwaway script that you will read before running, a sentence and one example is plenty. For a function that other code depends on, pin down inputs, outputs and edge cases. For anything that touches users, money or data, write all six parts. The more expensive a wrong guess would be, the more of the guessing you should remove."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A wish names a feature; a spec describes behavior",
+        "Six parts: behavior, inputs, outputs, edge cases, constraints, verification",
+        "Ask the model to list edge cases, then decide them yourself",
+        "Scale the spec to the cost of a wrong guess"
+      ],
+      "narration": "To recap. Code that runs can still be full of guesses, so describe the behavior and not only the feature. A short spec has six parts, ending with how the result will be verified. Let the model help find edge cases, but decide them yourself. And size the spec to the stakes. In the exercise, you turn a one-line wish into a spec and see what changes."
+    }
+  ],
+  "takeaways": [
+    "Vague coding prompts produce code that runs and hides its guesses. A spec removes the guesses.",
+    "A short spec states behavior, inputs, outputs, edge cases, constraints and how it will be verified.",
+    "Have the model list edge cases before coding, then decide what should happen in each.",
+    "Write more spec as the cost of a wrong guess rises. A throwaway script needs a sentence."
+  ],
+  "template": {
+    "title": "The short coding spec",
+    "body": "Build [WHAT YOU WANT BUILT] in [LANGUAGE, FRAMEWORK OR EXISTING PROJECT].\n\nBehavior: [WHAT IT DOES, STEP BY STEP, FROM THE USER'S POINT OF VIEW]\nInputs: [WHAT GOES IN, WITH ONE REAL EXAMPLE]\nOutputs: [WHAT COMES OUT, WITH ONE REAL EXAMPLE]\nEdge cases: [EMPTY, INVALID, REPEATED OR FAILING SITUATIONS, AND WHAT SHOULD HAPPEN IN EACH]\nConstraints: [LIBRARIES, STYLE, FILES OR BEHAVIOR THAT MUST NOT CHANGE]\nDone means: [TESTS OR CHECKS THAT SHOW IT WORKS]\n\nBefore writing code, list any edge cases I have missed and wait for my answer. If anything is unclear or conflicts with existing code, ask."
+  },
+  "exercise": {
+    "task": "Pick a small piece of software you would actually use, or take the starter below. Write a spec with all six parts: behavior, inputs, outputs, edge cases, constraints and how it will be verified. Before asking for code, ask the AI to list edge cases you missed, decide each one and add it to the spec. Then ask for the code and check the result against your own done list.",
+    "starter": "Make me a script that cleans up my downloads folder.",
+    "checklist": [
+      "Your spec describes what happens step by step, not just the feature name",
+      "Inputs and outputs each include one concrete example",
+      "At least three edge cases have a stated outcome",
+      "Constraints name something that must not change or be added",
+      "Done is written as checks that you or the tool can actually run"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for a function that splits a restaurant bill evenly. The code runs, but the shares add up to a few cents less than the bill. What was missing from your prompt?",
+      "options": [
+        "A role, such as senior software engineer",
+        "An edge case: what to do with leftover cents",
+        "A request to think step by step",
+        "More background about the restaurant"
+      ],
+      "answer": 1,
+      "why": "The code did what was asked and guessed at the rest. Stating the edge case, where the remainder goes, would have removed the guess."
+    },
+    {
+      "q": "Which line is the most useful definition of done for a password reset feature?",
+      "options": [
+        "The feature works well and is secure",
+        "The code follows best practices throughout",
+        "The feature is ready for production use",
+        "Tests pass for valid, expired and reused links"
+      ],
+      "answer": 3,
+      "why": "It names checks that can be run and will either pass or fail. The others describe a hope that nobody can verify."
+    },
+    {
+      "q": "You need a one-off script to rename twelve files, and you will read it before running it. How much spec makes sense?",
+      "options": [
+        "A sentence or two with the naming pattern and one example",
+        "All six parts plus a complete set of tests",
+        "None, because the model will work out what you want",
+        "A detailed role and a page of project background"
+      ],
+      "answer": 0,
+      "why": "The cost of a wrong guess is low and you will catch it on reading, so a short request with one example is enough. Scale the spec to the stakes."
+    }
+  ]
+}

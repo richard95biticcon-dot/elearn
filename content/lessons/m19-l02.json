@@ -1,0 +1,148 @@
+{
+  "id": "m19-l02",
+  "title": "Screenshots, Charts and Documents",
+  "summary": "Pull text, numbers and structure out of screenshots, charts and scans by asking for a transcription first, then checking the numbers that matter.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Screenshots, Charts and Documents",
+      "sub": "Make the model show what it read before it tells you what it means.",
+      "narration": "Nadia pastes a screenshot of a quarterly revenue chart into her assistant and asks for a summary for her director. The summary reads well. It says the North region reached four point eight million. The chart says four point three. One digit, misread from a small label, now sits inside a confident paragraph on its way to the director. Nothing about the summary looked wrong."
+    },
+    {
+      "type": "diagram",
+      "heading": "Two jobs hide inside one request",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Read", "sub": "Pixels become text and numbers" },
+        { "label": "Check", "sub": "You compare against the original" },
+        { "label": "Reason", "sub": "Summaries, trends, conclusions" }
+      ],
+      "caption": "A reading error is invisible once reasoning is written on top of it.",
+      "narration": "When you ask for a summary of a visual, the model does two jobs at once. It reads, turning pixels into labels and numbers. Then it reasons about what it read. If the reading slips, the reasoning buries the slip in fluent prose. So split the jobs. Ask for a transcription first. The raw reading lands on screen, where a wrong digit is easy to spot, and you check it before any conclusion is built on it."
+    },
+    {
+      "type": "prompt",
+      "heading": "Step one: transcribe, do not interpret",
+      "label": "Prompt",
+      "text": "Transcribe this chart. Do not interpret it yet.\n\n1. Copy the title, axis titles and legend entries exactly as written.\n2. Give me a table with one row per region: Q2 value, Q3 value.\n3. If a value is printed on the chart, copy it. If you are estimating it from the height of a bar, add \"est.\" after it.\n4. Write \"unreadable\" for anything you cannot make out. Do not guess.",
+      "notes": [
+        "Reading only, no analysis yet",
+        "Printed and estimated values kept apart",
+        "An honest option for unclear text"
+      ],
+      "narration": "The prompt on screen asks for reading only, and it does three useful things. It asks for exact copies of the labels, so nothing is paraphrased. It separates printed values from estimated ones. Many charts have no numbers on the bars, so the model judges height against the axis. That is an estimate and should be marked as one. And it offers the word unreadable, which gives the model an alternative to guessing."
+    },
+    {
+      "type": "chat",
+      "heading": "Step two: check, correct, then ask",
+      "turns": [
+        { "role": "ai", "text": "North: Q2 3.9, Q3 4.8\nSouth: Q2 2.2, Q3 2.1\nEast: Q2 2.6, Q3 3.0 est.\nWest: Q2 1.7, Q3 unreadable" },
+        { "role": "user", "text": "Two fixes. North Q3 is 4.3, not 4.8. West Q3 is 1.9. Using the corrected table, write three sentences for my director on how each region changed since Q2." },
+        { "role": "ai", "text": "North grew from 3.9 to 4.3 and remains the largest region. West rose from 1.7 to 1.9, and East to roughly 3.0, an estimate read from the chart. South slipped from 2.2 to 2.1." }
+      ],
+      "narration": "The transcription comes back as plain rows. Nadia holds it against the chart, which takes less than a minute. She corrects the wrong digit and fills in the unreadable one. Only then does she ask for the summary, and the model now works from checked text. Notice that the estimated value is still described as an estimate in the final sentences. The uncertainty survived all the way to the director."
+    },
+    {
+      "type": "table",
+      "heading": "What to ask for, by type of visual",
+      "columns": ["Visual", "Ask for first", "Then verify"],
+      "rows": [
+        ["Error screenshot", "The exact message text, word for word", "Error codes and file names"],
+        ["Chart", "Labels, then a table of values", "Printed versus estimated numbers"],
+        ["Scanned invoice or form", "Named fields in a table", "Totals, dates, account numbers"],
+        ["Photo of a table", "The same rows and columns as text", "Row count and column alignment"]
+      ],
+      "narration": "The pattern holds for other visuals. For a screenshot of an error, get the exact wording before you ask for a fix, because a paraphrased error message is hard to search for or debug. For a scanned invoice, name the fields you want. For a photo of a table, ask for the same rows and columns, then count them. Dropped rows and values that slide into the neighboring column are the classic failures."
+    },
+    {
+      "type": "steps",
+      "heading": "Verify the numbers that matter",
+      "steps": [
+        { "title": "Spot-check key figures", "text": "Compare the few numbers your decision rests on against the original." },
+        { "title": "Use the built-in arithmetic", "text": "Do the line items add up to the stated total?" },
+        { "title": "Count the rows", "text": "Ten rows in the image should mean ten rows in the transcription." },
+        { "title": "Ask for doubts", "text": "Have the model list the readings it was least sure about." }
+      ],
+      "narration": "Verifying does not mean rechecking every character. Check the numbers your decision depends on. Use arithmetic the document already contains: if the line items do not add up to the printed total, something was misread. Count rows. And ask the model which readings it was least sure of. Treat that list as a hint about where to look. A model's sense of its own certainty is imperfect, so a clean list is not proof."
+    },
+    {
+      "type": "bullets",
+      "heading": "When to skip the picture",
+      "items": [
+        "Have the source file? Use it. A spreadsheet beats a screenshot of one",
+        "Text you can copy is more reliable than a photo of the same page",
+        "Split dense pages into sections and send them one at a time",
+        "For money, legal or medical figures, a person confirms the numbers"
+      ],
+      "narration": "A caveat. A picture of data is the weakest form of that data. If you can export the numbers or copy the text, do that, and keep image reading for cases where the picture is all you have. When a page is dense, crop it into sections, since small crowded text is where misreadings are most likely. And when a wrong number would cost money or harm someone, a person checks it against the original."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Reading and reasoning are two jobs: split them",
+        "Transcribe first, with estimates and unreadable parts marked",
+        "Check the key numbers before asking for analysis",
+        "Use the source file whenever you have one"
+      ],
+      "narration": "To recap. Reading a visual and reasoning about it are two jobs, so separate them. Ask for a transcription first, with estimates and unreadable parts marked. Check the numbers that matter, then ask your real question. If you have the source file, use that instead. In the exercise, you will run this on a chart or receipt of your own and count the misreads."
+    }
+  ],
+  "takeaways": [
+    "Reading a visual and reasoning about it are separate jobs. Ask for the transcription first.",
+    "Have estimated values and unreadable text marked, so guesses do not pass as facts.",
+    "Verify the numbers your decision rests on: spot-check, add up totals, count rows.",
+    "A picture of data is the weakest form of it. Use the source file when you can."
+  ],
+  "template": {
+    "title": "Transcribe first, then analyze",
+    "body": "Step 1 is transcription only. Do not interpret yet.\n\nTranscribe this [SCREENSHOT, CHART OR SCAN] as [A TABLE WITH THESE COLUMNS, OR THESE NAMED FIELDS].\n- Copy text and numbers exactly as shown.\n- Add \"est.\" after any value you estimated rather than read.\n- Write \"unreadable\" where you cannot make something out. Do not guess.\n- End with the three readings you are least sure of.\n\nStop there. I will check the transcription, then ask about [WHAT YOU WANT TO KNOW]."
+  },
+  "exercise": {
+    "task": "Find a chart, a receipt or a screenshot of a table with at least six numbers in it. Upload it and ask only for a transcription: exact text, estimates marked, unreadable parts flagged. Compare every number with the original and send your corrections in a reply. Only then ask one analysis question about the corrected data.",
+    "starter": "Transcribe this image. Do not interpret it yet. Copy all text and numbers exactly as shown, as a table. Add \"est.\" after any value you estimated, and write \"unreadable\" where you cannot make something out.",
+    "checklist": [
+      "Your first prompt asked for a transcription and no interpretation",
+      "Estimated values are marked differently from values printed in the image",
+      "You compared the numbers with the original yourself",
+      "Your analysis question came after your corrections, in the same chat",
+      "You know how many misreads there were, even if the answer is zero"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You upload a bar chart with no numbers printed on the bars and ask for the exact revenue per month. What should you expect?",
+      "options": [
+        "Exact figures, since the model measures bar heights precisely",
+        "Estimates read off the axis, which should be marked as estimates",
+        "A refusal, because charts without data labels cannot be read",
+        "The original spreadsheet values recovered from the image file"
+      ],
+      "answer": 1,
+      "why": "Without printed labels the model judges bar height against the axis. Those values are approximations and should be labelled that way."
+    },
+    {
+      "q": "A model summarized a scanned invoice and the total looks off. Which check finds a misread digit fastest?",
+      "options": [
+        "Ask the model whether it is confident in the total",
+        "Request the same summary again in a firmer tone",
+        "Ask for a longer and more detailed summary",
+        "Get the line items transcribed and add them up"
+      ],
+      "answer": 3,
+      "why": "The invoice contains its own arithmetic. If the transcribed line items do not add up to the printed total, a digit was misread somewhere."
+    },
+    {
+      "q": "A colleague sends one prompt: \"Read this dashboard screenshot and tell me what to do about churn.\" What is the main risk compared with transcribing first?",
+      "options": [
+        "A misread number gets buried in the advice, unnoticed",
+        "The model will refuse to give advice based on an image",
+        "The answer will be too long to read comfortably",
+        "A screenshot leaves no room in the chat for a reply"
+      ],
+      "answer": 0,
+      "why": "When reading and reasoning happen in one step, a reading error is hidden inside fluent conclusions. A transcription puts the raw reading where you can check it."
+    }
+  ]
+}

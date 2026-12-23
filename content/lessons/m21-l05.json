@@ -1,0 +1,150 @@
+{
+  "id": "m21-l05",
+  "title": "Orchestrator and Workers",
+  "summary": "Use a lead prompt to break down a task you could not plan in advance, delegate each part with a stand-alone brief, and combine the results.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Orchestrator and Workers",
+      "sub": "When you cannot list the subtasks in advance, a lead prompt lists them for you.",
+      "narration": "Nadia helps local groups plan events. Last month it was a charity fun run. This month, a school fundraising dinner. She would love one reusable workflow, but the fun run needed a route permit and marshals, while the dinner needs a caterer and a seating plan. The steps change with every request. When you cannot list the subtasks in advance, you can have a lead prompt list them for you."
+    },
+    {
+      "type": "diagram",
+      "heading": "Plan, delegate, combine",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Orchestrator", "sub": "Plans the parts, writes briefs, combines results" },
+        { "label": "Worker: route and permits", "sub": "Sees only its own brief" },
+        { "label": "Worker: volunteers", "sub": "Sees only its own brief" },
+        { "label": "Worker: sponsors", "sub": "Sees only its own brief" },
+        { "label": "Worker: sign-up and comms", "sub": "Sees only its own brief" }
+      ],
+      "caption": "These workers were not fixed in advance. The orchestrator chose them for this request.",
+      "narration": "This is the orchestrator and workers pattern. It has three moves. A lead prompt, the orchestrator, reads the request and breaks it into parts. Each part goes to a worker, a fresh chat that sees only its own brief. Then the results come back to the orchestrator, which combines them. You fix the three moves. The model decides what the parts are."
+    },
+    {
+      "type": "prompt",
+      "heading": "Move 1: the orchestrator plans",
+      "label": "Planning prompt",
+      "text": "You are the lead planner. Do not do the work yourself.\n\nRequest: a charity 5K fun run in Riverside Park on 17 May. About 300 runners, budget 4,000 dollars, run by 6 volunteers with no event experience.\n\nBreak this into 3 to 6 workstreams that can be planned separately. For each, write a brief a stranger could act on:\n- Goal\n- Facts and limits from the request that apply\n- What to hand back, and in what format\n- What is out of scope\n\nThen list anything the workstreams must agree on.",
+      "notes": [
+        "Told to plan, not to do",
+        "A range keeps the split sensible",
+        "Every brief must stand alone"
+      ],
+      "narration": "Here is the orchestrator's planning prompt for the fun run. It is told not to do the work itself, only to plan. It gets a range for the number of workstreams, which stops it from splitting the job into twenty slivers. And every brief must have four parts, because the worker will know nothing else. The last line asks what the workstreams must agree on."
+    },
+    {
+      "type": "prompt",
+      "heading": "One brief the orchestrator wrote",
+      "label": "Model output",
+      "text": "WORKSTREAM 2: VOLUNTEERS\nGoal: enough briefed helpers for a safe 5K on 17 May.\nFacts and limits: 300 runners, Riverside Park, 6 organizers with no event experience. Budget share: 300 dollars.\nHand back: roles needed with headcount, a recruiting message, and a 30-minute briefing agenda. One page.\nOut of scope: route design and first aid cover (workstream 1).",
+      "notes": [
+        "Makes sense without the rest of the plan",
+        "The scope line prevents overlap with other workers"
+      ],
+      "narration": "This is one of the briefs it wrote. Before you paste it into a new chat, read it as if you were the worker. Could you do the job with only this? Is anything missing, or claimed by two workstreams? Reviewing the plan here is the cheapest check in the whole pattern. A thin brief produces a confident, wrong piece of work."
+    },
+    {
+      "type": "steps",
+      "heading": "Running it by hand",
+      "steps": [
+        { "title": "Plan", "text": "Run the planning prompt. Read the workstreams and briefs. Fix gaps and overlaps." },
+        { "title": "Delegate", "text": "Paste each brief into its own new chat. Save each result with its name." },
+        { "title": "Combine", "text": "Return all results to the orchestrator chat with the combine prompt." },
+        { "title": "Decide", "text": "Review the conflicts it lists and settle the ones it could not." }
+      ],
+      "narration": "By hand it goes like this. Run the planning prompt and fix the plan. Paste each brief into its own new chat and save what comes back. Return all the results to the orchestrator's chat, which still holds the request and the plan, and send the combine prompt. Then review the conflicts it reports, and make the decisions it could not."
+    },
+    {
+      "type": "prompt",
+      "heading": "Move 3: the orchestrator combines",
+      "label": "Combine prompt",
+      "text": "<results>\n[each result, labeled with its workstream]\n</results>\n\nCombine the results above into one event plan:\n1. A single timeline from today to 17 May.\n2. One budget table. If the total is over 4,000 dollars, say so and propose cuts.\n3. Conflicts, overlaps and gaps between workstreams. List them. Do not hide them.\n4. The next five actions, each with an owner role.",
+      "notes": [
+        "Checks the whole against the original limit",
+        "Collisions between workers surface here"
+      ],
+      "narration": "The combine prompt asks for more than stapling. The workers planned in isolation, so their plans can collide. Two might spend the same money. Each might assume the other is arranging first aid. So the prompt asks for one timeline, one budget checked against the limit, and a list of conflicts and gaps. Those collisions only become visible here."
+    },
+    {
+      "type": "table",
+      "heading": "Sectioning or orchestrator?",
+      "columns": ["Compare", "Sectioning", "Orchestrator"],
+      "rows": [
+        ["Subtasks", "Fixed and known in advance", "Decided for each request"],
+        ["Worker prompts", "Written once, by you", "Written each time, by the lead"],
+        ["Predictability", "High", "Lower: review the plan first"],
+        ["Use when", "Every input has the same parts", "The parts change with the input"]
+      ],
+      "narration": "How is this different from sectioning? In sectioning you know the parts in advance and write the worker prompts once. Here the parts depend on the request, so the lead writes fresh briefs each time. That flexibility costs you predictability and extra calls, since the model now makes a decision you used to make. If you can list the subtasks before seeing the input, skip the orchestrator."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The orchestrator plans, workers do, the orchestrator combines",
+        "A worker knows only what its brief says",
+        "Review the plan before you delegate",
+        "If you can list the subtasks in advance, use sectioning"
+      ],
+      "narration": "Here is the pattern once more. An orchestrator plans the parts, workers do them in separate chats, and the orchestrator combines the results. Each worker knows only its brief, so the briefs carry the quality. Review the plan before delegating, and ask the combine step to surface conflicts. In the exercise, you will run this on a project whose parts you cannot list from memory."
+    }
+  ],
+  "takeaways": [
+    "An orchestrator breaks a task into parts chosen for that request, then combines the workers' results.",
+    "Each worker runs in a fresh context and knows only its brief, so briefs must stand alone.",
+    "Review the plan before delegating, and make the combine step list conflicts and gaps.",
+    "If the subtasks are the same for every input, sectioning is simpler and more predictable."
+  ],
+  "template": {
+    "title": "Orchestrator: plan and combine",
+    "body": "PLAN PROMPT\nYou are the lead planner. Do not do the work yourself.\n\nRequest: [THE TASK, WITH ITS FACTS, LIMITS AND DEADLINE]\n\nBreak this into [MIN] to [MAX] parts that can be worked on separately. For each part, write a brief a stranger could act on: the goal, the facts and limits that apply, what to hand back and in what format, and what is out of scope. Then list anything the parts must agree on.\n\nCOMBINE PROMPT (after running each brief in its own new chat)\n[PASTE EACH RESULT, LABELED]\n\nCombine the results above into [FINAL DELIVERABLE]. Check the total against [OVERALL LIMIT]. List conflicts, overlaps and gaps between parts. Do not hide them. End with the next [NUMBER] actions."
+  },
+  "exercise": {
+    "task": "Choose a project with parts you cannot list off the top of your head: an event, a launch, a move, a research question. Write an orchestrator prompt that states the request and asks for three to five workstreams with a stand-alone brief for each. Review the plan. Run two of the briefs in separate new chats, then give both results back and ask for a combined plan that lists conflicts and gaps.",
+    "checklist": [
+      "Your orchestrator prompt tells the lead to plan, not to do the work",
+      "Each brief has a goal, the relevant facts, a hand-back format and scope limits",
+      "You fixed at least one gap or overlap in the plan before delegating",
+      "Each worker ran in a new chat with only its brief",
+      "The combined plan lists at least one conflict, gap or open decision"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Every week you review supplier invoices for the same four things: totals, tax, payment terms, and a match with the order. Which pattern fits?",
+      "options": [
+        "Orchestrator and workers, because there are four subtasks",
+        "An agent, because the invoices differ from week to week",
+        "Sectioning, because the four checks are known in advance",
+        "Voting, because four checks behave like four opinions"
+      ],
+      "answer": 2,
+      "why": "The subtasks are the same for every input, so you can write the four prompts once. An orchestrator earns its cost only when the subtasks depend on the input."
+    },
+    {
+      "q": "A worker returns a volunteer plan that ignores the event's budget limit. Its brief never mentioned the budget. What is the fix?",
+      "options": [
+        "Put the limit in the brief; a worker knows nothing else",
+        "Tell the worker to ask the orchestrator when it needs a fact",
+        "Run the worker three times and take the majority answer",
+        "Drop the limit, since workers plan better without constraints"
+      ],
+      "answer": 0,
+      "why": "Each worker runs in its own fresh context and sees only its brief. Any fact or limit it must respect has to be written there."
+    },
+    {
+      "q": "Why should the combine prompt ask for conflicts between workstreams to be listed?",
+      "options": [
+        "Because models will not merge several texts unless shown how",
+        "Because workers planned in isolation and can collide",
+        "Because listing conflicts makes the final plan look more thorough",
+        "Because the orchestrator forgets the original request by then"
+      ],
+      "answer": 1,
+      "why": "Workers cannot see each other's output, so two may spend the same budget or assume the other covers a task. The combine step is the first place those collisions become visible."
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "m12-l05",
+  "title": "Fixing Vague and Generic Answers",
+  "summary": "Fix bland, could-be-about-anyone output with specifics, a named audience, an example of the bar and constraints that rule out the generic.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Fixing Vague and Generic Answers",
+      "sub": "When the answer could be about anyone, the prompt was about no one.",
+      "narration": "Arun is giving a toast at his sister's wedding on Saturday. He asks an AI for a heartfelt toast and gets one. Love is a journey, two souls, raise your glasses. It is well formed and completely empty. You could read it at any wedding on earth and nobody would notice. That is the symptom for this lesson: output that is polished, correct and could be about anyone."
+    },
+    {
+      "type": "bullets",
+      "heading": "Symptom and likely causes",
+      "items": [
+        "Symptom: polished, correct, and it could be about anyone",
+        "Cause: no facts that only you know",
+        "Cause: no audience, so it writes for everybody",
+        "Cause: no bar, so good gets read as typical",
+        "Cause: nothing rules the stock answer out"
+      ],
+      "narration": "Why does this happen? With nothing particular to work from, a model writes the most typical version of what you asked for. So look for four gaps. No facts that only you know. No named audience, so it writes for everybody at once. No bar, so good gets read as typical. And nothing that rules out the stock answer, which leaves the stock answer as the safest thing to write."
+    },
+    {
+      "type": "steps",
+      "heading": "Four fixes, in this order",
+      "steps": [
+        { "title": "Feed it specifics", "text": "Names, moments, numbers, quirks. Rough notes are fine." },
+        { "title": "Name the audience", "text": "Who is listening, what they know, what they should feel or do." },
+        { "title": "Show the bar", "text": "One short sample of the quality or voice you are after." },
+        { "title": "Exclude the generic", "text": "Add a rule that typical output cannot pass." }
+      ],
+      "narration": "The fixes match the gaps, and the order matters. Start with specifics, since nothing else works without raw material. Messy notes are fine. Then name the audience. Then show the bar with a short sample of the quality you want. Last, add a constraint that typical output cannot pass. That fourth fix is the least known. It also depends on the first: demand vivid detail without supplying facts, and a model tends to invent some."
+    },
+    {
+      "type": "compare",
+      "heading": "Before and after",
+      "left": { "label": "Before", "text": "Write a heartfelt toast for my sister's wedding." },
+      "right": { "label": "After", "text": "Write a 2-minute wedding toast from me, Arun, to my sister Meera and her husband Daniel.\n\nMy notes: Meera taught me to ride a bike by letting go without telling me. She alphabetizes her spice rack. Daniel carried the ring on three hikes before the weather was right.\n\nAudience: 80 guests. Half have never met her.\n\nEvery paragraph must use a detail from my notes." },
+      "verdict": "The facts do the heavy lifting. The last rule keeps the filler out.",
+      "narration": "Here is Arun's revision. The notes are three plain facts: a bike lesson, a spice rack and a ring that went on three hikes. The audience line tells the model that half the room has never met his sister, so each story needs a sentence of setup. And the final rule says every paragraph must use a detail from the notes. A sentence about love being a journey now has nowhere to live."
+    },
+    {
+      "type": "prompt",
+      "heading": "Constraints that exclude the generic",
+      "label": "Add-on lines",
+      "text": "Swap test: if a sentence would still be true about a different couple, replace it with a detail from my notes.\n\nOpen with a specific moment.\n\nUse only details from my notes. If you need one I have not given you, ask me instead of inventing it.",
+      "notes": [
+        "A test that typical output fails",
+        "Aims at the opening, where stock phrases gather",
+        "Stops invented anecdotes"
+      ],
+      "narration": "These add-on lines are worth keeping. The swap test gives the model a check to run on every sentence: whether it would still be true about someone else. The second line targets the opening, which is where stock phrases gather. The third closes a trap. Once you demand specific detail, a model that runs out of real facts may make some up. Telling it to ask instead keeps the toast true."
+    },
+    {
+      "type": "prompt",
+      "heading": "Showing the bar",
+      "label": "Add-on: the bar",
+      "text": "Here is a line from a toast I liked. Match its warmth and dry humor, not its content:\n\n\"I have known Sam for twenty years, and in that time he has been early exactly once. It was the day he met Lena.\"",
+      "notes": [
+        "One short sample sets the standard",
+        "Says what to copy and what to leave"
+      ],
+      "narration": "And this is what showing the bar looks like. One short sample of a toast Arun liked, with a note on what to take from it: the warmth and the dry humor, not the content. That note matters, because examples are imitated closely. Without it he may get a toast about someone who is always late. If the output echoes your sample too much, shorten the sample or describe the quality in words."
+    },
+    {
+      "type": "table",
+      "heading": "Match the fix to what is missing",
+      "columns": ["If the output...", "Add"],
+      "rows": [
+        ["Has no real details", "Your notes: names, moments, numbers"],
+        ["Explains too much or too little", "Who the audience is and what they know"],
+        ["Is accurate but flat", "A short sample of the bar"],
+        ["Slides back into stock phrases", "A swap test, or a required detail per paragraph"]
+      ],
+      "narration": "You will not always need all four, so match the fix to what is missing. No real details: add notes. Pitched at the wrong level: name the audience. Accurate but flat: show the bar. Still sliding into stock phrases: add the excluding rule. Sometimes generic is exactly right. A standard out-of-office reply does not need a swap test. Save the effort for writing that has to sound like it came from someone."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Generic output means the prompt held nothing particular",
+        "Fix order: specifics, audience, the bar, then exclusion",
+        "A swap test catches could-be-anyone sentences",
+        "Tell the model to ask for details, not invent them"
+      ],
+      "narration": "Generic output means the prompt gave the model nothing particular to hold on to. Fix it in order: specifics first, then audience, then an example of the bar, then a rule that typical writing cannot pass. And tell the model to ask when it runs short of facts. In the exercise you will take a piece that could be about anyone and make it unmistakably about one person."
+    }
+  ],
+  "takeaways": [
+    "Generic output is the model's most typical answer. It appears when the prompt holds nothing particular.",
+    "Fix in order: your specifics, the audience, an example of the bar, then a rule that excludes the generic.",
+    "A swap test (would this be true of anyone else?) gives the model a check for every sentence.",
+    "Demanding detail without supplying facts invites invention. Tell the model to ask instead."
+  ],
+  "template": {
+    "title": "The anti-generic brief",
+    "body": "Write [WHAT YOU NEED] for [AUDIENCE: WHO THEY ARE AND WHAT THEY ALREADY KNOW].\n\nMy notes (build the piece from these):\n[RAW FACTS: NAMES, MOMENTS, NUMBERS, QUIRKS]\n\nThe bar: match the [QUALITY TO COPY, SUCH AS TONE OR RHYTHM] of this sample, not its content:\n[SHORT SAMPLE YOU LIKE]\n\nRules:\n- Every paragraph must use at least one detail from my notes.\n- Swap test: if a sentence would still be true about a different [PERSON, PRODUCT OR COMPANY], replace it with something specific from my notes.\n- Use only details I gave you. If you need one I have not provided, ask me instead of inventing it."
+  },
+  "exercise": {
+    "task": "Think of a real person you know and run the starter as written. Read the result and mark every sentence that could be about anyone. Then rewrite the prompt with at least four specific facts about the person, the audience who will read it, and a swap-test rule. Run it in a fresh chat and mark the could-be-anyone sentences again.",
+    "starter": "Write a short LinkedIn recommendation for my colleague.",
+    "checklist": [
+      "Your rewrite contains at least four facts that only you would know",
+      "It names who will read the piece and what they already know",
+      "It includes a rule that could-be-anyone sentences cannot pass",
+      "The second output has fewer marked sentences than the first",
+      "No detail in the second output was invented by the model"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for 'an engaging About page for my bakery' and get text about passion, quality ingredients and community. Which change is most likely to help?",
+      "options": [
+        "Ask for it to be more engaging, more vivid and more original this time",
+        "Tell the model it is an award-winning bakery copywriter",
+        "Add facts: the 4am bake, grandma's rye recipe, the Saturday queue",
+        "Regenerate several times and combine the best lines"
+      ],
+      "answer": 2,
+      "why": "The output is bland because the prompt held nothing particular. Real facts give the model material that no other bakery's page could contain."
+    },
+    {
+      "q": "You add 'every paragraph must contain a vivid, specific detail' to a prompt but supply no facts. What is the likely result?",
+      "options": [
+        "The model refuses to write until you supply the details",
+        "The output stays exactly as generic as it was before",
+        "The model searches the web for details about you",
+        "The model invents plausible details that may not be true"
+      ],
+      "answer": 3,
+      "why": "A demand for specifics without source material pushes the model to make some up. Supply the facts first, and tell it to ask when it needs more."
+    },
+    {
+      "q": "A founder's investor update includes this month's real numbers but still reads like it could describe any startup. Which fix targets what is still missing?",
+      "options": [
+        "Repeat the request twice so the model takes it more seriously",
+        "Add a swap test: replace sentences that would fit any company",
+        "Remove the numbers so the model can focus on telling the story",
+        "Ask the model to use more sophisticated vocabulary"
+      ],
+      "answer": 1,
+      "why": "With the facts already supplied, the remaining problem is filler around them. A swap test gives the model a concrete check that stock sentences fail."
+    }
+  ]
+}

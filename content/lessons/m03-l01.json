@@ -1,0 +1,148 @@
+{
+  "id": "m03-l01",
+  "title": "Role: Who Should the AI Be?",
+  "summary": "Use a role to set tone, vocabulary and focus, choose a specific role over a grand one, and know when to leave the role out.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Role: Who Should the AI Be?",
+      "sub": "A role changes how an answer sounds and what it notices. It does not change what the model knows.",
+      "narration": "You have probably seen prompts that open with a line like, you are a world-class expert with thirty years of experience. People paste it in like a lucky charm. Sometimes the answer changes. Often it changes less than they hoped. A role is a real building block, with a narrower job than its reputation suggests. Here is what that job is, and when to skip it."
+    },
+    {
+      "type": "diagram",
+      "heading": "What a role actually sets",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Role", "sub": "Which voice answers" },
+        { "label": "Tone", "sub": "Formal or casual, blunt or gentle" },
+        { "label": "Vocabulary", "sub": "Plain words or trade terms" },
+        { "label": "Focus", "sub": "What gets noticed and raised first" },
+        { "label": "Knowledge", "sub": "Unchanged. No new facts appear" }
+      ],
+      "narration": "A model has read text written by every kind of person: lawyers, teachers, comedians, engineers. A role tells it which of those voices to answer in. That shifts three things: tone, vocabulary, and focus, meaning what the answer notices and raises first. What does not shift is knowledge. Calling the model a doctor gives it no medical facts it lacked a moment ago, and you should not count on the title to make the answer more correct."
+    },
+    {
+      "type": "compare",
+      "heading": "Same question, with and without a role",
+      "left": {
+        "label": "No role",
+        "text": "I'm a freelance illustrator. What records should I keep through the year so tax time is less painful?"
+      },
+      "right": {
+        "label": "Specific role",
+        "text": "You are a senior tax accountant who works with freelancers.\n\nI'm a freelance illustrator. What records should I keep through the year so tax time is less painful?"
+      },
+      "verdict": "Same model, same knowledge. The role changes the angle of the answer.",
+      "narration": "Here is one question asked twice. On the left, no role. You will usually get a sensible, general list that would suit almost anybody. On the right, one sentence is added. Now the answer tends to organize itself the way that accountant would. It leads with the records self-employed people most often lose track of, uses the working terms of the trade, and skips advice aimed at salaried employees."
+    },
+    {
+      "type": "table",
+      "heading": "Specific beats grand",
+      "columns": ["Grand role", "Specific role"],
+      "rows": [
+        ["World-class finance expert", "Senior tax accountant who works with freelancers"],
+        ["The best copywriter alive", "Copywriter for landing pages of business software"],
+        ["Genius programmer", "Backend engineer reviewing code for security problems"],
+        ["Expert teacher", "Physics tutor for nervous first-year students"]
+      ],
+      "narration": "Now the part most people get wrong. Grand titles feel powerful, yet world-class expert tells the model almost nothing. Expert in what, speaking to whom? A specific role carries real information: a field, a level and a kind of client. From that, the model can infer what matters to this person and how they would explain it. So spend your words on the specialty and the people served. Superlatives are flattery, and flattery is not a reliable lever."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A role inside a full prompt",
+      "parts": [
+        { "kind": "role", "text": "You are a senior tax accountant who works with freelancers and explains things to clients with no finance background." },
+        { "kind": "context", "text": "I'm a freelance illustrator in my first year of self-employment. Receipts are in a shoebox and invoices are scattered through my email." },
+        { "kind": "task", "text": "Set up a simple record-keeping routine I can run in 20 minutes a week." },
+        { "kind": "constraints", "label": "Limits of the role", "text": "Tax rules differ by country. Flag anything I should confirm with a local accountant instead of guessing." },
+        { "kind": "format", "text": "Give me a weekly checklist of no more than six items." }
+      ],
+      "narration": "Here is the role inside a full prompt. The role line names the specialty and says how this person talks to clients. The rest of the prompt carries the facts: the shoebox of receipts, the first year of self-employment, the twenty minutes a week. The role cannot supply any of that. One line also asks the model to flag what needs confirming locally, because a confident accountant voice is still a model that can be wrong."
+    },
+    {
+      "type": "bigidea",
+      "text": "A role picks the voice. Your context supplies the facts.",
+      "sub": "An expert tone is not evidence of an expert answer.",
+      "narration": "Keep this distinction and you avoid the main trap. A role makes an answer sound as if an expert wrote it. That is useful when you want an expert's framing, and risky when you mistake the sound for substance. A model playing a doctor or a lawyer uses a professional tone whether or not it is correct. For anything that matters, give it the facts and verify the result."
+    },
+    {
+      "type": "bullets",
+      "heading": "When to skip the role",
+      "items": [
+        "Quick factual questions and one-step tasks",
+        "The task already implies the expertise",
+        "Your context and audience already steer the answer",
+        "Test it: remove the role and see if the answer gets worse"
+      ],
+      "narration": "You do not need a role every time. For a quick factual question or a one-step task, it adds nothing. If you paste code and ask for the bug, the expertise is already implied. And when you have described the audience, the goal and the situation, those details steer the answer more than any job title. A good test: remove the role and run the prompt again. If the answer does not get worse, leave it out."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A role sets tone, vocabulary and focus, not knowledge",
+        "Name the specialty and the people served, skip superlatives",
+        "Facts come from your context, so supply them and verify",
+        "If removing the role changes nothing, leave it out"
+      ],
+      "narration": "To sum up. A role steers tone, vocabulary and focus. It adds no knowledge, so an expert voice still needs checking. Specific roles beat grand ones. And a role is optional: skip it when the task is simple or your context already does the job. Now try the exercise. You will run one question under three different roles and see what changes."
+    }
+  ],
+  "takeaways": [
+    "A role shapes tone, vocabulary and focus. It does not add knowledge or guarantee accuracy.",
+    "Specific roles beat grand ones: name the specialty, the level and the people served.",
+    "Task detail and context matter more than the job title. Supply the facts yourself.",
+    "Skip the role for simple tasks, or when removing it does not make the answer worse."
+  ],
+  "template": {
+    "title": "Specific role opener",
+    "body": "You are a [SPECIALTY AND LEVEL, FOR EXAMPLE SENIOR TAX ACCOUNTANT] who works with [THE KIND OF PEOPLE THIS PERSON SERVES]. You explain things in [HOW THIS PERSON TALKS, FOR EXAMPLE PLAIN LANGUAGE WITH NO JARGON].\n\nMy situation: [THE FACTS THE ROLE CANNOT KNOW]\n\nTask: [WHAT YOU WANT DONE]\n\nIf something depends on details you do not have, say so instead of guessing."
+  },
+  "exercise": {
+    "task": "Pick a question you would genuinely ask a professional, or use the starter. Run it three times, each in a new chat: once with no role, once with a grand role such as \"world-class expert\", and once with a specific role that names a specialty and the kind of people that person serves. Compare the tone, the vocabulary and what each answer raises first.",
+    "starter": "I want to start running three times a week. I'm 41, I sit at a desk all day and I have not exercised in years. How should I begin?",
+    "checklist": [
+      "Your specific role names a specialty and the people that person works with",
+      "You ran all three versions in separate fresh chats",
+      "You can point to one difference in tone or vocabulary between the answers",
+      "You noted what the specific role raised that the other two did not",
+      "You can say whether the grand title changed anything useful at all"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You add \"You are a board-certified cardiologist\" to a question about a medication. What has actually changed?",
+      "options": [
+        "The model now has access to more medical knowledge than before",
+        "The tone, terms and focus of the answer, not its reliability",
+        "The model will refuse to guess, because cardiologists are careful",
+        "The answer is now safe to act on without any further checking"
+      ],
+      "answer": 1,
+      "why": "A role steers how the answer sounds and what it emphasizes. It adds no facts, so the content needs the same verification as before."
+    },
+    {
+      "q": "Which role line gives the model the most useful information?",
+      "options": [
+        "You are the world's leading expert in every area of marketing",
+        "You are a brilliant, award-winning marketing genius",
+        "You are a marketing expert with 30 years of experience",
+        "You are an email marketer for small online clothing shops"
+      ],
+      "answer": 3,
+      "why": "It names a specialty and the kind of client, which tells the model what matters and how to talk. The others are superlatives that carry no information."
+    },
+    {
+      "q": "You paste a function and write: \"Find the bug in this code and fix it.\" Should you add a role?",
+      "options": [
+        "It is optional here, since the task already implies the expertise",
+        "Yes, because without a role the model will not take the task seriously",
+        "Yes, but only a grand one such as \"legendary programmer\"",
+        "No, roles only ever work for writing tasks, not technical ones"
+      ],
+      "answer": 0,
+      "why": "The task and the pasted code already say what kind of work this is. A role is worth adding when it would change tone, vocabulary or focus."
+    }
+  ]
+}

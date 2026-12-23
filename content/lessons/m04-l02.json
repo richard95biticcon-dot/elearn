@@ -1,0 +1,141 @@
+{
+  "id": "m04-l02",
+  "title": "One-Shot and Few-Shot",
+  "summary": "Lay out a prompt with one or several input and output examples so the model continues your pattern instead of guessing at it.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "One-Shot and Few-Shot",
+      "sub": "When describing fails, show the pattern instead.",
+      "narration": "Imagine explaining your shop's product titles to a new assistant. You could spend ten minutes on rules: glaze name first, then the item, then the size, then a short line with some charm. Or you could slide three finished titles across the desk and say, like these. The second way takes ten seconds and usually works better. With a model, that move is called few-shot prompting."
+    },
+    {
+      "type": "bullets",
+      "heading": "The vocabulary",
+      "items": [
+        "A shot is a worked example: an input and the output you want",
+        "One-shot: a single input and output pair",
+        "Few-shot: several pairs",
+        "The model continues the pattern for a new input"
+      ],
+      "narration": "A shot is a worked example: an input, paired with the output you want for it. One-shot means a single pair. Few-shot means several. The technique works because of how models produce text. They continue patterns. When a prompt contains a few solved cases followed by one unsolved case, the most natural continuation is to solve it the same way. You are not explaining the pattern. You are starting it and letting the model carry on."
+    },
+    {
+      "type": "diagram",
+      "heading": "The basic layout",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Instruction", "sub": "One or two lines saying what the task is" },
+        { "label": "Example 1", "sub": "Input, then the output you want" },
+        { "label": "Examples 2 and 3", "sub": "Same labels, different content" },
+        { "label": "New input", "sub": "The real case, under the same input label" },
+        { "label": "Empty output label", "sub": "Where the model takes over" }
+      ],
+      "caption": "Solved cases first, then one unsolved case in the same shape.",
+      "narration": "The layout is simple and worth memorizing. Start with a line or two of instruction. Then your examples, each one an input followed by its output, using the same labels every time. Then the real input, under the same input label. And finally the output label with nothing after it. That empty slot is deliberate. It marks the exact spot where the model should continue, and the pairs above show how."
+    },
+    {
+      "type": "prompt",
+      "heading": "A few-shot prompt for a ceramics shop",
+      "label": "Prompt",
+      "text": "Write a listing title for each pottery item, in our shop style.\n\nNotes: mug, 350ml, speckled cream glaze\nTitle: Oat Speckle Mug, 350 ml: made for slow mornings\n\nNotes: small bowl 12cm, deep blue, good for dips\nTitle: Ink Blue Dip Bowl, 12 cm: small, deep, endlessly useful\n\nNotes: tall vase 28cm, matte white, narrow neck\nTitle: Chalk White Stem Vase, 28 cm: one branch is plenty\n\nNotes: butter dish with lid, pale green, fits a 250g block\nTitle:",
+      "notes": [
+        "The same two labels in every pair",
+        "Three different items, one pattern",
+        "Ends on an empty Title"
+      ],
+      "narration": "Here is the real thing, for a small ceramics shop. One line of instruction, then three pairs: the maker's rough notes, then the finished title. Look at what the examples teach without stating a single rule. A poetic glaze name. The size, with a space before the unit. A colon, then a short dry phrase. The prompt ends on an empty title, which is the model's cue to write the fourth."
+    },
+    {
+      "type": "compare",
+      "heading": "One example or several?",
+      "left": {
+        "label": "One-shot",
+        "text": "Notes: mug, 350ml, speckled cream glaze\nTitle: Oat Speckle Mug, 350 ml: made for slow mornings\n\nResult for the butter dish:\nSage Green Butter Dish, 250 g: made for slow breakfasts"
+      },
+      "right": {
+        "label": "Few-shot",
+        "text": "Three pairs with different items and different closing phrases.\n\nResult for the butter dish:\nSage Green Butter Dish, 250 g: keeps the block, hides the crumbs"
+      },
+      "verdict": "One example shows a format. Several varied examples show a pattern.",
+      "narration": "How many examples do you need? One is often enough to fix a format: the labels, the punctuation, the length. The risk is that the model copies it too faithfully, and every title comes back made for slow something. With several examples that differ from each other, the model can separate what stays constant from what is free to change. A handful, somewhere from two to five, is a common starting point. A later module covers how to choose them."
+    },
+    {
+      "type": "bullets",
+      "heading": "What examples buy you, and what they cost",
+      "items": [
+        "A format the model follows without a rulebook",
+        "A tone or voice that is hard to describe",
+        "Consistent decisions on your own labels",
+        "Cost: a longer prompt, and quirks get copied too"
+      ],
+      "narration": "Here is what the extra typing buys. A format followed without a rulebook. A voice that would be painful to describe. Consistent calls when you sort things into your own categories. The costs are real, though. The prompt gets longer, and examples are imitated closely, flaws included. If all three sample titles are kitchenware, expect kitchen language on your garden planter. Check your examples as carefully as you check your instructions."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "One example fixes a format, a few varied ones teach a pattern",
+        "Layout: instruction, labeled pairs, new input, empty output",
+        "Vary the examples so that only the pattern repeats",
+        "Examples are copied closely, so check them"
+      ],
+      "narration": "To recap. An example is an input paired with the output you want. One example pins down a format, and a few varied ones teach a pattern. The layout: a short instruction, consistently labeled pairs, then the new input and an empty output. Whatever your examples do, the model will do too. Now build one in the exercise, using real samples of your own work."
+    }
+  ],
+  "takeaways": [
+    "A shot is a worked example: an input paired with the output you want.",
+    "Basic layout: short instruction, consistently labeled pairs, new input, empty output label.",
+    "One example sets a format. Several varied examples let the model find the real pattern.",
+    "Examples are imitated closely, including their quirks and flaws. Choose them with care."
+  ],
+  "template": {
+    "title": "Few-shot layout",
+    "body": "[ONE-LINE INSTRUCTION SAYING WHAT TO PRODUCE FOR EACH INPUT]\n\n[INPUT LABEL]: [EXAMPLE INPUT 1]\n[OUTPUT LABEL]: [EXAMPLE OUTPUT 1]\n\n[INPUT LABEL]: [EXAMPLE INPUT 2]\n[OUTPUT LABEL]: [EXAMPLE OUTPUT 2]\n\n[INPUT LABEL]: [EXAMPLE INPUT 3]\n[OUTPUT LABEL]: [EXAMPLE OUTPUT 3]\n\n[INPUT LABEL]: [THE NEW INPUT]\n[OUTPUT LABEL]:"
+  },
+  "exercise": {
+    "task": "Choose something you write repeatedly in a recognizable style: subject lines, product titles, social captions, commit messages, feedback comments. Gather three real ones you like and write down the raw input each started from. Build a few-shot prompt with the layout from this lesson, add a fourth input, and run it. Then delete two of the examples, run it again as one-shot, and compare the results.",
+    "checklist": [
+      "Each example is a pair: an input and the output you wanted",
+      "All pairs use the same labels in the same order",
+      "The three examples differ from each other in content",
+      "The prompt ends with the new input and an empty output label",
+      "You noted what the one-shot version copied too literally"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You give one example of a weekly update that happens to open with 'Big week, team!'. Every update the model writes now opens with those exact words. What is the best fix?",
+      "options": [
+        "Tell the model in capitals to be more original",
+        "Add two more examples that open in different ways",
+        "Move the single example to the very end of the prompt",
+        "Ask the model to forget the example after reading it"
+      ],
+      "answer": 1,
+      "why": "With a single example the model cannot tell which features are the pattern and which are incidental. Varied examples show that the opening is free to change."
+    },
+    {
+      "q": "Which prompt ending follows the basic few-shot layout?",
+      "options": [
+        "The examples, then the words 'Now do the same but better'",
+        "The new input, then the instruction repeated three times",
+        "The examples, then a description of each example's style",
+        "The new input under the same label, then an empty output label"
+      ],
+      "answer": 3,
+      "why": "Ending on the new input and an empty output label makes the natural next step filling in that output, in the same pattern as the pairs above."
+    },
+    {
+      "q": "A florist wants order confirmations in a consistent, slightly playful house voice. Three zero-shot attempts with tone descriptions keep missing. Why is few-shot a good next move?",
+      "options": [
+        "Real samples carry the voice directly, which descriptions struggle to do",
+        "Examples give the model new knowledge about the flower trade",
+        "Few-shot prompts are automatically sent to a more capable model",
+        "Examples guarantee that the model will not invent any facts"
+      ],
+      "answer": 0,
+      "why": "Voice is easy to recognize and hard to describe. A few real confirmations let the model imitate the pattern instead of interpreting adjectives."
+    }
+  ]
+}

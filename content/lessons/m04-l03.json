@@ -1,0 +1,134 @@
+{
+  "id": "m04-l03",
+  "title": "Instruction-First vs. Data-First Layouts",
+  "summary": "Choose where the instruction goes: up front for short prompts, after the material when you paste something long.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Instruction-First vs. Data-First Layouts",
+      "sub": "Where the question sits changes how well it gets answered.",
+      "narration": "You paste a thirty page lease into a chat, and above it you type one careful question about ending the lease early. The answer comes back as a general summary of the whole document. Your question was there. It just sat thirty pages away from where the model started writing. This lesson is about one layout decision: does the instruction go before the material, or after it?"
+    },
+    {
+      "type": "prompt",
+      "heading": "Short prompt: instruction first",
+      "label": "Prompt",
+      "text": "Rewrite this sentence so a first-time tenant would understand it, in under 25 words:\n\n\"The Lessee shall yield up the Premises in good and substantial repair, fair wear and tear excepted.\"",
+      "notes": [
+        "The instruction leads",
+        "The material is one sentence",
+        "Everything is in view at once"
+      ],
+      "narration": "Start with the easy case. When the material is short, a sentence, a paragraph, a brief email, put the instruction first. It reads the way you would naturally say it: do this, to that. The whole prompt fits in view, so nothing can get buried. The example on screen asks for a plain rewrite of one clause from a lease. Reordering it would change nothing. Do not overthink short prompts."
+    },
+    {
+      "type": "diagram",
+      "heading": "Long material: the data-first layout",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Framing line (optional)", "sub": "One sentence saying what the material is" },
+        { "label": "The material", "sub": "Fenced off with clear delimiters or tags" },
+        { "label": "The instruction", "sub": "Your question and the output you want, last" }
+      ],
+      "caption": "The question ends the prompt, right where the answer begins.",
+      "narration": "Now the long case. When you paste in a contract, a transcript or a report, flip the order. The material goes on top, fenced off with clear markers so its start and end are obvious. Your instruction goes at the bottom. A one line note at the very top saying what the material is can help the model read it with the right eyes, but the actual question comes last."
+    },
+    {
+      "type": "bigidea",
+      "text": "Long material on top. Question at the bottom.",
+      "sub": "The model starts writing right after the last thing it read.",
+      "narration": "Why does this work? The model begins its answer immediately after the final words of your prompt. A question placed there is the freshest thing in view. A question placed above a long document has thousands of words between it and the answer, and the document itself can start to steer the response, often toward a generic summary. How much this matters varies by model and by length. It rarely hurts and often helps."
+    },
+    {
+      "type": "compare",
+      "heading": "The lease question in two layouts",
+      "left": {
+        "label": "Instruction-first",
+        "text": "What notice must we give to end this lease early, and what does it cost us? Quote the clause.\n\n[30 pages of lease follow]"
+      },
+      "right": {
+        "label": "Data-first",
+        "text": "Below is the lease for our studio at 14 Wharf Road.\n\n<lease>\n[30 pages of lease]\n</lease>\n\nUsing only the lease above: what notice must we give to end it early, and what does it cost us? Quote the clause number and its wording. If the lease does not say, tell me so."
+      },
+      "verdict": "Nearly the same words. On the right, the question sits next to the answer.",
+      "narration": "Here are both layouts for the lease. On the left, the question comes first and the pages follow. On the right: a framing line, the lease inside a pair of tags, then the question. The right side also points back at the material, using only the lease above, and says what to do if the answer is not there. Those additions come naturally once the question sits at the end."
+    },
+    {
+      "type": "table",
+      "heading": "Which layout when?",
+      "columns": ["Situation", "Layout"],
+      "rows": [
+        ["A sentence or short paragraph to work on", "Instruction first"],
+        ["One long document, transcript or dataset", "Material first, question last"],
+        ["Several documents", "Each in its own marked block, then the question"],
+        ["Saved rules sitting above a long paste", "Repeat the core question after the material"]
+      ],
+      "narration": "A quick guide. Short material: instruction first. One long document: material first, question last. Several documents: give each its own clearly marked block, then ask. And if a saved prompt already has rules sitting above a long paste, repeat the core question after the material. In a chat tool, the simplest version of all this is to attach or paste the document, then type your question underneath it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Short prompt: instruction first is fine",
+        "Long material: material on top, question last",
+        "Fence the material so its edges are clear",
+        "Let the question point back at the material"
+      ],
+      "narration": "To recap. For short prompts, lead with the instruction and move on. For long material, put the material first, mark where it starts and ends, and finish with your question. Let the question point back at the material. In the exercise you will run the same long document both ways and see how much the layout matters on your own tool."
+    }
+  ],
+  "takeaways": [
+    "Short prompts: put the instruction first. Order barely matters when everything is in view.",
+    "Long material: put it on top, inside clear delimiters, and end with the question.",
+    "The model starts writing after the last words of the prompt, so place the ask there.",
+    "The effect varies by model and length. Test both layouts on your own material."
+  ],
+  "template": {
+    "title": "Data-first layout",
+    "body": "Below is [WHAT THE MATERIAL IS, IN A FEW WORDS].\n\n<material>\n[PASTE THE LONG DOCUMENT, TRANSCRIPT OR DATA HERE]\n</material>\n\nUsing only the material above, [YOUR QUESTION OR TASK].\n[THE OUTPUT YOU WANT, SUCH AS LENGTH, FORMAT, QUOTES OR REFERENCES]\nIf the material does not contain the answer, say so."
+  },
+  "exercise": {
+    "task": "Find a long document you know well: a contract, a report, meeting notes, a long article. Write one specific question whose answer sits in a single section. Run it twice in fresh chats: once with the question above the pasted document, once with the document first inside delimiters and the question last. Compare the accuracy, focus and length of the two answers.",
+    "checklist": [
+      "Your question targets one specific part of the document",
+      "In the data-first version the material has a clear start and end marker",
+      "The final lines of that version are the question and the output you want",
+      "You checked both answers against the document itself"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You want a 40-page supplier report checked for delivery penalties. Which layout gives the question the best chance?",
+      "options": [
+        "Report inside delimiters first, then the question at the end",
+        "Question first, then the full report pasted beneath it",
+        "Question placed in the middle of the report, near the likely page",
+        "Question first, in capital letters so that it stands out"
+      ],
+      "answer": 0,
+      "why": "With long material, a question at the end sits right where the model begins answering, and delimiters make clear where the report stops."
+    },
+    {
+      "q": "Which of these prompts is fine to write instruction-first?",
+      "options": [
+        "A request to compare three pasted 20-page proposals",
+        "A question about one clause in a long employment contract",
+        "A request to make a two-sentence apology sound warmer",
+        "A request to find themes in a full interview transcript"
+      ],
+      "answer": 2,
+      "why": "The material is two sentences, so the whole prompt is in view at once. Layout only starts to matter when the material is long."
+    },
+    {
+      "q": "A saved prompt has a page of instructions followed by a slot for a long transcript. Answers often ignore the main ask. What is the most direct fix?",
+      "options": [
+        "Shorten every transcript until the answers improve",
+        "Restate the core ask after the transcript slot",
+        "Add a role such as senior analyst at the top",
+        "Put the instructions in bold so that they stand out"
+      ],
+      "answer": 1,
+      "why": "The main ask is far from where the model starts writing. Restating it after the long material puts it back in the strongest position."
+    }
+  ]
+}

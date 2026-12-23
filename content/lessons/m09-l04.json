@@ -1,0 +1,146 @@
+{
+  "id": "m09-l04",
+  "title": "Good and Bad Pairs",
+  "summary": "Use a labeled bad example next to a good one, with the reason it fails, to show the model exactly where the line is.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Good and Bad Pairs",
+      "sub": "Show where good stops, not only what good looks like.",
+      "narration": "Imagine you write the error messages for a photo printing app. You give an AI three good ones as examples and ask for more. The results are close, but half of them begin with oops and tell the user to try again later, with no reason and no fix. Your examples showed what good looks like. Nothing showed where good ends. For that, the model needs to see a miss, and be told why it is one."
+    },
+    {
+      "type": "bigidea",
+      "text": "Good examples mark the target. A labeled bad example marks the edge.",
+      "sub": "The reason attached to the bad one is what makes it useful.",
+      "narration": "Good examples alone leave a gap. The model sees several points inside the zone you like, but it cannot see the fence. A near miss, something that looks acceptable and is not, shows where the fence runs. The pair works through contrast: two answers to the same input, one right and one wrong, with a short note on what separates them. The note matters most. Without it, the model has to guess what the flaw is."
+    },
+    {
+      "type": "compare",
+      "heading": "One situation, two answers",
+      "left": {
+        "label": "Bad",
+        "text": "Oops! Something went wrong while we were uploading your photo. Please wait a little while and then try again later.\n\nWhy it fails: no cause and no fix. The user can only repeat the same failure."
+      },
+      "right": {
+        "label": "Good",
+        "text": "This photo is too large to upload. The limit is 20 MB. Choose a smaller file or export it at lower quality.\n\nWhy it works: names the cause, gives the limit, offers a next step."
+      },
+      "verdict": "Same situation, same politeness, similar length. One difference: the thing you are teaching.",
+      "narration": "Here is a pair for one situation, a photo that is too big to upload. The bad message is friendly and useless. The good one says what happened, gives the limit and offers a next step. Notice that both are polite and about the same length. That is deliberate. When two answers differ in only one way, the model can see exactly which difference you care about."
+    },
+    {
+      "type": "prompt",
+      "heading": "A contrastive pair inside a prompt",
+      "label": "Prompt",
+      "text": "Write the error message for the situation below.\n\n<example>\nSituation: Photo file is over the 20 MB limit.\n<bad>Oops! Something went wrong while we were uploading your photo. Please wait a little while and then try again later.</bad>\n<why_bad>No cause and no fix. The user can only repeat the failure.</why_bad>\n<good>This photo is too large to upload. The limit is 20 MB. Choose a smaller file or export it at lower quality.</good>\n</example>\n\nA good message names the cause in plain words and gives one next step.\n\nSituation: The bank declined the card payment.\nWrite only the good version.",
+      "notes": [
+        "Bad, reason and good each have a tag",
+        "The rule is also stated as what to do",
+        "The last line asks for the good version only"
+      ],
+      "narration": "In the prompt, label everything. On screen, the bad answer, the reason and the good answer each sit in their own tag, so there is no doubt which is which. Below the pair, one sentence states the rule in positive form: name the cause and give a next step. A bad example shows what to avoid, and models do better when they also know what to do instead. The last line asks for the good version only."
+    },
+    {
+      "type": "steps",
+      "heading": "Build a pair in four moves",
+      "steps": [
+        {
+          "title": "Collect a near miss",
+          "text": "Take a real output you rejected. Plausible but wrong beats obviously bad."
+        },
+        {
+          "title": "Name the flaw",
+          "text": "One sentence on why it fails. One flaw per bad example."
+        },
+        {
+          "title": "Write its twin",
+          "text": "Same input, similar length, with only that flaw fixed."
+        },
+        {
+          "title": "Add, then retest",
+          "text": "Place the labeled pair in the prompt and run it on new inputs."
+        }
+      ],
+      "narration": "Building a pair takes four moves. Start with a real miss, ideally one of the model's own outputs that you rejected, because it shows the mistake the model actually makes. An obvious disaster teaches nothing, since the model already avoids those. Write one sentence naming the flaw. Then write the twin: same input, same length, with only that flaw fixed. Put the pair into the prompt and test it on fresh inputs."
+    },
+    {
+      "type": "bullets",
+      "heading": "Handle with care",
+      "items": [
+        "An unlabeled bad example may simply be imitated",
+        "Keep good examples in the majority",
+        "Attach a one-sentence reason to every bad one",
+        "Skip pairs when good examples alone already work"
+      ],
+      "narration": "A caution, because a bad example is still text in the prompt, and models imitate text. If the label is unclear, or bad examples outnumber good ones, you may get more of what you were trying to prevent. So label plainly, keep good examples in the majority, and attach a reason every time. And if good examples alone already give you what you want, stop there. Pairs are for a boundary the model keeps crossing."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Good examples show the target, pairs show the edge",
+        "Use near misses, ideally real outputs you rejected",
+        "Label both sides and always say why",
+        "State the rule in positive form as well"
+      ],
+      "narration": "So: good examples show the target, and a labeled bad one with a reason shows the edge. Choose near misses, ideally real outputs you turned down. Change one thing between bad and good, label both, and state the positive rule alongside. In the exercise, you will collect a real miss from an AI and turn it into a contrastive pair."
+    }
+  ],
+  "takeaways": [
+    "Good examples show what you want. A bad example with a reason shows where acceptable ends.",
+    "The most useful bad examples are near misses, especially real outputs you rejected.",
+    "Keep the pair identical except for the one flaw, so the model can see which difference matters.",
+    "Label bad examples clearly, keep good ones in the majority, and state the rule as what to do."
+  ],
+  "template": {
+    "title": "Contrastive pair block",
+    "body": "[TASK IN ONE SENTENCE]\n\n<example>\nInput: [A TYPICAL INPUT]\n<bad>[A NEAR MISS, IDEALLY A REAL OUTPUT YOU REJECTED]</bad>\n<why_bad>[ONE SENTENCE NAMING THE SINGLE FLAW]</why_bad>\n<good>[THE SAME ANSWER WITH ONLY THAT FLAW FIXED]</good>\n</example>\n\nA good answer always: [THE RULE, STATED AS WHAT TO DO]\n\nInput: [THE NEW INPUT]\n\nWrite only the good version."
+  },
+  "exercise": {
+    "task": "Ask an AI for something where you have a clear standard: feedback on a paragraph, a product description, an apology email. Or use the starter. Save one output that is close but not right. Write one sentence on why it misses, then edit it into a fixed version. Put the bad answer, the reason and the good answer into the prompt as a labeled pair, add the rule in positive form, and run it on a new input in a fresh chat.",
+    "starter": "Write a short message to a customer whose order will arrive four days late.",
+    "checklist": [
+      "Your bad example is a near miss, not an obviously terrible answer",
+      "The reason names one specific flaw in one sentence",
+      "Bad and good answer the same input and are similar in length",
+      "The prompt also states the rule as what to do",
+      "The new output avoids the flaw you labeled"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are teaching a model to write code review comments. Which bad example will teach it the most?",
+      "options": [
+        "A polite comment saying 'this could be cleaner', with no detail",
+        "A comment that is nothing but a string of random characters",
+        "A comment that insults the author of the code personally",
+        "A comment written in a language that nobody on the team can read"
+      ],
+      "answer": 0,
+      "why": "A near miss marks the boundary. The model already avoids obvious failures, so only a plausible-looking flaw adds information."
+    },
+    {
+      "q": "You add three bad examples and one good one, with no notes. Outputs get worse. What is the most likely cause?",
+      "options": [
+        "Contrastive examples do not work with current models",
+        "The good example was too short for the model to notice",
+        "The model imitated what it saw most, and nothing said why it was bad",
+        "The examples should have gone into the system prompt"
+      ],
+      "answer": 2,
+      "why": "Bad examples are still text the model may imitate. Without clear labels, reasons and a majority of good examples, they can pull outputs the wrong way."
+    },
+    {
+      "q": "In a good and bad pair, why keep the two answers the same length, topic and level of politeness?",
+      "options": [
+        "The model needs equal token counts to compare two texts",
+        "So the only difference left is the flaw you want noticed",
+        "So the model can average the two into a middle answer",
+        "Because matching pairs take up less room in the prompt"
+      ],
+      "answer": 1,
+      "why": "If the pair differs in several ways, the model cannot tell which difference matters. Holding everything else equal isolates the lesson."
+    }
+  ]
+}

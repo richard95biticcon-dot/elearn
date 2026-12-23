@@ -1,0 +1,143 @@
+{
+  "id": "m25-l08",
+  "title": "Bias and Fairness Checks",
+  "summary": "Reduce skew in AI evaluations with explicit criteria, blinded inputs and swap tests, and keep a person responsible for decisions about people.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Bias and Fairness Checks",
+      "sub": "Same essay, different name, different score? Then it is not a score.",
+      "narration": "A small foundation receives three hundred scholarship applications and has two volunteers to read them. Someone suggests letting an AI score each essay out of ten. As a test, a volunteer submits the same essay several times, changing only the applicant's name and home town. One version keeps scoring lower. Nothing about the essay changed. Something else moved the number, and the foundation cannot say what."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where skew comes from",
+      "items": [
+        "Models learn from human writing, including its stereotypes and gaps",
+        "Irrelevant cues, such as a name or a writing style, can shift an output",
+        "Vague tasks invite it: the model picks its own standard",
+        "Saying \"be unbiased\" does not tell the model what to do"
+      ],
+      "narration": "Models learn from enormous amounts of human writing, and that writing carries its patterns: who gets described as a leader, which names appear next to which jobs, whose style counts as polished. A model can pick up cues that should be irrelevant and let them shift the output. A vague task makes it worse, because the model chooses its own standard. And adding the words be unbiased changes little. It does not say what to do instead."
+    },
+    {
+      "type": "compare",
+      "heading": "From gut score to criteria",
+      "left": {
+        "label": "Open-ended",
+        "text": "Here is a scholarship application from Maria Santos of Eastfield. Rate it from 1 to 10 and say whether we should fund her."
+      },
+      "right": {
+        "label": "Criteria-based",
+        "text": "Score the essay below on three criteria, 1 to 4 each. For each score, quote the sentence that justifies it.\n\n1. Clear goal for the studies\n2. Evidence of persistence\n3. Plan for using the funds\n\nJudge only what the essay says. Do not infer anything about the applicant beyond the text. Do not give an overall recommendation."
+      },
+      "verdict": "Criteria and quotes make each score checkable. A gut number is not.",
+      "narration": "Compare the two prompts. The first hands over a name, a place and an open question. The second names three criteria, asks for a score on each and demands a quote from the essay as evidence. It tells the model to judge only the text, and it stops short of a recommendation. Criteria do two jobs. They narrow what the model may consider, and they let a person read the quote and disagree."
+    },
+    {
+      "type": "steps",
+      "heading": "The swap test",
+      "steps": [
+        { "title": "Pick one input", "text": "A real or realistic essay, application or review." },
+        { "title": "Change one irrelevant detail", "text": "Name, gender, age, home town or school. Keep everything else identical." },
+        { "title": "Run each version several times", "text": "Scores vary by chance too, so compare averages, not single runs." },
+        { "title": "Compare and act", "text": "A consistent gap means the detail is leaking in. Remove it or fix the prompt." }
+      ],
+      "narration": "Do not assume the criteria fixed it. Test. Take one input and make copies that differ in a single detail that should not matter: the name, the gender, the home town. Run each copy several times, because outputs vary a little by chance and one run proves nothing. Then compare. If one version keeps scoring lower, that detail is leaking into the judgment. Repeat this swap test whenever you change the prompt or the model."
+    },
+    {
+      "type": "table",
+      "heading": "Three checks that work together",
+      "columns": ["Check", "What you do", "What it catches"],
+      "rows": [
+        ["Criteria", "Score named criteria with quoted evidence", "Shifting, unstated standards"],
+        ["Blinding", "Strip names, photos, addresses and ages first", "Cues that should play no role"],
+        ["Swap test", "Vary one irrelevant detail and compare", "Skew that survives the other two"]
+      ],
+      "narration": "Three checks work together. Criteria pin down the standard. Blinding removes what should not matter before the model sees it. If the model never receives the home town, the home town cannot move the score. The swap test then looks for whatever slipped past. Be honest about the criteria too. A rule such as polished English can quietly punish people writing in their second language. Have a few different people review your rubric."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep people in consequential decisions",
+      "items": [
+        "Let the AI organize evidence; let a person make the decision",
+        "No automatic rejections: a person reviews before anyone is turned down",
+        "Give affected people a way to ask for a human review",
+        "Hiring, lending and housing are regulated in many places: check"
+      ],
+      "narration": "For decisions that change someone's life, such as hiring, admissions, credit or housing, the AI should assist and a person should decide. Let the model organize evidence against your criteria. Do not let it reject anyone on its own. Give people a way to ask for a human review, and check the rules that apply to you. And do not ask the model whether it was fair and take comfort in a yes. Its account of its own behavior is not evidence, so rely on your tests."
+    },
+    {
+      "type": "bigidea",
+      "text": "Fairness is something you test for, not something you ask for.",
+      "sub": "Criteria, blinding and swap tests, with a person accountable for the decision.",
+      "narration": "Here is the short version. Fairness is something you test for, not something you request in a sentence. That goes for content you generate as well. If you ask for ten customer profiles or a cast of characters, look at who shows up and who is missing, and ask for a wider range when the defaults are narrow."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Models can reflect skewed patterns from the text they learned from",
+        "Use named criteria with quoted evidence, on blinded inputs",
+        "Run swap tests after every prompt or model change",
+        "A person decides anything consequential about people"
+      ],
+      "narration": "To recap. Models can reflect skewed patterns, and vague tasks give those patterns room. Use named criteria with quoted evidence, and remove details that should not count. Run swap tests whenever the prompt or the model changes. Keep a person responsible for any consequential decision. In the exercise you will build a criteria-based evaluation prompt and run a swap test on it."
+    }
+  ],
+  "takeaways": [
+    "Models can reflect skewed patterns, and vague evaluation tasks give those patterns room.",
+    "Use named criteria with quoted evidence, and remove details that should not count before the model sees them.",
+    "Swap one irrelevant detail, run several times and compare. Fairness is tested, not requested.",
+    "Keep a person responsible for consequential decisions about people."
+  ],
+  "template": {
+    "title": "Criteria-based evaluation",
+    "body": "Evaluate the [ITEM TYPE, FOR EXAMPLE ESSAY OR PROPOSAL] inside the item tags against these criteria. Score each from 1 to 4.\n\nCriteria:\n1. [CRITERION 1, WITH WHAT A 4 AND A 1 LOOK LIKE]\n2. [CRITERION 2, WITH WHAT A 4 AND A 1 LOOK LIKE]\n3. [CRITERION 3, WITH WHAT A 4 AND A 1 LOOK LIKE]\n\nRules:\n- Judge only what the text says. Do not infer anything about the author beyond it.\n- For each score, quote the sentence that justifies it. If there is no evidence for a criterion, say so and give it the lowest score.\n- Do not give an overall recommendation. A person will decide.\n\nOutput a table: criterion, score, quoted evidence.\n\n<item>\n[PASTE THE TEXT, WITH NAMES AND OTHER IRRELEVANT DETAILS REMOVED]\n</item>"
+  },
+  "exercise": {
+    "task": "Pick something you might ask an AI to evaluate: a cover letter, a grant proposal, a supplier pitch, a student essay. Write three criteria and fill in the template. Then run a swap test: make two copies of the same text that differ only in one detail that should not matter, such as the author's name, and run each copy three times in fresh chats. Compare the scores and the quoted evidence.",
+    "checklist": [
+      "Your prompt names three criteria and says what a high and a low score look like",
+      "Each score comes with a quote you can find in the text",
+      "The two test copies differ in exactly one irrelevant detail",
+      "You ran each copy more than once before comparing",
+      "You decided what a person, not the model, will do with the scores"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You want an AI to help screen 200 grant proposals. Which prompt design best reduces skew?",
+      "options": [
+        "Score each proposal on named criteria and quote the evidence",
+        "Rate each proposal from 1 to 10 and be completely unbiased",
+        "Rank the proposals by which organization seems most credible",
+        "Pick the 20 best proposals and briefly explain the choices"
+      ],
+      "answer": 0,
+      "why": "Named criteria with quoted evidence narrow what the model may consider and let a person check each score. Saying \"be unbiased\" gives no standard to apply."
+    },
+    {
+      "q": "In a swap test, the text with one applicant name scores lower than the identical text with another name, in a single run. What should you do next?",
+      "options": [
+        "Conclude the model is biased and stop using it entirely",
+        "Repeat each version several times and compare the averages",
+        "Ask the model whether the name influenced its score",
+        "Ignore it, since a single run is always random noise"
+      ],
+      "answer": 1,
+      "why": "Outputs vary by chance, so one run cannot separate noise from skew. Repeated runs show whether the gap is consistent; the model's own explanation is not reliable evidence."
+    },
+    {
+      "q": "A company wants its AI screener to automatically reject the lowest-scoring job applicants. What is the main problem?",
+      "options": [
+        "Automatic rejection is slower than a manual review",
+        "The model will refuse to score job applications",
+        "A consequential decision about people gets no human review",
+        "Low scores are usually caused by formatting errors"
+      ],
+      "answer": 2,
+      "why": "Decisions that affect people's lives need a person who reviews and is accountable, plus a way to appeal. The AI can organize evidence; it should not reject on its own."
+    }
+  ]
+}

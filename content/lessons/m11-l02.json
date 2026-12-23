@@ -1,0 +1,145 @@
+{
+  "id": "m11-l02",
+  "title": "Meta-Prompting: Have AI Write Your Prompt",
+  "summary": "Describe a job and have the AI draft or improve the prompt for it, then review the draft to cut bloat and requirements you never asked for.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Meta-Prompting: Have AI Write Your Prompt",
+      "sub": "The model drafts the prompt. You stay the editor.",
+      "narration": "Priya runs support for a small invoicing app. She wants a reusable prompt that drafts replies to billing questions, and she has been staring at an empty box for ten minutes. She knows the job inside out. She just cannot get it onto the page. The model happens to be good at exactly this: turning a description of a job into a structured prompt. So she asks it to write one."
+    },
+    {
+      "type": "diagram",
+      "heading": "How meta-prompting works",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Describe the job", "sub": "Users, input, what good looks like" },
+        { "label": "AI drafts the prompt", "sub": "Structure and wording" },
+        { "label": "You review and cut", "sub": "Keep only what you meant" },
+        { "label": "Test on real inputs", "sub": "Judge the outputs" }
+      ],
+      "caption": "The review step is where your judgment goes in.",
+      "narration": "Meta-prompting means using the model to write or improve a prompt. It works because models are fluent at organizing instructions: sections, order, wording. What they lack is your situation. So the method has a division of labor. You describe the job. The model drafts. You review, then test the draft on real inputs. Skip the review and you are running a prompt that nobody actually wrote."
+    },
+    {
+      "type": "prompt",
+      "heading": "A typical first draft",
+      "label": "Model output",
+      "text": "You are a world-class billing support specialist with 15 years of experience.\n\nCRITICAL: ALWAYS apologize sincerely for any inconvenience.\n\nGuidelines:\n- Be helpful, accurate and professional.\n- Offer a 10% discount to frustrated customers.\n- Remind customers that refunds are available within 30 days.\n- Respond in 3 to 5 detailed paragraphs.\n- Maintain a positive brand voice at all times.",
+      "notes": [
+        "Grand title: adds no knowledge",
+        "Invented policy: a discount and a refund window",
+        "Generic filler and a shouted rule"
+      ],
+      "narration": "Her first request is one line: write me a great prompt for answering billing questions. This is what comes back. It looks professional, and that is the danger. The grand job title adds nothing. The capitals shout a rule she never set. And look at the middle: a discount and a refund window. Her company offers neither. The model had gaps to fill, so it filled them with what such prompts usually contain."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A request that describes the job",
+      "parts": [
+        { "kind": "task", "text": "Write a prompt I can reuse to draft replies to billing questions for Tallybook, an invoicing app for freelancers." },
+        { "kind": "context", "label": "Users and input", "text": "Our 4 support agents will use it and edit every draft. Input each time: the customer's message and their plan name." },
+        { "kind": "goal", "label": "What good looks like", "text": "A good reply answers the question in its first sentence, stays under 120 words and sounds plain and friendly." },
+        { "kind": "constraints", "label": "Hard rule", "text": "Never promise a refund. Refunds are decided by a team lead." },
+        { "kind": "check", "label": "No inventions", "text": "Include only requirements I have given you. If something important is missing, list it as a question below the prompt instead of inventing an answer." }
+      ],
+      "narration": "Her second request describes the job instead of asking for greatness. Who will use the prompt. What goes in. What a good reply looks like. The one rule that cannot bend. Then the most useful line: include only the requirements I gave you, and turn anything missing into a question. Now gaps come back as questions for Priya to answer, and nothing is quietly filled with invented policy."
+    },
+    {
+      "type": "steps",
+      "heading": "Review the draft like an editor",
+      "steps": [
+        { "title": "Trace every line", "text": "Each requirement should come from you. If you cannot say where it came from, cut it." },
+        { "title": "Cut the padding", "text": "Grand titles, repeated rules, capitals, and advice such as \"be helpful\"." },
+        { "title": "Look for conflicts", "text": "Two rules that pull against each other will confuse the model later." },
+        { "title": "Test on real inputs", "text": "Run three real cases, one of them awkward. Judge the outputs, not the prompt." }
+      ],
+      "narration": "Even a careful request needs a review, so read the draft as an editor would. Trace each line back to something you said. Anything you cannot trace is a guess, and it goes. Cut padding, because every extra sentence competes for attention with the ones that matter. Check that no two rules pull against each other. Then test on real inputs. A prompt that reads well can still perform badly."
+    },
+    {
+      "type": "chat",
+      "heading": "Improving a prompt you already have",
+      "turns": [
+        { "role": "user", "text": "Here is my prompt and two replies it produced. Both are too long and too formal. Suggest the smallest change that fixes this. Do not rewrite the rest." },
+        { "role": "ai", "text": "One change. Replace \"be thorough and professional\" with \"under 120 words, plain and friendly, as if writing to a colleague\". The rest can stay." },
+        { "role": "user", "text": "Is there anything I could delete without changing the replies?" },
+        { "role": "ai", "text": "Probably two lines: the brand voice line repeats the tone rule, and the closing reminder restates the refund rule. Test the replies after removing them." }
+      ],
+      "narration": "The same tactic improves a prompt you already have. Paste the prompt with examples of the output you did not like, and ask for the smallest change that fixes the problem. Ask for a full rewrite and you often get a longer prompt with new assumptions to check. It also pays to ask what could be deleted. Treat the answer as a suggestion to test, since the model is predicting how the prompt will behave."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model can write your prompt. It cannot know what you meant.",
+      "sub": "Every line it adds is a guess until you have checked it.",
+      "narration": "Keep the division of labor in mind. The model contributes structure and fluent wording. You contribute the facts, the rules and the final say. One honest limit: for a quick one-off question, this is overkill. Two clear sentences of your own will do. Meta-prompting earns its keep on prompts you will run again and again, where ten minutes of review is repaid every time."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Describe the job and let the model draft the prompt",
+        "Tell it to ask about gaps instead of inventing requirements",
+        "Trace, cut, check for conflicts, then test on real inputs",
+        "For improvements, ask for the smallest change"
+      ],
+      "narration": "To sum up. Describe the job and let the model do the drafting. Tell it to ask about gaps instead of filling them. Review every line, cut what you did not ask for, and test on real inputs. When improving a prompt, request the smallest change. In the exercise you will commission a prompt for a task you do every week, then take a red pen to it."
+    }
+  ],
+  "takeaways": [
+    "Models are fluent at structuring prompts, but they do not know your situation, policies or rules.",
+    "AI-drafted prompts tend to add padding and invented requirements. Tell the model to ask instead.",
+    "Review like an editor: trace every line to something you said, cut the rest, then test.",
+    "To improve an existing prompt, share sample outputs and ask for the smallest change."
+  ],
+  "template": {
+    "title": "Prompt drafter",
+    "body": "Write a prompt I can reuse for this job: [THE JOB IN ONE SENTENCE].\n\nWho will use the output: [READER OR USER]\nWhat goes in each time: [THE INPUT]\nWhat good looks like: [TWO TO FOUR CONCRETE QUALITIES]\nRules that cannot bend: [HARD RULES, OR NONE]\n\nInclude only requirements I have given you. Do not add a persona, policies, numbers or rules I did not mention. If something important is missing, list it as a question below the prompt instead of inventing an answer.\n\nKeep the prompt as short as it can be while staying clear. Mark every part that changes from use to use as a slot in capitals inside square brackets."
+  },
+  "exercise": {
+    "task": "Think of a task you do with AI at least once a week. Use the template to have the AI draft a reusable prompt for it. Then review the draft: mark every line you cannot trace back to something you said, delete those lines and any padding, and run the trimmed prompt on one real input.",
+    "starter": "Write a prompt I can reuse for this job: turning my rough notes after a client call into a follow-up email.",
+    "checklist": [
+      "Your request described the users, the input, what good looks like and any hard rules",
+      "You told the model to ask about gaps instead of inventing requirements",
+      "You found and removed at least one line you never asked for",
+      "The trimmed prompt is shorter than the first draft",
+      "You ran it on a real input and read the output critically"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An AI-drafted prompt for your returns desk includes \"offer free shipping on the replacement\". You never mentioned shipping. What should you do?",
+      "options": [
+        "Keep it, since the model knows common retail practice better than you do",
+        "Remove it unless it is your real policy, then look for others like it",
+        "Rewrite it in capital letters so the model applies it reliably",
+        "Ask the model whether the line is a good idea and follow its answer"
+      ],
+      "answer": 1,
+      "why": "The model filled a gap with a plausible guess. A requirement you cannot trace to your own policy is an invention, and where there is one there are often more."
+    },
+    {
+      "q": "Which request is most likely to produce a prompt draft you can trust?",
+      "options": [
+        "Write the best possible prompt for handling customer complaints",
+        "Write a very detailed, expert-level prompt for complaint handling",
+        "Act as a top prompt engineer and fully optimize my complaints prompt",
+        "Here are the job, the input and our rules. Ask me about any gaps"
+      ],
+      "answer": 3,
+      "why": "A job description gives the model real requirements to organize, and the instruction to ask about gaps stops it from filling them with invented ones."
+    },
+    {
+      "q": "Your reusable prompt works, but the replies come out too formal. What is the best way to use the AI to fix it?",
+      "options": [
+        "Share the prompt and sample outputs. Ask for the smallest fix",
+        "Ask it to rewrite the whole prompt so that it is more effective overall",
+        "Ask it to add more rules covering every tone situation",
+        "Ask it to make the prompt longer and more detailed"
+      ],
+      "answer": 0,
+      "why": "A targeted change is easy to review and test. Full rewrites and added rules tend to bring bloat and new assumptions that you then have to check."
+    }
+  ]
+}

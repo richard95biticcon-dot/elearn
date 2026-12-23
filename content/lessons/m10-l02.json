@@ -1,0 +1,144 @@
+{
+  "id": "m10-l02",
+  "title": "Reasoning Models Change the Rules",
+  "summary": "Learn to brief models with built-in thinking: give the goal, constraints and success criteria, let the model plan, and know when to raise the effort.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Reasoning Models Change the Rules",
+      "sub": "When the model already thinks first, your job shifts from directing steps to defining success.",
+      "narration": "You have a careful list of steps you paste into your prompts: first do this, then that, then check the other. Then you switch on your assistant's thinking mode, paste the same list, and the result is no better. Sometimes it is worse. Models with built-in reasoning already work through a problem before they answer. Dictating the method is a bit like reading out every turn to a driver who has a live map."
+    },
+    {
+      "type": "bullets",
+      "heading": "What changes with built-in thinking",
+      "items": [
+        "Think step by step adds little: the thinking already happens",
+        "A fixed method can hold the model to a worse approach",
+        "It still cannot guess your goal, your limits or your standards"
+      ],
+      "narration": "A reasoning model reasons unprompted, in a thinking phase before the visible reply. So telling it to think step by step adds little. A rigid list of steps can do harm: the model follows your method even where it would have found a better one, or spends effort on steps this problem does not need. What it cannot work out alone is what you want."
+    },
+    {
+      "type": "prompt",
+      "heading": "A prompt that prescribes the method",
+      "label": "Prompt",
+      "text": "Build the agenda for our customer day.\nStep 1: List the 8 talks alphabetically.\nStep 2: Put the longest talks in Room A.\nStep 3: Fill Room B with the rest.\nStep 4: Add lunch at 12:30.\nStep 5: Check for speaker clashes.",
+      "notes": [
+        "Fixes the order of work",
+        "Clashes are found last, when fixes cost most",
+        "Never says what a good agenda is"
+      ],
+      "narration": "The prompt on screen asks for a conference agenda. It dictates a procedure: sort the talks, fill one room, fill the other, then look for clashes. A model that follows instructions closely will do exactly that and discover the clashes at the end, when fixing them means redoing the rest. Nothing says what the day is for, which limits are fixed, or how to tell a good agenda from a bad one."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The same task as goal, limits and success",
+      "parts": [
+        { "kind": "goal", "text": "Plan the agenda for our customer day so that every attendee can see the keynote and both pricing talks." },
+        { "kind": "context", "text": "8 talks of 30 or 45 minutes, 2 rooms, 9:30 to 16:30. The talk list with speakers is below." },
+        { "kind": "constraints", "text": "Room B seats 40. Dana gives two talks. The keynote speaker must leave by 11:00. Lunch is 12:30 to 13:30." },
+        { "kind": "check", "label": "Success criteria", "text": "A good agenda has no speaker in two places at once, no gap longer than 20 minutes, and the most popular talks in Room A." },
+        { "kind": "format", "text": "Give the agenda as a table. Then list any constraint you could not fully meet, and why." }
+      ],
+      "narration": "Here is the same task rewritten. The goal says what the day must achieve. The context gives the raw facts. The constraints are the limits that cannot move. The success criteria describe a good result, which gives the model something to test its own draft against while it thinks. The last line asks it to report any constraint it could not meet, so a compromise shows up in the answer instead of hiding in the table."
+    },
+    {
+      "type": "bigidea",
+      "text": "Tell a reasoning model what done looks like, and let it decide how to get there.",
+      "sub": "Goal, constraints, success criteria. The method is its job.",
+      "narration": "With a standard chat model you often supply the thinking procedure. With a reasoning model you supply the destination and the fences. This does not mean short prompts. A good brief can be long, because context, constraints and criteria take words. What you leave out is the choreography. One exception: when the order of steps is itself a requirement, as in a compliance procedure, say so and keep it."
+    },
+    {
+      "type": "table",
+      "heading": "When to raise the thinking effort",
+      "columns": ["Situation", "Effort"],
+      "rows": [
+        ["Quick lookup, rewrite or simple summary", "Low or off: faster and cheaper"],
+        ["Everyday analysis and drafting", "Default"],
+        ["Many constraints that interact", "Higher"],
+        ["First answer missed a constraint or cut a corner", "Check the brief, then raise it"],
+        ["A mistake would be costly", "Higher, plus your own check"]
+      ],
+      "narration": "Many tools let you choose how much the model thinks, with a mode switch or an effort setting. The names vary by product. More thinking costs time and tokens, so match it to the problem. Keep it low for quick, simple requests. Raise it when many constraints interact, when a mistake is expensive, or when a first attempt cut a corner. More effort does not rescue a vague brief, though."
+    },
+    {
+      "type": "steps",
+      "heading": "When the result falls short",
+      "steps": [
+        { "title": "Check the brief", "text": "A missing constraint or an unstated standard is the usual cause." },
+        { "title": "Read the thinking summary", "text": "If your tool shows one, look for where the model went off course." },
+        { "title": "Add what was missing", "text": "State the overlooked limit or standard plainly, with the reason." },
+        { "title": "Then raise the effort", "text": "Only once the brief is complete." }
+      ],
+      "narration": "When a reasoning model's answer disappoints, resist the urge to paste in a step list. Look at the brief first, because a missing constraint or an unstated standard is the usual cause. If your tool shows a summary of the thinking, skim it to see where the model went off course. Add the missing piece, with the reason behind it. Only then consider turning the effort up."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Reasoning models think first without being told",
+        "Brief them with goal, constraints and success criteria",
+        "Keep a step list only when the order is a real requirement",
+        "Raise effort for hard or costly problems, after fixing the brief"
+      ],
+      "narration": "To sum up. A reasoning model already thinks before it answers, so instructions about how to think add little and can get in the way. Give it the goal, the constraints and a description of success. Keep a step list only when the sequence is a real requirement. Raise the effort for hard or high-stakes problems, once the brief is complete. In the exercise, you will turn a step-by-step prompt into a brief."
+    }
+  ],
+  "takeaways": [
+    "Models with built-in reasoning plan their own approach. Telling them to think step by step adds little.",
+    "Give the goal, the constraints and what a good result looks like. Leave the method to the model.",
+    "Prescribe steps only when the sequence itself is required.",
+    "Raise thinking effort for interacting constraints or costly mistakes, after the brief is complete."
+  ],
+  "template": {
+    "title": "Brief for a reasoning model",
+    "body": "Goal: [WHAT THE RESULT MUST ACHIEVE, AND FOR WHOM]\n\nContext: [THE FACTS, DATA OR MATERIAL THE MODEL NEEDS]\n\nConstraints:\n- [LIMIT THAT CANNOT MOVE]\n- [LIMIT THAT CANNOT MOVE]\n\nA good result: [HOW YOU WOULD JUDGE IT: WHAT MUST BE TRUE, WHAT TO OPTIMIZE]\n\nChoose your own approach. Before you finish, check the result against every constraint and criterion above. Then give me [OUTPUT FORMAT], followed by any constraint you could not fully meet and why."
+  },
+  "exercise": {
+    "task": "Take a prompt in which you tell the model which steps to follow, or use the starter. Rewrite it as a brief: goal, context, constraints and what a good result looks like, with no method. Run both versions with your tool's thinking or reasoning mode switched on, and compare which result fits your real needs better.",
+    "starter": "Help me choose a laptop for our 5 designers. Step 1: list 10 popular laptops. Step 2: sort them by price. Step 3: remove any over $2,000. Step 4: pick the top 3. Step 5: write a summary.",
+    "checklist": [
+      "Your rewrite states the goal behind the task, not only the task",
+      "Every hard limit is listed as a constraint",
+      "It describes what a good result looks like",
+      "It contains no instructions about the order of work",
+      "You compared both results against what you actually need"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are using a model with thinking mode on to plan a product launch timeline. Which addition is most likely to improve the result?",
+      "options": [
+        "The sentence: think step by step before you answer",
+        "A numbered procedure for how to build the timeline, step by step",
+        "The fixed dates, dependencies and what good looks like",
+        "A reminder that it is a world-class project planner"
+      ],
+      "answer": 2,
+      "why": "A reasoning model already plans its own approach. What it cannot infer is your goal, your limits and your standard for success, so those are what to add."
+    },
+    {
+      "q": "When does it make sense to give a reasoning model a fixed sequence of steps?",
+      "options": [
+        "When the order of steps is itself a requirement",
+        "Whenever the problem has more than two constraints",
+        "Whenever you want the answer to be more accurate",
+        "When the thinking effort is set to its highest available level"
+      ],
+      "answer": 0,
+      "why": "If the sequence is mandated, as in an audit procedure, it is a constraint and belongs in the brief. Otherwise a fixed method can hold the model to a worse approach than it would choose."
+    },
+    {
+      "q": "A reasoning model's schedule ignores a room capacity that you never mentioned. What should you do first?",
+      "options": [
+        "Turn the thinking effort up to maximum and rerun",
+        "Add a detailed step list for assigning rooms",
+        "Switch to a model without built-in reasoning",
+        "Add the capacity to the brief as a constraint and rerun"
+      ],
+      "answer": 3,
+      "why": "The model cannot respect a limit it was never told about. Fix the brief first. More effort or a step list does not supply missing information."
+    }
+  ]
+}

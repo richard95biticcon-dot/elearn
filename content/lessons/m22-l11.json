@@ -1,0 +1,150 @@
+{
+  "id": "m22-l11",
+  "title": "Skills and Playbooks: Packaging Expertise",
+  "summary": "Turn a recurring procedure into a playbook an agent loads only when needed, with a clear trigger, steps, resources and checks.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Skills and Playbooks: Packaging Expertise",
+      "sub": "Write the procedure once. Load it when the job comes up.",
+      "narration": "Every Thursday you publish a podcast episode, and every Thursday you paste the same wall of instructions: how titles are worded, how show notes are laid out, where the sponsor line goes. Some weeks you forget a paragraph, and the show notes come back wrong. You have a procedure. It just lives in your clipboard. A playbook gives it a proper home."
+    },
+    {
+      "type": "bigidea",
+      "text": "A skill is a packaged procedure the agent loads when the task calls for it.",
+      "sub": "Instructions plus resources, kept out of the way until relevant.",
+      "narration": "A skill, or playbook, is a package: instructions for one recurring job, plus the resources it needs, such as a template, a checklist or an example. The key idea is when it enters the context. It does not sit in every prompt. The agent sees only a short name and description, and loads the full package when a task matches. The expertise is on call, not permanently in the room."
+    },
+    {
+      "type": "diagram",
+      "heading": "Loaded only when relevant",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Always in view", "sub": "Each skill's name and one-line description" },
+        { "label": "A task arrives", "sub": "\"Get episode 48 ready to publish\"" },
+        { "label": "The description matches", "sub": "So the agent opens that skill" },
+        { "label": "Full instructions load", "sub": "Steps, template and checks enter the context" },
+        { "label": "Work follows the playbook", "sub": "The house procedure, not a fresh guess" }
+      ],
+      "caption": "Skills that do not match the task stay closed and take up almost no context.",
+      "narration": "Here is the sequence. The agent always has a short list in view: each skill's name and a line saying what it is for. A task comes in. If a description matches, the agent opens that skill and the full instructions enter its context. Everything else stays closed. That keeps the context lean, and a context crowded with instructions for other jobs tends to give worse results on the job in front of it."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Anatomy of a playbook",
+      "parts": [
+        { "kind": "task", "label": "Name", "text": "Publish a podcast episode" },
+        { "kind": "context", "label": "When to use", "text": "Use when asked to prepare, publish or write show notes for an episode of our podcast." },
+        { "kind": "steps", "text": "1. Title: guest name, then topic, under 60 characters.\n2. Show notes: a two-sentence hook, five timestamps, links mentioned.\n3. Add the sponsor line from sponsors.txt, word for word." },
+        { "kind": "examples", "label": "Resources", "text": "Use show-notes-template.md. Two past episodes are in the examples folder." },
+        { "kind": "check", "text": "Before finishing, confirm every timestamp appears in the transcript and every link opens." },
+        { "kind": "constraints", "label": "Limits", "text": "Do not publish. Save as a draft and tell me it is ready." }
+      ],
+      "narration": "A playbook has a recognisable shape. A name. A when-to-use line, which is the trigger: it is the only part the agent sees before deciding to load the rest, so write it in the words people use when they ask. Then the steps, in order. The resources those steps refer to. A check to run before finishing. And a limit, here a rule to save a draft and not publish."
+    },
+    {
+      "type": "compare",
+      "heading": "The trigger line decides everything",
+      "left": {
+        "label": "Vague trigger",
+        "text": "Podcast helper. Helps with podcast things."
+      },
+      "right": {
+        "label": "Specific trigger",
+        "text": "Prepares a recorded episode for publishing: title, show notes, timestamps and sponsor line. Use when asked to publish, prep or write show notes for an episode. Not for editing audio or booking guests."
+      },
+      "verdict": "A skill that never loads, or loads for the wrong job, is worth nothing.",
+      "narration": "Most skill problems are trigger problems. If the description is vague, the agent never opens the skill, or opens it for the wrong job. The stronger version says what the skill produces, lists the kinds of request that should trigger it, and names nearby jobs it does not cover. If a skill you wrote is not being used, fix this line first. You can also name the skill in your request."
+    },
+    {
+      "type": "table",
+      "heading": "Where should an instruction live?",
+      "columns": ["Kind of instruction", "Where it belongs"],
+      "rows": [
+        ["Applies to everything, every time", "Standing instructions or a system prompt"],
+        ["A recurring procedure with steps", "A skill or playbook"],
+        ["Facts about this one task", "The prompt itself"],
+        ["Long reference material", "A separate file the playbook points to"]
+      ],
+      "narration": "Not everything belongs in a playbook. Rules that apply to all your work, such as how you like answers formatted, belong in standing instructions. Details of one task belong in the prompt. A playbook is for a procedure you repeat: several steps, a house style, a checklist. Long reference material should sit in its own file that the playbook points to, so it is read only when a step needs it."
+    },
+    {
+      "type": "steps",
+      "heading": "Build one from work you already do",
+      "steps": [
+        { "title": "Do the job once, well", "text": "Work through it with your assistant until the result is right." },
+        { "title": "Ask for the procedure", "text": "Have the assistant write up the steps and rules you ended up using." },
+        { "title": "Add trigger, resources, checks", "text": "When to use it, the files it needs, how to verify the result." },
+        { "title": "Test it cold", "text": "New case, fresh session, no extra help. Fix what it misses." }
+      ],
+      "narration": "The easiest way to write a playbook is to extract it. Do the job once with your assistant, correcting as you go. Then ask it to write up the procedure you ended up with. Add the trigger, the resources and the checks, and test it on a new case in a fresh session with no coaching. No skills feature in your tool? Save the playbook as a document and attach it when the job comes up."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A skill is a packaged procedure, loaded only when relevant",
+        "The description is the trigger: say what it produces and when to use it",
+        "Inside: steps, resources, a check and limits",
+        "Extract playbooks from work you have already done well"
+      ],
+      "narration": "In short, a skill is a packaged procedure that loads when the task calls for it. Its description is the trigger, so write that line with care. Keep steps, resources and checks inside, and review a playbook from anyone else before your agent follows it, as you would any instructions. In the exercise, you will turn a procedure you already repeat into a playbook and test it cold."
+    }
+  ],
+  "takeaways": [
+    "A skill or playbook packages the instructions and resources for one recurring job.",
+    "The agent sees only the name and description until a task matches, so the description is the trigger.",
+    "Put always-on rules in standing instructions, one-off facts in the prompt, repeatable procedures in a playbook.",
+    "Extract a playbook from a job done well, then test it on a new case in a fresh session."
+  ],
+  "template": {
+    "title": "Playbook skeleton",
+    "body": "NAME: [SHORT NAME OF THE PROCEDURE]\n\nWHEN TO USE: [WHAT IT PRODUCES, AND THE REQUESTS THAT SHOULD TRIGGER IT]. Not for [NEARBY JOBS IT DOES NOT COVER].\n\nINPUTS NEEDED: [WHAT MUST BE PROVIDED BEFORE STARTING]\n\nSTEPS\n1. [FIRST STEP, WITH ANY HOUSE RULES]\n2. [NEXT STEP]\n3. [NEXT STEP]\n\nRESOURCES: [TEMPLATES, EXAMPLES AND REFERENCE FILES, AND WHEN TO READ EACH]\n\nCHECK BEFORE FINISHING: [HOW TO VERIFY THE RESULT]\n\nLIMITS: [WHAT NOT TO DO WITHOUT ASKING]\n\nIf something needed is missing, ask for it. Do not invent it."
+  },
+  "exercise": {
+    "task": "Choose a procedure you repeat at least monthly with AI help: a weekly report, meeting follow-ups, listing an item for sale. Do it once in a chat until the output is right, then send the starter to get it written up as a playbook. Edit the when-to-use line yourself. Test it: open a fresh chat, paste the playbook and a new case, add nothing else, and see whether the result meets your standard.",
+    "starter": "Write up the procedure we just followed as a reusable playbook with these sections: NAME, WHEN TO USE, INPUTS NEEDED, STEPS, RESOURCES, CHECK BEFORE FINISHING, LIMITS. Turn the corrections I made along the way into rules in the relevant step.",
+    "checklist": [
+      "The when-to-use line says what it produces and which requests trigger it",
+      "Steps are in order and include your house rules",
+      "There is a check to run before finishing",
+      "A fresh chat given only the playbook and a new case produced a usable result",
+      "You fixed at least one gap the cold test revealed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You wrote a skill for formatting client invoices, but your agent never uses it when you say \"bill Acme for March.\" What should you fix first?",
+      "options": [
+        "The steps inside the skill, by making them longer",
+        "The title, by adding the word IMPORTANT to it",
+        "Nothing in the skill: paste it into every prompt",
+        "The description, so it covers billing requests"
+      ],
+      "answer": 3,
+      "why": "The agent decides whether to load a skill from its description alone. If that line does not match how you ask, the rest is never read."
+    },
+    {
+      "q": "Which instruction is the best fit for a skill or playbook?",
+      "options": [
+        "Always address me as Sam and use British spelling",
+        "The meeting I mentioned is at 3 pm on Friday",
+        "The eight steps for preparing our monthly board pack",
+        "Keep every answer under two hundred words"
+      ],
+      "answer": 2,
+      "why": "It is a multi-step procedure that recurs. Always-on preferences belong in standing instructions, and a one-off fact belongs in the prompt."
+    },
+    {
+      "q": "A team keeps a long style procedure in the system prompt of a general assistant, though it applies to one task in twenty. What is the main benefit of moving it to a skill?",
+      "options": [
+        "The model becomes more knowledgeable about style",
+        "It stays out of the context unless that task comes up",
+        "The procedure will then be followed without any errors",
+        "Skills are handled by a separate and faster model"
+      ],
+      "answer": 1,
+      "why": "A skill's full instructions load only when relevant, so the other nineteen tasks run with a leaner context. It does not add knowledge or guarantee accuracy."
+    }
+  ]
+}

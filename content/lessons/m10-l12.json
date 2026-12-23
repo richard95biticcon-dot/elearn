@@ -1,0 +1,154 @@
+{
+  "id": "m10-l12",
+  "title": "Choosing a Reasoning Technique",
+  "summary": "Learn to match a problem to the right reasoning technique, and to weigh the extra time and tokens against what a wrong answer would cost.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Choosing a Reasoning Technique",
+      "sub": "A toolbox, not a checklist. Pick by problem type and by stakes.",
+      "narration": "You now have a full kit: chain of thought, scratchpads, decomposition, step-back, planning, self-consistency, branching, reflection, verification and debate. The temptation is to stack them all onto every prompt. That gets you slow, long, expensive answers to questions like what should I call this file. The skill at this point is choosing. Which technique fits which problem, and when is a plain question enough?"
+    },
+    {
+      "type": "table",
+      "heading": "Techniques for working the problem",
+      "columns": ["If the problem is...", "Reach for"],
+      "rows": [
+        ["Several steps that depend on each other", "Chain of thought, with a scratchpad"],
+        ["One big, tangled question", "Decomposition"],
+        ["An answer that fixates on the wrong detail", "Step-back"],
+        ["Long or hard-to-undo work", "Plan, then execute"],
+        ["Several possible approaches", "Tree of thoughts"]
+      ],
+      "narration": "The first group shapes how the problem gets worked. Steps that depend on each other call for chain of thought, with a scratchpad if you need a clean answer. A big tangled question calls for decomposition. An answer that grabs the wrong detail calls for a step back. Work that is long or hard to undo deserves a plan first. And when there are several ways to attack the problem, branch before you build."
+    },
+    {
+      "type": "table",
+      "heading": "Techniques for testing the answer",
+      "columns": ["If the answer is...", "Reach for"],
+      "rows": [
+        ["One definite result that matters", "Self-consistency"],
+        ["Judged against quality standards", "Self-critique, then revise"],
+        ["Full of facts, figures or source claims", "Verification"],
+        ["A decision with competing interests", "Perspectives and debate"]
+      ],
+      "narration": "The second group tests what came out. If the question has one definite answer and it matters, run it several times and compare. If quality is judged against standards, use a critique and a revision. If the answer contains facts, figures or claims about a source, verify them independently. If it is a decision that affects people with different interests, ask for the sides before the verdict. The two groups combine: plan, execute, then verify is a common pairing."
+    },
+    {
+      "type": "diagram",
+      "heading": "Start plain, add what the failure calls for",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Plain, clear prompt", "sub": "Goal, context, what good looks like" },
+        { "label": "Read the result", "sub": "What exactly went wrong?" },
+        { "label": "Add one technique", "sub": "The one that matches that failure" },
+        { "label": "Stop when it works", "sub": "More is not better" }
+      ],
+      "caption": "Each technique answers a specific failure. None of them is a default.",
+      "narration": "In practice you rarely pick a technique in advance. You start with a plain, clear prompt, read the result, and name what went wrong. Then you add the one technique that answers that failure. If it skipped a step, ask for the working. If it built on a bad assumption, ask for a plan first. This is the course's position throughout: start simple, and add machinery only when the simple version falls short."
+    },
+    {
+      "type": "table",
+      "heading": "Weigh the cost against the stakes",
+      "columns": ["Stakes", "Example", "Reasonable effort"],
+      "rows": [
+        ["Low", "Name ideas, a casual reply", "Plain prompt, nothing extra"],
+        ["Medium", "A client email, a weekly report", "One technique, one pass"],
+        ["High", "A contract summary, a budget", "Reasoning plus independent verification"],
+        ["Very high", "Legal, medical or financial decisions", "All of that, and a qualified person"]
+      ],
+      "narration": "Every technique costs something: more tokens, more waiting, more for you to read. Self-consistency multiplies the cost by the number of runs. Reflection and verification add whole extra responses. So scale the effort to the stakes. A casual reply needs nothing extra. A contract summary or a budget deserves reasoning and an independent check. For decisions with legal, medical or financial weight, add a qualified human."
+    },
+    {
+      "type": "compare",
+      "heading": "Right-sizing a real request",
+      "left": {
+        "label": "Overbuilt",
+        "text": "Suggest a name for our team's shared folder. First step back and state the principles of good naming. Then generate 5 approaches, evaluate each, critique your choice, verify it, and argue both sides."
+      },
+      "right": {
+        "label": "Right-sized",
+        "text": "Suggest 5 short names for our team's shared folder of client contracts. We are a 6-person legal team. Names should sort well and make sense to a new hire."
+      },
+      "verdict": "Low stakes and easy to redo: clarity and context are enough.",
+      "narration": "The left prompt throws five techniques at a folder name. It will produce a long answer you have to wade through, for a result that takes two seconds to judge and redo. The right prompt uses no reasoning technique at all, just a clear request with context. If you can tell at a glance whether an answer is good, and trying again is free, skip the machinery."
+    },
+    {
+      "type": "bullets",
+      "heading": "If your model has built-in reasoning",
+      "items": [
+        "Think-first prompts such as chain of thought add little",
+        "Checkpoints still help: review a plan, choose between branches",
+        "Independent second looks still help: compare runs, verify, hear other sides",
+        "Spend your words on the goal, the constraints and what good looks like"
+      ],
+      "narration": "If your model has built-in reasoning, the techniques that merely tell it to think, such as chain of thought, add little. The ones that give you a checkpoint or an independent second look still earn their place: reviewing a plan, choosing between branches, comparing runs, verifying against a source, hearing other sides. Those add something that private thinking does not, which is your judgment or a fresh pass."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Match the technique to the failure you actually saw",
+        "Working the problem and testing the answer are separate choices",
+        "Scale effort to stakes: every technique costs time and tokens",
+        "When the plain prompt works, stop"
+      ],
+      "narration": "That is the module. Reasoning techniques are remedies for specific failures, so diagnose before you prescribe. Choose one for working the problem, one for testing the answer, or neither. Scale the effort to what a wrong answer would cost you. And when a plain, clear prompt already does the job, leave it alone. The exercise gives you three tasks to triage: decide what each one needs, then test your choice on one of them."
+    }
+  ],
+  "takeaways": [
+    "Each reasoning technique answers a specific failure. Diagnose the failure, then pick the match.",
+    "Some techniques shape how the problem is worked; others test the answer. They combine well.",
+    "Every technique costs time and tokens. Scale the effort to what a wrong answer would cost.",
+    "Start with a plain, clear prompt. If it works, add nothing."
+  ],
+  "template": {
+    "title": "Reasoning add-ons, one line each",
+    "body": "[YOUR CLEAR BASE PROMPT: TASK, CONTEXT, WHAT GOOD LOOKS LIKE]\n\nAdd only the line that matches the failure you saw:\n\n- Skipped steps: Work through it step by step, then give the final answer on the last line.\n- Tangled question: First list the sub-questions, answer each, then combine.\n- Wrong frame: First state the principles that govern [TYPE OF PROBLEM], then apply them to my case.\n- Costly to redo: Give me a plan first and wait for my go-ahead.\n- Several approaches: Propose 3 approaches, rate them against [CRITERIA], then develop the best.\n- Weak draft: Critique it against [CRITERIA] without rewriting, then revise.\n- Unchecked facts: List each claim as a neutral question and answer it from the source with a quote.\n- One-sided: Make the strongest case for each side, then synthesize."
+  },
+  "exercise": {
+    "task": "Triage three tasks: (1) pick a restaurant name from a shortlist of five, (2) work out whether a freelancer should charge hourly or per project, given their numbers, (3) summarize a signed lease for a new flatmate. For each, write down the stakes, the most likely failure and the technique you would add, if any. Then run task 2 or 3 with a plain prompt and with your chosen technique, and compare.",
+    "checklist": [
+      "You assigned no technique to at least one task",
+      "Each technique you chose matches a specific likely failure",
+      "Your choice for the lease includes an independent check against the text",
+      "You ran one task both ways and compared the results",
+      "You can say whether the extra effort was worth it"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A model spent ten minutes on a pricing analysis that turned out to rest on a wrong assumption about your costs. Which technique best prevents a repeat?",
+      "options": [
+        "Plan, then execute, so you can review assumptions first",
+        "Self-consistency, so you can compare five full analyses",
+        "Perspectives and debate, so both sides are heard",
+        "A scratchpad, so the final answer comes back clean"
+      ],
+      "answer": 0,
+      "why": "The failure was a wrong direction discovered late. A plan that lists assumptions lets you correct it before the work is done."
+    },
+    {
+      "q": "Which task most clearly calls for no reasoning technique at all?",
+      "options": [
+        "Summarizing a supplier contract before signing",
+        "Estimating next year's staffing budget",
+        "Choosing between two job offers",
+        "Brainstorming a title for a team newsletter"
+      ],
+      "answer": 3,
+      "why": "A newsletter title is low stakes, quick to judge and free to redo. The other tasks carry enough cost that reasoning or verification is worth it."
+    },
+    {
+      "q": "You are using a model with built-in reasoning to write a report full of figures taken from a spreadsheet. Which addition is still clearly worth making?",
+      "options": [
+        "Telling it to think step by step before answering",
+        "A check of the figures against the source",
+        "A numbered list dictating the order of its thinking",
+        "A reminder to try as hard as it possibly can"
+      ],
+      "answer": 1,
+      "why": "Built-in reasoning covers the thinking, but it does not guarantee that each figure matches the source. An independent verification step adds a second look."
+    }
+  ]
+}

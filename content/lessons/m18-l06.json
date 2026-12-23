@@ -1,0 +1,147 @@
+{
+  "id": "m18-l06",
+  "title": "Tone, Style and Format Defaults",
+  "summary": "Set an assistant's default voice, length and layout in terms you can check, and say when it should depart from them.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Tone, Style and Format Defaults",
+      "sub": "How every reply should sound and look, unless there is a reason not to.",
+      "narration": "A Fernhill customer asks how much delivery costs. The reply arrives with a cheerful greeting, a heading, three bullet points in bold and an offer of further help. The facts are correct. The customer wanted one sentence. Worse, the chat window on Fernhill's site does not display formatting, so the bold text shows up wrapped in stray asterisks. Right content, wrong shape."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three defaults, plus exceptions",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Style defaults", "sub": "What a reply looks like when nothing says otherwise" },
+        { "label": "Voice", "sub": "How it sounds" },
+        { "label": "Length", "sub": "How much it says" },
+        { "label": "Layout", "sub": "How it is arranged on screen" },
+        { "label": "Exceptions", "sub": "When to depart from the defaults" }
+      ],
+      "narration": "If you say nothing about style, the model uses its own habits, and those were shaped for general chat: often long, structured and eager. A style section replaces those habits with yours. It sets three defaults. Voice is how replies sound. Length is how much they say. Layout is how they are arranged on screen. Then comes the part people skip: saying when the assistant should depart from those defaults."
+    },
+    {
+      "type": "compare",
+      "heading": "Describe the voice so it can be checked",
+      "left": {
+        "label": "Adjectives",
+        "text": "Be friendly, professional, warm, helpful and engaging. Use a great tone."
+      },
+      "right": {
+        "label": "Checkable",
+        "text": "Write the way a knowledgeable shop assistant talks across the counter. Plain words and contractions. Use a plant's common name unless the customer uses the Latin one. No exclamation marks. Skip openers such as 'Great question' and closers such as 'Is there anything else I can help with?'"
+      },
+      "verdict": "If you cannot check a reply against the instruction, the model cannot aim at it.",
+      "narration": "The left side is how most people write a voice: a string of adjectives. But friendly and professional describe nearly any reply a model would give anyway. The right side describes things you could check in an actual reply. Is there an exclamation mark? Did it use the Latin name? Did it open by praising the question? One picture of a person, the shop assistant at the counter, plus a few checkable habits, does more than ten adjectives."
+    },
+    {
+      "type": "prompt",
+      "heading": "Fernhill's style section",
+      "label": "System prompt",
+      "text": "# Style and format\nVoice: a knowledgeable shop assistant at the counter. Plain words, contractions, common plant names. No exclamation marks.\n\nLength: by default, 1 to 3 sentences, with the answer in the first one.\n\nLayout: plain text only, because our chat window shows asterisks and hash marks as raw characters. Use a numbered list only for steps the customer follows in order.\n\nGo longer when the customer asks for a care guide or step-by-step help. If the customer asks for a particular format or length, follow their request.",
+      "notes": [
+        "Each default has a label",
+        "The layout rule gives its reason",
+        "Exceptions are named"
+      ],
+      "narration": "Here is Fernhill's style section. Each default has a label. Length is a number with a position: the answer goes in the first sentence. The layout line explains itself: plain text, because the chat window shows formatting symbols as raw characters. Always find out where the assistant's words will be displayed before you write this line. The same reply can look tidy in one app and broken in another."
+    },
+    {
+      "type": "bigidea",
+      "text": "Write defaults, not absolutes.",
+      "sub": "A default tells the assistant what to do when nothing else applies.",
+      "narration": "Now the word that matters most in this section: default. Suppose the prompt said always reply in three sentences or fewer. A model that follows instructions literally will obey, and a customer asking how to repot a monstera gets three cramped sentences where they needed five clear steps. A default leaves room for judgment. It says: do this when nothing else applies. Then you name the situations where something else does."
+    },
+    {
+      "type": "chat",
+      "heading": "One voice, two shapes",
+      "turns": [
+        { "role": "user", "text": "how much is delivery?" },
+        { "role": "ai", "text": "£4.95, and it's free on orders over £50." },
+        { "role": "user", "text": "Thanks. How do I repot the monstera when it arrives? Never done it." },
+        { "role": "ai", "text": "It's simpler than it sounds.\n1. Water it the day before.\n2. Choose a pot about 5 cm wider, with drainage holes.\n3. Ease the plant out and loosen the outer roots.\n4. Set it at the same depth and fill around it with fresh compost.\n5. Water well." }
+      ],
+      "narration": "Here are both in one conversation. The delivery question gets one sentence, answer first. Then the customer asks how to repot a plant and says they have never done it. That is a named exception, so the reply becomes a numbered list of steps. The voice has not changed between the two: same plain words, same calm. Only the shape moved, because the question did."
+    },
+    {
+      "type": "table",
+      "heading": "When to step off the default",
+      "columns": ["Situation", "Default", "Instead"],
+      "rows": [
+        ["Customer asks for a how-to", "1 to 3 sentences", "Numbered steps, as long as needed"],
+        ["Customer writes one short line", "Full sentences", "Match their brevity"],
+        ["Customer is upset or worried", "Light and conversational", "Calm and direct, no small talk"],
+        ["Customer asks for a format", "Plain paragraphs", "Give what they asked for"]
+      ],
+      "narration": "A few exceptions cover most cases. A how-to earns length and numbered steps. A customer who writes one short line wants a short line back. Someone upset or worried needs the chatty tone dropped in favor of calm and direct. And an explicit request from the customer, such as asking for a list, beats your default. Do not try to list every exception. Name the common ones, and the pattern tells the assistant how to treat the rest."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Set three defaults: voice, length and layout",
+        "Describe voice in terms you could check in a reply",
+        "Know where replies are displayed before choosing a layout",
+        "Call them defaults and name the exceptions"
+      ],
+      "narration": "To recap. A style section sets the default voice, length and layout, replacing the model's general chat habits. Describe the voice in terms you could check, give length as a number, and match the layout to the screen the reply appears on. Then call these defaults and name the exceptions. In the exercise you will write a style section and test it with two very different questions."
+    }
+  ],
+  "takeaways": [
+    "Without a style section the model falls back on general chat habits, which are often long and heavily formatted.",
+    "Describe voice through a concrete person and checkable habits, not a string of adjectives.",
+    "Match the layout to where replies are displayed, and state that reason in the prompt.",
+    "Write defaults with named exceptions. A literal model treats 'always' as absolute."
+  ],
+  "template": {
+    "title": "Style and format defaults",
+    "body": "# Style and format\nVoice: write like [A SPECIFIC KIND OF PERSON IN A SPECIFIC SETTING]. [TWO OR THREE CHECKABLE HABITS, SUCH AS WORD CHOICE OR PUNCTUATION]. Avoid [PHRASES OR HABITS YOU DO NOT WANT].\n\nLength: by default, [NUMBER OF SENTENCES OR WORDS], with the answer first.\n\nLayout: [PLAIN TEXT OR FORMATTING ALLOWED], because [WHERE REPLIES ARE DISPLAYED]. Use lists only for [WHEN LISTS HELP].\n\nDepart from these defaults when: [SITUATION] calls for [WHAT TO DO INSTEAD]; [SITUATION] calls for [WHAT TO DO INSTEAD]. If the user asks for a particular format or length, follow their request."
+  },
+  "exercise": {
+    "task": "Write a style and format section for an assistant of your choice using the template: a voice described through one concrete person and two checkable habits, a default length as a number, a layout rule with its reason, and two exceptions. Send it as standing instructions at the start of a new chat. Ask a one-line factual question, then ask for step-by-step help with something. Check both replies against your own section.",
+    "checklist": [
+      "The voice is described through a concrete person, not a list of adjectives",
+      "The default length is a number and says where the answer goes",
+      "The layout rule states where the replies will be displayed",
+      "At least two exceptions are named",
+      "The short question got a short reply and the how-to got steps"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An assistant's replies are sent as plain text messages to customers' phones, where formatting symbols appear exactly as typed. Which style line fits best?",
+      "options": [
+        "Use headings and bold text so replies are easy to scan",
+        "Format replies beautifully and professionally at all times",
+        "Plain text only, since messages show symbols as typed",
+        "Use tables for comparisons and bullets for everything else"
+      ],
+      "answer": 2,
+      "why": "Layout rules should match where the reply is displayed. In a plain-text channel, formatting symbols arrive as clutter, and stating the reason helps the model apply the rule."
+    },
+    {
+      "q": "A prompt says 'Always answer in two sentences or fewer.' Users asking for setup instructions get cramped, incomplete answers. What is the best change?",
+      "options": [
+        "Raise the limit to four sentences for every single reply",
+        "Add 'be detailed and complete' on the next line",
+        "Remove all guidance on length from the prompt",
+        "Make it a default, with how-to requests as an exception"
+      ],
+      "answer": 3,
+      "why": "A literal model treats 'always' as absolute. A default with named exceptions keeps short answers short and lets instructions take the room they need."
+    },
+    {
+      "q": "Which voice instruction is easiest to check against an actual reply?",
+      "options": [
+        "Use contractions and never open by praising the question",
+        "Be warm, engaging, professional and approachable",
+        "Sound like the best support agent in the industry",
+        "Make sure the tone is always exactly right for the user"
+      ],
+      "answer": 0,
+      "why": "You can look at a reply and see whether it used contractions or opened with praise. Adjectives such as warm and professional fit almost any reply, so they steer very little."
+    }
+  ]
+}

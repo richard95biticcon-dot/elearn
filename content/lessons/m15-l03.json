@@ -1,0 +1,177 @@
+{
+  "id": "m15-l03",
+  "title": "Ranking Goals: If These Conflict",
+  "summary": "Write explicit precedence between goals, such as accuracy over brevity, so the model knows which goal wins at the moment two of them collide.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Ranking Goals: If These Conflict",
+      "sub": "One sentence of precedence, written before the collision happens.",
+      "narration": "A volunteer editor asks an AI to turn council meeting minutes into a newsletter item. She wants it accurate, neutral, short and engaging. The draft arrives with a headline announcing that the council approved a new cycle lane. The minutes say the council agreed to study one. Engaging beat accurate, and nobody chose that. The last lesson sorted requirements into tiers. This one ranks goals against each other."
+    },
+    {
+      "type": "bullets",
+      "heading": "Requirements are checked. Goals are balanced.",
+      "items": [
+        "A requirement is met or not: under 150 words, no names",
+        "A goal comes in degrees: accurate, neutral, short, engaging",
+        "Goals collide in specific moments, not everywhere",
+        "At that moment the model needs a rule, not a mood"
+      ],
+      "narration": "First, a distinction. A requirement is either met or it is not, like a word limit. A goal comes in degrees. You can always be a little more engaging or a little more precise. Goals live together peacefully most of the time, then collide in one spot: the headline, the number, the quote. At that moment the model needs a rule for which goal gives way. Without one it leans on habit."
+    },
+    {
+      "type": "prompt",
+      "heading": "Precedence, written into the prompt",
+      "label": "Prompt",
+      "text": "<minutes>\n[minutes pasted here]\n</minutes>\n\nTurn the minutes above into an item for the Elm Park neighbourhood newsletter.\n\nGoals, in order of priority:\n1. Accurate: say only what the minutes record.\n2. Neutral: no opinion on the decisions.\n3. Short: about 120 words.\n4. Engaging: a headline people want to read.\n\nAll four apply. The order only decides conflicts:\n- If a punchier headline would overstate what was decided, use the accurate one.\n- If 120 words cannot cover a decision correctly, go longer and tell me.",
+      "notes": [
+        "A ranked list, not a flat one",
+        "The order only decides conflicts",
+        "Two likely collisions spelled out"
+      ],
+      "narration": "Here is her prompt, rebuilt. The four goals are still there, now numbered in priority order, each with a few words on what it means in this job. Below the list is the line that matters most: all four apply, and the order only decides conflicts. Then two likely collisions are spelled out, headline against accuracy and length against accuracy, each with the winner named."
+    },
+    {
+      "type": "table",
+      "heading": "Three ways to write precedence",
+      "columns": [
+        "Pattern",
+        "Looks like",
+        "Best for"
+      ],
+      "rows": [
+        [
+          "Chain",
+          "Accuracy over neutrality over brevity",
+          "A quick ranking of several goals"
+        ],
+        [
+          "If-conflict",
+          "If accuracy and brevity conflict, choose accuracy",
+          "The one collision you expect most"
+        ],
+        [
+          "Winner plus loser",
+          "Choose accuracy, then tell me what ran long",
+          "Knowing that a trade happened"
+        ]
+      ],
+      "narration": "There are three handy ways to phrase precedence. A chain ranks several goals in one line. An if-conflict sentence names one specific collision and its winner, and it is the most precise of the three. The third pattern adds what happens to the losing goal: go longer and tell me, or cut the detail and flag it. Use the chain for the overview and the if-conflict sentence for the collision you can already see coming."
+    },
+    {
+      "type": "bigidea",
+      "text": "Precedence decides collisions. It does not switch the lower goals off.",
+      "sub": "Say so in the prompt, or the model may overcorrect.",
+      "narration": "One caution, and it catches experienced people. A ranking can be read too strongly. Tell a model that accuracy beats brevity and you may get three careful paragraphs where two sentences would do, because brevity now sounds unimportant. That is why the prompt says all goals apply and the order only settles conflicts. The lower goals still count everywhere they are not in a collision."
+    },
+    {
+      "type": "compare",
+      "heading": "Add the reason and the ranking travels further",
+      "left": {
+        "label": "Bare ranking",
+        "text": "Accuracy over engagement."
+      },
+      "right": {
+        "label": "Ranking with a reason",
+        "text": "Accuracy over engagement. Residents act on this newsletter: they show up to meetings and object to plans. A headline that overstates a decision sends them to the wrong fight."
+      },
+      "verdict": "A reason lets the model apply the ranking to collisions you did not list.",
+      "narration": "You cannot list every collision in advance. A reason covers the ones you missed. On the left, a bare ranking. On the right, the same ranking with one fact about the readers: they act on what the newsletter says. With that, the model can work out for itself that a rounded-up budget figure or a quote trimmed for punch falls under the same rule, even though you never mentioned either."
+    },
+    {
+      "type": "steps",
+      "heading": "Writing your ranking",
+      "steps": [
+        {
+          "title": "Name the goals",
+          "text": "Three or four qualities you want, each with a few words on what it means here."
+        },
+        {
+          "title": "Find the likely collision",
+          "text": "Which two will clash first in this particular task?"
+        },
+        {
+          "title": "Order them",
+          "text": "Ask of each pair: if I can only have one, which?"
+        },
+        {
+          "title": "State the scope",
+          "text": "Add: all goals apply, the order only decides conflicts."
+        },
+        {
+          "title": "Handle the loser",
+          "text": "Say what to do about the goal that gave way: flag it, trim it or ask."
+        }
+      ],
+      "narration": "To write your own, name three or four goals and say briefly what each means in this task. Find the collision most likely to happen first. Order the goals by asking, pair by pair, which you would keep if you could only have one. Add the scope line, and say what should happen to the goal that loses. Keep the list short. A ranking of nine goals is a ranking nobody, human or model, can hold."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Goals come in degrees and collide in specific moments",
+        "Rank them, and spell out the collision you expect",
+        "State that all goals apply and the order only decides conflicts",
+        "Add a reason so the ranking covers cases you missed"
+      ],
+      "narration": "So. Goals such as accurate, short and engaging get along until one sentence forces a choice. Rank them in the prompt, spell out the collision you expect, and say the order applies only when goals conflict. A one-line reason stretches the ranking to cases you never listed. The exercise has you rank the goals of a prompt you really use."
+    }
+  ],
+  "takeaways": [
+    "Goals come in degrees, so they collide in specific moments. Give the model a rule for those moments.",
+    "Write precedence as a chain, or as an if-conflict sentence that names the collision and the winner.",
+    "Add that all goals still apply and the order only decides conflicts, to avoid overcorrection.",
+    "A short reason lets the model apply your ranking to collisions you did not foresee."
+  ],
+  "template": {
+    "title": "Ranked goals block",
+    "body": "[TASK AND MATERIAL]\n\nGoals, in order of priority:\n1. [TOP GOAL]: [WHAT IT MEANS IN THIS TASK]\n2. [SECOND GOAL]: [WHAT IT MEANS IN THIS TASK]\n3. [THIRD GOAL]: [WHAT IT MEANS IN THIS TASK]\n\nAll of these apply. The order only decides conflicts.\nIf [GOAL A] and [GOAL B] conflict, choose [GOAL A], then [WHAT TO DO ABOUT GOAL B, SUCH AS FLAG IT OR ASK ME].\n\nWhy this order: [ONE SENTENCE ABOUT THE READER OR THE STAKES]"
+  },
+  "exercise": {
+    "task": "Choose a prompt you use for writing or summarizing, or use the starter. Name its three or four goals, find the two most likely to collide, and add a ranked goals list, the scope line saying the order only decides conflicts, one if-conflict sentence and a one-line reason. Test it on an input that forces the collision, such as material too long for your length target.",
+    "starter": "Summarize this customer interview for the product team. Make it accurate, short, easy to skim and persuasive enough that they prioritize the problem.",
+    "checklist": [
+      "Your goals are numbered in priority order, each with a few words of meaning",
+      "One sentence names a specific collision and which goal wins",
+      "The prompt says all goals apply and the order only decides conflicts",
+      "There is a one-line reason for the order",
+      "On the test input the winning goal won, and the loser was handled as you asked"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A translation prompt says \"be faithful to the original and sound natural\". Which added sentence states precedence most precisely?",
+      "options": [
+        "Faithfulness and naturalness are both very important",
+        "Balance faithfulness and naturalness as well as you possibly can",
+        "Above all, produce the best possible translation",
+        "If natural phrasing would change the meaning, keep the meaning"
+      ],
+      "answer": 3,
+      "why": "It names the specific collision and the winner. The others restate that both goals matter, which leaves the model to settle the conflict itself."
+    },
+    {
+      "q": "After you add \"accuracy over brevity\", your summaries become much longer, even for simple inputs. What is the best fix?",
+      "options": [
+        "Remove the ranking and go back to the original flat list of goals",
+        "Add that both goals apply and the order only decides conflicts",
+        "Reverse the order so that brevity comes first",
+        "Write the ranking in capital letters for emphasis"
+      ],
+      "answer": 1,
+      "why": "The model read the ranking as permission to drop brevity everywhere. A scope line restores brevity as a goal except where it truly clashes with accuracy."
+    },
+    {
+      "q": "Why add a reason such as \"readers act on this, so overstating a decision misleads them\" to a ranking?",
+      "options": [
+        "Longer prompts are taken more seriously by the model",
+        "It replaces the need to state the ranking at all",
+        "It helps the model handle collisions you did not list",
+        "It guarantees the model will never break the ranking"
+      ],
+      "answer": 2,
+      "why": "You cannot foresee every clash. A reason tells the model what the ranking protects, so it can make the same choice in new cases."
+    }
+  ]
+}

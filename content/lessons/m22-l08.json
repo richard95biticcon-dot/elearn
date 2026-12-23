@@ -1,0 +1,146 @@
+{
+  "id": "m22-l08",
+  "title": "Agent Memory: State Files and Notes",
+  "summary": "Set up progress notes, a decision log and a state file so an agent can pick up long work after its context is cleared or compacted.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Agent Memory: State Files and Notes",
+      "sub": "What the agent writes down is what survives.",
+      "narration": "Day three of a literature review. Your agent has read forty papers and agreed with you on what counts as relevant. You open a new session and it greets you like a stranger. Which papers? What criteria? Everything it learned lived in a context that is now gone. The work is not lost if the agent wrote it down. This lesson is about making sure it did."
+    },
+    {
+      "type": "bullets",
+      "heading": "Three ways an agent forgets",
+      "items": [
+        "A new session starts with an empty context",
+        "Compaction replaces older turns with a summary",
+        "On long runs, early decisions sink under newer text"
+      ],
+      "narration": "An agent's working memory is its context window, and it forgets in three ways. A new session starts empty. On long runs, some tools compact the conversation: older turns are replaced by a summary so work can continue, and summaries drop detail. And even without either, a decision from two hours ago is easy to lose under everything since. A file has none of these problems. It stays exactly as written until someone changes it."
+    },
+    {
+      "type": "table",
+      "heading": "Three kinds of notes",
+      "columns": ["Note", "Holds", "Answers"],
+      "rows": [
+        ["Progress notes", "Done, in progress, next", "Where was I?"],
+        ["Decision log", "Choices made, each with its reason", "Why is it this way?"],
+        ["State file", "Current facts: counts, lists, settings", "What is true right now?"]
+      ],
+      "narration": "Three kinds of notes cover most needs. Progress notes say what is finished and what comes next. A decision log records choices with their reasons, which stops a fresh session from reopening settled questions or quietly reversing them. A state file holds the current facts of the job, such as which papers are screened and which remain. For a small project, all three can be sections of one file."
+    },
+    {
+      "type": "prompt",
+      "heading": "A memory file, mid-project",
+      "label": "review-progress.md",
+      "text": "GOAL\nLiterature review: sleep and exam performance in university students. 80 candidate papers.\n\nSTATUS (end of session 3)\nScreened 52 of 80. Included 19, excluded 33.\nNext: papers 53 to 80, then draft the methods table.\n\nDECISIONS\n- Exclude school pupils: the thesis is about adults\n- Include self-reported sleep: too few device studies\n\nDEAD ENDS\n- Sorting by citation count buried recent work\n\nOPEN QUESTIONS\n- Do shift-work studies count? Ask supervisor.",
+      "notes": [
+        "Exact position and an explicit next step",
+        "Every decision carries its reason",
+        "Dead ends stop a new session repeating them"
+      ],
+      "narration": "Here is one such file from the literature review. A fresh session that reads only this knows the goal, the exact position, the next step and the decisions, with reasons. Look at the dead ends section. Without it, a new session will happily rediscover the same bad idea. And the open question is parked where you will both see it, instead of being silently answered with a guess."
+    },
+    {
+      "type": "steps",
+      "heading": "The memory routine",
+      "steps": [
+        { "title": "Create the file at the start", "text": "Goal, plan and empty sections, before real work begins." },
+        { "title": "Update at checkpoints", "text": "After each milestone or decision, not only at the end." },
+        { "title": "Write for a stranger", "text": "Full names and exact counts. No \"as discussed\"." },
+        { "title": "Start sessions by reading it", "text": "First action: read the file and restate the position." },
+        { "title": "Prune it", "text": "Overwrite old status, keep decisions. The file must stay short." }
+      ],
+      "narration": "The routine is simple. Create the file before the work starts. Update it at checkpoints, because a session can end without warning, and notes left for the end often never get written. Write for a reader with no memory of today. Begin every session by having the agent read the file and tell you where things stand. And keep it short: overwrite the status, keep the decisions."
+    },
+    {
+      "type": "chat",
+      "heading": "Resuming in a new session",
+      "turns": [
+        { "role": "user", "text": "Read review-progress.md. Tell me where we are and what you will do first. Do not start yet." },
+        { "role": "ai", "text": "52 of 80 papers screened, 19 included. Next is papers 53 to 80. Two rules apply: no school pupils, and self-reported sleep is allowed. One question is open: shift-work studies. I will start at paper 53 and set shift-work papers aside for you." },
+        { "role": "user", "text": "Correct. Go ahead, and update the file every 10 papers." }
+      ],
+      "narration": "Here is the payoff. The new session reads the file, restates the position and waits. That restatement is your check. If it is wrong, the file is wrong, and you fix it before any work builds on the error. Notice what the user adds at the end: a checkpoint rhythm. Every ten papers the file is brought up to date, so ten papers is the most you can ever lose."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep the notes trustworthy",
+      "items": [
+        "A note is a claim: spot-check it against the real work",
+        "A stale file misleads more than no file at all",
+        "Keep passwords and private data out of note files",
+        "Work that fits in one session needs none of this"
+      ],
+      "narration": "A few cautions. A note is a claim the agent made, and it can be wrong or out of date. If the file says fifty-two papers are screened, glance at the spreadsheet now and then. Keep passwords and private data out of note files, because anything in them can be read into a later context. And skip all of this for work that fits comfortably in one session."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Context is temporary. Files last",
+        "Keep progress, decisions with reasons, and the current state",
+        "Update at checkpoints, not only at the end",
+        "Start each session: read the file, restate the position, then go"
+      ],
+      "narration": "The short version: context is temporary and files last, so what the agent writes down is what survives. Keep progress, decisions with reasons, and the current state. Update at checkpoints, and start each session by reading the file and restating the position. In the exercise you will write a state file for a real project, then test it on a fresh chat that has nothing else to go on."
+    }
+  ],
+  "takeaways": [
+    "An agent's context empties between sessions and loses detail when compacted; files persist unchanged.",
+    "Keep three things in writing: progress, decisions with their reasons, and the current state of the job.",
+    "Update notes at checkpoints and begin each session by having the agent read them and restate the position.",
+    "Notes are claims that can be stale or wrong, so spot-check them against the actual work."
+  ],
+  "template": {
+    "title": "State file and resume routine",
+    "body": "Keep a file called [FILE NAME] for this project and treat it as your memory.\n\nSections:\nGOAL: [ONE OR TWO SENTENCES]\nSTATUS: what is done, what is in progress, what is next, with exact counts\nDECISIONS: each choice with its reason\nDEAD ENDS: what was tried and why it failed\nOPEN QUESTIONS: anything waiting on me\n\nUpdate it [AFTER EACH MILESTONE / EVERY N ITEMS] and before you stop. Overwrite STATUS; add to DECISIONS. Write so that someone with no memory of this session could continue.\n\nAt the start of every session: read the file, tell me where we are and what you will do first, then wait for my OK."
+  },
+  "exercise": {
+    "task": "Pick an ongoing project you work on with AI across several sessions. In the current chat, send the starter to get a state file for the work so far. Correct anything wrong or vague. Then open a brand-new chat, paste or attach only that file, and ask where things stand and what comes next. Note what the new session gets wrong or has to ask about, and add the missing information to the file.",
+    "starter": "Write a state file for our work so far with these sections: GOAL, STATUS, DECISIONS (each with its reason), DEAD ENDS, OPEN QUESTIONS. Use exact names and numbers. Write it for a reader who has not seen this conversation.",
+    "checklist": [
+      "The file states the goal and the exact current position",
+      "Every decision has its reason next to it",
+      "The next step is concrete enough to start on",
+      "Nothing in it leans on \"as discussed\" or other references to the old chat",
+      "A fresh chat given only the file restated the position correctly"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "After a long session is compacted, an agent starts re-asking which date format you want, something you settled an hour ago. What would have prevented this?",
+      "options": [
+        "A decision log it rereads, with the choice and reason",
+        "Typing the original instruction in capital letters",
+        "Asking the agent to try harder to remember things",
+        "A much longer and more detailed opening prompt at the start"
+      ],
+      "answer": 0,
+      "why": "Compaction replaces older turns with a summary that can drop detail. A decision written to a file survives and can be read back in."
+    },
+    {
+      "q": "Which progress note is most useful to a fresh session?",
+      "options": [
+        "Made good progress today, will continue tomorrow",
+        "Chapters 1 to 4 edited. Next: chapter 5, pricing section",
+        "Edited several chapters as we discussed earlier",
+        "Nearly finished, only a few bits and pieces left"
+      ],
+      "answer": 1,
+      "why": "It gives the exact position and a concrete next step, and makes sense to a reader with no memory of the earlier session."
+    },
+    {
+      "q": "A state file says \"All 30 invoices processed.\" You notice only 24 output files exist. What is the right conclusion?",
+      "options": [
+        "The file is the official record, so all 30 must be done",
+        "The six missing files were probably not needed",
+        "The note is a claim: check the work, fix the file",
+        "State files are unreliable and not worth keeping"
+      ],
+      "answer": 2,
+      "why": "Notes are written by the agent and can be wrong or stale. The actual work is the evidence; fix the file so the next session starts from the truth."
+    }
+  ]
+}

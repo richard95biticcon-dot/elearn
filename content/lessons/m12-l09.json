@@ -1,0 +1,143 @@
+{
+  "id": "m12-l09",
+  "title": "Fixing Format Drift",
+  "summary": "Stop output formats from decaying over a long chat or varying between runs with a skeleton, an example, a restated format or a fresh conversation.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Fixing Format Drift",
+      "sub": "It started as a neat five-line entry. Twenty messages later, it is an essay.",
+      "narration": "Ingrid sells commercial coffee machines and logs every sales call. Each morning she opens a chat, describes the format she wants for her call notes and starts pasting in rough notes. The first few entries come back perfect: five labeled lines. By the fifteenth, the labels have changed, a friendly summary paragraph has appeared and the date has moved. She asked for none of it. This is format drift."
+    },
+    {
+      "type": "table",
+      "heading": "Two kinds of drift",
+      "columns": ["Kind", "Symptom", "Likely cause"],
+      "rows": [
+        ["Over a long chat", "Format decays turn by turn", "The format rule is far back and recent turns dominate"],
+        ["Between runs", "Same prompt, different shapes", "The format was described loosely, leaving choices open"]
+      ],
+      "narration": "Drift comes in two kinds. Over a long chat, the format decays turn by turn. The instruction was given once, long ago, and the model leans on recent turns. One small variation slips in, and then the model copies its own variation. Between runs, the same prompt gives a different shape each time. That usually means the format was described loosely, in words such as a brief entry with the key details, which leaves many choices open."
+    },
+    {
+      "type": "compare",
+      "heading": "Describe the format, or show it",
+      "left": { "label": "Described", "text": "Turn my call notes into a short CRM entry with the company, who I spoke to, the deal stage, what happens next and when." },
+      "right": { "label": "Shown as a skeleton", "text": "Turn my call notes into a CRM entry using exactly this skeleton. Keep the labels and their order. Write \"unknown\" if a field is not in my notes.\n\nCompany:\nContact:\nStage: (Lead, Demo, Quote or Closed)\nNext step:\nDue: (YYYY-MM-DD)\n\nNo text before or after the entry." },
+      "verdict": "A description leaves choices open. A skeleton leaves only blanks.",
+      "narration": "The first fix is to stop describing and start showing. The left prompt describes five pieces of information. The model must still decide the labels, the order, the date style and whether to add a greeting. The right prompt hands over a skeleton: fixed labels, fixed order, allowed values for the stage, a date pattern and a rule for missing fields. All that is left to decide is what goes in the blanks."
+    },
+    {
+      "type": "prompt",
+      "heading": "Add one filled example",
+      "label": "Example in the prompt",
+      "text": "Example\n\nNotes: spoke w/ Dana at Harbor Roasters, liked the demo, wants pricing for 2 units by 14 March 2025\n\nEntry:\nCompany: Harbor Roasters\nContact: Dana\nStage: Quote\nNext step: Send pricing for 2 units\nDue: 2025-03-14",
+      "notes": [
+        "Messy notes in, clean entry out",
+        "A casual date becomes the pattern",
+        "Vary the content if you add more examples"
+      ],
+      "narration": "The second fix pairs the skeleton with one filled example. It shows the step that words struggle to explain: messy notes going in, a clean entry coming out, a casual date turned into the pattern. Examples are imitated closely, which is exactly what you want for format. If you add a second example, make it differ in content, with another stage and an unknown field, so the model copies the shape and not the details."
+    },
+    {
+      "type": "steps",
+      "heading": "When a long chat drifts",
+      "steps": [
+        { "title": "Catch it early", "text": "Correct the first deviation before it becomes a pattern to copy." },
+        { "title": "Restate the format", "text": "Paste the skeleton again. A pointer to 'the format from before' is weak." },
+        { "title": "Attach it to each request", "text": "For repeated jobs, include the skeleton in every message." },
+        { "title": "Start fresh", "text": "If drift keeps returning, open a new chat with the full prompt." }
+      ],
+      "narration": "For drift inside a long chat, act early. The first deviation matters most, because once it sits in the conversation it becomes a pattern to copy. Restate the format by pasting the skeleton again. A vague pointer back to the earlier format is often not enough. For repeated jobs, attach the skeleton to every request. And if drift keeps coming back, stop fighting it. Open a new conversation with the full prompt."
+    },
+    {
+      "type": "chat",
+      "heading": "Restating in practice",
+      "turns": [
+        { "role": "user", "text": "Next call: Lars at Pine St Bakery, not ready, call back in May" },
+        { "role": "ai", "text": "Here's your entry! Pine St Bakery (Lars) isn't ready yet, so follow up in May. Want me to draft a reminder?" },
+        { "role": "user", "text": "Redo that entry using the skeleton exactly, with no extra text:\nCompany:\nContact:\nStage:\nNext step:\nDue:" },
+        { "role": "ai", "text": "Company: Pine St Bakery\nContact: Lars\nStage: Lead\nNext step: Call back\nDue: unknown (notes say May)" }
+      ],
+      "narration": "Deep into the chat, an entry comes back as a chatty sentence with an offer to help. Ingrid does not reply with a complaint. She pastes the skeleton and asks for the entry again, exactly. The next one is back in shape. Look at the due date. Her notes only said May, so the entry says unknown and shows why. That is the missing-data rule doing its job."
+    },
+    {
+      "type": "bullets",
+      "heading": "Know the limits",
+      "items": [
+        "Wording makes a format consistent, not guaranteed",
+        "If software reads the output, validate it before use",
+        "For strict data, look for a structured output setting in your tool",
+        "Save the format as a reusable prompt instead of retyping it"
+      ],
+      "narration": "Wording can make a format very consistent, but not guaranteed, and how well a format holds over a long conversation varies by model. If a program will read the output, check it before use. Many tools also offer structured output settings that hold a format more firmly than wording can. And if you set up the same format every morning, save it as a reusable prompt, so each session starts from identical instructions."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Show the format: a skeleton beats a description",
+        "Add one filled example, and vary any extras",
+        "Long chat: correct early and paste the skeleton again",
+        "Persistent drift: start a fresh conversation"
+      ],
+      "narration": "So. To stop format drift, show the format instead of describing it: a skeleton with fixed labels, plus one filled example. In a long chat, correct the first deviation and paste the skeleton again. When drift keeps returning, start fresh. In the exercise you will build a skeleton for something you format repeatedly, and test whether it holds across several runs."
+    }
+  ],
+  "takeaways": [
+    "Drift has two forms: decay over a long chat, and variation between runs of the same prompt.",
+    "A skeleton with fixed labels leaves only blanks to fill. A description leaves choices open.",
+    "One filled example shows the conversion. Correct the first deviation before it becomes a pattern.",
+    "Restate by pasting the skeleton again, or start fresh. If software reads the output, validate it."
+  ],
+  "template": {
+    "title": "Format lock",
+    "body": "Turn the input below into [WHAT YOU ARE PRODUCING] using exactly this skeleton. Keep the labels, their order and the punctuation. Output only the filled skeleton, with no text before or after it.\n\n[LABEL 1]:\n[LABEL 2]: (one of [ALLOWED VALUES])\n[LABEL 3]: ([PATTERN, SUCH AS YYYY-MM-DD])\n[LABEL 4]:\n\nIf the input does not contain a field, write \"unknown\". Do not guess.\n\nExample\nInput: [SHORT REALISTIC INPUT]\nOutput:\n[THE SKELETON FILLED IN FOR THAT INPUT]\n\nInput: [YOUR INPUT]"
+  },
+  "exercise": {
+    "task": "Choose something you format repeatedly: meeting notes, expense lines, recipe cards or book notes. Write a prompt with a skeleton of four to six labeled fields, a rule for missing information and one filled example. Run it on five different inputs in one chat, then on one input three times in fresh chats. Note every deviation and tighten the skeleton where it happened.",
+    "starter": "Turn my notes into a tidy entry with the main details.\n\n[paste rough notes]",
+    "checklist": [
+      "Your prompt shows the format as a skeleton instead of describing it in a sentence",
+      "It says what to write when a field is missing",
+      "It includes one filled example with realistically messy input",
+      "All five outputs in the chat use identical labels in the same order",
+      "Three fresh runs on the same input produced the same shape"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Forty messages into a chat, your weekly report entries have started gaining an extra 'Summary' section you never asked for. What is the most effective first response?",
+      "options": [
+        "Reply 'please follow the format' and carry on",
+        "Leave it, since the content of the entries is still correct",
+        "Paste the exact skeleton again and ask for that entry redone",
+        "Ask the model to explain why it added the section"
+      ],
+      "answer": 2,
+      "why": "The original instruction is far back and recent outputs are being copied. Pasting the skeleton again puts the right pattern where the model is looking, and redoing the entry removes the bad example."
+    },
+    {
+      "q": "The same prompt returns a table on one run, bullets on the next and paragraphs on the third. It says: 'Give me a clear overview of the options.' What is the best fix?",
+      "options": [
+        "Run it several more times and keep the version you like best",
+        "Add 'be consistent' to the end of the prompt",
+        "Ask for 'a very clear and well-organized overview'",
+        "Specify the shape, such as a table with named columns"
+      ],
+      "answer": 3,
+      "why": "'A clear overview' leaves the shape open, so each run picks a different one. Naming the exact structure removes the choice."
+    },
+    {
+      "q": "You give one filled example, and now every output mentions the same city as the example, even when the input does not. What should you change?",
+      "options": [
+        "Remove the skeleton and describe the format in words",
+        "Add a second example with different content",
+        "Tell the model in capitals to stop mentioning the city",
+        "Make the example much longer and more detailed"
+      ],
+      "answer": 1,
+      "why": "A single example is copied closely, content included. A second, different example shows which parts are fixed format and which change with the input."
+    }
+  ]
+}

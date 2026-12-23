@@ -1,0 +1,145 @@
+{
+  "id": "m15-l04",
+  "title": "Trade-Off Statements",
+  "summary": "Set the model's position on common dials, such as brevity versus completeness, with a statement that gives a lean, a limit and a reason.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Trade-Off Statements",
+      "sub": "Tell the model where to sit between two good things.",
+      "narration": "Priya asks an AI to polish the toast she wrote for her sister's wedding. It comes back smoother, funnier, and no longer hers. The story about the burnt lasagne is gone, replaced by a line about love being a journey. She wanted an edit. She got a rewrite. The model had to choose how far to go, and she never told it."
+    },
+    {
+      "type": "bigidea",
+      "text": "A ranking says who wins a collision. A trade-off statement says where to sit all the time.",
+      "sub": "Many quality problems are a dial left in the wrong position.",
+      "narration": "The last lesson ranked goals for the moments they collide. Some tensions are not occasional collisions, though. They are present in every sentence. How much to change. How much to include. How many warnings to attach. Think of each as a dial with a good thing at both ends. The model always has the dial set somewhere. A trade-off statement is you setting it on purpose."
+    },
+    {
+      "type": "table",
+      "heading": "Three dials you will set most often",
+      "columns": ["Dial", "One end", "Other end"],
+      "rows": [
+        ["Brevity vs. completeness", "Only the headline", "Every detail and exception"],
+        ["Caution vs. helpfulness", "Hedges and refers you on", "Commits to a direct answer"],
+        ["Creativity vs. fidelity", "Reinvents freely", "Changes as little as possible"]
+      ],
+      "narration": "Three dials come up constantly. Brevity against completeness: the one-line answer or the full picture with every exception. Caution against helpfulness: a hedged reply that sends you to a professional, or a direct best answer. Creativity against fidelity: reinventing the material or touching it as lightly as possible. Neither end is correct. The right position depends on the job, and models differ in where they sit by default, so the same prompt can feel timid in one tool and overeager in another."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Anatomy of a trade-off statement",
+      "parts": [
+        { "kind": "task", "text": "Edit my wedding toast below so it flows better when spoken aloud." },
+        { "kind": "priority", "label": "Lean", "text": "Stay close to my draft. Lean strongly toward keeping my words over improving them." },
+        { "kind": "constraints", "label": "Limit", "text": "You may reorder sentences, cut repetition and fix rhythm. Keep every anecdote. Do not add stories, jokes or sentiments I did not write." },
+        { "kind": "context", "label": "Reason", "text": "It has to sound like me. My sister will know within one line if it does not." },
+        { "kind": "format", "text": "Return the edited toast, then list each change in one line so I can undo any of them." }
+      ],
+      "narration": "A good trade-off statement has three parts, marked here in Priya's rebuilt prompt. The lean says which end to favor and how strongly. The limit turns that into something you can check: what the model may do and where it must stop. The reason explains what the setting protects. Words like slightly or strongly are fuzzy on their own. The limit is what pins them down, so spend your effort there."
+    },
+    {
+      "type": "compare",
+      "heading": "Setting the caution dial",
+      "left": {
+        "label": "Dial left to the model",
+        "text": "My landlord is keeping 400 pounds of my 1,200 pound deposit for repainting after a three-year tenancy. Can he do that?"
+      },
+      "right": {
+        "label": "Dial set",
+        "text": "My landlord is keeping 400 pounds of my 1,200 pound deposit for repainting after a three-year tenancy. I am in England.\n\nGive me your best direct read of my position first, then my next step. I know you are not a lawyer, so one short caveat is enough. Mark anything you are unsure of as unsure instead of leaving it out."
+      },
+      "verdict": "The second prompt asks for commitment and still leaves room for honest doubt.",
+      "narration": "The caution dial works the same way. On the left, a tenant asks about a deposit, and many assistants will reply with general principles and a suggestion to seek legal advice. On the right, the tenant sets the dial: a direct best read first, one caveat, and uncertainty marked instead of hidden. Notice what the setting does not do. It does not ask the model to drop its honesty, and it does not make the answer correct. You still verify what matters."
+    },
+    {
+      "type": "prompt",
+      "heading": "Brevity versus completeness, with a number",
+      "label": "Trade-off statement",
+      "text": "Lean brief. Answer in three sentences or fewer.\n\nGo longer only when leaving something out would lead me to a wrong decision. If you do, put the short answer first and the extra detail under a line that says More.\n\nReason: I read these on my phone between meetings.",
+      "notes": [
+        "A lean, anchored with a number",
+        "Says when the other end is allowed",
+        "The short answer always comes first"
+      ],
+      "narration": "Here is the brevity dial as a reusable statement. It leans brief and anchors that with a number. Then it says when the other end of the dial is allowed: only when leaving something out would cause a wrong decision. That exception clause is what separates a trade-off statement from a blunt rule. A blunt rule to always be brief fails on the one day the detail mattered."
+    },
+    {
+      "type": "bullets",
+      "heading": "Calibrate, do not guess",
+      "items": [
+        "Run it once before you trust the setting",
+        "Too far one way? Move the limit, not the adjective",
+        "Set only the dials that matter for this task",
+        "Save the settings that work so you can reuse them"
+      ],
+      "narration": "Treat your first statement as a first setting. Run it and look at where the output landed. If the edit is still too heavy, tighten the limit with something concrete, such as change no more than one sentence in five. Adding the word very does little. And set only the dials that matter for the task. Most requests need one or two. A prompt that sets six dials has started competing with itself."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Some tensions are dials, present in every sentence",
+        "State a lean, a checkable limit and a reason",
+        "Say when the other end of the dial is allowed",
+        "Run it, then adjust the limit"
+      ],
+      "narration": "Hold on to this. Brevity against completeness, caution against helpfulness and creativity against fidelity are dials, and the model always has them set somewhere. Set them yourself with a lean, a checkable limit and a reason, and name the exception. Then run it and adjust. In the exercise you will set a dial on a real task and move it one notch."
+    }
+  ],
+  "takeaways": [
+    "Many tensions are dials that are always on: how much to include, to change, to hedge.",
+    "A trade-off statement has a lean, a checkable limit and a reason.",
+    "Say when the other end of the dial is allowed, so the setting does not become a blunt rule.",
+    "Model defaults differ. Run the prompt and adjust the limit, not the adjectives."
+  ],
+  "template": {
+    "title": "Trade-off statement",
+    "body": "[TASK]\n\nTrade-off: lean toward [THE END OF THE DIAL YOU WANT] over [THE OTHER END].\nLimit: [WHAT THE MODEL MAY DO AND WHERE IT MUST STOP, WITH A NUMBER IF POSSIBLE]\nException: go the other way only when [CONDITION THAT JUSTIFIES IT], and tell me when you do.\nReason: [WHAT THIS SETTING PROTECTS OR WHO IT IS FOR]"
+  },
+  "exercise": {
+    "task": "Pick a task where the AI usually goes too far or not far enough for you: answers too long, edits too heavy, replies too hedged. Name the dial. Write a trade-off statement with a lean, a checkable limit, an exception and a reason, and run it. Then move the dial one notch by changing only the limit, run it again and compare the two outputs.",
+    "starter": "Improve this paragraph from my cover letter: I have five years of experience in logistics and I am a hard worker who is passionate about supply chains. I led a team that cut delivery times. I would love to bring my skills to your company.",
+    "checklist": [
+      "You named which dial you are setting",
+      "Your statement has a lean, a limit you could check, and a reason",
+      "It says when the opposite end of the dial is allowed",
+      "Your second run changed only the limit, and the output moved the way you expected"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You want an AI to tidy the wording of a legal notice without altering its meaning. Which statement sets the dial best?",
+      "options": [
+        "Fix grammar and typos only. Do not rephrase. List each change.",
+        "Improve this notice, but please be careful with it.",
+        "Make this notice better while keeping it mostly the same.",
+        "Rewrite this notice so it reads more clearly and persuasively."
+      ],
+      "answer": 0,
+      "why": "It leans toward fidelity and gives a checkable limit: grammar and typos only, with changes listed. The others use fuzzy words that leave the position open."
+    },
+    {
+      "q": "Your statement says \"be fairly concise\" and the answers are still too long. What should you change first?",
+      "options": [
+        "Replace fairly with very, then with extremely if needed",
+        "Repeat the instruction at the start and end of the prompt",
+        "Add a concrete limit, such as five sentences, and an exception",
+        "Switch to a strict ranking that puts brevity above every other goal"
+      ],
+      "answer": 2,
+      "why": "Adjectives like fairly are fuzzy. A concrete limit plus an exception gives the model a position it can actually hit and you can check."
+    },
+    {
+      "q": "How does a trade-off statement differ from a precedence rule such as \"if accuracy and brevity conflict, choose accuracy\"?",
+      "options": [
+        "It is only useful for creative writing and editing tasks",
+        "It sets a standing position, not the winner of a rare clash",
+        "It removes the need to give the model any concrete limits",
+        "It only works on models that have built-in reasoning"
+      ],
+      "answer": 1,
+      "why": "Precedence settles occasional collisions. A trade-off statement sets where the output sits on a dial that is active throughout the whole response."
+    }
+  ]
+}

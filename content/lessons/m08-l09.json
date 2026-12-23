@@ -1,0 +1,141 @@
+{
+  "id": "m08-l09",
+  "title": "The Sandwich: Repeating What Matters",
+  "summary": "In a long prompt, restate the one or two instructions that must not be missed at the very end, and learn why this only works when used sparingly.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Sandwich: Repeating What Matters",
+      "sub": "State the critical instruction, add the material, then state it again.",
+      "narration": "Picture a researcher who pastes five customer interviews into a prompt, about twelve thousand words in all. Her first line says to refer to people by participant number only, never by name. The summary that comes back is sharp, well organized, and names two customers outright. The instruction was there. It was also twelve thousand words away from where the writing began. There is a simple layout that closes that distance."
+    },
+    {
+      "type": "diagram",
+      "heading": "The sandwich layout",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Top: the critical rule", "sub": "Stated once, plainly, with its reason" },
+        { "label": "Middle: the long material", "sub": "Documents, transcripts, data" },
+        { "label": "Then: task and format", "sub": "What to do with the material" },
+        { "label": "Last line: the reminder", "sub": "The same rule again, in the same terms" }
+      ],
+      "caption": "The rule appears where reading starts and again where writing starts.",
+      "narration": "It is called the sandwich. The critical instruction goes at the top, where it frames how the material is read. The long material sits in the middle. Then come the task and format, as usual. And as the final line, the critical instruction appears again. You already know why both ends matter: the start frames, and the end is freshest. The sandwich puts the one rule you cannot afford to lose in both places."
+    },
+    {
+      "type": "prompt",
+      "heading": "The sandwich in a full prompt",
+      "label": "Prompt",
+      "text": "These interviews are confidential. Refer to people by participant number only (P1 to P5), never by name, because this summary goes to the whole company.\n\n<interviews>\n[five transcripts, about 12,000 words]\n</interviews>\n\nSummarize the three most common complaints about onboarding. For each, give one supporting quote.\n\nFormat: three short sections, each with a heading.\n\nReminder: participant numbers only, never names, including inside quotes.",
+      "notes": [
+        "Top: the rule and the reason for it",
+        "Bottom: the same rule in the same terms",
+        "The reminder is one calm line, not a second lecture"
+      ],
+      "narration": "Here it is in a full prompt. The opening states the rule and gives the reason: the summary goes to the whole company. Then come the transcripts, then the task and the format. The final line restates the rule in the same terms and adds one clarification, that it applies inside quotes too. The reminder is short. It does not argue the case again. It simply puts the rule back in view at the moment writing starts."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why only one or two rules",
+      "items": [
+        "Long material pushes early instructions far from the answer",
+        "A restated rule is close by when writing begins",
+        "Repetition works by contrast: restate everything and nothing stands out",
+        "Repetition is emphasis, and emphasis can make a model over-apply a rule"
+      ],
+      "narration": "Use this sparingly, for two reasons. First, repetition works by contrast. One restated rule stands out against everything said once. Restate ten and you have written your prompt twice, with nothing marked as special. Second, repetition is a form of emphasis, and a model that follows instructions closely can over-apply an emphasized rule. Here that might mean stripping out job titles or product names you wanted kept. So choose the one or two rules where a miss would do real damage."
+    },
+    {
+      "type": "compare",
+      "heading": "Keep the reminder in step with the rule",
+      "left": {
+        "label": "Drifting reminder",
+        "text": "Top: Refer to people by participant number only, never by name.\n\n[12,000 words of transcripts]\n\nBottom: IMPORTANT!!! Make sure everything is fully anonymized and nothing identifying appears anywhere."
+      },
+      "right": {
+        "label": "Matching reminder",
+        "text": "Top: Refer to people by participant number only, never by name.\n\n[12,000 words of transcripts]\n\nBottom: Reminder: participant numbers only, never names."
+      },
+      "verdict": "A reminder that says something different is a second rule, and maybe a contradiction.",
+      "narration": "Wording matters when you repeat. On the left, the reminder has drifted. The top rule was about names. The bottom one demands that nothing identifying appears anywhere, which is a much bigger rule, and it shouts. Now the model holds two different instructions and has to work out whether you meant the narrow one or the broad one. On the right, the reminder matches the original: same rule, same terms, calm tone."
+    },
+    {
+      "type": "table",
+      "heading": "When to use the sandwich",
+      "columns": ["Situation", "Use the sandwich?"],
+      "rows": [
+        ["A short prompt of a few lines", "No. Nothing is far from anything."],
+        ["Long material, ordinary preferences", "No. The usual order is enough."],
+        ["Long material, one rule that must hold", "Yes. Restate that rule as the last line."],
+        ["A rule keeps getting missed in testing", "Yes, after checking that no other rule conflicts"]
+      ],
+      "narration": "So when is it worth doing? In a short prompt, never, because nothing is far from anything. With long material and ordinary preferences, the usual order is enough. Reach for the sandwich when long material meets a rule that must hold, such as confidentiality, a required disclaimer, or a strict output format that a program will read. And if a rule keeps getting missed, first check that another instruction is not contradicting it. A reminder cannot fix a conflict."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Long prompt: state the critical rule first, restate it last",
+        "Limit the repeat to one or two rules",
+        "Keep the reminder short and in matching words",
+        "Skip the sandwich in short prompts"
+      ],
+      "narration": "The summary. In a long prompt, state your critical rule at the top and restate it as the last line. Keep it to one or two rules, because repetition only works when it is rare. Make the reminder short and word it the way you did the first time. Skip the whole thing for short prompts. In the exercise you will build a sandwich around a long text and test whether the reminder changes anything."
+    }
+  ],
+  "takeaways": [
+    "In a long prompt, an instruction at the top can end up far from where the answer begins.",
+    "The sandwich: state the critical rule first, add the material, restate the rule as the last line.",
+    "Repeat one or two rules only. Repeating everything removes the contrast that makes it work.",
+    "Word the reminder like the original, so it does not become a second, different rule."
+  ],
+  "template": {
+    "title": "Sandwich layout",
+    "body": "[THE ONE CRITICAL RULE, PLUS THE REASON FOR IT]\n\n<material>\n[PASTE THE LONG MATERIAL]\n</material>\n\nTask: [WHAT TO DO WITH THE MATERIAL]\n\nFormat: [SHAPE AND LENGTH OF THE ANSWER]\n\nReminder: [THE SAME CRITICAL RULE IN A FEW WORDS, USING THE SAME TERMS AS ABOVE]"
+  },
+  "exercise": {
+    "task": "Find a long text of at least three pages, such as an article, a transcript or a report. Choose one rule that would be easy to break, for example: do not mention any company by name. Build a sandwich: the rule and its reason at the top, the text in tags, your task, then a one-line reminder. Run it. Then run it again in a new chat without the reminder, and compare how well the rule held each time.",
+    "checklist": [
+      "The critical rule appears at the top, with a reason",
+      "The reminder is the final line and uses the same terms as the top rule",
+      "You repeated one rule only, not the whole list of instructions",
+      "The reminder is calm and short, with no capitals or exclamation marks",
+      "You compared the output with and without the reminder"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which prompt is the best candidate for a sandwich?",
+      "options": [
+        "A two-line request to suggest a name for a file",
+        "A short prompt asking for five slogan ideas",
+        "A 30-page contract plus an output format a program will read",
+        "A long article plus a mild preference for slightly shorter paragraphs"
+      ],
+      "answer": 2,
+      "why": "It combines long material with a rule that must hold. Short prompts do not need it, and a mild preference does not justify the extra emphasis."
+    },
+    {
+      "q": "Your long prompt has twelve rules. To be safe, you restate all twelve at the end. What is the likely effect?",
+      "options": [
+        "All twelve rules are now followed twice as reliably",
+        "The model treats the second list as the more accurate one",
+        "The model reads the material in the middle more carefully",
+        "Nothing stands out, and the two lists may drift apart"
+      ],
+      "answer": 3,
+      "why": "Repetition works by contrast. Restating everything marks nothing as special, and risks two slightly different versions of the same rule."
+    },
+    {
+      "q": "Your top rule says \"Do not include prices.\" Which closing reminder is best?",
+      "options": [
+        "CRITICAL: NEVER EVER MENTION ANYTHING ABOUT MONEY!!!",
+        "Reminder: do not include prices.",
+        "Also, keep all financial details strictly confidential.",
+        "As discussed, follow every rule above with great care."
+      ],
+      "answer": 1,
+      "why": "It restates the same rule in the same terms, calmly. The others broaden the rule, shout, or say nothing specific."
+    }
+  ]
+}

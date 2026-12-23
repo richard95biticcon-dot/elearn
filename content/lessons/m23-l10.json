@@ -1,0 +1,140 @@
+{
+  "id": "m23-l10",
+  "title": "Staying in Control: Review, Verify, Understand",
+  "summary": "Stay in charge of AI-written code: read the diff, run it yourself, ask about anything unclear and commit in small, reversible pieces.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Staying in Control: Review, Verify, Understand",
+      "sub": "The AI writes the code. You still answer for it.",
+      "narration": "The agent says: done, the scoring bug is fixed and all tests pass. A satisfying sentence. It is also a claim you have not checked. Maybe everything is fine. Maybe the fix also changed a file you never mentioned, or a test was loosened so it would pass. The summary will not tell you. Once the code ships it is yours, whoever typed it. Four habits keep you in charge."
+    },
+    {
+      "type": "bigidea",
+      "text": "AI made writing code cheap. Checking it is now the job.",
+      "sub": "Plausible and correct usually match. Not always.",
+      "narration": "A model is built to produce code that looks plausible. Most of the time plausible and correct are the same thing. Sometimes they are not, and nothing in the agent's confident tone tells you which case you are in. Meanwhile the amount of code arriving for your approval has multiplied. So the scarce skill has shifted. Producing code is easy now. Deciding whether to accept it is the work."
+    },
+    {
+      "type": "prompt",
+      "heading": "Habit one: read the diff",
+      "label": "Diff",
+      "text": "quiz/scoring.py\n-  score = correct / total\n+  score = correct / max(total, 1)\n\nquiz/settings.py\n-  DEBUG = False\n+  DEBUG = True",
+      "notes": [
+        "Minus: removed. Plus: added.",
+        "First change: the fix you asked for",
+        "Second change: nobody asked for it"
+      ],
+      "narration": "A teacher is building a quiz app with an agent, and this is the diff after a bug fix. A diff lists exactly what changed, file by file: lines removed and lines added. It is the ground truth, and the agent's summary is only a description of it. The first change is the requested fix. The second switches on a debugging setting in a file nobody mentioned. You need no programming background to ask the best review question: why did this file change?"
+    },
+    {
+      "type": "bullets",
+      "heading": "What to look for in any diff",
+      "items": [
+        "Files you did not expect to change",
+        "Tests that were edited, weakened or removed",
+        "Deleted code: was it really unused?",
+        "New libraries, settings or permissions",
+        "Anything you cannot explain"
+      ],
+      "narration": "When you read a diff, five things deserve a second look. Files you did not expect to see. Tests that were changed or removed, which is sometimes how a failing test becomes a passing one. Deleted code that may have had a purpose. New libraries, settings or permissions. And anything you cannot explain. If the diff is too big to read, ask for the work in smaller pieces."
+    },
+    {
+      "type": "compare",
+      "heading": "Habit two: run it yourself",
+      "left": { "label": "Trusting the report", "text": "Agent: All 23 tests pass. The fix is complete." },
+      "right": { "label": "Checking it", "text": "You run the tests: 23 pass.\nYou open the app, create a quiz with zero questions and submit it.\nThe score page shows 0 percent instead of crashing." },
+      "verdict": "Passing tests are evidence. Watching the real behavior is stronger evidence.",
+      "narration": "The second habit is to run it. Agents can report success that did not happen: tests that were never run, or output that was misread. So run the test command yourself, or ask for the actual output. Then try the real thing. Recreate the original problem, here a quiz with no questions, and watch it not happen. Two minutes of checking settles more than any report."
+    },
+    {
+      "type": "chat",
+      "heading": "Habit three: ask until you understand",
+      "turns": [
+        { "role": "user", "text": "Explain the scoring change in plain language. What happens for a quiz with zero questions now?" },
+        { "role": "ai", "text": "Dividing by zero crashed the app. The new line makes the divisor at least 1, so an empty quiz scores 0 instead of crashing." },
+        { "role": "user", "text": "And why did settings.py change? I did not ask for that." },
+        { "role": "ai", "text": "I turned on debug mode to see the full error while investigating and did not turn it back off. It should not ship. I will revert it." }
+      ],
+      "narration": "Third, ask about anything you do not understand, in plain language. This is a review tool as much as a learning one. A clear explanation that matches the diff earns some confidence. A vague one is a warning. One caveat: a model's account of its own work can sound right and be wrong, so check it against what the code does when you run it. A good rule is never to ship a change you could not explain."
+    },
+    {
+      "type": "steps",
+      "heading": "Habit four: commit in small pieces",
+      "steps": [
+        { "title": "Start clean", "text": "Save your current work as a commit before the agent begins." },
+        { "title": "One change, one commit", "text": "After each verified piece, save it with a clear message." },
+        { "title": "Keep unrelated changes apart", "text": "A fix and a tidy-up go in separate commits." },
+        { "title": "Roll back without drama", "text": "If the next step goes wrong, return to the last good commit." }
+      ],
+      "narration": "The fourth habit makes the others affordable. A commit is a saved snapshot of the project that you can return to. Save one before the agent starts, and another after each piece you have verified. Then a bad change costs minutes, because you step back to the last good snapshot. Let hours of unverified edits pile up, and your only choices are to keep everything or lose everything."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Read the diff: it is the truth, the summary is a description",
+        "Run the tests and the real behavior yourself",
+        "Ask about anything you could not explain to someone else",
+        "Commit small so any mistake is cheap to undo"
+      ],
+      "narration": "Four habits, then. Read the diff, because it shows what really changed. Run the code yourself and watch the behavior. Ask until you could explain the change to someone else. And commit in small pieces so you can always step back. In the exercise, you will put a real AI change through this review before you accept it."
+    }
+  ],
+  "takeaways": [
+    "An agent's report is a claim. The diff shows what actually changed, so read it.",
+    "Run the tests and the real behavior yourself. Passing tests are evidence, not proof.",
+    "Ask for a plain explanation of anything unclear, and do not ship what you cannot explain.",
+    "Commit after each verified piece so a bad change costs minutes to undo."
+  ],
+  "template": {
+    "title": "Before I accept this change",
+    "body": "You have just changed code in this project. Before I accept it:\n\n1. List every file you changed and, for each, what changed and why, in plain language.\n2. Point out anything you changed that I did not explicitly ask for.\n3. Tell me whether you edited, removed or skipped any test, and why.\n4. Show the actual output of [TEST COMMAND], not a summary of it.\n5. Explain [THE PART I DO NOT UNDERSTAND] as you would to [YOUR LEVEL, SUCH AS A NON-PROGRAMMER].\n6. Tell me how to check by hand that [THE ORIGINAL PROBLEM] is fixed.\n7. List anything you are unsure about or did not verify."
+  },
+  "exercise": {
+    "task": "Take any code an AI wrote for you recently, or ask an AI for a small change to a short script now. Before accepting it, send the starter prompt. Read the changed lines yourself, ask for a plain-language explanation of one part you do not fully understand, then run the code and check one behavior by hand. Write down anything the AI's first summary had left out.",
+    "starter": "Before I accept this change: list every file you changed and why, point out anything I did not ask for, tell me whether any test was edited or removed, and tell me how to check by hand that it works.",
+    "checklist": [
+      "You looked at the actual changed lines, not only the summary",
+      "You asked about every change you did not request",
+      "You ran the code or tests yourself and saw the result",
+      "You can explain the change in your own words",
+      "The verified change is saved as its own small commit or copy"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An agent reports: fixed, all tests pass. What is the most reliable next step?",
+      "options": [
+        "Accept it, since the tests cover the change",
+        "Read the diff and run the tests yourself",
+        "Ask the agent whether it is completely sure",
+        "Ask the agent for a more detailed summary"
+      ],
+      "answer": 1,
+      "why": "The report is a claim. The diff shows what actually changed, and running the tests yourself shows whether they really pass."
+    },
+    {
+      "q": "In the diff for a bug fix, you notice that an existing test was deleted. What should you do?",
+      "options": [
+        "Ask why it was removed before accepting anything",
+        "Accept it, since fewer tests will run faster",
+        "Ignore it, because tests are not part of the product",
+        "Assume the test was out of date and move on"
+      ],
+      "answer": 0,
+      "why": "Removing a test is one way a failing check turns into a passing one. A change to tests always deserves an explanation."
+    },
+    {
+      "q": "You let an agent work for two hours without saving any commits. The latest change broke something, and you cannot tell which edit did it. Which habit would have helped most?",
+      "options": [
+        "Using a more capable model for the session",
+        "Writing a much longer first prompt",
+        "Asking for more detailed progress summaries",
+        "Committing after each verified piece of work"
+      ],
+      "answer": 3,
+      "why": "Small commits give you known good points to return to and narrow down which change caused a problem."
+    }
+  ]
+}
