@@ -54,11 +54,12 @@ assets/js/narrator.js      narration engines
 assets/js/store.js         progress, XP, ranks, settings (localStorage)
 assets/js/views/           one file per page
 content/curriculum.json    the course outline: stages, modules, lesson titles and goals
-content/lessons/*.json     one file per lesson
+content/lessons/*.json     one file per lesson (the source you edit)
+content/modules/*.json     generated: each module's lessons bundled for the player
 content/glossary.json      glossary terms
 content/AUTHORING.md       how to write a lesson (schema, style, accuracy rules)
 tools/validate.mjs         checks lesson files against the schema
-tools/build-catalog.mjs    builds catalog.json, library.json, quizbank.json, placement.json
+tools/build-catalog.mjs    builds the generated files the site loads
 ```
 
 ## Editing content
@@ -69,7 +70,9 @@ tools/build-catalog.mjs    builds catalog.json, library.json, quizbank.json, pla
 3. Rebuild the indexes the site loads: `node tools/build-catalog.mjs`.
 
 The generated files (`content/catalog.json`, `library.json`, `quizbank.json`,
-`placement.json`) are committed so the site runs without Node.
+`placement.json` and `content/modules/`) are committed so the site runs without
+Node. The player reads lessons from `content/modules/`, so a lesson edit shows
+up only after the rebuild.
 
 ## Renaming the course
 

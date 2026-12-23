@@ -48,7 +48,13 @@ export function neighbors(id) {
   return { prev: i > 0 ? order[i - 1] : null, next: i >= 0 && i < order.length - 1 ? order[i + 1] : null };
 }
 
-export const getLesson = (id) => getJson(`content/lessons/${id}.json`);
+// Lessons ship bundled per module (content/modules/m04.json), built from the
+// per-lesson source files by tools/build-catalog.mjs.
+export async function getLesson(id) {
+  const bundle = await getJson(`content/modules/${id.slice(0, 3)}.json`);
+  if (!bundle[id]) throw new Error(`Lesson ${id} is missing from its module file`);
+  return bundle[id];
+}
 export const getLibrary = () => getJson('content/library.json');
 export const getGlossary = () => getJson('content/glossary.json');
 export const getQuizbank = () => getJson('content/quizbank.json');

@@ -2,11 +2,12 @@
 // Builds the index files the site loads at runtime from the hand-written
 // curriculum and the per-lesson files:
 //   content/catalog.json    course outline with durations and summaries
+//   content/modules/*.json  the lessons of each module in one file (what the player loads)
 //   content/library.json    every prompt template in the course
 //   content/quizbank.json   every quiz question (for review drills)
 //   content/placement.json  a short level-finding quiz
 // Usage: node tools/build-catalog.mjs
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -27,12 +28,16 @@ const modules = [];
 let ready = 0;
 let seconds = 0;
 
+mkdirSync(join(root, 'content/modules'), { recursive: true });
+
 curriculum.modules.forEach((mod, mi) => {
+  const bundle = {};
   const lessons = mod.lessons.map((meta, li) => {
     const file = `content/lessons/${meta.id}.json`;
     const base = { id: meta.id, n: li + 1, title: meta.title };
     if (!existsSync(join(root, file))) return { ...base, summary: meta.goal, secs: 0, scenes: 0, tpl: false, ready: false };
     const L = read(file);
+    bundle[meta.id] = L;
     const secs = Math.round(L.scenes.reduce((a, s) => a + Math.max(4, words(s.narration) / WORDS_PER_SECOND) + 0.7, 0));
     ready++;
     seconds += secs;
@@ -40,6 +45,8 @@ curriculum.modules.forEach((mod, mi) => {
     L.quiz.forEach((q, qi) => quizbank.push({ id: meta.id, i: qi, q: q.q, options: q.options, answer: q.answer, why: q.why }));
     return { ...base, summary: L.summary, secs, scenes: L.scenes.length, tpl: Boolean(L.template), ready: true, keys: L.takeaways.join(' ') };
   });
+  // One lesson per line keeps the bundle readable and diffs small.
+  writeFileSync(join(root, `content/modules/${mod.id}.json`), `{\n${Object.entries(bundle).map(([id, L]) => `${JSON.stringify(id)}:${JSON.stringify(L)}`).join(',\n')}\n}\n`);
   modules.push({ id: mod.id, n: mi + 1, title: mod.title, blurb: mod.blurb, stage: stageOf[mod.id], lessons });
 });
 

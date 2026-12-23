@@ -410,7 +410,7 @@ export class Player {
     this.voiceBtn.replaceChildren(icon(s.voice === 'off' || (!claude && !browser) ? 'mute' : 'voice', 22));
     if (this.voiceMenu.hidden) return;
     const option = (value, label, note, disabled) => h('label', { class: `vm-opt ${disabled ? 'disabled' : ''}` },
-      h('input', { type: 'radio', name: 'pw-voice', value, checked: s.voice === value, disabled, onchange: () => this.setVoicePref(value) }),
+      h('input', { type: 'radio', name: 'pw-voice', id: `pw-voice-${value}`, value, checked: s.voice === value, disabled, onchange: () => this.setVoicePref(value) }),
       h('span', null, h('strong', null, label), note ? h('small', null, note) : null));
     const select = h('select', { id: 'pw-voice-select', 'aria-label': 'Browser voice', disabled: !browser, onchange: (e) => { store.setSetting('voiceURI', e.target.value); this.swapEngineLive(); } },
       voices.slice(0, 40).map((v) => h('option', { value: v.voiceURI, selected: v.voiceURI === s.voiceURI }, `${v.name} (${v.lang})`)));
