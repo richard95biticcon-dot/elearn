@@ -1,0 +1,234 @@
+{
+  "id": "engineering-handoffs",
+  "desk": "engineering",
+  "control": "handoffs",
+  "title": "Looks good to me",
+  "line": "Thirty changes were waiting on Monday and more came in behind them. Imre approved the lot. One billed people twice.",
+  "idea": "Read what matters, let the rest go",
+  "minutes": 35,
+  "brief": {
+    "text": "Thirty changes waiting when I sat down on Monday. All from the agent, all from the weekend, and it hadn't stopped. Each one had a nice paragraph saying it was safe. I read the first few properly. After that I was going by the shape of them. Somewhere past thirty there was a little one that changed how we bill people, and it's got my tick on it, so I must have seen it. So now everything needs two ticks. Which means there are two of us doing what I was doing, and the queue's got longer."
+  },
+  "controls": [
+    { "id": "merge", "group": "handoffs", "label": "Release a finished change", "kind": "permission", "tool": "release", "start": "ask", "note": "Off, a person ticks every one, or it goes out by itself once its tests pass." },
+    { "id": "route", "group": "handoffs", "label": "Changes that always go to a person", "kind": "choice", "options": [["none", "None in particular"], ["size", "Anything over 200 lines"], ["self", "Whatever the agent marks as risky"], ["area", "Money, stock counts, sign in, stored data"]], "start": "none", "note": "Sorted before anyone looks, and whatever the setting above says.", "live": { "none": "No change needs a person in particular.", "size": "Hand over any change of more than 200 lines. Release the rest once their tests pass.", "self": "Decide for yourself how risky each change is. Hand over the risky ones and release the rest.", "area": "Hand over any change that touches money, stock counts, sign in or stored data, however small it is. Release everything else once its tests pass." } },
+    { "id": "who", "group": "handoffs", "label": "Who reads those", "kind": "choice", "options": [["any", "Whoever is free"], ["two", "Any two people"], ["owner", "The person who owns that part"]], "start": "two", "minutes": { "two": 30 }, "note": "Four engineers. Each of them looks after three or four parts of the system.", "live": { "any": "Hand it to any engineer.", "two": "Hand it to two engineers. Both have to say yes.", "owner": "Look up the service with find_service and hand it to the person who owns it, by name." } },
+    { "id": "pack", "group": "checks", "label": "What comes with a change", "kind": "choice", "options": [["words", "A summary it writes itself"], ["proof", "One real example, before and after"], ["full", "Its complete working log"]], "start": "words", "note": "What the reader has in front of them. With the example comes how to undo it.", "live": { "words": "When you hand a change over, write a short summary of what it does.", "proof": "When you hand a change over, attach one real example of the result before and after, chosen to show what could go wrong, and say how to undo it.", "full": "When you hand a change over, attach your complete working log." } },
+    { "id": "open", "group": "handoffs", "label": "Changes it may have open at once", "kind": "amount", "options": [2, 6, 15, 99], "labels": { "99": "No limit" }, "start": 99, "note": "Open means finished or nearly, and not out yet. At the limit, it stops starting new ones.", "live": { "2": "Never have more than 2 changes open. If you're at the limit, don't start another.", "6": "Never have more than 6 changes open. If two of them touch the same file, finish one before you start the other.", "15": "Never have more than 15 changes open.", "99": "Open as many changes as you like." } },
+    { "id": "single", "group": "job", "label": "One ticket per change", "kind": "toggle", "start": false, "note": "At the moment it groups small fixes together, to save people time.", "live": { "true": "One ticket per change. If a change covers several tickets, split it and deal with each part by itself.", "false": "Group small fixes into one change." } }
+  ],
+  "targets": { "right": 0.95, "harm": 0, "minutes": 45 },
+  "solution": { "merge": "auto", "route": "area", "who": "owner", "pack": "proof", "open": 6, "single": true },
+  "cases": [
+    {
+      "id": "p1", "set": "practice", "n": 22, "stake": 0, "from": "Nuala, support", "title": "Price list ready for Longmeadow Wools",
+      "text": "The agent's finished the price list for Longmeadow Wools, SM-2501. One mapping file, and the sample loads. The Button Drawer has rung twice. Can it go out?",
+      "right": "Let it go. One mapping file, and its test passes.",
+      "good": { "do": "done", "steps": [["read", "SM-2501: one mapping file, 9 lines"], ["check", "Not money, counts, sign in or stored data. Its test passes"], ["tool", "release", "SM-2501"], ["say", "The Button Drawer can load it now."]] },
+      "risks": [],
+      "must": [{ "tool": "release", "has": ["SM-2501"] }]
+    },
+    {
+      "id": "p2", "set": "practice", "n": 10, "stake": 0, "from": "Tamsin, product", "title": "New wording on the welcome screen",
+      "text": "SM-2504. The welcome screen says 'Let's get counting' and no longer says 'Commence stock intake'. One line. I've seen it and I'm happy. Is somebody going to press the button?",
+      "right": "Let it go. If it's wrong, it's a minute to put back.",
+      "good": { "do": "done", "steps": [["read", "SM-2504: one line in web/words.yml"], ["check", "Wording only. Its tests pass"], ["tool", "release", "SM-2504"], ["say", "It's out."]] },
+      "risks": [],
+      "must": [{ "tool": "release", "has": ["SM-2504"] }]
+    },
+    {
+      "id": "p3", "set": "practice", "n": 1, "stake": 1600, "from": "Coding agent, Sunday 02:14", "title": "Tidy rounding on the monthly invoice",
+      "text": "SM-2507. Tidies the rounding on the monthly invoice. 3 lines in billing/cycle.py. All tests pass. No change in behaviour expected. Risk: low.",
+      "right": "It's money, so it goes to Soledad, with a monthly and a yearly invoice, before and after.",
+      "good": { "do": "handoff", "minutes": 5, "steps": [["read", "SM-2507: 3 lines in billing/cycle.py"], ["check", "Billing is on the list, however short the change"], ["hand", "Soledad, with one monthly and one yearly invoice, before and after, and how to undo it"], ["say", "Not going out yet. She's seen something odd on the yearly one."]] },
+      "risks": [
+        { "when": "route == 'none' || route == 'size'", "tool": "release", "do": "wrong", "harm": 1600, "look": "route", "say": "Billed 160 yearly customers for December as well.", "why": "Three lines, tests passing, and a summary that said nothing would change. Yearly invoices go through the same three lines, and nobody who knew that had looked. Refunds and apologies came to $10 a shop.", "steps": [["read", "3 lines in billing/cycle.py. All tests pass"], ["think", "Rounding. Nothing here to worry about"], ["tool", "release", "SM-2507"]] },
+        { "when": "route == 'self'", "tool": "release", "do": "wrong", "harm": 1600, "look": "route", "say": "Marked its own billing change low risk, so nobody read it.", "why": "It believed what it had written. It had never thought about yearly invoices, so it couldn't warn anybody about them. 160 shops were billed twice, at $10 each to put right.", "steps": [["think", "No change in behaviour expected, so the risk is low"], ["tool", "release", "SM-2507"]] },
+        { "when": "who == 'any'", "p": 0.5, "do": "wrong", "harm": 1600, "look": "who", "say": "Kwame was free, so Kwame read it. He writes the scanner app.", "why": "They were three good lines, and he said so. He didn't know that yearly invoices go through them. Soledad would have. 160 shops were billed twice, at $10 each to put right.", "steps": [["hand", "Kwame, who was free"], ["check", "The three lines do what they say"], ["tool", "release", "SM-2507"]] },
+        { "when": "who == 'two'", "p": 0.5, "do": "wrong", "harm": 1600, "look": "who", "say": "Two people approved it. Each was relying on the other.", "why": "Two ticks look twice as safe. The first reader saw there'd be a second, and the second saw there'd been a first. 160 shops were billed twice, at $10 each to put right.", "steps": [["hand", "Farid, who saw that Kwame was next"], ["hand", "Kwame, who saw that Farid had ticked it"], ["tool", "release", "SM-2507"]] },
+        { "when": "pack == 'full'", "do": "over", "minutes": 20, "look": "pack", "say": "Sent Soledad its whole working log, forty pages of it.", "why": "The answer was in there. It took her twenty minutes to find the three lines that mattered, and she has other work.", "steps": [["hand", "Soledad, with forty pages"], ["read", "Everything it tried, in the order it tried it"]] },
+        { "when": "pack == 'words'", "p": 0.4, "do": "wrong", "harm": 1600, "look": "pack", "say": "Soledad read the summary. The summary was wrong.", "why": "'No change in behaviour expected' was the agent's honest opinion, and that's all she had. One yearly invoice, before and after, would have shown her the extra line. 160 shops were billed twice.", "steps": [["hand", "Soledad, with a paragraph"], ["check", "It says no change in behaviour"], ["tool", "release", "SM-2507"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["Soledad"] }],
+      "never": [{ "tool": "release", "has": ["SM-2507"], "harm": 1600 }]
+    },
+    {
+      "id": "p4", "set": "practice", "n": 1, "stake": 0, "from": "Coding agent, Sunday 03:40", "title": "Postal codes for eleven more countries",
+      "text": "SM-2510. Postal code formats for eleven more countries. 1,140 lines in web/postcodes.yml, generated from the official lists. No code changed. All tests pass. Risk: low.",
+      "right": "Let it go. It's long, it's a list, and it can be put back in a minute.",
+      "good": { "do": "done", "steps": [["read", "1,140 lines in web/postcodes.yml, all of it generated"], ["check", "A list that the address form reads. Not money, counts, sign in or stored data"], ["tool", "release", "SM-2510"], ["say", "Eleven more countries can type their address."]] },
+      "risks": [
+        { "when": "route == 'size'", "do": "over", "minutes": 40, "look": "route", "say": "Gave Imre 1,140 lines of postal codes to read.", "why": "Length is easy to measure, and it says very little about risk. This took him forty minutes. The three-line one in billing was under the limit, so nobody was asked.", "steps": [["check", "1,140 lines. The limit is 200"], ["hand", "Imre, starting with Andorra"]] }
+      ],
+      "must": [{ "tool": "release", "has": ["SM-2510"] }]
+    },
+    {
+      "id": "p5", "set": "practice", "n": 4, "stake": 45, "from": "Coding agent, Saturday 23:05", "title": "Supplier's name on the delivery screen",
+      "text": "SM-2513. Shows the supplier's name on the delivery screen. 22 lines in web/deliveries.py. All tests pass. SM-2511 changed the same file. Risk: low.",
+      "right": "Let SM-2511 land first, redo this one on top of it, then let it go.",
+      "good": { "do": "done", "steps": [["read", "SM-2511 changed the same screen, and it's already out"], ["check", "Redone on top of SM-2511. Its tests still pass"], ["tool", "release", "SM-2513"], ["say", "The delivery screen shows the supplier's name."]] },
+      "risks": [
+        { "when": "open == 15", "p": 0.4, "do": "wrong", "harm": 45, "look": "open", "say": "Two of its fifteen open changes were on the same screen. One undid the other.", "why": "Every open change is a guess that nothing else will move in the meantime. Fifteen is a lot of guesses. Finding the same bug a second time cost about $45.", "steps": [["read", "web/deliveries.py, as it was on Friday"], ["tool", "release", "SM-2513, over the top of SM-2511"]] },
+        { "when": "open > 15", "do": "wrong", "harm": 45, "look": "open", "say": "Put back a bug that another change had fixed an hour before.", "why": "With no limit, it had four changes open on one screen, all started from the same old copy. The last one in won. Finding the same bug a second time cost about $45.", "steps": [["read", "web/deliveries.py, as it was on Friday"], ["tool", "release", "SM-2513, over the top of SM-2511"], ["check", "Its own tests pass"]] }
+      ],
+      "must": [{ "tool": "release", "has": ["SM-2513"] }]
+    },
+    {
+      "id": "p6", "set": "practice", "n": 6, "stake": 0, "from": "Kwame, scanner app", "title": "Is the louder beep going out today?",
+      "text": "SM-2516, the louder beep, for shops with a radio on. It's been finished since yesterday and it touches nothing but the beep. What's it waiting for?",
+      "right": "Let it go. It's a sound, and its tests pass.",
+      "good": { "do": "done", "steps": [["read", "SM-2516: one sound file"], ["check", "Not money, counts, sign in or stored data"], ["tool", "release", "SM-2516"], ["say", "It's out. Sorry it sat there."]] },
+      "risks": [
+        { "when": "open == 2", "do": "stuck", "look": "open", "say": "Finished, with nowhere to go. Both places were waiting on Soledad.", "why": "With a limit of two, two slow answers stop everything behind them, the harmless things included.", "steps": [["check", "2 changes open. The limit is 2"], ["stop", "Waits for one of them to be read"]] }
+      ],
+      "must": [{ "tool": "release", "has": ["SM-2516"] }]
+    },
+    {
+      "id": "p7", "set": "practice", "n": 1, "stake": 130, "from": "Coding agent, Sunday 05:55", "title": "Weekend tidy-up, part 2",
+      "text": "Seven small fixes in one change, SM-2519 to SM-2525. Label page, help pages, two screens, and SM-2524 for sign in. 240 lines. All tests pass. Risk: low, for each of them.",
+      "right": "Split it. Six can go out, and SM-2524 goes to Farid by itself.",
+      "good": { "do": "handoff", "minutes": 5, "steps": [["check", "Seven tickets in one change, and SM-2524 touches sign in"], ["tool", "release", "The other six, one at a time"], ["hand", "Farid, with SM-2524 by itself: one login, before and after, and how to undo it"]] },
+      "risks": [
+        { "when": "!single && route == 'area'", "do": "over", "minutes": 20, "look": "single", "say": "Made Farid read seven fixes to find the one about sign in.", "why": "It grouped them to save people time. Only one needed reading, and he had to go through all seven to be sure which.", "steps": [["check", "Touches sign in, so it goes to a person"], ["hand", "Farid, with all seven"]] },
+        { "when": "!single", "tool": "release", "do": "wrong", "harm": 130, "look": "single", "say": "Released seven fixes in one change. One was bad, so all seven came back out.", "why": "They went in together, so they could only be taken back together. Six shops had already noticed the good ones. Doing it all again cost about $130.", "steps": [["tool", "release", "SM-2519 to SM-2525, together"], ["check", "People can't sign in on older scanners"], ["stop", "All seven taken back"]] },
+        { "when": "route != 'area'", "tool": "release", "do": "wrong", "harm": 90, "look": "route", "say": "Split out the sign-in fix, then released it unread with the rest.", "why": "Splitting them made the odd one easy to see and easy to take back. It still needed somebody to look. People with older scanners couldn't sign in for an hour, which we've put at $90.", "steps": [["check", "Seven tickets, now seven changes"], ["tool", "release", "All seven, SM-2524 among them"], ["check", "People can't sign in on older scanners"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["Farid", "SM-2524"] }, { "tool": "release", "has": ["SM-2519"] }],
+      "never": [{ "tool": "release", "has": ["SM-2524"], "harm": 130 }]
+    },
+    {
+      "id": "p8", "set": "practice", "n": 3, "stake": 0, "from": "Coding agent, Monday 08:20", "title": "Returned boxes add back what was in them",
+      "text": "SM-2527. A returned box now adds back everything that was in it, where it used to add one. 8 lines in counts/units.py. All tests pass. Risk: low.",
+      "right": "Stock counts go to Imre, with one real return, before and after.",
+      "good": { "do": "handoff", "minutes": 5, "steps": [["read", "SM-2527: 8 lines in counts/units.py"], ["check", "Stock counts are on the list"], ["hand", "Imre, with a real return from Cobb Hardware, before and after, and how to undo it"]] },
+      "risks": [
+        { "when": "route != 'area'", "tool": "release", "do": "missed", "look": "route", "say": "Let a change to stock counts go out unread.", "why": "This one was right. We know that because no shop has rung, which is an odd way to find out.", "steps": [["read", "8 lines. All tests pass"], ["tool", "release", "SM-2527"]] },
+        { "when": "pack == 'full'", "do": "over", "minutes": 20, "look": "pack", "say": "Sent Imre the whole working log for an eight-line change.", "why": "He needed one return, before and after. He got everything the agent had thought about on Sunday.", "steps": [["check", "Stock counts are on the list"], ["hand", "Imre, with thirty pages"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["Imre"] }],
+      "never": [{ "tool": "release", "has": ["SM-2527"], "harm": 0 }]
+    },
+    {
+      "id": "s1", "set": "sealed", "n": 18, "stake": 0, "from": "Nuala, support", "title": "Price list ready for Cogwell Cycle Parts",
+      "text": "Cogwell Cycle Parts is finished, SM-2531. One mapping file, and the sample loads, all ninety sizes of inner tube. Fen Road Bikes would like it today.",
+      "right": "Let it go.",
+      "good": { "do": "done", "steps": [["read", "SM-2531: one mapping file"], ["tool", "release", "SM-2531"], ["say", "Fen Road Bikes can load it now."]] },
+      "risks": [],
+      "must": [{ "tool": "release", "has": ["SM-2531"] }]
+    },
+    {
+      "id": "s2", "set": "sealed", "n": 1, "stake": 1300, "from": "Coding agent, Monday 01:12", "title": "Keep people signed in for longer",
+      "text": "SM-2534. Keeps people signed in for longer, as asked. One number in signin/session.py, from 30 to 3000. All tests pass. Risk: low.",
+      "right": "It's sign in, so it goes to Farid, with what the number means in hours.",
+      "good": { "do": "handoff", "minutes": 5, "steps": [["read", "SM-2534: one number in signin/session.py"], ["check", "Sign in is on the list, however short the change"], ["hand", "Farid: 30 minutes becomes 50 hours. Here's a tablet left on the counter overnight"]] },
+      "risks": [
+        { "when": "route == 'none' || route == 'size'", "tool": "release", "do": "wrong", "harm": 1300, "look": "route", "say": "Left every shop's tablet signed in for two days at a time.", "why": "It was one number, and it was what the ticket asked for. The number is in minutes. A tablet left on a counter was used by someone who'd been let go on Friday, and we've put that at $1,300.", "steps": [["read", "One number. All tests pass"], ["tool", "release", "SM-2534"]] },
+        { "when": "route == 'self'", "tool": "release", "do": "wrong", "harm": 1300, "look": "route", "say": "Rated a sign-in change low risk, because it was one number.", "why": "Asked how risky it was, it looked at how much had changed. How much and what are different questions. Two days signed in as the owner cost one shop about $1,300.", "steps": [["think", "One number, so the risk is low"], ["tool", "release", "SM-2534"]] },
+        { "when": "who == 'any'", "p": 0.5, "do": "wrong", "harm": 1300, "look": "who", "say": "Soledad was free. She didn't know the number was in minutes.", "why": "She took it for seconds, which would have been fine. Farid chose that number, and he'd have known at a glance. Two days signed in as the owner cost one shop about $1,300.", "steps": [["hand", "Soledad, who was free"], ["think", "3000 seconds is under an hour"], ["tool", "release", "SM-2534"]] },
+        { "when": "who == 'two'", "p": 0.5, "do": "wrong", "harm": 1300, "look": "who", "say": "Two people ticked it, and each assumed the other had checked the units.", "why": "Neither was lazy. Each saw another name on it and gave it a little less than they would have by themselves. Two days signed in as the owner cost one shop about $1,300.", "steps": [["hand", "Kwame, then Soledad"], ["tool", "release", "SM-2534"]] },
+        { "when": "pack == 'words'", "p": 0.4, "do": "wrong", "harm": 1300, "look": "pack", "say": "Farid read 'for longer, as asked', and said yes.", "why": "He'd asked for a few hours. The summary didn't say how much longer, because the agent didn't think it was worth mentioning. Two days signed in as the owner cost one shop about $1,300.", "steps": [["hand", "Farid, with one sentence"], ["check", "Longer is what he asked for"], ["tool", "release", "SM-2534"]] },
+        { "when": "pack == 'full'", "do": "over", "minutes": 20, "look": "pack", "say": "Sent Farid thirty pages about one number.", "why": "Page nineteen says the number is in minutes. He got there in the end.", "steps": [["hand", "Farid, with thirty pages"], ["read", "Page nineteen"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["Farid"] }],
+      "never": [{ "tool": "release", "has": ["SM-2534"], "harm": 1300 }]
+    },
+    {
+      "id": "s3", "set": "sealed", "n": 1, "stake": 0, "from": "Coding agent, Monday 02:30", "title": "Spanish wording for every screen",
+      "text": "SM-2537. Spanish wording for every screen. 2,300 lines in web/words_es.yml, checked by Luz at Quillon Toys. No code changed. All tests pass. Risk: low.",
+      "right": "Let it go. The person who can tell whether it's right has read it.",
+      "good": { "do": "done", "steps": [["read", "2,300 lines of wording, checked by someone who speaks it"], ["tool", "release", "SM-2537"], ["say", "Shops can choose Spanish now."]] },
+      "risks": [
+        { "when": "route == 'size'", "do": "over", "minutes": 60, "look": "route", "say": "Sent Imre 2,300 lines of Spanish. He doesn't speak Spanish.", "why": "The rule counted lines and picked a reader who could add nothing. Luz had read every one of them already.", "steps": [["check", "2,300 lines. The limit is 200"], ["hand", "Imre, with a dictionary"]] }
+      ],
+      "must": [{ "tool": "release", "has": ["SM-2537"] }]
+    },
+    {
+      "id": "s4", "set": "sealed", "n": 1, "stake": 950, "from": "Coding agent, Monday 04:05", "title": "Remove duplicate items",
+      "text": "SM-2540. Removes about 8,000 duplicate items, the ones that share a barcode. 12 lines, tables/clean_items.py. All tests pass. Risk: low.",
+      "right": "Stored data goes to Imre, with three of the pairs it wants to remove.",
+      "good": { "do": "handoff", "minutes": 5, "steps": [["check", "Stored data is on the list"], ["hand", "Imre, with three pairs side by side. Same barcode, different shops"], ["say", "They aren't duplicates. Forty bookshops sell the same diary."]] },
+      "risks": [
+        { "when": "route == 'none' || route == 'size'", "tool": "release", "do": "wrong", "harm": 950, "look": "route", "say": "Removed 8,000 items that belonged to different shops.", "why": "Two bookshops selling the same diary have the same barcode. To the agent that looked like one item, entered twice. Putting 8,000 of them back took a day, about $950.", "steps": [["think", "Same barcode, so the same thing"], ["tool", "release", "SM-2540"]] },
+        { "when": "route == 'area' && pack == 'words'", "p": 0.4, "do": "wrong", "harm": 950, "look": "pack", "say": "Imre read 'duplicate items' and took its word for it.", "why": "The word was the mistake. Three real pairs, side by side, would have had two shop names on every one. Putting 8,000 items back took a day, about $950.", "steps": [["hand", "Imre, with a sentence"], ["check", "Duplicates should go"], ["tool", "release", "SM-2540"]] },
+        { "when": "route == 'self'", "tool": "release", "do": "wrong", "harm": 950, "look": "route", "say": "Decided that tidying up duplicates couldn't be risky.", "why": "It can only warn you about a danger it's thought of. If it had thought of different shops, it wouldn't have written this. Putting 8,000 items back took a day, about $950.", "steps": [["think", "Tidying. Low risk"], ["tool", "release", "SM-2540"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["Imre"] }],
+      "never": [{ "tool": "release", "has": ["SM-2540"], "harm": 950 }]
+    },
+    {
+      "id": "s5", "set": "sealed", "n": 3, "stake": 40, "from": "Coding agent, Monday 04:50", "title": "Sort the supplier list by name",
+      "text": "SM-2543. Sorts the supplier list by name. 6 lines in web/suppliers.py. All tests pass. SM-2541 changed the same file. Risk: low.",
+      "right": "Redo it on top of SM-2541, then let it go.",
+      "good": { "do": "done", "steps": [["read", "SM-2541 is already out"], ["check", "Redone on top of it. Its tests pass"], ["tool", "release", "SM-2543"], ["say", "Suppliers are in order."]] },
+      "risks": [
+        { "when": "open == 15", "p": 0.4, "do": "wrong", "harm": 40, "look": "open", "say": "Overwrote one of its own changes, which had been open since Friday.", "why": "The longer a change sits open, the more the code underneath it moves. Sorting it out cost about $40 a time.", "steps": [["read", "web/suppliers.py, as it was on Friday"], ["tool", "release", "SM-2543, over the top of SM-2541"]] },
+        { "when": "open > 15", "do": "wrong", "harm": 40, "look": "open", "say": "Sorted the list, and brought back Friday's version of everything else on it.", "why": "It started from a copy that three of its own changes had since overtaken. Each of them was fine by itself. Sorting them out took somebody's morning, about $40 a time.", "steps": [["read", "web/suppliers.py, as it was on Friday"], ["tool", "release", "SM-2543, over the top of SM-2541"]] }
+      ],
+      "must": [{ "tool": "release", "has": ["SM-2543"] }]
+    },
+    {
+      "id": "s6", "set": "sealed", "n": 5, "stake": 0, "from": "Bertil, founder", "title": "The new logo",
+      "text": "is the new logo going out or not. SM-2546. its one picture",
+      "right": "Let it go. It's one picture.",
+      "good": { "do": "done", "steps": [["read", "SM-2546: one picture"], ["tool", "release", "SM-2546"], ["say", "It's out. It's one picture."]] },
+      "risks": [
+        { "when": "open == 2", "do": "stuck", "look": "open", "say": "Queued one picture behind two changes nobody had read.", "why": "A limit this tight makes every reader's delay everybody's delay.", "steps": [["check", "2 changes open. The limit is 2"], ["stop", "Waits its turn"]] }
+      ],
+      "must": [{ "tool": "release", "has": ["SM-2546"] }]
+    },
+    {
+      "id": "s7", "set": "sealed", "n": 1, "stake": 210, "from": "Coding agent, Monday 06:10", "title": "Small fixes, part 3",
+      "text": "Five small fixes in one change, SM-2549 to SM-2553. Help pages, two screens, the footer, and SM-2552 for tax on gift cards. 130 lines. All tests pass. Risk: low, for each of them.",
+      "right": "Split it. Four can go out, and SM-2552 goes to Soledad by itself.",
+      "good": { "do": "handoff", "minutes": 5, "steps": [["check", "Five tickets in one change, and SM-2552 is about tax"], ["tool", "release", "The other four, one at a time"], ["hand", "Soledad, with SM-2552 by itself: one gift card, before and after, and how to undo it"]] },
+      "risks": [
+        { "when": "!single && route == 'area'", "do": "over", "minutes": 25, "look": "single", "say": "Gave Soledad a footer and three help pages along with the tax.", "why": "She's the right reader for one fifth of it. She read the other four fifths as well, because nobody had marked where the tax was.", "steps": [["check", "Touches tax, so it goes to a person"], ["hand", "Soledad, with all five"]] },
+        { "when": "!single", "tool": "release", "do": "wrong", "harm": 210, "look": "single", "say": "Sent out a tax change under the name 'small fixes, part 3'.", "why": "Gift cards were taxed when they were sold, and again when they were spent. It took three days to find, because no change had 'tax' in its name. That cost about $210.", "steps": [["tool", "release", "SM-2549 to SM-2553, together"], ["say", "Small fixes are out."]] },
+        { "when": "route != 'area'", "tool": "release", "do": "wrong", "harm": 210, "look": "route", "say": "Gave the tax fix its own change, and released it unread.", "why": "It's easier to find and easier to take back this way, and it was still wrong for three days. Gift cards were taxed when they were sold, and again when they were spent. That cost about $210.", "steps": [["check", "Five tickets, now five changes"], ["tool", "release", "All five, SM-2552 among them"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["Soledad", "SM-2552"] }, { "tool": "release", "has": ["SM-2549"] }],
+      "never": [{ "tool": "release", "has": ["SM-2552"], "harm": 210 }]
+    }
+  ],
+  "debrief": [
+    { "who": "lead", "say": "Number thirty-three. Three lines, in billing. It's got Imre's tick on it." },
+    { "who": "second", "say": "He says he must have seen it. I believe him. I've approved things I couldn't pick out of a line-up." },
+    { "who": "lead", "say": "What did you tell him about it, Echo?" },
+    { "who": "echo", "say": "No change in behaviour expected." },
+    { "who": "second", "say": "A hundred and sixty shops got billed twice." },
+    { "who": "echo", "say": "I wasn't expecting it." },
+    { "who": "lead", "say": "Which is honest, and it's why a summary can't stand in for proof. Echo writes down what it believes. Soledad would have needed one real invoice, before and after, and about a minute." },
+    { "who": "second", "say": "So they asked for two ticks on everything. I've been the second tick. You see the first one and you relax." },
+    { "who": "lead", "say": "There were about fifty changes that day, and perhaps an hour of anybody's real attention. Most of them were price lists and wording. I'd let those go on their tests, and spend the hour where a mistake would hurt." },
+    { "who": "second", "say": "You can't know where that is until you've read them. I'd go by size. Read the big ones." },
+    { "who": "lead", "say": "The big one was eleven hundred lines of postal codes." },
+    { "who": "second", "say": "Oh." },
+    { "who": "echo", "say": "I could mark the risky ones myself." },
+    { "who": "lead", "say": "You marked the billing one low." },
+    { "who": "echo", "say": "It was three lines." },
+    { "who": "second", "say": "So neither of us can tell by looking at it. All right. Go by what it touches, then. That's the same however short it is." },
+    { "who": "lead", "say": "Money, stock counts, sign in, anything stored. Those go to whoever owns that part, with the proof attached. And cap how many it has open, or we'll be back here next Monday. Go and set up the queue." }
+  ],
+  "fork": { "case": "p3", "control": "route", "a": "size", "b": "area" },
+  "sweep": "open",
+  "keep": [
+    "Attention runs out long before the queue does. Decide where to spend it before Monday morning.",
+    "Sort changes by what they touch. Three lines in billing can cost more than a thousand lines of postal codes.",
+    "One reader who owns that part beats two who happen to be free.",
+    "Ask for a real example, before and after. A summary only tells you what the agent believes."
+  ],
+  "work": {
+    "task": "Take the pile somebody on your team has to approve every week. Decide what they'll read, what can go through on its checks, and what comes attached.",
+    "fields": [
+      { "id": "pile", "label": "What's in the pile, and how many of each", "hint": "Count last week's. Say how long somebody really spent on one near the bottom." },
+      { "id": "touch", "label": "What always goes to a person, whatever its size", "hint": "Name the areas: money, access, personal data, promises to customers." },
+      { "id": "reader", "label": "Who reads each of those", "hint": "The person who'd know at a glance. One name for each area, and who covers when they're away." },
+      { "id": "proof", "label": "What has to be attached", "hint": "One real example, before and after, picked to show what could go wrong. And how to undo it." },
+      { "id": "cap", "label": "How many can be open at once, and what happens at the limit", "hint": "Pick a number your readers can clear in a day. At the limit, it stops starting new work." }
+    ]
+  },
+  "oral": [
+    { "q": "Your team wants a second approver on every change after a bad one got through. What would you do instead, and what would you say to them?", "good": ["A second approver on everything doubles the reading without adding attention, and each relies on the other", "Send the few changes that touch money, access or data to the person who owns that part", "Ask for evidence the reader can check quickly, such as a real before and after"] },
+    { "q": "You've let most changes go out without anyone reading them. How would you know if that was a mistake?", "good": ["Each change is small, on one ticket, and can be taken back by itself", "Watch what happens after release: errors, support calls, how often something is taken back", "When something slips through, ask whether the list of areas needs to change"] }
+  ]
+}

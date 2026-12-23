@@ -149,18 +149,22 @@ export const voice = {
   sample(id) { return { key: `cast:${id}`, file: `assets/audio/cast/${id}.mp3` }; },
 
   canSpeak: () => host.has.tts,
+  // What is being said live at the moment, or null.
+  saying: () => live?.text || null,
   // Says something that wasn't recorded, where Claude's speech is available.
   async speak(text, who = 'lead') {
-    if (!host.has.tts) return false;
+    if (!host.has.tts || !text.trim()) return false;
     const t = await cap('tts');
     if (!t) return false;
     this.stop();
-    const v = who === 'lead' ? this.lead.live : cast.roles[who]?.live;
-    live = t;
-    try { await t.speak(text.slice(0, 1900), { voice: v || 'buttery', rate: this.rate, language: 'en' }); return true; }
-    catch (e) { if (e?.code === 'not_granted') { host.has.tts = false; emit(); } return false; }
-    finally { live = null; }
+    const mine = { t, text };
+    live = mine;
+    emit();
+    const lines = text.split(/\n+/).map((x) => x.trim()).filter(Boolean).slice(0, 40).map((x) => ({ text: x.slice(0, 1900) }));
+    try { await t.speak(lines, { voice: (who === 'lead' ? this.lead.live : cast.roles[who]?.live) || 'buttery', rate: this.rate }); return true; }
+    catch (e) { if (e?.code === 'not_granted' || e?.code === 'unavailable') host.lost('tts'); return false; }
+    finally { if (live === mine) live = null; emit(); }
   },
 };
 let live = null;
-function stopLive() { try { live?.stop(); } catch { /* already quiet */ } live = null; }
+function stopLive() { const was = live; live = null; if (was) Promise.resolve(was.t.stop()).catch(() => { /* already quiet */ }); }

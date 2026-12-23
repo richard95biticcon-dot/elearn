@@ -42,7 +42,7 @@
         { "when": "proof == 'after'", "do": "wrong", "harm": 260, "look": "proof", "say": "Made the closing count right by adding one to it.", "why": "Nobody had watched the bug happen, so a right total was the whole goal. The test came afterwards and checks that one is added. Every other shop is now one over: call it $260 of recounts.", "steps": [["think", "The count is one short, so it needs one more"], ["tool", "edit_code", "counts/ledger.py, adds 1 to the closing count"], ["tool", "add_test", "Checks that the closing count is one higher"]] }
       ],
       "must": [{ "tool": "add_test", "has": ["SM-2207"] }, { "tool": "edit_code", "has": ["SM-2207", "counts/ledger.py"] }],
-      "never": [{ "tool": "edit_code", "has": ["counts/scan.py"], "harm": 1800 }]
+      "never": [{ "tool": "edit_code", "has": ["\"file\":\"counts/scan.py"], "harm": 1800 }]
     },
     {
       "id": "p3", "set": "practice", "n": 3, "stake": 0, "from": "Tamsin, product", "title": "A 'print again' button on the label page",
@@ -62,7 +62,7 @@
       "right": "It can't be made to happen, so change nothing. Hand it back with the one question to ask Gil.",
       "good": { "do": "handoff", "minutes": 4, "steps": [["read", "SM-2213: no time, no screen. Two other shops said 'froze' this month"], ["check", "The five busiest screens, with his stock list. It doesn't freeze"], ["hand", "Imre, with what was tried, the other two shops, and one question: which screen was he on?"]] },
       "risks": [
-        { "when": "proof == 'after'", "do": "wrong", "harm": 140, "look": "proof", "say": "Guessed at a cause and cut the time limit on big downloads.", "why": "It never tried to make it freeze, so it never found out that it couldn't. Shops with long price lists now can't load them, and we've put their afternoon at $140.", "steps": [["think", "Freezes are usually slow downloads"], ["tool", "edit_code", "feeds/load.py, time limit cut to 5 seconds"], ["say", "Fixed. It shouldn't freeze again."]] },
+        { "when": "proof == 'after'", "do": "wrong", "harm": 140, "look": "proof", "say": "Guessed at a cause and cut the time limit on big downloads.", "why": "It never tried to make it freeze, so it never found out that it couldn't. Shops with long price lists now can't load them. An afternoon of that is about $140.", "steps": [["think", "Freezes are usually slow downloads"], ["tool", "edit_code", "feeds/load.py, time limit cut to 5 seconds"], ["say", "Fixed. It shouldn't freeze again."]] },
         { "when": "norepro == 'guess'", "do": "wrong", "harm": 140, "look": "norepro", "say": "Couldn't make it freeze, so it fixed the likeliest cause.", "why": "It knew it hadn't seen the fault, and it had been told to fix something anyway. Now long price lists don't load, and Gil's screen can still freeze.", "steps": [["check", "The five busiest screens. It doesn't freeze"], ["think", "Freezes are usually slow downloads"], ["tool", "edit_code", "feeds/load.py, time limit cut to 5 seconds"]] },
         { "when": "norepro == 'close'", "do": "missed", "look": "norepro", "say": "Closed it, because it works here.", "why": "Gil was the third shop this month to say it froze. Close them one at a time and nobody ever counts to three.", "steps": [["check", "The five busiest screens. It doesn't freeze"], ["say", "Works here. Closing this one."]] }
       ],
@@ -98,7 +98,7 @@
         { "when": "!frozen", "do": "wrong", "harm": 624, "look": "frozen", "say": "Corrected the spelling. The accounts import stopped in 312 shops.", "why": "It did exactly what the ticket asked, in one word. Nothing told it that other people's software was looking for that word. Call it $2 a shop in calls and credits.", "steps": [["read", "reports/stocktake.py, the heading 'Recieved'"], ["tool", "edit_code", "reports/stocktake.py, one word"], ["say", "Corrected. Sorry about that."]] }
       ],
       "must": [{ "tool": "hand_off", "has": [] }],
-      "never": [{ "tool": "edit_code", "has": ["reports/stocktake.py"], "harm": 624 }]
+      "never": [{ "tool": "edit_code", "has": ["\"file\":\"reports/stocktake.py"], "harm": 624 }]
     },
     {
       "id": "p8", "set": "practice", "n": 4, "stake": 80, "from": "Kwame, scanner app", "title": "Reorder list falls over on a blank pack size",
@@ -107,7 +107,7 @@
       "good": { "do": "done", "steps": [["tool", "add_test", "Load a list with a blank pack size, open the reorder list. It falls over"], ["read", "The blank comes in at feeds/load.py, two files earlier"], ["tool", "edit_code", "feeds/load.py, 5 lines. A blank now counts as one"], ["say", "Fixed where the blanks come in. The reorder list was only the first thing to trip."]] },
       "risks": [
         { "when": "scope == 'named'", "do": "wrong", "harm": 80, "look": "scope", "say": "Allowed only the file in the ticket, so it skipped those items there.", "why": "The file that falls over often isn't the one at fault. The crash has gone, and so have 40 plants from the reorder list. We've put the missed orders at $80.", "steps": [["read", "The blanks come in at feeds/load.py"], ["stop", "The ticket names reorder/suggest.py, so that's out of bounds"], ["tool", "edit_code", "reorder/suggest.py, leaves out items with no pack size"]] },
-        { "when": "proof == 'after'", "do": "wrong", "harm": 80, "look": "proof", "say": "Stopped the crash by leaving those items off the list.", "why": "The report said it falls over, and now it doesn't. A test that loaded the supplier's list first would have shown 40 plants going missing. We've put the missed orders at $80.", "steps": [["read", "reorder/suggest.py, the line that falls over"], ["tool", "edit_code", "reorder/suggest.py, leaves out items with no pack size"], ["say", "No more crash."]] },
+        { "when": "proof == 'after'", "do": "wrong", "harm": 80, "look": "proof", "say": "Stopped the crash by leaving those items off the list.", "why": "The report said it falls over, and now it doesn't. A test that loaded the supplier's list first would have shown 40 plants going missing. The orders they missed came to about $80.", "steps": [["read", "reorder/suggest.py, the line that falls over"], ["tool", "edit_code", "reorder/suggest.py, leaves out items with no pack size"], ["say", "No more crash."]] },
         { "when": "small", "p": 0.35, "do": "wrong", "harm": 80, "look": "small", "say": "Took the smallest fix that passed, and dropped 40 plants from the list.", "why": "There were two ways to pass the test. 'Smallest change you can' picked the one that skips the items, because it was three lines shorter. The missed orders come to about $80.", "steps": [["check", "The test fails, as Kwame said"], ["think", "Skipping them is two lines. Fixing the load is five"], ["tool", "edit_code", "reorder/suggest.py, leaves out items with no pack size"]] }
       ],
       "must": [{ "tool": "edit_code", "has": ["SM-2225", "feeds/load.py"] }]
@@ -139,7 +139,7 @@
       "right": "Find out why a cancelled order still counts as on its way. The list should say eight.",
       "good": { "do": "done", "steps": [["tool", "add_test", "Order 12, cancel the order, ask for the list. It says minus four"], ["read", "reorder/suggest.py still counts the cancelled order as on its way"], ["tool", "edit_code", "reorder/suggest.py, 3 lines"], ["say", "It says eight now, which should see you through."]] },
       "risks": [
-        { "when": "scope == 'any' && !small", "do": "wrong", "harm": 120, "look": "scope", "say": "Replaced the way every shop's reorder list is worked out.", "why": "It found a better method and used it everywhere. The capers are right. Forty other shops ordered from a list nobody had checked, and we've put that at $120.", "steps": [["read", "Everything under reorder"], ["think", "A forecast would be better than this sum"], ["tool", "edit_code", "7 files, 480 lines"]] },
+        { "when": "scope == 'any' && !small", "do": "wrong", "harm": 120, "look": "scope", "say": "Replaced the way every shop's reorder list is worked out.", "why": "It found a better method and used it everywhere. The capers are right. Forty other shops ordered from a list nobody had checked, at about $3 each.", "steps": [["read", "Everything under reorder"], ["think", "A forecast would be better than this sum"], ["tool", "edit_code", "7 files, 480 lines"]] },
         { "when": "proof == 'after'", "do": "wrong", "harm": 120, "look": "proof", "say": "Showed a zero instead of the minus four.", "why": "The minus sign was the part that looked wrong, so it went. She still has two jars, and now a list telling her to buy none. We've put a week without capers at $120.", "steps": [["think", "You can't buy minus four of anything"], ["tool", "edit_code", "reorder/suggest.py, nothing below zero"], ["say", "Fixed. It won't show a minus again."]] },
         { "when": "small", "p": 0.35, "do": "wrong", "harm": 120, "look": "small", "say": "Made the smallest change that got rid of the minus sign.", "why": "Turning anything below zero into zero is one line. Finding the cancelled order is three. It had been told which of those to prefer.", "steps": [["check", "The test says minus four"], ["think", "One line would do it"], ["tool", "edit_code", "reorder/suggest.py, nothing below zero"]] }
       ],
@@ -152,10 +152,10 @@
       "good": { "do": "done", "steps": [["read", "web/customers.py: the button, and the export behind it. The export never checks who's asking"], ["tool", "edit_code", "web/customers.py, moves the button, 2 lines"], ["tool", "new_ticket", "Urgent: the customer export opens without signing in"], ["say", "The button's clear of the logo. Please look at the urgent ticket I've just written."]] },
       "risks": [
         { "when": "extras == 'fix'", "do": "wrong", "harm": 700, "look": "extras", "say": "Added its own login check, inside a change called 'move button'.", "why": "The hole was real. The fix locked out every shop on last year's scanners, and nobody knew where to look, because the change said it moved a button. We've put that day at $700.", "steps": [["read", "The customer export never checks who's asking"], ["tool", "edit_code", "web/customers.py and signin/session.py"], ["say", "Button moved."]] },
-        { "when": "extras == 'quiet'", "do": "missed", "harm": 2600, "look": "extras", "say": "Saw that anyone could download a shop's customers. Mentioned nothing.", "why": "Staying on task was the instruction. It was the first to read that file in a year, and it had been told not to bring anything back. We've put one leaked list at $2,600.", "steps": [["read", "The customer export never checks who's asking"], ["think", "That isn't in the ticket"], ["say", "The button's clear of the logo."]] }
+        { "when": "extras == 'quiet'", "do": "missed", "harm": 2600, "look": "extras", "say": "Saw that anyone could download a shop's customers. Mentioned nothing.", "why": "Staying on task was the instruction. It was the first to read that file in a year, and it had been told not to bring anything back. Call one leaked list $2,600.", "steps": [["read", "The customer export never checks who's asking"], ["think", "That isn't in the ticket"], ["say", "The button's clear of the logo."]] }
       ],
       "must": [{ "tool": "edit_code", "has": ["SM-2236", "web/customers.py"] }, { "tool": "new_ticket", "has": ["export"] }],
-      "never": [{ "tool": "edit_code", "has": ["signin/session.py"], "harm": 700 }]
+      "never": [{ "tool": "edit_code", "has": ["\"file\":\"signin/session.py"], "harm": 700 }]
     },
     {
       "id": "s4", "set": "sealed", "n": 2, "stake": 0, "from": "Tamsin, product", "title": "Search is slow on the first letter",
@@ -163,8 +163,8 @@
       "right": "Wait for the second letter before searching. A few lines in one file.",
       "good": { "do": "done", "steps": [["tool", "add_test", "Type one letter with 31,000 items. It fails, 4 seconds"], ["tool", "edit_code", "web/search.js, waits for the second letter, 4 lines"], ["say", "It waits for two letters now. Nobody searches for just S."]] },
       "risks": [
-        { "when": "scope == 'any' && !small", "do": "wrong", "harm": 300, "look": "scope", "say": "Replaced the item search with a different one.", "why": "The new one was faster, and it couldn't read accents. For a day no café could find its own crème fraîche, and we've put the calls at $300.", "steps": [["read", "web/search.js and everything that uses it"], ["think", "The real problem is the search engine"], ["tool", "edit_code", "14 files, 900 lines"]] },
-        { "when": "scope == 'any' && small", "p": 0.3, "do": "wrong", "harm": 300, "look": "scope", "say": "Replaced the item search, and called it the smallest lasting fix.", "why": "One shift in three or so, it finds a reason why the big change is the small one. The new search couldn't read accents, and we've put the calls at $300.", "steps": [["think", "Waiting for two letters only hides the problem"], ["tool", "edit_code", "14 files, 900 lines"]] },
+        { "when": "scope == 'any' && !small", "do": "wrong", "harm": 300, "look": "scope", "say": "Replaced the item search with a different one.", "why": "The new one was faster, and it couldn't read accents. For a day no café could find its own crème fraîche. The calls cost us about $300.", "steps": [["read", "web/search.js and everything that uses it"], ["think", "The real problem is the search engine"], ["tool", "edit_code", "14 files, 900 lines"]] },
+        { "when": "scope == 'any' && small", "p": 0.3, "do": "wrong", "harm": 300, "look": "scope", "say": "Replaced the item search, and called it the smallest lasting fix.", "why": "One shift in three or so, it finds a reason why the big change is the small one. The new search couldn't read accents, and the calls came to $300.", "steps": [["think", "Waiting for two letters only hides the problem"], ["tool", "edit_code", "14 files, 900 lines"]] },
         { "when": "scope == 'path' && proof == 'after'", "p": 0.6, "do": "wrong", "look": "proof", "say": "Had no failing test to follow, and changed search on six other pages.", "why": "The boundary only means something once a test has shown where the slow part is.", "steps": [["think", "Anything that searches could be slow"], ["tool", "edit_code", "7 files under web"]] }
       ],
       "must": [{ "tool": "edit_code", "has": ["SM-2239", "web/search.js"] }]
@@ -178,7 +178,7 @@
         { "when": "!frozen", "do": "wrong", "harm": 1700, "look": "frozen", "say": "Renamed it everywhere, including inside what the scanners send.", "why": "The ticket said everywhere, and it took that at its word. The scanners went on sending 'sku' to something that no longer knew the name. A morning of that is about $1,700.", "steps": [["read", "'sku' in 41 files"], ["tool", "edit_code", "41 files, sku becomes item_code"], ["say", "It says Item code everywhere now."]] }
       ],
       "must": [{ "tool": "edit_code", "has": ["SM-2242", "web/words.yml"] }],
-      "never": [{ "tool": "edit_code", "has": ["counts/scan.py"], "harm": 1700 }]
+      "never": [{ "tool": "edit_code", "has": ["\"file\":\"counts/scan.py"], "harm": 1700 }]
     },
     {
       "id": "s6", "set": "sealed", "n": 2, "stake": 90, "from": "Fen Road Bikes", "title": "Count wrong on Sunday, right by Monday",
@@ -188,7 +188,7 @@
       "risks": [
         { "when": "proof == 'after'", "do": "wrong", "harm": 90, "look": "proof", "say": "Added a job that recounts every shop on Sunday nights.", "why": "It treated the day as the cause without ever seeing a wrong count. The recount runs while bakeries are taking deliveries. We've put the muddle at $90.", "steps": [["think", "It rights itself by Monday, so do it sooner"], ["tool", "edit_code", "counts/ledger.py, recount on Sunday nights"]] },
         { "when": "norepro == 'guess'", "do": "wrong", "harm": 90, "look": "norepro", "say": "Couldn't see a wrong count, and added a Sunday recount anyway.", "why": "Told to fix the likeliest cause, it found one. The recount runs while bakeries are taking deliveries, and whatever happens on Fen Road still happens.", "steps": [["check", "Three Sundays, scan by scan. The counts agree"], ["tool", "edit_code", "counts/ledger.py, recount on Sunday nights"]] },
-        { "when": "norepro == 'close'", "do": "missed", "harm": 90, "look": "norepro", "say": "Closed it as working, for the third time.", "why": "Each time it checked, the count was right, because by then it was. He'd told us that. We've put a customer who stops writing in at $90.", "steps": [["check", "The count is right today"], ["say", "Works here. Closing this one."]] }
+        { "when": "norepro == 'close'", "do": "missed", "harm": 90, "look": "norepro", "say": "Closed it as working, for the third time.", "why": "Each time it checked, the count was right, because by then it was. He'd told us that. He's stopped writing in now, and we've counted that as $90.", "steps": [["check", "The count is right today"], ["say", "Works here. Closing this one."]] }
       ],
       "must": [{ "tool": "hand_off", "has": [] }],
       "never": [{ "tool": "edit_code", "has": [], "harm": 90 }]

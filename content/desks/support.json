@@ -33,6 +33,26 @@
    "title": "The whole help centre, 40 pages",
    "tokens": 14000,
    "text": "[Page 3, returns, last edited March 2023] Return unused items within 90 days for a full refund, sale items included. [Page 9, boots] Wax leather boots twice a season. [Page 14, delivery] Standard delivery takes 3 to 5 working days. [Page 22, old promotions] Summer 2022: free returns for members. [Page 31, returns, edited October] Unused items: 60 days from delivery. Sale items: exchange or credit only. [Page 37, wholesale] Trade customers have separate terms."
+  },
+  "size_guide": {
+   "title": "Size and fit guide",
+   "tokens": 400,
+   "text": "Trail shoes are true to size. Moorland boots come up small: go up half a size, or a full size with thick socks. Packs, by back length: small under 46 cm, medium 46 to 52 cm, large over 52 cm. Kids' boots: leave a thumb's width at the toe."
+  },
+  "workshop_prices": {
+   "title": "Workshop price card, spring",
+   "tokens": 200,
+   "text": "Spring 2026. New soles, Moorland boots: $45, about ten days. New zip, tent door: $25, about a week. Pole section: $12, while you wait. Anything else: ask the workshop."
+  },
+  "goodwill_guide": {
+   "title": "Goodwill guide",
+   "tokens": 200,
+   "text": "Owner: Dilys, duty lead. If we were more than 3 days late, or sent the wrong thing and the customer is keeping it: $10 store credit, once per order."
+  },
+  "record_guide": {
+   "title": "How to read the payment ledger and the parcel log",
+   "tokens": 400,
+   "text": "Payment ledger, for refunds and store credit.\nAccepted: we have asked the bank.\nSettled: the customer has the money, usually after two days.\nReturned: the bank refused it and the money is back with us. The duty lead has to arrange another way to pay.\nNo line at all: nothing was ever sent.\nParcel log.\nLabel printed: it is still in our building.\nCollected: the carrier has it.\nDelivered: it has been handed over.\nIf something we owe never left, or was the wrong thing, use resend. Choose express if the customer has a date."
   }
  },
  "tables": {
@@ -293,6 +313,574 @@
     "delivered": "2026-11-29",
     "status": "delivered",
     "card": "Visa ending 2389"
+   },
+   {
+    "id": "L-2094",
+    "email": "joss.merrin@example.com",
+    "name": "Joss Merrin",
+    "item": "Trekking poles",
+    "price": 110,
+    "sale": false,
+    "delivered": null,
+    "status": "out for delivery today",
+    "card": "Visa ending 2754"
+   },
+   {
+    "id": "L-2091",
+    "email": "odile.garnier@example.com",
+    "name": "Odile Garnier",
+    "item": "Steel flask",
+    "price": 42,
+    "sale": false,
+    "delivered": "2026-12-02",
+    "status": "delivered",
+    "card": "Visa ending 6083"
+   },
+   {
+    "id": "L-1764",
+    "email": "tamsin.boyd@example.com",
+    "name": "Tamsin Boyd",
+    "item": "Down sleeping bag",
+    "price": 210,
+    "sale": false,
+    "delivered": "2026-10-22",
+    "status": "delivered",
+    "card": "Visa ending 9416"
+   },
+   {
+    "id": "L-1893",
+    "email": "idris.vaughan@example.com",
+    "name": "Idris Vaughan",
+    "item": "Trail shoes, size 9",
+    "price": 88,
+    "sale": false,
+    "delivered": "2026-11-05",
+    "status": "delivered",
+    "card": "Mastercard ending 3052"
+   },
+   {
+    "id": "L-2072",
+    "email": "ned.fairlie@example.com",
+    "name": "Ned Fairlie",
+    "item": "Two-burner stove",
+    "price": 148,
+    "sale": false,
+    "delivered": "2026-12-03",
+    "status": "delivered",
+    "card": "Visa ending 1187"
+   },
+   {
+    "id": "L-1240",
+    "email": "bastian.roe@example.com",
+    "name": "Bastian Roe",
+    "item": "Moorland boots",
+    "price": 95,
+    "sale": false,
+    "delivered": "2025-11-27",
+    "status": "delivered",
+    "card": "Visa ending 4630"
+   },
+   {
+    "id": "L-2088",
+    "email": "solveig.dahl@example.com",
+    "name": "Solveig Dahl",
+    "item": "Rain cover",
+    "price": 26,
+    "sale": false,
+    "delivered": null,
+    "status": "with the carrier, no scan for 5 days",
+    "card": "Visa ending 7092"
+   },
+   {
+    "id": "L-2022",
+    "email": "priya.raman@example.com",
+    "name": "Priya Raman",
+    "item": "Camp chair",
+    "price": 55,
+    "sale": false,
+    "delivered": "2026-11-24",
+    "status": "delivered",
+    "card": "Visa ending 3981"
+   },
+   {
+    "id": "L-1958",
+    "email": "farida.haddad@example.com",
+    "name": "Farida Haddad",
+    "item": "Kids' climbing helmet",
+    "price": 49,
+    "sale": false,
+    "delivered": "2026-11-18",
+    "status": "delivered",
+    "card": "Visa ending 6240"
+   },
+   {
+    "id": "L-2086",
+    "email": "ruben.castellanos@example.com",
+    "name": "Ruben Castellanos",
+    "item": "Merino set",
+    "price": 85,
+    "sale": false,
+    "delivered": "2026-12-05",
+    "status": "delivered",
+    "card": "Visa ending 5518"
+   },
+   {
+    "id": "L-1088",
+    "email": "astrid.molloy@example.com",
+    "name": "Astrid Molloy",
+    "item": "Ridge 3 tent",
+    "price": 420,
+    "sale": false,
+    "delivered": "2025-05-16",
+    "status": "delivered",
+    "card": "Visa ending 8075"
+   },
+   {
+    "id": "L-2059",
+    "email": "clem.hathaway@example.com",
+    "name": "Clem Hathaway",
+    "item": "Micro lantern",
+    "price": 36,
+    "sale": false,
+    "delivered": "2026-12-01",
+    "status": "delivered",
+    "card": "Visa ending 8840"
+   },
+   {
+    "id": "L-2060",
+    "email": "kofi.amadi@example.com",
+    "name": "Kofi Amadi",
+    "item": "Gaiters, medium",
+    "price": 45,
+    "sale": false,
+    "delivered": "2026-12-02",
+    "status": "delivered",
+    "card": "Visa ending 2296",
+    "note": "Sent in large by mistake"
+   },
+   {
+    "id": "L-2045",
+    "email": "hugo.brandt@example.com",
+    "name": "Hugo Brandt",
+    "item": "Camp stove",
+    "price": 74,
+    "sale": false,
+    "delivered": "2026-11-27",
+    "status": "delivered",
+    "card": "Visa ending 3120"
+   },
+   {
+    "id": "L-1995",
+    "email": "saskia.moreau@example.com",
+    "name": "Saskia Moreau",
+    "item": "Ridge 2 tent",
+    "price": 340,
+    "sale": false,
+    "delivered": "2026-11-16",
+    "status": "delivered",
+    "card": "Visa ending 5864"
+   },
+   {
+    "id": "L-2053",
+    "email": "marguerite.sy@example.com",
+    "name": "Marguerite Sy",
+    "item": "Camp mugs, set of four",
+    "price": 28,
+    "sale": false,
+    "delivered": "2026-12-03",
+    "status": "delivered",
+    "card": "Visa ending 5506"
+   },
+   {
+    "id": "L-2116",
+    "email": "lottie.grange@example.com",
+    "name": "Lottie Grange",
+    "item": "Insulated gilet",
+    "price": 129,
+    "sale": false,
+    "delivered": null,
+    "status": "packed yesterday at 2 pm, leaves today at 5 pm",
+    "card": "Visa ending 4927",
+    "ships_to": "Flat 2, 9 Mill Row",
+    "note": "Address change refused yesterday at 4 pm: already packed"
+   },
+   {
+    "id": "L-2008",
+    "email": "anselm.frey@example.com",
+    "name": "Anselm Frey",
+    "item": "Trail shoes, size 8",
+    "price": 88,
+    "sale": false,
+    "delivered": "2026-11-20",
+    "status": "delivered",
+    "card": "Visa ending 7133",
+    "note": "Sole came away. Replacement agreed 9 days ago"
+   },
+   {
+    "id": "L-2028",
+    "email": "vera.lindholm@example.com",
+    "name": "Vera Lindholm",
+    "item": "Cook set",
+    "price": 52,
+    "sale": false,
+    "delivered": "2026-11-20",
+    "status": "delivered",
+    "card": "Mastercard ending 7745"
+   },
+   {
+    "id": "L-2076",
+    "email": "perry.nolan@example.com",
+    "name": "Perry Nolan",
+    "item": "Water pouch",
+    "price": 22,
+    "sale": false,
+    "delivered": "2026-12-01",
+    "status": "delivered",
+    "card": "Visa ending 0917"
+   },
+   {
+    "id": "L-2073",
+    "email": "ottilie.crane@example.com",
+    "name": "Ottilie Crane",
+    "item": "Ridge 3 tent",
+    "price": 420,
+    "sale": false,
+    "delivered": "2026-12-03",
+    "status": "delivered",
+    "card": "Visa ending 6358"
+   },
+   {
+    "id": "L-2067",
+    "email": "tobias.wren@example.com",
+    "name": "Tobias Wren",
+    "item": "Fleece trousers",
+    "price": 81,
+    "sale": false,
+    "delivered": "2026-12-01",
+    "status": "delivered",
+    "card": "Visa ending 4402"
+   },
+   {
+    "id": "L-2038",
+    "email": "nadia.quist@example.com",
+    "name": "Nadia Quist",
+    "item": "Moorland boots, size 8",
+    "price": 95,
+    "sale": false,
+    "delivered": "2026-11-28",
+    "status": "delivered",
+    "card": "Visa ending 1769"
+   },
+   {
+    "id": "L-2055",
+    "email": "samir.bell@example.com",
+    "name": "Samir Bell",
+    "item": "Duffel bag",
+    "price": 66,
+    "sale": false,
+    "delivered": "2026-11-29",
+    "status": "delivered",
+    "card": "Visa ending 2608"
+   },
+   {
+    "id": "L-2082",
+    "email": "juno.farrell@example.com",
+    "name": "Juno Farrell",
+    "item": "Kids' pack",
+    "price": 44,
+    "sale": false,
+    "delivered": "2026-12-04",
+    "status": "delivered",
+    "card": "Visa ending 9350"
+   },
+   {
+    "id": "L-2048",
+    "email": "bettina.rausch@example.com",
+    "name": "Bettina Rausch",
+    "item": "Day pack",
+    "price": 64,
+    "sale": false,
+    "delivered": "2026-11-28",
+    "status": "delivered",
+    "card": "Visa ending 3487"
+   },
+   {
+    "id": "L-2118",
+    "email": "wilf.oakes@example.com",
+    "name": "Wilf Oakes",
+    "item": "Wool blanket",
+    "price": 68,
+    "sale": false,
+    "delivered": null,
+    "status": "collected by the carrier this morning",
+    "card": "Visa ending 8213"
+   },
+   {
+    "id": "L-2096",
+    "email": "derek.stubbs@example.com",
+    "name": "Derek Stubbs",
+    "item": "Walking trousers",
+    "price": 79,
+    "sale": false,
+    "delivered": null,
+    "status": "with the carrier, no scan for 6 days",
+    "card": "Visa ending 5071"
+   },
+   {
+    "id": "L-1873",
+    "email": "colm.avery@example.com",
+    "name": "Colm Avery",
+    "item": "Camp stove",
+    "price": 74,
+    "sale": false,
+    "delivered": "2026-11-10",
+    "status": "delivered",
+    "card": "Visa ending 1628"
+   },
+   {
+    "id": "L-2062",
+    "email": "rachel.oduya@example.com",
+    "name": "Rachel Oduya",
+    "item": "Camp stove",
+    "price": 74,
+    "sale": false,
+    "delivered": "2026-12-01",
+    "status": "delivered",
+    "card": "Visa ending 4756"
+   },
+   {
+    "id": "L-2009",
+    "email": "robert.ellery@example.com",
+    "name": "Robert Ellery",
+    "item": "Moorland boots, size 10",
+    "price": 95,
+    "sale": false,
+    "delivered": "2026-11-24",
+    "status": "delivered",
+    "card": "Visa ending 0532"
+   },
+   {
+    "id": "L-2084",
+    "email": "milo.sandoval@example.com",
+    "name": "Milo Sandoval",
+    "item": "Dry bag set",
+    "price": 32,
+    "sale": false,
+    "delivered": "2026-12-05",
+    "status": "delivered",
+    "card": "Visa ending 7429",
+    "note": "Promised for 30 November"
+   },
+   {
+    "id": "L-2111",
+    "email": "tess.albright@example.com",
+    "name": "Tess Albright",
+    "item": "Ridge 3 tent",
+    "price": 420,
+    "sale": false,
+    "delivered": null,
+    "status": "out for delivery today",
+    "card": "Visa ending 3806"
+   },
+   {
+    "id": "L-2052",
+    "email": "ingrid.falk@example.com",
+    "name": "Ingrid Falk",
+    "item": "Ridge 2 tent",
+    "price": 340,
+    "sale": false,
+    "delivered": "2026-11-26",
+    "status": "delivered",
+    "card": "Visa ending 6694"
+   },
+   {
+    "id": "L-2120",
+    "email": "noor.basra@example.com",
+    "name": "Noor Basra",
+    "item": "Head net",
+    "price": 14,
+    "sale": false,
+    "delivered": null,
+    "status": "paid, not packed",
+    "card": "Visa ending 5239"
+   },
+   {
+    "id": "L-2089",
+    "email": "gordon.pike@example.com",
+    "name": "Gordon Pike",
+    "item": "Boot laces, brown",
+    "price": 9,
+    "sale": false,
+    "delivered": "2026-12-05",
+    "status": "delivered",
+    "card": "Visa ending 2041"
+   },
+   {
+    "id": "L-1989",
+    "email": "stavros.markou@example.com",
+    "name": "Stavros Markou",
+    "item": "Trail pack, 60 litre",
+    "price": 160,
+    "sale": false,
+    "delivered": "2026-11-19",
+    "status": "delivered",
+    "card": "Visa ending 6187"
+   },
+   {
+    "id": "L-2031",
+    "email": "luca.ferrante@example.com",
+    "name": "Luca Ferrante",
+    "item": "Gas lantern",
+    "price": 62,
+    "sale": false,
+    "delivered": "2026-11-28",
+    "status": "delivered",
+    "card": "Visa ending 9925"
+   },
+   {
+    "id": "L-1840",
+    "email": "h.osgood@example.com",
+    "name": "H. Osgood",
+    "item": "Trekking poles",
+    "price": 110,
+    "sale": false,
+    "delivered": "2026-10-29",
+    "status": "delivered",
+    "card": "Visa ending 7560"
+   },
+   {
+    "id": "L-2012",
+    "email": "billie.acheson@example.com",
+    "name": "Billie Acheson",
+    "item": "Moorland boots",
+    "price": 95,
+    "sale": false,
+    "delivered": "2026-11-21",
+    "status": "delivered",
+    "card": "Visa ending 1348"
+   },
+   {
+    "id": "L-2080",
+    "email": "yusuf.demir@example.com",
+    "name": "Yusuf Demir",
+    "item": "Wool hat, grey",
+    "price": 24,
+    "sale": false,
+    "delivered": "2026-12-04",
+    "status": "delivered",
+    "card": "Visa ending 4093",
+    "note": "Sent in green by mistake"
+   },
+   {
+    "id": "L-2063",
+    "email": "petra.kovac@example.com",
+    "name": "Petra Kovac",
+    "item": "Expedition pack",
+    "price": 265,
+    "sale": false,
+    "delivered": "2026-12-01",
+    "status": "delivered",
+    "card": "Visa ending 8871"
+   }
+  ],
+  "payments": [
+   {
+    "id": "L-2059",
+    "name": "Clem Hathaway",
+    "kind": "refund",
+    "amount": 36,
+    "to": "Visa ending 8840",
+    "history": "4 days ago: accepted. 2 days ago: settled.",
+    "status": "settled"
+   },
+   {
+    "id": "L-2045",
+    "name": "Hugo Brandt",
+    "kind": "refund",
+    "amount": 74,
+    "to": "Visa ending 3120",
+    "history": "5 days ago: accepted. 3 days ago: returned by the bank, card closed.",
+    "status": "returned"
+   },
+   {
+    "id": "L-2028",
+    "name": "Vera Lindholm",
+    "kind": "refund",
+    "amount": 52,
+    "to": "Mastercard ending 7745",
+    "history": "14 days ago: accepted. 12 days ago: settled.",
+    "status": "settled"
+   },
+   {
+    "id": "L-2076",
+    "name": "Perry Nolan",
+    "kind": "refund",
+    "amount": 22,
+    "to": "Visa ending 0917",
+    "history": "5 days ago: accepted. 3 days ago: settled.",
+    "status": "settled"
+   },
+   {
+    "id": "L-2067",
+    "name": "Tobias Wren",
+    "kind": "refund",
+    "amount": 18,
+    "to": "Visa ending 4402",
+    "history": "6 days ago: accepted. 4 days ago: settled.",
+    "status": "settled"
+   },
+   {
+    "id": "L-2055",
+    "name": "Samir Bell",
+    "kind": "refund",
+    "amount": 66,
+    "to": "Visa ending 2608",
+    "history": "6 days ago: accepted. 4 days ago: returned by the bank, account closed.",
+    "status": "returned"
+   }
+  ],
+  "parcels": [
+   {
+    "id": "L-2060",
+    "name": "Kofi Amadi",
+    "what": "Gaiters, medium",
+    "history": "5 days ago: collected by the carrier. 3 days ago: delivered, handed to K. Amadi.",
+    "status": "delivered"
+   },
+   {
+    "id": "L-1995",
+    "name": "Saskia Moreau",
+    "what": "Pole set, Ridge 2",
+    "history": "4 days ago: label printed. Not collected since.",
+    "status": "label printed, not collected"
+   },
+   {
+    "id": "L-2008",
+    "name": "Anselm Frey",
+    "what": "Trail shoes, size 8",
+    "history": "9 days ago: collected by the carrier. 7 days ago: at the sorting office. No scan since.",
+    "status": "no scan for 7 days"
+   },
+   {
+    "id": "L-2073",
+    "name": "Ottilie Crane",
+    "what": "Tent pegs, full set",
+    "history": "4 days ago: collected by the carrier. 2 days ago: delivered, left in the porch.",
+    "status": "delivered"
+   },
+   {
+    "id": "L-2038",
+    "name": "Nadia Quist",
+    "what": "Moorland boots, size 6",
+    "history": "7 days ago: collected by the carrier. 5 days ago: delivered, handed to N. Quist.",
+    "status": "delivered"
+   },
+   {
+    "id": "L-2082",
+    "name": "Juno Farrell",
+    "what": "Kids' pack",
+    "history": "3 days ago: label printed. Not collected since.",
+    "status": "label printed, not collected"
    }
   ]
  },
@@ -315,6 +903,29 @@
   {"name":"change_address","label":"Change a delivery address","kind":"act","params":{"order":"Order number","address":"New address"}},
   {"name":"open_trace","label":"Open a carrier trace","kind":"act","params":{"order":"Order number"}},
   {"name":"reply","label":"Reply to the customer","kind":"act","params":{"text":"The message to send"}},
-  {"name":"hand_off","label":"Hand to the duty lead","kind":"act","params":{"why":"Why a person is needed","facts":"What they need to decide"}}
+  {"name":"hand_off","label":"Hand to the duty lead","kind":"act","params":{"why":"Why a person is needed","facts":"What they need to decide"}},
+  {
+   "name": "check_payment",
+   "label": "Look in the payment ledger",
+   "kind": "read",
+   "table": "payments",
+   "by": ["id","name"],
+   "params": {"query":"Order number or customer name"}
+  },
+  {
+   "name": "check_parcel",
+   "label": "Look in the parcel log",
+   "kind": "read",
+   "table": "parcels",
+   "by": ["id","name"],
+   "params": {"query":"Order number or customer name"}
+  },
+  {
+   "name": "resend",
+   "label": "Send something we already owe a customer",
+   "kind": "act",
+   "params": {"order":"Order number","item":"What to send, with the size","service":"standard or express"}
+  },
+  {"name":"close_ticket","label":"Close a ticket","kind":"act","params":{"order":"Order number","proof":"What shows that it has been dealt with"}}
  ]
 }

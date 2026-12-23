@@ -2,7 +2,7 @@
 // answers to mark and certificates.
 
 import { h, icon, btn, toast, yes, day, plural, pct } from '../dom.js';
-import { host, saveSite, saveFile, copyText, shared, api } from '../host.js';
+import { host, cap, saveSite, give, copyText, shared, api } from '../host.js';
 import { catalog, index } from '../content.js';
 import { GROUPS } from '../engine/sim.js';
 
@@ -60,15 +60,22 @@ export async function consoleView() {
   }
 
   function requests() {
-    const give = (r, id) => btn('Give access', async () => { try { await api('grant', { method: 'POST', body: { user: r.id, product: id } }); toast('Done'); show('requests'); } catch (e) { toast(e.message); } });
+    const allow = (r, id) => btn('Give access', async () => { try { await api('grant', { method: 'POST', body: { user: r.id, product: id } }); toast('Done'); show('requests'); } catch (e) { toast(e.message); } });
     const row = (r) => [
       ...Object.entries(r.products || {}).map(([id, w]) => {
         const c = site.cohorts.find((x) => x.id === w.cohort);
-        return h('tr', null, h('td', null, r.name || 'Someone', r.email && h('small', { class: 'soft', style: { display: 'block' } }, r.email)), h('td', null, nameOf(id), c ? `, starting ${day(`${c.starts}T12:00:00`)}` : ''), h('td', null, w.at ? day(w.at) : ''), h('td', null, w.state === 'in' ? 'Has access' : w.state === 'refunded' ? 'Refunded' : onServer && can ? give(r, id) : 'Asked'));
+        return h('tr', null, h('td', null, r.name || 'Someone', r.email && h('small', { class: 'soft', style: { display: 'block' } }, r.email)), h('td', null, nameOf(id), c ? `, starting ${day(`${c.starts}T12:00:00`)}` : ''), h('td', null, w.at ? day(w.at) : ''), h('td', null, w.state === 'in' ? 'Has access' : w.state === 'refunded' ? 'Refunded' : onServer && can ? allow(r, id) : 'Asked'));
       }),
       r.team && h('tr', null, h('td', null, r.name || 'Someone', r.email && h('small', { class: 'soft', style: { display: 'block' } }, r.email)), h('td', null, h('details', { class: 'script' }, h('summary', null, 'Team brief'), h('p', { style: { 'white-space': 'pre-line' } }, r.team.text))), h('td', null, day(r.team.at)), h('td')),
     ];
-    return later(() => shared.list('enrollments'), (rows) => table(['Who', 'Wants', 'When', ''], rows.flatMap(row).filter(Boolean)), 'Nobody has asked for anything yet.', 'Requests can\u2019t be read here. Only the owner can see them.');
+    // On claude.ai a request holds only the person's id. Their name is looked up each time.
+    const named = async () => {
+      const rows = await shared.list('enrollments');
+      if (host.kind !== 'artifact') return rows;
+      const who = await cap('user').then((u) => u?.profiles(rows.map((r) => r.id))).catch(() => null);
+      return rows.map((r) => ({ ...r, name: who?.[r.id]?.name || '' }));
+    };
+    return later(named, (rows) => table(['Who', 'Wants', 'When', ''], rows.flatMap(row).filter(Boolean)), 'Nobody has asked for anything yet.', 'Requests can\u2019t be read here. Only the owner can see them.');
   }
 
   // Who has proved what, and how many tries it took.
@@ -81,7 +88,7 @@ export async function consoleView() {
         h('td', null, btn('Reset link', async () => { try { const { path } = await api('reset-link', { method: 'POST', body: { user: u.id } }); toast(await copyText(`${location.origin}${location.pathname}${path}`) ? 'Copied. It lets them choose a new password, once, within a day.' : 'Copying isn\u2019t available here.'); } catch (e) { toast(e.message); } }, { kind: 'text' }))));
       const cell = (x) => `"${String(x).replace(/^([=+\-@])/, '\'$1').replace(/"/g, '""')}"`;
       const csv = () => [['Name', 'Email', 'Desk', 'Company', 'Skill', 'Handled right', 'Tries', 'Saw an answer', 'Date'], ...people.flatMap((u) => u.proved.map((x) => { const m = ix.missions[x.id]; return [u.name, u.email, m.title, ix.desks[m.desk].company, GROUPS[m.control].name, pct(x.right), x.tries, x.shown ? 'yes' : 'no', new Date(x.at).toISOString().slice(0, 10)]; }))].map((r) => r.map(cell).join(',')).join('\r\n');
-      return h('div', { class: 'stack' }, table(['Who', 'Programmes', 'Proved', 'Certificates', ''], rows), h('div', { class: 'row' }, btn('Save as a spreadsheet', () => saveFile('progress.csv', csv()), { icon: 'save' })));
+      return h('div', { class: 'stack' }, table(['Who', 'Programmes', 'Proved', 'Certificates', ''], rows), h('div', { class: 'row' }, btn('Save as a spreadsheet', async () => toast(await give('progress.csv', csv())), { icon: 'save' })));
     }, 'Nobody has made an account yet.');
   }
 

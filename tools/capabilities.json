@@ -1,0 +1,15 @@
+{
+  "sample": {},
+  "tts": {},
+  "dictation": {},
+  "downloads": true,
+  "user": { "scopes": ["profile"] },
+  "db": {
+    "rules": [
+      { "path": "config", "read": "view", "write": "owner" },
+      { "path": "enrollments", "read": "admin", "write": "owner" },
+      { "path": "enrollments/{self}", "read": "view", "write": "interact" },
+      { "path": "certificates", "read": "view", "write": "interact" }
+    ]
+  }
+}

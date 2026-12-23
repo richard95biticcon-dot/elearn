@@ -3,7 +3,7 @@
 import { h, icon, btn, link, plural, pct, mins, day, toast } from '../dom.js';
 import { index, catalog } from '../content.js';
 import { store } from '../store.js';
-import { host, saveFile, copyText } from '../host.js';
+import { host, give } from '../host.js';
 import { myCertificates } from '../seat.js';
 import { routeChart } from '../ui/chart.js';
 import { GROUPS } from '../engine/sim.js';
@@ -38,7 +38,7 @@ export async function logbookView() {
         h('div', { class: 'row' }, cat.products.filter((p) => p.type === 'certification').map((p) => link(p.name, `#checkride-${p.id}`)))),
       certs.length ? h('section', { class: 'stack' }, h('h2', null, 'Certificates'), h('ul', { class: 'rows' }, certs.map((c) => h('li', null, h('a', { href: `#certificate-${c.id}` }, h('span', { class: 'rows-name' }, cat.products.find((p) => p.id === c.cert)?.name), h('span', { class: 'rows-meta' }, `${c.id}, ${day(c.at)}`), h('span', { class: 'rows-price' }), icon('arrow')))))) : null,
       evidence.length ? h('section', { class: 'stack' }, h('h2', null, 'Evidence'), h('div', { class: 'scroll' }, h('table', { class: 'tries' }, h('thead', null, h('tr', null, ['Desk', 'Company', 'Skill', 'Right', 'People\u2019s time', 'Sealed days', 'Date'].map((x) => h('th', null, x)))), h('tbody', null, evidence))),
-        h('div', { class: 'row' }, btn('Save as a file', async () => { const t = asText(proved, rec, ix); if (await saveFile('logbook.md', t)) toast('Saved'); else if (await copyText(t)) toast('Copied'); }, { icon: 'save' }))) : null,
+        h('div', { class: 'row' }, btn('Save as a file', async () => toast(await give('logbook.md', asText(proved, rec, ix))), { icon: 'save' }))) : null,
       h('p', { class: 'small soft' }, host.me ? 'Your logbook is saved to your account.' : 'Your logbook is saved in this browser only. Clearing your browsing data clears it.')));
   };
   draw();

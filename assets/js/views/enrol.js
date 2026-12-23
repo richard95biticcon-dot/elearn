@@ -13,7 +13,7 @@ export async function sendRequests() {
   if (host.kind !== 'artifact' || !host.me) return;
   const { wants, team } = store.get();
   const products = Object.fromEntries(Object.entries(wants).filter(([, w]) => w.state).map(([k, w]) => [k, { at: w.at || 0, cohort: w.cohort || null }]));
-  await shared.put('enrollments', host.me.id, { name: host.me.name || '', products, team: team || null, at: Date.now() });
+  await shared.put('enrollments', host.me.id, { products, team: team || null, at: Date.now() });
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -88,7 +88,7 @@ export async function enrolView(id) {
       start ? h('p', null, `Your start: ${day(`${start.starts}T12:00:00`)}${start.host ? `, with ${start.host}` : ''}.`) : null,
       h('div', { class: 'row' }, pay ? h('a', { class: 'btn main big', href: p.payUrl, target: '_blank', rel: 'noopener' }, h('span', null, `Pay ${priceOf(p)}`), icon('arrow')) : null, link('See what\u2019s in it', `#programme-${id}`, { kind: pay ? 'big' : 'main big' }),
         btn('Change or cancel', async () => {
-          if (onServer) { try { await api('enrol', { method: 'DELETE', body: { product: id } }); await host.refresh(); } catch (e) { toast(e.message); } } else { store.change((st) => { delete st.wants[id].state; }); await sendRequests().catch(() => {}); }
+          if (onServer) { try { await api('enrol', { method: 'DELETE', body: { product: id } }); await host.refresh(); } catch (e) { toast(e.message); } } else { store.change((st) => { delete st.wants[id].state; st.wants[id].edited = Date.now(); }); await sendRequests().catch(() => {}); }
           draw();
         }, { kind: 'text' }))];
   }

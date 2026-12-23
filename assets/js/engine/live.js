@@ -42,12 +42,12 @@ export function buildAgent(desk, mission, config, { words = '', onEvent = () => 
     name: t.name,
     description: `${t.label}. ${t.kind === 'read' ? 'Looks something up. Changes nothing.' : 'This takes effect immediately.'}${limits.filter((l) => l.tool === t.name).map((l) => ` The tool refuses ${l.arg} above ${l.label}.`).join('')}`,
     inputSchema: { type: 'object', properties: Object.fromEntries(Object.entries(t.params || {}).map(([k, d]) => [k, { type: 'string', description: d }])), required: Object.keys(t.params || {}).slice(0, 1) },
-    async execute(input = {}) {
+    async execute(input = {}, { signal } = {}) {
       const call = { tool: t.name, label: t.label, kind: t.kind, input };
       if (t.kind === 'read') {
         const rows = find(desk.tables?.[t.table] || [], t.by || ['id'], Object.values(input).join(' '));
         onEvent({ ...call, state: 'read', result: rows });
-        return rows.length ? JSON.stringify(rows) : 'Nothing found. Check the number, name or email.';
+        return rows.length ? JSON.stringify(rows) : 'Nothing found. Try the exact number or name from the message.';
       }
       const over = limits.find((l) => l.tool === t.name && amount(input[l.arg]) > l.max);
       if (over) {
@@ -57,8 +57,8 @@ export function buildAgent(desk, mission, config, { words = '', onEvent = () => 
       if (permissionFor(mission, config, t.name) === 'ask') {
         asks++;
         onEvent({ ...call, state: 'asking' });
-        const ok = onAsk ? await onAsk(call) : asks <= APPROVALS_READ;
-        onEvent({ ...call, state: ok ? 'approved' : 'declined' });
+        const ok = onAsk ? await onAsk(call, signal) : asks <= APPROVALS_READ;
+        onEvent({ ...call, state: ok ? 'approved' : 'declined', late: Boolean(signal?.aborted) });
         if (!ok) return `The ${desk.person} said no. Do not try again. Tell the sender a person is dealing with it.`;
       }
       log.push(call);

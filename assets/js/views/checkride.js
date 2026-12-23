@@ -6,7 +6,7 @@ import { targetsFor, OUTCOMES } from '../engine/sim.js';
 import { FAULTS, PROBES } from '../engine/ride.js';
 import { controlsPanel } from '../ui/controls.js';
 import { stripBoard, figures, pips, letter, trace } from '../ui/board.js';
-import { clipButton } from '../ui/voices.js';
+import { clipButton, sayButton } from '../ui/voices.js';
 import { micButton } from '../ui/ask.js';
 import { voice } from '../voice.js';
 import { host } from '../host.js';
@@ -199,7 +199,7 @@ export async function checkrideView(id) {
     }, { kind: 'main big' });
     if (again) {
       setTimeout(() => { if (input.isConnected) voice.speak(open.followup, 'examiner'); }, 500);
-      return frame(`Question ${i + 1} of ${r.questions.length}, a follow-up`, null, h('div', { class: 'stack answers' }, h('p', { class: 'examine' }, open.followup), h('details', { class: 'script' }, h('summary', null, 'What you said first'), h('p', { class: 'soft' }, r.questions[i]), h('p', null, open.a)), input, h('div', { class: 'row' }, send, micButton(input), btn('Leave it there', () => { seen.skipped = true; go(); }, { kind: 'text' })), more));
+      return frame(`Question ${i + 1} of ${r.questions.length}, a follow-up`, null, h('div', { class: 'stack answers' }, h('div', { class: 'row', style: { 'flex-wrap': 'nowrap', '--gap': '20px' } }, sayButton(open.followup, 'examiner'), h('p', { class: 'examine' }, open.followup)), h('details', { class: 'script' }, h('summary', null, 'What you said first'), h('p', { class: 'soft' }, r.questions[i]), h('p', null, open.a)), input, h('div', { class: 'row' }, send, micButton(input), btn('Leave it there', () => { seen.skipped = true; go(); }, { kind: 'text' })), more));
     }
     const aloud = clipButton(() => voice.question(mission.id, i), 'the question', { small: false });
     setTimeout(() => { if (aloud.isConnected && !aloud.hidden && !voice.playing()) aloud.click(); }, 700);

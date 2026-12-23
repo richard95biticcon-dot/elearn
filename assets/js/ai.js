@@ -9,12 +9,17 @@ import { firstJson, markPrompt, readMark } from './engine/examiner.js';
 import { voice } from './voice.js';
 
 export const aiReady = () => host.has.ai;
+// Reasons that won't change by asking again.
+const OFF = new Set(['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed']);
 
 export function explain(e) {
   const code = e?.code || '';
   if (code === 'cancelled' || e?.name === 'AbortError') return '';
   if (code === 'not_granted') return 'You said no to using Claude on this page. Reload to be asked again.';
-  if (code === 'sampling_disabled') return 'Claude isn\u2019t switched on for this page or account.';
+  if (code === 'session_expired') return 'Sign in to Claude again, then try once more.';
+  if (code === 'tools_unavailable') return 'This view can\u2019t run a working agent. Open the page in a browser on a computer.';
+  if (code === 'prompt_too_large') return 'That was too much to read at once. Try something shorter.';
+  if (OFF.has(code)) return 'Claude isn\u2019t switched on for this page or account.';
   if (code === 'rate_limited') return 'That\u2019s as many questions as Claude can take for now. Try again in a few minutes.';
   if (code === 'refused') return 'Claude declined that one. Try putting it another way.';
   return 'Claude didn\u2019t answer that time. Try again.';
@@ -29,7 +34,7 @@ export async function ask(input, { onText, signal, tools, tier = 'default' } = {
       const out = await sample(input, { signal, modelTier: tier, cache: false, ...(onText ? { onText: ({ text }) => onText(text) } : {}), ...(tools?.length ? { tools } : {}) });
       return out.text;
     } catch (e) {
-      if (e?.code === 'not_granted' || e?.code === 'sampling_disabled') host.has.ai = false;
+      if (OFF.has(e?.code)) host.lost('ai');
       throw e;
     }
   }
@@ -61,7 +66,8 @@ export async function askJson(input, { signal, tier = 'default' } = {}) {
   if (host.kind === 'artifact') {
     const sample = await cap('sample');
     if (!sample) throw Object.assign(new Error('No model here'), { code: 'sampling_disabled' });
-    return sample.json(input, { signal, modelTier: tier, cache: false });
+    try { return await sample.json(input, { signal, modelTier: tier, cache: false }); }
+    catch (e) { if (OFF.has(e?.code)) host.lost('ai'); throw e; }
   }
   return firstJson(await ask(input, { signal, tier }));
 }

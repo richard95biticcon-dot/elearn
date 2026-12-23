@@ -22,7 +22,7 @@ export async function cohortView(id) {
     const key = `make-${i}`;
     const note = h('textarea', { class: 'input', rows: 3, id: `wk-${i}`, placeholder: 'Paste it, or say where it lives' });
     note.value = st().made?.[key] || '';
-    note.addEventListener('input', () => { clearTimeout(note.t); note.t = setTimeout(() => store.change((s) => { const x = (s.wants[id] ||= {}); x.made = { ...(x.made || {}), [key]: note.value }; }), 500); });
+    note.addEventListener('input', () => { clearTimeout(note.t); note.t = setTimeout(() => store.change((s) => { const x = (s.wants[id] ||= {}); x.edited = Date.now(); x.made = { ...(x.made || {}), [key]: note.value }; }), 500); });
     const done = w.missions.filter((m) => store.mission(m).proved).length;
     const when = starts ? `${day(starts + i * 7 * 86400000)}` : '';
     return h('li', null, h('div', { class: 'week-n' }, `Week ${i + 1}`, when && h('small', { class: 'soft', style: { display: 'block', font: '400 .875rem/1.4 var(--text)' } }, when)),

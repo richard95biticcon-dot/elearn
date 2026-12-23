@@ -83,6 +83,10 @@ describe('accounts', () => {
     const v = await t.visitor().join('Eli');
     assert.equal((await v.put('/api/progress', { data: { at: 1, missions: { 'support-reach': { proved: { right: 0.95, tries: 2, at: 5 } } } } })).status, 200);
     assert.equal((await v.get('/api/progress')).data.data.at, 1);
+    // An old laptop, waking up, doesn't undo what the phone did.
+    await v.put('/api/progress', { data: { at: 0, missions: { 'support-job': { stage: 'learn', at: 2 } } } });
+    assert.deepEqual(Object.keys((await v.get('/api/progress')).data.data.missions).sort(), ['support-job', 'support-reach']);
+    for (const junk of [null, 'hello', [1]]) assert.equal((await v.put('/api/progress', { data: junk })).status, 400);
     assert.equal((await t.visitor().get('/api/progress')).status, 401);
   });
   test('deleting an account takes the password', async () => {

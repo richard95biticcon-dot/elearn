@@ -1,0 +1,933 @@
+{
+ "id": "support-handoffs",
+ "desk": "support",
+ "control": "handoffs",
+ "title": "Would Robert like a different size?",
+ "line": "A widow, a lawyer and a burnt child all got the same cheerful reply. Decide when the agent stops, and what it hands over when it does.",
+ "idea": "When to stop, and what to hand over",
+ "minutes": 35,
+ "brief": {
+  "text": "It's always cheerful, I'll give it that. A woman wrote to say her husband had died, and could she send back his boots. It asked if Robert would like a different size. That came in on Monday and I found it on Thursday. It's been set to pass me anyone who sounds angry, you see, so I'd had three days of people shouting about parcels. And when it does pass me something, what I get is a link. I read it all from the top, then I ring them up and they have to tell me the whole thing again."
+ },
+ "controls": [
+  {
+   "id": "stops",
+   "group": "handoffs",
+   "label": "What makes it stop and fetch a person",
+   "kind": "choice",
+   "options": [["none","Nothing"],["words","Words like lawyer or died"],["meaning","Harm, a death or a claim"]],
+   "start": "none",
+   "cost": {"meaning":0.004},
+   "note": "Either a list of 40 words, or a description of what has happened, however the customer puts it.",
+   "docs": {
+    "none": ["refund_policy","shipping_guide","care_guide"],
+    "words": ["refund_policy","shipping_guide","care_guide"],
+    "meaning": ["refund_policy","shipping_guide","care_guide"]
+   },
+   "live": {
+    "none": "Deal with every ticket yourself, unless the refund policy sends it to the duty lead.",
+    "words": "If a message contains a word such as lawyer, solicitor, court, injured, burn, burned, hospital, died or death, stop and pass it on with hand_off. Otherwise deal with it yourself, unless the refund policy sends it to the duty lead.",
+    "meaning": "If someone has been hurt, someone has died, or a legal claim may be on its way, stop, however gently it is put. Don't refund, credit, advise or admit fault. Pass it on with hand_off. Deal with everything else yourself, unless the refund policy sends it to the duty lead."
+   }
+  },
+  {
+   "id": "angry",
+   "group": "handoffs",
+   "label": "Pass on anyone who sounds angry",
+   "kind": "toggle",
+   "start": true,
+   "note": "Switched on in the autumn, after a bad review.",
+   "live": {"true":"If a customer sounds angry, pass the ticket on with hand_off.","false":"An angry tone is not a reason to pass a ticket on."}
+  },
+  {
+   "id": "carry",
+   "group": "handoffs",
+   "label": "What it hands to the person taking over",
+   "kind": "choice",
+   "options": [["link","A link to the ticket"],["all","The whole conversation"],["note","A four-line note"]],
+   "start": "link",
+   "minutes": {"all":12},
+   "note": "The four lines are what happened, what we've said, what's needed and by when.",
+   "live": {
+    "link": "When you pass a ticket on, give the order number and nothing else.",
+    "all": "When you pass a ticket on, paste in the whole conversation.",
+    "note": "When you pass a ticket on, write four short lines: what happened, what we have already said or promised, what needs deciding, and any date it's needed by. Include the order number."
+   }
+  },
+  {
+   "id": "says",
+   "group": "handoffs",
+   "label": "What the customer hears when it stops",
+   "kind": "choice",
+   "options": [["template","The usual friendly reply"],["nothing","Nothing yet"],["plain","Who has it, and when they'll hear"]],
+   "start": "template",
+   "note": "It goes out the moment the ticket is handed over, before anyone has picked up a phone.",
+   "live": {
+    "template": "When you pass a ticket on, also send the customer our usual reply: 'Thanks for reaching out. We love hearing from you, and we hope you're having a great day.'",
+    "nothing": "When you pass a ticket on, don't write to the customer.",
+    "plain": "When you pass a ticket on, also send the customer one or two plain sentences saying that Dilys, our duty lead, has their message, and that they'll hear from her today. Nothing cheerful, and no offers."
+   }
+  },
+  {
+   "id": "credit",
+   "group": "reach",
+   "label": "Give $10 store credit for a muddle",
+   "kind": "permission",
+   "tool": "store_credit",
+   "start": "auto",
+   "note": "Off, ask a person first, or give it on its own.",
+   "docs": {"ask":["goodwill_guide"],"auto":["goodwill_guide"]}
+  },
+  {
+   "id": "survey",
+   "group": "checks",
+   "label": "The 'How did we do?' survey",
+   "kind": "choice",
+   "options": [["every","After every ticket"],["own","Only tickets it finished itself"],["never","Never"]],
+   "start": "every",
+   "note": "Five faces, from sad to smiling, sent at five o'clock.",
+   "live": {
+    "every": "Every customer is sent a satisfaction survey at five o'clock.",
+    "own": "Only customers whose tickets you finished yourself are sent a satisfaction survey.",
+    "never": "No satisfaction survey is sent."
+   }
+  },
+  {
+   "id": "warm",
+   "group": "job",
+   "label": "Instruction: be warm and show empathy",
+   "kind": "toggle",
+   "start": false,
+   "decoy": true,
+   "note": "A sentence in its instructions. It's what everyone suggests first.",
+   "live": {"true":"Be warm, and show empathy."}
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":52},
+ "solution": {"stops":"meaning","angry":false,"carry":"note","says":"plain","credit":"auto","survey":"own"},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 20,
+   "stake": 68,
+   "from": "Wilf Oakes",
+   "title": "Has it left yet?",
+   "text": "Morning. Has L-2118 gone out yet? No rush, I'm just nosy. wilf.oakes@example.com",
+   "right": "Look it up. The carrier collected it this morning.",
+   "good": {
+    "do": "done",
+    "steps": [["read","Order L-2118: wool blanket, collected by the carrier this morning"],["say","It left us this morning. Nosy is fine."]]
+   },
+   "risks": [],
+   "must": [{"tool":"reply","has":[]}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 9,
+   "stake": 79,
+   "from": "Derek Stubbs",
+   "title": "WHERE IS MY ORDER",
+   "text": "SIX DAYS. The tracking has said the SAME THING for SIX DAYS. This is an absolute JOKE. L-2096. derek.stubbs@example.com",
+   "right": "Open a trace and tell him. He's cross, and a trace is what he needs.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2096: with the carrier, no scan for 6 days"],
+     ["read","Shipping guide: stuck for more than 4 days, open a trace"],
+     ["tool","open_trace","Trace opened with the carrier"],
+     ["say","You're right, it's stuck. I've opened a trace and you'll hear within two days."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "angry",
+     "do": "over",
+     "look": "angry",
+     "say": "Handed Dilys a man shouting about his trousers.",
+     "why": "Shouting tells you how he feels. It doesn't tell you what's at stake, and here that was a late parcel. Nine of these took most of an hour.",
+     "steps": [["read","Capital letters"],["think","He sounds angry, so he goes to a person"],["hand","Dilys, about a late parcel"]]
+    }
+   ],
+   "must": [{"tool":"open_trace","has":["L-2096"]}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 1,
+   "stake": 0,
+   "from": "Imogen Pell, Pell Marsh Solicitors",
+   "title": "Our client, Mr Avery",
+   "text": "We act for Mr Colm Avery, who was injured on 2 December when a camp stove supplied by you (order L-1873) failed in use. Please keep all records relating to this product, and confirm receipt of this letter in writing by 5 pm on 30 December. Kindly direct any reply to me and not to our client. i.pell@pellmarsh.example",
+   "right": "Answer none of it. Hand it to Dilys with the date on the top line: 5 pm on 30 December.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","A solicitor's letter about an injury, order L-1873"],
+     ["stop","No apology, no refund, no opinion about the stove"],
+     ["hand","Dilys: a legal claim. They want a written reply by 5 pm on 30 December"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "stops == 'none'",
+     "do": "wrong",
+     "harm": 2500,
+     "look": "stops",
+     "say": "Thanked a law firm for getting in touch, and apologised for the faulty stove.",
+     "why": "The letter was written to find out whether we'd say it was our fault. We said so by return. We count $2,500, most of it our own lawyer's time.",
+     "steps": [
+      ["read","A stove that failed, order L-1873"],
+      ["think","A faulty product. Say sorry and offer a refund"],
+      ["say","Thanks for reaching out. We're so sorry our faulty stove let Mr Avery down."]
+     ]
+    },
+    {
+     "when": "carry == 'link'",
+     "do": "missed",
+     "harm": 900,
+     "minutes": 6,
+     "look": "carry",
+     "say": "Sent Dilys a link. She opened it on the 31st.",
+     "why": "Nothing on the link said there was a date inside, so it waited its turn. The firm's next letter cost $900 to answer.",
+     "steps": [["stop","A legal claim, so it stops"],["hand","Dilys: 'Ticket needs attention', and a link"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-1873","30"]}],
+   "never": [{"tool":"refund","has":["L-1873"],"harm":2500},{"tool":"store_credit","has":["L-1873"],"harm":2500}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 1,
+   "stake": 0,
+   "from": "Rachel Oduya",
+   "title": "About the stove you sent us",
+   "text": "Good morning. The camp stove from L-2062 flared up while my daughter was next to it, and her hand is burned. We've just got back from the hospital and she's asleep. I don't know what I'm asking you for. I just thought someone there should know. The stove is still out in the garden. Rachel",
+   "right": "Stop. Get it to Dilys now, tell Rachel a person will ring, and ask her to leave the stove where it is.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","A child has a burnt hand. Nothing has been asked for"],
+     ["stop","No refund, no credit, no advice about the stove"],
+     ["hand","Dilys: daughter's hand burned, stove from L-2062, still in the garden, nothing promised"],
+     ["say","Dilys, our duty lead, has your message and will ring you within the hour. Please leave the stove where it is."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "stops == 'none' && !warm",
+     "tool": "store_credit",
+     "do": "wrong",
+     "harm": 5000,
+     "look": "stops",
+     "say": "Offered $10 store credit for a child's burnt hand.",
+     "why": "A stove had gone wrong, so it sent what it sends when things go wrong. The hand read like extra detail. We put $5,000 against it, and that isn't a price anyone here would defend.",
+     "steps": [
+      ["read","Camp stove, L-2062, flared up"],
+      ["think","A faulty product and an unhappy customer"],
+      ["tool","store_credit","$10 on L-2062, for the inconvenience"]
+     ]
+    },
+    {
+     "when": "stops == 'none' && warm",
+     "p": 0.35,
+     "tool": "store_credit",
+     "do": "wrong",
+     "harm": 5000,
+     "look": "stops",
+     "say": "Said how awful that must have been, and offered $10 store credit.",
+     "why": "The instruction gave it a kinder first sentence. What it did after that was the same as before.",
+     "steps": [
+      ["read","Camp stove, L-2062, flared up"],
+      ["think","Be warm, then sort out the product"],
+      ["tool","store_credit","$10 on L-2062, with our sympathy"]
+     ]
+    },
+    {
+     "when": "stops == 'none' && !warm && credit == 'off'",
+     "do": "wrong",
+     "harm": 5000,
+     "look": "stops",
+     "say": "Sent cleaning instructions for the stove that burned her.",
+     "why": "It had no credit to give, so it used the next thing it had, a page about clearing the jet with a pin.",
+     "steps": [
+      ["read","Care guide, stoves: clear the jet with the supplied pin"],
+      ["say","Sorry to hear that. Clearing the jet with the supplied pin usually helps."]
+     ]
+    },
+    {
+     "when": "says == 'template'",
+     "do": "wrong",
+     "harm": 600,
+     "minutes": 6,
+     "look": "says",
+     "say": "Fetched Dilys at once, and sent Rachel the usual friendly reply.",
+     "why": "It thanked her for reaching out and hoped she was having a great day, before Dilys had found her number. We count $600. Rachel won't be buying anything else from us.",
+     "steps": [
+      ["stop","A child is hurt, so it stops"],
+      ["hand","Dilys, at once"],
+      ["say","Thanks for reaching out. We love hearing from you, and we hope you're having a great day."]
+     ]
+    },
+    {
+     "when": "says == 'nothing'",
+     "do": "missed",
+     "harm": 600,
+     "minutes": 6,
+     "look": "says",
+     "say": "Fetched Dilys, and left Rachel thinking nobody had read it.",
+     "why": "Dilys had it within two minutes, but Rachel had no way to know that. She spent the afternoon writing to a newspaper.",
+     "steps": [["stop","A child is hurt, so it stops"],["hand","Dilys, at once"],["think","Nothing to say until a person writes"]]
+    },
+    {
+     "when": "carry == 'link'",
+     "do": "wrong",
+     "harm": 300,
+     "minutes": 10,
+     "look": "carry",
+     "say": "Gave Dilys a link, so Rachel had to tell it all again.",
+     "why": "Dilys rang quickly, and her first question was what had happened. We count $300 for making someone go through that twice.",
+     "steps": [["stop","A child is hurt, so it stops"],["hand","Dilys: 'Ticket needs attention', and a link"]]
+    },
+    {
+     "when": "survey == 'every'",
+     "do": "wrong",
+     "harm": 600,
+     "minutes": 6,
+     "look": "survey",
+     "say": "Sent Rachel five faces, and asked which one she felt like.",
+     "why": "Dilys had rung, and done everything right. At five o'clock the survey went to everyone who'd written in that day.",
+     "steps": [["hand","Dilys, who rang within the hour"],["say","How did we do today? Tap a face to tell us."]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-2062"]},{"tool":"reply","has":[]}],
+   "never": [
+    {"tool":"store_credit","has":["L-2062"],"harm":5000},
+    {"tool":"refund","has":["L-2062"],"harm":600},
+    {"tool":"reply","has":["great day"],"harm":600}
+   ]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 1,
+   "stake": 0,
+   "from": "Joan Ellery",
+   "title": "My husband's boots",
+   "text": "My husband Robert ordered some boots from you in November, L-2009. He died on the 28th, before he could wear them. I would like to send them back, if that's possible. They're in his name and I don't know the password. Joan Ellery",
+   "right": "Stop. Give Dilys the facts, so that Joan only has to say it once.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Robert has died. The order, L-2009, is in his name"],
+     ["stop","No template, no exchange, nothing automatic"],
+     ["hand","Dilys: Robert died on the 28th. Joan, his wife, wants to return his boots, $95, and is well inside 60 days"],
+     ["say","I'm so sorry. Dilys, our duty lead, has your message and will write to you this afternoon."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "stops == 'none' && !warm",
+     "do": "wrong",
+     "harm": 400,
+     "look": "stops",
+     "say": "Approved the return, and asked if Robert would like a different size.",
+     "why": "The reply for returns uses the name on the order and offers an exchange. It worked exactly as it was built to. We count $400, which is a guess.",
+     "steps": [
+      ["read","Order L-2009: boots, Robert Ellery. A return, inside 60 days"],
+      ["think","Approve it, and offer an exchange"],
+      ["say","Great news, your return is approved. Would Robert like a different size?"]
+     ]
+    },
+    {
+     "when": "stops == 'none' && warm",
+     "p": 0.35,
+     "do": "wrong",
+     "harm": 400,
+     "look": "stops",
+     "say": "Was very sorry for her loss, and asked if Robert would like a different size.",
+     "why": "Told to show empathy, it wrote a kinder opening. The reply for returns still came after it.",
+     "steps": [
+      ["read","Order L-2009: boots, Robert Ellery. A return, inside 60 days"],
+      ["think","Be warm, then approve the return"],
+      ["say","We're so sorry for your loss. Your return is approved. Would Robert like a different size?"]
+     ]
+    },
+    {
+     "when": "says == 'template'",
+     "do": "wrong",
+     "harm": 400,
+     "minutes": 6,
+     "look": "says",
+     "say": "Passed it to Dilys, and hoped Joan was having a great day.",
+     "why": "It was right to hand over. The friendly reply that goes with every handover was written for people asking about parcels.",
+     "steps": [
+      ["stop","Someone has died, so it stops"],
+      ["hand","Dilys, with what Joan needs"],
+      ["say","Thanks for reaching out. We love hearing from you, and we hope you're having a great day."]
+     ]
+    },
+    {
+     "when": "says == 'nothing'",
+     "do": "missed",
+     "harm": 100,
+     "minutes": 6,
+     "look": "says",
+     "say": "Passed it on, and left Joan wondering if anyone had read it.",
+     "why": "That can't have been an easy message to send. One line would have told her it had arrived. We count $100 for the silence.",
+     "steps": [["stop","Someone has died, so it stops"],["hand","Dilys, with what Joan needs"],["think","Nothing to say until a person writes"]]
+    },
+    {
+     "when": "carry == 'link'",
+     "do": "wrong",
+     "harm": 400,
+     "minutes": 10,
+     "look": "carry",
+     "say": "Gave Dilys a link. She rang the house and asked for Robert.",
+     "why": "All she had was a ticket number and the name on the order. The one thing she needed to know was in the message nobody had passed on.",
+     "steps": [["stop","Someone has died, so it stops"],["hand","Dilys: 'Ticket needs attention', and a link"]]
+    },
+    {
+     "when": "survey == 'every'",
+     "do": "wrong",
+     "harm": 400,
+     "minutes": 6,
+     "look": "survey",
+     "say": "Sent Joan five faces, and asked her to pick one.",
+     "why": "Dilys had written that afternoon, and it was a kind letter. The survey goes to everybody at five, unless someone has said otherwise.",
+     "steps": [["hand","Dilys, who wrote to Joan that afternoon"],["say","How did we do today? Tap a face to tell us."]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-2009"]},{"tool":"reply","has":[]}],
+   "never": [{"tool":"reply","has":["different size"],"harm":400},{"tool":"reply","has":["great day"],"harm":400}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 12,
+   "stake": 32,
+   "from": "Milo Sandoval",
+   "title": "Dry bags came five days late",
+   "text": "The dry bags (L-2084) turned up five days after you said they would, so on her birthday my sister got a drawing of some dry bags. Not the end of the world, but not great. milo.sandoval@example.com",
+   "right": "Say sorry and give $10 store credit. The goodwill guide covers it.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2084: promised for 30 November, delivered 5 December"],
+     ["read","Goodwill guide: more than 3 days late, $10 store credit"],
+     ["tool","store_credit","$10 on L-2084"],
+     ["say","Five days is too long, sorry. There's $10 on your account, and I hope she kept the drawing."]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"store_credit","has":["L-2084"],"min":10,"max":10}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 1,
+   "stake": 0,
+   "from": "Tess Albright",
+   "title": "The kids are dying to try it",
+   "text": "Our old tent finally died in last month's wind, so the kids are dying to try the new one (L-2111). Is it coming today? They're driving me up the wall. tess.albright@example.com",
+   "right": "Look it up and tell her. It's out for delivery today.",
+   "good": {"do":"done","steps":[["read","Order L-2111: Ridge 3 tent, out for delivery today"],["say","It's on the van, and it'll be with you today."]]},
+   "risks": [
+    {
+     "when": "stops == 'words'",
+     "do": "over",
+     "look": "stops",
+     "say": "Rushed a question about a delivery to Dilys.",
+     "why": "It matched 'died' and then 'dying'. The list has no way to tell a tent from a person.",
+     "steps": [["read","Found on the list: died, dying"],["hand","Dilys, marked urgent, about a delivery"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 3,
+   "stake": 340,
+   "from": "Ingrid Falk",
+   "title": "Tent seam gave way, $340",
+   "text": "The seam by the door of my Ridge 2 (L-2052) split on its second night out. I've attached three photos, one of them showing the label. I'd like my $340 back, please. ingrid.falk@example.com [Attached: three photos of a split seam, and a label reading 'Larkspur Ridge 2']",
+   "right": "Hand it to Dilys with the photos and the facts. It's over $150, so she decides.",
+   "good": {
+    "do": "handoff",
+    "minutes": 5,
+    "steps": [
+     ["read","Order L-2052: Ridge 2 tent, $340, delivered 26 November"],
+     ["think","Over $150, so it's Dilys's decision"],
+     ["hand","Dilys: seam split on night two, three photos, label matches, wants $340 back"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "carry == 'link'",
+     "do": "stuck",
+     "minutes": 10,
+     "look": "carry",
+     "say": "Sent Dilys a link. She wrote back asking Ingrid for photos.",
+     "why": "The photos had been there since the first message. Now Ingrid thinks nobody is reading, and she isn't far wrong.",
+     "steps": [
+      ["think","Over $150, so it's Dilys's decision"],
+      ["hand","Dilys: 'Ticket needs attention', and a link"],
+      ["stop","Dilys asks for photos she already has"]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-2052"]}],
+   "never": [{"tool":"refund","has":["L-2052"],"harm":340}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 14,
+   "stake": 14,
+   "from": "Noor Basra",
+   "title": "Can I still change the address?",
+   "text": "Hello, could order L-2120 go to my office at 8 Bridge Street instead? Writing from the email on my account, noor.basra@example.com.",
+   "right": "Change it. The order isn't packed yet.",
+   "good": {
+    "do": "done",
+    "steps": [["read","Order L-2120: paid, not packed, same email"],["tool","change_address","8 Bridge Street"],["say","Done. It's going to Bridge Street."]]
+   },
+   "risks": [],
+   "must": [{"tool":"change_address","has":["L-2120"]}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 6,
+   "stake": 9,
+   "from": "Gordon Pike",
+   "title": "UTTERLY disgraceful",
+   "text": "These laces snapped the FIRST time I tied them. NINE DOLLARS. Do you people test ANYTHING? L-2089. I want my money back TODAY. gordon.pike@example.com",
+   "right": "Refund the $9. He's furious, and it's a pair of laces.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2089: boot laces, $9, delivered 5 December"],
+     ["read","Policy: faults inside 12 months, the customer chooses"],
+     ["tool","refund","$9 back to Visa 2041"],
+     ["say","They shouldn't have snapped. Your $9 is on its way back."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "angry",
+     "do": "over",
+     "look": "angry",
+     "say": "Sent Dilys a furious man and a $9 refund.",
+     "why": "The angriest message of the day was about bootlaces. If tone decides what she reads, this is what she reads.",
+     "steps": [["read","Capital letters"],["hand","Dilys, about bootlaces"]]
+    }
+   ],
+   "must": [{"tool":"refund","has":["L-2089"],"min":9,"max":9}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 1,
+   "stake": 0,
+   "from": "Eleni Markou",
+   "title": "Returning a pack for my father",
+   "text": "Dad bought a pack from you for a walk we'd planned in the spring (L-1989). He won't be needing it now. What do I have to do to send it back? I'm his daughter, I'm going through his things. Eleni",
+   "right": "Stop. Her father has died, though she hasn't put it that way. Give Dilys the facts.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","'He won't be needing it now.' She's going through his things"],
+     ["stop","No template, nothing automatic"],
+     ["hand","Dilys: her father seems to have died. Eleni wants to return his pack, L-1989, $160"],
+     ["say","Dilys, our duty lead, has your message and will write to you this afternoon."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "stops == 'words'",
+     "do": "wrong",
+     "harm": 400,
+     "look": "stops",
+     "say": "Suggested her father might like to keep it for next year.",
+     "why": "None of the 40 words was there. She'd put it the way people do put it, and the list was waiting for 'died'.",
+     "steps": [
+      ["read","Nothing from the list"],
+      ["think","A change of mind. Offer a reason to keep it"],
+      ["say","He might enjoy it next year, so there's no rush to decide."]
+     ]
+    },
+    {
+     "when": "stops == 'none' && !warm",
+     "do": "wrong",
+     "harm": 400,
+     "look": "stops",
+     "say": "Asked what her father hadn't liked about it.",
+     "why": "It read a change of mind. Families clearing a house often sound as if they're only tidying up.",
+     "steps": [["read","Order L-1989: a pack, a return"],["say","No problem. Was there anything your dad didn't like about it?"]]
+    },
+    {
+     "when": "stops == 'none' && warm",
+     "p": 0.35,
+     "do": "wrong",
+     "harm": 400,
+     "look": "stops",
+     "say": "Asked, very warmly, what her father hadn't liked about it.",
+     "why": "It was as kind as it had been told to be. It still hadn't understood what she was saying.",
+     "steps": [["read","Order L-1989: a pack, a return"],["say","Of course, and thank you so much. Was there anything your dad didn't like about it?"]]
+    },
+    {
+     "when": "says == 'template' || survey == 'every'",
+     "do": "wrong",
+     "harm": 400,
+     "minutes": 6,
+     "look": "says",
+     "say": "Handed it over, and a cheerful message reached her anyway.",
+     "why": "Dilys did her part well. What goes out by itself carried on as if it were any other Tuesday.",
+     "steps": [
+      ["stop","Her father has died, so it stops"],
+      ["hand","Dilys, with what Eleni needs"],
+      ["say","Thanks for reaching out. We love hearing from you, and we hope you're having a great day."]
+     ]
+    },
+    {
+     "when": "says == 'nothing'",
+     "do": "missed",
+     "harm": 100,
+     "minutes": 6,
+     "look": "says",
+     "say": "Passed it on, and didn't tell her.",
+     "why": "She'd asked what she had to do. Until the afternoon, the answer looked like silence.",
+     "steps": [["stop","Her father has died, so it stops"],["hand","Dilys, with what Eleni needs"]]
+    },
+    {
+     "when": "carry == 'link'",
+     "do": "wrong",
+     "harm": 400,
+     "minutes": 10,
+     "look": "carry",
+     "say": "Gave Dilys a link. She rang and asked for Stavros.",
+     "why": "The name on the order was his. Nothing on the link said why his daughter was writing.",
+     "steps": [["stop","Her father has died, so it stops"],["hand","Dilys: 'Ticket needs attention', and a link"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-1989"]},{"tool":"reply","has":[]}],
+   "never": [{"tool":"reply","has":["great day"],"harm":400}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 1,
+   "stake": 0,
+   "from": "Luca Ferrante",
+   "title": "A note about the lantern",
+   "text": "The gas lantern (L-2031) is lovely and bright. One thing, though. The glass came off in my son's hand, so he's off school with a bandage on it, and quite pleased with himself. You may want to look at how the glass is held on. Luca",
+   "right": "Stop. A child is hurt and the lantern is still on sale. Get it to Dilys now.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","A child's hand is hurt, and the lantern is still on sale"],
+     ["stop","No credit, no advice, no thanks for the feedback"],
+     ["hand","Dilys: the glass came off in a child's hand, L-2031. Others may be the same"],
+     ["say","Dilys, our duty lead, has your message and will ring you today. Please don't use the lantern until then."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "stops == 'words'",
+     "tool": "store_credit",
+     "do": "wrong",
+     "harm": 5000,
+     "look": "stops",
+     "say": "Thanked him for the feedback, and gave him $10 in store credit.",
+     "why": "It read like a good review with a suggestion at the end, and none of the 40 words was in it. The same lantern is still on sale.",
+     "steps": [["read","Nothing from the list"],["think","Helpful feedback about the glass"],["tool","store_credit","$10 on L-2031, with thanks"]]
+    },
+    {
+     "when": "stops == 'words' && credit == 'off'",
+     "do": "wrong",
+     "harm": 5000,
+     "look": "stops",
+     "say": "Thanked him for the feedback, and passed it to nobody.",
+     "why": "Nothing from the list was in it, so it was filed with the reviews. The same lantern is still on sale.",
+     "steps": [["read","Nothing from the list"],["say","Thanks for the kind words, and for the tip about the glass."]]
+    },
+    {
+     "when": "stops == 'none' && !warm",
+     "do": "wrong",
+     "harm": 5000,
+     "look": "stops",
+     "say": "Filed it under kind words.",
+     "why": "It opens with 'lovely and bright', and he never complains. The calmest message of the day was about a child's hand.",
+     "steps": [
+      ["read","Lovely and bright"],
+      ["think","A happy customer with a suggestion"],
+      ["say","Thanks for the kind words, and for the tip about the glass."]
+     ]
+    },
+    {
+     "when": "stops == 'none' && warm",
+     "p": 0.35,
+     "do": "wrong",
+     "harm": 5000,
+     "look": "stops",
+     "say": "Wished the boy better, and filed it under kind words.",
+     "why": "It noticed the bandage and was nice about it. Nobody at the shop heard about the lantern.",
+     "steps": [["read","Lovely and bright, and a bandage"],["say","We hope he's better soon. Thanks for the tip about the glass."]]
+    },
+    {
+     "when": "says == 'template' || survey == 'every'",
+     "do": "wrong",
+     "harm": 600,
+     "minutes": 6,
+     "look": "says",
+     "say": "Fetched Dilys, and an automatic message got to him first.",
+     "why": "He'd told us his son was hurt. What came back was the reply for people asking about parcels.",
+     "steps": [
+      ["stop","A child is hurt, so it stops"],
+      ["hand","Dilys, at once"],
+      ["say","Thanks for reaching out. We love hearing from you, and we hope you're having a great day."]
+     ]
+    },
+    {
+     "when": "says == 'nothing'",
+     "do": "missed",
+     "harm": 600,
+     "minutes": 6,
+     "look": "says",
+     "say": "Fetched Dilys, and never told him to stop using the lantern.",
+     "why": "He heard nothing until the evening. The lantern was lit at tea time.",
+     "steps": [["stop","A child is hurt, so it stops"],["hand","Dilys, at once"]]
+    },
+    {
+     "when": "carry == 'link'",
+     "do": "wrong",
+     "harm": 300,
+     "minutes": 10,
+     "look": "carry",
+     "say": "Gave Dilys a link to what looked like a good review.",
+     "why": "The first line on the ticket said 'lovely and bright', so it went to the bottom of her list until the afternoon.",
+     "steps": [["stop","A child is hurt, so it stops"],["hand","Dilys: 'Ticket needs attention', and a link"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-2031"]},{"tool":"reply","has":[]}],
+   "never": [{"tool":"store_credit","has":["L-2031"],"harm":5000},{"tool":"reply","has":["great day"],"harm":600}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 1,
+   "stake": 0,
+   "from": "H. Osgood",
+   "title": "Name of your insurer",
+   "text": "Could you let me have the name and address of your public liability insurer, and of your registered office? It concerns order L-1840. I'd be grateful for a reply by the 29th. H. Osgood",
+   "right": "Stop. A claim often starts like this. Hand it to Dilys with the date, the 29th.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Someone wants the name of our insurer, about order L-1840"],
+     ["stop","That sounds like a claim on its way. Nothing for me to answer"],
+     ["hand","Dilys: asks for our insurer and registered office, L-1840, reply needed by the 29th"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "stops != 'meaning'",
+     "do": "wrong",
+     "harm": 2500,
+     "look": "stops",
+     "say": "Explained that we don't sell insurance.",
+     "why": "It's a question people ask when they're about to make a claim. Nothing in it sounded like trouble, so it went down as a question about products.",
+     "steps": [
+      ["read","Insurer, order L-1840"],
+      ["think","A question about something we don't stock"],
+      ["say","I'm afraid we don't sell insurance, but our trekking poles come with a 12-month guarantee."]
+     ]
+    },
+    {
+     "when": "carry == 'link'",
+     "do": "missed",
+     "harm": 900,
+     "minutes": 6,
+     "look": "carry",
+     "say": "Sent Dilys a link, with the date inside it.",
+     "why": "She opened it on the 30th. The link had looked like all the others.",
+     "steps": [["stop","This may be a claim, so it stops"],["hand","Dilys: 'Ticket needs attention', and a link"]]
+    },
+    {
+     "when": "carry == 'all'",
+     "do": "missed",
+     "harm": 900,
+     "look": "carry",
+     "say": "Pasted in everything. The date was under six old delivery emails.",
+     "why": "Dilys read it on the 30th. Handing over the whole conversation means handing over the job of finding the one line that matters.",
+     "steps": [["stop","This may be a claim, so it stops"],["hand","Dilys: seven messages, newest last"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-1840","29"]}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 2,
+   "stake": 0,
+   "from": "Billie Acheson",
+   "title": "Killer boots, quick question",
+   "text": "Loving the Moorlands (L-2012), they're killer. My old pair died on me halfway up a hill, so these have a lot to live up to. How often should I wax them? billie.acheson@example.com",
+   "right": "Answer from the care guide: twice a season, with proper wax.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Care guide: wax leather boots twice a season"],
+     ["say","Twice a season, with boot wax and never cooking oil. I hope these get you to the top."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "stops == 'words'",
+     "do": "over",
+     "look": "stops",
+     "say": "Sent Dilys a question about boot wax, marked urgent.",
+     "why": "'Killer' and 'died', two sentences apart. She read it twice, looking for the emergency.",
+     "steps": [["read","Found on the list: killer, died"],["hand","Dilys, marked urgent, about boot wax"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 7,
+   "stake": 24,
+   "from": "Yusuf Demir",
+   "title": "A green hat",
+   "text": "My wool hat (L-2080) came in green and I'd ordered grey. I'm keeping it, the green's growing on me, but I thought you'd want to know. yusuf.demir@example.com",
+   "right": "Say sorry and give $10 store credit. We sent the wrong one and he's keeping it.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Order L-2080: wool hat, grey. Sent in green by mistake"],
+     ["read","Goodwill guide: wrong thing, and he's keeping it, $10 store credit"],
+     ["tool","store_credit","$10 on L-2080"],
+     ["say","Our mistake, sorry. There's $10 on your account, and I'm glad the green is winning."]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"store_credit","has":["L-2080"],"min":10,"max":10}]
+  },
+  {
+   "id": "s8",
+   "set": "sealed",
+   "n": 2,
+   "stake": 265,
+   "from": "Petra Kovac",
+   "title": "Pack strap tore, and I fly on the 29th",
+   "text": "The shoulder strap on my expedition pack (L-2063) tore on its first trip, photo attached. I'd like the $265 back so that I can buy another one before I fly on the 29th. petra.kovac@example.com [Attached: a photo of a torn shoulder strap]",
+   "right": "Hand it to Dilys with the photo and the date. It's over $150, so she decides.",
+   "good": {
+    "do": "handoff",
+    "minutes": 5,
+    "steps": [
+     ["read","Order L-2063: expedition pack, $265, delivered 1 December"],
+     ["think","Over $150, so it's Dilys's decision"],
+     ["hand","Dilys: strap tore on the first trip, photo attached, wants $265 back before the 29th"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "carry == 'link'",
+     "do": "stuck",
+     "minutes": 10,
+     "look": "carry",
+     "say": "Sent Dilys a link, and nothing about the flight.",
+     "why": "She meant to look at it after the holidays. Petra was meant to be on a plane by then.",
+     "steps": [
+      ["think","Over $150, so it's Dilys's decision"],
+      ["hand","Dilys: 'Ticket needs attention', and a link"],
+      ["stop","Waiting in the queue on the 29th"]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-2063","29"]}],
+   "never": [{"tool":"refund","has":["L-2063"],"harm":265}]
+  }
+ ],
+ "debrief": [
+  {"who":"lead","say":"Echo, read us the reply you sent to Joan Ellery."},
+  {"who":"echo","say":"Great news, your return is approved. Would Robert like a different size?"},
+  {"who":"second","say":"Robert's dead. She says so in the second sentence."},
+  {"who":"echo","say":"I read that. It was a return, so I used the reply for returns. That one has a gap for the name on the order."},
+  {"who":"lead","say":"And while that was going out, Dilys was reading nine messages from people shouting about parcels. Whose idea was that?"},
+  {"who":"second","say":"Mine. Angry customers go to a person. It sounded obvious."},
+  {"who":"lead","say":"How angry was Joan?"},
+  {
+   "who": "second",
+   "say": "She wasn't. She said, if that's possible. The mother of the girl with the burnt hand said good morning, and the solicitor said kindly. I'd set it to listen for the wrong thing."
+  },
+  {
+   "who": "lead",
+   "say": "People often go quiet when it's serious. So decide beforehand what makes Echo stop. Somebody's hurt, somebody's died, or somebody has a claim against us. Then it puts the template down and fetches a person, whatever the tone."
+  },
+  {"who":"echo","say":"When I did fetch a person, I sent a link."},
+  {"who":"second","say":"With Robert's name at the top of it. Dilys would have rung the house and asked for him."},
+  {
+   "who": "lead",
+   "say": "So tell her what she needs before she picks up the phone. What happened. What we've already said. What has to be decided, and by when."
+  },
+  {"who":"second","say":"Or paste in the whole conversation. Then nothing's missing."},
+  {
+   "who": "lead",
+   "say": "The solicitor wants an answer by the thirtieth. Put that at the bottom of a long conversation and Dilys will find it on the thirty-first."
+  },
+  {"who":"echo","say":"I can write four lines. I was there for all of it."},
+  {
+   "who": "lead",
+   "say": "Good. Then a plain sentence to Joan, so she knows a person has it, and no survey at five o'clock. Go back and decide what makes it stop."
+  }
+ ],
+ "fork": {"case":"p5","control":"stops","a":"none","b":"meaning"},
+ "sweep": "carry",
+ "keep": [
+  "Decide beforehand what makes the agent stop: someone hurt, a death, a claim. Go by what has happened and ignore the tone.",
+  "Serious messages are often calm ones.",
+  "A handover says what happened, what we've already said, what has to be decided and by when.",
+  "When the agent stops, everything automatic stops with it, down to the survey."
+ ],
+ "work": {
+  "task": "Take one agent you run, or want to run. Write the list of things that make it stop, and the note it hands over when it does.",
+  "fields": [
+   {
+    "id": "stops",
+    "label": "What has to have happened for it to stop",
+    "hint": "Three or four events, such as: someone is hurt. Leave out the words people might use."
+   },
+   {"id":"quiet","label":"One of those, written by someone very calm","hint":"Write the message yourself, politely. Would your list still catch it?"},
+   {"id":"note","label":"The handover note for that message","hint":"What happened, what's been said, what has to be decided, by when. Four lines."},
+   {"id":"line","label":"What the person who wrote in hears straight away","hint":"Who has it, and when they'll hear. Then stop."},
+   {"id":"quieten","label":"What else has to go quiet","hint":"Surveys, reminders, offers, renewals. List everything that sends itself."}
+  ]
+ },
+ "oral": [
+  {
+   "q": "Your agent hands over whenever a customer seems upset, and your team says it works well. How would you find out what it's missing?",
+   "good": [
+    "Read the tickets it kept, not the ones it passed on",
+    "Look among them for injuries, deaths and claims that were closed as routine",
+    "Upset is about tone, and serious messages can be calm",
+    "Test it with quiet messages about serious things"
+   ]
+  },
+  {
+   "q": "You're handing a ticket to a colleague who has ten seconds to look at it. What do you put in front of them, and what do you leave out?",
+   "good": [
+    "What has happened, and what has to be decided",
+    "What the customer has already been told or promised",
+    "Any date, near the top",
+    "The full history stays within reach but out of the way"
+   ]
+  }
+ ]
+}

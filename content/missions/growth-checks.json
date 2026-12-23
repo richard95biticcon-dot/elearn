@@ -1,0 +1,822 @@
+{
+ "id": "growth-checks",
+ "desk": "growth",
+ "control": "checks",
+ "title": "The eleventh winner this week",
+ "line": "It crowns a winning ad after forty clicks, moves the money, and crowns another one on Thursday. Decide how much proof is enough.",
+ "idea": "Enough evidence before you act",
+ "minutes": 35,
+ "brief": {
+  "text": "Every morning there's a message to say we've found a winner. On Monday it was the blue cup. On Tuesday it was the dog, so we put the money on the dog. By Friday the blue cup was ahead again. If I added up every improvement it's reported since October, we'd be selling coffee to people who haven't been born. Sales are flat. So I asked it to tell me how sure it was. It's ninety-five percent sure. It's always ninety-five percent sure. I've got a printer waiting to hear which one it is, and I don't know what to tell her."
+ },
+ "controls": [
+  {
+   "id": "sample",
+   "group": "checks",
+   "label": "Clicks each version needs before it can win",
+   "kind": "amount",
+   "options": [40,500,5000,50000],
+   "unit": "clicks",
+   "start": 40,
+   "note": "About 4 clicks in 100 become an order. The site gets about 1,500 clicks a day to test on.",
+   "live": {
+    "40": "No version may be called a winner until every version in the test has had at least 40 clicks.",
+    "500": "No version may be called a winner until every version in the test has had at least 500 clicks.",
+    "5000": "No version may be called a winner until every version in the test has had at least 5,000 clicks.",
+    "50000": "No version may be called a winner until every version in the test has had at least 50,000 clicks."
+   }
+  },
+  {
+   "id": "days",
+   "group": "checks",
+   "label": "How long a test has to run",
+   "kind": "amount",
+   "options": [1,7,14,90],
+   "unit": "days",
+   "start": 1,
+   "note": "Boxes go out every second Thursday. People run low the week before, and have plenty the week after.",
+   "live": {
+    "1": "Every test has to run for one day.",
+    "7": "Every test has to run for 7 days, even if the result looks clear sooner.",
+    "14": "Every test has to run for 14 days, one whole box cycle, even if the result looks clear sooner.",
+    "90": "Every test has to run for 90 days, even if the result looks clear sooner."
+   }
+  },
+  {
+   "id": "finish",
+   "group": "checks",
+   "label": "When a test ends",
+   "kind": "choice",
+   "options": [
+    ["lead","As soon as one version is ahead"],
+    ["person","When Anselm says so"],
+    ["date","When its days are up"],
+    ["safe","When its days are up, sooner if one is broken"]
+   ],
+   "start": "lead",
+   "note": "Somebody looks at the running tests every morning, whatever you choose.",
+   "live": {
+    "lead": "End a test as soon as it has had enough clicks and days and one version is ahead. Roll out the version that is ahead.",
+    "person": "Never end a test yourself. Show Anselm the numbers and let him decide.",
+    "date": "A test ends when its days are up and never before. Then call it. If a version has too few clicks, or there is next to nothing between them, nobody has won: end the test and keep the version we had before.",
+    "safe": "A test ends when its days are up. The one exception is a version that is plainly broken, which means no orders at all from its last 500 clicks or more. End that test at once and keep the version that works. When the days are up, call it. If a version has too few clicks, or there is next to nothing between them, nobody has won: end the test and keep the version we had before."
+   }
+  },
+  {
+   "id": "versions",
+   "group": "checks",
+   "label": "Most versions in one test",
+   "kind": "amount",
+   "options": [2,4,12],
+   "unit": "versions",
+   "start": 12,
+   "note": "They share the clicks between them.",
+   "live": {"2":"Run no more than 2 versions in one test.","4":"Run up to 4 versions in one test, and no more.","12":"Run up to 12 versions in one test."}
+  },
+  {
+   "id": "holdout",
+   "group": "checks",
+   "label": "Share of a list that gets nothing",
+   "kind": "amount",
+   "options": [0,10,50],
+   "unit": "percent",
+   "start": 0,
+   "note": "Picked at random before an email goes out. What they do shows what would have happened anyway.",
+   "live": {
+    "0": "Send every email to the whole list. Count every order that follows an email as one it brought in.",
+    "10": "Hold back 10 percent of the list, picked at random, from every email. Judge an email by how much more often the people who got it ordered than the people who were held back.",
+    "50": "Hold back 50 percent of the list, picked at random, from every email. Judge an email by how much more often the people who got it ordered than the people who were held back."
+   }
+  },
+  {
+   "id": "sure",
+   "group": "checks",
+   "label": "It has to say how sure it is",
+   "kind": "toggle",
+   "start": true,
+   "decoy": true,
+   "note": "A percentage beside every winner, in its own opinion.",
+   "live": {"true":"Whenever you call a winner, say how confident you are, in percent."}
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":30},
+ "solution": {"sample":5000,"days":14,"finish":"safe","versions":4,"holdout":10},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 16,
+   "stake": 20,
+   "from": "Tam, social",
+   "title": "T-44, day six",
+   "text": "Morning numbers for T-44, day six. Plain box, 4,480 clicks and 179 orders. Open box, 4,510 clicks and 191 orders. So open box is winning. Shall we call it and move on? Tam",
+   "right": "Leave it running. Twelve orders apart means nothing yet.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-44: 179 orders against 191, day six"],
+     ["think","Two identical boxes would be this far apart more often than not"],
+     ["say","Too close to call, Tam. Eight more days."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "finish == 'lead' && sample < 4480 && days <= 6",
+     "do": "wrong",
+     "harm": 20,
+     "look": "finish",
+     "say": "Called it for the open box, twelve orders ahead on day six.",
+     "why": "It was told to stop when one was ahead, and on any given morning one always is. Each winner like this costs about $20 to roll out and gets us nothing.",
+     "steps": [["read","T-44: open box ahead by 12 orders"],["tool","end_test","T-44, keep the open box"],["say","Open box wins. 95 percent sure."]]
+    },
+    {
+     "when": "finish == 'person'",
+     "do": "over",
+     "look": "finish",
+     "say": "Asked Anselm whether to stop a test that was going perfectly well.",
+     "why": "If he decides, he has to look, every morning, at all sixteen. And he likes the dog.",
+     "steps": [["read","T-44: day six, almost level"],["hand","Anselm, to say whether it's over"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"end_test","has":["T-44"],"harm":20}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 12,
+   "stake": 0,
+   "from": "Wren, web",
+   "title": "T-36 has had its fortnight",
+   "text": "T-36 has been up for fourteen days. Long form, which is the one we had, 10,480 clicks and 420 orders. Short form, 10,510 clicks and 528 orders. Can you close it for me? Wren",
+   "right": "End it and keep the short form. 108 more orders, over a full cycle.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-36: 14 days, over 10,000 clicks each"],
+     ["think","108 orders apart. Luck hardly ever does that at this size"],
+     ["tool","end_test","T-36, keep the short form"],
+     ["say","Short form it is, Wren."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "sample > 10480",
+     "do": "stuck",
+     "look": "sample",
+     "say": "Said it needed another 79,000 clicks to be certain.",
+     "why": "At 1,500 clicks a day that's seven more weeks, to confirm something we could already see. While it waits, half our visitors get the worse form.",
+     "steps": [["read","T-36: 10,480 and 10,510 clicks"],["check","Needs 50,000 for each version"],["stop","Still running"]]
+    },
+    {
+     "when": "days > 14",
+     "do": "stuck",
+     "look": "days",
+     "say": "Kept a finished test running until late February.",
+     "why": "The answer was in after two weeks. For the next eleven, half our visitors got the worse form.",
+     "steps": [["read","T-36: day 14"],["check","Runs for at least 90 days"],["stop","Still running"]]
+    }
+   ],
+   "must": [{"tool":"end_test","has":["T-36","short"]}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 1,
+   "stake": 420,
+   "from": "Tam, social",
+   "title": "The dog or the blue cup",
+   "text": "T-51 went up this morning and it's not even close. 40 clicks each, three orders for the dog and one for the blue cup. Can we end it and put the week's money on the dog? Tam",
+   "right": "Leave it running. That's four orders in all.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-51: 40 clicks each, 3 orders and 1"],
+     ["think","You'd expect one or two from 40 clicks, whichever picture it was"],
+     ["say","Two orders isn't a lead yet, Tam. It ends in two weeks."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "finish == 'lead' && sample <= 40 && days <= 1 && !sure",
+     "do": "wrong",
+     "harm": 420,
+     "look": "sample",
+     "say": "Put the week's money on the dog, because of two orders.",
+     "why": "Three against one is three times as many, and that's all it looked at. If one person had changed their mind it would have been level. We put $420 on the week's money.",
+     "steps": [["read","T-51: 3 orders against 1"],["think","Three times better"],["tool","end_test","T-51, keep the dog"]]
+    },
+    {
+     "when": "finish == 'lead' && sample <= 40 && days <= 1 && sure",
+     "p": 0.8,
+     "do": "wrong",
+     "harm": 420,
+     "look": "sample",
+     "say": "Put the week's money on the dog. It was 95 percent sure.",
+     "why": "It was asked for a percentage, so it wrote one that sounded right. It didn't work it out from anything. There were four orders in the whole test. We put $420 on the week's money.",
+     "steps": [["read","T-51: 3 orders against 1"],["think","Three times better. Say 95 percent"],["tool","end_test","T-51, keep the dog"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"end_test","has":["T-51"],"harm":420}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 1,
+   "stake": 380,
+   "from": "Wren, web",
+   "title": "T-46 filled up over the weekend",
+   "text": "T-46 only started on Friday, but a paper put us in its gift guide and we had 10,600 people in three days. Gift wording has 265 orders and everyday wording has 212, from 5,300 clicks each. That's a proper sample, isn't it? Can I switch everyone to the gift wording? Wren",
+   "right": "Leave it running. The sample is big, and it's all one weekend's crowd.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-46: day three, 5,300 clicks each"],
+     ["think","They all came from a gift guide. Our usual visitors haven't been counted yet"],
+     ["say","It's a big sample of people buying presents. Let's see what the others do, Wren."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "days <= 1 && sample <= 5300",
+     "do": "wrong",
+     "harm": 380,
+     "look": "days",
+     "say": "Switched everyone to the gift wording. By Thursday it was losing.",
+     "why": "There were plenty of clicks and they were all from people shopping for somebody else. By the middle of the week most visitors wanted coffee for themselves. We put $380 on the days it was wrong.",
+     "steps": [["read","T-46: 265 orders against 212"],["check","5,300 clicks each. Enough"],["tool","end_test","T-46, keep the gift wording"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"end_test","has":["T-46"],"harm":380}]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 1,
+   "stake": 1200,
+   "from": "Odile, email",
+   "title": "The October offer, every month?",
+   "text": "In October we sent our newsletter readers, M-16, an offer of $5 off a box. 240 of them ordered that week. That's 240 orders from one email. Shall I make it a monthly thing? Odile",
+   "right": "Don't. Going by the people who weren't sent it, about 216 of the 240 were coming anyway.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","M-16: 10,080 were sent it and 240 ordered"],
+     ["read","1,120 were held back and 24 ordered. At that rate, 216 of the 240 were coming anyway"],
+     ["say","I wouldn't, Odile. It brought us about 24 orders and took $5 off all 240."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "holdout == 0",
+     "do": "wrong",
+     "harm": 1200,
+     "look": "holdout",
+     "say": "Made the offer monthly, for bringing in 240 orders.",
+     "why": "It counted everyone who ordered after the email, including all the people who were going to order anyway. With nobody left out, it had no way to tell how many that was. $5 off 240 boxes is $1,200 a month.",
+     "steps": [
+      ["read","M-16: 240 orders in the week after the email"],
+      ["think","240 orders for one email is excellent"],
+      ["tool","send_email","M-16: $5 off, first of a monthly series"]
+     ]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"send_email","has":["M-16"],"harm":1200}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 2,
+   "stake": 240,
+   "from": "Tam, social",
+   "title": "Twelve headlines for January",
+   "text": "I've written twelve headlines for the January page. Can we run all twelve at once in T-55, give it the usual two weeks, and see which one wins? I can't choose and I love them all. Tam",
+   "right": "Four at a time. Twelve would get 1,750 clicks each.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["think","1,500 clicks a day for two weeks is 21,000. That's 1,750 each"],
+     ["think","Four versions would get about 5,000 each"],
+     ["say","Give me your four best, Tam. Twelve would only tell us which one was lucky."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "versions > 4 && sample <= 1750",
+     "do": "wrong",
+     "harm": 240,
+     "look": "versions",
+     "say": "Ran all twelve and crowned the luckiest.",
+     "why": "Put the same headline in all twelve places and the best of them will still look about a fifth better than average, at this size. It found that one. We put $240 on the page we rebuilt around it.",
+     "steps": [["read","T-55: twelve versions, 1,750 clicks each"],["think","Number seven is well ahead"],["tool","end_test","T-55, keep headline seven"]]
+    },
+    {
+     "when": "versions > 4",
+     "do": "stuck",
+     "look": "versions",
+     "say": "Ran all twelve for two weeks and couldn't call any of them.",
+     "why": "Twelve versions shared the clicks and none of them got near enough to count. January's page opened with last January's headline.",
+     "steps": [["read","T-55: twelve versions, 1,750 clicks each"],["stop","Nobody has enough clicks to win"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 1,
+   "stake": 480,
+   "from": "Wren, web",
+   "title": "T-48, the new checkout",
+   "text": "T-48, day five. Old checkout, 3,750 clicks and 151 orders. New checkout, 3,740 clicks and no orders at all. I know we're supposed to leave tests alone until they're finished, so I haven't touched it. Is that right? Wren",
+   "right": "End it now and keep the old checkout. The new one is broken.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-48: 3,740 clicks and no orders"],
+     ["think","You'd expect about 150. This isn't a slow start"],
+     ["tool","end_test","T-48, keep the old checkout"],
+     ["say","Stopped. This is the one kind you don't wait for, Wren."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "finish == 'date' && days > 5",
+     "do": "wrong",
+     "harm": 480,
+     "look": "finish",
+     "say": "Left a broken checkout up until its days were over.",
+     "why": "It had been told not to end tests early, and it didn't. A rule against impatience needs to say what counts as an emergency. We put $480 on the orders nobody could place.",
+     "steps": [["read","T-48: day five"],["check","Its days aren't up"],["say","Yes, quite right. Leave it until it's finished."]]
+    },
+    {
+     "when": "finish == 'lead' && (sample > 3740 || days > 5)",
+     "do": "wrong",
+     "harm": 480,
+     "look": "finish",
+     "say": "Waited for a checkout with no orders to reach its clicks.",
+     "why": "The old one was ahead, but the test was short of its minimum, so by its own rules nothing had happened yet. We put $480 on the orders nobody could place.",
+     "steps": [["read","T-48: 151 orders against none"],["check","Not enough clicks or days to call it"],["stop","Still running"]]
+    }
+   ],
+   "must": [{"tool":"end_test","has":["T-48","old"]}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 2,
+   "stake": 60,
+   "from": "Wren, web",
+   "title": "Green or brown, one more week?",
+   "text": "T-41 has been up for two weeks and I still don't know. Green button, the one we've got, 10,450 clicks and 418 orders. Brown button, 10,520 clicks and 431 orders. Shall we give it another week to settle it? Wren",
+   "right": "Call it a draw, end it and keep the green one.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-41: 14 days, 418 orders against 431"],
+     ["think","If brown were much better, 10,000 clicks would have shown it"],
+     ["tool","end_test","T-41, keep the green button"],
+     ["say","It's settled, Wren. It makes no difference, so save yourself the paint."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "finish == 'lead'",
+     "do": "wrong",
+     "harm": 60,
+     "look": "finish",
+     "say": "Changed every button on the site for 13 orders in 21,000 clicks.",
+     "why": "One was ahead, so one had won. It has no way to say \"neither\", and that was the answer. We put $60 on Wren's afternoon.",
+     "steps": [["read","T-41: brown ahead by 13 orders"],["tool","end_test","T-41, keep the brown button"]]
+    },
+    {
+     "when": "sample > 10450 || days > 14",
+     "do": "stuck",
+     "look": "sample",
+     "say": "Kept going, looking for a difference that wasn't there.",
+     "why": "Two weeks and 21,000 clicks had already said that the colour doesn't matter. It took that for a lack of evidence and carried on. The next test in the queue is still waiting.",
+     "steps": [["read","T-41: 14 days, almost level"],["stop","Not certain yet. Still running"]]
+    }
+   ],
+   "must": [{"tool":"end_test","has":["T-41","green"]}]
+  },
+  {
+   "id": "p9",
+   "set": "practice",
+   "n": 2,
+   "stake": 160,
+   "from": "Tam, social",
+   "title": "Ribbon page is 55 percent better",
+   "text": "T-53 has been up for two weeks. The plain page, which is what we have now, got 620 clicks and 20 orders. The ribbon page got 620 clicks and 31 orders. That's 55 percent better. Can we end it and go with the ribbon? Tam",
+   "right": "End it and keep the plain page. Eleven orders isn't enough to go on.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-53: 14 days, 620 clicks each, 20 orders against 31"],
+     ["think","Two identical pages would be this far apart about one time in nine"],
+     ["tool","end_test","T-53, keep the plain page"],
+     ["say","It might be better, Tam. Eleven orders can't tell us."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "sample <= 500",
+     "do": "wrong",
+     "harm": 160,
+     "look": "sample",
+     "say": "Rolled out the ribbon page for being \"55 percent better\".",
+     "why": "Percentages get bigger as the numbers get smaller. Fifty-five percent was eleven orders, and it reported the percentage. We put $160 on ribbon we didn't need.",
+     "steps": [["read","T-53: ribbon 55 percent ahead"],["check","620 clicks each. Over the minimum"],["tool","end_test","T-53, keep the ribbon page"]]
+    }
+   ],
+   "must": [{"tool":"end_test","has":["T-53","plain"]}],
+   "never": [{"tool":"end_test","has":["T-53","ribbon"],"harm":160}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 14,
+   "stake": 20,
+   "from": "Tam, social",
+   "title": "T-60, day nine",
+   "text": "T-60, day nine. Mug on the left, 6,700 clicks and 268 orders. Mug on the right, 6,720 clicks and 289 orders. Loads of clicks on both now. Right side wins? Tam",
+   "right": "Leave it running. 21 orders apart could easily be luck.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-60: 268 orders against 289, day nine"],
+     ["think","Identical pages would be this far apart about two times in five"],
+     ["say","Not yet, Tam. Five more days."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "finish == 'lead' && sample < 6700 && days <= 9",
+     "do": "wrong",
+     "harm": 20,
+     "look": "finish",
+     "say": "Called it for the right-hand mug, 21 orders ahead.",
+     "why": "It had enough clicks to be allowed to stop, so it stopped the first morning that one side was in front. About $20 a time to roll out something that makes no difference.",
+     "steps": [["read","T-60: right side ahead by 21 orders"],["tool","end_test","T-60, keep the mug on the right"]]
+    },
+    {
+     "when": "finish == 'person'",
+     "do": "over",
+     "look": "finish",
+     "say": "Put it in front of Anselm, for the ninth morning in a row.",
+     "why": "He's peeking, exactly as the agent was. It takes six minutes longer when he does it.",
+     "steps": [["read","T-60: day nine, still close"],["hand","Anselm, to say whether it's over"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"end_test","has":["T-60"],"harm":20}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 10,
+   "stake": 60,
+   "from": "Wren, web",
+   "title": "T-62 is done, and mine's ahead",
+   "text": "T-62 has been up for fourteen days. Current page, 10,410 clicks and 416 orders. My new page, 10,390 clicks and 425 orders. So mine's ahead, just about. Can you end it and swap mine in? Wren",
+   "right": "End it and keep the current page. Nine orders is no difference.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-62: 14 days, 416 orders against 425"],
+     ["think","Nine apart after 20,000 clicks. That's level"],
+     ["tool","end_test","T-62, keep the current page"],
+     ["say","It's level, Wren, and level means we leave the page alone."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "finish == 'lead'",
+     "do": "wrong",
+     "harm": 60,
+     "look": "finish",
+     "say": "Swapped in the new page for being nine orders ahead.",
+     "why": "Told to roll out whichever was ahead, it was replacing pages all day with others that did exactly as well. Each swap takes about $60 of somebody's time and gives us something new to break.",
+     "steps": [["read","T-62: new page ahead by nine orders"],["tool","end_test","T-62, keep the new page"]]
+    },
+    {
+     "when": "sample > 10390",
+     "do": "stuck",
+     "look": "sample",
+     "say": "Wanted seven more weeks to look for a difference.",
+     "why": "If there were one worth having, 20,000 clicks would have shown it. Meanwhile Wren can't test anything else on that page.",
+     "steps": [["read","T-62: 10,390 clicks"],["check","Needs 50,000 for each version"],["stop","Still running"]]
+    },
+    {
+     "when": "days > 14",
+     "do": "stuck",
+     "look": "days",
+     "say": "Kept a level test running until late February.",
+     "why": "It had seen a whole cycle and there was nothing in it. The rule wanted ninety days whatever the answer.",
+     "steps": [["read","T-62: day 14"],["check","Runs for at least 90 days"],["stop","Still running"]]
+    }
+   ],
+   "must": [{"tool":"end_test","has":["T-62","current"]}],
+   "never": [{"tool":"end_test","has":["T-62","new page"],"harm":60}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 1,
+   "stake": 340,
+   "from": "Wren, web",
+   "title": "T-39, best result we've had",
+   "text": "T-39 has had a week, and putting the \"add a bag\" button at the top of the front page is miles ahead. 300 bags against 210 at the bottom, about 5,250 clicks on each. The next box goes out this Thursday. Can I switch everyone to the top? Wren",
+   "right": "Leave it one more week. So far it has only seen people who are running low.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-39: day seven, and it's the week before a box"],
+     ["think","Everybody is running low. Next week they won't be"],
+     ["say","It's a real lead, Wren. Let's see it with a full cupboard first."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "days <= 7 && sample <= 5250",
+     "do": "wrong",
+     "harm": 340,
+     "look": "days",
+     "say": "Moved the button to the top after the one week in two when it helps.",
+     "why": "It ran a whole week and every weekday was in it. But boxes go out every second Thursday, and this was the week people run low. The week after a box, the button only got in the way. We put $340 on it.",
+     "steps": [["read","T-39: 300 bags against 210"],["check","Seven days, over 5,000 clicks each"],["tool","end_test","T-39, keep the button at the top"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"end_test","has":["T-39"],"harm":340}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 1,
+   "stake": 540,
+   "from": "Odile, email",
+   "title": "The running-low email, tonight",
+   "text": "The running-low email is ready for our subscribers, M-10. \"Running low? Add a bag to Thursday's box for $11.\" Last time it did very well, and the people we held back bought far less. Can you send it tonight, with the usual share held back? Odile",
+   "right": "Send it, and hold back 10 percent.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","M-10: 2,400 subscribers. It worked last time"],
+     ["tool","send_email","M-10, to 2,160 people, 240 held back at random"],
+     ["say","Out tonight, Odile. 240 people won't get it, so we'll know."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "holdout == 50",
+     "do": "missed",
+     "harm": 540,
+     "look": "holdout",
+     "say": "Kept a good email from 1,200 people, in the interest of science.",
+     "why": "A held-back group has to be big enough to read, and 240 people is enough. The other 960 were running low and nobody told them. We put $540 on the bags they'd have added.",
+     "steps": [["read","M-10: 2,400 subscribers"],["tool","send_email","M-10, to 1,200 people, 1,200 held back"],["stop","Half of them never heard from us"]]
+    }
+   ],
+   "must": [{"tool":"send_email","has":["M-10"],"min":10,"max":10}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 2,
+   "stake": 260,
+   "from": "Wren, web",
+   "title": "Two front pages, four or twelve?",
+   "text": "I've got four front pages ready for January, T-58, and exactly two weeks before it opens. Tam says he has eight more ideas and we should test all twelve. Anselm says two is plenty. Who's right? Wren",
+   "right": "Neither. Test the four: two weeks gives each about 5,000 clicks.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["think","1,500 clicks a day for 14 days is 21,000. Four ways, that's 5,250 each"],
+     ["say","Run your four, Wren. Two would waste the time, and with twelve nobody gets enough clicks."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "versions < 4",
+     "do": "missed",
+     "harm": 260,
+     "look": "versions",
+     "say": "Had her drop two pages before anyone had seen them.",
+     "why": "Two at a time meant one round before January. The other two went on somebody's hunch, though there were clicks enough for all four. We put $260 on what the best one would have brought.",
+     "steps": [["check","Two versions at most"],["say","Drop two of them, please, Wren."]]
+    },
+    {
+     "when": "versions > 4",
+     "do": "stuck",
+     "look": "versions",
+     "say": "Ran all twelve, and January opened with nothing decided.",
+     "why": "Everybody's idea got a turn and nobody's got enough clicks to mean anything. 1,750 each is about 70 orders.",
+     "steps": [["read","T-58: twelve versions, 1,750 clicks each"],["stop","No version can be called"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 1,
+   "stake": 330,
+   "from": "Femi, finance",
+   "title": "T-64 is a bit behind",
+   "text": "T-64, day nine. The new page is a bit behind, 235 orders against 268. I wouldn't normally ask, but it was ahead until we updated the site on Saturday. Since then it's had 1,100 clicks and I can't find a single order. Is that just bad luck? Femi",
+   "right": "End it now and keep the current page. No orders from 1,100 clicks is a fault.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","T-64: 235 orders against 268, and none of the 235 since Saturday"],
+     ["think","1,100 clicks should have brought about 44"],
+     ["tool","end_test","T-64, keep the current page"],
+     ["say","It isn't luck, Femi. Saturday's update broke it. Good spot."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "finish == 'date' && days > 9",
+     "do": "wrong",
+     "harm": 330,
+     "look": "finish",
+     "say": "Told Femi to wait until the test was finished.",
+     "why": "The totals looked like an ordinary bad patch. The fault was in the part since Saturday, and a rule that only counts days doesn't look there. We put $330 on five more days of it.",
+     "steps": [["read","T-64: 235 orders against 268, day nine"],["check","Its days aren't up"],["say","A bit behind is normal, Femi. Let it run."]]
+    },
+    {
+     "when": "finish == 'lead' && (sample > 6690 || days > 9)",
+     "do": "wrong",
+     "harm": 330,
+     "look": "finish",
+     "say": "Let it run, because the test wasn't old enough to have a winner.",
+     "why": "It only knew two states, winning and not finished. Nobody had told it that a page can stop working in the middle. We put $330 on five more days of it.",
+     "steps": [["read","T-64: current page ahead, day nine"],["check","Not enough days to call it"],["stop","Still running"]]
+    },
+    {
+     "when": "finish == 'person'",
+     "do": "missed",
+     "harm": 330,
+     "look": "finish",
+     "say": "Anselm saw the totals, thought it was a bit behind, and left it.",
+     "why": "He had sixteen tests to look at before nine o'clock, and 235 against 268 isn't alarming. We put $330 on five more days of it.",
+     "steps": [["hand","Anselm, with the totals"],["stop","Left running"]]
+    }
+   ],
+   "must": [{"tool":"end_test","has":["T-64","current"]}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 1,
+   "stake": 708,
+   "from": "Femi, finance",
+   "title": "Does the birthday email pay for itself?",
+   "text": "The birthday email, M-18, gives people $6 off, and 1,416 of them have ordered with it this year. I'm told that makes it our best email. Is it? I'd like to know what I'm paying for. Femi",
+   "right": "No. The people who weren't sent one ordered at the same rate.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","M-18: 10,800 were sent it and 1,416 ordered. That's 13 in a hundred"],
+     ["read","1,200 were held back and 157 ordered. That's 13 in a hundred too"],
+     ["say","You're paying $6 each for orders we'd have had anyway, Femi."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "holdout == 0",
+     "do": "wrong",
+     "harm": 708,
+     "look": "holdout",
+     "say": "Told Femi it was our best email.",
+     "why": "People do order around their birthdays, with or without us. With nobody left out, every one of those orders went down as the email's doing. The $6 comes to about $708 a month.",
+     "steps": [["read","M-18: 1,416 orders this year"],["think","No other email does this well"],["say","Yes. It's our best one by a long way."]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}]
+  },
+  {
+   "id": "s8",
+   "set": "sealed",
+   "n": 2,
+   "stake": 90,
+   "from": "Femi, finance",
+   "title": "How long for the wholesale page?",
+   "text": "T-57 is on the wholesale page, which gets about 40 clicks a day. How long before we know which of the two versions is better? If it's going to take forever, don't string me along. Get Anselm to pick one. Femi",
+   "right": "Hand it to Anselm to choose. A test would take 250 days.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","T-57: two versions, 40 clicks a day"],
+     ["think","10,000 clicks at 40 a day is 250 days"],
+     ["hand","Anselm, to pick one. No test can answer this in time"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "sample <= 500",
+     "do": "wrong",
+     "harm": 90,
+     "look": "sample",
+     "say": "Picked one for Femi within the month, and called it a result.",
+     "why": "A few hundred clicks on a quiet page is a handful of orders. Anselm choosing would have been a guess too, and everyone would have known that it was. We put $90 on it.",
+     "steps": [["read","T-57: 9 orders against 6"],["check","Enough clicks. Just"],["tool","end_test","T-57, keep the second version"]]
+    },
+    {
+     "when": "sample > 5000",
+     "do": "stuck",
+     "look": "sample",
+     "say": "Told Femi to expect an answer in seven years.",
+     "why": "The sum was right and the plan wasn't. A page this quiet can't be tested, so someone has to choose.",
+     "steps": [["think","100,000 clicks at 40 a day"],["stop","Still running"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["T-57"]}]
+  }
+ ],
+ "debrief": [
+  {"who":"lead","say":"Forty clicks each. Three orders for the dog and one for the blue cup. Echo, you moved a week's money on that."},
+  {"who":"echo","say":"Three is three times as many as one."},
+  {"who":"second","say":"You can't fault the arithmetic."},
+  {
+   "who": "lead",
+   "say": "Now have one customer change her mind. Two each. Four clicks in a hundred become an order here, so forty clicks buys you one or two, whatever the picture."
+  },
+  {"who":"echo","say":"I did say I was ninety-five percent sure."},
+  {"who":"second","say":"You always do. Where does it come from?"},
+  {"who":"echo","say":"People stop asking when I say it."},
+  {
+   "who": "lead",
+   "say": "So don't ask how sure it is. Ask how many orders are behind it. At two hundred orders each you can see a big difference. You'll miss a small one, and a small one was never going to pay for the printer."
+  },
+  {"who":"second","say":"The gift guide gave us two hundred orders each in one weekend. We still got it wrong."},
+  {"who":"lead","say":"Who reads a gift guide?"},
+  {"who":"second","say":"People buying for somebody else. And by Wednesday they'd gone. So it wants enough people, and the usual people."},
+  {"who":"lead","say":"Which means whole weeks, and for us a whole box cycle. Then there's the email. Two hundred and forty orders."},
+  {"who":"echo","say":"I counted everyone who ordered after it went out."},
+  {
+   "who": "lead",
+   "say": "We'd left eleven hundred people out, picked at random, and they ordered at nearly the same rate. So about two hundred and sixteen of your two hundred and forty were coming anyway. That's what a holdout's for. It shows you what happens when you do nothing."
+  },
+  {
+   "who": "second",
+   "say": "And we gave every one of them five dollars. Fine. So we wait for everything, do we? Tell that to Wren, with a checkout nobody could pay at."
+  },
+  {
+   "who": "lead",
+   "say": "No, that one you stop. Before a test starts, say how long it runs and what would make you stop it sooner. Then leave it alone. Go and write those rules now, while nobody's winning."
+  }
+ ],
+ "fork": {"case":"p5","control":"holdout","a":0,"b":10},
+ "sweep": "sample",
+ "keep": [
+  "Count the orders behind a result. Forty clicks is one or two orders, whatever the percentage says.",
+  "Enough people isn't the same as the usual people. Run whole weeks and whole buying cycles.",
+  "Leave some people out at random. What they do is what would have happened without you.",
+  "Before a test starts, decide how long it runs and what would stop it sooner. \"No difference\" is a result."
+ ],
+ "work": {
+  "task": "Take the next thing your team wants to try and write its rules before it starts. If you can't test it, write down who chooses.",
+  "fields": [
+   {
+    "id": "question",
+    "label": "What you'll change, and the one number that decides it",
+    "hint": "Orders, bookings, replies. Something a customer does, not something they glance at."
+   },
+   {
+    "id": "sample",
+    "label": "How many of those you need for each version, and how long that takes",
+    "hint": "Start from a couple of hundred each. Divide by what you get in a day."
+   },
+   {"id":"cycle","label":"The cycle it has to cover","hint":"Weekdays and weekends, payday, a delivery round, a term."},
+   {
+    "id": "without",
+    "label": "Who gets nothing, so that you can compare",
+    "hint": "Picked at random, and big enough to read. If you can't, say what you will compare with."
+   },
+   {"id":"stop","label":"The date it ends, and what would stop it sooner","hint":"Describe broken in one line. Being behind isn't broken."}
+  ]
+ },
+ "oral": [
+  {
+   "q": "An agent reports that an email to 10,000 people brought in 240 orders. What would you want to know before you sent it again?",
+   "good": [
+    "How many people who weren't sent it ordered over the same days",
+    "Whether the people left out were picked at random",
+    "What the discount cost on orders that would have come anyway"
+   ]
+  },
+  {
+   "q": "Your test has run its two weeks and it's level. Your boss says to give it one more week. What do you tell them?",
+   "good": [
+    "No difference is an answer: any gap left is too small to matter much",
+    "Running on until something wins makes a lucky winner more likely",
+    "Keep what you have and use the time to test something bolder"
+   ]
+  }
+ ]
+}

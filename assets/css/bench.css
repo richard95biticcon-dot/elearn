@@ -178,6 +178,7 @@
 .chat .you { justify-self: end; max-width: 88%; padding: 10px 14px; border-radius: var(--r); background: var(--panel-2); }
 .chat .them { max-width: 66ch; }
 .chat .them b { color: var(--blue); display: block; font-size: .875rem; }
+.chat .them header { display: flex; align-items: center; gap: 10px; }
 .askbar { display: flex; gap: 8px; align-items: flex-end; }
 .askbar .input { min-height: 46px; height: 46px; }
 .askbar textarea.input { height: auto; }

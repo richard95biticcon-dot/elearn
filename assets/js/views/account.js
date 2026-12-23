@@ -14,7 +14,7 @@ export async function accountView(rest) {
   const put = (...kids) => box.replaceChildren(h('div', { class: 'stack' }, kids));
   const entered = async (user) => {
     host.me = user;
-    await api('progress').then(({ data }) => (data ? null : api('progress', { method: 'PUT', body: { data: store.get() } }))).catch(() => {});
+    await store.sync(); // what they did before joining comes with them
     location.hash = back ? `enrol-${back}` : 'logbook';
     location.reload();
   };
@@ -43,11 +43,11 @@ export async function accountView(rest) {
     const rows = (me.places || []).map((x) => ({ ...x, p: cat.products.find((p) => p.id === x.product) })).filter((x) => x.p);
     const leave = () => dialog('Delete your account?', (close) => {
       const pw = h('input', { class: 'input', type: 'password', autocomplete: 'current-password', id: 'ac-gone' });
-      return h('div', { class: 'stack' }, h('p', null, 'Your logbook, your programmes and your attempts go for good. Certificates you\u2019ve earned stay checkable by their number.'), h('div', { class: 'field' }, h('label', { for: 'ac-gone' }, 'Your password'), pw), h('div', { class: 'row' }, btn('Delete it', async () => { try { await api('me', { method: 'DELETE', body: { password: pw.value } }); location.hash = 'home'; location.reload(); } catch (e) { toast(e.message); } }, { kind: 'main' }), btn('Keep it', close)));
+      return h('div', { class: 'stack' }, h('p', null, 'Your logbook, your programmes and your attempts go for good. Certificates you\u2019ve earned stay checkable by their number.'), h('div', { class: 'field' }, h('label', { for: 'ac-gone' }, 'Your password'), pw), h('div', { class: 'row' }, btn('Delete it', async () => { try { await api('me', { method: 'DELETE', body: { password: pw.value } }); store.forget(); location.hash = 'home'; location.reload(); } catch (e) { toast(e.message); } }, { kind: 'main' }), btn('Keep it', close)));
     });
     put(h('h1', null, me.name), h('p', { class: 'soft' }, me.email),
       rows.length ? h('ul', { class: 'rows' }, rows.map(({ p, state }) => { const left = me.attempts?.[p.id]; return h('li', null, h('a', { href: p.type === 'certification' && state === 'in' ? `#checkride-${p.id}` : p.type === 'bootcamp' && state === 'in' ? `#cohort-${p.id}` : state === 'in' ? `#programme-${p.id}` : `#enrol-${p.id}` }, h('span', { class: 'rows-name' }, p.name), h('span', { class: 'rows-meta' }, state === 'refunded' ? 'Refunded' : state !== 'in' ? 'Waiting to be confirmed' : p.type === 'certification' ? `${plural(left || 0, 'attempt')} left` : 'Open to you'), h('span', { class: 'rows-price' }), icon('arrow'))); })) : h('p', null, 'Nothing bought yet. ', h('a', { href: '#programme-first-shift' }, 'First shift'), ' is free.'),
-      h('div', { class: 'row' }, link('Logbook', '#logbook', { kind: 'main' }), me.owner && link('Owner console', '#console'), btn('Sign out', async () => { await api('logout', { method: 'POST' }); location.hash = 'home'; location.reload(); }), !me.owner && btn('Delete my account', leave, { kind: 'text' })));
+      h('div', { class: 'row' }, link('Logbook', '#logbook', { kind: 'main' }), me.owner && link('Owner console', '#console'), btn('Sign out', async () => { await store.sync(); await api('logout', { method: 'POST' }); store.forget(); location.hash = 'home'; location.reload(); }), !me.owner && btn('Delete my account', leave, { kind: 'text' })));
   }
 
   if (host.kind !== 'server') put(h('h1', null, 'Accounts'), h('p', { class: 'lede' }, host.kind === 'artifact' ? 'You\u2019re signed in with Claude, so there\u2019s nothing to do here.' : 'This copy has no accounts. Your logbook is kept in this browser.'), h('div', { class: 'row' }, link('Open your logbook', '#logbook', { kind: 'main' })));

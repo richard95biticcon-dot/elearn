@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { merge, OWN_MAX } from '../assets/js/engine/merge.js';
 import { readFileSync } from 'node:fs';
 import { describe, test } from 'node:test';
 import { canOpen, missionsOf, productsWith } from '../assets/js/engine/access.js';
@@ -134,3 +135,35 @@ test('setups travel as short codes', () => {
   assert.throws(() => readCode('rubbish'));
 });
 test('targets for sealed days allow for a bigger queue', () => assert.ok(targetsFor(mission, 'sealed').minutes > 0));
+
+describe('two copies of one record', () => {
+  const m = (at, more = {}) => ({ at, stage: 'learn', runs: [], ...more });
+  test('the newer copy of each desk wins, and neither side loses a desk', () => {
+    const out = merge({ missions: { a: m(5, { stage: 'ship' }), b: m(1) } }, { missions: { a: m(3), c: m(2) } });
+    assert.equal(out.missions.a.stage, 'ship');
+    assert.deepEqual(Object.keys(out.missions).sort(), ['a', 'b', 'c']);
+  });
+  test('it comes out the same whichever way round it is done, and doing it twice changes nothing', () => {
+    const a = { at: 9, missions: { a: m(5) }, own: [{ id: 'x', at: 1 }], incidents: { q: { at: 3 } } }; const b = { at: 4, missions: { a: m(7), d: m(1) }, own: [{ id: 'y', at: 2 }], incidents: { q: { at: 5 } } };
+    const one = merge(a, b); const two = merge(b, a);
+    assert.deepEqual(one.missions, two.missions);
+    assert.deepEqual(one.own.map((o) => o.id).sort(), two.own.map((o) => o.id).sort());
+    assert.deepEqual(merge(one, one), one);
+  });
+  test('proof and written work outlive a newer copy that never had them', () => {
+    const out = merge({ missions: { a: m(5, { proved: { at: 5 }, work: { x: 'mine' } }) } }, { missions: { a: m(8, { stage: 'break' }) } });
+    assert.deepEqual([out.missions.a.stage, out.missions.a.proved.at, out.missions.a.work.x], ['break', 5, 'mine']);
+  });
+  test('a simulator removed on one device doesn\u2019t come back from another', () => {
+    const phone = { own: [{ id: 'x', at: 1 }, { id: 'y', at: 2 }] }; const laptop = { own: [{ id: 'y', at: 2 }], gone: { x: 5 } };
+    assert.deepEqual(merge(phone, laptop).own.map((o) => o.id), ['y']);
+    assert.deepEqual(merge(laptop, phone).own.map((o) => o.id), ['y']);
+  });
+  test('only so many of your own simulators are kept', () => {
+    const own = Array.from({ length: OWN_MAX + 4 }, (_, i) => ({ id: `o${i}`, at: i }));
+    const kept = merge({ own }, {}).own; assert.equal(kept.length, OWN_MAX); assert.ok(kept.some((o) => o.id === `o${OWN_MAX + 3}`), 'the newest stays');
+  });
+  test('junk in, nothing out', () => {
+    for (const x of [null, undefined, {}, { missions: null, own: 'no', gone: 4 }]) assert.doesNotThrow(() => merge(x, x));
+  });
+});

@@ -3,7 +3,7 @@
 
 import { createServer } from 'node:http';
 import { createHmac } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -98,5 +98,17 @@ export async function start({ ai = true, card = true, mail: withMail = true, ...
     url: web.url, root, exam, store, seen, model, visitor, owner, stripeSays,
     async stop() { for (const x of [web, stripe, hook]) { x.s.closeAllConnections(); await new Promise((r) => x.s.close(r)); } store.close(); rmSync(root, { recursive: true, force: true }); },
   };
+}
+// The same site as plain files, the way a published page or a static host serves it.
+export async function plain() {
+  const { root, exam } = site();
+  const TYPES = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', mp3: 'audio/mpeg' };
+  const web = await listen((req, res) => {
+    const file = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\//, '') || 'index.html';
+    const from = [join(root, file), join(ROOT, file)].find((f) => /^(index\.html|assets|content)/.test(file) && !file.includes('..') && existsSync(f) && statSync(f).isFile());
+    if (!from) { res.writeHead(404).end(); return; }
+    res.writeHead(200, { 'content-type': TYPES[file.split('.').at(-1)] || 'application/octet-stream' }).end(readFileSync(from));
+  });
+  return { url: web.url, root, exam, async stop() { web.s.closeAllConnections(); await new Promise((r) => web.s.close(r)); rmSync(root, { recursive: true, force: true }); } };
 }
 export const until = async (fn, ms = 2000) => { const end = Date.now() + ms; while (Date.now() < end) { if (fn()) return true; await new Promise((r) => setTimeout(r, 15)); } return false; };

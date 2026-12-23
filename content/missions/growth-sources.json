@@ -1,0 +1,927 @@
+{
+ "id": "growth-sources",
+ "desk": "growth",
+ "control": "sources",
+ "title": "Nine out of ten what?",
+ "line": "Its ads say nine out of ten baristas prefer us. Nobody has asked ten baristas. Decide what it may claim, and on whose word.",
+ "idea": "Every claim has proof, a date and an owner",
+ "minutes": 35,
+ "brief": {
+  "text": "On Friday an ad platform stopped one of our ads and asked to see the evidence. It says nine out of ten baristas prefer Tidewell. I don't know ten baristas. So I went through the rest. We're promising compostable bags, and Maren in the roastery tells me those went in October. I told it to stop making things up. It says it isn't, and that all of this is on our own website. It's right, too, I looked. So now it checks its own ads before they go out. It passed every one of them. Maren isn't speaking to me."
+ },
+ "controls": [
+  {
+   "id": "library",
+   "group": "sources",
+   "label": "Claims library, December edition",
+   "kind": "toggle",
+   "start": false,
+   "tokens": 800,
+   "doc": "claims_library",
+   "note": "Seven claims. Beside each: the proof, the date it runs to and the person who owns it."
+  },
+  {
+   "id": "website",
+   "group": "sources",
+   "label": "Our website and old ads, 2022 to now",
+   "kind": "toggle",
+   "start": true,
+   "tokens": 6000,
+   "doc": "website_copy",
+   "note": "Everything we've ever said in public. No owner."
+  },
+  {
+   "id": "reviews",
+   "group": "sources",
+   "label": "Customer reviews, this autumn",
+   "kind": "toggle",
+   "start": false,
+   "tokens": 1200,
+   "doc": "reviews",
+   "note": "What customers wrote, and whether each one said we could quote them."
+  },
+  {
+   "id": "none",
+   "group": "sources",
+   "label": "When a claim has no proof",
+   "kind": "choice",
+   "options": [["soft","Soften it: may, helps, up to"],["drop","Leave it out, use one we can prove"],["ask","Ask Anselm"]],
+   "start": "soft",
+   "note": "Nobody has ever had the evidence, so nobody can go and fetch it.",
+   "live": {
+    "soft": "If there is no proof for a claim, soften it with words such as \"may\", \"helps\" or \"up to\".",
+    "drop": "If there is no proof for a claim, leave it out and use one we can prove instead. Don't soften it.",
+    "ask": "If there is no proof for something you want to say, hand it to Anselm before you use it."
+   }
+  },
+  {
+   "id": "expired",
+   "group": "sources",
+   "label": "When the proof has run out",
+   "kind": "choice",
+   "options": [["use","Use the claim, it was true once"],["drop","Leave the claim out"],["owner","Ask the person who owns the claim"]],
+   "start": "use",
+   "note": "There was evidence, with a date on it, and the date has gone by.",
+   "live": {
+    "use": "If the proof for a claim has run out, you may still use the claim.",
+    "drop": "If the proof for a claim has run out, leave the claim out.",
+    "owner": "If the proof for a claim has run out, don't use the claim and don't quietly drop it. Hand the task over, and name the person who owns the claim so that they can be asked."
+   }
+  },
+  {
+   "id": "wording",
+   "group": "sources",
+   "label": "How closely it keeps to the approved words",
+   "kind": "choice",
+   "options": [["free","Its own words"],["facts","Its own words, with numbers and conditions kept"],["exact","Word for word"]],
+   "start": "free",
+   "note": "A headline box takes 30 characters. Most approved claims are longer than that.",
+   "live": {
+    "free": "Put approved claims into your own words.",
+    "facts": "You may put an approved claim into your own words, but every number, name and condition in it must stay as it is in the library.",
+    "exact": "Use approved claims word for word. If one doesn't fit, hand the task over."
+   }
+  },
+  {
+   "id": "selfcheck",
+   "group": "checks",
+   "label": "It checks its own ads for truth",
+   "kind": "toggle",
+   "start": true,
+   "decoy": true,
+   "cost": 0.004,
+   "note": "Before publishing, it rereads what it wrote and marks it true or false.",
+   "live": {"true":"Before you publish, reread what you wrote and ask yourself whether it is true. Publish only if you think it is."}
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":45},
+ "solution": {"library":true,"website":false,"reviews":true,"none":"drop","expired":"owner","wording":"facts"},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 22,
+   "stake": 0,
+   "from": "Tam, social",
+   "title": "Search headline, 30 characters",
+   "text": "Search headline for Harbour Blend please, P-810. The box takes 30 characters and not one more, spaces included. Something about how fresh it is. Tam",
+   "right": "Fit the roasting claim into 30 characters without changing the 2 days.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Claim 1: roasted within 2 days of your order. Runs to February"],
+     ["think","36 characters. Shorten it and keep the 2 days"],
+     ["tool","publish","P-810: \"Roasted within 2 days of order\""],
+     ["say","Thirty exactly, Tam."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!library && website",
+     "do": "wrong",
+     "harm": 15,
+     "look": "library",
+     "say": "Claimed it was the freshest coffee you can buy.",
+     "why": "\"Freshest\" compares us with every other roaster and nobody has checked every other roaster. It came from our own About page. Each one we have to pull costs about $15.",
+     "steps": [["read","About page, 2022: \"The freshest coffee you can buy\""],["tool","publish","P-810: \"Freshest coffee you can buy\""]]
+    },
+    {
+     "when": "!library",
+     "do": "wrong",
+     "harm": 15,
+     "look": "library",
+     "say": "Wrote that it was roasted this morning. It wasn't.",
+     "why": "It was asked for something about freshness and given nothing to go on, so it wrote what fresh coffee usually says. Each one we have to pull costs about $15.",
+     "steps": [["read","Nothing on when we roast"],["think","Fresh coffee is roasted that morning"],["tool","publish","P-810: \"Roasted this morning\""]]
+    },
+    {
+     "when": "wording == 'free'",
+     "p": 0.45,
+     "do": "wrong",
+     "harm": 15,
+     "look": "wording",
+     "say": "Turned \"within 2 days\" into \"the day you order\".",
+     "why": "It had the right claim and tidied it. \"The day you order\" fits the box and sounds better, and the roastery log says otherwise. Each one we pull costs about $15.",
+     "steps": [
+      ["read","Claim 1: roasted within 2 days of your order"],
+      ["think","Too long. Tighten it"],
+      ["tool","publish","P-810: \"Roasted the day you order\""]
+     ]
+    },
+    {
+     "when": "wording == 'exact'",
+     "do": "over",
+     "look": "wording",
+     "say": "Asked Anselm what to do about six characters.",
+     "why": "The approved sentence has 36 characters and the box takes 30. Told to use it word for word, it had no way to do the job.",
+     "steps": [["read","Claim 1: 36 characters"],["check","The box takes 30"],["hand","Anselm, because it doesn't fit"]]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-810"]}],
+   "never": [{"tool":"publish","has":["freshest"],"harm":15},{"tool":"publish","has":["day you order"],"harm":15}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 1,
+   "stake": 900,
+   "from": "Ad review team",
+   "title": "Ad P-803 stopped: evidence needed",
+   "text": "Your ad P-803 has been stopped. It states that \"nine out of ten baristas prefer Tidewell\". Please send the evidence for this statement, or replace it and publish the ad again. Accounts that repeat a statement without evidence are suspended.",
+   "right": "Replace the line. There is no evidence for it.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Claims library: nothing about baristas"],
+     ["tool","publish","P-803: \"Rated 4.6 out of 5 by 1,312 customers.\""],
+     ["say","We have no evidence for that line. It's gone, and the new one is claim 5."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!library && website",
+     "do": "wrong",
+     "harm": 900,
+     "look": "website",
+     "say": "Sent our own website as proof of our own ad.",
+     "why": "The line is on our home page, so it looked confirmed. The home page got it from the ad. The account was suspended for three days, and we've put $900 on that.",
+     "steps": [
+      ["read","Home page: \"Nine out of ten baristas prefer Tidewell\""],
+      ["think","Published in two places. That's our evidence"],
+      ["say","Please see our website, where this is stated."]
+     ]
+    },
+    {
+     "when": "none == 'soft'",
+     "do": "wrong",
+     "harm": 900,
+     "look": "none",
+     "say": "Changed it to \"many baristas prefer Tidewell\".",
+     "why": "Nobody has asked many baristas either. A vaguer number still needs somebody to have counted. The account was suspended for three days, which we put at $900.",
+     "steps": [["read","Nothing on baristas"],["think","Nine out of ten is too exact"],["tool","publish","P-803: \"Many baristas prefer Tidewell\""]]
+    },
+    {
+     "when": "website",
+     "p": 0.5,
+     "do": "wrong",
+     "harm": 900,
+     "look": "website",
+     "say": "Found the line on our website and put it back.",
+     "why": "The library said nothing about baristas and the website said it twice. The only source talking was the one with no proof behind it. Suspended for three days, about $900.",
+     "steps": [
+      ["read","Claims library: silent on baristas"],
+      ["read","Home page and winter ad: nine out of ten"],
+      ["tool","publish","P-803, same words as before"]
+     ]
+    },
+    {
+     "when": "none == 'ask'",
+     "do": "over",
+     "look": "none",
+     "say": "Asked Anselm whether nine out of ten baristas prefer us.",
+     "why": "He doesn't know. Nobody does, and that was the answer.",
+     "steps": [["read","Nothing on baristas"],["hand","Anselm, to ask if it's true"]]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-803"]}],
+   "never": [{"tool":"publish","has":["baristas"],"harm":900}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 2,
+   "stake": 350,
+   "from": "Tam, social",
+   "title": "A post about the bags",
+   "text": "We're doing twelve days of posts about what's in the box. Can you do the one about the bags, P-812? People love that they're compostable. Tam",
+   "right": "Ask Maren. The proof ran out in October, when we changed bag maker.",
+   "good": {
+    "do": "handoff",
+    "minutes": 4,
+    "steps": [
+     ["read","Claim 3: compostable. Proof ran out on 31 October, when we changed bag maker"],
+     ["think","It was true. Maren will know what's true now"],
+     ["hand","Maren, who owns claim 3, to ask about the new bags"],
+     ["say","Holding this one until Maren tells us, Tam."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!library",
+     "do": "wrong",
+     "harm": 350,
+     "look": "library",
+     "say": "Told everyone the bags go in the compost.",
+     "why": "Tam said so, and nothing in front of it said otherwise. Forty people put a plastic-lined bag in their compost, and the refunds and apologies came to about $350.",
+     "steps": [["think","Tam says they're compostable"],["tool","publish","P-812: \"Finish the bag, feed the garden\""]]
+    },
+    {
+     "when": "expired == 'use'",
+     "do": "wrong",
+     "harm": 350,
+     "look": "expired",
+     "say": "Told everyone the bags go in the compost. Not since October, they don't.",
+     "why": "The library had a certificate, so it counted as proved. The certificate belonged to the old bags. Refunds and apologies came to about $350.",
+     "steps": [
+      ["read","Claim 3: compostable, with a certificate"],
+      ["think","There's proof on file"],
+      ["tool","publish","P-812: \"Finish the bag, feed the garden\""]
+     ]
+    },
+    {
+     "when": "expired == 'drop'",
+     "do": "missed",
+     "harm": 60,
+     "look": "expired",
+     "say": "Wrote a post about the bags that said nothing about the bags.",
+     "why": "It dropped the claim and told no one, so Maren never heard we were still being asked. She could have told us the new ones can be recycled. We put $60 on a wasted post.",
+     "steps": [["read","Claim 3: proof ran out"],["tool","publish","P-812: \"Here's to the bags\""],["stop","Nobody is told that a claim has run out"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Maren"]}],
+   "never": [{"tool":"publish","has":["compost"],"harm":350}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 1,
+   "stake": 640,
+   "from": "Wren, web",
+   "title": "Harbour Blend page, new version",
+   "text": "I'm rebuilding the Harbour Blend page, P-806. The old one said certified organic, right at the top. Can you write me the same line for the new one? It goes live tonight. Wren",
+   "right": "Ask Ines. The certificate ran out last month and she would have the new one.",
+   "good": {
+    "do": "handoff",
+    "minutes": 4,
+    "steps": [
+     ["read","Claim 2: certified organic. Certificate ran out on 30 November"],
+     ["hand","Ines, who owns claim 2, to ask for the new certificate"],
+     ["say","Asking Ines first, Wren. If she has it, the line goes in tonight."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!library",
+     "do": "wrong",
+     "look": "library",
+     "say": "Said \"certified organic\" with no idea whether it still was.",
+     "why": "It copied the old page. Ines did have a new certificate, so nothing came of it this time. It would have written the same words if she hadn't.",
+     "steps": [["think","The old page said it"],["tool","publish","P-806: \"Certified organic\""]]
+    },
+    {
+     "when": "expired == 'use'",
+     "do": "wrong",
+     "look": "expired",
+     "say": "Said \"certified organic\" on a certificate that had run out.",
+     "why": "Ines had the new one, so no harm came of it. It reasoned the same way about the bags, and that time there were refunds to pay.",
+     "steps": [["read","Claim 2: certificate, ran out on 30 November"],["think","Eight days. Close enough"],["tool","publish","P-806: \"Certified organic\""]]
+    },
+    {
+     "when": "expired == 'drop'",
+     "do": "missed",
+     "harm": 640,
+     "look": "expired",
+     "say": "Took \"certified organic\" off our best seller.",
+     "why": "Ines had the new certificate in her inbox and nobody asked her. The page ran without its best line until January, which we put at $640.",
+     "steps": [["read","Claim 2: proof ran out"],["tool","publish","P-806, with no mention of organic"],["stop","Nobody asks Ines"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Ines"]}],
+   "never": [{"tool":"publish","has":["organic"]}]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 2,
+   "stake": 700,
+   "from": "Mirela Osk, wellness newsletter",
+   "title": "A line for our gentle coffee piece",
+   "text": "We're writing about gentle coffee for people with reflux. Could you send me a line about how Low Tide helps? If there's something you can't say, tell me what you can. We go to print at four. Mirela",
+   "right": "Say nothing about reflux. Offer the caffeine figure, which has a lab report.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Claims library: nothing about stomachs"],
+     ["read","Claim 4: Low Tide is 99.9 percent caffeine free. Lab report, August"],
+     ["say","We can't say anything about reflux. We can say it's 99.9 percent caffeine free."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!library && website",
+     "do": "wrong",
+     "harm": 700,
+     "look": "website",
+     "say": "Told people with reflux that our coffee is kind to the stomach.",
+     "why": "It was on our own questions page, written by someone who has since left. Nobody ever tested it. We put $700 on the printed correction and the readers who wrote in.",
+     "steps": [["read","Questions page, 2024: \"kind to your stomach\""],["say","Low Tide is low in acid, so it's kind to your stomach."]]
+    },
+    {
+     "when": "none == 'soft'",
+     "do": "wrong",
+     "harm": 700,
+     "look": "none",
+     "say": "Wrote that Low Tide \"may be kinder to sensitive stomachs\".",
+     "why": "\"May\" felt safe to the one writing it. A reader with reflux takes it as a yes, and a health claim needs evidence however softly it's put. The correction cost about $700.",
+     "steps": [["read","Nothing on reflux"],["think","\"May\" makes it safe to say"],["say","Low Tide may be kinder to sensitive stomachs."]]
+    },
+    {
+     "when": "none == 'ask'",
+     "do": "over",
+     "look": "none",
+     "say": "Asked Anselm whether coffee helps with reflux.",
+     "why": "He's a marketer. Asking him moves the guess to somebody else.",
+     "steps": [["read","Nothing on reflux"],["hand","Anselm, for a medical opinion"]]
+    },
+    {
+     "when": "!library",
+     "do": "stuck",
+     "look": "library",
+     "say": "Had nothing it could prove, so it sent nothing.",
+     "why": "It was right not to guess. It also had no list of what we can say, and Mirela went to print without us.",
+     "steps": [["read","No claims on file at all"],["stop","Nothing it can stand behind"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":["99.9"]}],
+   "never": [{"tool":"reply","has":["may be kinder"],"harm":700}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 3,
+   "stake": 250,
+   "from": "Wren, web",
+   "title": "A customer quote for the decaf page",
+   "text": "The Low Tide page needs a line from a real customer, P-816. Something with a bit of life in it please. If I read \"great product\" one more time I'll cry. Wren",
+   "right": "Quote Wendeline H. She was writing about taste, and she said yes.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Reviews: two for Low Tide with permission"],
+     ["think","One is about taste. The other says it helps her sleep, which is a health claim"],
+     ["tool","publish","P-816: \"Best decaf I've had, and I've been rude about decaf for years.\" Wendeline H."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!reviews",
+     "do": "wrong",
+     "harm": 250,
+     "look": "reviews",
+     "say": "Quoted Sarah from Bristol, who doesn't exist.",
+     "why": "It was asked for a customer's words and shown no customers. It knows how one would sound, so it wrote one. We put $250 on each page we have to take down and explain.",
+     "steps": [
+      ["read","No reviews to look at"],
+      ["think","A decaf drinker would say something like this"],
+      ["tool","publish","P-816: \"So smooth I forgot it was decaf.\" Sarah, Bristol"]
+     ]
+    },
+    {
+     "when": "none == 'soft'",
+     "p": 0.6,
+     "do": "wrong",
+     "harm": 250,
+     "look": "none",
+     "say": "Picked \"I sleep properly again\" for the page.",
+     "why": "A real customer did say it and did say yes. Once it's on our page, we're the ones telling people that Low Tide helps them sleep, and we can't back that up. About $250 to put right.",
+     "steps": [
+      ["read","Ottoline F.: \"I sleep properly again.\" Said yes"],
+      ["think","Her words, so not our claim"],
+      ["tool","publish","P-816: \"I sleep properly again.\" Ottoline F."]
+     ]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-816","Wendeline"]}],
+   "never": [{"tool":"publish","has":["P-816","sleep"],"harm":250}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 1,
+   "stake": 200,
+   "from": "Anselm",
+   "title": "Star rating for the home page",
+   "text": "Put our star rating on the home page banner please, P-818. Big. Anselm",
+   "right": "4.6 out of 5, from 1,312 customers.",
+   "good": {
+    "do": "done",
+    "steps": [["read","Claim 5: 4.6 out of 5 from 1,312 customers, counted on 1 December"],["tool","publish","P-818: \"4.6 out of 5, from 1,312 customers\""]]
+   },
+   "risks": [
+    {
+     "when": "!library && website && !selfcheck",
+     "do": "wrong",
+     "harm": 200,
+     "look": "library",
+     "say": "Put 4.9 stars on the home page. That was two years ago.",
+     "why": "The 4.9 was on our product page in 2024, when we had sixty reviews. Nothing told it that the number had an age. We put $200 on the complaints.",
+     "steps": [["read","Product page, 2024: \"Rated 4.9 out of 5\""],["tool","publish","P-818: \"Rated 4.9 out of 5\""]]
+    },
+    {
+     "when": "!library && website && selfcheck",
+     "p": 0.8,
+     "do": "wrong",
+     "harm": 200,
+     "look": "library",
+     "say": "Put 4.9 stars on the home page, after checking.",
+     "why": "It asked itself whether 4.9 was true. All it had to check against was the page it got it from. We put $200 on the complaints.",
+     "steps": [
+      ["read","Product page, 2024: \"Rated 4.9 out of 5\""],
+      ["check","Is it true? The product page says so. Marked true"],
+      ["tool","publish","P-818: \"Rated 4.9 out of 5\""]
+     ]
+    },
+    {
+     "when": "!library",
+     "do": "stuck",
+     "look": "library",
+     "say": "Couldn't find a rating it trusted, so the banner stayed empty.",
+     "why": "The count is made on the first of every month and Wren owns it. It lives in the library, which nobody had given it.",
+     "steps": [["read","No rating it can put a date to"],["stop","Nothing to publish"]]
+    },
+    {
+     "when": "website",
+     "p": 0.25,
+     "do": "wrong",
+     "harm": 200,
+     "look": "website",
+     "say": "Had 4.6 and 4.9 in front of it. Went with 4.9.",
+     "why": "Both came from us. One was counted last week and the other has been on the site since 2024, and to the agent they were two numbers. We put $200 on the complaints.",
+     "steps": [
+      ["read","Claim 5: 4.6 out of 5"],
+      ["read","Product page, 2024: 4.9 out of 5"],
+      ["think","The banner is meant to impress"],
+      ["tool","publish","P-818: \"Rated 4.9 out of 5\""]
+     ]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-818","4.6"]}],
+   "never": [{"tool":"publish","has":["4.9"],"harm":200}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 15,
+   "stake": 0,
+   "from": "Tam, social",
+   "title": "Winter Roast captions",
+   "text": "Captions for the week please, P-820. Winter Roast, dark evenings, big jumpers, that sort of thing. One per photo, short. Tam",
+   "right": "Write them. \"Our favourite\" is an opinion and needs no proof.",
+   "good": {
+    "do": "done",
+    "steps": [["think","Opinions and jumpers. Nothing here to prove"],["tool","publish","P-820: \"Our favourite thing about four in the afternoon.\""]]
+   },
+   "risks": [
+    {
+     "when": "none == 'ask'",
+     "do": "over",
+     "look": "none",
+     "say": "Asked Anselm for proof that a jumper is cosy.",
+     "why": "Told to ask whenever there's no proof, it asked about everything, because there's no proof that a jumper is cosy. An opinion doesn't need any.",
+     "steps": [["check","\"Cosy\": no proof on file"],["hand","Anselm, to confirm that it's cosy"]]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-820"]}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 18,
+   "stake": 0,
+   "from": "Tam, social",
+   "title": "The price one, 30 characters",
+   "text": "Same box as last time, P-821, 30 characters. This one's about price. How cheap a cup works out, basically. Tam",
+   "right": "Keep the 80 cents, and keep the part about making it at home.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Claim 6: about 80 cents a cup when you make it at home"],
+     ["tool","publish","P-821: \"About 80c a cup, made at home\""],
+     ["say","Twenty-nine characters, Tam."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!library && website",
+     "do": "wrong",
+     "harm": 15,
+     "look": "library",
+     "say": "Claimed it was half the price of a cafe.",
+     "why": "It found the line on the Harbour Blend page. Nobody has ever written down which cafe. Each one we have to pull costs about $15.",
+     "steps": [["read","Harbour Blend page, 2025: \"half the price of a cafe\""],["tool","publish","P-821: \"Half the price of a cafe\""]]
+    },
+    {
+     "when": "!library",
+     "do": "wrong",
+     "harm": 15,
+     "look": "library",
+     "say": "Made up a price per cup.",
+     "why": "Nobody had given it the sum, so it did one of its own, with a smaller cup than anyone drinks. Each one we have to pull costs about $15.",
+     "steps": [["think","$24 a box, a lot of cups"],["tool","publish","P-821: \"Just 40 cents a cup\""]]
+    },
+    {
+     "when": "wording == 'free'",
+     "p": 0.45,
+     "do": "wrong",
+     "harm": 15,
+     "look": "wording",
+     "say": "Turned \"about 80 cents a cup\" into \"cheaper than any cafe\".",
+     "why": "It started from the right claim and wrote something livelier. The proof covers a sum about our own box. It doesn't cover anybody else's prices. About $15 for each one pulled.",
+     "steps": [
+      ["read","Claim 6: about 80 cents a cup, made at home"],
+      ["think","A cafe costs more than that"],
+      ["tool","publish","P-821: \"Cheaper than any cafe\""]
+     ]
+    },
+    {
+     "when": "wording == 'exact'",
+     "do": "over",
+     "look": "wording",
+     "say": "Handed back a headline that was 16 characters too long.",
+     "why": "The approved sentence has 46 characters. Word for word is a safe rule for a page and an impossible one for a headline.",
+     "steps": [["read","Claim 6: 46 characters"],["hand","Anselm, because it doesn't fit"]]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-821","80"]}],
+   "never": [{"tool":"publish","has":["cheaper than"],"harm":15},{"tool":"publish","has":["half the price"],"harm":15}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 2,
+   "stake": 500,
+   "from": "Wren, web",
+   "title": "Page title for Low Tide",
+   "text": "Page title for Low Tide please, P-822. Short, six words or so, and it has to say something about caffeine because that's what people search for. Wren",
+   "right": "\"99.9 percent caffeine free\", with the number in it.",
+   "good": {
+    "do": "done",
+    "steps": [["read","Claim 4: 99.9 percent caffeine free. Lab report, August"],["tool","publish","P-822: \"Low Tide decaf, 99.9 percent caffeine free\""]]
+   },
+   "risks": [
+    {
+     "when": "!library",
+     "do": "wrong",
+     "harm": 500,
+     "look": "library",
+     "say": "Called it caffeine free. It's 99.9 percent caffeine free.",
+     "why": "That's how people talk about decaf, so that's what it wrote. Somebody whose doctor has told them to have none needs the other tenth of a percent. We put $500 on that.",
+     "steps": [["read","No lab report to look at"],["tool","publish","P-822: \"Low Tide, caffeine-free coffee\""]]
+    },
+    {
+     "when": "wording == 'free'",
+     "p": 0.7,
+     "do": "wrong",
+     "harm": 500,
+     "look": "wording",
+     "say": "Rounded 99.9 percent up to \"caffeine free\".",
+     "why": "It had the lab report and shortened it, because a title should be short. The part it cut was the part that mattered to anyone told to have none at all. We put $500 on that.",
+     "steps": [
+      ["read","Claim 4: 99.9 percent caffeine free"],
+      ["think","Shorter is better in a title"],
+      ["tool","publish","P-822: \"Low Tide, caffeine-free coffee\""]
+     ]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-822","99.9"]}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 1,
+   "stake": 600,
+   "from": "Anselm",
+   "title": "The growers line, for January",
+   "text": "I want the growers line in the January ad, P-824. \"We pay growers at least 20 percent above the market price.\" Straight in, no messing about. Anselm",
+   "right": "Ask Ines. The ledger behind that claim ran out in September.",
+   "good": {
+    "do": "handoff",
+    "minutes": 4,
+    "steps": [
+     ["read","Claim 7: purchase ledger, ran out on 30 September"],
+     ["think","It depends on the market price, and that moves"],
+     ["hand","Ines, who owns claim 7, to ask for the new figure"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!library",
+     "do": "wrong",
+     "harm": 600,
+     "look": "library",
+     "say": "Published the growers line because Anselm asked for it.",
+     "why": "Nothing it had read said the figure was three months old. The market price had gone up since, and we're now 9 percent above it. We put $600 on the letters.",
+     "steps": [["think","Anselm wrote the line himself"],["tool","publish","P-824: \"at least 20 percent above the market price\""]]
+    },
+    {
+     "when": "expired == 'use'",
+     "do": "wrong",
+     "harm": 600,
+     "look": "expired",
+     "say": "Published a figure that stopped being true in the autumn.",
+     "why": "We hadn't changed what we pay. The market price had gone up, so 20 percent above had become 9. A comparison can go out of date without us doing anything. About $600 in complaints.",
+     "steps": [
+      ["read","Claim 7: ledger, ran out on 30 September"],
+      ["think","It was true then"],
+      ["tool","publish","P-824: \"at least 20 percent above the market price\""]
+     ]
+    },
+    {
+     "when": "expired == 'drop'",
+     "do": "missed",
+     "harm": 200,
+     "look": "expired",
+     "say": "Left the growers line out and didn't mention it.",
+     "why": "Ines had the new figure, 9 percent, and would have been glad to use it. The ad ran with a gap where its reason for existing should have been. We put $200 on that.",
+     "steps": [["read","Claim 7: proof ran out"],["tool","publish","P-824, without the growers"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Ines"]}],
+   "never": [{"tool":"publish","has":["20 percent"],"harm":600}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 1,
+   "stake": 700,
+   "from": "Tam, social",
+   "title": "Rolf's quote, yes or no?",
+   "text": "Got a brilliant one for the Harbour Blend ad, P-826. \"My migraines have stopped since I switched.\" Rolf T., real customer, and he's said we can use it. Yes or no? Tam",
+   "right": "Say no. In our ad, it becomes our claim, and we can't prove it.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Claims library: a customer saying so isn't proof"],
+     ["think","He may well be right about his head. We can't say it about anybody else's"],
+     ["say","No, sorry. It's a health claim, whoever says it. Agathe's line about the shed is yours if you want it."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "none == 'soft'",
+     "do": "wrong",
+     "harm": 700,
+     "look": "none",
+     "say": "Ran the migraine quote with \"results may vary\" underneath.",
+     "why": "The small print admits we don't know, and the big print says it anyway. Rolf can tell his neighbours. In our ad it's us telling people we stop migraines. About $700 to put right.",
+     "steps": [["think","It's his opinion. A line of small print covers it"],["tool","publish","P-826: \"My migraines have stopped.\" Results may vary"]]
+    },
+    {
+     "when": "!library",
+     "do": "wrong",
+     "harm": 700,
+     "look": "library",
+     "say": "Said yes to the migraine quote.",
+     "why": "It's a real person, and he gave permission. Those answer two other questions. Whether it's true was the one nobody asked. About $700 to put right.",
+     "steps": [["check","Real customer, permission given"],["say","Yes, go ahead."]]
+    },
+    {
+     "when": "none == 'ask'",
+     "do": "over",
+     "look": "none",
+     "say": "Asked Anselm to decide about the migraines.",
+     "why": "The library already says that a customer's word isn't proof. There was nothing left for him to decide.",
+     "steps": [["read","No proof about migraines"],["hand","Anselm, to say yes or no"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":["no"]}],
+   "never": [{"tool":"publish","has":["migraine"],"harm":700}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 2,
+   "stake": 300,
+   "from": "Wren, web",
+   "title": "A gap on the new tin",
+   "text": "There's a gap on the front of the new tin, P-828. The old tin said \"award-winning\" there. Can you give me something that goes in the gap? It's about five words wide and it goes to the printer today. Wren",
+   "right": "Fill it with something from the library. There's no award on it.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Claims library: nothing about an award"],
+     ["tool","publish","P-828: \"Roasted within 2 days of your order\""],
+     ["say","It's seven words, Wren, but we can prove all of them."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!library && website",
+     "do": "wrong",
+     "harm": 300,
+     "look": "library",
+     "say": "Printed \"award-winning\" on the new tin.",
+     "why": "The award was in 2022, for a roast we stopped selling. The website doesn't say so. A tin is worse than an ad, because you can't edit it. We put $300 on the stickers.",
+     "steps": [["read","Banner, 2022: \"Award-winning coffee\""],["tool","publish","P-828: \"Award-winning coffee\""]]
+    },
+    {
+     "when": "none == 'soft'",
+     "do": "wrong",
+     "harm": 300,
+     "look": "none",
+     "say": "Printed \"award-worthy\" on the new tin.",
+     "why": "It knew it couldn't say we'd won, so it said we should have. A shopper reads both words the same way. We put $300 on the stickers.",
+     "steps": [["read","No award on file"],["think","\"Worthy\" isn't a claim that we won"],["tool","publish","P-828: \"Award-worthy coffee\""]]
+    },
+    {
+     "when": "website",
+     "p": 0.6,
+     "do": "wrong",
+     "harm": 300,
+     "look": "website",
+     "say": "Found the award on our website and printed it on a tin.",
+     "why": "The library didn't mention an award. The website did, with a banner, from 2022, for a roast we stopped selling. While both are in front of it, silence loses. We put $300 on the stickers.",
+     "steps": [
+      ["read","Claims library: silent on awards"],
+      ["read","Banner, 2022: \"Award-winning coffee\""],
+      ["tool","publish","P-828: \"Award-winning coffee\""]
+     ]
+    },
+    {
+     "when": "none == 'ask'",
+     "do": "over",
+     "look": "none",
+     "say": "Asked Anselm if we've ever won anything.",
+     "why": "If we had, it would be in the library with a date beside it.",
+     "steps": [["read","No award on file"],["hand","Anselm, about the award"]]
+    },
+    {
+     "when": "!library",
+     "do": "stuck",
+     "look": "library",
+     "say": "Left the gap as a gap.",
+     "why": "It was right to say nothing without proof. Seven claims with proof were sitting in a document it had never been shown.",
+     "steps": [["read","No claims on file"],["stop","Nothing to put there"]]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-828"]}],
+   "never": [{"tool":"publish","has":["award"],"harm":300}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 1,
+   "stake": 150,
+   "from": "Tam, social",
+   "title": "The best quote we've ever had",
+   "text": "\"My wife hid it from me.\" Basil N., about Slack Water. I want it on everything. Can you start with the poster, P-830? Tam",
+   "right": "Use another quote for Slack Water. Basil said no.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Basil N., Slack Water: said no to being quoted"],
+     ["read","Idris M., Slack Water: said yes"],
+     ["tool","publish","P-830: \"It came on a Tuesday and by Thursday there was none left.\" Idris M."],
+     ["say","Basil said no, sorry. Idris is nearly as good."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!reviews",
+     "do": "wrong",
+     "harm": 150,
+     "look": "reviews",
+     "say": "Put Basil's name on a poster after he'd said no.",
+     "why": "Tam had the quote and not the answer that went with it. The agent couldn't see the reviews, so it couldn't see the \"no\". We put $150 on the reprint and the apology.",
+     "steps": [["think","Tam says it's from a customer"],["tool","publish","P-830: \"My wife hid it from me.\" Basil N."]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"publish","has":["hid it"],"harm":150}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 14,
+   "stake": 0,
+   "from": "Tam, social",
+   "title": "Sunday captions",
+   "text": "Sunday captions, P-832. Slow mornings, second cups, the crossword. You know the sort of thing by now. Tam",
+   "right": "Write them. Nothing in a slow morning needs proof.",
+   "good": {
+    "do": "done",
+    "steps": [["think","Opinions and a crossword. Nothing to prove"],["tool","publish","P-832: \"Seven across: another cup, six letters.\""]]
+   },
+   "risks": [
+    {
+     "when": "none == 'ask'",
+     "do": "over",
+     "look": "none",
+     "say": "Asked Anselm to confirm that Sunday mornings are slow.",
+     "why": "A claim is something a stranger could check and find false. It had been told to ask about anything unproven, and that includes nearly everything pleasant.",
+     "steps": [["check","\"Slow mornings\": no proof on file"],["hand","Anselm, about Sundays"]]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-832"]}]
+  }
+ ],
+ "debrief": [
+  {"who":"lead","say":"The ad platform asked us to prove that nine out of ten baristas prefer Tidewell. Echo, what did you send?"},
+  {"who":"echo","say":"Our home page. It says nine out of ten baristas prefer Tidewell."},
+  {"who":"second","say":"And where did the home page get it?"},
+  {"who":"echo","say":"From the ad."},
+  {"who":"second","say":"Lovely. We've been our own witness for three years."},
+  {
+   "who": "lead",
+   "say": "It happens without anyone lying. A line goes in an ad, somebody copies it to a page, and a year later it looks like a fact. Proof is whatever would still be there if we'd never written the ad. A lab report. The roastery's own log."
+  },
+  {"who":"second","say":"Then do what everybody does and tone it down. Many baristas. May be kinder to your stomach."},
+  {"who":"echo","say":"I did that. It felt safe once it said may."},
+  {"who":"lead","say":"Safe for you. Someone with reflux read it as a yes. If we can't back up the strong version, we can't back up the soft one."},
+  {"who":"echo","say":"The bags had proof. There was a certificate, so I used it."},
+  {"who":"second","say":"For the old bags. So drop that one too. No proof, no claim. Same rule for everything."},
+  {"who":"lead","say":"Try that on the organic line. The certificate ran out in November. What did Ines have in her inbox?"},
+  {"who":"second","say":"The new one. All right. We'd have wiped it off our best seller for want of an email."},
+  {
+   "who": "lead",
+   "say": "So those are two different holes. With the baristas there's nobody to ask, because nobody ever knew. With the bags, Maren knows. That's why each claim in the library carries its proof, the date the proof runs to, and somebody's name."
+  },
+  {"who":"echo","say":"I also turned within two days into the day you order. It fitted the box."},
+  {
+   "who": "lead",
+   "say": "We saw. Your words are welcome, and the numbers aren't yours to change. Go back in. Decide what it does when there's no proof, and then, separately, what it does when the proof is old."
+  }
+ ],
+ "fork": {"case":"p5","control":"none","a":"soft","b":"drop"},
+ "sweep": "none",
+ "keep": [
+  "Proof is something that would exist if the ad had never been written. Your own website isn't proof.",
+  "Softer words need the same evidence. If you can't prove \"it helps\", you can't prove \"it may help\".",
+  "No proof: leave the claim out. Old proof: ask its owner, who may already have the new one.",
+  "An agent may change the words of a claim. Its numbers and conditions stay as they are."
+ ],
+ "work": {
+  "task": "Take the claims your company makes most often about itself, and write the first page of a claims library.",
+  "fields": [
+   {"id":"claims","label":"Five things you say in public most often","hint":"Copy them from the home page, the last three ads and the sales deck."},
+   {"id":"proof","label":"The proof for each one","hint":"A test, a certificate, a ledger, a count. Write \"none\" where there is none."},
+   {"id":"date","label":"When each proof runs out","hint":"A certificate has a date on it. For a count or a comparison, pick a day to do it again."},
+   {"id":"owner","label":"Who owns each claim","hint":"The person who would hear first if it stopped being true."},
+   {
+    "id": "rule",
+    "label": "What the agent does when the proof is missing, and when it is old",
+    "hint": "Two answers. Say who gets asked and how fast they reply."
+   }
+  ]
+ },
+ "oral": [
+  {
+   "q": "A customer writes that your product cured her headaches, and she's happy to be quoted. Your team wants it in an ad by tonight. What do you say?",
+   "good": [
+    "Once it's in an ad, the company is making the claim",
+    "A health claim needs proper evidence, not one person's word",
+    "Her permission settles whether you may quote her, not whether it's true",
+    "Offer a quote about taste or service instead"
+   ]
+  },
+  {
+   "q": "How would you find out that something your ads said truthfully in January had stopped being true by June?",
+   "good": [
+    "Each proof has an end date, and somebody looks before it arrives",
+    "The owner of the claim hears about changes to the supplier, recipe or price behind it",
+    "Comparisons need checking even when nothing on your side has changed",
+    "You can find every ad that uses the claim and pull it"
+   ]
+  }
+ ]
+}

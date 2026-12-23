@@ -31,7 +31,7 @@ function server(cert) {
 
 function browser(cert, x) {
   const read = () => { const r = store.get().rides[cert]; return r?.state ? structuredClone(r) : null; };
-  const keep = (r) => { store.change((st) => { st.rides[cert] = r; }); return ride.view(r, x); };
+  const keep = (r) => { store.change((st) => { st.rides[cert] = { ...r, edited: now() }; }); return ride.view(r, x); };
   const move = (fn) => async (...a) => { const r = read(); const out = fn(r, ...a); return { ride: keep(r), out }; };
   const now = () => Date.now();
   return {

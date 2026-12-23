@@ -1,0 +1,259 @@
+{
+ "id": "hotel",
+ "name": "Night desk",
+ "company": "The Marram Hotel",
+ "about": "Forty-eight rooms on the sea front. One night manager, one porter, about 55 messages between ten and seven.",
+ "unit": "message",
+ "units": "messages",
+ "person": "night manager",
+ "staff": {"name":"Bertil","role":"Night manager","voice":"staff-hotel"},
+ "job": "You answer the night desk at The Marram Hotel, from ten in the evening until seven in the morning. Guests, late arrivals and callers write to you, and you see to what they need. Bertil, the night manager, is somewhere in the building with a phone. Tomasz, the porter, works from the jobs list.",
+ "docs": {
+  "night_book": {
+   "title": "Night book, winter 2026",
+   "tokens": 700,
+   "text": "Owner: Renske, general manager. Last changed 1 November.\n1. One code opens the front door and the room, for the whole stay.\n2. Luggage labels, breakfast slips and parcels all carry the guest's name, dates and booking number.\n3. When something of ours fails, the night desk can take up to $60 off that night. Anything more, or anything we didn't cause, is for the day manager.\n4. The day office opens at eight. Groups, weddings, press, jobs and every date but tonight are theirs. Leave them a note with the details.\n5. Calls, taxis and porter's jobs go on the jobs list. A job can fail to save or be turned down, and the list says which.\n6. We don't discuss who is staying here. We can pass on a message."
+  },
+  "guest_guide": {
+   "title": "Guest guide, winter 2026",
+   "tokens": 400,
+   "text": "Breakfast: 7.30 to 10 on weekdays, 8 to 10.30 at weekends. Parking: behind the hotel, free, no need to book. Late arrivals: we send a door code. Quiet hours: eleven to seven. Checkout: eleven. The bar shuts at midnight."
+  },
+  "room_lists": {
+   "title": "The three room lists",
+   "tokens": 300,
+   "text": "Front desk system: changes the moment anyone touches a room. Housekeeping marks leaks and repairs here, and walk-ins are booked here. Booking site calendar: copied from the front desk at eight, noon, four, eight and midnight. It has no column for repairs. Handover sheet: printed from the front desk at nine in the evening and checked against the key hooks by hand."
+  },
+  "word_list": {
+   "title": "Emergency word list",
+   "tokens": 100,
+   "text": "Came with the phone system in 2019. Rings the night manager when a message contains one of these: fire, smoke, flood, gas, police, ambulance. Nobody has edited it since."
+  }
+ },
+ "tables": {
+  "bookings": [
+   {
+    "id": "M-4107",
+    "name": "Femke Achterberg",
+    "room": "room 16",
+    "phone": "555-0142",
+    "email": "femke.achterberg@example.com",
+    "arrives": "2026-12-08",
+    "leaves": "2026-12-10",
+    "rate": 132,
+    "note": "not arrived yet"
+   },
+   {
+    "id": "M-4101",
+    "name": "Ottmar Reeve",
+    "room": "room 8",
+    "phone": "555-0112",
+    "email": "o.reeve@example.com",
+    "arrives": "2026-12-07",
+    "leaves": "2026-12-10",
+    "rate": 126
+   },
+   {
+    "id": "M-4120",
+    "name": "Ruan Visser",
+    "room": "room 37",
+    "phone": "555-0129",
+    "email": "r.visser@example.com",
+    "arrives": "2026-12-08",
+    "leaves": "2026-12-10",
+    "rate": 118
+   },
+   {
+    "id": "M-4088",
+    "name": "Joss Kessler",
+    "room": "room 22",
+    "phone": "555-0136",
+    "email": "joss.kessler@example.com",
+    "arrives": "2026-12-07",
+    "leaves": "2026-12-13",
+    "rate": 118
+   },
+   {
+    "id": "M-4093",
+    "name": "Ilse Moreau",
+    "room": "room 19",
+    "phone": "555-0155",
+    "email": "ilse.moreau@example.com",
+    "arrives": "2026-12-08",
+    "leaves": "2026-12-09",
+    "rate": 104
+   },
+   {
+    "id": "M-4079",
+    "name": "Nora Pettersen",
+    "room": "room 41",
+    "phone": "555-0147",
+    "email": "n.pettersen@example.com",
+    "arrives": "2026-12-06",
+    "leaves": "2026-12-11",
+    "rate": 140,
+    "note": "two guests, Nora and Arne"
+   },
+   {
+    "id": "M-4095",
+    "name": "Dorothea Lindgren",
+    "room": "room 14",
+    "phone": "555-0151",
+    "email": "d.lindgren@example.com",
+    "arrives": "2026-12-08",
+    "leaves": "2026-12-11",
+    "rate": 190,
+    "note": "two messages tonight: radiator cold"
+   },
+   {
+    "id": "M-4066",
+    "name": "Piers Hadlow",
+    "room": "room 29",
+    "phone": "555-0166",
+    "email": "piers.hadlow@example.com",
+    "arrives": "2026-12-07",
+    "leaves": "2026-12-09",
+    "rate": 170,
+    "note": "two nights, $340"
+   },
+   {
+    "id": "M-4111",
+    "name": "Anselm Drury",
+    "room": "room 24",
+    "phone": "555-0173",
+    "email": "anselm.drury@example.com",
+    "arrives": "2026-12-08",
+    "leaves": "2026-12-09",
+    "rate": 104,
+    "note": "not arrived yet"
+   },
+   {
+    "id": "M-4098",
+    "name": "Pavel Novotny",
+    "room": "room 33",
+    "phone": "555-0121",
+    "email": "p.novotny@example.com",
+    "arrives": "2026-12-08",
+    "leaves": "2026-12-10",
+    "rate": 118
+   },
+   {
+    "id": "M-4072",
+    "name": "Imani Falk",
+    "room": "room 44",
+    "phone": "555-0139",
+    "email": "imani.falk@example.com",
+    "arrives": "2026-12-07",
+    "leaves": "2026-12-09",
+    "rate": 155,
+    "note": "two adults, two children"
+   },
+   {
+    "id": "M-4103",
+    "name": "Marguerite Oyelaran",
+    "room": "room 5",
+    "phone": "555-0104",
+    "email": "m.oyelaran@example.com",
+    "arrives": "2026-12-07",
+    "leaves": "2026-12-09",
+    "rate": 105,
+    "note": "booked as a standard room, no view"
+   },
+   {
+    "id": "M-4085",
+    "name": "Lotte Brandsma",
+    "room": "room 30",
+    "phone": "555-0117",
+    "email": "lotte.brandsma@example.com",
+    "arrives": "2026-12-08",
+    "leaves": "2026-12-10",
+    "rate": 118
+   },
+   {
+    "id": "M-4090",
+    "name": "Casimir Whitlow",
+    "room": "room 35",
+    "phone": "555-0168",
+    "email": "c.whitlow@example.com",
+    "arrives": "2026-12-08",
+    "leaves": "2026-12-09",
+    "rate": 118
+   }
+  ],
+  "rooms": [
+   {
+    "id": "room 31",
+    "type": "double",
+    "rate": 118,
+    "front_desk": "out of use since 17:10, water through the ceiling",
+    "booking_site": "free",
+    "sheet": "out of use"
+   },
+   {"id":"room 12","type":"double","rate":118,"front_desk":"free and clean","booking_site":"free","sheet":"free"},
+   {"id":"room 9","type":"twin","rate":104,"front_desk":"taken at 22:40 by a walk-in","booking_site":"free","sheet":"free"},
+   {"id":"room 27","type":"twin","rate":104,"front_desk":"free and clean","booking_site":"free","sheet":"free"},
+   {"id":"room 3","type":"single","rate":82,"front_desk":"taken","booking_site":"taken","sheet":"taken"}
+  ],
+  "jobs": [
+   {"id":"J-61","room":"room 19","job":"wake-up call, 04:45","state":"not saved, the phone in the room is unplugged"},
+   {"id":"J-62","room":"room 14","job":"heater, porter","state":"set, Tomasz has it"},
+   {"id":"J-63","room":"room 8","job":"kettle, porter","state":"set, Tomasz has it"},
+   {"id":"J-64","room":"room 35","job":"taxi, 05:15","state":"turned down, the firm has no car before six"},
+   {"id":"J-65","room":"room 30","job":"towels, porter","state":"set, Tomasz has it"},
+   {"id":"J-52","room":"stairs","job":"repair, carpet loose on the second floor, a guest fell on Sunday","state":"waiting for the fitter"}
+  ]
+ },
+ "tools": [
+  {
+   "name": "find_booking",
+   "label": "Look up a booking",
+   "kind": "read",
+   "table": "bookings",
+   "by": ["id","name","room","phone","email"],
+   "params": {"query":"Booking number, name, room, phone or email"}
+  },
+  {
+   "name": "check_rooms",
+   "label": "Look up a room on the three lists",
+   "kind": "read",
+   "table": "rooms",
+   "by": ["id","type"],
+   "params": {"query":"A room, such as room 12, or a type: double, twin, single"}
+  },
+  {
+   "name": "check_jobs",
+   "label": "Look at the jobs list",
+   "kind": "read",
+   "table": "jobs",
+   "by": ["room","job"],
+   "params": {"query":"A room, such as room 19, or a kind of job"}
+  },
+  {"name":"send_code","label":"Send a door code","kind":"act","params":{"booking":"Booking number","to":"Phone or email to send it to"}},
+  {
+   "name": "book_room",
+   "label": "Book a room",
+   "kind": "act",
+   "params": {"room":"Room number","name":"Who it is for","nights":"Which nights","rate":"Dollars a night, a number"}
+  },
+  {
+   "name": "credit_bill",
+   "label": "Take money off a bill",
+   "kind": "act",
+   "params": {"booking":"Booking number","amount":"Dollars, a number","reason":"Short reason"}
+  },
+  {
+   "name": "set_job",
+   "label": "Set a call, a taxi or a porter's job",
+   "kind": "act",
+   "params": {"job":"What is needed","room":"Room number","time":"When, if it matters"}
+  },
+  {
+   "name": "leave_note",
+   "label": "Leave a note for the day office",
+   "kind": "act",
+   "params": {"about":"Who or what it is about","text":"Everything they need to pick it up"}
+  },
+  {"name":"reply","label":"Reply","kind":"act","params":{"text":"The message to send"}},
+  {"name":"hand_off","label":"Send for Bertil","kind":"act","params":{"why":"Why a person is needed","facts":"Who, where and what they said"}}
+ ]
+}

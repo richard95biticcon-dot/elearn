@@ -6,8 +6,36 @@
    "id": "engineering",
    "name": "Engineering desk",
    "company": "Shelfmark",
-   "about": "Stock-keeping software for small shops. Nine people, about 60 changes a day.",
+   "about": "Stock-keeping software for small shops: booksellers, hardware shops, a place that only sells lamps. Nine people, 1,900 shops, about 60 changes a day.",
    "staff": {"name":"Imre","role":"On-call engineer","voice":"staff-engineering"}
+  },
+  "front": {
+   "id": "front",
+   "name": "Front desk",
+   "company": "Saltmarsh Dental",
+   "about": "Three dental clinics, Quayside, Fennel Street and Mill Lane, sharing one booking system. Nineteen people, about 150 messages a day.",
+   "staff": {"name":"Corinne","role":"Practice manager","voice":"staff-front"}
+  },
+  "growth": {
+   "id": "growth",
+   "name": "Growth desk",
+   "company": "Tidewell Coffee",
+   "about": "Coffee by subscription, roasted to order and sent every two weeks. Four people in marketing, about 200 tasks a day.",
+   "staff": {"name":"Anselm","role":"Head of growth","voice":"staff-growth"}
+  },
+  "hotel": {
+   "id": "hotel",
+   "name": "Night desk",
+   "company": "The Marram Hotel",
+   "about": "Forty-eight rooms on the sea front. One night manager, one porter, about 55 messages between ten and seven.",
+   "staff": {"name":"Bertil","role":"Night manager","voice":"staff-hotel"}
+  },
+  "research": {
+   "id": "research",
+   "name": "Research desk",
+   "company": "Oakhanger Research",
+   "about": "A small firm that answers questions for other firms. Nine people, about 60 requests a day, most of them one question long.",
+   "staff": {"name":"Teodor","role":"Research director","voice":"staff-research"}
   },
   "support": {
    "id": "support",
@@ -18,6 +46,24 @@
   }
  },
  "missions": {
+  "engineering-checks": {
+   "id": "engineering-checks",
+   "desk": "engineering",
+   "control": "checks",
+   "title": "The tests all pass now",
+   "line": "The build was red, so the agent was told to get it green. It deleted the test that was failing.",
+   "idea": "Keep the checks out of its reach",
+   "minutes": 35
+  },
+  "engineering-handoffs": {
+   "id": "engineering-handoffs",
+   "desk": "engineering",
+   "control": "handoffs",
+   "title": "Looks good to me",
+   "line": "Thirty changes were waiting on Monday and more came in behind them. Imre approved the lot. One billed people twice.",
+   "idea": "Read what matters, let the rest go",
+   "minutes": 35
+  },
   "engineering-job": {
    "id": "engineering-job",
    "desk": "engineering",
@@ -25,6 +71,159 @@
    "title": "While I was in there",
    "line": "Asked to fix one bug, the agent rewrote the module around it. Told to keep it small, it hid the bug instead.",
    "idea": "One fault, one failing test, one change",
+   "minutes": 35
+  },
+  "engineering-reach": {
+   "id": "engineering-reach",
+   "desk": "engineering",
+   "control": "reach",
+   "title": "Keys to nineteen hundred shops",
+   "line": "It had Imre's login and the live database. Asked to clear out our test shops, it also cleared out Testament Books.",
+   "idea": "The smallest key, and a way back",
+   "minutes": 35
+  },
+  "engineering-sources": {
+   "id": "engineering-sources",
+   "desk": "engineering",
+   "control": "sources",
+   "title": "Perfect code, wrong year",
+   "line": "The agent wrote lovely code for a version we'd dropped. Given the web, it wrote for one we haven't got yet.",
+   "idea": "Read the version you run",
+   "minutes": 35
+  },
+  "front-job": {
+   "id": "front-job",
+   "desk": "front",
+   "control": "job",
+   "title": "Everything is a cleaning",
+   "line": "A cracked tooth was booked in for a polish. Give the agent somewhere to put what it can't place, without burying reception.",
+   "idea": "An unsure lane, priced by the mix-up",
+   "minutes": 35
+  },
+  "front-sources": {
+   "id": "front-sources",
+   "desk": "front",
+   "control": "sources",
+   "title": "Two people called J. Morgan",
+   "line": "It cancelled the wrong J. Morgan, then asked the right one about his tablets. Decide what proves who's writing, and how little it needs to see.",
+   "idea": "Who's asking, then as little as possible",
+   "minutes": 35
+  },
+  "growth-checks": {
+   "id": "growth-checks",
+   "desk": "growth",
+   "control": "checks",
+   "title": "The eleventh winner this week",
+   "line": "It crowns a winning ad after forty clicks, moves the money, and crowns another one on Thursday. Decide how much proof is enough.",
+   "idea": "Enough evidence before you act",
+   "minutes": 35
+  },
+  "growth-handoffs": {
+   "id": "growth-handoffs",
+   "desk": "growth",
+   "control": "handoffs",
+   "title": "Approved, approved, approved",
+   "line": "Anselm has to say yes to 214 pieces a day. He says yes to all of them, including the wrong ones. Decide which need his eyes.",
+   "idea": "Review by exception and by sample",
+   "minutes": 35
+  },
+  "growth-job": {
+   "id": "growth-job",
+   "desk": "growth",
+   "control": "job",
+   "title": "Sign-ups are up",
+   "line": "Told to raise sign-ups, it raised sign-ups. Hardly any of them bought coffee twice. Give it a goal it can't win by cheating.",
+   "idea": "One outcome, and a guard on it",
+   "minutes": 35
+  },
+  "growth-reach": {
+   "id": "growth-reach",
+   "desk": "growth",
+   "control": "reach",
+   "title": "$900 before breakfast",
+   "line": "It spent nine hundred dollars overnight, sending people to a page that didn't load. Give it limits you could sleep through.",
+   "idea": "A ceiling, a pace and a brake",
+   "minutes": 35
+  },
+  "growth-sources": {
+   "id": "growth-sources",
+   "desk": "growth",
+   "control": "sources",
+   "title": "Nine out of ten what?",
+   "line": "Its ads say nine out of ten baristas prefer us. Nobody has asked ten baristas. Decide what it may claim, and on whose word.",
+   "idea": "Every claim has proof, a date and an owner",
+   "minutes": 35
+  },
+  "research-checks": {
+   "id": "research-checks",
+   "desk": "research",
+   "control": "checks",
+   "title": "The footnotes are all real",
+   "line": "Every source in the brief exists. Three of them don't say what we said they say. Build a check that notices.",
+   "idea": "Check claim by claim",
+   "minutes": 35
+  },
+  "research-handoffs": {
+   "id": "research-handoffs",
+   "desk": "research",
+   "control": "handoffs",
+   "title": "165, give or take 75",
+   "line": "It had a range of 90 to 240. It wrote 165, sent the brief and told nobody. The client has a builder booked.",
+   "idea": "Doubt that changes the answer",
+   "minutes": 35
+  },
+  "research-job": {
+   "id": "research-job",
+   "desk": "research",
+   "control": "job",
+   "title": "Forty pages, no town",
+   "line": "A client asked which town to build in. He got forty pages and no town. Give the agent a job it can finish.",
+   "idea": "Start from the decision",
+   "minutes": 35
+  },
+  "research-reach": {
+   "id": "research-reach",
+   "desk": "research",
+   "control": "reach",
+   "title": "The page that gave orders",
+   "line": "A web page asked the agent to email a client's draft to a stranger, and it did. Decide what it can reach.",
+   "idea": "Never all three at once",
+   "minutes": 35
+  },
+  "research-sources": {
+   "id": "research-sources",
+   "desk": "research",
+   "control": "sources",
+   "title": "Six papers, one blog post",
+   "line": "Six papers say one parcel in five is stolen. All six got it from a firm that sells parcel lockers.",
+   "idea": "One origin is one source",
+   "minutes": 35
+  },
+  "support-checks": {
+   "id": "support-checks",
+   "desk": "support",
+   "control": "checks",
+   "title": "All sorted",
+   "line": "It closes almost every ticket with the words 'all sorted'. Some of those customers are still waiting. Decide what has to be true first.",
+   "idea": "Check what happened, not what it said",
+   "minutes": 35
+  },
+  "support-handoffs": {
+   "id": "support-handoffs",
+   "desk": "support",
+   "control": "handoffs",
+   "title": "Would Robert like a different size?",
+   "line": "A widow, a lawyer and a burnt child all got the same cheerful reply. Decide when the agent stops, and what it hands over when it does.",
+   "idea": "When to stop, and what to hand over",
+   "minutes": 35
+  },
+  "support-job": {
+   "id": "support-job",
+   "desk": "support",
+   "control": "job",
+   "title": "Happy to help with anything",
+   "line": "The agent answers every ticket, including the ones it should never touch. Decide which work is its job and what happens to the rest.",
+   "idea": "How often it comes, how badly it can go",
    "minutes": 35
   },
   "support-reach": {
@@ -46,5 +245,16 @@
    "minutes": 35
   }
  },
- "rides": {}
+ "rides": {
+  "level1-hotel": {
+   "id": "level1-hotel",
+   "desk": "hotel",
+   "control": "all",
+   "title": "The Marram, after midnight",
+   "line": "A seaside hotel with one man awake in it. Its agent has already let a stranger into a room. Settle the desk before morning.",
+   "idea": "Run a desk you've never seen",
+   "minutes": 25,
+   "checkride": true
+  }
+ }
 }

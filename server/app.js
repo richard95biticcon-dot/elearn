@@ -1,5 +1,6 @@
 // The API and the front door.
 
+import { merge } from '../assets/js/engine/merge.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { canOpen } from '../assets/js/engine/access.js';
@@ -131,7 +132,7 @@ export function createApp({ root, store, pay, claude, mail, publicUrl = '', open
     },
 
     'GET progress': ({ user }) => ({ data: store.progress.get(signedIn(user).id) }),
-    'PUT progress': async ({ req, user }) => { signedIn(user); const b = await json(req, 1500000); store.progress.set(user.id, b.data ?? null); return { ok: true }; },
+    'PUT progress': async ({ req, user }) => { signedIn(user); const b = await json(req, 1500000); if (!b.data || typeof b.data !== 'object' || Array.isArray(b.data)) throw no(400, 'That isn\u2019t a record.'); store.progress.set(user.id, merge(store.progress.get(user.id), b.data)); return { ok: true }; },
 
     'POST enrol': async ({ req, user }) => {
       signedIn(user); limit(`enrol:${user.id}`, 30, 3600000);

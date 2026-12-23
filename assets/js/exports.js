@@ -49,7 +49,8 @@ export function agentStarter(mission, desk, config) {
 // this in shadow mode (LIVE = false) until its log matches your best person.
 //
 //   npm install @anthropic-ai/sdk
-//   ANTHROPIC_API_KEY=... CLAUDE_MODEL=... node agent.mjs "the message to work on"
+//   ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+//   CLAUDE_MODEL=... node agent.mjs "the message to work on"
 
 import Anthropic from '@anthropic-ai/sdk';
 import { appendFileSync } from 'node:fs';

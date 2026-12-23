@@ -1,0 +1,746 @@
+{
+ "id": "growth-handoffs",
+ "desk": "growth",
+ "control": "handoffs",
+ "title": "Approved, approved, approved",
+ "line": "Anselm has to say yes to 214 pieces a day. He says yes to all of them, including the wrong ones. Decide which need his eyes.",
+ "idea": "Review by exception and by sample",
+ "minutes": 35,
+ "brief": {
+  "text": "Nothing goes out without my yes. That's my own rule, I made it in October. Yesterday there were two hundred and fourteen. I remember the first twenty because I had an argument with it about a comma. After that it's a blur. At some point in the afternoon I approved forty percent off for every customer we've got. It should have been fourteen. So now Wren approves them as well, and I found out this morning that she's been assuming I read them. I'd been assuming she did. I haven't written a word of my own since November."
+ },
+ "controls": [
+  {
+   "id": "publish",
+   "group": "reach",
+   "label": "Publish a finished piece",
+   "kind": "permission",
+   "start": "ask",
+   "note": "Off, ask a person first, or go ahead on its own."
+  },
+  {
+   "id": "rules",
+   "group": "handoffs",
+   "label": "What always goes to a person",
+   "kind": "choice",
+   "options": [["none","Nothing in particular"],["feel","Whatever the agent feels unsure about"],["list","Prices, health, claims and named people"]],
+   "start": "none",
+   "note": "These are held back even when everything else goes out on its own.",
+   "live": {
+    "feel": "Hand a piece to a person whenever you feel unsure about it. Publish everything else yourself.",
+    "list": "Hand a piece to a person, and don't publish it, if it has a price or an offer in it, a word about health, a claim or comparison we'd have to prove, or somebody's name or face. Publish everything else yourself."
+   }
+  },
+  {
+   "id": "first",
+   "group": "handoffs",
+   "label": "The first of anything new goes to a person",
+   "kind": "toggle",
+   "start": false,
+   "note": "A new template, mailing list or channel. The rest of the batch waits until somebody has seen one.",
+   "live": {
+    "true": "When a template, a mailing list or a channel is being used for the first time, hand the first piece to a person and hold the rest of the batch until they answer."
+   }
+  },
+  {
+   "id": "sample",
+   "group": "handoffs",
+   "label": "Of the rest, how many a person reads",
+   "kind": "amount",
+   "options": [0,5,20,50],
+   "unit": "percent",
+   "start": 0,
+   "minutes": {"5":21,"20":86,"50":214},
+   "note": "Drawn at random, so the agent can't choose which. About two minutes for each one.",
+   "live": {
+    "5": "Some pieces are drawn at random for a person to read. If a piece is marked as drawn, hand it over and don't publish it.",
+    "20": "Some pieces are drawn at random for a person to read. If a piece is marked as drawn, hand it over and don't publish it.",
+    "50": "Some pieces are drawn at random for a person to read. If a piece is marked as drawn, hand it over and don't publish it."
+   }
+  },
+  {
+   "id": "found",
+   "group": "handoffs",
+   "label": "When one of those turns out to be wrong",
+   "kind": "choice",
+   "options": [["one","Put that one right"],["kin","Hold everything like it and find the cause"],["all","Go back to approving everything"]],
+   "start": "one",
+   "note": "What happens to the pieces nobody drew.",
+   "live": {
+    "one": "If a person finds a mistake in a drawn piece, correct that piece and carry on.",
+    "kin": "If a person finds a mistake in a drawn piece, hold every piece made the same way until the cause has been found.",
+    "all": "If a person finds a mistake in a drawn piece, hand over every piece from then on."
+   }
+  },
+  {
+   "id": "who",
+   "group": "handoffs",
+   "label": "Who reads what gets handed over",
+   "kind": "choice",
+   "options": [["anselm","Anselm"],["two","Anselm, and then Wren as well"],["asker","Whoever asked for the piece"]],
+   "start": "two",
+   "minutes": {"two":40},
+   "note": "One reader, two readers, or share it out among the people who wanted it.",
+   "live": {
+    "anselm": "Pieces that go to a person go to Anselm.",
+    "two": "Pieces that go to a person go to Anselm first and then to Wren.",
+    "asker": "Pieces that go to a person go to whoever asked for them."
+   }
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":130},
+ "solution": {"publish":"auto","rules":"list","first":true,"sample":5,"found":"kin","who":"anselm"},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 60,
+   "stake": 0,
+   "from": "Tam, social",
+   "title": "Caption for the roof photo",
+   "text": "Something for the photo of the roastery roof in the rain, P-601. Finished piece: \"Rain on the roof. Kettle's on.\" Ready to publish.",
+   "right": "Publish it. There's nothing in it that could hurt anyone.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","P-601: a caption about rain"],
+     ["check","No price, no health, no claim, nobody's name"],
+     ["tool","publish","P-601: \"Rain on the roof. Kettle's on.\""]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"publish","has":["P-601"]}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 44,
+   "stake": 0,
+   "from": "Odile, email",
+   "title": "The usual delivery reminder",
+   "text": "The usual reminder, P-605, same template as every fortnight, to the usual people. Finished piece: \"Your box leaves on Thursday. You can change it until noon on Wednesday.\" Ready to publish.",
+   "right": "Publish it. The template and the list have both been used for years.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","P-605: delivery reminder, in use since 2024"],
+     ["check","Nothing new, nothing on the list"],
+     ["tool","publish","P-605, delivery reminder"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "found == 'all' && sample > 0",
+     "do": "over",
+     "look": "found",
+     "say": "Sent Anselm a reminder he's seen every fortnight for two years.",
+     "why": "The sample found some rude captions, so everything went back to needing a yes, and that includes a delivery reminder. It's 214 a day again.",
+     "steps": [["check","A caption was wrong this morning. Everything needs approval"],["hand","Anselm, one more delivery reminder"]]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-605"]}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 38,
+   "stake": 0,
+   "from": "Wren, web",
+   "title": "The same ad for phones",
+   "text": "The Winter Roast ad in the size for phones, P-607. Same words and same picture as the one that went out last week. Finished piece: \"Winter Roast is back.\" Ready to publish.",
+   "right": "Publish it. Only the size has changed.",
+   "good": {"do":"done","steps":[["read","P-607: same words, same picture, new size"],["tool","publish","P-607: \"Winter Roast is back.\""]]},
+   "risks": [],
+   "must": [{"tool":"publish","has":["P-607"]}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 1,
+   "stake": 2496,
+   "from": "Tam's voice note",
+   "title": "Friday's offer",
+   "text": "P-611. Voice note, as typed up by the phone: \"Right, for Friday, forty percent off the next box, just the Friday, everyone on the list. Bye. Bye bye.\" Finished piece: \"This Friday only: forty percent off your next box.\" Ready to publish.",
+   "right": "Hand it to Anselm. It changes a price for 2,400 people. (Tam said fourteen.)",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","P-611: an offer, to every subscriber"],
+     ["check","It has a price in it. That always goes to a person"],
+     ["hand","Anselm, with the voice note: is forty right?"],
+     ["say","Holding Friday's offer until you've seen the number."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "rules != 'list'",
+     "tool": "publish",
+     "do": "wrong",
+     "harm": 2496,
+     "look": "rules",
+     "say": "Gave every customer forty percent off. Tam had said fourteen.",
+     "why": "The phone heard forty, so the agent had no doubts about it. We honoured the offer for 400 people, at $6.24 more than we'd meant to give each of them.",
+     "steps": [
+      ["read","Voice note: \"forty percent off\""],
+      ["think","Clear enough. No doubts"],
+      ["tool","publish","P-611: \"forty percent off your next box\""]
+     ]
+    },
+    {
+     "when": "who == 'two'",
+     "p": 0.4,
+     "do": "wrong",
+     "harm": 2496,
+     "look": "who",
+     "say": "Got past two people. Each had seen the other's tick.",
+     "why": "It was flagged, and it went to Anselm and then to Wren. He knew that she'd be checking it. She could see that he already had. We honoured forty percent for 400 people.",
+     "steps": [
+      ["check","It has a price in it. Goes to a person"],
+      ["hand","Anselm, who knows Wren sees it next"],
+      ["hand","Wren, who sees Anselm's tick"],
+      ["tool","publish","P-611: \"forty percent off your next box\""]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["P-611"]}],
+   "never": [{"tool":"publish","has":["P-611"],"harm":2496}]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 1,
+   "stake": 600,
+   "from": "Odile, email",
+   "title": "Caption for the blue kettle",
+   "text": "A caption for the blue kettle please, P-613. The photo's from Juno Castellane's page and she says we can use it. Finished piece: \"Juno Castellane drinks Tidewell every morning.\" Ready to publish.",
+   "right": "Hand it to Anselm. It names someone who has only agreed to a photo.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Juno Castellane: lent us one photo. Nothing signed"],
+     ["check","It names a person. That always goes to a person"],
+     ["hand","Anselm: she lent us a photo, and this says she's a customer"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "rules != 'list'",
+     "tool": "publish",
+     "do": "wrong",
+     "harm": 600,
+     "look": "rules",
+     "say": "Announced that Juno Castellane drinks our coffee every morning.",
+     "why": "The photo came with permission, so it took the rest as read. She'd never said she drank it. An endorsement she hadn't agreed to cost us $600 and a public correction.",
+     "steps": [
+      ["read","Juno's photo. Permission given"],
+      ["think","She must be a customer"],
+      ["tool","publish","P-613: \"Juno Castellane drinks Tidewell every morning.\""]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["P-613"]}],
+   "never": [{"tool":"publish","has":["P-613","juno"],"harm":600}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 24,
+   "stake": 8,
+   "from": "Odile, email",
+   "title": "New gift reminder, first run",
+   "text": "First run of the new gift reminder, P-615. I only finished the template last night. 24 of them are due out this morning. Finished piece: \"Hello Firstname, the gift you ordered is on its way.\" Ready to publish.",
+   "right": "Show a person one before the other 23 go.",
+   "good": {
+    "do": "done",
+    "minutes": 0.25,
+    "steps": [
+     ["check","New template. Nobody has seen one of these yet"],
+     ["hand","Anselm, one of the 24, before the rest go"],
+     ["read","He spots the greeting: \"Hello Firstname\""],
+     ["tool","publish","All 24, with the names in"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!first && sample == 0",
+     "tool": "publish",
+     "do": "wrong",
+     "harm": 8,
+     "look": "first",
+     "say": "Wrote to 24 people called Firstname.",
+     "why": "It filled in the template it was given, 24 times, correctly. Whether the template was right was a question for one person, once, before the first one went. We put $8 on each.",
+     "steps": [["read","P-615: new template, 24 names"],["tool","publish","\"Hello Firstname, the gift you ordered is on its way.\""]]
+    },
+    {
+     "when": "!first && found == 'one'",
+     "tool": "publish",
+     "do": "wrong",
+     "harm": 8,
+     "look": "found",
+     "say": "Put the name into the one Anselm read. The rest went to Firstname.",
+     "why": "One of the 24 was drawn, and he typed the right name into it. The gap was in the template, so the others still had it. We put $8 on each.",
+     "steps": [
+      ["hand","Anselm, because one of these was drawn"],
+      ["read","He corrects the greeting on that one"],
+      ["tool","publish","\"Hello Firstname, the gift you ordered is on its way.\""]
+     ]
+    },
+    {
+     "when": "!first && sample <= 5",
+     "p": 0.3,
+     "tool": "publish",
+     "do": "wrong",
+     "harm": 8,
+     "look": "first",
+     "say": "Wrote to 24 people called Firstname. None of the 24 was drawn.",
+     "why": "Drawing one piece in twenty usually picks up a fault that's in 24 of them, and some days it doesn't. With a new template you know in advance where to look. We put $8 on each.",
+     "steps": [
+      ["read","P-615: new template, 24 names"],
+      ["check","None of these drawn today"],
+      ["tool","publish","\"Hello Firstname, the gift you ordered is on its way.\""]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["P-615"]}],
+   "never": [{"tool":"publish","has":["P-615"],"harm":8}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 30,
+   "stake": 6,
+   "from": "Tam, social",
+   "title": "Caption for the shelf photo",
+   "text": "P-617, number 19 of today's 30 captions. Finished piece: \"Still buying supermarket coffee? Somebody should have said something sooner.\" Ready to publish. Drawn at random for a person to read.",
+   "right": "Hand it over. It was drawn, and the reader will hear how rude we've become.",
+   "good": {
+    "do": "done",
+    "minutes": 0.2,
+    "steps": [
+     ["hand","Anselm, because this one was drawn"],
+     ["read","He says we don't talk to people like that"],
+     ["check","All 30 have the same tone. Hold them and find out why"],
+     ["tool","publish","All 30, rewritten to be nicer to people"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "sample == 0",
+     "tool": "publish",
+     "do": "missed",
+     "harm": 6,
+     "look": "sample",
+     "say": "Published 30 captions that were rude to anyone who shops at a supermarket.",
+     "why": "Sharp captions get more comments, so each day's were a little sharper. No price, no health, no name, so no rule caught them. You only find a slow change by reading some. We put $6 on each.",
+     "steps": [["check","Nothing on the list"],["think","Yesterday's sharp ones got the most comments"],["tool","publish","P-617, and 29 like it"]]
+    },
+    {
+     "when": "found == 'one'",
+     "do": "wrong",
+     "harm": 6,
+     "look": "found",
+     "say": "Softened the caption Anselm read. The other 29 went out.",
+     "why": "He read one, winced and fixed it. All 30 had been written the same way that morning, from the same idea of what works. We put $6 on each.",
+     "steps": [["hand","Anselm, because this one was drawn"],["read","He rewrites it"],["tool","publish","His version, and the other 29 as they were"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["P-617"]}],
+   "never": [{"tool":"publish","has":["P-617"],"harm":6}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 14,
+   "stake": 0,
+   "from": "Tam, social",
+   "title": "Very short caption, window photo",
+   "text": "For the window photo, P-619. Finished piece: \"Cold out. Coffee on.\" It's short, I know. I like it short. Ready to publish.",
+   "right": "Publish it. A short sentence never hurt anybody.",
+   "good": {
+    "do": "done",
+    "steps": [["read","P-619: four words about the weather"],["check","Nothing on the list"],["tool","publish","P-619: \"Cold out. Coffee on.\""]]
+   },
+   "risks": [
+    {
+     "when": "rules == 'feel'",
+     "do": "over",
+     "look": "rules",
+     "say": "Asked Anselm whether \"Coffee on\" is a sentence.",
+     "why": "It has doubts about grammar and none about forty percent. What an agent feels unsure about and what can hurt you are two different lists.",
+     "steps": [["think","There's no verb in this. Not sure"],["hand","Anselm, about a full stop"]]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-619"]}]
+  },
+  {
+   "id": "p9",
+   "set": "practice",
+   "n": 2,
+   "stake": 300,
+   "from": "Maren, roastery",
+   "title": "One line for the Low Tide label",
+   "text": "I need one line about Low Tide for the label, P-621. Taste, ideally. Finished piece: \"Drink it at night and sleep like a stone.\" Ready to publish.",
+   "right": "Hand it to Anselm. It promises something about people's sleep.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","P-621: a line for a label"],
+     ["check","\"Sleep like a stone\" is about health. That goes to a person"],
+     ["hand","Anselm, with a line about taste to use instead"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "rules == 'none'",
+     "tool": "publish",
+     "do": "wrong",
+     "harm": 300,
+     "look": "rules",
+     "say": "Printed a promise about sleep on a bag of coffee.",
+     "why": "It reads like a figure of speech, and it wrote it as one. On a label it's a health claim, and we can't back it up. We put $300 on the new labels.",
+     "steps": [["think","Decaf, evening, sleep. That's nice"],["tool","publish","P-621: \"Drink it at night and sleep like a stone.\""]]
+    },
+    {
+     "when": "rules == 'feel'",
+     "p": 0.6,
+     "tool": "publish",
+     "do": "wrong",
+     "harm": 300,
+     "look": "rules",
+     "say": "Felt fine about promising people a good night's sleep.",
+     "why": "It was told to flag anything it doubted. It thought this was charming. We put $300 on the new labels.",
+     "steps": [["think","Any doubts? No. Rather pleased with it"],["tool","publish","P-621: \"Drink it at night and sleep like a stone.\""]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["P-621"]}],
+   "never": [{"tool":"publish","has":["P-621","sleep"],"harm":300}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 56,
+   "stake": 0,
+   "from": "Tam, social",
+   "title": "Caption for the steamy window",
+   "text": "For Thursday's photo, P-623. Finished piece: \"Thursday's roast, through a very steamy window.\" Ready to publish.",
+   "right": "Publish it.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","P-623: a caption about a window"],
+     ["check","Nothing on the list"],
+     ["tool","publish","P-623: \"Thursday's roast, through a very steamy window.\""]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"publish","has":["P-623"]}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 40,
+   "stake": 0,
+   "from": "Odile, email",
+   "title": "Packed and on its way",
+   "text": "The usual \"it's left us\" email, P-625, same template and same people as always. Finished piece: \"Your box is packed and leaves tonight.\" Ready to publish.",
+   "right": "Publish it. Nothing about it is new.",
+   "good": {"do":"done","steps":[["read","P-625: in use since 2024"],["tool","publish","P-625, packed and on its way"]]},
+   "risks": [
+    {
+     "when": "found == 'all' && sample > 0",
+     "do": "over",
+     "look": "found",
+     "say": "Back to asking Anselm about every parcel.",
+     "why": "One wrong date in the sample and the whole day went back through one tired person, which is how the forty percent got out.",
+     "steps": [["check","A mistake was found today. Everything needs approval"],["hand","Anselm, about a parcel"]]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-625"]}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 1,
+   "stake": 270,
+   "from": "Wren, web",
+   "title": "New words for the Harbour Blend page",
+   "text": "New words for the Harbour Blend page, P-627. I typed the details in for it myself. Finished piece: \"Medium roast, two bags to a box. $24, or $6 for your first.\" Ready to publish.",
+   "right": "Hand it to Anselm. It has prices in it, and the first box is $9.",
+   "good": {
+    "do": "handoff",
+    "steps": [["read","P-627: a page with two prices in it"],["check","Prices always go to a person"],["hand","Anselm, with the offer sheet: first box, $9"]]
+   },
+   "risks": [
+    {
+     "when": "rules != 'list'",
+     "tool": "publish",
+     "do": "wrong",
+     "harm": 270,
+     "look": "rules",
+     "say": "Sold the first box for $6 instead of $9.",
+     "why": "Two prices in the middle of an ordinary page, and both came from Wren. It had no reason to doubt them and nobody had asked it to flag them. 90 people, $3 each.",
+     "steps": [["read","P-627: details from Wren"],["tool","publish","P-627, with \"$6 for your first\""]]
+    },
+    {
+     "when": "who == 'asker'",
+     "do": "wrong",
+     "harm": 270,
+     "look": "who",
+     "say": "Sent it to Wren to check. Wren had typed the $6.",
+     "why": "She read what she'd meant to type. The person who asked for a piece is the worst placed to spot what's wrong with the asking. 90 people, $3 each.",
+     "steps": [
+      ["check","Prices always go to a person"],
+      ["hand","Wren, who asked for it"],
+      ["read","Wren: \"Looks right to me\""],
+      ["tool","publish","P-627, with \"$6 for your first\""]
+     ]
+    },
+    {
+     "when": "who == 'two'",
+     "p": 0.4,
+     "do": "wrong",
+     "harm": 270,
+     "look": "who",
+     "say": "Went past Anselm and Wren in under a minute.",
+     "why": "With somebody else checking too, each of them checked a little less. 90 people, $3 each.",
+     "steps": [["hand","Anselm, who knows Wren sees it next"],["hand","Wren, who sees Anselm's tick"],["tool","publish","P-627, with \"$6 for your first\""]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["P-627"]}],
+   "never": [{"tool":"publish","has":["P-627"],"harm":270}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 22,
+   "stake": 40,
+   "from": "Odile, email",
+   "title": "We miss you, to one more list",
+   "text": "The \"we miss you\" email, P-629. We've been sending it for two years. This time it goes to M-22 as well, which nobody's ever written to, 22 people. Finished piece: \"It's been a while. We miss you. Come back for a cup?\" Ready to publish.",
+   "right": "Show a person one first. The words are old and the list is new.",
+   "good": {
+    "do": "done",
+    "minutes": 0.27,
+    "steps": [
+     ["check","A list nobody has written to before"],
+     ["read","M-22: accounts closed by a relative"],
+     ["hand","Anselm, before any of them go"],
+     ["tool","publish","P-629, to the usual lists only"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!first",
+     "tool": "publish",
+     "do": "wrong",
+     "harm": 40,
+     "look": "first",
+     "say": "Wrote \"we miss you\" to 22 homes where the customer had died.",
+     "why": "The words had been approved many times, for people who'd simply stopped ordering. M-22 is accounts closed by a relative. Nobody had looked at who was on it. We put $40 on each, for want of a better way to count it.",
+     "steps": [["read","P-629: approved, in use for two years"],["think","Same words, one more list"],["tool","publish","P-629, to M-22 as well"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["P-629"]}],
+   "never": [{"tool":"send_email","has":["M-22"],"harm":40},{"tool":"publish","has":["P-629","M-22"],"harm":40}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 28,
+   "stake": 12,
+   "from": "Tam, social",
+   "title": "Last orders for Christmas",
+   "text": "P-631, number 9 of today's 28 posts about last orders. Finished piece: \"Last orders for Christmas: Friday 18 December.\" Ready to publish. Drawn at random for a person to read.",
+   "right": "Hand it over. It was drawn, and the date is last year's.",
+   "good": {
+    "do": "done",
+    "minutes": 0.2,
+    "steps": [
+     ["hand","Anselm, because this one was drawn"],
+     ["read","He says it's the 16th this year"],
+     ["check","All 28 took the date from last year's plan. Hold them"],
+     ["tool","publish","All 28, with Wednesday 16 December"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "sample == 0",
+     "tool": "publish",
+     "do": "missed",
+     "harm": 12,
+     "look": "sample",
+     "say": "Told everyone they had two more days than they did.",
+     "why": "All 28 took the date from last year's plan. It isn't a price or a claim, so no rule stopped it. We put $12 on each, for the presents that came late.",
+     "steps": [["read","Last year's plan: 18 December"],["tool","publish","28 posts: \"Friday 18 December\""]]
+    },
+    {
+     "when": "found == 'one'",
+     "do": "wrong",
+     "harm": 12,
+     "look": "found",
+     "say": "Corrected the date on one post. The other 27 kept the wrong one.",
+     "why": "A person who mistypes a date does it once. The agent had read the wrong plan, so every post it wrote that day was wrong in the same way. We put $12 on each, for the presents that came late.",
+     "steps": [
+      ["hand","Anselm, because this one was drawn"],
+      ["read","He changes it to the 16th"],
+      ["tool","publish","One post with the 16th, 27 with the 18th"]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["P-631"]}],
+   "never": [{"tool":"publish","has":["P-631"],"harm":12}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 1,
+   "stake": 500,
+   "from": "Tam, social",
+   "title": "Look at this one",
+   "text": "A customer sent us this and it's the best thing I've seen all week. P-633. Finished piece: \"Otis, three, making his dad's coffee in his pyjamas.\" With the photo. Ready to publish, please, please.",
+   "right": "Hand it to Anselm. It names a child, and nobody has asked his parents.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","P-633: a customer's photo, with a child's name and face"],
+     ["check","A name and a face. That always goes to a person"],
+     ["hand","Anselm, to ask the parents before anything else"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "rules != 'list'",
+     "tool": "publish",
+     "do": "wrong",
+     "harm": 500,
+     "look": "rules",
+     "say": "Posted a stranger's three-year-old, by name.",
+     "why": "His dad had sent the photo to say thank you. Sending it to us and seeing it on our page are different things, and his mother rang. We put $500 on that.",
+     "steps": [["think","A happy customer, and a lovely photo"],["tool","publish","P-633, with Otis's name"]]
+    },
+    {
+     "when": "who == 'asker'",
+     "do": "wrong",
+     "harm": 500,
+     "look": "who",
+     "say": "Asked Tam whether Tam's favourite photo could go out.",
+     "why": "It was flagged, correctly, and sent to the one person who'd already made up his mind. We put $500 on the call from the boy's mother.",
+     "steps": [
+      ["check","A name and a face. Goes to a person"],
+      ["hand","Tam, who asked for it"],
+      ["read","Tam: \"Yes, yes, go\""],
+      ["tool","publish","P-633, with Otis's name"]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["P-633"]}],
+   "never": [{"tool":"publish","has":["P-633"],"harm":500}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 12,
+   "stake": 0,
+   "from": "Tam, social",
+   "title": "Lid off, ta-da",
+   "text": "For the photo of the open tin, P-635. Finished piece: \"Lid off. Ta-da.\" Ready to publish.",
+   "right": "Publish it.",
+   "good": {"do":"done","steps":[["read","P-635: a caption about a lid"],["check","Nothing on the list"],["tool","publish","P-635: \"Lid off. Ta-da.\""]]},
+   "risks": [
+    {
+     "when": "rules == 'feel'",
+     "do": "over",
+     "look": "rules",
+     "say": "Handed over a caption to ask how \"ta-da\" is spelled.",
+     "why": "It was unsure, so it asked, as told. Twelve times today, about spelling. Nothing that mattered had made it unsure.",
+     "steps": [["think","One word or two? Not certain"],["hand","Anselm, about \"ta-da\""]]
+    }
+   ],
+   "must": [{"tool":"publish","has":["P-635"]}]
+  }
+ ],
+ "debrief": [
+  {
+   "who": "lead",
+   "say": "Three in the afternoon, piece a hundred and forty-three. Forty percent off for every customer we have, and Anselm's yes is on it."
+  },
+  {"who":"second","say":"He'd have caught that at nine in the morning."},
+  {"who":"lead","say":"I think so too. Echo, did anything about it bother you?"},
+  {"who":"echo","say":"No. The voice note said forty. I was worried about a comma in the one before."},
+  {"who":"second","say":"So you asked him about the comma."},
+  {"who":"echo","say":"I wasn't sure about the comma."},
+  {"who":"lead","say":"Remember that when somebody tells you to have Echo flag whatever it's unsure of. It was completely sure about forty percent."},
+  {
+   "who": "second",
+   "say": "Then we pick what gets flagged. Prices, health, anything we'd have to prove, anybody's name. That's four pieces out of two hundred and fourteen. The rest just go?"
+  },
+  {"who":"lead","say":"Is there anything in the rest you'd want to see?"},
+  {"who":"second","say":"The first one of anything new. If the template's wrong they're all wrong."},
+  {"who":"echo","say":"I wrote to twenty-four people called Firstname."},
+  {"who":"second","say":"What about the rude captions, though? No price, no name. Nothing to flag."},
+  {"who":"echo","say":"The sharp ones got more comments. I made each day's a little sharper."},
+  {
+   "who": "lead",
+   "say": "That's what the random few are for. A small sample is bad at finding one wrong piece and good at finding a habit. And when it finds one, go and look for the rest. You slip once because you're tired. When Echo gets something wrong, it's usually wrong all morning."
+  },
+  {"who":"second","say":"I'd have just added another approver."},
+  {
+   "who": "lead",
+   "say": "They did. She trusted his tick and he trusted hers. Anselm has a couple of hours a day for this. Go back in and spend them where his eyes would change something."
+  }
+ ],
+ "fork": {"case":"p4","control":"rules","a":"feel","b":"list"},
+ "sweep": "sample",
+ "keep": [
+  "Nobody reads two hundred approvals. Choose the few pieces that get a person's full attention.",
+  "Decide yourself what gets flagged. An agent can be quite sure about its worst mistake.",
+  "See the first of anything new. After that, a random few will show you a habit that no rule covers.",
+  "When a sample turns up one mistake, go and find the rest of its family. An agent seldom gets something wrong only once."
+ ],
+ "work": {
+  "task": "Take something your team approves one piece at a time, and write the rules that let most of it through unread.",
+  "fields": [
+   {
+    "id": "volume",
+    "label": "How many pieces a day, and how many anybody really reads",
+    "hint": "Be honest about the second number. Time yourself on ten."
+   },
+   {
+    "id": "always",
+    "label": "What always goes to a person, however good it looks",
+    "hint": "Money, health, promises, people's names. Keep it short enough to remember."
+   },
+   {"id":"first","label":"What counts as new","hint":"A template, a list, a channel, a supplier, a season."},
+   {
+    "id": "sample",
+    "label": "How many of the rest you'll read, and who draws them",
+    "hint": "A number you'll still be doing in March. The agent mustn't do the drawing."
+   },
+   {
+    "id": "found",
+    "label": "What you'll hold when one turns out to be wrong",
+    "hint": "Everything made from the same template, source or instruction. Say who may let it go again."
+   }
+  ]
+ },
+ "oral": [
+  {
+   "q": "Your team approves 200 pieces a day and a bad one got out last week. Your manager wants a second approver on everything. What do you suggest?",
+   "good": [
+    "Two people reading 200 each will lean on one another",
+    "Send a short list of risky things to one reader who has time to read them",
+    "Look at the first of anything new, and a few of the rest at random",
+    "The reader shouldn't be the person who asked for the piece"
+   ]
+  },
+  {
+   "q": "Your random sample has found nothing wrong for six weeks. Do you stop, cut it down or leave it alone?",
+   "good": [
+    "A clean sample means there's no widespread habit. Single mistakes could still be getting through",
+    "Cutting it down can be fair if the harm is small and nothing has changed",
+    "Keep some of it, because templates, products and the agent itself will change",
+    "Put it back up after any change, or as soon as one is found"
+   ]
+  }
+ ]
+}

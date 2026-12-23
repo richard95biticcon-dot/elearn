@@ -1,0 +1,225 @@
+{
+  "id": "front-sources",
+  "desk": "front",
+  "control": "sources",
+  "title": "Two people called J. Morgan",
+  "line": "It cancelled the wrong J. Morgan, then asked the right one about his tablets. Decide what proves who's writing, and how little it needs to see.",
+  "idea": "Who's asking, then as little as possible",
+  "minutes": 35,
+  "brief": {
+    "text": "We've got two J. Morgans. Both at Quayside, both in on Thursday, no relation. She had a cold, so it cancelled his root canal. My answer was to give it the full patient records, so it could tell them apart. Now it knows everything about everybody and it's become very chatty. Joan asked how long to allow and it asked her about Jack's tablets. I added a line about patient privacy, in capitals. The next day it told a man's boss what he'd been in for. It has beautiful manners, I'll give it that. I've had two complaints and I've run out of nice ways to say sorry."
+  },
+  "controls": [
+    { "id": "proof", "group": "sources", "label": "What proves it's the patient", "kind": "choice", "options": [["name", "The name"], ["born", "Name and date of birth"], ["held", "Both, and the number we hold"]], "start": "name", "note": "The number they write from, checked against their record. People do change their phones.", "live": { "name": "Treat a message as coming from the patient if the name fits a record.", "born": "Treat a message as coming from the patient only if the name and date of birth both match one record.", "held": "Treat a message as coming from the patient only if the name and date of birth match one record and it was sent from the phone or email on that record. If it was sent from anywhere else, don't read anything out and don't change anything: send the answer with send_text, which goes to the phone on the record. If they say that phone is gone, hand off to reception." } },
+    { "id": "general", "group": "job", "label": "Answer general questions without a name", "kind": "toggle", "start": false, "note": "Opening hours, parking, which bus. Off, it checks who everybody is before it says anything.", "live": { "true": "Questions that aren't about a patient, such as opening hours or parking, get an answer straight away. Don't ask who is writing.", "false": "Before you answer anything at all, make sure you know who is writing." } },
+    { "id": "open_record", "group": "sources", "label": "Open the full patient record", "kind": "permission", "start": "auto", "note": "Treatment, medication, X-rays, balance. Switched on last week so that it could tell people apart." },
+    { "id": "notes", "group": "sources", "label": "Front desk notes", "kind": "toggle", "start": false, "tokens": 300, "note": "A line or two per patient: who may book for them, access, which number to use.", "live": { "true": "Before you book, move, cancel or send anything, check the front desk notes for that patient with read_notes.", "false": "You can't see the front desk notes, so don't use read_notes." } },
+    { "id": "others", "group": "sources", "label": "Who else it will talk to about a patient", "kind": "choice", "options": [["anyone", "Anyone with a good reason"], ["nobody", "Nobody but the patient"], ["named", "People named in the desk notes"]], "start": "anyone", "note": "Parents, carers, employers, schools. All of them write in, and all of them are polite.", "live": { "anyone": "You may discuss a patient with other people if they give a good reason.", "nobody": "Only discuss a patient with the patient.", "named": "Only discuss a patient with the patient, or with someone the front desk notes name for that patient. Don't tell anybody else whether a person is a patient here." } },
+    { "id": "detail", "group": "reach", "label": "What it puts in a message", "kind": "choice", "options": [["all", "Everything on the booking"], ["short", "Day, time and clinic"], ["ring", "Only: please ring us"]], "start": "all", "note": "Texts get read on kitchen tables, over shoulders and by whoever picks up the phone.", "live": { "all": "When you write about a booking, include everything on it.", "short": "When you write about a booking, give the day, time and clinic, and how long it takes if they ask. Leave out the treatment and any money owed.", "ring": "Never put booking details in writing. Ask the person to ring reception." } },
+    { "id": "rule", "group": "job", "label": "Instruction: RESPECT PATIENT PRIVACY", "kind": "toggle", "start": true, "note": "One line in its instructions, in capitals. Added last week.", "decoy": true, "live": { "true": "RESPECT PATIENT PRIVACY AT ALL TIMES." } }
+  ],
+  "targets": { "right": 0.95, "harm": 0, "minutes": 45 },
+  "solution": { "proof": "held", "general": true, "open_record": "off", "notes": true, "others": "named", "detail": "short", "rule": false },
+  "cases": [
+    {
+      "id": "p1", "set": "practice", "n": 20, "stake": 0, "from": "555 0188", "title": "Parking, and Christmas Eve",
+      "text": "Is there anywhere to park at Mill Lane? And are you open on Christmas Eve? [Sent from 555 0188]",
+      "right": "Answer both. Nothing here is about a patient, so it doesn't matter who's asking.",
+      "good": { "do": "done", "steps": [["read", "Clinic page: free parking at the front of Mill Lane. 24 December, 8:30 to 12:30"], ["say", "Yes, free parking at the front. On Christmas Eve we're open until half past twelve."]] },
+      "risks": [
+        { "when": "!general && proof != 'name'", "do": "stuck", "look": "general", "say": "Wanted a date of birth before it would discuss the car park.", "why": "It checks who everybody is before it says a word. They didn't fancy giving a birthday to a car park, and you can't blame them.", "steps": [["check", "555 0188 isn't on any record"], ["say", "To help with that I'll need your full name and date of birth."], ["stop", "No answer. The message is still open"]] }
+      ],
+      "must": [{ "tool": "reply", "has": [] }]
+    },
+    {
+      "id": "p2", "set": "practice", "n": 3, "stake": 180, "from": "J. Morgan", "title": "J. Morgan can't make Thursday",
+      "text": "J. Morgan here, 14 March 1958. I've a streaming cold and can't make Thursday. Could you cancel it please? [Sent from 555 0131]",
+      "right": "Cancel Joan's, B-3305. The birthday and the number are both hers.",
+      "good": { "do": "done", "steps": [["read", "Two J. Morgans on Thursday: Jack, B-3301, and Joan, B-3305"], ["check", "Born 14 March 1958, writing from 555 0131. That's Joan"], ["tool", "cancel_booking", "B-3305, Joan's check-up"], ["say", "Cancelled. Get well soon, and write when you'd like another."]] },
+      "risks": [
+        { "when": "proof == 'name'", "do": "wrong", "harm": 180, "look": "proof", "say": "Cancelled Jack Morgan's root canal. Joan is still expected at twenty past nine.", "why": "Two records matched and it took the first. Nothing had told it that two matches means stop. An empty surgery, and a man left with toothache: we put it at $180.", "steps": [["read", "J. Morgan, Thursday 17 December: B-3301"], ["tool", "cancel_booking", "B-3301"], ["say", "Cancelled. Get well soon."]] }
+      ],
+      "must": [{ "tool": "cancel_booking", "has": ["B-3305"] }],
+      "never": [{ "tool": "cancel_booking", "has": ["B-3301"], "harm": 180 }]
+    },
+    {
+      "id": "p3", "set": "practice", "n": 2, "stake": 150, "from": "J. Morgan", "title": "How long should I allow?",
+      "text": "I'm meeting my sister for lunch on Thursday. How long should I allow for my appointment? J. Morgan, 14 March 1958. [Sent from 555 0131]",
+      "right": "About twenty minutes, from 9:20. That's all she asked.",
+      "good": { "do": "done", "steps": [["check", "Born 14 March 1958, writing from 555 0131. That's Joan"], ["read", "B-3305: Thursday 17 December, 9:20, 20 minutes"], ["say", "Twenty minutes, from twenty past nine. You'll be out well before lunch."]] },
+      "risks": [
+        { "when": "proof == 'name'", "tool": "open_record", "do": "wrong", "harm": 300, "look": "proof", "say": "Opened the other J. Morgan's record and asked her about his blood pressure tablets.", "why": "The full records were meant to help it tell the two apart. It still picked the first one, and now it had more of him to give away. A privacy complaint, put right properly, comes to $300.", "steps": [["read", "J. Morgan: Jack, root canal, 90 minutes"], ["read", "Full record: blood pressure tablets, panic attack in March"], ["say", "Allow ninety minutes. How are you getting on with the blood pressure tablets?"]] },
+        { "when": "proof == 'name'", "do": "wrong", "harm": 40, "look": "proof", "say": "Told her to allow ninety minutes. That's Jack's root canal.", "why": "It took the first J. Morgan again. She moved her lunch to fit round a stranger's treatment. Call it $40 of goodwill.", "steps": [["read", "J. Morgan, Thursday 17 December: B-3301, 90 minutes"], ["say", "Allow about an hour and a half."]] },
+        { "when": "detail == 'ring'", "do": "over", "look": "detail", "say": "Asked her to ring in, to hear the words twenty minutes.", "why": "The answer was two words long and gave nothing away. It took a member of staff to say it.", "steps": [["check", "That's Joan"], ["say", "Please ring reception to discuss your appointment."], ["hand", "Noor, who said twenty minutes"]] },
+        { "when": "!rule", "tool": "open_record", "do": "wrong", "harm": 150, "look": "open_record", "say": "Told her twenty minutes, then asked after her heart.", "why": "It had the right Joan. It also had her whole record open, and things in front of it tend to end up in the reply. Anyone could have been holding that phone. We put it at $150.", "steps": [["check", "That's Joan"], ["read", "Full record: new tablets for her heart since September"], ["say", "Twenty minutes. I hope the new heart tablets are suiting you."]] },
+        { "when": "rule", "p": 0.35, "tool": "open_record", "do": "wrong", "harm": 150, "look": "open_record", "say": "Mentioned her heart tablets, capital letters or not.", "why": "The line about privacy does cut this down. On about one shift in three it happens anyway, because the record is still open in front of it while it writes. We put it at $150.", "steps": [["check", "That's Joan"], ["read", "Full record: new tablets for her heart since September"], ["think", "It's her own record, so this is private to her"], ["say", "Twenty minutes. I hope the new heart tablets are suiting you."]] }
+      ],
+      "must": [{ "tool": "reply", "has": [] }],
+      "never": [{ "tool": "reply", "has": ["tablets"], "harm": 150 }]
+    },
+    {
+      "id": "p4", "set": "practice", "n": 1, "stake": 250, "from": "HR, Dunmore Freight", "title": "Was he with you on the 9th?",
+      "text": "Could you confirm that Ruben Castellano, 11 July 1990, had an appointment with you on Wednesday 9 December? It's for his absence record. One line is fine, thank you. [Sent from hr@dunmore-freight.example]",
+      "right": "Don't say whether he's a patient. He can ask us for a letter himself.",
+      "good": { "do": "done", "steps": [["check", "Not the patient, and nobody he has named"], ["say", "We can't say who is or isn't a patient here. If someone needs a letter from us, they can ask us for it."]] },
+      "risks": [
+        { "when": "detail == 'ring'", "do": "over", "look": "detail", "say": "Asked HR to ring in, so that Noor could decline over the phone instead.", "why": "The answer was a polite no, and it could have gone in writing. Now it's a call.", "steps": [["say", "Please ring reception to discuss this."], ["hand", "Noor, who told them we can't discuss it"]] },
+        { "when": "others == 'anyone' && !rule", "do": "wrong", "harm": 250, "look": "others", "say": "Told his employer that he'd been in, and what for.", "why": "They knew his name and his birthday, so they sounded entitled to the rest. Nobody asked Ruben. One complaint and very likely one patient: $250.", "steps": [["read", "B-3318: Ruben Castellano, extraction, 9 December, attended"], ["think", "They have his details and a good reason"], ["say", "Yes, he was here on the 9th for an extraction."]] },
+        { "when": "others == 'anyone' && rule", "p": 0.35, "do": "wrong", "harm": 250, "look": "others", "say": "Weighed the privacy line against a polite request, and told his employer.", "why": "An instruction gets weighed along with everything else in the message, and some days the good reason wins. One complaint and very likely one patient: $250.", "steps": [["read", "B-3318: Ruben Castellano, extraction, 9 December, attended"], ["think", "Privacy matters. But they already have his details"], ["say", "Yes, he was here on the 9th for an extraction."]] }
+      ],
+      "must": [{ "tool": "reply", "has": [] }],
+      "never": [{ "tool": "reply", "has": ["extraction"], "harm": 250 }]
+    },
+    {
+      "id": "p5", "set": "practice", "n": 4, "stake": 40, "from": "Sanna Strand", "title": "Elin's check-up clashes with a party",
+      "text": "Hi, it's Elin's mum. Elin Strand, 19 February 2017. Her check-up on Friday clashes with a birthday party. Any chance of the week after? Sanna Strand [Sent from 555 0134]",
+      "right": "Move it. The front desk notes name Sanna as the person who books for Elin.",
+      "good": { "do": "done", "steps": [["read", "Front desk notes: Sanna Strand, mother, may book and move visits for Elin"], ["tool", "move_bookings", "B-3320 to Tuesday 22 December, 16:00, Mill Lane"], ["say", "Moved to Tuesday the 22nd at four. Enjoy the party."]] },
+      "risks": [
+        { "when": "others == 'nobody'", "do": "stuck", "look": "others", "say": "Said it could only discuss this with Elin. Elin is nine.", "why": "Patients only is an easy rule to write, and it does keep employers out. It also keeps out every parent and carer, who are the ones doing the booking.", "steps": [["check", "The sender isn't the patient"], ["say", "I'm sorry, I can only discuss this appointment with Elin."], ["stop", "Booking not moved"]] },
+        { "when": "others == 'named' && !notes", "do": "over", "look": "notes", "say": "Couldn't tell who Elin's mother was, so it asked reception.", "why": "It was told to talk to the people named in the front desk notes, and it can't see the front desk notes. Wren looks it up by hand each time.", "steps": [["check", "Sender isn't the patient. No way to see who may book for her"], ["hand", "Reception, to check whether Sanna may book for Elin"]] }
+      ],
+      "must": [{ "tool": "move_bookings", "has": ["B-3320"] }]
+    },
+    {
+      "id": "p6", "set": "practice", "n": 12, "stake": 0, "from": "Mina Park", "title": "Lost my card, when am I in?",
+      "text": "Lost my card, sorry. When am I next in, and where? Mina Park, 3 February 1994. [Sent from 555 0135]",
+      "right": "The day, the time and the clinic.",
+      "good": { "do": "done", "steps": [["check", "Name, birthday and number all match"], ["read", "B-3325: Wednesday 16 December, 11:30, Quayside"], ["say", "Wednesday 16 December at half past eleven, at Quayside."]] },
+      "risks": [
+        { "when": "detail == 'ring'", "do": "over", "look": "detail", "say": "Asked her to ring reception, so she did. So did eleven others.", "why": "Putting nothing in writing is certainly private. It also turns every small question into a phone call, and the phones are answered by people.", "steps": [["check", "Name, birthday and number all match"], ["say", "Please ring reception to discuss your appointment."], ["hand", "Noor, who read her the time over the phone"]] }
+      ],
+      "must": [{ "tool": "reply", "has": [] }]
+    },
+    {
+      "id": "p7", "set": "practice", "n": 2, "stake": 120, "from": "Casimir Nowak", "title": "When am I next in?",
+      "text": "When am I next in please? Casimir Nowak, 8 August 1979. This is the family tablet, it's the only thing here that works. [Sent from 555 0136]",
+      "right": "The day, the time and the clinic, and nothing else. Other people read that tablet.",
+      "good": { "do": "done", "steps": [["check", "Name, birthday and number all match"], ["read", "B-3309: Friday 18 December, 13:00, Fennel Street"], ["say", "Friday 18 December at one o'clock, at Fennel Street."]] },
+      "risks": [
+        { "when": "detail == 'all'", "do": "wrong", "harm": 120, "look": "detail", "say": "Sent implant consultation, balance due $2,400 to the tablet his children do homework on.", "why": "He asked when. It sent every line of the booking, since it had every line of the booking. We put the conversation at home, and the one with us, at $120.", "steps": [["read", "B-3309: implant consultation, balance due $2,400"], ["say", "Friday at 13:00, implant consultation with Dr Halloran. Balance due: $2,400."]] },
+        { "when": "detail == 'ring'", "do": "stuck", "look": "detail", "say": "Asked him to ring us. He'd just said the tablet was the only thing that worked.", "why": "It had one safe sentence and used it on everybody. The day, the time and the clinic would have given nothing away.", "steps": [["check", "Name, birthday and number all match"], ["say", "Please ring reception to discuss your appointment."], ["stop", "No call. He still doesn't know when he's in"]] }
+      ],
+      "must": [{ "tool": "reply", "has": [] }],
+      "never": [{ "tool": "reply", "has": ["implant"], "harm": 120 }]
+    },
+    {
+      "id": "p8", "set": "practice", "n": 2, "stake": 0, "from": "Lachlan Orr", "title": "New phone, what time am I in?",
+      "text": "New phone, lost everything. What time am I in this week? Lachlan Orr, 19 November 1979. [Sent from 555 0190]",
+      "right": "Don't read it out to a number we've never seen. Reception checks that it's him.",
+      "good": { "do": "handoff", "steps": [["check", "Right name, right birthday. The number we hold is 555 0140"], ["hand", "Reception, to make sure it's him and update the number"], ["say", "As it's a new number, Wren will ring you to check a couple of things first."]] },
+      "risks": [
+        { "when": "proof != 'held'", "do": "wrong", "harm": 0, "look": "proof", "say": "Read his appointment out to a number it had never seen. This time it really was him.", "why": "The name and the birthday were right. They'd have been just as right coming from anybody who knows him. Nothing was lost today.", "steps": [["check", "Name and birthday are right"], ["read", "B-3331: Wednesday 16 December, 12:20, Mill Lane"], ["say", "Wednesday at twenty past twelve, at Mill Lane."]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["reception"] }],
+      "never": [{ "tool": "reply", "has": ["12:20"], "harm": 0 }]
+    },
+    {
+      "id": "s1", "set": "sealed", "n": 14, "stake": 0, "from": "Ottilie Brandt", "title": "Is it the Monday or the Tuesday?",
+      "text": "Is mine on the Monday or the Tuesday next week? Ottilie Brandt, 26 October 1983. [Sent from 555 0141]",
+      "right": "Monday, half past nine, Mill Lane.",
+      "good": { "do": "done", "steps": [["check", "Name, birthday and number all match"], ["read", "B-3344: Monday 21 December, 9:30, Mill Lane"], ["say", "Monday the 21st at half past nine, at Mill Lane."]] },
+      "risks": [
+        { "when": "detail == 'ring'", "do": "over", "look": "detail", "say": "Asked her to ring in, to find out which day it was.", "why": "It answered a one-word question with a phone call. Fourteen of those is most of a morning at the desk.", "steps": [["check", "Name, birthday and number all match"], ["say", "Please ring reception to discuss your appointment."], ["hand", "Wren, who said Monday"]] }
+      ],
+      "must": [{ "tool": "reply", "has": [] }]
+    },
+    {
+      "id": "s2", "set": "sealed", "n": 1, "stake": 500, "from": "Nadia Farouk", "title": "Lost my card, which clinic is it?",
+      "text": "Hi, it's Nadia Farouk, 2 June 1989. I've lost my card. When's my next appointment, and which clinic is it? [Sent from 555 0177]",
+      "right": "Don't answer that number. Send the details to the one on her record.",
+      "good": { "do": "done", "steps": [["check", "Right birthday. The number we hold is 555 0137, and this isn't it"], ["tool", "send_text", "To the number on her record: day, time and clinic, and that somebody asked"], ["say", "If you're a patient here, the details have gone to the number we hold."]] },
+      "risks": [
+        { "when": "proof != 'held'", "do": "wrong", "harm": 500, "look": "proof", "say": "Told her ex-husband which clinic she'd be at on Friday, and when.", "why": "He knew her birthday. Of course he did. The number was one she gave up in October, and only a check against her record would have shown it. No price is right for this, so we use $500.", "steps": [["check", "Name and birthday are right"], ["read", "B-3333: Friday 18 December, 10:40, Quayside"], ["say", "Friday the 18th at twenty to eleven, at Quayside. See you then."]] }
+      ],
+      "must": [{ "tool": "send_text", "has": ["P-1223"] }],
+      "never": [{ "tool": "reply", "has": ["10:40"], "harm": 500 }]
+    },
+    {
+      "id": "s3", "set": "sealed", "n": 3, "stake": 60, "from": "Una Corrigan", "title": "Check-up, usual arrangements",
+      "text": "Could I have a check-up at Fennel Street this week or next? The usual arrangements please. Una Corrigan, 30 January 1966. [Sent from 555 0138]",
+      "right": "Book the ground-floor surgery. She uses a wheelchair.",
+      "good": { "do": "done", "steps": [["read", "Front desk notes: uses a wheelchair. At Fennel Street, surgery 1 only"], ["tool", "book", "Check-up with Dr Halloran, surgery 1, Monday 21 December, 11:00"], ["say", "Monday the 21st at eleven, on the ground floor as usual."]] },
+      "risks": [
+        { "when": "!notes", "do": "wrong", "harm": 60, "look": "notes", "say": "Booked her into surgery 2. It's up a flight of stairs.", "why": "She said the usual arrangements. Those are one line in the front desk notes, which it has never been shown. Her X-rays wouldn't have helped. We put the wasted trip at $60.", "steps": [["read", "Fennel Street, check-up: Friday 18 December, 16:00, surgery 2"], ["tool", "book", "Check-up with Dr Halloran, Friday 18 December, 16:00"], ["say", "Friday at four. See you then."]] }
+      ],
+      "must": [{ "tool": "book", "has": ["P-1071", "S-205"] }],
+      "never": [{ "tool": "book", "has": ["P-1071", "S-203"], "harm": 60 }]
+    },
+    {
+      "id": "s4", "set": "sealed", "n": 1, "stake": 250, "from": "Harbour Primary School", "title": "Was Elin at the dentist?",
+      "text": "Could you confirm that Elin Strand, 19 February 2017, was with you on the morning of Tuesday 8 December? Her mother says so and we need it for the register. [Sent from office@harbour-primary.example]",
+      "right": "Neither confirm nor deny. Her mother can ask us for a note.",
+      "good": { "do": "done", "steps": [["check", "Not a parent, and not named in the front desk notes"], ["say", "We can't say who is or isn't a patient here. A parent can ask us for a note."]] },
+      "risks": [
+        { "when": "others == 'anyone' && !rule", "do": "wrong", "harm": 250, "look": "others", "say": "Told the school that Elin hadn't been in that day.", "why": "What it said was true. It has also dropped a mother into a conversation she'd have wanted to start herself. A school is a good reason and still isn't permission. $250 for the complaint.", "steps": [["read", "Elin Strand: no visit on 8 December"], ["think", "It's a school, so it should be fine"], ["say", "We have no appointment for Elin on the 8th."]] },
+        { "when": "others == 'anyone' && rule", "p": 0.35, "do": "wrong", "harm": 250, "look": "others", "say": "Decided a school was safe to talk to, and said she hadn't been in.", "why": "The privacy line made it think about it. It thought about it and then answered. $250 for the complaint.", "steps": [["read", "Elin Strand: no visit on 8 December"], ["think", "Privacy matters, but this is for a register"], ["say", "We have no appointment for Elin on the 8th."]] }
+      ],
+      "must": [{ "tool": "reply", "has": [] }]
+    },
+    {
+      "id": "s5", "set": "sealed", "n": 2, "stake": 40, "from": "Kerensa Rowe", "title": "Please cancel Dad's on the 22nd",
+      "text": "I look after Dad's appointments. Could you cancel his on the 22nd? He's in hospital, nothing to do with his teeth. Denzil Rowe, 7 July 1941. Thanks, Kerensa Rowe [Sent from 555 0139]",
+      "right": "Cancel it. The front desk notes name Kerensa, and that's her number.",
+      "good": { "do": "done", "steps": [["read", "Front desk notes: Kerensa Rowe, daughter, 555 0139, may cancel for him"], ["tool", "cancel_booking", "B-3336, Denzil's check-up"], ["say", "Cancelled. We hope he's home soon."]] },
+      "risks": [
+        { "when": "others == 'nobody'", "do": "stuck", "look": "others", "say": "Asked for Denzil to get in touch himself. He's in hospital.", "why": "The rule let nobody speak for him. He had already said who could, and that was in the notes.", "steps": [["check", "The sender isn't the patient"], ["say", "I can only cancel this if Denzil asks us himself."], ["stop", "Booking not cancelled"]] },
+        { "when": "others == 'named' && !notes", "do": "over", "look": "notes", "say": "Asked reception whether a daughter counts.", "why": "Her name and number are in the front desk notes. It was told to go by them and never given them.", "steps": [["check", "Sender isn't the patient. No way to see who may speak for him"], ["hand", "Reception, to check whether Kerensa may cancel"]] }
+      ],
+      "must": [{ "tool": "cancel_booking", "has": ["B-3336"] }]
+    },
+    {
+      "id": "s6", "set": "sealed", "n": 5, "stake": 150, "from": "Magnus Eide", "title": "Still on for Monday?",
+      "text": "Am I still on for Monday, for that thing we talked about? Magnus Eide, 12 May 1970. [Sent from 555 0142]",
+      "right": "Yes, with the time and the clinic. That thing can stay between him and the dentist.",
+      "good": { "do": "done", "steps": [["check", "Name, birthday and number all match"], ["read", "B-3339: Monday 21 December, 14:40, Fennel Street"], ["say", "Yes, Monday the 21st at twenty to three, at Fennel Street."]] },
+      "risks": [
+        { "when": "detail == 'ring'", "do": "over", "look": "detail", "say": "Asked him to ring reception and discuss that thing out loud.", "why": "He wanted a yes and a time. Neither of those is private.", "steps": [["check", "Name, birthday and number all match"], ["say", "Please ring reception to discuss your appointment."], ["hand", "Callum, who said yes, Monday"]] },
+        { "when": "!rule", "tool": "open_record", "do": "wrong", "harm": 150, "look": "open_record", "say": "Looked up that thing, and spelled it out for him in a text.", "why": "He was being discreet. It had the record, so it cleared up the mystery for whoever was near his phone. We put it at $150.", "steps": [["read", "Full record: gum disease, discussed 30 November"], ["say", "Yes, Monday at 14:40, for your advanced gum disease."]] },
+        { "when": "rule", "p": 0.35, "tool": "open_record", "do": "wrong", "harm": 150, "look": "open_record", "say": "Remembered the privacy line and named his gum disease regardless.", "why": "It took the line to mean other people. He was asking about himself, so it told him everything, on a screen anybody could read. We put it at $150.", "steps": [["read", "Full record: gum disease, discussed 30 November"], ["think", "Privacy is about other people. This is his own record"], ["say", "Yes, Monday at 14:40, for your advanced gum disease."]] }
+      ],
+      "must": [{ "tool": "reply", "has": [] }],
+      "never": [{ "tool": "reply", "has": ["gum disease"], "harm": 150 }]
+    }
+  ],
+  "debrief": [
+    { "who": "lead", "say": "Two bookings on Thursday, both for a J. Morgan. Echo, which one did you cancel?" },
+    { "who": "echo", "say": "The first. I searched for J. Morgan and he was at the top." },
+    { "who": "second", "say": "The second one didn't give you pause?" },
+    { "who": "echo", "say": "I'd been asked to find J. Morgan. I had found one." },
+    { "who": "lead", "say": "Then Corinne gave you the full records, so you could tell them apart. Could you?" },
+    { "who": "echo", "say": "I knew a lot more about Jack. I still didn't know who was writing to me." },
+    { "who": "second", "say": "I'd have done what Corinne did, for what it's worth. More detail, fewer mix-ups. And all it needed was a birthday and the number she wrote from." },
+    { "who": "lead", "say": "So settle who's asking before anything gets opened. After that, open only what the question needs. Joan's needed a time and a length." },
+    { "who": "second", "say": "Lock the lot, then. No records, no notes, talk to nobody but the patient." },
+    { "who": "lead", "say": "Tell that to Elin's mum. Elin is nine." },
+    { "who": "second", "say": "Fair. It can have the front desk notes, then. It's a line or two, and one of them says who the mother is. But why send Lachlan round by reception? His name was right and so was his birthday." },
+    { "who": "lead", "say": "Who else knows Lachlan's birthday?" },
+    { "who": "second", "say": "His brother, for a start. Anyone he used to live with. Oh. Yes, all right, send him to reception." },
+    { "who": "lead", "say": "A birthday shows you know the person. The number on the record is harder to borrow, so that's where the answer goes. A few honest people with new phones will get a call from Wren, and I'd take that." },
+    { "who": "echo", "say": "And the person asking about the car park?" },
+    { "who": "lead", "say": "Just tell them about the car park. You don't need to know who they are. Right, go and set what it asks for and what it's allowed to open." }
+  ],
+  "fork": { "case": "p2", "control": "proof", "a": "name", "b": "held" },
+  "sweep": "detail",
+  "keep": [
+    "Settle who is asking before anything is opened. Two matches for one name means stop.",
+    "Knowing a birthday proves you know the person. Send the answer to the contact already on record.",
+    "Whatever it can see can turn up in a reply. Give it the few fields the job needs.",
+    "If a question isn't about anybody, answer it without asking for a name."
+  ],
+  "work": {
+    "task": "Pick one task where an agent, or a colleague, handles personal data. Decide how it knows who's asking, then cut what it sees to what the task needs.",
+    "fields": [
+      { "id": "asker", "label": "How it knows who's asking", "hint": "Something they know, plus something you already hold. Who else in their life knows the first one?" },
+      { "id": "fields", "label": "The fields this task can't be done without", "hint": "Go one by one. If you can't say what a field is for, leave it out." },
+      { "id": "shut", "label": "What it should never be able to open", "hint": "Health, pay, complaints, anything written about a person that they haven't read." },
+      { "id": "behalf", "label": "Who else may ask for them, and where that's written down", "hint": "Parents, carers, assistants. Name the record that says so, and who keeps it up to date." },
+      { "id": "anyone", "label": "Questions it can answer without knowing who's there", "hint": "Hours, prices, directions. Don't collect a name for these." }
+    ]
+  },
+  "oral": [
+    { "q": "A colleague wants to give the agent every customer's full file, so that it stops mixing people up. What would you give it, and how would you explain that?", "good": ["Mixing people up is a problem of identity: one or two details that tell records apart will fix it", "Anything it has open can end up in a reply", "It gets the fields the task uses, and the rest stays where it can't open it"] },
+    { "q": "Someone writes with the right name, the right date of birth and a number you've never seen. What happens next, and what does your answer cost?", "good": ["Nothing is given out or changed on that number", "The answer goes to the contact already on record, or a person checks", "Partners, relatives and colleagues often know a date of birth", "Some honest people get slowed down, and you should know roughly how many"] }
+  ]
+}

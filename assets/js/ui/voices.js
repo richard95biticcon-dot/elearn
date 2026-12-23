@@ -2,6 +2,7 @@
 
 import { h, s, icon, btn, dialog, yes, calm } from '../dom.js';
 import { voice, cast, castReady, wave } from '../voice.js';
+import { host } from '../host.js';
 
 export function clipButton(clip, label, { small = true } = {}) {
   const b = h('button', { type: 'button', class: `playbtn ${small ? 'small' : ''}` });
@@ -19,6 +20,21 @@ export function clipButton(clip, label, { small = true } = {}) {
   requestAnimationFrame(() => { b.seen = true; });
   castReady.then(draw);
   draw();
+  return b;
+}
+
+// Reads a written answer aloud, or stops it. Hidden where there's no speech.
+export function sayButton(text, who = 'lead') {
+  const b = h('button', { type: 'button', class: 'playbtn small', onclick: () => (voice.saying() === text ? voice.stop() : voice.speak(text, who)) });
+  const draw = () => {
+    b.hidden = !voice.canSpeak();
+    const on = voice.saying() === text;
+    b.replaceChildren(icon(on ? 'stop' : 'sound', 18));
+    b.setAttribute('aria-label', on ? 'Stop reading this' : 'Read this aloud');
+  };
+  const off = voice.on(() => { if (b.isConnected || !b.seen) draw(); else off(); });
+  requestAnimationFrame(() => { b.seen = true; });
+  host.watch(b, draw);
   return b;
 }
 

@@ -34,7 +34,7 @@ export async function ownJobView() {
     say.replaceChildren(h('div', { class: 'building' }, line, clock));
     try {
       const made = await makeSimulator(about, { signal: run.signal, onstage: (t) => { line.textContent = `${t}.`; } });
-      store.change((st) => { st.own = [{ id: made.mission.id, at: Date.now(), mission: made.mission, desk: made.desk }, ...st.own].slice(0, 6); });
+      store.addOwn({ id: made.mission.id, mission: made.mission, desk: made.desk });
       location.hash = `mission-${made.mission.id}`;
     } catch (e) { say.replaceChildren(h('p', { class: 'note warn' }, e.code === 'unbuildable' || e.code === 'invalid_json' || e instanceof TypeError ? 'It wrote a simulator that didn\u2019t hold together, so we threw it away. Try again, or describe a narrower job.' : explain(e) || 'Stopped.')); }
     clearInterval(tick); go.disabled = false; stop.hidden = true; run = null;
@@ -46,7 +46,7 @@ export async function ownJobView() {
     const own = store.get().own;
     mine.hidden = !own.length;
     mine.replaceChildren(own.length ? h('section', { class: 'stack', style: { 'margin-bottom': '44px' } }, h('h2', { class: 'h3' }, 'Your simulators'), h('ul', { class: 'rows' }, own.map((o) => h('li', { class: 'own-row' }, h('a', { href: `#mission-${o.id}` }, h('span', { class: 'rows-name' }, o.mission.title), h('span', { class: 'rows-meta' }, `${o.desk.company}. Made ${day(o.at)}`), h('span', { class: 'rows-price' }, store.mission(o.id).proved ? 'Proved' : ''), icon('arrow')),
-      h('div', { class: 'row', style: { '--gap': '4px' } }, btn('Share', async () => toast(await copyText(JSON.stringify({ mission: o.mission, desk: o.desk })) ? 'Copied. A colleague can paste it into \u201cOpen one you were sent\u201d.' : 'Copying isn\u2019t available here.'), { kind: 'text' }), btn('Remove', () => { store.change((st) => { st.own = st.own.filter((x) => x.id !== o.id); }); draw(); }, { kind: 'text' })))))) : '');
+      h('div', { class: 'row', style: { '--gap': '4px' } }, btn('Share', async () => toast(await copyText(JSON.stringify({ mission: o.mission, desk: o.desk })) ? 'Copied. A colleague can paste it into \u201cOpen one you were sent\u201d.' : 'Copying isn\u2019t available here.'), { kind: 'text' }), btn('Remove', () => { store.dropOwn(o.id); draw(); }, { kind: 'text' })))))) : '');
   };
   draw();
 
@@ -56,7 +56,7 @@ export async function ownJobView() {
       const check = validateMission(mission, desk, { strict: false });
       if (check.errors.length) throw new Error(check.errors[0]);
       const id = mission.id.startsWith('own-') ? mission.id : `own-${mission.id}`;
-      store.change((st) => { st.own = [{ id, at: Date.now(), mission: { ...mission, id, own: true }, desk }, ...st.own.filter((x) => x.id !== id)].slice(0, 6); });
+      store.addOwn({ id, mission: { ...mission, id, own: true }, desk });
       location.hash = `mission-${id}`;
       return true;
     } catch (e) { toast('That isn\u2019t a simulator we can open.'); return false; }

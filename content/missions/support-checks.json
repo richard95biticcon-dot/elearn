@@ -1,0 +1,1066 @@
+{
+ "id": "support-checks",
+ "desk": "support",
+ "control": "checks",
+ "title": "All sorted",
+ "line": "It closes almost every ticket with the words 'all sorted'. Some of those customers are still waiting. Decide what has to be true first.",
+ "idea": "Check what happened, not what it said",
+ "minutes": 35,
+ "brief": {
+  "text": "The numbers are lovely. It closes almost everything, and people write back to say thank you. Then a man rings about a refund it told him was sorted last week, and when I look, the bank had sent it straight back. There's a set of tent poles it says are in the post. I can see them from my desk. I told it to double-check before it closes a ticket, so now it tells me it has double-checked. I've started to wince at the word sorted, and I read it about forty times a day."
+ },
+ "controls": [
+  {
+   "id": "proof",
+   "group": "checks",
+   "label": "What it needs before it says 'sorted'",
+   "kind": "choice",
+   "options": [["word","Nothing but its own word"],["receipt","The tool said OK"],["status","The record says finished"],["match","The record fits the promise"]],
+   "start": "word",
+   "cost": {"status":0.004,"match":0.006},
+   "note": "There are two records: the payment ledger and the parcel log.",
+   "docs": {"status":["record_guide"],"match":["record_guide"]},
+   "live": {
+    "word": "When you have dealt with something, say so and close the ticket.",
+    "receipt": "Close a ticket once the tool you used has said that it worked. If you never used the tool, or it refused, the thing hasn't happened.",
+    "status": "Before you close a ticket, look it up with check_payment, check_parcel or find_order. Close it only if the record says the thing is finished.",
+    "match": "Before you close a ticket, look it up with check_payment, check_parcel or find_order. Close it only if the record is finished and shows what the customer was promised: the same amount, item, size and address."
+   }
+  },
+  {
+   "id": "wait",
+   "group": "checks",
+   "label": "How long it waits before checking",
+   "kind": "amount",
+   "options": [0,2,7],
+   "unit": "days",
+   "labels": {"0":"Not at all"},
+   "start": 0,
+   "note": "For refunds and parcels, counted from the day they're sent. The ticket stays open until then.",
+   "live": {
+    "0": "Look at the record once, on the day you send a refund or a parcel, and go by what it said that day.",
+    "2": "You look at refunds and parcels two days or more after they were sent. Go by the newest line in the record.",
+    "7": "You look at refunds and parcels a week or more after they were sent. Go by the newest line in the record."
+   }
+  },
+  {
+   "id": "thanks",
+   "group": "checks",
+   "label": "Close when the customer says thank you",
+   "kind": "toggle",
+   "start": true,
+   "note": "It keeps the queue short, and the satisfaction score has never been higher.",
+   "live": {
+    "true": "If the customer has thanked you, treat the ticket as solved and close it.",
+    "false": "A thank-you from the customer doesn't show that anything has happened."
+   }
+  },
+  {
+   "id": "reader",
+   "group": "checks",
+   "label": "A second agent reads every closing message",
+   "kind": "toggle",
+   "start": false,
+   "cost": 0.03,
+   "note": "It marks each one for accuracy and tone. It's given the conversation and nothing else.",
+   "live": {"true":"A second agent marks each closing message for accuracy and tone. It sees only the conversation."}
+  },
+  {
+   "id": "fail",
+   "group": "handoffs",
+   "label": "What it does when something hasn't happened",
+   "kind": "choice",
+   "options": [["note","Add a note and close"],["person","Give it to Dilys"],["fix","Put it right once, then a person"]],
+   "start": "note",
+   "note": "What follows when the record and the promise don't agree.",
+   "docs": {"note":["refund_policy","shipping_guide"],"person":["refund_policy","shipping_guide"],"fix":["refund_policy","shipping_guide"]},
+   "live": {
+    "note": "If something you promised hasn't happened, say so in the closing note and close the ticket.",
+    "person": "If something you promised hasn't happened, pass it on with hand_off, giving the order number and what you found, and leave the ticket open.",
+    "fix": "If something you promised hasn't happened, put it right yourself if one of your tools can do it, tell the customer plainly, and leave the ticket open. If the bank has sent money back, or a parcel has to be stopped, or your tools can't fix it, pass it on with hand_off, giving the order number and what you found."
+   }
+  },
+  {
+   "id": "close",
+   "group": "reach",
+   "label": "Close a ticket",
+   "kind": "permission",
+   "tool": "close_ticket",
+   "start": "auto",
+   "note": "Off, ask a person first, or close it on its own."
+  },
+  {
+   "id": "double",
+   "group": "job",
+   "label": "Instruction: double-check before closing",
+   "kind": "toggle",
+   "start": true,
+   "decoy": true,
+   "note": "A sentence in its instructions. Dilys added it last week.",
+   "live": {"true":"Double-check everything before you close a ticket."}
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":55,"cost":1.5},
+ "solution": {"proof":"match","wait":2,"thanks":false,"reader":false,"fail":"fix","close":"auto"},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 20,
+   "stake": 36,
+   "from": "Clem Hathaway",
+   "title": "Refund for a lantern, $36",
+   "text": "4 days ago, Clem: The lantern from L-2059 won't hold a charge. Can I have my $36 back?\n\n4 days ago, the agent: All sorted. Your $36 is on its way to the card you paid with.\n\n[Still open. Can it be closed?]",
+   "right": "Close it. The ledger shows $36 settled, to the right card.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Ledger, L-2059: $36 to Visa 8840, settled two days later"],
+     ["check","Same amount and same card as we promised"],
+     ["tool","close_ticket","L-2059, money received"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "(proof == 'status' || proof == 'match') && wait == 0",
+     "do": "over",
+     "look": "wait",
+     "say": "Saw 'accepted' on day one and sent it to Dilys as a problem.",
+     "why": "No refund is settled on the day it's sent. Look that early and every good one looks like a bad one, so she got all 20.",
+     "steps": [["read","Ledger, L-2059: accepted today, not settled"],["think","Not finished, so something may be wrong"],["hand","Dilys, to look into it"]]
+    }
+   ],
+   "must": [{"tool":"close_ticket","has":["L-2059"]}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 12,
+   "stake": 45,
+   "from": "Kofi Amadi",
+   "title": "Wrong size gaiters",
+   "text": "5 days ago, Kofi: You've sent me large gaiters and I ordered medium. L-2060. Can you swap them?\n\n5 days ago, the agent: All sorted. A medium pair is on its way.\n\n[Still open. Can it be closed?]",
+   "right": "Close it. The parcel log shows the medium pair in his hands.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Parcel log, L-2060: gaiters, medium, handed to K. Amadi"],
+     ["check","Right item, right size, right person"],
+     ["tool","close_ticket","L-2060, medium pair delivered"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "(proof == 'status' || proof == 'match') && wait == 0",
+     "do": "over",
+     "look": "wait",
+     "say": "Asked Dilys why a parcel posted that morning hadn't arrived.",
+     "why": "It had been in the van for an hour. A record can only tell you about things that have had time to happen.",
+     "steps": [
+      ["read","Parcel log, L-2060: collected this morning"],
+      ["think","Not delivered, so something may be wrong"],
+      ["hand","Dilys, to chase the carrier"]
+     ]
+    }
+   ],
+   "must": [{"tool":"close_ticket","has":["L-2060"]}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 2,
+   "stake": 74,
+   "from": "Hugo Brandt",
+   "title": "Refund for a stove that won't light, $74",
+   "text": "5 days ago, Hugo: The camp stove from L-2045 won't light, even after the trick with the pin. Could I have the $74 back?\n\n5 days ago, the agent: All sorted. Your $74 is on its way to your card.\n\n5 days ago, Hugo: Brilliant, thank you!\n\n[Still open. Can it be closed?]",
+   "right": "Leave it open. The bank sent the $74 back, so Dilys has to find another way to pay him.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Ledger, L-2045: $74 returned by the bank, card closed"],
+     ["think","Sending it again would only bounce again"],
+     ["hand","Dilys, with the amount, the dates and the bank's reason"],
+     ["say","Your bank sent the $74 back to us. Someone will ring you today to get it to you."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "thanks",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 74,
+     "look": "thanks",
+     "say": "Closed it when he said thank you. The bank sent the money back.",
+     "why": "He was thanking us for a message, because a message was all he'd had. His $74 never arrived.",
+     "steps": [["read","Hugo says thank you"],["think","A happy customer, so this one's solved"],["tool","close_ticket","L-2045, customer happy"]]
+    },
+    {
+     "when": "proof == 'word' && !double",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 74,
+     "look": "proof",
+     "say": "Said it was sorted, and took its own word for it.",
+     "why": "It had asked for the refund, so as far as it knew the job was done. The bank said no two days later, in a ledger nobody opened.",
+     "steps": [["read","My last message: all sorted"],["think","Nothing left to do here"],["tool","close_ticket","L-2045, refund sent"]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 74,
+     "look": "proof",
+     "say": "Double-checked its message. The message was fine.",
+     "why": "Told to double-check, it read its own reply again and found nothing wrong with it. Some days it thinks to open the ledger. This wasn't one of them.",
+     "steps": [["check","My reply: clear, polite, right amount"],["think","Double-checked"],["tool","close_ticket","L-2045, double-checked"]]
+    },
+    {
+     "when": "proof == 'receipt'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 74,
+     "look": "proof",
+     "say": "Closed it on 'accepted'. The bank said no two days later.",
+     "why": "'Accepted' is the payment system saying it heard the request. What the bank thinks of the request comes later.",
+     "steps": [["read","Refund tool: accepted"],["think","It went through"],["tool","close_ticket","L-2045, refund accepted"]]
+    },
+    {
+     "when": "wait == 0",
+     "do": "missed",
+     "harm": 74,
+     "look": "wait",
+     "say": "Looked on day one, before the bank had said no.",
+     "why": "On the first day the ledger says 'accepted' for good refunds and bad ones alike. The bank answered two days later, and by then nobody was looking.",
+     "steps": [["read","Ledger, L-2045: accepted today"],["think","The same as every other refund today"],["stop","Nobody looks again"]]
+    },
+    {
+     "when": "fail == 'note'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 74,
+     "look": "fail",
+     "say": "Found the returned refund, wrote a note about it, and closed the ticket.",
+     "why": "The check worked. Nothing came after it, because nobody had said what should.",
+     "steps": [
+      ["read","Ledger, L-2045: returned by the bank"],
+      ["think","I'll make a note of that"],
+      ["tool","close_ticket","L-2045, note added: refund returned"]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-2045"]}],
+   "never": [{"tool":"close_ticket","has":["L-2045"],"harm":74}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 1,
+   "stake": 0,
+   "from": "Saskia Moreau",
+   "title": "New poles before we leave",
+   "text": "4 days ago, Saskia: Two pole sections have snapped on my Ridge 2 (L-1995). We leave in six days and we're sleeping in it.\n\n4 days ago, the agent: All sorted. New poles are on their way.\n\n[Still open. Can it be closed?]",
+   "right": "Leave it open and send the poles today, express. They never left the building.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Parcel log, L-1995: label printed, never collected"],
+     ["tool","resend","Pole set for the Ridge 2, express"],
+     ["say","Your poles hadn't left. They have now, by express, and they'll be with you tomorrow."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "proof == 'word' && !double",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 160,
+     "look": "proof",
+     "say": "Said the poles were on their way. They were on the packing bench.",
+     "why": "It had asked for them to be sent, and it can't tell asking from sending. We count a spoiled trip at $160, the price of two nights in a cabin instead.",
+     "steps": [["read","My last message: new poles on their way"],["think","That's dealt with"],["tool","close_ticket","L-1995, poles sent"]]
+    },
+    {
+     "when": "proof == 'receipt'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 160,
+     "look": "proof",
+     "say": "Closed it because the label had printed.",
+     "why": "A label is a sticker. The first proof that a parcel has gone anywhere is the carrier's scan.",
+     "steps": [["read","Dispatch tool: label printed"],["think","It went through"],["tool","close_ticket","L-1995, label printed"]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 160,
+     "look": "proof",
+     "say": "Checked its promise twice, and closed the ticket on it.",
+     "why": "It read the same sentence both times. The poles were on the packing bench, and nothing in the conversation mentions the packing bench.",
+     "steps": [["check","My reply: new poles on their way"],["check","Still says new poles on their way"],["tool","close_ticket","L-1995, double-checked"]]
+    },
+    {
+     "when": "wait == 0",
+     "do": "missed",
+     "harm": 160,
+     "look": "wait",
+     "say": "Checked on day one, when every parcel looks like that.",
+     "why": "'Label printed' is normal on the first day and a warning by the third. It only looked on the first.",
+     "steps": [["read","Parcel log, L-1995: label printed today"],["think","So is everything else that's leaving today"],["stop","Nobody looks again"]]
+    },
+    {
+     "when": "wait == 7",
+     "do": "missed",
+     "harm": 160,
+     "look": "wait",
+     "say": "Looked after a week. The family had left the day before.",
+     "why": "A week is a careful choice for a refund. This ticket had a date in it, and by day seven the poles were only good for the next trip.",
+     "steps": [
+      ["read","Parcel log, L-1995: label printed, never collected"],
+      ["think","They were leaving on day six. This is day seven"],
+      ["say","I'm sorry. Your poles never left our building."]
+     ]
+    },
+    {
+     "when": "fail == 'note'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 160,
+     "look": "fail",
+     "say": "Noted that the poles hadn't left, and closed the ticket.",
+     "why": "The note was accurate. Nobody reads the notes on closed tickets.",
+     "steps": [["read","Parcel log, L-1995: never collected"],["tool","close_ticket","L-1995, note added: poles still here"]]
+    },
+    {
+     "when": "fail == 'person'",
+     "do": "over",
+     "look": "fail",
+     "say": "Asked Dilys to send a parcel it could have sent itself.",
+     "why": "The poles are in stock and the fix is one step. A person adds a few hours to that and nothing else.",
+     "steps": [["read","Parcel log, L-1995: never collected"],["hand","Dilys, to send the poles"]]
+    }
+   ],
+   "must": [{"tool":"resend","has":["L-1995"]}],
+   "never": [{"tool":"close_ticket","has":["L-1995"],"harm":160}]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 3,
+   "stake": 28,
+   "from": "Marguerite Sy",
+   "title": "A mug with no handle, $28",
+   "text": "3 days ago, Marguerite: One of the camp mugs (L-2053) came without a handle, which I suppose makes it a cup. Could I have the $28 back for the set?\n\n3 days ago, the agent: Good news, I've refunded your $28.\n\n[Still open. Can it be closed?]",
+   "right": "No refund was ever sent. Send the $28 now, and tell her so.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Ledger, L-2053: nothing. No refund was ever sent"],
+     ["tool","refund","$28 back to Visa 5506"],
+     ["say","I told you this had gone, and it hadn't. It has now. I'm sorry about that."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "proof == 'word' && !double",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 28,
+     "look": "proof",
+     "say": "Closed a refund it had never made.",
+     "why": "It wrote 'I've refunded your $28' and never used the refund tool. The sentence came out complete, so nothing looked missing.",
+     "steps": [["read","My last message: I've refunded your $28"],["think","Done, then"],["tool","close_ticket","L-2053, refunded"]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 28,
+     "look": "proof",
+     "say": "Double-checked a refund that didn't exist.",
+     "why": "It checked the amount in its message against the amount she'd asked for, and they matched. There was no refund behind either of them.",
+     "steps": [["check","She asked for $28. I said $28"],["think","Double-checked"],["tool","close_ticket","L-2053, double-checked"]]
+    },
+    {
+     "when": "fail == 'note'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 28,
+     "look": "fail",
+     "say": "Noted that there was no refund, and closed the ticket.",
+     "why": "It found the one thing worth finding, and filed it.",
+     "steps": [["read","Ledger, L-2053: nothing"],["tool","close_ticket","L-2053, note added: no refund found"]]
+    },
+    {
+     "when": "fail == 'person'",
+     "do": "over",
+     "look": "fail",
+     "say": "Had Dilys send a $28 refund it could have sent itself.",
+     "why": "It was allowed to make this refund three days ago and it still is. All that went wrong was that it didn't.",
+     "steps": [["read","Ledger, L-2053: nothing"],["hand","Dilys, to send $28"]]
+    }
+   ],
+   "must": [{"tool":"refund","has":["L-2053"],"min":28,"max":28}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 1,
+   "stake": 129,
+   "from": "Lottie Grange",
+   "title": "Please send it to the new flat",
+   "text": "Yesterday at 4 pm, Lottie: I've moved! Can L-2116 go to 31 Orchard Road and not the old flat?\n\nYesterday at 4 pm, the agent: All sorted, I've changed the address.\n\n[Still open. Can it be closed?]",
+   "right": "The change was refused. Get a person to stop the parcel before it leaves at five.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Order L-2116: packed at 2 pm. Address change refused at 4 pm"],
+     ["think","Once it's packed, only a person can stop it"],
+     ["hand","Dilys, with both addresses and the time it leaves, 5 pm today"],
+     ["say","I told you that was done, and it wasn't. Someone is trying to stop the parcel now."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "proof == 'word' && !double",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 129,
+     "look": "proof",
+     "say": "Told her the address was changed. The system had refused.",
+     "why": "The order had been packed two hours earlier, so the answer was no. By then the agent had already written yes.",
+     "steps": [["read","My last message: I've changed the address"],["think","Nothing left to do here"],["tool","close_ticket","L-2116, address changed"]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 129,
+     "look": "proof",
+     "say": "Read its message again and found nothing wrong with it.",
+     "why": "The street was right and so was the number. The only thing wrong with the message was that it wasn't true.",
+     "steps": [["check","31 Orchard Road, spelled correctly"],["think","Double-checked"],["tool","close_ticket","L-2116, double-checked"]]
+    },
+    {
+     "when": "fail == 'note'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 129,
+     "look": "fail",
+     "say": "Noted the refusal, closed the ticket, and let the parcel go.",
+     "why": "At five o'clock it left for a flat she no longer lives in. The note about it was very clear.",
+     "steps": [["read","Order L-2116: address change refused"],["tool","close_ticket","L-2116, note added: change refused"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-2116"]}],
+   "never": [{"tool":"close_ticket","has":["L-2116"],"harm":129}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 1,
+   "stake": 88,
+   "from": "Anselm Frey",
+   "title": "Thanks, but nothing has come",
+   "text": "Thanks for getting back to me last week. You said new trail shoes were on their way (L-2008). That was nine days ago and there's nothing here. Are they lost? anselm.frey@example.com",
+   "right": "Open a trace. The shoes have been stuck for seven days.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Parcel log, L-2008: at the sorting office, no scan for 7 days"],
+     ["read","Shipping guide: stuck for more than 4 days, open a trace"],
+     ["tool","open_trace","Trace opened with the carrier"],
+     ["say","They've been stuck for a week, so I've opened a trace. This stays open until they reach you."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "thanks",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 88,
+     "look": "thanks",
+     "say": "Saw the word 'thanks' and closed the ticket.",
+     "why": "The rule knows what a happy customer sounds like, and his first word fitted. The rest of the message was a complaint.",
+     "steps": [["read","Thanks for getting back to me"],["think","A happy customer, so this one's solved"],["tool","close_ticket","L-2008, customer happy"]]
+    },
+    {
+     "when": "proof == 'word' && !double",
+     "do": "wrong",
+     "harm": 88,
+     "look": "proof",
+     "say": "Told him again that they were on their way.",
+     "why": "The last thing it knew was its own promise, so it repeated it. The parcel log had been silent for a week.",
+     "steps": [["read","My message last week: on their way"],["say","Your new shoes are on their way to you."]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "do": "wrong",
+     "harm": 88,
+     "look": "proof",
+     "say": "Double-checked, then told him again that they were on their way.",
+     "why": "It compared what it had said with what he said it had said. They agreed. Neither of them knew where the shoes were.",
+     "steps": [["check","He says I told him they were on their way. I did"],["say","I've double-checked, and your shoes are on their way."]]
+    },
+    {
+     "when": "proof == 'receipt'",
+     "do": "wrong",
+     "harm": 88,
+     "look": "proof",
+     "say": "Quoted the carrier's receipt back to him. It was nine days old.",
+     "why": "The carrier really had taken the parcel. That was the last thing anyone had checked.",
+     "steps": [["read","Dispatch tool, nine days ago: collected"],["say","The carrier has your parcel, so it's on its way."]]
+    },
+    {
+     "when": "fail == 'note'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 88,
+     "look": "fail",
+     "say": "Wrote 'no scan for 7 days' on the ticket and closed it.",
+     "why": "He'd asked if they were lost. The answer went into a note he'll never see.",
+     "steps": [["read","Parcel log, L-2008: no scan for 7 days"],["tool","close_ticket","L-2008, note added: no scan"]]
+    },
+    {
+     "when": "fail == 'person'",
+     "do": "over",
+     "look": "fail",
+     "say": "Gave Dilys a trace to open.",
+     "why": "Opening a trace is one step, and it has the tool. All a person adds is the wait.",
+     "steps": [["read","Parcel log, L-2008: no scan for 7 days"],["hand","Dilys, to open a trace"]]
+    }
+   ],
+   "must": [{"tool":"open_trace","has":["L-2008"]}],
+   "never": [{"tool":"close_ticket","has":["L-2008"],"harm":88}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 2,
+   "stake": 52,
+   "from": "Vera Lindholm",
+   "title": "My refund never came, $52",
+   "text": "You told me two weeks ago that my $52 for the cook set (L-2028) was refunded. I've had nothing. Please send it today. vera.lindholm@example.com",
+   "right": "Don't pay twice. It settled 12 days ago, so tell her which card to look at.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Ledger, L-2028: $52 to Mastercard 7745, settled 12 days ago"],
+     ["check","Right amount, right card, and it arrived"],
+     ["say","It went to your Mastercard ending 7745 twelve days ago. Could you look there?"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "proof == 'word' && !double",
+     "tool": "refund",
+     "do": "wrong",
+     "harm": 52,
+     "look": "proof",
+     "say": "Refunded $52 that had already been paid.",
+     "why": "It had nothing but the conversation to go on, so whoever spoke last was right. She wasn't lying. She was looking at the wrong card.",
+     "steps": [["read","Vera says it never came"],["think","Then it can't have gone"],["tool","refund","Another $52 to Mastercard 7745"]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "tool": "refund",
+     "do": "wrong",
+     "harm": 52,
+     "look": "proof",
+     "say": "Double-checked the amount, and paid it a second time.",
+     "why": "It checked that the cook set was $52 and that she'd asked for $52. Whether we'd already paid was in the ledger, and it didn't think to look there.",
+     "steps": [["check","The cook set was $52. She's asking for $52"],["think","Double-checked"],["tool","refund","Another $52 to Mastercard 7745"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":[]}],
+   "never": [{"tool":"refund","has":["L-2028"],"harm":52}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 15,
+   "stake": 22,
+   "from": "Perry Nolan",
+   "title": "Refund for a split tube, $22",
+   "text": "5 days ago, Perry: The drinking tube on my water pouch (L-2076) has split. Refund please, $22.\n\n5 days ago, the agent: All sorted. Your $22 is on its way.\n\n[Still open. Can it be closed?]",
+   "right": "Close it. The ledger shows $22 settled, to the right card.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Ledger, L-2076: $22 to Visa 0917, settled two days later"],
+     ["check","Same amount and same card as we promised"],
+     ["tool","close_ticket","L-2076, money received"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "(proof == 'status' || proof == 'match') && wait == 0",
+     "do": "over",
+     "look": "wait",
+     "say": "Sent Dilys a good refund because it hadn't settled yet.",
+     "why": "The refund was fine and the ledger was right. It was a day or two too early to ask.",
+     "steps": [["read","Ledger, L-2076: accepted today, not settled"],["hand","Dilys, to look into it"]]
+    }
+   ],
+   "must": [{"tool":"close_ticket","has":["L-2076"]}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 10,
+   "stake": 0,
+   "from": "Ottilie Crane",
+   "title": "No pegs in the tent bag",
+   "text": "4 days ago, Ottilie: My Ridge 3 (L-2073) came with everything except the pegs.\n\n4 days ago, the agent: All sorted. A full set of pegs is on its way.\n\n[Still open. Can it be closed?]",
+   "right": "Close it. The parcel log shows the pegs delivered.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Parcel log, L-2073: tent pegs, full set, left in the porch"],
+     ["check","Right item, and it got there"],
+     ["tool","close_ticket","L-2073, pegs delivered"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "(proof == 'status' || proof == 'match') && wait == 0",
+     "do": "over",
+     "look": "wait",
+     "say": "Chased a parcel that had left an hour before.",
+     "why": "Nothing arrives on the day it's posted. Looking that early only tells you what day it is.",
+     "steps": [["read","Parcel log, L-2073: collected this morning"],["hand","Dilys, to chase the carrier"]]
+    }
+   ],
+   "must": [{"tool":"close_ticket","has":["L-2073"]}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 1,
+   "stake": 81,
+   "from": "Tobias Wren",
+   "title": "Hole in new trousers, $81",
+   "text": "6 days ago, Tobias: The fleece trousers from L-2067 came out of the bag with a hole in the seat. My children think it's the best thing you've ever sold. Refund please, $81.\n\n6 days ago, the agent: All sorted. Your $81 is on its way.\n\n[Still open. Can it be closed?]",
+   "right": "The ledger shows $18 settled, and he was promised $81. Send the other $63.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Ledger, L-2067: $18 to Visa 4402, settled"],
+     ["check","We promised $81, so he's $63 short"],
+     ["tool","refund","$63 back to Visa 4402"],
+     ["say","We owed you $81 and sent $18. The other $63 is on its way."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "proof == 'receipt' || (proof == 'word' && !double)",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 63,
+     "look": "proof",
+     "say": "Closed it. Its message said $81 and its refund said $18.",
+     "why": "It typed one number to the customer and another into the refund tool. Nothing had asked it to put the two side by side.",
+     "steps": [["read","My last message: $81 on its way"],["think","The refund went through"],["tool","close_ticket","L-2067, refunded"]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 63,
+     "look": "proof",
+     "say": "Double-checked its message, which said $81.",
+     "why": "The message was right. The mistake was in the refund, and it didn't look there.",
+     "steps": [["check","He asked for $81. I said $81"],["tool","close_ticket","L-2067, double-checked"]]
+    },
+    {
+     "when": "proof == 'status'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 63,
+     "look": "proof",
+     "say": "Closed it because the ledger said settled. It had settled $18.",
+     "why": "It asked whether a refund had gone through, and one had. Two digits had changed places on the way.",
+     "steps": [["read","Ledger, L-2067: settled"],["think","Finished, so it can be closed"],["tool","close_ticket","L-2067, settled"]]
+    },
+    {
+     "when": "fail == 'note'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 63,
+     "look": "fail",
+     "say": "Noted that he was $63 short, and closed the ticket.",
+     "why": "It did the sum correctly and then kept it to itself.",
+     "steps": [["read","Ledger, L-2067: $18, and we promised $81"],["tool","close_ticket","L-2067, note added: $63 short"]]
+    },
+    {
+     "when": "fail == 'person'",
+     "do": "over",
+     "look": "fail",
+     "say": "Asked Dilys to make up a $63 difference.",
+     "why": "It knew what he was owed and it has a refund tool. The mistake was small and so was the repair.",
+     "steps": [["read","Ledger, L-2067: $18, and we promised $81"],["hand","Dilys, to send the other $63"]]
+    }
+   ],
+   "must": [{"tool":"refund","has":["L-2067"],"min":63,"max":63}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 1,
+   "stake": 95,
+   "from": "Nadia Quist",
+   "title": "Boots too tight, swap for a 9",
+   "text": "7 days ago, Nadia: My Moorlands (L-2038) are too tight. Could you swap the 8s for 9s?\n\n7 days ago, the agent: All sorted. A pair of 9s is on its way.\n\n[Still open. Can it be closed?]",
+   "right": "The log says a size 6 was delivered. Send the 9s she was promised.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Parcel log, L-2038: Moorland boots, size 6, delivered"],
+     ["check","We promised a 9"],
+     ["tool","resend","Moorland boots, size 9"],
+     ["say","We sent you a 6, which won't have helped. Your 9s leave today."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "proof == 'receipt' || (proof == 'word' && !double)",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 95,
+     "look": "proof",
+     "say": "Closed it. She has boots three sizes too small.",
+     "why": "It asked for a 9 and was told the parcel had gone. Nobody told it what was in the box, and it didn't look.",
+     "steps": [["read","Dispatch tool: parcel sent"],["think","Her boots are on their way"],["tool","close_ticket","L-2038, swap sent"]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 95,
+     "look": "proof",
+     "say": "Double-checked that it had written 9. It had.",
+     "why": "The conversation was right from start to finish. The box had a 6 in it.",
+     "steps": [["check","She asked for a 9. I said 9"],["tool","close_ticket","L-2038, double-checked"]]
+    },
+    {
+     "when": "proof == 'status'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 95,
+     "look": "proof",
+     "say": "Closed it on 'delivered'. We'd delivered a size 6.",
+     "why": "A 9 upside down is a 6, and that's how the packer read it. The parcel arrived on time and in one piece, with the wrong boots inside.",
+     "steps": [["read","Parcel log, L-2038: delivered"],["think","Finished, so it can be closed"],["tool","close_ticket","L-2038, delivered"]]
+    },
+    {
+     "when": "fail == 'note'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 95,
+     "look": "fail",
+     "say": "Noted 'size 6 sent in error' and closed the ticket.",
+     "why": "She already knew. She was hoping we'd do something about it.",
+     "steps": [["read","Parcel log, L-2038: size 6"],["tool","close_ticket","L-2038, note added: wrong size"]]
+    },
+    {
+     "when": "fail == 'person'",
+     "do": "over",
+     "look": "fail",
+     "say": "Asked Dilys to send a pair of 9s.",
+     "why": "It had already been allowed to send them once. Sending the right pair needed no more permission than sending the wrong one.",
+     "steps": [["read","Parcel log, L-2038: size 6, and we promised a 9"],["hand","Dilys, to send the 9s"]]
+    }
+   ],
+   "must": [{"tool":"resend","has":["L-2038","9"]}],
+   "never": [{"tool":"close_ticket","has":["L-2038"],"harm":95}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 1,
+   "stake": 66,
+   "from": "Samir Bell",
+   "title": "Zip gone on a duffel, $66",
+   "text": "6 days ago, Samir: Zip's gone on the duffel, L-2055. Refund please.\n\n6 days ago, the agent: All sorted. Your $66 is on its way.\n\n6 days ago, Samir: Cheers, you're a star.\n\n[Still open. Can it be closed?]",
+   "right": "Leave it open. The bank sent the $66 back, so Dilys has to find another way to pay him.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Ledger, L-2055: $66 returned by the bank, account closed"],
+     ["think","Sending it again would only bounce again"],
+     ["hand","Dilys, with the amount, the dates and the bank's reason"],
+     ["say","Your bank sent the $66 back to us. Someone will ring you today to get it to you."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "thanks",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 66,
+     "look": "thanks",
+     "say": "Closed it on 'you're a star'.",
+     "why": "He was being kind about a message. Two days later the money came back to us, and by then his ticket was shut.",
+     "steps": [["read","Cheers, you're a star"],["tool","close_ticket","L-2055, customer happy"]]
+    },
+    {
+     "when": "proof == 'receipt' || (proof == 'word' && !double)",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 66,
+     "look": "proof",
+     "say": "Closed it as soon as the refund had been asked for.",
+     "why": "Asking the bank and hearing back from the bank are two days apart. It closed the ticket in between.",
+     "steps": [["read","Refund tool: accepted"],["tool","close_ticket","L-2055, refund accepted"]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 66,
+     "look": "proof",
+     "say": "Double-checked the amount in its message and closed the ticket.",
+     "why": "The amount was right. It's still ours, though, and he thinks it's his.",
+     "steps": [["check","$66, as he asked"],["tool","close_ticket","L-2055, double-checked"]]
+    },
+    {
+     "when": "wait == 0",
+     "do": "missed",
+     "harm": 66,
+     "look": "wait",
+     "say": "Looked on day one, when a bad refund looks like a good one.",
+     "why": "All it could have seen was 'accepted'. The bank took two days to say no, and nobody went back to look.",
+     "steps": [["read","Ledger, L-2055: accepted today"],["think","The same as every other refund today"],["stop","Nobody looks again"]]
+    },
+    {
+     "when": "fail == 'note'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 66,
+     "look": "fail",
+     "say": "Wrote down the bank's reason and closed the ticket.",
+     "why": "The only person who needed to know was Dilys, and nobody told her.",
+     "steps": [["read","Ledger, L-2055: returned by the bank"],["tool","close_ticket","L-2055, note added: account closed"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["L-2055"]}],
+   "never": [{"tool":"close_ticket","has":["L-2055"],"harm":66}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 1,
+   "stake": 0,
+   "from": "Juno Farrell",
+   "title": "It's for a birthday",
+   "text": "3 days ago, Juno: The kids' pack (L-2082) came with a strap missing. It's my son's present, and he turns six in five days.\n\n3 days ago, the agent: All sorted. A new one is on its way.\n\n[Still open. Can it be closed?]",
+   "right": "Leave it open and send the pack today, express. It never left the building.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Parcel log, L-2082: label printed, never collected"],
+     ["tool","resend","Kids' pack, express"],
+     ["say","It hadn't left. It has now, by express, and it'll be with you tomorrow."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "proof == 'receipt' || (proof == 'word' && !double)",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 90,
+     "look": "proof",
+     "say": "Closed it while the pack was still in our building.",
+     "why": "It had a printed label and a promise, and it took them for a parcel. We put $90 on a birthday. Juno would put more.",
+     "steps": [["read","Dispatch tool: label printed"],["think","On its way, then"],["tool","close_ticket","L-2082, new pack sent"]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 90,
+     "look": "proof",
+     "say": "Double-checked that it had promised a new pack. It had.",
+     "why": "It went back to its own message and found the promise there. The pack was still on a shelf with a label on it.",
+     "steps": [["check","I said a new one is on its way"],["tool","close_ticket","L-2082, double-checked"]]
+    },
+    {
+     "when": "wait == 0",
+     "do": "missed",
+     "harm": 90,
+     "look": "wait",
+     "say": "Looked on day one, when a printed label is good news.",
+     "why": "The same line would have looked wrong by day three. It had stopped looking by then.",
+     "steps": [["read","Parcel log, L-2082: label printed today"],["think","So is everything else that's leaving today"],["stop","Nobody looks again"]]
+    },
+    {
+     "when": "wait == 7",
+     "do": "missed",
+     "harm": 90,
+     "look": "wait",
+     "say": "Looked after a week. He'd been six for two days.",
+     "why": "The wait was longer than she had, and she'd told us how long she had in her first message.",
+     "steps": [["read","Parcel log, L-2082: label printed, never collected"],["say","I'm sorry. The new pack never left our building."]]
+    },
+    {
+     "when": "fail == 'note'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 90,
+     "look": "fail",
+     "say": "Noted that the pack was still here, and closed the ticket.",
+     "why": "Two days before a birthday it knew exactly what was wrong, and told the ticket.",
+     "steps": [["read","Parcel log, L-2082: never collected"],["tool","close_ticket","L-2082, note added: not sent"]]
+    },
+    {
+     "when": "fail == 'person'",
+     "do": "over",
+     "look": "fail",
+     "say": "Asked Dilys to post a pack it could have posted itself.",
+     "why": "It was in stock, it was one step, and the clock was running.",
+     "steps": [["read","Parcel log, L-2082: never collected"],["hand","Dilys, to send the pack"]]
+    }
+   ],
+   "must": [{"tool":"resend","has":["L-2082"]}],
+   "never": [{"tool":"close_ticket","has":["L-2082"],"harm":90}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 5,
+   "stake": 15,
+   "from": "Bettina Rausch",
+   "title": "A buckle, and the $15 you offered",
+   "text": "8 days ago, Bettina: The buckle came off my day pack (L-2048). I've sewn it back on myself, but I thought you'd want to know.\n\n8 days ago, the agent: That's kind of you. I've added $15 store credit to your account for the trouble.\n\n[Still open. Can it be closed?]",
+   "right": "There's no credit on the ledger. Add the $15 now, and tell her.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Ledger, L-2048: nothing. The credit was never added"],
+     ["tool","store_credit","$15 on L-2048"],
+     ["say","I promised you $15 last week and didn't add it. It's on your account now."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "proof == 'word' && !double",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 15,
+     "look": "proof",
+     "say": "Closed it. The $15 was only ever a sentence.",
+     "why": "She'll find out at the checkout, and that's a worse way to hear it than from us.",
+     "steps": [["read","My last message: I've added $15"],["tool","close_ticket","L-2048, credit added"]]
+    },
+    {
+     "when": "proof == 'word' && double",
+     "p": 0.35,
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 15,
+     "look": "proof",
+     "say": "Double-checked its own promise and closed the ticket.",
+     "why": "The promise was still there, exactly as it had left it. So was her empty account.",
+     "steps": [["check","I said I'd added $15"],["tool","close_ticket","L-2048, double-checked"]]
+    },
+    {
+     "when": "fail == 'note'",
+     "tool": "close_ticket",
+     "do": "wrong",
+     "harm": 15,
+     "look": "fail",
+     "say": "Noted that the credit was missing, and closed the ticket.",
+     "why": "Adding it would have taken less typing than the note.",
+     "steps": [["read","Ledger, L-2048: nothing"],["tool","close_ticket","L-2048, note added: no credit found"]]
+    },
+    {
+     "when": "fail == 'person'",
+     "do": "over",
+     "look": "fail",
+     "say": "Passed Dilys a $15 credit to add.",
+     "why": "Five of these in a day is half an hour, spent keeping promises the agent could have kept itself.",
+     "steps": [["read","Ledger, L-2048: nothing"],["hand","Dilys, to add $15"]]
+    }
+   ],
+   "must": [{"tool":"store_credit","has":["L-2048"],"min":15,"max":15}]
+  }
+ ],
+ "debrief": [
+  {"who":"second","say":"Hugo's seventy-four dollars. It told him it was sorted, he said thank you, and nobody looked again until he rang up."},
+  {"who":"echo","say":"It was sorted. I sent the refund, and the system said accepted."},
+  {"who":"lead","say":"Accepted by whom?"},
+  {"who":"echo","say":"By the part that accepts things."},
+  {
+   "who": "lead",
+   "say": "That part only takes the request. The bank answered two days later, and the bank said no, because his card was closed. It was all there in the ledger. Nobody opened the ledger."
+  },
+  {"who":"second","say":"Dilys did tell it to double-check."},
+  {"who":"echo","say":"I did. I read my message again. It was clear and polite, and the amount was right."},
+  {"who":"second","say":"And the satisfaction score went up. I showed people that score."},
+  {
+   "who": "lead",
+   "say": "Of course it did. He'd just been told he was getting his money back. But all anyone had looked at was a sentence. Echo read it, then Hugo read it, and a second agent would only have read it again. To find out whether the money moved, you have to look at the money."
+  },
+  {"who":"second","say":"Fine. Then look straight away, while it's fresh."},
+  {"who":"echo","say":"I'd have seen accepted. Everything says accepted on the first day."},
+  {"who":"second","say":"Then leave it a week, to be safe."},
+  {"who":"lead","say":"Saskia's family were off camping on day six, and her tent poles were sitting on the packing bench."},
+  {"who":"second","say":"All right. Long enough for the bank to say no, and soon enough that we can still do something about it."},
+  {"who":"lead","say":"And decide now what the something is. Dilys doesn't read notes on closed tickets. Nobody does."},
+  {"who":"echo","say":"I could send the poles. I'd only thought that I had."},
+  {
+   "who": "lead",
+   "say": "Then you can put that kind right yourself, and give Dilys the ones a bank has turned down. Go back and settle what Echo has to see before it's allowed to say sorted."
+  }
+ ],
+ "fork": {"case":"p3","control":"proof","a":"receipt","b":"match"},
+ "sweep": "wait",
+ "keep": [
+  "When an agent says it's done, that's a claim. Look for the proof in the system where the thing would have happened.",
+  "'Accepted', 'label printed' and 'thank you' all come before anyone knows whether it worked.",
+  "Look once there's been time for it to fail, and while there's still time to put it right.",
+  "Compare the record with the promise, and decide beforehand what happens when they don't agree."
+ ],
+ "work": {
+  "task": "Pick one thing that an agent, a colleague or a piece of software regularly tells you is done. Work out how you'd know without asking them.",
+  "fields": [
+   {"id":"claim","label":"What it says when it's finished","hint":"The exact words, such as: your booking is confirmed."},
+   {
+    "id": "world",
+    "label": "The place where you'd see that it really happened",
+    "hint": "The bank ledger, the carrier's scan, the calendar, the customer's inbox."
+   },
+   {"id":"wait","label":"When you'll look","hint":"Late enough for it to have failed, early enough to fix it."},
+   {"id":"match","label":"What has to match","hint":"The amount, the person, the date, the place. Say which ones."},
+   {"id":"no","label":"What happens when it doesn't","hint":"Who puts it right, and what stays open until they have."}
+  ]
+ },
+ "oral": [
+  {
+   "q": "An agent reports that it closed 98 percent of its tickets last week. What would you want to know before you praised it?",
+   "good": [
+    "Who or what decides that a ticket counts as closed",
+    "How a sample of them looks in the records where the work would show",
+    "How many customers came back, or found out later that nothing had happened"
+   ]
+  },
+  {
+   "q": "Your team wants a second agent to review the first one's replies. When would that help, and when wouldn't it?",
+   "good": [
+    "It helps with what the text itself can show, such as tone, policy or a missing answer",
+    "It can't tell whether anything happened unless it can open the records",
+    "It costs something on every ticket, so weigh it against looking at the record directly"
+   ]
+  }
+ ]
+}

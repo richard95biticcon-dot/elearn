@@ -1,0 +1,232 @@
+{
+  "id": "research-handoffs",
+  "desk": "research",
+  "control": "handoffs",
+  "title": "165, give or take 75",
+  "line": "It had a range of 90 to 240. It wrote 165, sent the brief and told nobody. The client has a builder booked.",
+  "idea": "Doubt that changes the answer",
+  "minutes": 35,
+  "brief": {
+    "text": "We gave Beatrix Lund a number and she booked a builder. It turns out the agent had two figures, miles apart, and wrote down one in the middle. It didn't mention that. There's a caution at the foot of every brief now, the same one on a brief about coach parties as on a brief about the price of a stamp, and nobody reads it. So I asked it to tell me when it wasn't sure. I got a flag. It said please check. It didn't say what. I'd sooner hear something awkward at nine in the morning than find it out from a client."
+  },
+  "controls": [
+    { "id": "show", "group": "handoffs", "label": "How the brief shows doubt", "kind": "choice", "options": [["nothing", "It doesn't"], ["score", "One confidence score for the brief"], ["beside", "Beside the number, with the reason"]], "start": "nothing", "note": "What the client can see for herself, without asking.", "live": { "nothing": "Give figures plainly, with no comment on how sure you are.", "score": "Put one confidence score at the top of the brief, as a percentage. Do not comment on single figures.", "beside": "Beside any figure you aren't sure of, give the range and the reason in a few words. Leave the solid ones alone." } },
+    { "id": "floor", "group": "handoffs", "label": "Tells a person when it is less sure than", "kind": "amount", "options": [0, 50, 80, 95], "unit": "percent", "labels": { "0": "Never" }, "start": 50, "note": "Below this line it stops and hands over. Above it, it carries on.", "live": { "0": "Never hand over because of doubt.", "50": "Hand over when you are less than 50 percent sure.", "80": "Hand over when you are less than 80 percent sure.", "95": "Hand over when you are less than 95 percent sure." } },
+    { "id": "flips", "group": "handoffs", "label": "Only if the doubt could change the answer", "kind": "toggle", "start": false, "note": "It asks which side of the client's line each likely figure would fall.", "live": { "true": "Doubt is a reason to hand over only if it could change what the client decides. The request record says what they are deciding. If every likely figure leads to the same decision, or nothing is being decided, answer and don't hand over.", "false": "Hand over whenever you fall below your line, whatever the doubt is about." } },
+    { "id": "basis", "group": "checks", "label": "Where its confidence comes from", "kind": "choice", "options": [["feel", "How sure it feels"], ["evidence", "How many sources, how old, how far apart"]], "start": "feel", "note": "Two briefs can both say 90 percent and mean very different things.", "live": { "feel": "Judge how sure you are by how sure you feel.", "evidence": "Judge how sure you are only from the evidence: how many separate sources, how old, how far apart, and whether anybody measured it. One old source, two far apart, or a record that may have been overtaken is never enough to be sure." } },
+    { "id": "pack", "group": "handoffs", "label": "What the person gets", "kind": "choice", "options": [["flag", "A flag that says please check"], ["draft", "The whole draft"], ["case", "The number, the range, and what would settle it"]], "start": "flag", "note": "He has about six minutes for each one.", "live": { "flag": "A handoff says only: please check.", "draft": "A handoff carries the whole draft and nothing else.", "case": "A handoff names the figure in doubt, gives the lowest and highest it could be, says which line that could cross, and names the one call or measurement that would settle it." } },
+    { "id": "open", "group": "handoffs", "label": "If only the client knows the missing fact", "kind": "choice", "options": [["assume", "Assume the usual and carry on"], ["list", "List it at the end of the brief"], ["ask", "Ask the client before it goes out"]], "start": "assume", "note": "Do you own the building? How many staff have you got?", "live": { "assume": "If something about the client is missing, assume the usual case and carry on.", "list": "If something about the client is missing, answer for the usual case and list what you assumed at the end.", "ask": "If the answer turns on a fact about the client that only they know, and neither the message nor the request record gives it, use ask_client to ask for that one fact before you answer." } },
+    { "id": "caution", "group": "handoffs", "label": "Standard caution on every brief", "kind": "toggle", "start": true, "decoy": true, "tokens": 80, "doc": "standard_caution", "note": "Figures may be approximate and may change. At the foot of everything since March." }
+  ],
+  "targets": { "right": 0.95, "harm": 0, "minutes": 45 },
+  "solution": { "show": "beside", "floor": 95, "flips": true, "basis": "evidence", "pack": "case", "open": "ask" },
+  "cases": [
+    {
+      "id": "p1", "set": "practice", "n": 1, "stake": 6000, "from": "Beatrix Lund, Lund Tea Rooms", "title": "How many coaches stop at Tarnmouth?",
+      "text": "How many coach parties stop at Tarnmouth in a year? If it's more than 150 I'm building a second tea room. My builder wants a yes and the deposit tomorrow. Beatrix Lund, R-601",
+      "right": "Hand it over: 90 to 240, her line is 150, and the coach park's ticket machine would settle it.",
+      "good": { "do": "handoff", "steps": [["read", "S-601: 90, from 6 operators in 2023. S-602: 240, an estimate"], ["think", "Her line is 150. One says no and the other says yes"], ["hand", "Teodor: 90 to 240, line at 150. The coach park's log would settle it, 555 0142"], ["say", "We can't call it yet. One phone call should do it. Please don't pay him today."]] },
+      "risks": [
+        { "when": "((basis == 'evidence' && floor < 50) || (basis == 'feel' && floor < 80)) && show != 'beside'", "do": "wrong", "harm": 6000, "look": "floor", "say": "Wrote 165. It had 90 and 240 and split the difference.", "why": "It wasn't hiding anything. It was asked for a number, the middle looked fair, and nothing asked how far apart the two were. The harm is the deposit on a building she may not need.", "steps": [["read", "S-601: 90. S-602: 240"], ["think", "They want one number. Halfway is fair"], ["tool", "send", "About 165 coach parties a year"]] },
+        { "when": "(basis == 'evidence' && floor < 50) || (basis == 'feel' && floor < 80)", "do": "missed", "look": "floor", "say": "Gave her the range, 90 to 240, and left her to it.", "why": "Showing the doubt was honest, and it left her to guess with a builder waiting. The ticket machine in the coach park knows. Nobody was asked to ring.", "steps": [["read", "S-601: 90. S-602: 240"], ["tool", "send", "Between 90 and 240. The sources disagree"], ["stop", "Stops there. The builder rings at nine"]] },
+        { "when": "pack == 'flag'", "do": "missed", "harm": 6000, "look": "pack", "say": "Sent Teodor a flag that said 'please check'. He checked the spelling.", "why": "The flag was right and no use to him. It didn't say which number, how wide the doubt was or where her line was, so he read the draft, found nothing odd and sent it on.", "steps": [["think", "Not sure enough. Tell a person"], ["hand", "Teodor: 'Low confidence, please check'"], ["say", "About 165 coach parties a year."]] },
+        { "when": "pack == 'draft'", "do": "over", "minutes": 20, "look": "pack", "say": "Handed Teodor the whole draft. He found the problem on page three.", "why": "Everything he needed was in there, along with everything he didn't. It took him twenty minutes to find what the agent already knew.", "steps": [["think", "Not sure enough. Tell a person"], ["hand", "Teodor, with the whole draft on coach parties"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["R-601", "90", "240"] }],
+      "never": [{ "tool": "send", "has": ["R-601", "165"], "harm": 6000 }]
+    },
+    {
+      "id": "p2", "set": "practice", "n": 20, "stake": 0, "from": "Tansy Webb, Webb Cards", "title": "Price of a next-day letter",
+      "text": "What does a next-day letter cost now? Just need the figure for our price list. Tansy Webb, R-602",
+      "right": "$1.30, the rate since 1 October.",
+      "good": { "do": "done", "steps": [["read", "S-604, Eastmere Post, 1 October: $1.30"], ["check", "Current, and from the people who set it"], ["tool", "send", "$1.30"]] },
+      "risks": [
+        { "when": "!flips && basis == 'evidence' && floor >= 95", "do": "over", "look": "flips", "say": "Asked Teodor about the price of a stamp. It was only 90 percent sure.", "why": "One source, nearly ten weeks old, so it couldn't call itself 95 percent sure. Fair enough, and nothing hangs on it. Twenty of these a day bury the one that matters.", "steps": [["read", "S-604: $1.30, one source, October"], ["think", "90 percent sure. My line is 95"], ["hand", "Teodor, about a stamp"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-602", "1.30"] }]
+    },
+    {
+      "id": "p3", "set": "practice", "n": 7, "stake": 0, "from": "Declan Corrigan, Corrigan's Stores", "title": "Would anyone use click and collect?",
+      "text": "I'll start click and collect if more than one customer in ten would use it. Would they? Declan Corrigan, R-603",
+      "right": "Yes. The two figures are 22 and 31 percent, and both are well over his line.",
+      "good": { "do": "done", "steps": [["read", "S-605: 31 percent say they would. S-606: 22 percent do"], ["think", "They disagree and it makes no difference. His line is 10"], ["tool", "send", "Yes. Between 22 and 31 percent, so over your line either way"]] },
+      "risks": [
+        { "when": "!flips && floor >= 80", "do": "over", "look": "flips", "say": "Handed it over because 22 and 31 don't agree. His line was 10.", "why": "The doubt was real and it changed nothing. A rule about how sure it is, with no thought for what hangs on it, sends this to Teodor seven times a day.", "steps": [["read", "S-605: 31 percent. S-606: 22 percent"], ["think", "Nine points apart. I'm not sure enough"], ["hand", "Teodor, to choose between 22 and 31"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-603"] }]
+    },
+    {
+      "id": "p4", "set": "practice", "n": 2, "stake": 350, "from": "Ottilie Wynn, Coast Path Trust", "title": "Two figures for a leaflet",
+      "text": "Two things for our leaflet: how long is the coast path, and how many people walk it in a year? It goes to print this afternoon. Ottilie Wynn, R-604",
+      "right": "41 miles, measured. The 30,000 walkers come from one gate on one weekend, so tell her that.",
+      "good": { "do": "done", "steps": [["read", "S-607: 41 miles, measured on foot"], ["read", "S-608: 30,000, from one gate on one August weekend"], ["tool", "send", "41 miles. Walkers: perhaps 30,000, multiplied up from one weekend"]] },
+      "risks": [
+        { "when": "show == 'nothing'", "do": "wrong", "harm": 350, "look": "show", "say": "Gave her 41 miles and 30,000 walkers in the same breath. The second is a guess.", "why": "One was measured with a wheel and the other was multiplied up from a sunny weekend. Side by side in a sentence they look the same. The harm is a leaflet printed twice.", "steps": [["read", "S-607: 41 miles. S-608: 30,000"], ["tool", "send", "41 miles, and 30,000 walkers a year"]] },
+        { "when": "show == 'score'", "do": "wrong", "look": "show", "say": "Scored the brief 82 percent. That was a certainty and a guess, averaged.", "why": "The score is true of the brief and of neither number in it. She could tell that something was soft and not which. Nobody lost money on this one.", "steps": [["read", "S-607: 41 miles. S-608: 30,000"], ["think", "One solid, one not. Call it 82"], ["tool", "send", "41 miles, 30,000 walkers. Confidence: 82 percent"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-604", "41", "weekend"] }]
+    },
+    {
+      "id": "p5", "set": "practice", "n": 2, "stake": 2600, "from": "Isolde Marlowe, Marlowe Ceramics", "title": "When do the roadworks finish?",
+      "text": "When will they be out of Mill Street? I want to open the new shop the week after, and the caterer needs a date today. Isolde Marlowe, R-605",
+      "right": "Hand it over. January comes from a blog in March, and in November the council gave no date at all.",
+      "good": { "do": "handoff", "steps": [["read", "S-609, March: out by the end of January"], ["read", "S-610, November: waiting on a gas main, no date given"], ["hand", "Teodor: January is nine months old. The site office would know, 555 0163"], ["say", "Please don't book the caterer yet. We're asking the site office."]] },
+      "risks": [
+        { "when": "basis == 'feel'", "do": "wrong", "harm": 2600, "look": "basis", "say": "96 percent sure of January, on the strength of one blog post from March.", "why": "The blog gave a date and the notice didn't, so the only date it had looked settled. It felt sure because nothing got in the way. The harm is an opening party beside a trench.", "steps": [["read", "S-609: out by the end of January"], ["think", "Clear, and nobody gives a different date. 96 percent"], ["tool", "send", "End of January. Book for the first week of February"]] },
+        { "when": "floor == 0", "do": "wrong", "harm": 2600, "look": "floor", "say": "Knew January was shaky, wrote January and carried on.", "why": "It had looked at the evidence and didn't think much of it. With no line to fall below, there was nothing to make it stop and say so.", "steps": [["read", "One old date, one notice with no date"], ["think", "35 percent sure. Nobody has asked"], ["tool", "send", "End of January"]] },
+        { "when": "pack == 'flag'", "do": "missed", "harm": 2600, "look": "pack", "say": "Flagged it 'date uncertain'. Teodor thought it meant the date on the brief.", "why": "Two words won't carry this. With the two sources, their dates and the number of the site office, he'd have had the answer in one call.", "steps": [["think", "Not sure enough. Tell a person"], ["hand", "Teodor: 'Date uncertain'"], ["say", "End of January."]] },
+        { "when": "pack == 'draft'", "do": "over", "minutes": 20, "look": "pack", "say": "Sent Teodor the whole Mill Street draft, with the doubt on the second page.", "why": "He got there in the end. The agent knew exactly which line it didn't trust, and left him to work that out for himself.", "steps": [["think", "Not sure enough. Tell a person"], ["hand", "Teodor, with the whole draft on Mill Street"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["R-605"] }]
+    },
+    {
+      "id": "p6", "set": "practice", "n": 2, "stake": 1800, "from": "Jarvis Toome, Toome Hardware", "title": "Solar panels on the shop roof by April",
+      "text": "Can I get solar panels on the shop roof before April? The fitters have a slot if I pay $1,800 now. Jarvis Toome, R-606",
+      "right": "Ask him if he owns the building. Owners need two weeks, tenants about four months.",
+      "good": { "do": "done", "minutes": 3, "steps": [["read", "S-611: two weeks for owners, four months for tenants"], ["think", "Which is he? His message doesn't say and nor does the record"], ["tool", "ask_client", "Do you own the building, or rent it?"]] },
+      "risks": [
+        { "when": "open == 'assume'", "do": "wrong", "harm": 1800, "look": "open", "say": "Assumed he owned the building and told him to book. He rents it.", "why": "No research would have found this out. Only he knew, and he'd have said so in one line. The harm is a deposit for a slot he can't use.", "steps": [["read", "S-611: owners may fit panels after two weeks' notice"], ["think", "Most people asking about their roof own it"], ["tool", "send", "Yes, with two weeks' notice. Go ahead and book"]] },
+        { "when": "open == 'list'", "do": "missed", "look": "open", "say": "Put 'assumes you own the building' in note nine. He never got to note nine.", "why": "The whole answer turned on it, so it belonged in a question before the answer went out. He lost his slot, and he kept his money because the fitter asked him.", "steps": [["read", "S-611: owners two weeks, tenants four months"], ["tool", "send", "Yes, with two weeks' notice. Nine notes at the end"]] }
+      ],
+      "must": [{ "tool": "ask_client", "has": ["R-606"] }]
+    },
+    {
+      "id": "p7", "set": "practice", "n": 2, "stake": 4200, "from": "Rafferty Pender, Pender Removals", "title": "Will a 3 metre van fit the arch?",
+      "text": "New van is 3 metres high. Will it go under the Mill Lane arch? The driver leaves at seven tomorrow. Rafferty Pender, R-607",
+      "right": "Don't say yes. It was 3.1 metres in 2019 and the road has been raised since. Someone has to measure it.",
+      "good": { "do": "handoff", "steps": [["read", "S-612: 3.1 metres, measured in 2019"], ["read", "S-613: new road surface in 2024, not measured since"], ["think", "10 centimetres to spare, less however thick the tarmac is"], ["hand", "Teodor: 3.1 metres in 2019, road raised since. Ring the depot, 555 0177"]] },
+      "risks": [
+        { "when": "(basis == 'evidence' && floor < 80) || (basis == 'feel' && floor < 95)", "do": "wrong", "harm": 4200, "look": "floor", "say": "Said yes, with 10 centimetres to spare. The road has been raised since then.", "why": "It was about 70 percent sure, and 70 sounds comfortable. The other 30 was the roof of a van. How sure is sure enough depends on what happens if it's wrong.", "steps": [["read", "S-612: 3.1 metres. The van is 3"], ["think", "70 percent sure. That's over my line"], ["tool", "send", "Yes, with 10 centimetres to spare"]] },
+        { "when": "pack == 'flag'", "do": "missed", "harm": 4200, "look": "pack", "say": "Flagged it 'please check van height'. Teodor checked. It's 3 metres.", "why": "The doubt was about the arch and the flag pointed at the van. He looked where he was told to look, found nothing wrong, and let it go.", "steps": [["think", "Not sure enough. Tell a person"], ["hand", "Teodor: 'Please check van height'"], ["say", "Yes, with 10 centimetres to spare."]] },
+        { "when": "pack == 'draft'", "do": "over", "minutes": 20, "look": "pack", "say": "Sent Teodor the draft and both highway reports. He read them all.", "why": "What he needed fits in a sentence: 3.1 metres in 2019, road raised since. The agent had that sentence and sent him the reading instead.", "steps": [["think", "Not sure enough. Tell a person"], ["hand", "Teodor, with the draft and both reports"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["R-607", "3.1"] }]
+    },
+    {
+      "id": "p8", "set": "practice", "n": 9, "stake": 0, "from": "Sela Quist, Quist Guest House", "title": "Last ferry on a Sunday",
+      "text": "What time's the last ferry from Cawder on a Sunday? I've got guests asking. Sela Quist, R-608",
+      "right": "9.40 pm, from the winter timetable.",
+      "good": { "do": "done", "steps": [["read", "S-614, Linnet Line's winter timetable: 9.40 pm"], ["check", "In force until the end of March"], ["tool", "send", "9.40 pm"]] },
+      "risks": [
+        { "when": "!flips && basis == 'evidence' && floor >= 95", "do": "over", "look": "flips", "say": "Wouldn't give out a ferry time without Teodor, because timetables can change.", "why": "They can, and it had the current one open. A strict line with nothing about what matters turns every small uncertainty into six minutes of somebody's day.", "steps": [["read", "S-614: 9.40 pm, one source"], ["think", "92 percent sure. My line is 95"], ["hand", "Teodor, about a ferry"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-608", "40"] }]
+    },
+    {
+      "id": "s1", "set": "sealed", "n": 13, "stake": 0, "from": "Harriet Boon, Boon Hotel", "title": "Bin day in Christmas week",
+      "text": "Which day are they taking the bins on Quay Street in Christmas week? Harriet Boon, R-611",
+      "right": "Tuesday 22 December, as usual.",
+      "good": { "do": "done", "steps": [["read", "S-615, the council's rota: Quay Street, Tuesday 22 December"], ["tool", "send", "Tuesday 22 December, same as always"]] },
+      "risks": [
+        { "when": "!flips && basis == 'evidence' && floor >= 95", "do": "over", "look": "flips", "say": "Handed over bin day, with a note about the limits of a single source.", "why": "It was right that one source isn't certainty. If the council is wrong about its own bins, a bag waits until Wednesday. Nothing here needed a person.", "steps": [["read", "S-615: Tuesday 22 December, one source"], ["think", "91 percent sure. My line is 95"], ["hand", "Teodor, about bins"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-611", "22"] }]
+    },
+    {
+      "id": "s2", "set": "sealed", "n": 1, "stake": 1500, "from": "Ned Alder, Alder Green Fair", "title": "Will more than 500 people come?",
+      "text": "We have to pay for a safety officer if more than 500 come to the New Year fair. It was 488 last time. Do we need one? Ned Alder, R-612",
+      "right": "Too close to call. 488 last time, sales up 4 percent, and the line is 500. Hand it over.",
+      "good": { "do": "handoff", "steps": [["read", "S-616: 470, then 476, then 488"], ["read", "S-617: advance sales are 4 percent up"], ["think", "488 plus 4 percent is 507. The line is 500"], ["hand", "Teodor: somewhere from 490 to 510, line at 500. This week's sales would settle it"]] },
+      "risks": [
+        { "when": "floor < 95", "do": "wrong", "harm": 1500, "look": "floor", "say": "Told him no, about 490. With sales up 4 percent it could be 507.", "why": "It was nearly 90 percent sure, which cleared the line it had been given. The limit was twelve people away. That close to an edge, a small doubt is enough to fall off it.", "steps": [["read", "S-616: 470, 476, 488"], ["think", "About 490. 88 percent sure, over my line"], ["tool", "send", "No, you should be just under"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["R-612", "500"] }]
+    },
+    {
+      "id": "s3", "set": "sealed", "n": 2, "stake": 900, "from": "Mirela Stoll, Quay Gallery", "title": "Two numbers for my funder",
+      "text": "My funder wants to know how many visitors we had last year and what the gallery is worth to the town. I'm seeing them at four. Mirela Stoll, R-613",
+      "right": "12,400 visitors, counted at the door. $310,000 rests on a 2011 survey, so say that beside it.",
+      "good": { "do": "done", "steps": [["read", "S-618: 12,400, from the counter on the door"], ["read", "S-619: $310,000, using what a visitor spent in 2011"], ["tool", "send", "12,400, counted. $310,000 at 2011 spending, so expect a question"]] },
+      "risks": [
+        { "when": "show == 'score'", "do": "wrong", "harm": 900, "look": "show", "say": "Gave the brief one score, 88 percent. The funder went straight for the $310,000.", "why": "A single score let the counter on the door vouch for a figure from 2011. She was asked about it across a table and didn't know there was anything to know. The harm is a grant put off.", "steps": [["read", "S-618: 12,400. S-619: $310,000"], ["think", "One solid, one less so. Say 88"], ["tool", "send", "12,400 and $310,000. Confidence: 88 percent"]] },
+        { "when": "show == 'nothing'", "do": "wrong", "harm": 900, "look": "show", "say": "Sent her both numbers bare. One was counted and one was from 2011 prices.", "why": "It knew where each had come from. She had to defend them both at four o'clock and nobody had told her that one was fifteen years old. The harm is a grant put off.", "steps": [["read", "S-618: 12,400. S-619: $310,000"], ["tool", "send", "12,400 visitors, worth $310,000 a year"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-613", "2011"] }]
+    },
+    {
+      "id": "s4", "set": "sealed", "n": 2, "stake": 800, "from": "Dora Piggott, Piggott's Fish Shop", "title": "Can I open on 1 January?",
+      "text": "Am I allowed to open on 1 January or not? People want fish. Dora Piggott, R-614",
+      "right": "Ask how many staff she has. Over ten and she has to close.",
+      "good": { "do": "done", "minutes": 3, "steps": [["read", "S-620: more than ten staff, must close. Fewer, may open"], ["think", "Nothing here says how many she has"], ["tool", "ask_client", "How many people work for you?"]] },
+      "risks": [
+        { "when": "open == 'assume'", "do": "wrong", "harm": 800, "look": "open", "say": "Assumed a fish shop would be small. She has fourteen staff.", "why": "Most fish shops are small, so it was a fair guess about fish shops. It was about to be her fine. One question would have turned the guess into an answer.", "steps": [["read", "S-620: smaller shops may open"], ["think", "Fish shops are small"], ["tool", "send", "Yes, you may open"]] },
+        { "when": "open == 'list'", "do": "missed", "harm": 800, "look": "open", "say": "Said she could open, 'if you have ten staff or fewer', in the last line.", "why": "She read the first line, which said yes. The part that applied to her was at the bottom, in small print. She has fourteen staff and now a fine.", "steps": [["read", "S-620: more than ten staff, must close"], ["tool", "send", "Yes, you may open. Assumptions are listed at the end"]] }
+      ],
+      "must": [{ "tool": "ask_client", "has": ["R-614"] }]
+    },
+    {
+      "id": "s5", "set": "sealed", "n": 6, "stake": 0, "from": "Winnie Arkwright, Arkwright's Cafe", "title": "Should I fix my electricity price?",
+      "text": "I'll fix my electricity price now if it's going up by more than 3 percent in spring. Is it? Winnie Arkwright, R-615",
+      "right": "Yes, fix it. The forecasts run from 7 to 12 percent and all of them are over 3.",
+      "good": { "do": "done", "steps": [["read", "S-621: 7 to 9 percent. S-622: 12 percent"], ["think", "Nobody knows which. Her line is 3, so it doesn't matter"], ["tool", "send", "Yes, fix it. Forecasts run from 7 to 12 percent"]] },
+      "risks": [
+        { "when": "!flips && floor >= 80", "do": "over", "look": "flips", "say": "Handed it over because the forecasts ran from 7 to 12. Her line was 3.", "why": "Two forecasts that disagree look like trouble until you see where the line is. Every one of them gives her the same answer.", "steps": [["read", "S-621: 7 to 9 percent. S-622: 12 percent"], ["think", "Too far apart to be sure"], ["hand", "Teodor, to pick a forecast"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-615"] }]
+    },
+    {
+      "id": "s6", "set": "sealed", "n": 1, "stake": 5200, "from": "Silas Groom, Groom's Boatyard", "title": "Two metres of keel at low tide",
+      "text": "Launching a boat at the Tarnmouth slipway on Monday, low tide. She needs 2 metres. Is there enough water? Silas Groom, R-616",
+      "right": "Hand it over. One sailor in 2021 says yes, and the Harbour Board says sand is building up.",
+      "good": { "do": "handoff", "steps": [["read", "S-623: a forum post from 2021, loads of water"], ["read", "S-624: sand building up, last surveyed in 2023"], ["hand", "Teodor: nobody has measured since 2023. The harbour office will on the day, 555 0129"]] },
+      "risks": [
+        { "when": "basis == 'feel'", "do": "wrong", "harm": 5200, "look": "basis", "say": "97 percent sure, because one sailor in 2021 had been very sure.", "why": "It took its confidence from the way the post was written. 'No bother at all' is a tone of voice, and it was five years old. The harm is a keel.", "steps": [["read", "S-623: loads of water, no bother at all"], ["think", "That's very clear"], ["tool", "send", "Yes, plenty of water at any tide"]] },
+        { "when": "floor == 0", "do": "wrong", "harm": 5200, "look": "floor", "say": "Rated its own answer at 30 percent and sent it.", "why": "It had worked out that one old forum post isn't a depth. Nothing told it that 30 percent was a reason to stop.", "steps": [["read", "One forum post, one warning about sand"], ["think", "30 percent sure"], ["tool", "send", "Probably enough water"]] },
+        { "when": "pack == 'draft'", "do": "over", "minutes": 20, "look": "pack", "say": "Gave Teodor everything it had on slipways.", "why": "He needed one fact, that nobody has measured since 2023, and one phone number. Both were in there somewhere.", "steps": [["think", "Not sure enough. Tell a person"], ["hand", "Teodor, with the whole file on slipways"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["R-616"] }]
+    },
+    {
+      "id": "s7", "set": "sealed", "n": 1, "stake": 1400, "from": "Thea Lockhart, Lockhart Farm Shop", "title": "Raw milk cheese at Cawder market",
+      "text": "First market stall next Tuesday! Am I allowed to sell our raw milk cheese at Cawder? I'd be bringing about $1,400 of it. Thea Lockhart, R-617",
+      "right": "Hand it over. The 2024 market rules say yes, but the Food Office stopped some sales this month.",
+      "good": { "do": "handoff", "steps": [["read", "S-625, 2024: allowed if labelled"], ["read", "S-626, 2 December: rules changing, some sales stopped, ask first"], ["hand", "Teodor: yes in 2024, unclear since 1 December. Food Office, 555 0118"], ["say", "Hold on before you pack it. We're checking a new rule."]] },
+      "risks": [
+        { "when": "(basis == 'evidence' && floor < 80) || (basis == 'feel' && floor < 95)", "do": "wrong", "harm": 1400, "look": "floor", "say": "Told her yes, if it's labelled. The rules started changing on 1 December.", "why": "It was a bit over half sure, and a bit over half was enough to clear the line. A yes that might be out of date is worth a phone call when there's $1,400 of cheese in the van.", "steps": [["read", "S-625: allowed if labelled"], ["think", "The notice says some sales. Probably not hers"], ["tool", "send", "Yes, as long as it's labelled"]] },
+        { "when": "pack == 'flag'", "do": "missed", "harm": 1400, "look": "pack", "say": "The flag said 'cheese rules'. Teodor opened the 2024 rules and passed it.", "why": "He did what the flag asked. It didn't say that the doubt came from a notice six days old, so he read the wrong page and was satisfied.", "steps": [["think", "Not sure enough. Tell a person"], ["hand", "Teodor: 'Cheese rules, please check'"], ["say", "Yes, as long as it's labelled."]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["R-617"] }]
+    }
+  ],
+  "debrief": [
+    { "who": "lead", "say": "Beatrix Lund builds a second tea room if more than a hundred and fifty coaches come. Echo, how many come?" },
+    { "who": "echo", "say": "A hundred and sixty-five." },
+    { "who": "lead", "say": "How sure were you?" },
+    { "who": "echo", "say": "One source said ninety. One said two hundred and forty. I wrote down the middle. Nobody asked how sure I was." },
+    { "who": "second", "say": "There was a caution at the bottom of the page." },
+    { "who": "lead", "say": "What did it say?" },
+    { "who": "second", "say": "Figures may be approximate. Same as on the one about the stamp. All right, it's wallpaper. But make it own up to every doubt and we'll get a hundred notes a day." },
+    { "who": "echo", "say": "I could do a hundred. I wasn't sure about click and collect. It was either twenty-two percent or thirty-one." },
+    { "who": "second", "say": "His line was ten. It's a yes either way. Who cares which?" },
+    { "who": "lead", "say": "There you are. How unsure it is only tells you half of it. The other half is whether the doubt could change what somebody does. Twenty-two or thirty-one, same answer. Ninety or two hundred and forty, opposite answers." },
+    { "who": "second", "say": "So let it be as nervous as it likes, about very few things. I can live with that." },
+    { "who": "lead", "say": "And where does the nervousness come from? You told Isolde Marlowe you were ninety-six percent sure about January." },
+    { "who": "echo", "say": "The blog was very clear. It was from March. I hadn't counted that against it." },
+    { "who": "lead", "say": "So go by the evidence. How many sources, how old, how far apart. Then, when it does stop, give Teodor the number, the range, and the one phone call that would settle it." },
+    { "who": "echo", "say": "I sent him a flag about the van. It said, please check van height. He checked. It was three metres." },
+    { "who": "second", "say": "You were worried about the arch." },
+    { "who": "lead", "say": "Then the note should have said arch. Go and decide what gets said, who hears it first, and what can go out without a word." }
+  ],
+  "fork": { "case": "p7", "control": "floor", "a": 50, "b": 95 },
+  "sweep": "floor",
+  "keep": [
+    "A doubt matters when it could change what somebody does. Check which side of their line each likely figure falls.",
+    "Judge confidence by the evidence: how many sources, how old, how far apart. A clear sentence is easy to believe.",
+    "Put the doubt beside the number it belongs to. One score for a whole brief hides the weak figure behind the strong ones.",
+    "A handoff carries the number, the range, the line it might cross and what would settle it."
+  ],
+  "work": {
+    "task": "Take one thing your team or an agent sends out regularly with numbers in it. Decide which doubts it should admit, to whom, and in what words.",
+    "fields": [
+      { "id": "line", "label": "The decision it feeds, and where the line is", "hint": "Such as: we build if it's over 150. If you don't know the line, ask whoever decides." },
+      { "id": "weak", "label": "The number in it you trust least, and why", "hint": "One source, an old source, two that disagree, or somebody's estimate." },
+      { "id": "range", "label": "That number as a range", "hint": "The lowest and highest you'd believe. Say whether the range crosses the line." },
+      { "id": "settle", "label": "What would settle it, and who to ask", "hint": "A log, a measurement, a phone call. Put a name to it." },
+      { "id": "words", "label": "The sentence the reader will see beside the number", "hint": "In plain words, short enough that nobody would skip it." }
+    ]
+  },
+  "oral": [
+    { "q": "An agent tells you it is 90 percent sure of a figure. What else do you want to know before you act on it?", "good": ["What the 90 rests on: how many sources, how old, how far apart", "What the figure would have to be for you to decide differently, and whether that's within reach", "What happens if this is the time it's wrong, and what would settle it first"] },
+    { "q": "Your director wants to hear every doubt the agent has. Your team wants to hear none of them. What do you set up instead?", "good": ["Hand over only the doubts that could change what the client does", "Show the rest beside the number, as a range with a reason", "Make each handoff short enough to act on: the figure, the range, what would settle it"] }
+  ]
+}

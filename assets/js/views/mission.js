@@ -5,10 +5,10 @@ import { runShift, startConfig, solutionConfig, targetsFor, meets, prove, labelF
 import { controlsPanel, setupList } from '../ui/controls.js';
 import { stripBoard, figures, pips, trace, letter, isRight } from '../ui/board.js';
 import { forkFigure, sweepFigure } from '../ui/figures.js';
-import { clipButton, debriefPlayer, openVoicePicker } from '../ui/voices.js';
+import { clipButton, debriefPlayer, openVoicePicker, sayButton } from '../ui/voices.js';
 import { askBox, micButton } from '../ui/ask.js';
 import { store } from '../store.js';
-import { host, saveFile, copyText } from '../host.js';
+import { host, give, copyText } from '../host.js';
 import { voice } from '../voice.js';
 import { handUp, reviewWork, mark, explain } from '../ai.js';
 import { mission as loadMission, index } from '../content.js';
@@ -355,7 +355,8 @@ export async function missionView(rest) {
     });
     const values = () => fields.map((f) => ({ id: f.id, label: f.label, value: f.input.value.trim() }));
     const notes = h('div', { class: 'chat', 'aria-live': 'polite' });
-    if (rec().review) notes.append(h('div', { class: 'them' }, h('b', null, rec().review.by), h('p', null, rec().review.text)));
+    const said = (by, text) => h('div', { class: 'them' }, h('header', null, h('b', null, by), sayButton(text)), h('p', null, text));
+    if (rec().review) notes.append(said(rec().review.by, rec().review.text));
     const review = btn(`Ask ${voice.lead.name} to look it over`, async () => {
       if (!values().some((v) => v.value)) { fields[0].input.focus(); toast('Write something first, even roughly.'); return; }
       review.disabled = true;
@@ -363,17 +364,16 @@ export async function missionView(rest) {
       notes.replaceChildren(h('div', { class: 'them' }, h('b', null, voice.lead.name), p));
       try {
         const text = await reviewWork(mission, desk, values(), { onText: (t) => { p.className = ''; p.textContent = t; } });
-        p.className = ''; p.textContent = text;
+        notes.replaceChildren(said(voice.lead.name, text));
         store.edit(id, (m) => { m.review = { by: voice.lead.name, text, at: Date.now() }; });
         voice.speak(text);
       } catch (e) { p.textContent = explain(e); }
       review.disabled = false;
     }, { kind: 'main' });
-    review.hidden = !host.has.ai;
-    host.on(() => { review.hidden = !host.has.ai; });
+    host.watch(review, () => { review.hidden = !host.has.ai; });
 
     const t = rec().proved || {};
-    const give = async (name, text) => { if (await saveFile(name, text)) toast('Saved'); else if (await copyText(text)) toast('Copied. Paste it anywhere.'); else toast('Saving isn\u2019t available here.'); };
+    const save = async (name, text) => toast(await give(name, text));
     const config = t.config || solutionConfig(mission);
     const sheet = () => operatingSheet(mission, desk, config, values());
     const gates = gatesFor(mission, desk);
@@ -386,7 +386,7 @@ export async function missionView(rest) {
           h('div', { class: 'gates' }, gates.map((g) => h('div', { class: 'gate' }, h('div', null, h('h4', null, g.name), h('p', { class: 'small soft' }, g.what)), h('div', null, h('p', null, h('b', null, 'Move on when '), g.when), h('p', { class: 'small soft' }, h('b', null, 'Step back if '), g.back)))))),
         h('div', { class: 'stack', style: { '--gap': '10px' } }, h('h2', { class: 'h3' }, 'Take it with you'),
           h('p', { class: 'soft' }, 'The operating sheet is for the people involved. The starter is for whoever builds it: the same limits and approvals, in code.'),
-          h('div', { class: 'row' }, btn('Operating sheet', () => give(`${id}-operating-sheet.md`, sheet()), { icon: 'save' }), btn('Agent starter code', () => give(`${id}-agent.mjs`, agentStarter(mission, desk, config)), { icon: 'save' }), btn('Copy the sheet', async () => toast(await copyText(sheet()) ? 'Copied' : 'Copying isn\u2019t available here.'), { icon: 'copy', kind: 'text' }))),
+          h('div', { class: 'row' }, btn('Operating sheet', () => save(`${id}-operating-sheet.md`, sheet()), { icon: 'save' }), btn('Agent starter code', () => save(`${id}-agent.mjs`, agentStarter(mission, desk, config)), { icon: 'save' }), btn('Copy the sheet', async () => toast(await copyText(sheet()) ? 'Copied' : 'Copying isn\u2019t available here.'), { icon: 'copy', kind: 'text' }))),
         h('div', { class: 'row' }, next ? link(`Next: ${next.title}`, `#mission-${next.id}`, { kind: 'main big', end: 'arrow' }) : link('Open your logbook', '#logbook', { kind: 'main big', end: 'arrow' }), next && link('Logbook', '#logbook'))));
   }
 

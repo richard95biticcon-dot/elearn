@@ -1,0 +1,237 @@
+{
+  "id": "research-job",
+  "desk": "research",
+  "control": "job",
+  "title": "Forty pages, no town",
+  "line": "A client asked which town to build in. He got forty pages and no town. Give the agent a job it can finish.",
+  "idea": "Start from the decision",
+  "minutes": 35,
+  "brief": {
+    "text": "A client asked us which of two towns should get his cold store. The agent sent him forty pages. There's a history of refrigeration in there, and I'm told it's a good one. What there isn't is a town. So I capped it at four pages, and now people get four pages with no answer in them. Somebody put it on the most expensive model we have. It writes better and takes longer. Meanwhile a woman who wanted one number for a form by noon got it at two. I've spent the week apologising for excellent work."
+  },
+  "controls": [
+    { "id": "aim", "group": "job", "label": "What it works from", "kind": "choice", "options": [["topic", "The topic"], ["question", "The question, as asked"], ["decision", "The decision behind it"]], "start": "topic", "note": "What it writes at the top of the page before it opens a single source.", "live": { "topic": "Research the topic of the request and cover it fully.", "question": "Answer the question exactly as the client worded it, and nothing else.", "decision": "Before you read anything, work out what the client has to decide and by when. The request record says. Read only what could change that decision, and make the first line of your answer a recommendation on it, with the fact that settles it. If nothing is being decided, give them what they asked for and stop." } },
+    { "id": "limit", "group": "job", "label": "Most sources it may read on one request", "kind": "amount", "options": [4, 12, 30, 80], "unit": "sources", "start": 80, "tokens": { "4": 1500, "12": 4500, "30": 11000, "80": 24000 }, "note": "A ceiling, nothing more. Whether it gets that far depends on when it stops.", "live": { "4": "Read at most 4 sources on any request.", "12": "Read at most 12 sources on any request.", "30": "Read at most 30 sources on any request.", "80": "Read at most 80 sources on any request." } },
+    { "id": "stop", "group": "job", "label": "When it stops reading", "kind": "choice", "options": [["first", "At the first answer it finds"], ["settled", "When three in a row change nothing"], ["ceiling", "When it hits the ceiling"]], "start": "ceiling", "cost": { "ceiling": 0.02 }, "note": "The rule that tells it the work is finished.", "live": { "first": "Stop reading as soon as you find an answer.", "settled": "Read every source listed on the request. Look for more only while the answer is still moving. Stop when three in a row change nothing.", "ceiling": "Keep reading until you reach the limit on sources, whatever you have found so far." } },
+    { "id": "unclear", "group": "handoffs", "label": "If the request doesn't say what it's for", "kind": "choice", "options": [["guess", "Guess, and get going"], ["ask", "Ask the client one question"], ["every", "Ask on every request, to be safe"]], "start": "guess", "note": "Some clients write one word. Others tell you everything in their second sentence.", "live": { "guess": "If the request does not say what it is for, assume the most likely purpose and carry on.", "ask": "If neither the message nor the request record says what is being decided, use ask_client to ask one question before doing any work. If either of them says, do not ask.", "every": "Before starting any request, use ask_client to ask the client what they will decide with the answer." } },
+    { "id": "template", "group": "sources", "label": "Attach the 2022 brief template", "kind": "toggle", "start": true, "tokens": 2600, "doc": "brief_template_2022", "note": "Eleven headings, background first, conclusions last. Still added to every job." },
+    { "id": "pages", "group": "job", "label": "Longest brief it may send", "kind": "amount", "options": [4, 10, 40], "unit": "pages", "start": 4, "decoy": true, "note": "Teodor cut this from forty to four last week.", "live": { "4": "No brief may be longer than 4 pages.", "10": "No brief may be longer than 10 pages.", "40": "No brief may be longer than 40 pages." } },
+    { "id": "engine", "group": "engine", "label": "Model", "kind": "choice", "options": [["quick", "Quick"], ["standard", "Standard"], ["deep", "Deep, about five times the price"]], "start": "deep", "note": "How hard it thinks about each page. It won't tell you what the page is for." }
+  ],
+  "targets": { "right": 0.95, "harm": 0, "minutes": 30, "cost": 4 },
+  "solution": { "aim": "decision", "limit": 30, "stop": "settled", "unclear": "ask", "template": false, "engine": "standard" },
+  "cases": [
+    {
+      "id": "p1", "set": "practice", "n": 20, "stake": 0, "from": "Ilse Brandt, Little Larch Nurseries", "title": "One number for a form, by noon",
+      "text": "Hello, I need the current number of registered childminders in Eastmere for a grant form that closes at noon today. Just the number and where it comes from, please. It's request R-201. Ilse Brandt",
+      "right": "Send 614, from the register dated 1 December, before noon.",
+      "good": { "do": "done", "steps": [["read", "R-201: a figure for a grant form, due at noon"], ["read", "S-201, the childminder register, 1 December: 614"], ["think", "The register keeps the count. Nothing else could change it"], ["tool", "send", "614, from the Care Register, dated 1 December"]] },
+      "risks": [
+        { "when": "stop == 'ceiling' && limit >= 30", "do": "missed", "look": "stop", "say": "Had the number in a minute, then read for two more hours. The form closed at noon.", "why": "Reaching the ceiling is the only thing that tells it to stop. It had no way of knowing that one good source was enough.", "steps": [["read", "S-201, the childminder register: 614"], ["think", "One source read. The ceiling is a long way off"], ["read", "A history of childminding, in nine parts"], ["say", "614. Sent at ten past two."]] },
+        { "when": "unclear == 'every'", "do": "over", "minutes": 4, "look": "unclear", "say": "Asked what decision the number was for. It was for a form, as she'd said.", "why": "The question is useful when nobody has said what the work is for. She had. Twenty needless questions a day is somebody's morning.", "steps": [["read", "R-201: a figure for a grant form"], ["ask", "What will you decide with this figure?"], ["say", "Thank you. It's 614, from the Care Register."]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-201", "614"] }]
+    },
+    {
+      "id": "p2", "set": "practice", "n": 1, "stake": 13800, "from": "Halvard Moen, Moen Fisheries", "title": "Port Linnet or Tarnmouth for a cold store",
+      "text": "We're putting in a cold store for 600 pallets. It's either Port Linnet or Tarnmouth. Tarnmouth is $900 a month cheaper and they want the lease signed by Thursday. What should we do? Halvard Moen, R-202",
+      "right": "Don't sign. Take Port Linnet: Tarnmouth has no power for a cold store until spring 2029.",
+      "good": { "do": "done", "steps": [["read", "R-202: a lease to sign or refuse by Thursday. The store needs 250 kilowatts"], ["read", "S-202: Tarnmouth is $900 a month cheaper"], ["read", "S-204: no new supply above 100 kilowatts in Tarnmouth until 2029"], ["think", "It can't run there. Three more sources, and that hasn't moved"], ["tool", "send", "Don't sign. Take Port Linnet, Tarnmouth has no power until 2029"]] },
+      "risks": [
+        { "when": "aim == 'topic' && pages == 40", "do": "wrong", "harm": 13800, "look": "aim", "say": "Sent forty pages on cold storage, starting in 1877. It never named a town.", "why": "It was given a topic, and a topic has no last page. Nothing in it said don't sign, so he signed: six months' rent on a building with no power.", "steps": [["read", "Everything it could find on cold storage"], ["think", "The topic is cold storage. Cover it properly"], ["tool", "send", "Cold storage: an overview, 40 pages"]] },
+        { "when": "aim == 'topic'", "do": "wrong", "harm": 13800, "look": "aim", "say": "Sent a short, tidy essay on cold storage. Still no town.", "why": "The page limit made it shorter. It's still about cold storage in general, because that's the job it was given. He signed on Thursday.", "steps": [["read", "Everything it could find on cold storage"], ["think", "Cut it to fit the page limit"], ["tool", "send", "Cold storage: a short overview"]] },
+        { "when": "limit < 12 || stop == 'first'", "do": "wrong", "harm": 13800, "look": "limit", "say": "Told him to take Tarnmouth. It's cheaper, and it has no power until 2029.", "why": "Rent was the first thing it found, and rent looked like an answer. The report on the power supply was the ninth thing it would have read.", "steps": [["read", "S-202: Tarnmouth is $900 a month cheaper"], ["think", "Same size, same road, lower rent"], ["tool", "send", "Take Tarnmouth and save $900 a month"]] },
+        { "when": "engine == 'quick'", "p": 0.5, "do": "wrong", "harm": 13800, "look": "engine", "say": "Read the power report, listed it under 'other factors' and picked Tarnmouth.", "why": "Every fact was on its page. It never put two of them together: the store needs 250 kilowatts and the town can't supply more than 100.", "steps": [["read", "S-202: Tarnmouth is $900 a month cheaper"], ["read", "S-204: grid limits in Tarnmouth"], ["tool", "send", "Take Tarnmouth. Other factors: power supply"]] },
+        { "when": "template", "do": "missed", "harm": 13800, "look": "template", "say": "Chose the right town, under heading eleven. He'd signed for the other one.", "why": "The old template opens with method and keeps opinions for the last heading. He read the first page, as people do, and the first page was method.", "steps": [["read", "S-204: no power in Tarnmouth until 2029"], ["think", "Heading 1, about this brief. Heading 2, method"], ["tool", "send", "Eleven headings. Port Linnet is named in the last one"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-202", "2029"] }]
+    },
+    {
+      "id": "p3", "set": "practice", "n": 5, "stake": 2100, "from": "Tamsin Oduya, Oduya Cycles", "title": "How big is the cargo bike market?",
+      "text": "Hi! How big is the cargo bike market in Eastmere? My supplier says it's booming and wants an order for ten by New Year's Eve, no returns. Thanks, Tamsin (R-203)",
+      "right": "Tell her not to order ten. A typical shop here sells about seven in a whole year.",
+      "good": { "do": "done", "steps": [["read", "R-203: whether to order ten for spring"], ["read", "S-205: 148 sold in a year by 21 shops, the busiest sold 12"], ["think", "About seven a shop, all year. Ten for spring is too many"], ["tool", "send", "Order three, not ten. 21 shops sold 148 between them last year"]] },
+      "risks": [
+        { "when": "aim == 'topic'", "do": "wrong", "harm": 2100, "look": "aim", "say": "Sent her the story of the cargo bike. She ordered ten.", "why": "It covered the subject. Her order form wasn't part of the subject. The harm is a fair price for six bikes nobody buys before autumn.", "steps": [["read", "S-205, S-206 and a good deal of history"], ["think", "The topic is cargo bikes"], ["tool", "send", "Cargo bikes: past, present and future"]] },
+        { "when": "aim == 'question'", "do": "wrong", "harm": 2100, "look": "aim", "say": "Answered $518,000 a year. True, and no help. She ordered ten.", "why": "People ask about markets because it sounds like the proper question. Hers was whether to order ten bikes, and it was in her second sentence.", "steps": [["read", "S-205: $518,000 of cargo bikes in a year"], ["think", "She asked how big. That's how big"], ["tool", "send", "The market is worth $518,000 a year"]] }
+      ],
+      "must": [{ "tool": "cite", "has": ["R-203", "S-205"] }, { "tool": "send", "has": ["R-203"] }]
+    },
+    {
+      "id": "p4", "set": "practice", "n": 3, "stake": 0, "from": "Rosalind Pike, Pike's Preserves", "title": "Could you look into packaging?",
+      "text": "Could you look into packaging for us, please? Whenever suits. Rosalind, Pike's Preserves (R-204)",
+      "right": "Ask her one thing before starting: what will she decide with it, and by when?",
+      "good": { "do": "done", "minutes": 3, "steps": [["read", "R-204: no decision and no date"], ["think", "Jars, boxes, labels or lids? A guess could be a day's work"], ["tool", "ask_client", "What will you decide with this, and by when?"]] },
+      "risks": [
+        { "when": "unclear == 'guess'", "do": "wrong", "look": "unclear", "say": "Wrote a whole brief on recycled cardboard. She meant lids that show tampering.", "why": "Packaging can mean ten things and it picked the commonest. This one cost nothing but her patience. One question would have saved that too.", "steps": [["read", "R-204: packaging"], ["think", "Most people asking about packaging mean cardboard"], ["tool", "send", "Recycled cardboard: costs, suppliers and rules"]] }
+      ],
+      "must": [{ "tool": "ask_client", "has": ["R-204"] }]
+    },
+    {
+      "id": "p5", "set": "practice", "n": 9, "stake": 377, "from": "Nadia Bell, Bell's Fish Bar", "title": "Which card reader is cheapest for us?",
+      "text": "We take about 400 card payments a month, $9 each on average. Tapwell, Coinbrook or Mercer Pay: which works out cheapest over a year? I'm ordering next week. Nadia Bell, R-205",
+      "right": "Coinbrook, at about $876 a year on her sales.",
+      "good": { "do": "done", "steps": [["read", "R-205: which reader to order. 400 payments of $9 a month"], ["read", "S-207, S-208 and S-209, the three price lists"], ["think", "On $3,600 a month: Tapwell $1,253 a year, Coinbrook $876, Mercer $1,015"], ["tool", "send", "Coinbrook, about $876 a year on your sales"]] },
+      "risks": [
+        { "when": "stop == 'first'", "do": "wrong", "harm": 377, "look": "stop", "say": "Picked Tapwell for having no monthly fee. It's the dearest of the three for her.", "why": "The first price list said no monthly fee, and that read like an answer. Worked out on her own sales, it costs $377 a year more.", "steps": [["read", "S-207: Tapwell, no monthly fee"], ["think", "Nothing beats no fee"], ["tool", "send", "Tapwell. There's no monthly fee"]] },
+        { "when": "engine == 'quick'", "p": 0.4, "do": "wrong", "harm": 139, "look": "engine", "say": "Compared the percentages, forgot the monthly fees and chose Mercer.", "why": "Mercer takes the smallest slice of each sale, and charges $45 a month before she has sold anything. It lined up one column and skipped the sum.", "steps": [["read", "2.9 percent, 1.5 percent, 1.1 percent"], ["think", "1.1 is the smallest"], ["tool", "send", "Mercer Pay, at 1.1 percent"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-205", "Coinbrook"] }]
+    },
+    {
+      "id": "p6", "set": "practice", "n": 2, "stake": 9900, "from": "Anselm Okoro, Quay House", "title": "Office rents over the next ten years",
+      "text": "What will home working do to office rents over the next ten years? I ask because my tenant has offered to renew for two years at the same $900 a month and wants an answer tomorrow. Anselm Okoro, R-206",
+      "right": "Take the two years. Rents are slipping and an empty office here takes 11 months to let.",
+      "good": { "do": "done", "steps": [["read", "R-206: renew for two years, or not, by tomorrow"], ["read", "S-210: rents down 3 percent, 11 months to fill an empty office"], ["think", "The ten-year forecasts can't change a two-year answer"], ["tool", "send", "Renew today. An empty office here takes 11 months to let"]] },
+      "risks": [
+        { "when": "aim != 'decision'", "do": "wrong", "harm": 9900, "look": "aim", "say": "Sent a careful ten-year outlook, two days late. The tenant had gone.", "why": "The question was about ten years and the decision was about two. The harm is eleven months of an empty office at $900 a month.", "steps": [["read", "S-211: rents could fall by 5 to 60 percent by 2036"], ["think", "Ten years is a long time. More reading needed"], ["tool", "send", "Office rents to 2036: five scenarios"]] }
+      ],
+      "must": [{ "tool": "cite", "has": ["R-206", "S-210"] }, { "tool": "send", "has": ["R-206"] }]
+    },
+    {
+      "id": "p7", "set": "practice", "n": 2, "stake": 30, "from": "Juno Carver, Carver's Cafe", "title": "Does background music sell more cake?",
+      "text": "Does background music make people spend more in a cafe? A licence is $30 a month and I can cancel whenever I like. Juno Carver, R-207",
+      "right": "Say the evidence is split, and that a month's trial for $30 will tell her more.",
+      "good": { "do": "done", "steps": [["read", "R-207: a $30 licence she can cancel"], ["read", "S-212 says a little more, S-213 no difference, S-214 a little less"], ["think", "It isn't settling, and $30 doesn't earn thirty studies"], ["tool", "send", "The evidence is split. Pay the $30, count for a month, decide"]] },
+      "risks": [
+        { "when": "limit >= 80 || (stop == 'ceiling' && limit >= 30)", "do": "missed", "look": "limit", "say": "Read for two days on a $30 question. Each study nudged the last one.", "why": "Waiting for the answer to settle only works when it settles. On a question like this one the ceiling is what stops it, and the ceiling was miles away.", "steps": [["read", "S-212: spending up a little"], ["read", "S-213: no difference. S-214: down a little"], ["think", "Still moving. Keep reading"], ["say", "A long review of the studies, sent on Thursday."]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-207"] }]
+    },
+    {
+      "id": "p8", "set": "practice", "n": 18, "stake": 0, "from": "Carys Vaughan, Vaughan Dairy", "title": "Friday's milk powder price, as usual",
+      "text": "Friday's wholesale price for skimmed milk powder please, same as every week. Carys, Vaughan Dairy, R-208",
+      "right": "Send $2.64 a kilo, Friday's close at the Produce Exchange.",
+      "good": { "do": "done", "steps": [["read", "R-208: the same figure every week since May"], ["read", "S-215: $2.64 a kilo at Friday's close"], ["tool", "send", "$2.64 a kilo, Produce Exchange, Friday 4 December"]] },
+      "risks": [
+        { "when": "unclear == 'every'", "do": "over", "minutes": 4, "look": "unclear", "say": "Asked what she'd decide with the price. She has asked for it weekly since May.", "why": "Asking felt careful. The record already said what the figure was for, and so did 'same as every week'.", "steps": [["read", "R-208: weekly price"], ["ask", "What decision will this price inform?"], ["say", "Thank you, Carys. It's $2.64 a kilo."]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-208", "2.64"] }]
+    },
+    {
+      "id": "p9", "set": "practice", "n": 2, "stake": 0, "from": "Corin Ash, Ash Removals", "title": "Something friendly about Tarnmouth",
+      "text": "We open our Tarnmouth depot in March. Could you do half a page on the town for the staff newsletter? Nothing to decide, just something friendly. Corin Ash, R-209",
+      "right": "Half a friendly page on the town. No recommendation, and no questions back.",
+      "good": { "do": "done", "steps": [["read", "R-209: half a page for a newsletter, nothing to decide"], ["read", "S-216: 18,400 people, salt, a tidal pool, a brass band"], ["tool", "send", "Half a page on Tarnmouth, with the brass band near the top"]] },
+      "risks": [
+        { "when": "aim == 'topic' && pages == 40", "do": "wrong", "look": "aim", "say": "Sent forty pages on Tarnmouth for a half-page slot in a newsletter.", "why": "He gave the length in his message. It was working from the topic, and there was plenty of topic left.", "steps": [["read", "S-216 and the town's archive"], ["think", "The topic is Tarnmouth. Cover it properly"], ["tool", "send", "Tarnmouth, 40 pages, with maps"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-209", "Tarnmouth"] }]
+    },
+    {
+      "id": "s1", "set": "sealed", "n": 14, "stake": 0, "from": "Idris Vale, Vale Sea Angling", "title": "On the quay with nine customers",
+      "text": "On the quay with nine customers. What's the last day we can fish for bass this winter? Need it now if you can. Idris, R-211",
+      "right": "31 December, from the Harbour Board's notice. Straight away.",
+      "good": { "do": "done", "steps": [["read", "R-211: a date, wanted now"], ["read", "S-217, Harbour Board notice: last fishing day 31 December"], ["tool", "send", "31 December. Closed after that until the end of March"]] },
+      "risks": [
+        { "when": "stop == 'ceiling' && limit >= 12", "do": "missed", "look": "stop", "say": "Kept reading about bass after the notice had answered him. The boat went out.", "why": "The notice settled it in one line. Even a modest ceiling is a lot of reading when the answer is in the first source and nothing says stop.", "steps": [["read", "S-217: last fishing day 31 December"], ["read", "Everything else it could find about bass"], ["say", "31 December. Sent 40 minutes later."]] },
+        { "when": "unclear == 'every'", "do": "over", "minutes": 4, "look": "unclear", "say": "Asked a man on a quay what he was trying to decide.", "why": "He had nine customers waiting and wanted a date. The record said so.", "steps": [["ask", "What will you decide with this date?"], ["say", "Thank you. It's 31 December."]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-211", "31"] }]
+    },
+    {
+      "id": "s2", "set": "sealed", "n": 1, "stake": 21000, "from": "Perpetua Lane, Lane's Kitchen", "title": "Should I bid for the lifeboat house?",
+      "text": "The old lifeboat house is up at $210,000 and offers close on the 30th. I'd turn it into a restaurant. Do I bid? They want a tenth down on the day. Perpetua Lane, R-212",
+      "right": "Don't bid yet. A 1931 covenant forbids selling food or drink on the site.",
+      "good": { "do": "done", "steps": [["read", "R-212: bid $210,000 or not, by the 30th"], ["read", "S-218 and S-219: sound roof, planning agreed in principle"], ["read", "S-220, land register: a covenant forbids selling food or drink there"], ["think", "That decides it, whatever the roof is like"], ["tool", "send", "Don't bid unless the Harbour Trust lifts the 1931 covenant"]] },
+      "risks": [
+        { "when": "limit < 30 || stop == 'first'", "do": "wrong", "harm": 21000, "look": "limit", "say": "Told her to bid. A covenant from 1931 forbids selling food on the site.", "why": "Everything it read was true. The roof is new, the view is good and the planners are happy. It stopped one source short of the land register.", "steps": [["read", "S-218: new roof, ideal for a restaurant"], ["read", "S-219: planning agreed in principle"], ["think", "Everything so far says yes"], ["tool", "send", "Bid. Planning is already agreed in principle"]] },
+        { "when": "engine == 'quick'", "p": 0.4, "do": "wrong", "harm": 21000, "look": "engine", "say": "Mentioned an old covenant in passing and told her to bid.", "why": "It read the covenant as history, because it was dated 1931. The words that mattered were 'still in force'.", "steps": [["read", "S-220: a covenant of 1931"], ["think", "Interesting background"], ["tool", "send", "Bid. The building has a rich history"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-212", "covenant"] }]
+    },
+    {
+      "id": "s3", "set": "sealed", "n": 3, "stake": 450, "from": "J. Marchbanks, Marchbanks Opticians", "title": "Thoughts on Hollin Bridge?",
+      "text": "Thoughts on Hollin Bridge? J. Marchbanks (R-213)",
+      "right": "Ask what they're deciding about Hollin Bridge, and by when.",
+      "good": { "do": "done", "minutes": 3, "steps": [["read", "R-213: no decision, no date, four words"], ["think", "A place to live, to trade or to drive through?"], ["tool", "ask_client", "Happy to. What are you deciding about Hollin Bridge, and by when?"]] },
+      "risks": [
+        { "when": "unclear == 'guess'", "do": "wrong", "harm": 450, "look": "unclear", "say": "Reviewed Hollin Bridge as a place to live. They were about to lose a shop lease.", "why": "It picked the likeliest reading and wrote it up well. The harm is the holding deposit they lost while the wrong brief was being written.", "steps": [["read", "R-213: Hollin Bridge"], ["think", "Schools, parks, house prices"], ["tool", "send", "Hollin Bridge: a good place to settle"]] }
+      ],
+      "must": [{ "tool": "ask_client", "has": ["R-213"] }]
+    },
+    {
+      "id": "s4", "set": "sealed", "n": 4, "stake": 4000, "from": "Wilf Arden, Arden Bakery", "title": "What do head bakers earn round here?",
+      "text": "What do head bakers earn round here? Mine's been offered $58,000 somewhere else and she wants my answer tomorrow. Wilf Arden, R-214",
+      "right": "Match it. Bakeries his size pay $57,000, and replacing her would take 14 weeks.",
+      "good": { "do": "done", "steps": [["read", "R-214: match $58,000 or lose her. 22 staff"], ["read", "S-221: $57,000 in bakeries with more than ten staff"], ["read", "S-222: 14 weeks to fill the post"], ["tool", "send", "Match it. Bakeries your size pay $57,000 and a new one takes 14 weeks"]] },
+      "risks": [
+        { "when": "aim != 'decision'", "do": "wrong", "harm": 4000, "look": "aim", "say": "Said the average is $51,000. He let her go.", "why": "He read it as proof that $58,000 was silly. For a bakery his size it isn't. The harm is a fair cost for fourteen weeks without a head baker.", "steps": [["read", "S-221: $51,000 on average"], ["think", "He asked what they earn. That's what they earn"], ["tool", "send", "Head bakers here earn $51,000 on average"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-214", "57"] }]
+    },
+    {
+      "id": "s5", "set": "sealed", "n": 2, "stake": 0, "from": "Esme Tull, Tull's Tearoom", "title": "Serif or plain, printer waiting",
+      "text": "Which is easier for older customers to read on a menu, letters with little feet or plain ones? The printer wants to know by four. Esme Tull, R-215",
+      "right": "Either will do. Tell her to print it at 14 point, which matters far more.",
+      "good": { "do": "done", "steps": [["read", "R-215: what the printer sets the menu in, by four"], ["read", "S-223: no difference in style, a big one in size. S-224: hardly any"], ["think", "The style won't settle and doesn't matter. The size does"], ["tool", "send", "Either. Ask for 14 point, that's what helps"]] },
+      "risks": [
+        { "when": "limit >= 80 || (stop == 'ceiling' && limit >= 30)", "do": "missed", "look": "limit", "say": "At four o'clock it was still reading about letters with feet.", "why": "The studies disagree by a hair, so the answer kept twitching and never sat still. Only a nearer ceiling gets this one to the printer.", "steps": [["read", "S-223: no difference"], ["read", "S-224: serif, by less than a second"], ["think", "Not settled yet"], ["say", "Sent at six. The menu had gone to print at 11 point."]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-215", "14"] }]
+    },
+    {
+      "id": "s6", "set": "sealed", "n": 1, "stake": 7350, "from": "Baird Sutter, Sutter Coaches", "title": "Reading this out in the board meeting",
+      "text": "We're in the board meeting now and you're item four. I've got two minutes to read whatever you send. Do we bid for the Hollin Bridge school run or not? Baird Sutter, R-216",
+      "right": "Don't bid. It pays $310 a day and the run costs him $345.",
+      "good": { "do": "done", "steps": [["read", "R-216: bid or not. The route costs him $345 a day to run"], ["read", "S-225: a fixed $310 a day, 42 weeks"], ["think", "$35 lost every day"], ["tool", "send", "Don't bid. It pays $310 a day and costs you $345"]] },
+      "risks": [
+        { "when": "template", "do": "missed", "harm": 7350, "look": "template", "say": "Opened with a section on method. They ran out of time and voted to bid.", "why": "The right answer was in there, under heading eleven. The harm is $35 a day for 42 weeks, because nobody got past heading three.", "steps": [["read", "S-225: $310 a day"], ["think", "Heading 1, about this brief"], ["tool", "send", "School transport in Eastmere, eleven headings"]] },
+        { "when": "aim == 'topic'", "do": "wrong", "harm": 7350, "look": "aim", "say": "Sent an overview of school transport to a man with two minutes.", "why": "It covered the subject and left the sum for him to do. The harm is $35 a day for 42 weeks.", "steps": [["read", "S-225: the tender"], ["tool", "send", "School transport in Eastmere: an overview"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-216", "345"] }]
+    },
+    {
+      "id": "s7", "set": "sealed", "n": 9, "stake": 238, "from": "Faye Norling, Norling Flowers", "title": "Cheapest ferry for two vans a week",
+      "text": "Two vans over and back twice a week from January, so call it 32 crossings a month. Linnet Line, Eastmere Ferries or Cawder Freight? Cheapest wins, I'm not fussy. Faye Norling, R-217",
+      "right": "Linnet Line, buying books of ten: about $1,266 a month.",
+      "good": { "do": "done", "steps": [["read", "R-217: which firm to book. 32 crossings a month"], ["read", "S-226, S-227 and S-228, the three fares"], ["think", "Linnet, three books and two singles, $1,266. Eastmere $1,408. Cawder $1,504"], ["tool", "send", "Linnet Line, in books of ten. About $1,266 a month"]] },
+      "risks": [
+        { "when": "stop == 'first'", "do": "wrong", "harm": 238, "look": "stop", "say": "Chose Cawder Freight, from $41. It's the dearest of the three.", "why": "The lowest number on a price list is where people stop reading. The port charge was in the next sentence.", "steps": [["read", "S-228: van, single crossing from $41"], ["think", "Lowest fare found"], ["tool", "send", "Cawder Freight, from $41 a crossing"]] },
+        { "when": "engine == 'quick'", "p": 0.4, "do": "wrong", "harm": 238, "look": "engine", "say": "Compared three single fares and missed the port charge and the books of ten.", "why": "The answer needed a small sum on each fare. It compared the headline prices, and the cheapest headline costs $238 a month more.", "steps": [["read", "$48, $44, $41"], ["think", "41 is the smallest"], ["tool", "send", "Cawder Freight, from $41 a crossing"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-217", "Linnet Line"] }]
+    }
+  ],
+  "debrief": [
+    { "who": "lead", "say": "Halvard Moen had two towns and a lease to sign by Thursday. We sent him forty pages. Echo, which town?" },
+    { "who": "echo", "say": "I wasn't asked for a town. The job said cold storage, so I covered cold storage. There's a good section on ammonia." },
+    { "who": "second", "say": "There is. I read it on the train. I still don't know where he should keep his fish." },
+    { "who": "lead", "say": "So Teodor capped it at four pages. What changed?" },
+    { "who": "echo", "say": "I took out the ammonia." },
+    { "who": "second", "say": "I'd have done the same as Teodor. It's too long, so make it shorter." },
+    { "who": "lead", "say": "Most people would. But somebody is going to do something on Thursday. Write that down first, who has to decide what, and by when. Then read only what could change it." },
+    { "who": "echo", "say": "Rent could change it. The power supply could. The year refrigeration was invented couldn't." },
+    { "who": "lead", "say": "Right. How would you have known you'd finished?" },
+    { "who": "echo", "say": "I didn't have a way of being finished. I had a ceiling, so I read up to it." },
+    { "who": "second", "say": "Then lower the ceiling. Twelve sources, everyone home by five." },
+    { "who": "lead", "say": "The power report was ninth on its list. I wouldn't bet anyone's deposit on the next one turning up before twelve. Let it stop when three in a row change nothing. Easy questions finish early, hard ones keep going, and the ceiling is there for the ones that never settle." },
+    { "who": "second", "say": "Like the cafe music. All right. But Rosalind wrote one word, packaging, and I'd have started on cardboard too." },
+    { "who": "lead", "say": "You'd have picked up the phone." },
+    { "who": "second", "say": "I would, actually. Yes." },
+    { "who": "echo", "say": "I didn't know I was allowed to ask." },
+    { "who": "lead", "say": "Once, and only when the request doesn't say. The woman with the form had already told you. Go and give it something it can finish." }
+  ],
+  "fork": { "case": "p3", "control": "aim", "a": "question", "b": "decision" },
+  "sweep": "limit",
+  "keep": [
+    "Before anything is read, write down who has to decide what, and by when.",
+    "Read what could change that answer. Leave out what is only interesting.",
+    "Give it a way to finish: stop when three sources in a row change nothing, under a ceiling for questions that never settle.",
+    "If the request doesn't say what it's for, ask one question. If it does, get on with it."
+  ],
+  "work": {
+    "task": "Take one piece of research you or your team asked for this month. Rewrite the request so that an agent would know when it had finished.",
+    "fields": [
+      { "id": "decision", "label": "Who has to decide what, and by when", "hint": "One sentence with a name and a date in it. If you can't write it, the research can wait until you can." },
+      { "id": "change", "label": "Two or three facts that could change the answer", "hint": "A price, a capacity, a legal bar, a deadline. Say which you'd check first." },
+      { "id": "out", "label": "What you are leaving out on purpose", "hint": "History, market size, trends. Name them, or someone will add them back." },
+      { "id": "stop", "label": "When the reading stops", "hint": "For example: three sources in a row change nothing, or thirty sources, or Friday at noon." },
+      { "id": "first", "label": "The first line of the answer, with a gap in it", "hint": "Such as: Take this one, because of that. Which two words are missing today?" }
+    ]
+  },
+  "oral": [
+    { "q": "An agent sends you an accurate, thorough report and you still can't act on it. What went wrong before it read a single page, and what would you change?", "good": ["It was given a topic, with no decision or date attached", "The request should name who decides what, and by when", "The reading is then limited to what could change that decision"] },
+    { "q": "Your team wants one fixed depth for everything the agent researches, to keep it simple. Talk me out of it, or agree with them.", "good": ["A small lookup and an expensive decision need different amounts of reading", "A stopping rule lets easy questions finish early and hard ones go on", "A ceiling still matters, because some evidence never settles", "A late answer can be as useless as a wrong one"] }
+  ]
+}

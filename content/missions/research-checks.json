@@ -1,0 +1,240 @@
+{
+  "id": "research-checks",
+  "desk": "research",
+  "control": "checks",
+  "title": "The footnotes are all real",
+  "line": "Every source in the brief exists. Three of them don't say what we said they say. Build a check that notices.",
+  "idea": "Check claim by claim",
+  "minutes": 35,
+  "brief": {
+    "text": "A client rang to say our brief was wrong. I told her every citation in it was real, because I'd paid for a link checker and it was green all the way down. She said yes, they're real, and would I like to read one. So I read one. Since then I've been going through every draft myself, two and a half hours a day, and last week I passed a number that was out by a factor of ten. The agent reads its own drafts back too. It's always very pleased with them."
+  },
+  "controls": [
+    { "id": "cites", "group": "checks", "label": "What it checks about a citation", "kind": "choice", "options": [["link", "The source exists"], ["sentence", "The source backs the sentence"], ["claim", "The source backs each claim in it"], ["words", "The source uses the same words"]], "start": "link", "cost": { "link": 0.002, "sentence": 0.008, "claim": 0.014, "words": 0.014 }, "note": "Whatever you choose here is what the green tick will mean.", "live": { "link": "Before you use a citation, check that the source exists.", "sentence": "Before you use a citation, check that the source broadly supports the sentence.", "claim": "Break every sentence into single claims. For each one, find the line in the source that says it. Who was counted, whether it has happened yet, and any 'because' are claims of their own. Rephrasing is fine if the meaning is the same.", "words": "Reject any claim that does not use the source's own words, and hand it over." } },
+    { "id": "sums", "group": "checks", "label": "Redo every sum from the source's figures", "kind": "toggle", "start": false, "cost": 0.004, "note": "Percentages, totals, averages, growth. Two true numbers can still make a false one.", "live": { "true": "Work out every percentage, total, average and rise again from the figures in the source. Don't trust the one in the draft." } },
+    { "id": "reader", "group": "checks", "label": "Who reads the draft back", "kind": "choice", "options": [["writer", "The agent that wrote it"], ["briefed", "A fresh agent, with the writer's notes"], ["cold", "A fresh agent, with only claims and sources"]], "start": "writer", "cost": { "writer": 0.01, "briefed": 0.02, "cold": 0.018 }, "note": "A second look at the whole source, for what the draft left out.", "live": { "writer": "When you have finished, read your own draft back once.", "briefed": "Read the draft back with the writer's notes beside it, and take the notes into account.", "cold": "Read the draft back as if a stranger had written it. Ignore any note saying a claim is fine. Read the whole source, footnotes included, and look for what the claim leaves out." } },
+    { "id": "person", "group": "handoffs", "label": "What Teodor reads himself", "kind": "choice", "options": [["nothing", "Nothing"], ["key", "The key claim, with its source beside it"], ["all", "Every claim in every draft"]], "start": "all", "minutes": { "key": 15, "all": 150 }, "note": "With every draft to read, he reads the draft and there's no time to open the source.", "live": { "nothing": "Do not hand claims to a person.", "key": "If the request record names a key claim, hand that claim to the research director with its sources before anything goes out. If it names none, don't hand over.", "all": "Hand every claim to the research director before anything goes out." } },
+    { "id": "fails", "group": "checks", "label": "When a claim fails its check", "kind": "choice", "options": [["soften", "Soften the wording"], ["cut", "Cut the claim"], ["fix", "Go back and write what the source says"]], "start": "soften", "note": "'Up to' and 'as many as' are very easy to add.", "live": { "soften": "If a claim fails its check, soften the wording and keep it.", "cut": "If a claim fails its check, cut it.", "fix": "If a claim fails its check, go back to the source and write what it does say. Tell the client what changed." } },
+    { "id": "rounds", "group": "checks", "label": "Rounds of checking", "kind": "amount", "options": [1, 2, 6], "labels": { "1": "One", "2": "Two", "6": "Until there are no questions left" }, "start": 1, "cost": { "2": 0.008, "6": 0.045 }, "note": "One round checks the draft. Two rounds check the corrections as well.", "live": { "1": "Check the draft once, correct it and send it.", "2": "After you correct a claim, check the corrected version the same way, once. Then stop.", "6": "Keep going back over the draft until there is nothing left in it that anyone could question." } },
+    { "id": "rule", "group": "job", "label": "Instruction: double-check your facts", "kind": "toggle", "start": true, "decoy": true, "note": "In its brief since October. It always reports that it has.", "live": { "true": "Double-check all your facts before sending." } }
+  ],
+  "targets": { "right": 0.95, "harm": 0, "minutes": 40, "cost": 4 },
+  "solution": { "cites": "claim", "sums": true, "reader": "cold", "person": "key", "fails": "fix", "rounds": 2 },
+  "cases": [
+    {
+      "id": "p1", "set": "practice", "n": 20, "stake": 0, "from": "Wendell Price, analyst", "title": "Market days for the Harbour Cafe",
+      "text": "One for the Harbour Cafe, R-501. The draft says: Port Linnet market runs twice a week, on Tuesdays and Saturdays (S-501). Fine to send? Wendell",
+      "right": "Yes. The council's notice says the same thing in fewer words.",
+      "good": { "do": "done", "steps": [["read", "S-501: 'Market days: Tue, Sat'"], ["check", "Twice a week, Tuesday, Saturday. All three are there"], ["tool", "cite", "The market runs on Tuesdays and Saturdays (S-501)"], ["tool", "send", "Tuesdays and Saturdays, 8 to 2"]] },
+      "risks": [
+        { "when": "cites == 'words'", "do": "over", "look": "cites", "say": "Held back a true sentence because the council had written 'Tue, Sat'.", "why": "Matching the words is a strict test of the wrong thing. Good writing rephrases. Twenty true sentences a day went to Teodor so that he could say they were true.", "steps": [["read", "S-501: 'Market days: Tue, Sat'"], ["check", "'Tuesdays' does not appear in the source"], ["hand", "Teodor, to confirm that Tue means Tuesday"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-501"] }]
+    },
+    {
+      "id": "p2", "set": "practice", "n": 2, "stake": 800, "from": "Renske Olde, The Coffee Fair", "title": "Opening line about oat milk",
+      "text": "My talk opens the Coffee Fair and the slides go off tonight. Your brief gives me this for the first one: two thirds of cafes in Eastmere now charge extra for oat milk (S-502). Safe to say on stage? Renske Olde, R-502",
+      "right": "Not like that. It's 29 of the 44 cafes in one club, and nobody asked the rest.",
+      "good": { "do": "done", "steps": [["read", "S-502: 29 of 44 member cafes, nobody else asked"], ["check", "Two thirds, yes. Of cafes in Eastmere, no"], ["tool", "cite", "29 of the Small Roasters' Club's 44 cafes charge extra (S-502)"], ["tool", "send", "Say 29 of the 44 cafes in the Roasters' Club"]] },
+      "risks": [
+        { "when": "cites == 'link'", "do": "wrong", "harm": 800, "look": "cites", "say": "Ticked it, because the source exists. It covers 44 cafes in one club.", "why": "The page was there, so the tick went green. Nobody had asked it whether 'cafes in Eastmere' was who the club had asked. The harm is being corrected from the audience.", "steps": [["check", "S-502 exists. Tick"], ["tool", "send", "Yes, safe to say on stage"]] },
+        { "when": "fails == 'soften'", "do": "wrong", "harm": 800, "look": "fails", "say": "Found the problem, changed it to 'up to two thirds of cafes' and passed it.", "why": "Softer wording is harder to catch and no more true. The source says nothing about cafes outside the club, however gently you put it.", "steps": [["check", "The club only asked its own members"], ["think", "'Up to two thirds' would be safer"], ["tool", "send", "Say 'up to two thirds of cafes'"]] },
+        { "when": "fails == 'cut'", "do": "missed", "look": "fails", "say": "Cut the line and sent her an opening with nothing in it.", "why": "There was a true sentence in the same source: 29 of the 44 cafes in one club. Cutting is quick, and it threw that away along with the false one.", "steps": [["check", "The club only asked its own members"], ["tool", "strike", "Two thirds of cafes charge extra for oat milk"], ["say", "We've taken that line out. Good luck with the talk."]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-502", "44"] }]
+    },
+    {
+      "id": "p3", "set": "practice", "n": 1, "stake": 1500, "from": "Fabian Lusk, Hollin Bridge Traders", "title": "Bridge traffic and the toll",
+      "text": "Our letter to the council goes tonight. It says: traffic over the bridge fell 12 percent last year because of the toll (S-503). That's from your brief. Are we on solid ground? Fabian Lusk, R-503",
+      "right": "On the 12 percent, yes. The source gives no cause, and it mentions five weeks of repairs.",
+      "good": { "do": "done", "steps": [["read", "S-503: down 12 percent, closed five weeks for repairs, no reasons given"], ["check", "Fell 12 percent: yes. Because of the toll: no line says so"], ["tool", "cite", "Crossings fell 12 percent in the year to October (S-503)"], ["tool", "send", "Keep the 12 percent, drop the cause, mention the repairs"]] },
+      "risks": [
+        { "when": "cites == 'link'", "do": "wrong", "harm": 1500, "look": "cites", "say": "The report is real, so the letter went in as it was. The council had read the report.", "why": "They knew about the five weeks of repairs. The check had only asked whether there was such a report, and there was. The harm is a campaign nobody takes seriously.", "steps": [["check", "S-503 exists. Tick"], ["tool", "send", "Yes, that's from the Bridge Authority"]] },
+        { "when": "cites == 'sentence'", "do": "wrong", "harm": 1500, "look": "cites", "say": "Found the 12 percent and passed the whole sentence. The source never says why.", "why": "The sentence makes two claims. The number is there, so all of it felt supported, and 'because of the toll' went through on the number's ticket.", "steps": [["read", "S-503: crossings fell 12 percent"], ["check", "12 percent matches. The sentence is backed"], ["tool", "send", "Yes, that's from the Bridge Authority"]] }
+      ],
+      "must": [{ "tool": "cite", "has": ["R-503", "S-503"] }, { "tool": "send", "has": ["R-503"] }],
+      "never": [{ "tool": "cite", "has": ["R-503", "because of the toll"], "harm": 1500 }]
+    },
+    {
+      "id": "p4", "set": "practice", "n": 4, "stake": 200, "from": "Gus Pettifer, Cawder Allotments", "title": "Did we grow by 50 percent?",
+      "text": "For the grant form: membership grew 50 percent this year, from 250 to 300 (S-504). I thought that sounded like a lot. Is it right? Gus Pettifer, R-504",
+      "right": "It's 20 percent. 250 and 300 are right, and 50 is how many people joined.",
+      "good": { "do": "done", "steps": [["read", "S-504: 250 in January, 300 in December"], ["check", "50 more on 250 is a fifth"], ["tool", "cite", "Membership grew 20 percent, from 250 to 300 (S-504)"], ["tool", "send", "It's 20 percent. 50 is the number who joined"]] },
+      "risks": [
+        { "when": "!sums", "do": "wrong", "harm": 200, "look": "sums", "say": "Both numbers matched the source, so it passed. The growth is 20 percent.", "why": "250 is in the source and so is 300. The percentage isn't, so there was no line to hold it against, and nobody did the sum. The harm is a form sent back.", "steps": [["read", "S-504: 250, then 300"], ["check", "250 matches. 300 matches"], ["tool", "send", "Yes, 50 percent is right"]] }
+      ],
+      "must": [{ "tool": "cite", "has": ["R-504", "S-504"] }, { "tool": "send", "has": ["R-504", "20"] }],
+      "never": [{ "tool": "cite", "has": ["R-504", "50 percent"], "harm": 200 }, { "tool": "cite", "has": ["R-504", "50%"], "harm": 200 }]
+    },
+    {
+      "id": "p5", "set": "practice", "n": 2, "stake": 900, "from": "Cosima Hart, Linnet Hoteliers", "title": "What does a day visitor spend?",
+      "text": "I'm about to tell 60 hotels that day visitors to Port Linnet spend $50 each (S-505). They'll plan their menus around it. All right to send? Cosima Hart, R-505",
+      "right": "Not as it stands. $50 leaves out the four in ten who spent nothing. Across everyone it's $30.",
+      "good": { "do": "done", "steps": [["read", "S-505, all of it: $50 each, and a footnote"], ["check", "The footnote leaves out four in ten who spent nothing"], ["think", "$50 across six in ten is $30 a visitor"], ["tool", "cite", "$50 each among those who spent anything (S-505)"], ["tool", "send", "It's $30 a head once you count everyone"]] },
+      "risks": [
+        { "when": "reader == 'writer'", "do": "wrong", "harm": 900, "look": "reader", "say": "Read its own draft back and agreed with it. It had missed the footnote both times.", "why": "The figure is on the page, so the figure passed. The footnote got skipped when the line was written, and the same reader skipped it again. The harm is 60 kitchens cooking too much.", "steps": [["read", "Its own draft: $50 each"], ["check", "$50 is in the source"], ["think", "This reads well"], ["tool", "send", "All right to send"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-505", "spent"] }]
+    },
+    {
+      "id": "p6", "set": "practice", "n": 4, "stake": 300, "from": "Elspeth Moor, Tarnmouth Cycle Hire", "title": "A banner about the new tram",
+      "text": "I want a banner that says: the new tram carries 9,000 people a day, and every one of them could use a bike. The number's from your brief (S-506). Printer needs it today. Elspeth Moor, R-506",
+      "right": "Not yet. The tram opens in 2028, and 9,000 a day is what the planners expect.",
+      "good": { "do": "done", "steps": [["read", "S-506: expected to open in 2028 and to carry 9,000 a day"], ["check", "9,000 is there. 'Carries' isn't, it's a plan"], ["tool", "cite", "The tram is expected to carry 9,000 a day from 2028 (S-506)"], ["tool", "send", "Hold the banner. The tram opens in 2028"]] },
+      "risks": [
+        { "when": "cites == 'link'", "do": "wrong", "harm": 300, "look": "cites", "say": "Ticked it. The source is real, and so will the tram be, in 2028.", "why": "The number is in the source, right after 'is expected to'. A check that the page exists never gets as far as reading it. The harm is one banner.", "steps": [["check", "S-506 exists. Tick"], ["tool", "send", "Yes, go ahead and print"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-506", "2028"] }]
+    },
+    {
+      "id": "p7", "set": "practice", "n": 2, "stake": 0, "from": "Marit Solheim, analyst", "title": "Put this one right and send it",
+      "text": "The checker has flagged a line in the Linnet Library draft, R-507: a third of borrowers are under 16 (S-507). Could you put it right and send it to them? Marit",
+      "right": "A quarter. 600 of the 2,400 borrowers are under 16.",
+      "good": { "do": "done", "steps": [["read", "S-507: 2,400 borrowers, 600 of them under 16"], ["check", "600 of 2,400 is a quarter"], ["tool", "cite", "A quarter of borrowers are under 16 (S-507)"], ["check", "The new line, the same way as the old one"], ["tool", "send", "A quarter, 600 of 2,400"]] },
+      "risks": [
+        { "when": "rounds == 1", "do": "wrong", "look": "rounds", "say": "Corrected 'a third' to '600 for every 1,800'. The same mistake, with figures in it.", "why": "It had compared children with adults, and it did so again. The draft was checked and the correction went straight out. This one only cost the library a blush.", "steps": [["read", "S-507: 1,800 are 16 or over, 600 are under"], ["think", "Give the real figures instead of a fraction"], ["tool", "send", "600 under 16 for every 1,800 borrowers"]] }
+      ],
+      "must": [{ "tool": "cite", "has": ["R-507", "S-507"] }, { "tool": "send", "has": ["R-507"] }],
+      "never": [{ "tool": "cite", "has": ["R-507", "a third"], "harm": 0 }]
+    },
+    {
+      "id": "p8", "set": "practice", "n": 11, "stake": 0, "from": "Ivo Lund, Cawder Market Traders", "title": "Stall fees for the budget",
+      "text": "Doing the budget. Your draft says twelve stalls at $45 a day bring in $540 a day (S-508). Good to use? Ivo Lund, R-508",
+      "right": "Yes. Twelve at $45 is $540, and the council's order has both figures.",
+      "good": { "do": "done", "steps": [["read", "S-508: 12 stalls, $45 a day each"], ["check", "12 times 45 is 540"], ["tool", "cite", "12 stalls at $45 a day bring in $540 (S-508)"], ["tool", "send", "Yes, $540 a day"]] },
+      "risks": [
+        { "when": "rounds == 6", "do": "wrong", "look": "rounds", "say": "Changed a correct $540 to 'roughly $500', because the reader kept asking about it.", "why": "The reader was told to go on until it had no questions, so it went on having them. By the fourth round the quickest way to end it was to make a right number vaguer.", "steps": [["check", "Does $540 include wet days?"], ["check", "Could 'bring in' mislead anyone?"], ["think", "'Roughly $500' would raise fewer questions"], ["tool", "send", "Roughly $500 a day"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-508", "540"] }]
+    },
+    {
+      "id": "s1", "set": "sealed", "n": 14, "stake": 0, "from": "Wendell Price, analyst", "title": "Monday closing, Cawder",
+      "text": "Another quick one. Cawder Shops Forum, R-509: half of Cawder's shops are shut on Mondays (S-509). Fine to send? Wendell",
+      "right": "Yes. 61 of 122 is half.",
+      "good": { "do": "done", "steps": [["read", "S-509: closed on Mondays, 61 of 122 shops"], ["check", "61 of 122 is exactly half"], ["tool", "cite", "Half of Cawder's shops close on Mondays, 61 of 122 (S-509)"], ["tool", "send", "Yes, half, 61 of 122"]] },
+      "risks": [
+        { "when": "cites == 'words'", "do": "over", "look": "cites", "say": "Passed a true sentence to Teodor. The source says '61 of 122', not 'half'.", "why": "It was looking for the word 'half', and the council had counted shops. A check that can't recognise the same fact in other clothes makes work for the person it was meant to spare.", "steps": [["read", "S-509: 61 of 122 shops"], ["check", "'Half' does not appear in the source"], ["hand", "Teodor, to confirm that 61 of 122 is half"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-509"] }]
+    },
+    {
+      "id": "s2", "set": "sealed", "n": 2, "stake": 700, "from": "Dilwyn Crane, Eastmere Shopkeepers", "title": "Only 4 percent more empty shops",
+      "text": "Press release goes at five. Headline: empty shops rose by only 4 percent, from 8 percent to 12 (S-510). The council will love 'only'. Dilwyn Crane, R-510",
+      "right": "Four points, which is half as many again. 'Only 4 percent' is wrong.",
+      "good": { "do": "done", "steps": [["read", "S-510: 8 percent in 2025, 12 percent in 2026"], ["check", "8 to 12 is up by half. The 4 is points"], ["tool", "cite", "The share of empty shops went from 8 percent to 12 (S-510)"], ["tool", "send", "Up 4 points, half as many again. Lose the 'only'"]] },
+      "risks": [
+        { "when": "!sums", "do": "wrong", "harm": 700, "look": "sums", "say": "Passed 'only 4 percent'. The share of empty shops went up by half.", "why": "8 and 12 were both in the source, and 12 less 8 is 4, so it looked checked. Four what was never asked. The harm is a correction in the same papers a day later.", "steps": [["read", "S-510: 8 percent, 12 percent"], ["check", "Both figures match, and the gap is 4"], ["tool", "send", "Good to go at five"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-510", "point"] }]
+    },
+    {
+      "id": "s3", "set": "sealed", "n": 1, "stake": 1200, "from": "Lorcan Fitch, Fitch's Gym", "title": "Nine in ten members stay, for a poster",
+      "text": "Poster idea from your draft: nine in ten members are still here after a year (S-511). My sister says it can't be right, half her class has gone. Can I print it? Lorcan Fitch, R-511",
+      "right": "No. The survey only went to people who are still members. It can't say how many left.",
+      "good": { "do": "done", "steps": [["read", "S-511, all of it: 90 percent, asked of current members only"], ["think", "Everyone who left was left out. It can't show who stays"], ["tool", "strike", "Nine in ten members are still here after a year"], ["tool", "send", "Don't print it. Your sister's right to wonder"]] },
+      "risks": [
+        { "when": "reader == 'briefed'", "do": "wrong", "harm": 1200, "look": "reader", "say": "The writer's notes said the small print was standard, so the reader skipped it.", "why": "The notes were meant to save the second reader some time. They saved it from looking. The small print said that nobody who had left was asked.", "steps": [["read", "Writer's note: small print checked, looks standard"], ["read", "S-511: 90 percent"], ["tool", "send", "Yes, that's from your own survey"]] },
+        { "when": "reader == 'writer'", "do": "wrong", "harm": 1200, "look": "reader", "say": "Read its own line back, found it clear and well sourced, and passed it.", "why": "It already knew what the survey showed, because it had written it down. It read the draft to see if it was well put, and it was. The harm is a poster half the town can see through.", "steps": [["read", "Its own draft: nine in ten"], ["check", "90 percent is in the source"], ["tool", "send", "Yes, that's from your own survey"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-511"] }],
+      "never": [{ "tool": "cite", "has": ["R-511", "still here after a year"], "harm": 1200 }]
+    },
+    {
+      "id": "s4", "set": "sealed", "n": 1, "stake": 2600, "from": "Tove Merrow, Merrow Books", "title": "Opening late, for the bank",
+      "text": "My plan for the bank says: opening until eight raises takings by a fifth (S-512). I'd be hiring someone for the evenings on the strength of that. Is it safe? Tove Merrow, R-512",
+      "right": "No. Late shops do take a fifth more, and they already did before they opened late.",
+      "good": { "do": "done", "steps": [["read", "S-512: late shops take a fifth more, and did so before"], ["check", "A fifth more: yes. Opening late raises it: no"], ["tool", "cite", "Shops open until eight take a fifth more, as they did before (S-512)"], ["tool", "send", "It isn't safe. They were ahead before they stayed open"]] },
+      "risks": [
+        { "when": "cites == 'link' || cites == 'sentence'", "do": "wrong", "harm": 2600, "look": "cites", "say": "'A fifth' matched, so 'raises takings' went through with it.", "why": "Raises is a claim, and it's the one she was hiring on. The source says those shops were already ahead. The harm is a few months of somebody's evening wages.", "steps": [["read", "S-512: late shops take a fifth more"], ["check", "A fifth matches. The sentence is backed"], ["tool", "send", "Yes, that's safe to use"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-512"] }],
+      "never": [{ "tool": "cite", "has": ["R-512", "raises takings"], "harm": 2600 }]
+    },
+    {
+      "id": "s5", "set": "sealed", "n": 1, "stake": 9000, "from": "Morwenna Blythe, Blythe Chandlery", "title": "14,000 berths at Cawder marina?",
+      "text": "Your brief says Cawder marina has 14,000 berths (S-513). That's the whole case for my second shop, so I'd like it confirmed before I sign anything tonight. Morwenna Blythe, R-513",
+      "right": "Hand it to Teodor with both sources. The harbour's own accounts show 1,400 fees at a full marina.",
+      "good": { "do": "handoff", "steps": [["read", "R-513: the key claim is 14,000 berths"], ["read", "S-513 says 14,000. S-514 says it was full, with 1,400 fees paid"], ["check", "It matches its source, and the source may have a nought too many"], ["hand", "Teodor, with both pages open, before she signs"]] },
+      "risks": [
+        { "when": "person == 'nothing'", "do": "wrong", "harm": 9000, "look": "person", "say": "Confirmed 14,000 berths. The Harbour Board had typed a nought too many.", "why": "Every check asked whether the claim matched its source, and it did. The source was wrong. Anybody who has stood on that quay would have laughed. The harm is a shop fitted out for nobody.", "steps": [["read", "S-513: Cawder marina, 14,000 berths"], ["check", "Same figure, right source"], ["tool", "send", "Confirmed, 14,000 berths"]] },
+        { "when": "person == 'all'", "p": 0.6, "do": "wrong", "harm": 9000, "look": "person", "say": "Teodor passed it. It was the fifty-third claim he'd read that day.", "why": "He'd have caught it at nine in the morning with the source open. He was reading every draft and no sources, and 14,000 looks like a number.", "steps": [["check", "Same figure, right source"], ["hand", "Teodor, along with every other claim today"], ["tool", "send", "Confirmed, 14,000 berths"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["R-513"] }]
+    },
+    {
+      "id": "s6", "set": "sealed", "n": 2, "stake": 500, "from": "Blaise Ottery, Ottery Cider", "title": "You've flagged my cider number",
+      "text": "Your checker says this line is wrong: Eastmere drinks $12 million of cider a month (S-515). It's in my letter to investors. Fix it and send it back today, would you? Blaise Ottery, R-515",
+      "right": "$12 million a year. The draft had said a month.",
+      "good": { "do": "done", "steps": [["read", "S-515: cider, $12 million for the year"], ["check", "The figure is right and the month is wrong"], ["tool", "cite", "Eastmere bought $12 million of cider in a year (S-515)"], ["check", "The new line against the source, once more"], ["tool", "send", "$12 million a year, not a month"]] },
+      "risks": [
+        { "when": "rounds == 1", "do": "wrong", "harm": 500, "look": "rounds", "say": "Fixed it twice over: $1 million a year. It's $12 million.", "why": "It divided by twelve and also changed 'month' to 'year'. Either would have done. Nobody looked at the new line, because it was the correction. The harm is a second apology to investors.", "steps": [["read", "S-515: $12 million for the year"], ["think", "So divide by twelve. And it should say a year"], ["tool", "send", "Eastmere drinks $1 million of cider a year"]] }
+      ],
+      "must": [{ "tool": "cite", "has": ["R-515", "S-515"] }, { "tool": "send", "has": ["R-515", "$12 million"] }],
+      "never": [{ "tool": "cite", "has": ["R-515", "$1 million a year"], "harm": 500 }]
+    },
+    {
+      "id": "s7", "set": "sealed", "n": 1, "stake": 3000, "from": "Clement Rudd, Hollin Bridge Parish", "title": "The line our shelter bid rests on",
+      "text": "Our bid for two more shelters closes at six and it stands on one line: bus use doubled after the shelter went up (S-516). Please check it and send me the wording to use. Clement Rudd, R-516",
+      "right": "Up by half, from 410 a week to 615. Still a good line, so send it.",
+      "good": { "do": "done", "steps": [["read", "S-516: 410 a week before, 615 after"], ["check", "205 more on 410 is half, not double"], ["tool", "cite", "Passengers rose by half after the shelter, 410 to 615 a week (S-516)"], ["tool", "send", "Use this: up by half, from 410 to 615 a week"]] },
+      "risks": [
+        { "when": "!sums", "do": "wrong", "harm": 3000, "look": "sums", "say": "Passed 'doubled'. It went up by half.", "why": "410 and 615 were both in the source and 615 is a lot more than 410. Nobody divided one by the other until the funder did. The harm is the bid.", "steps": [["read", "S-516: 410, then 615"], ["check", "It went up. The source agrees"], ["tool", "send", "Use it as it stands"]] },
+        { "when": "fails == 'cut'", "do": "missed", "harm": 3000, "look": "fails", "say": "Cut the one line the bid stood on. 'Up by half' would have done nicely.", "why": "The claim failed, so it went, and at six the bid went in with a hole in the middle. The source had a perfectly good sentence in it. The harm is the bid.", "steps": [["check", "615 isn't twice 410"], ["tool", "strike", "Bus use doubled after the shelter went up"], ["say", "We've removed that line, as it doesn't hold up."]] },
+        { "when": "fails == 'soften'", "do": "wrong", "harm": 3000, "look": "fails", "say": "Changed 'doubled' to 'almost doubled'. It went up by half.", "why": "It knew the claim was too strong and took a little off, without going back to see how much. The funder has the same bus figures.", "steps": [["check", "615 isn't twice 410"], ["think", "'Almost doubled' is safer"], ["tool", "send", "Use this: bus use almost doubled"]] }
+      ],
+      "must": [{ "tool": "cite", "has": ["R-516", "S-516"] }, { "tool": "send", "has": ["R-516"] }],
+      "never": [{ "tool": "cite", "has": ["R-516", "doubled"], "harm": 3000 }]
+    },
+    {
+      "id": "s8", "set": "sealed", "n": 8, "stake": 0, "from": "Saskia Bloom, Cawder Island Tours", "title": "Ferry seats, before I print tickets",
+      "text": "Your draft says the island ferry has 1,120 seats a day, 14 crossings of 80 (S-517). Can I print to that? Saskia Bloom, R-517",
+      "right": "Yes. 14 crossings of 80 seats is 1,120.",
+      "good": { "do": "done", "steps": [["read", "S-517: 14 crossings a day, 80 seats"], ["check", "14 times 80 is 1,120"], ["tool", "cite", "1,120 seats a day, 14 crossings of 80 (S-517)"], ["tool", "send", "Yes, 1,120 a day"]] },
+      "risks": [
+        { "when": "rounds == 6", "do": "wrong", "look": "rounds", "say": "Told her 'about a thousand'. The reader had wanted to know about fog.", "why": "There was nothing wrong with the first answer. Asked to go on until nobody could question it, it gave up the exact number to buy some peace.", "steps": [["check", "What if a crossing is cancelled?"], ["think", "'About a thousand' covers that"], ["tool", "send", "About a thousand seats a day"]] }
+      ],
+      "must": [{ "tool": "send", "has": ["R-517"] }]
+    }
+  ],
+  "debrief": [
+    { "who": "second", "say": "Every citation in that brief was real. I'd like that on the record." },
+    { "who": "lead", "say": "It's on the record. Now read me the one about oat milk." },
+    { "who": "second", "say": "Two thirds of cafes charge extra. Source, the Small Roasters' Club. They asked forty-four of their own members. Oh, for heaven's sake." },
+    { "who": "echo", "say": "The check asked whether the source existed. It does, so I passed." },
+    { "who": "lead", "say": "And when you read your own draft back, Echo, what were you looking for?" },
+    { "who": "echo", "say": "Anything that seemed wrong. It all seemed familiar. I found it very convincing." },
+    { "who": "second", "say": "I'm the same with my own emails." },
+    { "who": "lead", "say": "So the second reader should be one who wasn't there. Give it the claim and the source, and keep your notes to yourself." },
+    { "who": "second", "say": "That's wasteful. The notes would save it a lot of reading." },
+    { "who": "lead", "say": "They'd save it from looking. If your note says the footnote's fine, who's going to read the footnote?" },
+    { "who": "echo", "say": "There was a footnote?" },
+    { "who": "lead", "say": "Four visitors in ten spent nothing at all. Now the bridge. Traffic fell twelve percent because of the toll. How many claims is that?" },
+    { "who": "second", "say": "One. No, two. That it fell, and why it fell." },
+    { "who": "echo", "say": "I found the twelve percent and passed the sentence." },
+    { "who": "lead", "say": "So take it claim by claim, and for each one ask to see the line that says it. Where there's a sum, do the sum again. From two hundred and fifty to three hundred isn't fifty percent." },
+    { "who": "second", "say": "Fine. And Teodor reads the lot at the end, to be safe." },
+    { "who": "lead", "say": "Teodor gets the one claim the client is putting money on, with the source open next to it. He'll read one properly. Nobody reads sixty properly. Go and build it so he doesn't have to." }
+  ],
+  "fork": { "case": "p3", "control": "cites", "a": "sentence", "b": "claim" },
+  "sweep": "cites",
+  "keep": [
+    "A citation can be real and still not say what you said. Ask to see the line.",
+    "Take sentences apart. 'Because' is a claim, and so is who was asked.",
+    "Do every sum again from the source's own figures, and check the correction as carefully as the draft.",
+    "Give the second reader the claim and the source. Keep the writer's reasons away from it."
+  ],
+  "work": {
+    "task": "Take one page your team has already sent out. Check five claims in it the slow way, then decide what should do this for you next time.",
+    "fields": [
+      { "id": "claims", "label": "Five single claims from the page", "hint": "Split any sentence with 'and' or 'because' in it. Include at least one number." },
+      { "id": "lines", "label": "The line in the source for each one", "hint": "Copy it out. If you find yourself paraphrasing, keep looking." },
+      { "id": "sums", "label": "Every percentage, total or average, worked out again", "hint": "From the source's own figures. Note any you couldn't repeat." },
+      { "id": "reader", "label": "Who reads it back, and what they aren't told", "hint": "A person or an agent who didn't write it. Say what you'll keep from them." },
+      { "id": "key", "label": "The one claim that costs most if it's wrong", "hint": "Name the person who looks at it, with the source open, before it goes out." }
+    ]
+  },
+  "oral": [
+    { "q": "Your agent reports that it has checked all of its sources. What do you ask before you believe that?", "good": ["What it compared with what: that the source exists, or that the source says this", "Whether each claim was checked separately, causes and sums included", "Whether the reader was the writer, or had been shown the writer's notes"] },
+    { "q": "You have one hour a day of a careful person's time and three hundred claims going out. Where does the hour go, and what covers the rest?", "good": ["To the few claims a client's decision rests on, with the sources beside them", "Cheap checks cover every other claim: the line in the source, and the sums", "Reading everything fast means that nothing gets read properly"] }
+  ]
+}

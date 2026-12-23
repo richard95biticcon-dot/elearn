@@ -7,6 +7,7 @@ import { host } from './host.js';
 import { store } from './store.js';
 import { voice, castReady } from './voice.js';
 import { openVoicePicker } from './ui/voices.js';
+import { stopTalking } from './mic.js';
 
 const app = document.getElementById('app');
 
@@ -92,7 +93,7 @@ async function render() {
   }
   if (mine !== turn) { view.leave?.(); return; }
   current?.view.leave?.();
-  voice.stop();
+  voice.stop(); stopTalking();
   current = { name, view };
   document.querySelectorAll('dialog[open]').forEach((d) => d.close());
   document.title = view.title ? `${view.title} \u00b7 ${brand.name}` : brand.name;

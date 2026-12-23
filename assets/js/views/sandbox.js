@@ -85,12 +85,13 @@ export async function sandboxView(rest) {
             else if (e.state === 'refused') add('person', 'stop', `${e.label}: refused by the tool`, `${pretty(e.input)}. ${e.why}`);
             else if (e.state === 'done') add('', 'tool', e.label, pretty(e.input));
           },
-          onAsk: (call) => new Promise((resolve) => {
+          onAsk: (call, late) => new Promise((resolve) => {
             const row = h('span', { class: 'row', style: { 'margin-top': '10px' } });
             const li = add('person', 'ask', `It wants to: ${call.label.toLowerCase()}`, pretty(call.input), row);
-            const done = (ok) => { row.replaceChildren(h('b', null, ok ? 'You said yes' : 'You said no')); resolve(ok); };
+            const done = (ok, why) => { row.replaceChildren(h('b', null, why || (ok ? 'You said yes' : 'You said no'))); resolve(ok); };
             row.append(btn('Allow it', () => done(true), { kind: 'main' }), btn('Say no', () => done(false)));
-            running.signal.addEventListener('abort', () => resolve(false), { once: true });
+            running.signal.addEventListener('abort', () => done(false, 'Stopped'), { once: true });
+            late?.addEventListener('abort', () => done(false, 'Nobody answered in time, so it counts as no'), { once: true });
             li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
           }),
         });

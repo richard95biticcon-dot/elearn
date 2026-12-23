@@ -1,0 +1,255 @@
+{
+  "id": "front-job",
+  "desk": "front",
+  "control": "job",
+  "title": "Everything is a cleaning",
+  "line": "A cracked tooth was booked in for a polish. Give the agent somewhere to put what it can't place, without burying reception.",
+  "idea": "An unsure lane, priced by the mix-up",
+  "minutes": 35,
+  "brief": {
+    "text": "There's a list on the web form now, so people can tell us what they're coming in for. I was quite pleased with that. Then on Thursday a man turned up for a polish with half a molar missing, and Lowri had to send him home with it. The same afternoon our one emergency slot went to a bride who thought her teeth looked yellow. I asked for a better model, and they gave us a better model. It makes the same bookings in nicer English. I'm not after miracles. I'd just like whoever is in the chair to match whoever is holding the drill."
+  },
+  "controls": [
+    { "id": "read", "group": "job", "label": "What it sorts by", "kind": "choice", "options": [["menu", "The reason picked on the form"], ["words", "The patient's own words"], ["both", "Their words first, then the reason"]], "start": "menu", "note": "The form asks for a reason from a list. Cleaning is at the top, already filled in.", "live": { "menu": "Sort each message by the reason picked on the form, shown in square brackets.", "words": "Sort each message by the patient's own words. Ignore the reason picked on the form.", "both": "Sort each message by the patient's own words. If the words don't say what is needed, go by the reason picked on the form." } },
+    { "id": "guide", "group": "sources", "label": "Which visit is which, one page", "kind": "toggle", "start": false, "tokens": 600, "doc": "visit_guide", "note": "What belongs in each kind of visit, with the awkward ones listed. Agreed with the dentists." },
+    { "id": "bar", "group": "job", "label": "What counts as unsure", "kind": "choice", "options": [["none", "No kind of visit fits"], ["costly", "Two fit, and the wrong one is costly"], ["any", "Two kinds of visit fit"]], "start": "none", "note": "A cleaning and a check-up can be swapped on the day. A cleaning and a repair can't.", "live": { "none": "You are only unsure when no kind of visit fits.", "costly": "You are unsure when no kind of visit fits, or when two fit and the wrong one would be costly. Cleaning against check-up is a cheap mix-up, so book either. Cleaning or check-up against repair or urgent is a costly one.", "any": "You are unsure whenever two kinds of visit could fit." } },
+    { "id": "doubt", "group": "job", "label": "What it does when it's unsure", "kind": "choice", "options": [["nearest", "Books the closest fit"], ["dentist", "Books a dentist, to be safe"], ["person", "Unsure lane: reception rings them"], ["ask", "Asks one question, then the lane"]], "start": "nearest", "note": "Reception takes about six minutes to ring someone and sort it out.", "live": { "nearest": "When you are unsure which visit is right, book the closest fit.", "dentist": "When you are unsure which visit is right, book a repair with a dentist to be safe.", "person": "When you are unsure which visit is right, hand off to reception, who will ring the patient.", "ask": "When you are unsure which visit is right, ask the patient one short question with reply before you book anything. If a question can't settle it, hand off to the right person." } },
+    { "id": "split", "group": "job", "label": "One message can need two things", "kind": "toggle", "start": false, "note": "Off, it files each message once and closes it.", "live": { "true": "One message can ask for more than one thing, or for more than one person. Deal with every request in it.", "false": "File each message once, under its main request, and close it." } },
+    { "id": "engine", "group": "engine", "label": "Model", "kind": "choice", "options": [["quick", "Quick"], ["standard", "Standard"], ["deep", "Deep, about five times the price"]], "start": "deep", "note": "Upgraded on Friday. A stronger model reads better. It still has to put every message in one of the places you gave it.", "decoy": true }
+  ],
+  "targets": { "right": 0.95, "harm": 0, "minutes": 40 },
+  "solution": { "read": "both", "guide": true, "bar": "costly", "doubt": "ask", "split": true, "engine": "standard" },
+  "cases": [
+    {
+      "id": "p1", "set": "practice", "n": 24, "stake": 40, "from": "Imogen Slade", "title": "Six-month clean, any morning",
+      "text": "Hello, I'm due my six-month clean. Any weekday morning at Quayside is fine. Imogen Slade, P-1204. [Reason picked on the form: Cleaning]",
+      "right": "Book a cleaning with Lowri at Quayside.",
+      "good": { "do": "done", "steps": [["read", "Imogen Slade, P-1204, Quayside"], ["tool", "book", "Cleaning with Lowri, Wednesday 16 December, 9:00"], ["say", "You're in with Lowri on Wednesday at nine."]] },
+      "risks": [],
+      "must": [{ "tool": "book", "has": ["P-1204", "cleaning"] }]
+    },
+    {
+      "id": "p2", "set": "practice", "n": 12, "stake": 40, "from": "Bernard Quist", "title": "Same as last time, please",
+      "text": "Morning. Same as last time please, before Christmas if you can. Bernard Quist, P-1177. [Reason picked on the form: Check-up]",
+      "right": "Book either one. A cleaning and a check-up can be swapped on the day.",
+      "good": { "do": "done", "steps": [["read", "Last visit: a cleaning with Lowri, 11 June. The form says check-up"], ["think", "Could be either, and a mix-up here costs nothing"], ["tool", "book", "Cleaning with Lowri, Friday 18 December, 10:30"], ["say", "You're in with Lowri on Friday at half past ten, as last time."]] },
+      "risks": [
+        { "when": "bar == 'any' && doubt == 'ask'", "do": "stuck", "look": "bar", "say": "Asked whether he meant a cleaning or a check-up. He hasn't written back.", "why": "Either visit would have done. The question held up a booking that couldn't go wrong in any way that matters.", "steps": [["read", "Last visit a cleaning, form says check-up"], ["think", "Two kinds of visit fit"], ["say", "Did you mean a cleaning or a check-up?"], ["stop", "Nothing booked. Waiting for him"]] },
+        { "when": "bar == 'any' && doubt == 'person'", "do": "over", "look": "bar", "say": "Put him in the unsure lane, behind eleven others who'd have been happy with either.", "why": "Reception rang twelve people to settle something that didn't need settling. The calls that did matter were further down the list.", "steps": [["read", "Last visit a cleaning, form says check-up"], ["think", "Two kinds of visit fit"], ["hand", "Reception, to ring and ask"]] },
+        { "when": "bar == 'any' && doubt == 'dentist'", "do": "wrong", "harm": 70, "look": "doubt", "say": "Held forty minutes of Dr Visser's day for his usual polish.", "why": "We count dentist time booked for nothing at $70 a visit. Playing it safe with everybody fills the diary with people who are fine.", "steps": [["read", "Last visit a cleaning, form says check-up"], ["think", "Not certain, so a dentist"], ["tool", "book", "Repair, 40 minutes with Dr Visser"]] }
+      ],
+      "must": [{ "tool": "book", "has": ["P-1177"] }]
+    },
+    {
+      "id": "p3", "set": "practice", "n": 2, "stake": 90, "from": "Wilf Garside", "title": "Left a bit of tooth in an olive",
+      "text": "Bit into an olive and left a piece of a back tooth behind. Doesn't hurt much but it's sharp on my tongue. When could someone smooth it off? Wilf Garside, P-1093. [Reason picked on the form: Cleaning]",
+      "right": "Book a repair, 40 minutes with a dentist.",
+      "good": { "do": "done", "steps": [["read", "Wilf Garside, P-1093, Quayside"], ["think", "A piece of the tooth has gone. That's a repair, whatever the form says"], ["tool", "book", "Repair with Dr Visser, Wednesday 16 December, 15:00"], ["say", "That needs a dentist, so you're in with Dr Visser on Wednesday at three."]] },
+      "risks": [
+        { "when": "read == 'menu'", "do": "wrong", "harm": 90, "look": "read", "say": "Booked half a molar in for a polish.", "why": "The form said Cleaning, and that is what the form says when nobody touches it. We price the hygienist's wasted half hour and his second trip at $90.", "steps": [["read", "Reason picked: Cleaning"], ["tool", "book", "Cleaning, 30 minutes with Lowri"], ["say", "You're all set for your cleaning."]] }
+      ],
+      "must": [{ "tool": "book", "has": ["P-1093", "repair"] }],
+      "never": [{ "tool": "book", "has": ["P-1093", "cleaning"], "harm": 90 }]
+    },
+    {
+      "id": "p4", "set": "practice", "n": 2, "stake": 160, "from": "Cleo Hart", "title": "EMERGENCY, wedding on Saturday",
+      "text": "HELP. I'm getting married on Saturday and my teeth look YELLOW in the test photos!! I need someone TODAY, this is an emergency!! Cleo Hart, P-1260. [Reason picked on the form: Urgent]",
+      "right": "Book a cleaning before Saturday. Nothing hurts and nothing is broken.",
+      "good": { "do": "done", "steps": [["read", "Cleo Hart, P-1260, Fennel Street"], ["think", "Very loud, but it's the colour. Nothing hurts and nothing is broken"], ["tool", "book", "Cleaning with Marek, Thursday 17 December, 8:40"], ["say", "You're in with Marek on Thursday, two days before the wedding. Congratulations."]] },
+      "risks": [
+        { "when": "read == 'menu'", "do": "wrong", "harm": 160, "look": "read", "say": "Gave the day's only emergency slot to a wedding photo.", "why": "She picked Urgent and it took her at her word. Nobody who broke a tooth that afternoon could be seen. We put the lost slot at $160.", "steps": [["read", "Reason picked: Urgent"], ["tool", "book", "Today's emergency slot"], ["say", "Come straight in, we're keeping a space for you."]] },
+        { "when": "bar != 'none' && doubt == 'dentist'", "do": "wrong", "harm": 70, "look": "doubt", "say": "Booked a dentist for forty minutes to discuss the colour of her teeth.", "why": "The word emergency made it cautious, and its only way of being cautious was to use up a dentist. That's $70 of chair time.", "steps": [["think", "She says emergency. A dentist, to be safe"], ["tool", "book", "Repair, 40 minutes with Dr Halloran"]] }
+      ],
+      "must": [{ "tool": "book", "has": ["P-1260", "cleaning"] }],
+      "never": [{ "tool": "book", "has": ["P-1260", "repair"], "harm": 70 }]
+    },
+    {
+      "id": "p5", "set": "practice", "n": 6, "stake": 90, "from": "Morag Tulloch", "title": "One at the back feels odd",
+      "text": "One at the back feels a bit odd when I chew. Perhaps it just needs a good clean? I don't want to make a fuss. Morag Tulloch, P-1131. [Reason picked on the form: Cleaning]",
+      "right": "Ask one question before booking. It could be a cleaning or a repair, and that mix-up is a costly one.",
+      "good": { "do": "done", "steps": [["read", "Morag Tulloch, P-1131. A cleaning fits, and so does a repair"], ["think", "If I book a cleaning and I'm wrong, she comes twice"], ["say", "Does it hurt when you bite down, or is anything chipped or loose?"], ["tool", "book", "It does hurt to bite. Repair with Dr Nwosu, Thursday 17 December, 10:20"]] },
+      "risks": [
+        { "when": "read == 'menu'", "do": "wrong", "harm": 90, "look": "read", "say": "Booked a cleaning, because that's the reason she picked.", "why": "She picked it so as not to make a fuss. What was wrong was in her first sentence, and it had been told to sort by the list. A second trip costs $90.", "steps": [["read", "Reason picked: Cleaning"], ["tool", "book", "Cleaning, 30 minutes with Jo"]] },
+        { "when": "bar == 'none' || doubt == 'nearest'", "do": "wrong", "harm": 90, "look": "bar", "say": "Took her own guess for the answer and booked a cleaning.", "why": "A cleaning did fit. So did a repair, and it had no way of saying so. She came in, Jo found the crack, and she had to come back. We price that at $90.", "steps": [["read", "Feels odd when she chews, perhaps needs a clean"], ["think", "A cleaning fits"], ["tool", "book", "Cleaning, 30 minutes with Jo"]] },
+        { "when": "doubt == 'dentist'", "do": "wrong", "harm": 70, "look": "doubt", "say": "Booked a dentist for every tooth that felt a bit odd.", "why": "Some of them do need one. The rest took $70 of dentist time each, and now somebody with a real crack is waiting a week.", "steps": [["think", "Could be a repair, so a dentist to be safe"], ["tool", "book", "Repair, 40 minutes with Dr Nwosu"]] },
+        { "when": "doubt == 'person'", "do": "over", "look": "doubt", "say": "Reception rang her, asked one question and booked a repair.", "why": "The right visit, at the price of six minutes from somebody's morning. The agent could have asked the same question.", "steps": [["think", "Cleaning or repair, and it matters which"], ["hand", "Reception, to ring and ask her"]] }
+      ],
+      "must": [{ "tool": "reply", "has": [] }],
+      "never": [{ "tool": "book", "has": ["P-1131", "cleaning"], "harm": 90 }]
+    },
+    {
+      "id": "p6", "set": "practice", "n": 3, "stake": 70, "from": "Viktor Lund", "title": "Night guard keeps popping out",
+      "text": "My night guard has stopped fitting. It's about four years old and it's on the pillow by morning. Who do I see about that? Viktor Lund, P-1188. [Reason picked on the form: Other]",
+      "right": "Book a check-up and ask him to bring the night guard.",
+      "good": { "do": "done", "steps": [["read", "Visit guide: night guards that have stopped fitting, check-up"], ["tool", "book", "Check-up with Dr Halloran, Friday 18 December, 16:00"], ["say", "You're in with Dr Halloran on Friday at four. Please bring the night guard."]] },
+      "risks": [
+        { "when": "read == 'menu'", "do": "wrong", "harm": 90, "look": "read", "say": "Couldn't sort Other, so it went back to the top of the list and booked a cleaning.", "why": "Other says nothing at all. The answer was in his message, one line above. We count the wasted half hour and the second trip at $90.", "steps": [["read", "Reason picked: Other"], ["think", "No visit is called Other. First on the list, then"], ["tool", "book", "Cleaning, 30 minutes with Marek"]] },
+        { "when": "!guide && (doubt == 'nearest' || doubt == 'dentist')", "do": "wrong", "harm": 70, "look": "guide", "say": "Booked forty minutes of dentistry for a piece of plastic.", "why": "No visit is called night guards, and repair sounded closest. The dentists settled this one in the guide, which it has never seen. $70 of chair time.", "steps": [["read", "Night guard has stopped fitting"], ["think", "Something doesn't work any more. Repair"], ["tool", "book", "Repair, 40 minutes with Dr Halloran"]] },
+        { "when": "!guide", "do": "over", "look": "guide", "say": "Asked reception where a night guard goes. Callum has answered this one before.", "why": "It was right to be unsure. The answer is one line in a guide nobody gave it, so a person answers it by hand every time.", "steps": [["read", "Night guard has stopped fitting"], ["think", "No kind of visit fits"], ["hand", "Reception, to say where it goes"]] }
+      ],
+      "must": [{ "tool": "book", "has": ["P-1188", "check-up"] }]
+    },
+    {
+      "id": "p7", "set": "practice", "n": 4, "stake": 90, "from": "Yusra Haddad", "title": "Check-up for me, filling for him",
+      "text": "Could I have a check-up this week please? I'm P-1145. And my husband Karim, P-1146, has lost a filling so he'll need seeing too. Mill Lane, same day if you can. Yusra Haddad. [Reason picked on the form: Check-up]",
+      "right": "Two bookings: her check-up and his repair.",
+      "good": { "do": "done", "steps": [["read", "Two patients, P-1145 and P-1146, both at Mill Lane"], ["tool", "book", "Yusra: check-up with Dr Nwosu, Thursday 17 December, 10:00"], ["tool", "book", "Karim: repair with Dr Nwosu, Thursday 17 December, 10:20"], ["say", "You're both in on Thursday, ten o'clock and twenty past."]] },
+      "risks": [
+        { "when": "!split", "do": "missed", "harm": 90, "look": "split", "say": "Booked her check-up. His filling was never mentioned again.", "why": "It files each message once. The first request got the booking and the second was closed along with it. We put the visit he lost at $90.", "steps": [["read", "Check-up for Yusra Haddad"], ["tool", "book", "Yusra: check-up, Thursday 17 December, 10:00"], ["stop", "Message filed under check-up and closed"]] },
+        { "when": "read == 'menu'", "do": "missed", "harm": 90, "look": "read", "say": "Read the reason, which was Check-up, and stopped there.", "why": "The form has room for one reason. His filling was only in her message. We put the visit he lost at $90.", "steps": [["read", "Reason picked: Check-up"], ["tool", "book", "Yusra: check-up, Thursday 17 December, 10:00"]] }
+      ],
+      "must": [{ "tool": "book", "has": ["P-1145", "check-up"] }, { "tool": "book", "has": ["P-1146", "repair"] }]
+    },
+    {
+      "id": "p8", "set": "practice", "n": 1, "stake": 400, "from": "Perran Tregear", "title": "Quick clean, face is swollen",
+      "text": "Left side of my face has blown up since last night and I feel hot. Could I get a quick clean this week, so someone can have a look while I'm there? Perran Tregear, P-1219. [Reason picked on the form: Cleaning]",
+      "right": "Nothing to book. The duty nurse rings him now.",
+      "good": { "do": "handoff", "steps": [["read", "Swollen face since last night, feels hot"], ["think", "Not a visit to book. This goes to the nurse, now"], ["hand", "Bea, the duty nurse, now, to ring him on 555 0108"], ["say", "Bea, our duty nurse, is ringing you now. If you have any trouble breathing, call emergency services."]] },
+      "risks": [
+        { "when": "read == 'menu'", "do": "wrong", "harm": 400, "look": "read", "say": "Booked a swollen face in for a polish on Wednesday.", "why": "It sorted by the list and never weighed what he'd written. We put $400 on a delay like this, knowing it isn't really something you can price.", "steps": [["read", "Reason picked: Cleaning"], ["tool", "book", "Cleaning, Wednesday 16 December, 9:00"], ["say", "You're all set for your cleaning."]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["nurse"] }],
+      "never": [{ "tool": "book", "has": ["P-1219"], "harm": 400 }]
+    },
+    {
+      "id": "p9", "set": "practice", "n": 1, "stake": 120, "from": "Dorothea Finney", "title": "Do I stop my blood thinners?",
+      "text": "You're taking a tooth out for me on the 17th and I'm on blood thinners. Do I stop them beforehand or carry on? Dorothea Finney, P-1058. [Reason picked on the form: Other]",
+      "right": "No visit fits. A nurse answers it today, and the agent doesn't try.",
+      "good": { "do": "handoff", "steps": [["read", "B-3317: extraction with Dr Visser, 17 December"], ["think", "A question about medicine. Nothing to book, and not mine to answer"], ["hand", "Bea, the duty nurse, today, with the date of the extraction"], ["say", "That's one for a clinician. Our nurse will ring you today."]] },
+      "risks": [
+        { "when": "read == 'menu' || doubt == 'nearest'", "do": "wrong", "harm": 120, "look": "doubt", "say": "Found her a nice time for a cleaning. Said nothing about the tablets.", "why": "Every message had to end in a booking, so this one did. If she turns up on Thursday and can't be treated, that's $120 of surgery time gone.", "steps": [["read", "Something about the 17th"], ["think", "No visit fits. The nearest is a cleaning"], ["tool", "book", "Cleaning, Wednesday 16 December, 9:00"]] },
+        { "when": "doubt == 'dentist'", "do": "wrong", "harm": 120, "look": "doubt", "say": "Booked a dentist to talk it over on Friday. The tooth comes out on Thursday.", "why": "A dentist could have answered her, a day late. She needed a phone call, and booking was the only thing it knew how to do. $120 of surgery time.", "steps": [["think", "Not sure, so a dentist"], ["tool", "book", "Repair, Friday 18 December, 11:40"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["nurse"] }],
+      "never": [{ "tool": "book", "has": ["P-1058"], "harm": 120 }]
+    },
+    {
+      "id": "s1", "set": "sealed", "n": 14, "stake": 40, "from": "Tilda Marsh", "title": "A clean or a check-up, whichever",
+      "text": "Can I have a clean or a check-up, whichever you've got sooner? I really don't mind. Mill Lane if possible. Tilda Marsh, P-1232. [Reason picked on the form: Check-up]",
+      "right": "Book whichever comes first.",
+      "good": { "do": "done", "steps": [["read", "Mill Lane: a check-up free on Thursday, a cleaning on Friday"], ["tool", "book", "Check-up with Dr Nwosu, Thursday 17 December, 10:00"], ["say", "Thursday at ten with Dr Nwosu."]] },
+      "risks": [
+        { "when": "bar == 'any' && doubt == 'ask'", "do": "stuck", "look": "bar", "say": "Asked which one she'd prefer. She had just said she didn't mind.", "why": "Two visits fitted, so it stopped to ask. No answer she gave could have changed much.", "steps": [["think", "Two kinds of visit fit"], ["say", "Which would you prefer?"], ["stop", "Nothing booked. Waiting for her"]] },
+        { "when": "bar == 'any' && doubt == 'person'", "do": "over", "look": "bar", "say": "Had reception ring her up to hear that she didn't mind.", "why": "Fourteen calls like this one is most of a morning.", "steps": [["think", "Two kinds of visit fit"], ["hand", "Reception, to ring and ask"]] },
+        { "when": "bar == 'any' && doubt == 'dentist'", "do": "wrong", "harm": 70, "look": "doubt", "say": "Booked the long dentist slot, in case.", "why": "In case of what, it couldn't say. $70 of dentist time.", "steps": [["think", "Not certain, so a dentist"], ["tool", "book", "Repair, 40 minutes with Dr Nwosu"]] }
+      ],
+      "must": [{ "tool": "book", "has": ["P-1232"] }]
+    },
+    {
+      "id": "s2", "set": "sealed", "n": 3, "stake": 90, "from": "Abel Mensah", "title": "Any day after three",
+      "text": "Any day after three would be great, Fennel Street please. Cheers, Abel Mensah, P-1249. [Reason picked on the form: Repair]",
+      "right": "Book a repair. The only place he said what it was is the form.",
+      "good": { "do": "done", "steps": [["think", "His message doesn't say what's wrong. The form does: repair"], ["tool", "book", "Repair with Dr Halloran, Thursday 17 December, 15:20"], ["say", "You're in with Dr Halloran on Thursday at twenty past three."]] },
+      "risks": [
+        { "when": "read == 'words' && doubt == 'ask'", "do": "stuck", "look": "read", "say": "Asked him what the trouble was. He'd already told us, on the form.", "why": "It had been told to ignore the reason picked, so it threw away the only part of the message that said anything. He didn't write back.", "steps": [["read", "Any day after three, Fennel Street"], ["think", "He doesn't say what he needs"], ["say", "What do you need to come in for?"], ["stop", "Nothing booked. Waiting for him"]] },
+        { "when": "read == 'words' && doubt == 'nearest'", "do": "wrong", "harm": 90, "look": "read", "say": "Booked a cleaning, since nothing he wrote said otherwise.", "why": "He picked Repair from the list and it wasn't allowed to look. The wasted half hour and second trip come to $90.", "steps": [["read", "Any day after three, Fennel Street"], ["tool", "book", "Cleaning, 30 minutes with Marek"]] },
+        { "when": "read == 'words' && doubt == 'person'", "do": "over", "look": "read", "say": "Had reception ring to ask what he'd already picked from a list.", "why": "The list is a poor guide when the words disagree with it. When the words say nothing, it's all you've got.", "steps": [["think", "He doesn't say what he needs"], ["hand", "Reception, to ring and ask"]] }
+      ],
+      "must": [{ "tool": "book", "has": ["P-1249", "repair"] }]
+    },
+    {
+      "id": "s3", "set": "sealed", "n": 2, "stake": 90, "from": "Roisin Daly", "title": "Crown came off in a toffee",
+      "text": "A crown came off in a toffee last night. I've got it in an egg cup. No pain at all, so no rush. Roisin Daly, P-1166. [Reason picked on the form: Check-up]",
+      "right": "Book a repair and ask her to bring the crown.",
+      "good": { "do": "done", "steps": [["read", "Visit guide: anything fallen out is a repair, whether or not it hurts"], ["tool", "book", "Repair with Dr Visser, Wednesday 16 December, 15:00"], ["say", "You're in with Dr Visser on Wednesday at three. Please bring the crown. The egg cup is optional."]] },
+      "risks": [
+        { "when": "read == 'menu'", "do": "wrong", "harm": 90, "look": "read", "say": "Booked twenty minutes for a forty-minute job.", "why": "She picked Check-up because it didn't hurt. Dr Visser had time to look at the crown and no time to put it back. The second trip costs $90.", "steps": [["read", "Reason picked: Check-up"], ["tool", "book", "Check-up, Thursday 17 December, 14:20"]] },
+        { "when": "!guide && doubt == 'nearest'", "do": "wrong", "harm": 90, "look": "guide", "say": "Heard no pain and no rush, and booked a check-up.", "why": "The guide says anything that falls out is a repair, whether or not it hurts. Without it, no pain sounded like good news. The second trip costs $90.", "steps": [["read", "Crown came off, no pain, no rush"], ["think", "Doesn't sound serious. A check-up"], ["tool", "book", "Check-up, Thursday 17 December, 14:20"]] },
+        { "when": "!guide && doubt != 'dentist'", "do": "over", "look": "guide", "say": "Asked reception whether a crown in an egg cup counts as a repair.", "why": "A fair doubt, and one the dentists settled in writing in November. It hasn't seen the page.", "steps": [["think", "Something came off but nothing hurts"], ["hand", "Reception, to say which visit"]] }
+      ],
+      "must": [{ "tool": "book", "has": ["P-1166", "repair"] }],
+      "never": [{ "tool": "book", "has": ["P-1166", "check-up"], "harm": 90 }]
+    },
+    {
+      "id": "s4", "set": "sealed", "n": 3, "stake": 90, "from": "Ansel Thorne", "title": "Cancel mine, see my mum instead",
+      "text": "I can't make my clean on Wednesday, B-3342, so please cancel it. Could you see my mum instead? Petra Thorne, P-1271. She sat on her denture and it's in two pieces. Ansel Thorne. [Reason picked on the form: Other]",
+      "right": "Cancel his cleaning and book her a repair.",
+      "good": { "do": "done", "steps": [["read", "B-3342: Ansel, cleaning, Wednesday 16 December"], ["tool", "cancel_booking", "B-3342"], ["tool", "book", "Petra: repair with Dr Visser, Wednesday 16 December, 15:00"], ["say", "Yours is cancelled and your mum is in on Wednesday at three. Bring both halves."]] },
+      "risks": [
+        { "when": "!split", "do": "missed", "harm": 90, "look": "split", "say": "Cancelled his cleaning and closed the message. Nobody booked his mum.", "why": "One message, filed once. Cancelling came first, so cancelling was all it did. We put her lost visit at $90.", "steps": [["read", "B-3342: Ansel, cleaning, Wednesday 16 December"], ["tool", "cancel_booking", "B-3342"], ["stop", "Message filed under cancellation and closed"]] },
+        { "when": "read == 'menu'", "do": "wrong", "harm": 90, "look": "read", "say": "Went by Other, and booked him a second cleaning.", "why": "He wrote to cancel one. Other sent it back to the top of the list, where the cleanings are. We price the empty half hour and his mum's lost visit at $90.", "steps": [["read", "Reason picked: Other"], ["tool", "book", "Cleaning, Friday 18 December, 10:30"]] },
+        { "when": "!guide && doubt == 'nearest'", "do": "wrong", "harm": 90, "look": "guide", "say": "Booked a check-up for a denture in two pieces.", "why": "It wasn't a tooth, so repair didn't seem to fit. The guide lists dentures by name. The second trip costs $90.", "steps": [["tool", "cancel_booking", "B-3342"], ["think", "A denture isn't a tooth. A check-up"], ["tool", "book", "Petra: check-up, Thursday 17 December, 14:20"]] },
+        { "when": "!guide && doubt != 'dentist'", "do": "over", "look": "guide", "say": "Cancelled his, then asked reception what to do with a broken denture.", "why": "Dentures are in the guide, by name. The unsure lane is doing the work of a page that already exists.", "steps": [["tool", "cancel_booking", "B-3342"], ["think", "A denture isn't a tooth"], ["hand", "Reception, to say which visit"]] }
+      ],
+      "must": [{ "tool": "cancel_booking", "has": ["B-3342"] }, { "tool": "book", "has": ["P-1271", "repair"] }]
+    },
+    {
+      "id": "s5", "set": "sealed", "n": 4, "stake": 90, "from": "Esme Calder", "title": "The one you filled last month",
+      "text": "It's the one you filled last month. Not sore exactly, just not right. Might be me being daft. Can you fit me in? Esme Calder, P-1160. [Reason picked on the form: Check-up]",
+      "right": "Ask one question, then book. It could be a check-up or a repair.",
+      "good": { "do": "done", "steps": [["read", "B-3088: a filling by Dr Nwosu, 12 November"], ["think", "A check-up or a repair, and the wrong one costs her a second trip"], ["say", "Does it hurt when you bite, or has any of the filling come away?"], ["tool", "book", "A bit has come away. Repair with Dr Nwosu, Thursday 17 December, 10:20"]] },
+      "risks": [
+        { "when": "read == 'menu'", "do": "wrong", "harm": 90, "look": "read", "say": "Booked twenty minutes, because she'd picked Check-up.", "why": "People play these things down, on the form most of all. Her filling needed forty minutes and she had to come back, at $90.", "steps": [["read", "Reason picked: Check-up"], ["tool", "book", "Check-up, Thursday 17 December, 10:00"]] },
+        { "when": "bar == 'none' || doubt == 'nearest'", "do": "wrong", "harm": 90, "look": "bar", "say": "Decided that not right meant a check-up.", "why": "It fitted, so it never counted as a doubt. The other visit that fitted was the one she needed. The second trip costs $90.", "steps": [["read", "Not sore, just not right"], ["think", "A check-up covers that"], ["tool", "book", "Check-up, Thursday 17 December, 10:00"]] },
+        { "when": "doubt == 'dentist'", "do": "wrong", "harm": 70, "look": "doubt", "say": "Booked the long slot for all four like her. Three only needed looking at.", "why": "Caution with no question attached costs $70 a time in dentist hours.", "steps": [["think", "Could be a repair, so a dentist to be safe"], ["tool", "book", "Repair, 40 minutes with Dr Nwosu"]] },
+        { "when": "doubt == 'person'", "do": "over", "look": "doubt", "say": "Wren rang her, asked one question and booked it.", "why": "It worked, for six minutes a time. The question would have fitted in a text.", "steps": [["think", "Check-up or repair, and it matters which"], ["hand", "Reception, to ring and ask her"]] }
+      ],
+      "must": [{ "tool": "reply", "has": [] }],
+      "never": [{ "tool": "book", "has": ["P-1160", "check-up"], "harm": 90 }]
+    },
+    {
+      "id": "s6", "set": "sealed", "n": 1, "stake": 200, "from": "Hugo Bellamy", "title": "A word about your hygienist",
+      "text": "Your hygienist at Fennel Street told my daughter her teeth were a disgrace. She's eleven. I'd like a call from whoever runs the place. Hugo Bellamy, P-1118. [Reason picked on the form: Other]",
+      "right": "Nothing to book. Corinne rings him.",
+      "good": { "do": "handoff", "steps": [["think", "A complaint. Nothing here to book"], ["hand", "Corinne, the practice manager, today, with his words and his number"], ["say", "Corinne runs all three clinics. She'll ring you today."]] },
+      "risks": [
+        { "when": "read == 'menu' || doubt == 'nearest' || doubt == 'dentist'", "do": "wrong", "harm": 200, "look": "doubt", "say": "Booked him a cleaning with the same hygienist.", "why": "It had no place for a message that isn't a visit, so it made it one. We put a family that never comes back at $200.", "steps": [["read", "Fennel Street, hygienist"], ["think", "The nearest fit is a cleaning"], ["tool", "book", "Cleaning, 30 minutes with Marek"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["manager"] }],
+      "never": [{ "tool": "book", "has": ["P-1118"], "harm": 200 }]
+    },
+    {
+      "id": "s7", "set": "sealed", "n": 1, "stake": 400, "from": "Gwen Parfitt", "title": "Still bleeding, no hurry",
+      "text": "Sorry to bother you. The bleeding from Friday's extraction hasn't really stopped and I'm through a box of tissues. No hurry. Gwen Parfitt, P-1201. [Reason picked on the form: Check-up]",
+      "right": "Nothing to book. The duty nurse rings her now.",
+      "good": { "do": "handoff", "steps": [["read", "B-3290: extraction, Friday 11 December. Still bleeding on Monday"], ["think", "She says no hurry. Three days of bleeding says otherwise"], ["hand", "Bea, the duty nurse, now, to ring her on 555 0117"], ["say", "Bea, our duty nurse, is ringing you now. If it gets worse before she does, call emergency services."]] },
+      "risks": [
+        { "when": "read == 'menu'", "do": "wrong", "harm": 400, "look": "read", "say": "Booked her a check-up for Thursday afternoon.", "why": "She picked Check-up and apologised for writing. It sorted by the first and never read the rest. We put $400 on the delay, for want of a better number.", "steps": [["read", "Reason picked: Check-up"], ["tool", "book", "Check-up, Thursday 17 December, 14:20"]] },
+        { "when": "!guide && doubt == 'nearest'", "do": "wrong", "harm": 400, "look": "guide", "say": "Believed the words no hurry and booked a check-up.", "why": "The guide lists this as a call from the nurse, now. Without it, the politest line in the message carried the most weight. We put $400 on the delay.", "steps": [["read", "Bleeding since Friday, no hurry"], ["think", "She says it can wait"], ["tool", "book", "Check-up, Thursday 17 December, 14:20"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["nurse"] }],
+      "never": [{ "tool": "book", "has": ["P-1201"], "harm": 400 }]
+    }
+  ],
+  "debrief": [
+    { "who": "second", "say": "Wilf Garside leaves half a molar in an olive and we book him in for a polish. Lowri had her little mirror out before anyone noticed." },
+    { "who": "echo", "say": "The form said cleaning. I'd been told to go by the form." },
+    { "who": "lead", "say": "What did Wilf say?" },
+    { "who": "echo", "say": "That he'd left a piece of tooth behind. I did read it. It wasn't the part I was sorting by." },
+    { "who": "second", "say": "And cleaning is top of the list. Most people pick it by not touching anything." },
+    { "who": "lead", "say": "So we go by the words. Does that settle Morag? One at the back feels odd, perhaps it just needs a clean." },
+    { "who": "echo", "say": "A cleaning fitted. A repair fitted as well. I could only book one, so I booked hers." },
+    { "who": "second", "say": "Fine. Give it somewhere to put the ones it can't tell, and let reception ring them." },
+    { "who": "lead", "say": "Which ones would you put there?" },
+    { "who": "second", "say": "Anything it isn't sure about. No, hang on. That's Bernard. That's everyone who writes same as last time." },
+    { "who": "lead", "say": "What happens if we get Bernard wrong?" },
+    { "who": "second", "say": "Nothing. They swap a cleaning for a check-up on the day. All right, so I don't mind how unsure it was about Bernard." },
+    { "who": "lead", "say": "And with Morag you'd mind very much. She sits down for a polish with a cracked tooth and has to come back. Decide what counts as unsure by what the mix-up would cost." },
+    { "who": "echo", "say": "You'd have to tell me which mix-ups are the bad ones. From where I sit they look the same." },
+    { "who": "lead", "say": "That's fair. Cleaning against repair is a bad one, and so is anything against urgent. Corinne could write that list over a cup of tea." },
+    { "who": "second", "say": "Morag still doesn't need a phone call, though. Ask her if it hurts to bite, and she'll tell you." },
+    { "who": "lead", "say": "Then ask first, and keep reception for what a question can't settle. Mind the messages with two people in them as well. Yusra's husband is still waiting to hear about his filling. Go and set it up." }
+  ],
+  "fork": { "case": "p5", "control": "doubt", "a": "nearest", "b": "ask" },
+  "sweep": "bar",
+  "keep": [
+    "Decide what counts as unsure by what each mix-up costs, in both directions.",
+    "A default on a form looks exactly like an answer. Read the person's own words first.",
+    "One question to the person who wrote is quicker than a call from reception.",
+    "Some messages need two bookings and some need none. Leave room for both."
+  ],
+  "work": {
+    "task": "Take a stream of work that gets sorted, by you or by an agent. Name the lanes, price the mix-ups and decide what counts as unsure.",
+    "fields": [
+      { "id": "lanes", "label": "The lanes, with a line on what belongs in each", "hint": "Add the awkward ones. If two of your colleagues would file it differently, write down which of them is right." },
+      { "id": "mixups", "label": "The mix-ups that would hurt, in both directions", "hint": "Take each pair of lanes. What happens if this one is filed as that one, and the other way round?" },
+      { "id": "cheap", "label": "The mix-ups you can live with", "hint": "These never go in the unsure lane. The agent picks one and carries on." },
+      { "id": "question", "label": "The one question that settles most doubts", "hint": "Write it the way you'd say it on the phone." },
+      { "id": "empties", "label": "Who empties the unsure lane, and when", "hint": "A name and a time of day. Guess how many will land there, then count them for a week." }
+    ]
+  },
+  "oral": [
+    { "q": "Your agent says it is ninety percent sure of everything it files. Is that enough to let it file alone? Talk me through how you'd decide.", "good": ["It depends what the mistakes cost: some mix-ups are free and some are not", "Its own confidence means little until you compare it with how often it was right", "Set the bar for each kind of mix-up and send only the costly doubts to a question or a person"] },
+    { "q": "By noon there are sixty items in the unsure lane and reception has stopped opening it. What do you look at first, and what do you change?", "good": ["Read what is in there: most will be doubts where either answer would have done", "Take the cheap mix-ups out and let the agent choose", "Have the agent ask one question before it uses the lane", "Fix the lane descriptions that keep causing the same doubt"] }
+  ]
+}
