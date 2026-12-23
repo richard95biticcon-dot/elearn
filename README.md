@@ -8,6 +8,10 @@ first prompt to production systems.
   with a checklist, a three-question quiz and (for most) a reusable prompt template
 - **Prompt library** with 276 copy-and-fill templates, a **glossary** of 178 terms,
   a **level finder**, a **review drill** and per-stage **certificates**
+- A copyable **cheat sheet** of takeaways on every module page, autoplay to the next
+  lesson, and search across lessons, terms and templates
+- An **AI coach** for practice attempts: built in when the site runs as a Claude
+  artifact, and a copy-paste coaching prompt for any other AI chat everywhere else
 - Progress, XP, ranks (Novice to Master), bookmarks and notes, saved in the browser
 - No build step, no backend, no dependencies: plain HTML, CSS and JavaScript modules
 
