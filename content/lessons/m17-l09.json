@@ -1,0 +1,142 @@
+{
+  "id": "m17-l09",
+  "title": "Compaction: Summarize to Continue",
+  "summary": "Write a five-part handoff summary that lets you leave a long conversation and continue in a fresh one without losing the thread.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Compaction: Summarize to Continue",
+      "sub": "Carry the state forward. Leave the clutter behind.",
+      "narration": "Three hours into planning the launch of a paid newsletter tier, the conversation has become heavy. The assistant has suggested a price you rejected twice, and it just got the launch date wrong. You know you should start a fresh chat. You also know this one holds three hours of decisions. Compaction is how you take the decisions with you and leave the rest behind."
+    },
+    {
+      "type": "bigidea",
+      "text": "Compaction: replace a long history with a short summary of what still matters, then continue from the summary.",
+      "sub": "Keep the outcome. Drop the process.",
+      "narration": "A long conversation is mostly process: drafts, dead ends, corrections, small talk. The next step needs the outcome of that process and very little of the process itself. Compaction distills the outcome into a short handoff summary and starts a new context from it. Some tools and agents do this automatically when the window fills. Doing it deliberately in a chat is better, because you get to read what was kept."
+    },
+    {
+      "type": "steps",
+      "heading": "Five parts of a handoff summary",
+      "steps": [
+        { "title": "Goal", "text": "What we are trying to achieve, and by when." },
+        { "title": "Decisions", "text": "What is settled and why, including options ruled out." },
+        { "title": "Current state", "text": "What exists now, and which version is current." },
+        { "title": "Open items", "text": "What is unresolved or next, in priority order." },
+        { "title": "Key facts", "text": "Names, numbers, dates and agreed wording, copied exactly." }
+      ],
+      "narration": "A good handoff has five parts. The goal, with its deadline. Decisions, each with its reason, including options you ruled out. Without the reason, a fresh model may helpfully propose the very thing you rejected. The current state: what exists and which version is live. Open items, in order. And key facts: the names, numbers, dates and agreed wording that must arrive unchanged."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask for the handoff",
+      "label": "Prompt",
+      "text": "We are going to continue this work in a new conversation. Write a handoff summary for an assistant that has seen none of this chat.\n\nUse five headings: Goal. Decisions, with reasons and rejected options. Current state. Open items, in priority order. Key facts.\n\nCopy names, numbers, dates and agreed wording exactly. Leave out how we got here. If you are unsure whether something was decided, list it under Open items. Maximum 250 words.",
+      "notes": [
+        "Written for a reader with no history",
+        "Exact values copied, not paraphrased",
+        "Uncertain items go under open, not decided"
+      ],
+      "narration": "The prompt on screen asks for exactly that. Three details make it work. It names the reader as an assistant that has seen none of the chat, which stops the summary from leaning on shared history. It asks for exact values to be copied, since summaries paraphrase by default. And it tells the model where to put anything uncertain: under open items, so a maybe is not promoted to a decision."
+    },
+    {
+      "type": "prompt",
+      "heading": "The handoff, ready to check",
+      "label": "Model output",
+      "text": "Goal: launch a paid tier of The Slow Garden newsletter on May 6.\n\nDecisions: 8 dollars a month (10 judged too high for a first offer; 5 rejected as below cost). No annual plan at launch. The free weekly issue continues.\n\nCurrent state: landing page copy, version 3, approved. Welcome emails 1 and 2 of 5 written.\n\nOpen items: 1. Welcome emails 3 to 5. 2. Refund policy wording. 3. Launch-day posts.\n\nKey facts: 4,200 free subscribers. Paid perks: monthly planting calendar and a question thread. Tagline: \"Grow slower, grow better.\"",
+      "notes": [
+        "Rejected prices are on record",
+        "The count and the tagline are exact",
+        "Read it against the chat before you leave"
+      ],
+      "narration": "Here is the result. Notice the price line: it records what was chosen and what was turned down, with reasons. The subscriber count and the tagline are exact. Now the step people skip. Read the summary against the conversation before you leave. The model may have dropped a decision or stated something more firmly than you did. Fixing that takes a minute here and is much harder once the old chat is out of sight."
+    },
+    {
+      "type": "chat",
+      "heading": "Starting the fresh conversation",
+      "turns": [
+        { "role": "user", "text": "Below is a handoff summary from an earlier conversation. Read it, tell me in two lines what the next step is, then wait. (summary pasted)" },
+        { "role": "ai", "text": "Next step: draft welcome emails 3 to 5 for the paid tier, 8 dollars a month, launching May 6. After that, the refund policy wording." },
+        { "role": "user", "text": "Right. Write email 3. Match the voice of the approved landing page, pasted below." }
+      ],
+      "narration": "Then start fresh. Paste the summary and ask the new chat to state the next step before doing anything. That short playback confirms the handoff landed. After that, attach what the next step needs in full. A summary carries state, not the work itself. If the next email must match the approved landing page, paste the landing page. Describing it will not do."
+    },
+    {
+      "type": "bullets",
+      "heading": "Compaction loses detail. Plan for it",
+      "items": [
+        "Keep the old chat until the new one is working",
+        "Carry exact text as text, not as a description",
+        "Compact at a milestone, before quality slips",
+        "Short chat going well? Leave it alone"
+      ],
+      "narration": "Compaction loses detail by design, so protect yourself. Keep the old conversation until the new one is working. Carry exact text as text. Compact at a natural break, such as a finished milestone, and do it before quality has slipped, because a degraded context writes a degraded summary. And if a chat is short and going well, leave it alone. A handoff is for long work. There is no need to turn it into a ritual."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Long conversation? Summarize, then continue in a fresh chat",
+        "Goal, decisions, current state, open items, key facts",
+        "Copy exact values. Record reasons and rejected options",
+        "Check the summary before you rely on it"
+      ],
+      "narration": "To recap. When a conversation gets long, compact it: write a handoff summary and continue in a fresh chat. Cover the goal, decisions with reasons, current state, open items and key facts, with exact values copied. Check the summary before you rely on it. In the exercise, you will compact one of your own long conversations and continue the work from the summary alone."
+    }
+  ],
+  "takeaways": [
+    "Compaction swaps a long history for a short handoff summary and continues in a clean context.",
+    "A handoff covers five things: goal, decisions with reasons, current state, open items and key facts.",
+    "Summaries paraphrase by default, so have names, numbers, dates and agreed wording copied exactly.",
+    "Read and correct the summary before you leave, and compact before the conversation has degraded."
+  ],
+  "template": {
+    "title": "Handoff summary request",
+    "body": "We will continue this work in a new conversation. Write a handoff summary for an assistant that has seen none of this chat. Use these headings:\n\nGoal: what we are trying to achieve, and by when\nDecisions: what is settled, with the reason for each, including options we rejected\nCurrent state: what exists now, and which version is current\nOpen items: what is unresolved or next, in priority order\nKey facts: names, numbers, dates and agreed wording, copied exactly\n\nLeave out how we got here. If you are unsure whether something was decided, put it under Open items. Maximum [WORD LIMIT] words. The next step will be [NEXT TASK]."
+  },
+  "exercise": {
+    "task": "Open a long conversation of yours that is still an active piece of work. Ask for a handoff summary with five headings: goal, decisions, current state, open items and key facts. Read it against the conversation and correct anything wrong or missing. Then start a new chat, paste the corrected summary, ask the model to state the next step, and continue the work there.",
+    "checklist": [
+      "The summary has all five parts and would make sense to someone who never saw the chat",
+      "Decisions include at least one reason or one rejected option",
+      "Names, numbers and dates match the original conversation exactly",
+      "You corrected or added at least one item before using it",
+      "The new chat stated the right next step from the summary alone"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A handoff summary contains the line: We discussed pricing and reached a conclusion. Why is this a weak line?",
+      "options": [
+        "It is far too short to count as a useful part of any handoff summary",
+        "It records that a decision happened, not what it was or why",
+        "It should have been written as a bullet point instead of a sentence",
+        "It mentions pricing, which belongs under Key facts and nowhere else"
+      ],
+      "answer": 1,
+      "why": "The new conversation needs the decision itself, the exact price and the reason. Without them it may reopen the question or guess."
+    },
+    {
+      "q": "When is the best moment to compact a long working conversation?",
+      "options": [
+        "Only once the tool refuses to accept more messages",
+        "After every single reply, to keep the context minimal",
+        "In the middle of a draft, while the details are fresh",
+        "At a natural break, before quality has visibly slipped"
+      ],
+      "answer": 3,
+      "why": "A milestone gives a clean state to describe, and a context that is still healthy produces a more accurate summary than one already showing rot."
+    },
+    {
+      "q": "You start a fresh chat from a handoff summary. In the first draft, the agreed tagline comes back slightly reworded. What most likely went wrong?",
+      "options": [
+        "Fresh chats are set up to reword taglines for the sake of variety",
+        "The new chat has a different personality from the one you left behind",
+        "The summary paraphrased the tagline instead of copying it exactly",
+        "The summary was too long for the model to read all the way through"
+      ],
+      "answer": 2,
+      "why": "Exact wording survives a handoff only if it is carried word for word. Summaries paraphrase by default, so key facts should be copied, not described."
+    }
+  ]
+}

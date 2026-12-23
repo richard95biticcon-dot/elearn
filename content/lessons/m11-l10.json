@@ -1,0 +1,139 @@
+{
+  "id": "m11-l10",
+  "title": "Compression Tactics: Chain of Density",
+  "summary": "Rewrite a summary in rounds so it packs in more key specifics at the same length, and aim it at a named reader and purpose.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Compression Tactics: Chain of Density",
+      "sub": "More substance in the same space, one rewrite at a time.",
+      "narration": "You paste in a forty-page annual report and ask for a summary. Back comes a paragraph telling you the report reviews performance, discusses challenges and offers recommendations. Every word is true, and you have learned nothing. The summary describes the report instead of telling you what it says. Ask for a shorter one and it gets emptier. Ask for a longer one and it pads. There is a third dial, and it is called density."
+    },
+    {
+      "type": "compare",
+      "heading": "Same length, different density",
+      "left": { "label": "Sparse", "text": "This report reviews the bike-share program's overall performance over the past year. It discusses ridership trends, financial results and operational challenges. The program grew in several areas, although some issues remain. The report closes with several recommendations and outlines possible next steps for the city to consider going forward." },
+      "right": { "label": "Dense", "text": "Harbor Cycle logged 412,000 rides last year, up 18%, helped by 14 new docks near the university. Fares covered 61% of costs; the city paid the 1.1 million euro gap. Vandalism kept one bike in nine off the road. The report asks the council for 30 e-bikes and a three-year contract." },
+      "verdict": "Both are about 50 words. Only one could stand in for the report.",
+      "narration": "Look at two summaries of the same report, the annual review of a city bike-share program. They are the same length. The left one is made of general words: trends, challenges, next steps. The right one is made of specifics: how many rides, what share of costs fares covered, what the report asks the council for. Density is the amount of real information per sentence. The technique for raising it is called chain of density."
+    },
+    {
+      "type": "diagram",
+      "heading": "The chain of density loop",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Summarize", "sub": "A fixed length, for example 60 words" },
+        { "label": "Find what is missing", "sub": "1 to 3 key specifics from the source" },
+        { "label": "Rewrite at the same length", "sub": "Add them by cutting filler" }
+      ],
+      "caption": "Usually three to five rounds. The length never grows.",
+      "narration": "The loop works like this. Start with a short summary at a fixed length. Then have the model compare it with the source and name one to three important specifics that are missing: a figure, a name, a decision, a cause. Next it rewrites the summary to include them without getting any longer. To make room, filler has to go. Repeat a few times, and each round trades general wording for substance."
+    },
+    {
+      "type": "prompt",
+      "heading": "Chain of density in one prompt",
+      "label": "Prompt",
+      "text": "<report>\n[the full report text]\n</report>\n\nSummarize the report above in 60 words. Then improve the summary 4 times. In each round:\n1. List 1 to 3 important specifics from the report that the current summary lacks: figures, names, decisions, causes.\n2. Rewrite the summary to include them. Keep it at 60 words by cutting filler and merging phrases.\n3. Keep every specific from earlier rounds.\n\nUse only information from the report. Label the rounds 1 to 5.",
+      "notes": [
+        "Material first, instructions after",
+        "Fixed length: facts must displace filler",
+        "Labeled rounds, so you can choose"
+      ],
+      "narration": "Here it is as a single prompt. The report sits at the top inside tags, with the instructions after it. The length is fixed at sixty words, and that fixed length is the engine: a new fact can only enter if something vaguer leaves. Each round must keep what earlier rounds gained. And the rounds are labeled, because you will want to read all five and choose, not simply take the last."
+    },
+    {
+      "type": "bullets",
+      "heading": "Pick the round, check the facts",
+      "items": [
+        "The densest round is not always the best: it can read like a telegram",
+        "A middle round often balances substance and readability",
+        "Every added figure is a chance for error: check it against the source",
+        "The model needs the full source text in the chat"
+      ],
+      "narration": "Two cautions. First, denser is not automatically better. By the final round, sentences can get so packed that they are tiring to read. Skim the rounds and pick the one that balances substance and ease, which is often one from the middle. Second, every specific is a claim. A figure copied wrongly looks just as confident as a correct one, so check your chosen round against the report before you pass it on."
+    },
+    {
+      "type": "chat",
+      "heading": "Which specifics? Name the reader",
+      "turns": [
+        { "role": "user", "text": "Same report, 60 words. Reader: a council member voting on next year's subsidy. Lead with what affects that vote." },
+        { "role": "ai", "text": "Fares covered 61% of Harbor Cycle's costs last year; the city paid the 1.1 million euro gap. The operator requests a three-year contract and 30 e-bikes..." },
+        { "role": "user", "text": "Now for a resident deciding whether to buy an annual pass." },
+        { "role": "ai", "text": "Rides rose 18% and 14 docks opened near the university. One bike in nine was out of service through vandalism, so check your nearest dock before you buy..." }
+      ],
+      "narration": "Density raises a question: which specifics are the key ones? That depends on the reader. A council member voting on the subsidy needs the cost figures and the request. A resident thinking about an annual pass needs to know about docks and broken bikes. Same report, same length, different facts. So name the reader and what they will do with the summary. That tells the model what to spend its sixty words on."
+    },
+    {
+      "type": "bigidea",
+      "text": "Fix the length. Then make every sentence earn its place with a specific.",
+      "sub": "The quick version: one follow-up that swaps general statements for facts.",
+      "narration": "You do not always need five rounds. Often a single follow-up does most of the work: rewrite this at the same length, replacing every general statement with a specific from the source. Save the full chain for summaries that matter, such as a briefing others will act on. It takes longer and produces more output. For the quick gist of a short article, a plain summary request is fine."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Hold the length steady and add missing specifics each round",
+        "Read every round and pick the one that reads well",
+        "Check the figures in your chosen round against the source",
+        "Name the reader and purpose so the right facts get the space"
+      ],
+      "narration": "So remember the third dial. Hold the length steady and raise the density, one round at a time. Pick the round that reads well, check its figures against the source, and tell the model who the summary is for. In the exercise you will run the chain on a long text you actually need to understand."
+    }
+  ],
+  "takeaways": [
+    "Chain of density rewrites a summary in rounds, adding missing specifics while the length stays fixed.",
+    "A fixed length is what forces filler out: a new fact can only enter if something vaguer leaves.",
+    "The densest round is not always the most useful. Choose one that is still easy to read.",
+    "Name the reader and purpose, and verify the specifics against the source before sharing."
+  ],
+  "template": {
+    "title": "Chain of density summary",
+    "body": "<source>\n[PASTE THE FULL TEXT]\n</source>\n\nReader: [WHO WILL READ THE SUMMARY]\nPurpose: [WHAT THEY WILL DECIDE OR DO WITH IT]\n\nSummarize the source above in [NUMBER] words for that reader. Then improve the summary [NUMBER OF ROUNDS, USUALLY 3 TO 5] times. In each round:\n1. List 1 to 3 specifics from the source that this reader needs and the current summary lacks: figures, names, dates, decisions, causes.\n2. Rewrite the summary to include them at the same length. Make room by cutting filler and merging phrases.\n3. Keep every specific from earlier rounds.\n\nUse only information from the source. Label each round. After the last one, say which round you would send to this reader and why."
+  },
+  "exercise": {
+    "task": "Find a long text you actually need to understand: a report, a long article, a policy, meeting minutes. Paste it into an AI chat with the chain of density template, naming a real reader and purpose. Read all the rounds, pick the one that balances substance and readability, and check three of its specifics against the source.",
+    "checklist": [
+      "Your prompt fixed a word count and kept it the same across rounds",
+      "You named a reader and what they will do with the summary",
+      "Later rounds contain more names, figures or decisions than round one",
+      "You chose a round on purpose instead of taking the last by default",
+      "You verified at least three specifics against the source text"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A summary reads: \"The study explores several factors and presents important findings.\" What is the chain of density fix?",
+      "options": [
+        "Ask for a summary twice as long with more detail in it",
+        "Ask for a summary half as long to remove the fluff",
+        "Ask the model to make the summary more engaging to read",
+        "Rewrite at the same length, adding missing specifics"
+      ],
+      "answer": 3,
+      "why": "Chain of density holds the length constant and swaps general wording for specifics from the source, round by round. Changing only the length adds no substance."
+    },
+    {
+      "q": "You run five rounds. Round 5 has the most facts but is exhausting to read. What should you do?",
+      "options": [
+        "Use round 5, since the densest summary is always the best",
+        "Go back to round 1, since density has clearly failed",
+        "Pick an earlier round that balances facts and ease",
+        "Run five more rounds until it becomes readable again"
+      ],
+      "answer": 2,
+      "why": "Density has a cost in readability. The useful version is the one your reader can absorb, which is often a middle round."
+    },
+    {
+      "q": "Two people need a 60-word summary of the same audit report: the finance director and a new intern. What should differ between your two prompts?",
+      "options": [
+        "The named reader and purpose, which change the facts chosen",
+        "Nothing: a dense summary is the same for every reader",
+        "Only the word count: an intern needs a longer summary",
+        "Only the tone: friendlier wording for the intern's version"
+      ],
+      "answer": 0,
+      "why": "Which specifics count as key depends on who is reading and what they will do. Naming the reader and purpose guides how the limited words are spent."
+    }
+  ]
+}

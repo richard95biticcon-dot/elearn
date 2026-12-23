@@ -1,0 +1,151 @@
+{
+  "id": "m23-l07",
+  "title": "Working with Coding Agents",
+  "summary": "Brief a coding agent like a contractor, with goal, context, constraints, definition of done and verification, and have it explore before editing.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Working with Coding Agents",
+      "sub": "Brief it like a contractor, not like a search box.",
+      "narration": "A coding agent can open your files, run commands and change code across a whole project while you fetch a coffee. So a one-line request no longer returns one answer you can read. It returns twenty edits you have to untangle. Picture hiring a contractor, saying fix up the kitchen, and leaving for the day. You would never do that. You would brief them. An agent deserves the same."
+    },
+    {
+      "type": "bullets",
+      "heading": "What changes when the AI can act",
+      "items": [
+        "It reads files and runs commands on its own",
+        "It makes many decisions between your messages",
+        "Its mistakes land in your project, not in a chat window",
+        "The brief is your main means of control"
+      ],
+      "narration": "An agent works in a loop: read, decide, act, check, repeat. Every pass involves choices you never see, such as which file to open, whether to add a library, when to stop. Your brief is the only guidance it carries through all of them. A constraint you did not write down does not exist for the agent. That is why the brief matters more here than in an ordinary chat."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The contractor brief",
+      "parts": [
+        { "kind": "goal", "text": "When a coordinator cancels a shift, every volunteer signed up for it gets an email. Today they find out by showing up." },
+        { "kind": "context", "text": "Reminder emails already work: see the mailer in app/notifications. Shifts are cancelled in app/shifts/cancel.py." },
+        { "kind": "constraints", "text": "Reuse the existing mailer. No new dependencies. Do not change the database schema." },
+        { "kind": "check", "label": "Definition of done", "text": "One email per volunteer per cancelled shift. No email for a shift nobody signed up for. New tests cover both cases." },
+        { "kind": "check", "label": "How to verify", "text": "Run make test. Then cancel a shift in the local app and confirm the email appears in the mail log." }
+      ],
+      "narration": "Here is a brief for a food bank's volunteer scheduling app. The goal states the outcome and why it matters. Context points to code that already exists, so the agent reuses it. Constraints say what it may not do. The definition of done describes the finished behavior in terms anyone could observe. And the verify line gives the agent commands to run, so it can check its own work before reporting."
+    },
+    {
+      "type": "table",
+      "heading": "Leave a part out, and this happens",
+      "columns": ["Missing part", "Typical result"],
+      "rows": [
+        ["Goal", "Does what you typed, misses what you meant"],
+        ["Context", "Rebuilds something your project already has"],
+        ["Constraints", "Adds libraries, edits files you wanted left alone"],
+        ["Definition of done", "Stops too early, or keeps adding extras"],
+        ["How to verify", "Says it works without having checked"]
+      ],
+      "narration": "Each part prevents a specific failure. Without the goal, the agent satisfies the wording and misses the point. Without context, it rebuilds something you already have. Without constraints, it helps itself to new libraries and unrelated files. Without a definition of done, it stops early or keeps adding extras. Without a way to verify, it reports success on faith. When an agent session disappoints, this table usually tells you which line was missing."
+    },
+    {
+      "type": "diagram",
+      "heading": "Explore first, edit second",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Explore", "sub": "Read the relevant code. No edits." },
+        { "label": "Report", "sub": "How it works today, and any surprises" },
+        { "label": "You correct", "sub": "Fix misunderstandings in one message" },
+        { "label": "Edit", "sub": "Make the change" },
+        { "label": "Verify", "sub": "Run the checks, show the results" }
+      ],
+      "caption": "Reading is cheap and reversible. Editing on a wrong assumption is neither.",
+      "narration": "One more instruction belongs in nearly every brief: explore before you edit. An agent that starts changing files right away is working from assumptions about a project it has not read. Ask it to read the relevant code first and report how things work today, with no changes. Its report shows you whether it understood. If it did not, you correct it in one message instead of unpicking an afternoon of edits."
+    },
+    {
+      "type": "chat",
+      "heading": "What exploring turns up",
+      "turns": [
+        { "role": "user", "text": "Before editing, read the cancel flow and the mailer. Tell me how they work and anything that surprises you." },
+        { "role": "ai", "text": "Cancelling sets a status on the shift. The mailer sends through a queue. One surprise: recurring shifts are cancelled by a separate function, cancel_series." },
+        { "role": "user", "text": "Good catch. Cover both paths, with a test for each. Go ahead." }
+      ],
+      "narration": "In this exchange the exploration earns its keep. The agent reads the code and reports a second way to cancel shifts that you had forgotten about. Had it gone straight to editing, you would have received a feature that works in your test and silently skips every recurring shift. A minute of reading surfaced it, and one sentence from you widened the job to cover both."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep the job the right size",
+      "items": [
+        "One feature or fix per session",
+        "Ask for a pause and a summary at natural checkpoints",
+        "Off course? Stop it and restart with a better brief",
+        "A tiny, obvious change needs one clear sentence, not a brief"
+      ],
+      "narration": "Finally, size. Give an agent one feature or one fix at a time, so the result stays reviewable. For longer jobs, ask it to pause and summarize at checkpoints. When a session wanders off course, stopping and restarting with a sharper brief usually beats arguing with it. And keep it proportionate. Changing a button label needs one clear sentence, not a brief."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Brief an agent the way you would brief a contractor",
+        "Goal, context, constraints, definition of done, how to verify",
+        "Have it explore and report before it edits",
+        "One reviewable job per session"
+      ],
+      "narration": "So, the essentials. An agent makes many unseen decisions, and your brief guides all of them. Give it the goal, the context, the constraints, a definition of done and a way to verify. Have it read and report before it changes anything. Keep each job small enough to review. In the exercise, you will write a full brief for a change of your own and test it for gaps."
+    }
+  ],
+  "takeaways": [
+    "An agent makes many decisions you never see. The brief is what guides them.",
+    "A full brief has a goal, context, constraints, a definition of done and a way to verify.",
+    "Have the agent read the code and report how it works before it edits anything.",
+    "Keep each job small enough to review, and restart with a better brief when it drifts."
+  ],
+  "template": {
+    "title": "Coding agent brief",
+    "body": "Goal: [WHAT SHOULD BE TRUE WHEN YOU FINISH, AND WHY IT MATTERS]\n\nContext: [WHERE THE RELEVANT CODE LIVES, AND WHAT ALREADY EXISTS THAT YOU SHOULD REUSE]\n\nConstraints: [THINGS NOT TO ADD, FILES OR AREAS NOT TO TOUCH, STYLE TO FOLLOW]\n\nDefinition of done: [OBSERVABLE BEHAVIOR, AND THE TESTS THAT MUST EXIST AND PASS]\n\nHow to verify: [COMMANDS TO RUN, AND WHAT TO CHECK BY HAND]\n\nBefore editing anything: read the relevant files and tell me how this part works today, what you intend to change, and anything that surprises you. Wait for my go-ahead.\n\nWhen finished: summarize what you changed file by file, show the test output, and list anything you were unsure about."
+  },
+  "exercise": {
+    "task": "Pick a change you would want made to a real or imagined project, or rewrite the starter. Write a full brief with goal, context, constraints, definition of done and how to verify, plus an explore-first instruction. If you have a coding agent, run it and read its exploration report before approving. If not, paste the brief into a chat assistant and ask what a contractor would still need to know.",
+    "starter": "Add a dark mode to my app.",
+    "checklist": [
+      "The goal says what should be true at the end, and why",
+      "Context points to specific files, folders or existing features to reuse",
+      "Constraints name at least one thing the agent must not do",
+      "Done and verify are things that can be observed or run",
+      "The brief tells the agent to read and report before editing"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An agent adds a feature and installs a new email library, although your project already had a mailer. Which part of your brief was missing?",
+      "options": [
+        "A clearer statement of the overall goal",
+        "A stricter definition of when it is done",
+        "A command for running the project's tests",
+        "Context on what exists, and a rule against new libraries"
+      ],
+      "answer": 3,
+      "why": "The agent could not know a mailer existed or that new dependencies were unwelcome. Context and constraints are where the brief says so."
+    },
+    {
+      "q": "Why ask a coding agent to read the relevant files and report back before it edits anything?",
+      "options": [
+        "Reading the files first makes its later edits run faster",
+        "Agents cannot edit files they have not summarized",
+        "Its report reveals misunderstandings while they are cheap to fix",
+        "It keeps the agent occupied while you finish the brief"
+      ],
+      "answer": 2,
+      "why": "A wrong assumption corrected after a report costs one message. The same assumption discovered after the edits costs a rollback."
+    },
+    {
+      "q": "Which definition of done gives an agent the clearest stopping point?",
+      "options": [
+        "The search feature works properly for users",
+        "Search returns matching titles and the new tests pass",
+        "The code is clean and follows best practices",
+        "Everything is finished and nothing is broken"
+      ],
+      "answer": 1,
+      "why": "It describes observable behavior and a check that can be run. The others are judgments the agent cannot test itself against."
+    }
+  ]
+}

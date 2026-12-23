@@ -1,0 +1,139 @@
+{
+  "id": "m07-l10",
+  "title": "Making AI Writing Sound Human",
+  "summary": "Spot the tells of default AI prose and fix them with specific details, a defined voice, real examples and an edit pass.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Making AI Writing Sound Human",
+      "sub": "Specific details and a real voice, not tricks.",
+      "narration": "You have read it a hundred times. A post that opens with a sweeping statement about a changing world. Three adjectives in a row. A closing line that belongs on a greeting card. Readers notice, and once they do, they stop trusting the words. The cure is not a clever phrase that disguises the text. Writing sounds human when a particular person is saying particular things."
+    },
+    {
+      "type": "bullets",
+      "heading": "Four tells of default AI prose",
+      "items": [
+        "Stock phrases: \"a testament to\", \"more than just a job\"",
+        "Forced triads: \"dedication, passion and commitment\"",
+        "Uniform rhythm: every sentence the same medium length",
+        "Empty enthusiasm: \"truly incredible\", \"so excited\""
+      ],
+      "narration": "Four habits give default AI prose away. Stock phrases: ready-made expressions that could sit in any text about anything. Forced triads: lists of three that exist for the rhythm and not because there were three things. Uniform rhythm, where every sentence is the same medium length. And empty enthusiasm: praise with nothing behind it. People write this way too, usually when they have nothing specific to say. That is the clue to the fix."
+    },
+    {
+      "type": "bigidea",
+      "text": "Generic writing comes from generic input.",
+      "sub": "The model cannot supply the details only you know.",
+      "narration": "Here is why it happens. Given a thin prompt, a model produces the most probable version of the text, and the most probable farewell speech is the average of all farewell speeches. Averages contain no surprises. The model does not know that your colleague once fixed the label printer with a paperclip. Only you do. So the main ingredient in human-sounding writing is material, and it has to come from you."
+    },
+    {
+      "type": "compare",
+      "heading": "A farewell speech, two briefs",
+      "left": { "label": "Thin brief", "text": "Write a heartfelt farewell speech for my colleague Tomas, who is leaving after 9 years. Make it sound human and not like AI." },
+      "right": { "label": "Brief with material", "text": "Write a 2-minute farewell speech for Tomas, who is leaving our warehouse team after 9 years. I am his shift lead. I tease him, and I will miss him. True details to use: he fixed the label printer with a paperclip in 2019 and it still works; his lunch is labeled \"not yours, Greg\"; he trained 14 new starters. Use only these details. Invent nothing." },
+      "verdict": "\"Make it sound human\" is a wish. True details are the means.",
+      "narration": "Compare two briefs for the same speech. The left asks for heartfelt and human and gives the model nothing to be heartfelt about, so it reaches for stock sentiment. The right supplies true details, the speaker's relationship to Tomas, and the mix of teasing and affection. It also says to invent nothing. A model asked for a personal touch will happily make up an anecdote, and a made-up story at a real farewell is worse than a bland one."
+    },
+    {
+      "type": "steps",
+      "heading": "The four-part fix",
+      "steps": [
+        { "title": "Specific details", "text": "Names, numbers, moments: things only you would know." },
+        { "title": "A defined voice", "text": "Who is speaking, to whom, and how that person normally talks." },
+        { "title": "Real examples", "text": "True stories and cases from you. Ask the model not to invent any." },
+        { "title": "An edit pass", "text": "Read it aloud, cut the tells, add a line of your own." }
+      ],
+      "narration": "The fix has four parts. Specific details that only you would know. A defined voice, meaning who is speaking, to whom, and how that person talks. Plain, a bit gruff, short sentences is a voice. Engaging is not. Real examples that come from you, with a request not to invent others. And an edit pass, because no prompt removes the need to read the thing."
+    },
+    {
+      "type": "prompt",
+      "heading": "The edit pass as a prompt",
+      "label": "Prompt",
+      "text": "Edit the draft below. Keep every fact and the order of ideas.\n\n1. Replace any phrase that could appear in a speech about anyone with something specific from my notes, or cut it.\n2. Keep a list of three only where there really are three things.\n3. Vary sentence length. Let a short sentence follow a long one.\n4. Cut praise that has no example behind it.\n\nThen list the changes you made, so I can undo any I disagree with.\n\n<draft>\n[DRAFT]\n</draft>",
+      "notes": [
+        "Each instruction targets one tell",
+        "Says what to do, not only what to avoid",
+        "Changes are listed, so you stay in control"
+      ],
+      "narration": "The model can help with that edit. In the prompt on screen, each instruction targets one tell and says what to do in its place. That works better than a long list of banned words, which often just produces the next most common phrase. The final line asks for a list of changes, so you can undo any you disagree with. Then do the last pass yourself, aloud. Your ear catches what a prompt misses."
+    },
+    {
+      "type": "bullets",
+      "heading": "What this is, and what it is not",
+      "items": [
+        "The aim is writing worth reading, not passing a detector",
+        "Planted typos and odd word swaps make text worse",
+        "Routine messages can stay plain",
+        "If your name is on it, the final edit is yours"
+      ],
+      "narration": "A word on purpose. This lesson is about writing that serves a reader, not about slipping past detection tools. Tricks such as planted typos or odd word swaps make the text worse, because the real problem, that it says nothing in particular, is still there. Not everything needs a voice, either. A meeting reminder can be plain. And when your name is on the page, the final edit is yours to make."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Tells: stock phrases, forced triads, even rhythm, empty praise",
+        "Feed the model true, specific details and a defined voice",
+        "Tell it to invent nothing",
+        "Always do an edit pass, and read it aloud"
+      ],
+      "narration": "In short. Default AI prose is recognizable by stock phrases, forced triads, even rhythm and empty praise, and all four come from having nothing specific to say. Supply the specifics: true details, a defined voice, real examples. Tell the model to invent nothing. Then edit, aloud if you can. In the exercise you will rescue a generic draft with details only you could provide."
+    }
+  ],
+  "takeaways": [
+    "Default AI prose shows stock phrases, forced lists of three, uniform rhythm and empty enthusiasm.",
+    "Those tells come from a lack of specifics. Supply true details the model could not know.",
+    "Define the voice concretely, and tell the model not to invent anecdotes or facts.",
+    "Finish with an edit pass and read the text aloud. The goal is a better read, not evading detectors."
+  ],
+  "template": {
+    "title": "Human-sounding draft brief",
+    "body": "Write [WHAT] for [READER OR AUDIENCE].\n\nWho is speaking: [YOU, YOUR ROLE, YOUR RELATIONSHIP TO THE READER OR SUBJECT]\nHow I talk: [TWO OR THREE CONCRETE TRAITS, SUCH AS SHORT SENTENCES, DRY HUMOR, NO BUZZWORDS]\n\nTrue details to use:\n- [SPECIFIC DETAIL, STORY OR NUMBER]\n- [SPECIFIC DETAIL, STORY OR NUMBER]\n- [SPECIFIC DETAIL, STORY OR NUMBER]\n\nUse only these details. Do not invent anecdotes, quotes or facts. If you need something I have not given you, ask me.\nVary sentence length. Leave out any sentence that could appear in a piece about anyone else.\nLength: [LENGTH]"
+  },
+  "exercise": {
+    "task": "Send the starter to an AI chat tool with no extra detail and mark the tells in what comes back: stock phrases, lists of three, even rhythm, empty praise. Then rewrite the prompt for a real person you know: add three true details, say who is speaking and how you talk, and tell the model to invent nothing. Run it, read the result aloud and edit at least three lines by hand.",
+    "starter": "Write a short thank-you note to a colleague who helped me with a project.",
+    "checklist": [
+      "You found at least three tells in the first draft",
+      "Your rewrite contains three true, specific details",
+      "It describes the speaker and the voice in concrete terms",
+      "It tells the model not to invent stories or facts",
+      "You read the final version aloud and changed at least three lines yourself"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A draft says: \"Maria is a dedicated, passionate and hardworking colleague whose impact cannot be overstated.\" What is the best way to improve it?",
+      "options": [
+        "Ask the model to make it sound a lot less like AI wrote it",
+        "Give the model a true story about Maria to use instead",
+        "Swap the three adjectives for less common synonyms",
+        "Add a typo or two so that it feels more natural"
+      ],
+      "answer": 1,
+      "why": "The sentence is generic because the model had nothing specific to say. A real detail replaces the empty praise. Synonyms and typos leave the emptiness in place."
+    },
+    {
+      "q": "You ask for a wedding toast with \"a funny personal story\" but supply no stories. What is the main risk?",
+      "options": [
+        "The model invents an anecdote that never happened",
+        "The model declines to write any toast at all",
+        "The toast comes back far too short to be used",
+        "The model writes the toast in the wrong language entirely"
+      ],
+      "answer": 0,
+      "why": "Asked for a personal touch without material, a model will fill the gap with plausible fiction. Supply the real stories and tell it to invent nothing."
+    },
+    {
+      "q": "Which instruction is most likely to fix flat, even rhythm in a draft?",
+      "options": [
+        "Do not sound robotic or repetitive in this draft",
+        "Make the writing more engaging and more dynamic",
+        "Vary sentence length: a short one after a long one",
+        "Rewrite this draft with a higher level of creativity"
+      ],
+      "answer": 2,
+      "why": "It names an observable change the model can carry out. The other options describe an impression and leave the model to guess what would produce it."
+    }
+  ]
+}

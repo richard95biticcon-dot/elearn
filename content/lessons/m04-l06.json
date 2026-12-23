@@ -1,0 +1,140 @@
+{
+  "id": "m04-l06",
+  "title": "JSON and Schema-Style Prompts",
+  "summary": "Use JSON to hand over structured data and to describe the output shape you want, while keeping instructions in plain language.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "JSON and Schema-Style Prompts",
+      "sub": "Structure for data. Plain language for instructions.",
+      "narration": "A freelance designer photographs a month of receipts and wants them in a spreadsheet. She asks an assistant to pull out the details, and it does, as friendly paragraphs. Vendor here, total there, a different order each time. Nothing a spreadsheet can swallow. When the output is going to a program instead of a person, you need a format that machines read, and the most common one is JSON."
+    },
+    {
+      "type": "bullets",
+      "heading": "JSON in thirty seconds",
+      "items": [
+        "Named fields: each key has a value",
+        "Values are text, numbers, true or false, lists or nested groups",
+        "Strict syntax, so programs can read it without guessing",
+        "Models read and write it comfortably"
+      ],
+      "narration": "JSON is a way of writing data as named fields. Each field has a key, which is its name, and a value: some text, a number, true or false, a list, or another group of fields nested inside. The syntax is strict, and that is the point. A program can read it without guessing. Models have seen enormous amounts of JSON, so they both read it and write it comfortably."
+    },
+    {
+      "type": "prompt",
+      "heading": "Use one: JSON as input",
+      "label": "Prompt",
+      "text": "Here are three expenses from my records.\n\n[\n  {\"id\": 1, \"vendor\": \"Papier & Co\", \"date\": \"2025-03-04\", \"total\": 42.80},\n  {\"id\": 2, \"vendor\": \"Papier and Co.\", \"date\": \"2025-03-04\", \"total\": 42.80},\n  {\"id\": 3, \"vendor\": \"Rail North\", \"date\": \"2025-03-06\", \"total\": 18.50}\n]\n\nWhich of these look like duplicate entries? Give the ids and your reason in one sentence.",
+      "notes": [
+        "Every value is labeled by its key",
+        "Records are clearly separate",
+        "The question stays in plain language"
+      ],
+      "narration": "First use: handing over data. If your information already has fields, such as rows exported from a spreadsheet or records from an app, JSON keeps every value attached to its label. On screen are three expense records. The model does not have to work out which number is the total, or where one record ends. And notice what is not in JSON: the question. The data is structured. The request is an ordinary sentence."
+    },
+    {
+      "type": "prompt",
+      "heading": "Use two: JSON as an output spec",
+      "label": "Prompt",
+      "text": "Extract the details from the receipt text below.\n\nReturn only a JSON object with exactly these keys:\n{\n  \"vendor\": string,\n  \"date\": \"YYYY-MM-DD\",\n  \"total\": number, no currency symbol,\n  \"currency\": three-letter code,\n  \"category\": one of \"travel\", \"software\", \"supplies\", \"other\"\n}\nIf a value is not on the receipt, use null. Do not guess.\n\n<receipt>\n[receipt text]\n</receipt>",
+      "notes": [
+        "Key names and value types spelled out",
+        "Allowed values listed",
+        "A rule for missing data"
+      ],
+      "narration": "Second use: describing the output. Instead of saying give me the details, you show the exact shape: the key names, the type of each value, the date pattern, the allowed categories. This sketch is not strict JSON itself, and that is fine. It is a description for the model. Two lines do a lot of work. One asks for the object and nothing else. The other says what to do when a value is missing, which removes the temptation to invent one."
+    },
+    {
+      "type": "compare",
+      "heading": "The pitfall: instructions stuffed into JSON",
+      "left": {
+        "label": "Everything in JSON",
+        "text": "{\n  \"role\": \"expert accountant\",\n  \"task\": \"categorize expenses\",\n  \"rules\": \"be careful, trains and taxis are travel unless it was a client lunch, then maybe other, and software means subscriptions, also add notes if unsure\",\n  \"tone\": \"professional\"\n}"
+      },
+      "right": {
+        "label": "Plain rules, JSON for data",
+        "text": "Categorize each expense.\n\nTrain, taxi and flight costs are travel. Subscriptions and app purchases are software. If an expense fits two categories, choose the one that matches the vendor's main business and add a short note.\n\nReturn JSON for each: {\"id\": number, \"category\": string, \"note\": string or null}"
+      },
+      "verdict": "JSON holds fields well. It holds reasons, exceptions and priorities badly.",
+      "narration": "Now the pitfall. You may have seen prompts written entirely as JSON, with the task, the tone and the rules each crammed into a field. It looks rigorous. But instructions are not data. They have reasons, exceptions and an order of importance, and those need sentences. Squeezed into one quoted string, the rule on the left is harder to read, harder to edit, and no clearer to the model. Keep instructions in plain language, and use JSON for the parts that really are fields."
+    },
+    {
+      "type": "table",
+      "heading": "Where JSON fits",
+      "columns": ["Part of the prompt", "Best written as"],
+      "rows": [
+        ["Records with named fields", "JSON, or a simple table"],
+        ["The shape of output a program will read", "A JSON sketch with keys and types"],
+        ["Rules, reasons and exceptions", "Plain sentences"],
+        ["A long document or email", "Plain text inside delimiters"]
+      ],
+      "narration": "As a guide. Records with named fields: JSON works well, and so does a simple table. Output that a program will read: describe it as JSON with keys and types. Rules, reasons and exceptions: write sentences. A long document: leave it as text and fence it off. One more caution. Asking for JSON in a prompt makes valid JSON likely, not certain. If code depends on it, check the result, and use your tool's structured output feature if it has one."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "JSON suits data with named fields",
+        "Describe output with keys, types and allowed values",
+        "Say what to return when a value is missing",
+        "Keep instructions in plain language"
+      ],
+      "narration": "To recap. JSON is for data. Use it to hand over records, and to describe the output you want with exact keys, types and allowed values. Always say what to return when a value is missing. Keep your instructions in plain language, where reasons and exceptions have room. In the exercise you will write an extraction prompt with a JSON output spec and test it on awkward input."
+    }
+  ],
+  "takeaways": [
+    "JSON keeps each value attached to its label, which suits records and structured data.",
+    "To get structured output, show the exact keys, value types and allowed values you want.",
+    "Tell the model what to return when a value is missing, so it does not invent one.",
+    "Instructions with reasons and exceptions read better as plain sentences than as JSON strings."
+  ],
+  "template": {
+    "title": "JSON output spec",
+    "body": "[TASK IN PLAIN LANGUAGE, SAYING WHAT TO EXTRACT OR PRODUCE]\n\nReturn only a JSON object with exactly these keys:\n{\n  \"[KEY 1]\": [TYPE OR FORMAT],\n  \"[KEY 2]\": [TYPE OR FORMAT],\n  \"[KEY 3]\": one of [ALLOWED VALUES]\n}\nIf a value is not present in the input, use null. Do not guess.\n\n<input>\n[THE TEXT OR DATA TO PROCESS]\n</input>"
+  },
+  "exercise": {
+    "task": "Pick a kind of messy text you deal with: receipts, event announcements, job ads, order emails. Write a prompt that extracts four or five fields into JSON. Spell out each key, its type or format, any allowed values, and what to return when a value is missing. Keep your instructions as plain sentences. Test it on two real texts, including one where a field is absent.",
+    "checklist": [
+      "Your instructions are plain sentences, not JSON strings",
+      "Every key has a stated type or format",
+      "At least one key has a fixed list of allowed values",
+      "The prompt says what to return when a value is missing",
+      "The output for the incomplete text used null instead of a guess"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt asks for receipt data 'as JSON'. Across ten receipts the model uses 'total', 'amount' and 'price' for the same field. What is the most direct fix?",
+      "options": [
+        "Ask the model to be more consistent next time",
+        "Rewrite all of the instructions as one JSON object",
+        "Add a role such as senior data engineer",
+        "List the exact key names and types the output must use"
+      ],
+      "answer": 3,
+      "why": "The prompt never fixed the key names, so each run chose its own. Spelling out the exact keys removes the choice."
+    },
+    {
+      "q": "Which part of a prompt is the weakest fit for JSON?",
+      "options": [
+        "Twenty customer records exported from a spreadsheet",
+        "The list of fields you want back from an extraction",
+        "A rule with two exceptions and the reason behind it",
+        "A product record with a name, a price and a stock level"
+      ],
+      "answer": 2,
+      "why": "Reasons and exceptions need sentences. Forced into a quoted string they become harder to read and edit, with no gain in clarity."
+    },
+    {
+      "q": "Your extraction prompt returns a made-up date whenever a receipt has none. Which added line addresses that?",
+      "options": [
+        "If a value is not on the receipt, use null. Do not guess.",
+        "Dates are extremely important, so never get them wrong.",
+        "Return the date as a string in every single case.",
+        "Think carefully about the date before you answer."
+      ],
+      "answer": 0,
+      "why": "Without a rule for missing data, the model fills the required field with something plausible. An explicit null gives it an honest way out."
+    }
+  ]
+}

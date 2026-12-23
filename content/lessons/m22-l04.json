@@ -1,0 +1,146 @@
+{
+  "id": "m22-l04",
+  "title": "ReAct: Reason, Act, Observe",
+  "summary": "Recognise the reason, act, observe rhythm in an agent's work, and prompt for the beat that gets skipped most: reading the result.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "ReAct: Reason, Act, Observe",
+      "sub": "The rhythm underneath every agent, and the beat that gets skipped.",
+      "narration": "A plumber does not replace every pipe in the house and hope. They form a guess, open one valve, look at what happens, and decide the next move from that. Agents work best the same way. The pattern has a name, ReAct, short for reason and act, and it is the basic rhythm behind nearly every agent you will use."
+    },
+    {
+      "type": "diagram",
+      "heading": "One beat of the rhythm",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Reason", "sub": "What do I know, and what is the most useful next step?" },
+        { "label": "Act", "sub": "One tool call: a search, a query, a file read" },
+        { "label": "Observe", "sub": "Read what came back. Did it match the guess?" }
+      ],
+      "caption": "Each observation becomes the starting point for the next round of reasoning.",
+      "narration": "Three moves, repeated. Reason: given the goal and what is known so far, choose the most useful next step. Act: make one tool call. Observe: read the result and take it seriously. Then reason again, now holding one more fact. The point is to interleave thinking and doing, so the plan is corrected by evidence while the work is still under way, not after it has gone wrong."
+    },
+    {
+      "type": "chat",
+      "heading": "Why did signups drop?",
+      "turns": [
+        { "role": "user", "text": "Newsletter signups fell last week. Find out why." },
+        { "role": "ai", "text": "First I need to know when the drop began. Pulling daily signups for the last 14 days." },
+        { "role": "tool", "text": "Mon 3rd: 41. Tue 4th: 12. Wed 5th: 9. Thu 6th: 11. Earlier days: 35 to 44." },
+        { "role": "ai", "text": "A sudden drop on Tuesday points to a change, not a trend. Checking the site change log for Monday and Tuesday." },
+        { "role": "tool", "text": "Tue 4th, 09:10: homepage redesign published. Signup form moved from header to footer." }
+      ],
+      "narration": "Watch the rhythm in this run. The agent reasons that timing matters, so it pulls daily numbers. The observation shows a cliff on Tuesday, not a slow slide. That one fact changes the next step. It stops wondering about seasons and trends, and goes looking for something that changed on Tuesday. There it is: the signup form was moved. Had it skimmed that first result, it might have spent an hour analysing email content instead."
+    },
+    {
+      "type": "bigidea",
+      "text": "An action only counts once its result has been read.",
+      "sub": "Observation is what keeps an agent tied to reality.",
+      "narration": "The model's reasoning is a prediction about the world. A tool result is a report from it. Observation is where the two meet, and where the agent finds out it was wrong. Most failures in this rhythm are failures to observe: assuming a call worked, acting on what was expected instead of what came back, or pressing on with a plan the evidence has already contradicted."
+    },
+    {
+      "type": "compare",
+      "heading": "Skipping the observation",
+      "left": {
+        "label": "Assumes",
+        "text": "Action: save the updated price list to the shared folder.\nResult: error, file is locked by another user.\nNext: \"The price list is updated. Emailing the team the new prices now.\""
+      },
+      "right": {
+        "label": "Observes",
+        "text": "Action: save the updated price list to the shared folder.\nResult: error, file is locked by another user.\nNext: \"The save failed, so the shared file still shows old prices. I will not email the team. Reporting the lock.\""
+      },
+      "verdict": "Same action, same result. Only one of them read it.",
+      "narration": "Here is that failure in miniature. Both agents try to save a file, and both get an error back. The one on the left carries on as if the save worked, and is about to tell a whole team about prices that were never published. The one on the right reads the result, sees that it contradicts the plan, and stops. Errors, empty results and surprises are the observations that matter most."
+    },
+    {
+      "type": "prompt",
+      "heading": "Prompting for observation",
+      "label": "Agent instructions",
+      "text": "Work in small steps.\n\nBefore each action, write one line: what you are about to check and why.\n\nAfter each action, write one line: what the result showed, and whether it changes the plan.\n\nNever assume an action worked. Confirm it from the result. If a result is an error, empty or surprising, deal with that before anything else.\n\nBase the final answer only on what you observed. Mark anything you inferred but did not verify.",
+      "notes": [
+        "One line before, one line after",
+        "Errors and surprises come first",
+        "Observed and inferred are kept apart"
+      ],
+      "narration": "You can ask for this rhythm in plain words. The instructions on screen request a line before each action and a line after it, tell the agent to confirm success from the result, and separate what was observed from what was inferred. Many current agents already work this way, and reasoning models do much of it internally. The written notes are mainly for you. They make a run easy to follow and to check."
+    },
+    {
+      "type": "bullets",
+      "heading": "Limits worth knowing",
+      "items": [
+        "Small steps with notes cost more time and usage",
+        "For a simple lookup, one call and an answer is enough",
+        "Stated reasoning is a useful trail, not a guaranteed account",
+        "The tool results in the transcript are the hard evidence"
+      ],
+      "narration": "Some limits. Small steps with notes cost more time and usage than one big leap, so for a simple lookup, one call and an answer is plenty. And treat the agent's stated reasoning as a helpful trail, not a guaranteed account of what happened inside the model. The hard evidence in any run is the tool results themselves."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Reason, act, observe, then repeat",
+        "Observation corrects the plan while the work is under way",
+        "Errors, empty results and surprises deserve the closest reading",
+        "Ask for one line before and one line after each action"
+      ],
+      "narration": "The rhythm again: reason, act, observe, repeat. Observation is what corrects the plan while the work is under way, and errors, empty results and surprises deserve the closest reading. Ask for one line before and after each action when you want a run you can check. In the exercise, you will give an assistant a small investigation and trace its answer back to what it actually saw."
+    }
+  ],
+  "takeaways": [
+    "ReAct is the basic agent rhythm: reason about the next step, act with a tool, observe the result, repeat.",
+    "Observation is where the plan meets reality; skipping it is how agents report success after an error.",
+    "Ask the agent to confirm each action from its result and to separate what it observed from what it inferred.",
+    "Step notes make a run checkable, but the tool results are the evidence, not the commentary."
+  ],
+  "template": {
+    "title": "Observe-as-you-go instructions",
+    "body": "Goal: [WHAT TO FIND OUT OR GET DONE]\nYou are finished when: [WHAT COUNTS AS ANSWERED]\n\nWork in small steps.\n\nBefore each action, write one line: what you are about to check and why.\nAfter each action, write one line: what the result showed, and whether it changes the plan.\n\nNever assume an action worked. Confirm it from the result. If a result is an error, empty or surprising, deal with that before anything else.\n\nIn the final answer, use only what you observed. Mark anything you inferred but did not verify."
+  },
+  "exercise": {
+    "task": "Give an assistant that has web search or file access a small investigation with a checkable answer, using the template. For example: which of two phone plans costs less over two years for your usage, or why two versions of a document you upload disagree. Read its step notes. Find one place where a result changed its next step, and trace one claim in the final answer back to a specific result.",
+    "starter": "Goal: work out which of these two options costs less over 24 months for someone who [YOUR USAGE]: [OPTION A] and [OPTION B]. Use their official pages, not memory.\nYou are finished when: you can show the total for each, with the figures you used.",
+    "checklist": [
+      "The run shows a short note before and after each action",
+      "You found a step where a result changed what the agent did next",
+      "The final answer separates what was observed from what was inferred",
+      "You traced one claim in the answer back to a specific tool result"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An agent sends a calendar invite, gets back \"error: attendee address not found\", then reports \"Invite sent to all five people.\" Which beat of the rhythm failed?",
+      "options": [
+        "Observe: it did not take in the result of its action",
+        "Reason: it picked the wrong goal for the task",
+        "Act: it used a tool it should not have used",
+        "None: the report was a fair summary of the run"
+      ],
+      "answer": 0,
+      "why": "The action was fine and the result was clear. The agent carried on from what it expected to see instead of what came back."
+    },
+    {
+      "q": "You want an agent's research run to be easier to check afterwards. Which instruction helps most?",
+      "options": [
+        "Think very hard before you give the final answer",
+        "Complete the whole task in as few steps as possible",
+        "After each action, note what the result showed",
+        "Do not show any working, only the finished answer"
+      ],
+      "answer": 2,
+      "why": "A short note after each action ties every step to evidence you can inspect, and nudges the agent to use the result before moving on."
+    },
+    {
+      "q": "An agent searching for a supplier's current price gets an empty result. What is the best next move?",
+      "options": [
+        "Estimate the price from similar suppliers and carry on",
+        "Try a different query, or report the gap",
+        "Repeat the identical search until something comes back",
+        "Finish the report and leave the price out without comment"
+      ],
+      "answer": 1,
+      "why": "An empty result is an observation. It should change the next step, either a different search or an honest report, not be papered over with an estimate."
+    }
+  ]
+}

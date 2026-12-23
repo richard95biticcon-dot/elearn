@@ -1,0 +1,141 @@
+{
+  "id": "m08-l06",
+  "title": "Name Your Parts and Point to Them",
+  "summary": "Give every block in a prompt a name and refer to it by that name, so the model never has to guess what this, it or the above means.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Name Your Parts and Point to Them",
+      "sub": "Stop making the model guess what \"this\" refers to.",
+      "narration": "You paste in your resume, a job posting and an old cover letter you liked. Then you type: use this to write one like that for the job above. In your head, every word points at something specific. On the page, the model is looking at three blocks of text and a handful of vague pointers, and it has to match them up. It usually guesses well. Usually is the word you are trying to get rid of."
+    },
+    {
+      "type": "compare",
+      "heading": "Vague pointers or named parts",
+      "left": {
+        "label": "Vague pointers",
+        "text": "[resume]\n[job posting]\n[old cover letter]\n\nUse this to write one like that for the job above. Don't add anything that isn't in there."
+      },
+      "right": {
+        "label": "Named and pointed to",
+        "text": "<resume> ... </resume>\n<job_posting> ... </job_posting>\n<sample_letter> ... </sample_letter>\n\nWrite a cover letter for the role in job_posting. Take every fact from resume and add none. Match the tone and length of sample_letter, but reuse none of its sentences."
+      },
+      "verdict": "Three names, three jobs, and no pronoun left to interpret.",
+      "narration": "On the left, count the pointers: this, that, the job above, in there. Four references, and none of them names its target. Does in there mean the resume or the old letter? On the right, each block has a name and every instruction uses it. The second version also does something the first could not. It gives each block a different job. One supplies the facts, one sets the target, one sets the style."
+    },
+    {
+      "type": "diagram",
+      "heading": "One output, three blocks, three roles",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Cover letter", "sub": "The output" },
+        { "label": "resume", "sub": "Source of facts. Nothing from outside it." },
+        { "label": "job_posting", "sub": "The target. What the letter aims at." },
+        { "label": "sample_letter", "sub": "Style model. Tone and length only." }
+      ],
+      "caption": "A name lets you say what each block is for.",
+      "narration": "This is the real payoff of naming. Pasted blocks are rarely equals. One is the source of truth, one is the target, one is a model of style. If you do not say which is which, the model may borrow facts from the sample letter or copy its sentences, because nothing said that block was for tone only. With names, you can give each block its role in one short sentence."
+    },
+    {
+      "type": "steps",
+      "heading": "How to name and point",
+      "steps": [
+        { "title": "Name every block", "text": "A tag or a header. Short, plain and descriptive, such as meeting_notes." },
+        { "title": "Use the exact name", "text": "Not resume in one line and CV in the next. One name, repeated." },
+        { "title": "Say what each block is for", "text": "Source of facts, style model, rules to follow, or text to edit." },
+        { "title": "Point by name in the task", "text": "Using the facts in resume, write a letter for job_posting." },
+        { "title": "Keep pointing in follow-ups", "text": "Shorten paragraph two, then check it against job_posting." }
+      ],
+      "narration": "The routine has five moves. Name every block with a tag or a header, something short and descriptive. Use that exact name every time. If you call it the resume in one line and my background document in the next, the model has to wonder whether those are two different things. Say what each block is for. Point by name in the task itself. And keep doing it in follow-up messages, where the blocks are far above and a loose this is even riskier."
+    },
+    {
+      "type": "prompt",
+      "heading": "Headers work as names too",
+      "label": "Prompt",
+      "text": "## Meeting notes\n[notes from Thursday's planning call]\n\n## Style guide\n- Subject line states the decision\n- Actions as bullets, each with an owner and a date\n- 150 words maximum\n\n## Task\nUsing only the Meeting notes section, write the follow-up email to the team. Follow the Style guide section exactly. If Meeting notes does not name an owner for an action, write \"owner to confirm\" and do not guess.",
+      "notes": [
+        "Plain headers act as names",
+        "Each instruction says which section it means",
+        "A named block can have its own rule for gaps"
+      ],
+      "narration": "Names do not have to be tags. In the prompt on screen, plain headers do the job. The task refers to the meeting notes section and the style guide section by name. It also says how each is to be used: one as the only source, the other as rules to follow exactly. It even covers the case where the notes are missing something. You can only write a rule like that when the block has a name to hang it on."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where loose pointers hide",
+      "items": [
+        "\"this\", \"that\", \"it\", \"the above\", \"the text\", \"the document\"",
+        "\"as before\" and \"like last time\" in a long conversation",
+        "\"the first one\" after several things have been pasted",
+        "Two different names for the same block"
+      ],
+      "narration": "Before you send a prompt with more than one block in it, scan for loose pointers. The usual suspects are on screen. In long chats, watch for phrases such as as before and like last time, since several earlier things may fit. One caution on proportion. With a single pasted text and one instruction, the word this is perfectly clear, and naming adds nothing. The habit earns its keep from the second block onward."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Give each block a short, plain name",
+        "Refer to blocks by exact name, not by \"this\"",
+        "Say what each block is for: facts, style, rules or target",
+        "Keep using the names in follow-up messages"
+      ],
+      "narration": "The points to keep. Give each block a short, plain name. Refer to it by that exact name, in the first prompt and in every follow-up. Say what each block is for, since a source of facts and a model of style should be used differently. The exercise gives you a prompt with three blocks and a tangle of loose pointers. Name the parts, point to them, and see how much guesswork disappears."
+    }
+  ],
+  "takeaways": [
+    "Words such as this, it and the above force the model to guess which block you mean.",
+    "Name every block with a tag or header, and reuse that exact name whenever you refer to it.",
+    "Names let you give each block a role: source of facts, style model, rules or target.",
+    "With one pasted text, naming is optional. From two blocks up, it pays off."
+  ],
+  "template": {
+    "title": "Named blocks with roles",
+    "body": "<[NAME A]>\n[PASTE BLOCK A]\n</[NAME A]>\n\n<[NAME B]>\n[PASTE BLOCK B]\n</[NAME B]>\n\n<[NAME C]>\n[PASTE BLOCK C]\n</[NAME C]>\n\nHow to use each block:\n- [NAME A]: [ITS ROLE, FOR EXAMPLE THE ONLY SOURCE OF FACTS]\n- [NAME B]: [ITS ROLE, FOR EXAMPLE THE STYLE TO MATCH, NOT A SOURCE OF CONTENT]\n- [NAME C]: [ITS ROLE, FOR EXAMPLE THE TARGET OR THE RULES TO FOLLOW]\n\nTask: Using [NAME A], write [WHAT YOU WANT] for [NAME C]. Match [NAME B] in [TONE, LENGTH OR LAYOUT]."
+  },
+  "exercise": {
+    "task": "Rewrite the starter prompt so that nothing is left to guesswork. Give each of the three pasted blocks a name, state what each block is for, and replace every vague pointer with the block's exact name. Then test your version in any AI chat tool using three short texts of your own, for example a product spec, two customer reviews and a past announcement.",
+    "starter": "[product spec]\n\n[customer reviews]\n\n[last month's announcement]\n\nWrite a new one like the last one but for this. Use what they said to pick what to highlight. Don't copy it though, and make sure it's all accurate according to the doc.",
+    "checklist": [
+      "Each of the three blocks has a short, distinct name",
+      "No instruction uses this, that, it, they or the doc to refer to a block",
+      "Each block has a stated role, such as source of facts or style model",
+      "Every name is spelled the same way each time it appears"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt contains a contract, an email thread and a checklist. It ends: \"Check it against this and tell me what's missing.\" What is the main problem?",
+      "options": [
+        "Three blocks are more than a model can compare at one time",
+        "It is unclear which block is being checked against which",
+        "The request should have come before the three blocks",
+        "A checklist is not a format that models can work with"
+      ],
+      "answer": 1,
+      "why": "With three blocks, the words it and this could each point to several things. Naming the blocks and using the names removes the guess."
+    },
+    {
+      "q": "You named a block style_guide. Later in the same prompt, which reference is best?",
+      "options": [
+        "Follow style_guide for all headings",
+        "Follow the writing rules for all headings",
+        "Follow the guidelines doc for all headings",
+        "Follow the above for all headings"
+      ],
+      "answer": 0,
+      "why": "Reusing the exact name makes it certain you mean that block. A new label could be read as a different thing, and the above is vague."
+    },
+    {
+      "q": "You paste your notes and a published article whose style you admire, then ask for a blog post. The draft includes claims from the article that are not in your notes. Which instruction would have prevented it?",
+      "options": [
+        "Write the best post you can from everything I have provided here",
+        "Use both texts and combine them with great care and attention",
+        "Make sure the finished post is accurate and well written",
+        "Facts only from my_notes. Use sample_article for style only."
+      ],
+      "answer": 3,
+      "why": "The two blocks had different roles and the prompt never said so. Naming them lets you limit one to facts and the other to style."
+    }
+  ]
+}

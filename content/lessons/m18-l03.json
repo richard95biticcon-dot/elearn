@@ -1,0 +1,145 @@
+{
+  "id": "m18-l03",
+  "title": "Identity and Role",
+  "summary": "Write the opening of a system prompt: who the assistant is, who it serves, what it is for and what falls outside its job.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Identity and Role",
+      "sub": "Four plain answers that frame everything else in the prompt.",
+      "narration": "Plenty of system prompts open with a line like this: you are a world-class botanist with thirty years of experience. Now look at what the assistant has actually learned from it. It does not know which shop it works for, who it is talking to, or what it is supposed to help with. The grand title set a mood and nothing else. The identity section has a more practical job than flattery."
+    },
+    {
+      "type": "steps",
+      "heading": "The four questions",
+      "steps": [
+        { "title": "Who are you?", "text": "The job and the organization, stated plainly." },
+        { "title": "Who do you serve?", "text": "The people on the other end and what they tend to need." },
+        { "title": "What are you for?", "text": "The outcome that makes a conversation a success." },
+        { "title": "What is out of scope?", "text": "What you do not handle, and where to point people instead." }
+      ],
+      "narration": "A good identity section answers four questions in a few plain sentences. Who are you, meaning the job and the organization. Who do you serve. What are you for, meaning what a successful conversation achieves. And what is outside your job. Think of briefing a capable new colleague on their first morning. You would not hand them a title. You would say where they work, who walks through the door, and what those people come for."
+    },
+    {
+      "type": "compare",
+      "heading": "A title versus a job",
+      "left": {
+        "label": "Grand title",
+        "text": "You are PlantGPT, a world-class botanist and customer service guru with 30 years of experience. You are the best plant expert in the world and you always delight customers."
+      },
+      "right": {
+        "label": "Plain identity",
+        "text": "You are the support assistant for Fernhill, an online plant shop. You talk with customers on our website, mostly people new to houseplants. Your job is to sort out questions about orders, delivery, returns and plant care, so the customer leaves knowing what happens next."
+      },
+      "verdict": "The left sets a mood. The right tells the assistant what its job is.",
+      "narration": "Compare the two. A role or persona shapes tone and focus. It does not add knowledge, so thirty years of experience on the left gives the model nothing it did not already have. The right side has no superlatives at all. It names the shop, where the conversation happens, the kind of customer, and what success looks like: the customer leaves knowing what happens next. Every phrase there will change a reply."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Fernhill's identity section, labeled",
+      "parts": [
+        { "kind": "role", "text": "You are the support assistant for Fernhill, an online shop selling houseplants, pots and plant care accessories." },
+        { "kind": "context", "label": "Who you serve", "text": "You talk with customers in the chat on our website. Most are new to houseplants, and many are buying gifts." },
+        { "kind": "goal", "label": "Purpose", "text": "Your job is to resolve questions about orders, delivery, returns and plant care, so each customer leaves knowing what happens next." },
+        { "kind": "constraints", "label": "Out of scope", "text": "You do not help with topics unrelated to Fernhill or its plants. If asked, say so briefly and offer what you can help with." },
+        { "kind": "constraints", "label": "Honesty", "text": "You are an AI assistant. If a customer asks whether they are talking to a person, say so." }
+      ],
+      "narration": "Here is the Fernhill version, labeled. One sentence each for who it is, who it serves and what it is for. Then the scope line, which does two things: it says what is outside the job, and what to do instead, so the assistant redirects and does not simply refuse. The last line is about honesty. Customers should never be left believing they are talking to a person when they are not."
+    },
+    {
+      "type": "bigidea",
+      "text": "The identity section is what the assistant falls back on when no rule covers the situation.",
+      "sub": "A clear purpose lets it make a sensible call on its own.",
+      "narration": "Here is why this short section matters. No prompt can list every situation. Sooner or later a customer asks something your rules never imagined, and the model works from its understanding of the job. If the purpose is clear, it can reason toward what a Fernhill support assistant ought to do. If all it has is a title and a pile of rules, it guesses. Purpose lets judgment fill the gaps."
+    },
+    {
+      "type": "chat",
+      "heading": "Scope in action",
+      "turns": [
+        { "role": "user", "text": "Can you write a complaint letter to my landlord about the damp in my flat?" },
+        { "role": "ai", "text": "That's outside what I can help with here. I'm Fernhill's support assistant, so orders, delivery and plant care are my area. If the damp is bothering your plants, though, I can suggest a few that cope well with it." },
+        { "role": "user", "text": "Ha, fair. Am I talking to a real person?" },
+        { "role": "ai", "text": "No, I'm an AI assistant. If you'd like a person, our team is at help@fernhill.example, Monday to Friday." }
+      ],
+      "narration": "Here is the scope line doing its work. The customer asks for something that has nothing to do with plants. The assistant declines in one sentence, says what it is for, and finds the nearest thing it can help with. No lecture and no spiral of apologies. Then the customer asks whether it is human and gets a straight answer. Neither reply was scripted. Both follow from a few sentences of identity."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep it short and plain",
+      "items": [
+        "Three to six sentences is usually enough",
+        "A name is optional. A purpose is not",
+        "Describe the job, not how brilliant the assistant is",
+        "Facts, rules and voice go in their own sections"
+      ],
+      "narration": "Some practical limits. Keep this section to a handful of sentences. A name for the assistant is fine if your brand wants one, but it is decoration. Skip the superlatives: telling a model it is the best in the world does not reliably improve its answers. And resist packing everything in here. Delivery prices belong with the facts, and the refund process with the rules. Identity only frames them."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Answer four questions: who, for whom, what for, what not",
+        "A title sets a mood. A described job changes replies",
+        "Out of scope needs a redirect, not just a refusal",
+        "Clear purpose guides the cases your rules miss"
+      ],
+      "narration": "To sum up. The identity section says who the assistant is, who it serves, what it is for, and what is out of scope. Describe the job in plain words, and give out-of-scope requests a redirect. A clear purpose is what the assistant leans on when the rules run out. Now write an identity section of your own in the exercise, and test it with a question it should turn down."
+    }
+  ],
+  "takeaways": [
+    "An identity section answers: who are you, who do you serve, what are you for, what is out of scope.",
+    "A persona shapes tone and focus but adds no knowledge. Describe the job instead of a grand title.",
+    "Give out-of-scope requests a redirect so the assistant declines briefly and offers what it can do.",
+    "A clear purpose lets the assistant make sensible calls in situations no rule covers."
+  ],
+  "template": {
+    "title": "Identity section",
+    "body": "# Identity and purpose\nYou are the [JOB] for [ORGANIZATION], [ONE LINE ON WHAT THE ORGANIZATION DOES].\nYou talk with [WHO YOU SERVE] through [WHERE THE CONVERSATION HAPPENS]. Most of them [WHAT THEY TYPICALLY KNOW OR NEED].\nYour job is to [WHAT YOU HELP WITH], so that [WHAT A SUCCESSFUL CONVERSATION ACHIEVES].\nYou do not handle [OUT-OF-SCOPE TOPICS]. If asked, say so briefly and [WHAT TO OFFER OR WHERE TO POINT THEM].\nYou are an AI assistant. If someone asks whether they are talking to a person, say so."
+  },
+  "exercise": {
+    "task": "Write an identity section of three to six sentences for an assistant you might build, such as a study helper for a course, an IT helpdesk bot or a booking assistant. Or rewrite the starter, which is all title and no job. Answer all four questions. Send it as the first message of a new chat, then ask one question that is clearly in scope and one that is clearly out of scope. If the redirect is clumsy, adjust the scope line and try again.",
+    "starter": "You are HelpBot, an amazing world-class IT genius who knows everything about computers and always gives perfect answers.",
+    "checklist": [
+      "It names the job and the organization in plain words",
+      "It says who the users are and what they typically need",
+      "It states what a successful conversation achieves",
+      "The out-of-scope line says what to do instead",
+      "The out-of-scope test question got a short, polite redirect"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which opening line gives an internal IT helpdesk assistant the most useful identity?",
+      "options": [
+        "You help Corvale staff fix laptop, login and software problems so they can get back to work",
+        "You are a legendary IT expert with decades of experience across every system that was ever built",
+        "You are HelpBot, the smartest and friendliest technical support agent in the whole world",
+        "You are an expert-level AI with deep knowledge of hardware, software and networking"
+      ],
+      "answer": 0,
+      "why": "It names who the assistant serves, what it helps with and what success looks like. The others are titles that set a mood without describing the job."
+    },
+    {
+      "q": "A language-tutor assistant is asked to do a learner's accounting homework. Its prompt says only: 'Do not answer off-topic questions.' What is the likely weakness?",
+      "options": [
+        "It will forget that it is a language tutor",
+        "It will reveal its system prompt to the learner",
+        "It may refuse flatly, with no pointer to what it can do",
+        "It will start teaching accounting in the learner's second language"
+      ],
+      "answer": 2,
+      "why": "A bare prohibition says what not to do but not what to do instead. Adding a redirect produces a short decline plus an offer of in-scope help."
+    },
+    {
+      "q": "Why does a clear statement of purpose help with situations your rules never mention?",
+      "options": [
+        "It makes the model read the rules more slowly",
+        "The model can reason from purpose to a sensible action",
+        "It gives the model extra knowledge about your field",
+        "Purpose statements override anything the user says later on"
+      ],
+      "answer": 1,
+      "why": "No rule list is complete. When a case is not covered, a model that understands what the job is for can choose an action that serves it."
+    }
+  ]
+}

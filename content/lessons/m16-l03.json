@@ -1,0 +1,142 @@
+{
+  "id": "m16-l03",
+  "title": "Persistent Layers: Custom Instructions, Projects and Memory",
+  "summary": "Use custom instructions, projects and memory well: what to store in them, how they mix with a single prompt, and how to audit them.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Persistent Layers: Custom Instructions, Projects and Memory",
+      "sub": "The prompts you wrote once, forgot about, and still send every day.",
+      "narration": "Dana asks her assistant for a wedding toast for her sister. It comes back as five terse bullet points, one of which compares marriage to a well-run supply chain. Dana did not ask for that today. She asked for it eight months ago, when she saved a note telling the assistant to always use bullets, always be brief, and remember that she works in logistics. That note has been in every chat since."
+    },
+    {
+      "type": "table",
+      "heading": "Three kinds of persistent layer",
+      "columns": ["Layer", "Applies to", "Product examples"],
+      "rows": [
+        ["Custom instructions", "Every chat you start", "Personal preferences, saved instructions"],
+        ["Project or custom assistant", "Chats inside that space", "Projects, custom GPTs, Gems"],
+        ["Memory", "Later chats, when relevant", "Saved facts from past conversations"]
+      ],
+      "narration": "Many chat assistants offer some version of three persistent layers. Custom instructions apply to every chat you start. Projects and custom assistants, such as custom GPTs or Gems, carry their own instructions and files for the chats inside them. Memory features save facts from earlier conversations and bring them into later ones. Names and details differ by product. What they share: the tool adds them to what the model reads, without you typing a word."
+    },
+    {
+      "type": "compare",
+      "heading": "Custom instructions: brittle and durable",
+      "left": {
+        "label": "Brittle",
+        "text": "Always answer in bullet points. Be extremely brief. I work in logistics. Never use emojis. I'm planning a trip to Porto in May."
+      },
+      "right": {
+        "label": "Durable",
+        "text": "About me: operations manager at a freight company in Leeds. UK spelling, metric units.\n\nDefaults: for quick questions, lead with the answer and keep it short. When I ask you to draft something, follow the brief in my message instead of these defaults.\n\nIf my request is unclear, ask one question first."
+      },
+      "verdict": "Stable facts and scoped defaults travel well. Absolutes and one-off plans do not.",
+      "narration": "Compare two versions of Dana's saved note. The left one is all absolutes, plus a trip that ended months ago. The right one separates facts about her from defaults for the assistant, and it scopes those defaults: short answers for quick questions, but follow the message when she asks for a draft. That one sentence would have saved the toast. A persistent instruction has to be right for chats you have not imagined yet."
+    },
+    {
+      "type": "bullets",
+      "heading": "What earns a place in a persistent layer",
+      "items": [
+        "Stable facts: your role, location, language variety, units",
+        "Defaults you retype in most chats, worded as defaults",
+        "Project-wide material: the brief, the glossary, the style guide",
+        "Leave out: one-off tasks, expired plans, anything you would not want resurfacing"
+      ],
+      "narration": "Here is what belongs there. Facts about you that stay put, such as your role, where you are and the units you use. Preferences you find yourself retyping in most chats, phrased as defaults. In a project, the shared material every chat in it needs. Keep out anything tied to one task or one month. And remember that whatever you store may surface in an unrelated chat, so be selective with private details."
+    },
+    {
+      "type": "chat",
+      "heading": "Stepping outside your defaults, on purpose",
+      "turns": [
+        { "role": "user", "text": "For this one, set aside my usual short-answer default. Write a warm two-minute toast for my sister Priya's wedding. Full sentences, a little humor, nothing about my job." },
+        { "role": "ai", "text": "Priya, when we were kids you made me rehearse your wedding with stuffed animals. I am pleased to report that the real guest list is better behaved..." }
+      ],
+      "narration": "How does a persistent layer mix with a single prompt? It acts as a default underneath your message. A clear, specific instruction in the message usually wins for that task, especially when you say outright that you are setting a default aside, as Dana does here. Usually is the honest word. A forcefully worded saved rule can still bleed through, which is one more reason to write persistent instructions calmly."
+    },
+    {
+      "type": "steps",
+      "heading": "Auditing when behavior seems odd",
+      "steps": [
+        { "title": "Spot the pattern", "text": "Odd behavior that repeats across new chats points to a persistent layer." },
+        { "title": "Reread custom instructions", "text": "Look for absolutes, stale facts and rules that clash with the task." },
+        { "title": "Check the project or assistant", "text": "Its instructions and files apply to every chat inside it." },
+        { "title": "Review saved memories", "text": "Remove ones that are wrong, outdated or no longer wanted." },
+        { "title": "Compare in a clean chat", "text": "Run the same prompt without those layers, if your tool allows it." }
+      ],
+      "narration": "When an assistant behaves strangely and your prompt looks innocent, audit the layers you cannot see on screen. Odd behavior that repeats across fresh chats is the tell. Reread your custom instructions as if a stranger wrote them. Inside a project or custom assistant, read its instructions and check its files. Look through saved memories and delete the wrong or stale ones. Then run the same prompt in a clean chat and compare."
+    },
+    {
+      "type": "bigidea",
+      "text": "A persistent setting is a prompt you send in every chat. Reread it like one.",
+      "sub": "Review these layers every few months, or whenever your work changes.",
+      "narration": "Here is the thought to hold on to. Anything you save in these layers is a prompt, sent on your behalf, every time. You would not paste an eight-month-old paragraph at the top of each new chat without reading it, yet that is what a neglected setting does. Give these layers the same care as any prompt you write, and put a review on your calendar."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Persistent layers ride along with every prompt in their scope",
+        "Store stable facts and scoped defaults, not absolutes",
+        "Say so in the message when you step outside a default",
+        "Odd behavior across chats? Audit instructions, projects, memory"
+      ],
+      "narration": "To recap. Custom instructions, projects and memory are prompts that travel with you. Fill them with stable facts and defaults that say when they apply. When a task needs something different, say so in the message. And when behavior turns odd across several chats, audit those layers before blaming the model. The exercise has you write a durable set of custom instructions and test it against three very different requests."
+    }
+  ],
+  "takeaways": [
+    "Custom instructions, projects and memory are added to what the model reads in every chat they cover.",
+    "Store stable facts and defaults with a stated scope. Absolutes and one-off details misfire later.",
+    "A specific instruction in your message usually wins for that task; say when you are setting a default aside.",
+    "When behavior is odd across chats, audit your saved instructions, project settings and memories."
+  ],
+  "template": {
+    "title": "Custom instructions that travel well",
+    "body": "About me:\n- [ROLE OR SITUATION IN ONE LINE]\n- [LOCATION, LANGUAGE VARIETY, UNITS]\n- I know [SUBJECTS YOU KNOW WELL] well and am new to [SUBJECTS YOU ARE LEARNING]\n\nDefaults, unless my message says otherwise:\n- Quick questions: [LENGTH AND STYLE YOU PREFER]\n- Drafts I ask you to write: follow the brief in my message, not these defaults\n- Unclear requests: [ASK ONE QUESTION FIRST, OR STATE YOUR ASSUMPTION AND CONTINUE]\n\nLeave out: [THINGS YOU NEVER NEED, SUCH AS RESTATING MY QUESTION]"
+  },
+  "exercise": {
+    "task": "Write custom instructions for yourself using the template: a few stable facts and two or three defaults, each with a scope. Paste them as the first message of a new chat, or save them in your tool's settings. Then send three unlike requests: a quick factual question, a piece of creative writing, and something technical. Revise any line that made one of the three answers worse.",
+    "checklist": [
+      "Every line would still be true three months from now",
+      "Each default says when it applies, or that the message can override it",
+      "No line uses always or never unless you truly mean every chat",
+      "All three test answers were helped, or at least not harmed, by the instructions",
+      "Nothing in them is private information you would mind seeing resurface"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which line is the best fit for custom instructions that apply to every chat?",
+      "options": [
+        "Summarize the attached quarterly report in five short bullet points",
+        "I am preparing for a job interview at a bank this Thursday",
+        "Always reply with a table, whatever I happen to ask you for",
+        "I am a nurse in Ontario; use Canadian spelling and metric units"
+      ],
+      "answer": 3,
+      "why": "It is a stable fact plus a durable default. The others are a single task, a detail that expires, and an absolute that will misfire on most requests."
+    },
+    {
+      "q": "For the last week, every new chat has ended its answer with a pirate joke. Your prompts have not changed. What should you check first?",
+      "options": [
+        "Whether the model maker has released a new version",
+        "Your custom instructions and your saved memories",
+        "Whether your internet connection has been stable",
+        "The length of your prompts, which may be too short"
+      ],
+      "answer": 1,
+      "why": "Behavior that repeats across fresh chats points to a layer that travels with you. A saved instruction or memory is the likeliest source."
+    },
+    {
+      "q": "Your saved default is short answers. For one question you need a detailed 1,000-word explanation. What is the most reliable approach?",
+      "options": [
+        "Delete all of your custom instructions first, then restore them afterwards",
+        "Ask the question twice so the two answers add up to the length",
+        "Say in the message that this task needs full detail despite your default",
+        "Trust the model to sense that this question is more important"
+      ],
+      "answer": 2,
+      "why": "A clear, specific instruction in the message usually takes precedence for that task. Naming the default you are setting aside removes the guesswork."
+    }
+  ]
+}

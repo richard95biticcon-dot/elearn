@@ -1,0 +1,146 @@
+{
+  "id": "m02-l09",
+  "title": "When to Start a Fresh Chat",
+  "summary": "Learn to spot when a long or tangled chat is hurting your answers, and how to carry a short, checked summary into a fresh one.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "When to Start a Fresh Chat",
+      "sub": "Long chats carry baggage. Sometimes the best move is a new one.",
+      "narration": "You have spent an hour planning a fortieth birthday party with an AI. Early on, it was a backyard barbecue for fifteen. Then it became a restaurant dinner for thirty. Along the way you asked about playlists, a cake recipe and whether to invite a difficult cousin. Now you ask for the invitation, and it cheerfully mentions the barbecue. Nothing was forgotten. If anything, too much was remembered."
+    },
+    {
+      "type": "diagram",
+      "heading": "What the model reads on every turn",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Early decisions", "sub": "Backyard barbecue, 15 guests" },
+        { "label": "Changes of plan", "sub": "Restaurant dinner, 30 guests" },
+        { "label": "Side trips", "sub": "Playlists, cake recipe, the difficult cousin" },
+        { "label": "Your new message", "sub": "Now write the invitation" }
+      ],
+      "caption": "Everything above your new message still counts as input.",
+      "narration": "On every turn, the model takes in the whole conversation so far. Your latest message is only the last piece. Old decisions, abandoned ideas and side trips all sit there as input, and the model has to work out which still apply. Usually it manages. As a chat grows long and changes direction, the odds of picking up something stale go up. Very long chats can also lose early details, depending on the tool."
+    },
+    {
+      "type": "bullets",
+      "heading": "Signs a chat has gone stale",
+      "items": [
+        "It brings back an idea you dropped",
+        "You are correcting the same thing again",
+        "It contradicts a decision you settled earlier",
+        "You can no longer find things in the thread yourself",
+        "You are about to switch to an unrelated topic"
+      ],
+      "narration": "So watch for the signs. The model brings back an idea you dropped. You correct something, and two messages later you are correcting it again. An answer contradicts a decision you settled earlier. Or you can no longer find things in the thread yourself. One more sign has nothing to do with trouble: you are about to switch to an unrelated topic. The model does not need to read about a party before it helps with your tax form."
+    },
+    {
+      "type": "table",
+      "heading": "Stay, or start fresh?",
+      "columns": ["Situation", "Do this"],
+      "rows": [
+        ["Still refining the same draft", "Stay. The history is helping."],
+        ["New, unrelated topic", "New chat. Bring nothing along."],
+        ["Same project, tangled thread", "New chat, with a short summary"],
+        ["Corrections are not sticking", "New chat, with a better first prompt"]
+      ],
+      "narration": "Starting over is a judgment call, and staying is often right. If you are still refining the same draft, the history is doing useful work, and a new chat would mean explaining everything again. For an unrelated topic, open a new chat and bring nothing along. The interesting case sits in between: the same project in a tangled thread. There you want a fresh chat plus the handful of facts that still matter."
+    },
+    {
+      "type": "steps",
+      "heading": "The handoff",
+      "steps": [
+        { "title": "Ask for a summary", "text": "Have the old chat list decisions, key facts and open questions." },
+        { "title": "Check it", "text": "Fix anything stale, wrong or missing. Summaries can blur details." },
+        { "title": "Open a new chat", "text": "Paste the corrected summary in first." },
+        { "title": "Ask your question", "text": "Put the new request after the summary." }
+      ],
+      "narration": "Moving those facts across takes four steps. Ask the old chat for a summary of where things stand. Read it and correct it, because summaries can drop details or blur them. Open a new chat and paste the corrected summary in first. Then ask your question. The whole handoff takes a couple of minutes, usually less than one more round of arguing with a confused thread."
+    },
+    {
+      "type": "prompt",
+      "heading": "Asking the old chat for a handoff note",
+      "label": "Prompt",
+      "text": "We have covered a lot. Summarize where things stand so I can continue in a new chat.\n\nInclude only what is still true:\n- decisions we settled on\n- key facts: date, place, numbers, names\n- what is still undecided\n\nLeave out ideas we dropped. Under 150 words, as a bulleted list.",
+      "notes": [
+        "Asks only for what is still true",
+        "A length limit keeps the baggage out"
+      ],
+      "narration": "The prompt on screen asks the old chat for a handoff note. It wants only what is still true: settled decisions, key facts and open questions. It says to leave out dropped ideas, and it sets a length limit so the summary stays a summary. Read the result before you use it. The confusion behind the barbecue slip can find its way into the summary too, so fix it by hand."
+    },
+    {
+      "type": "compare",
+      "heading": "Two ways to ask for the invitation",
+      "left": { "label": "Message 40, old chat", "text": "Now write the invitation." },
+      "right": { "label": "Message 1, new chat", "text": "Context from an earlier chat:\n- Dinner for Dana's 40th, 18 October, 7 pm\n- Luca's restaurant, private room, 30 guests\n- No dress code\n- Undecided: speeches or no speeches\n\nWrite the invitation. Warm and short, with a reply-by date of 1 October." },
+      "verdict": "The left one drags an hour of history along. The right one carries four lines.",
+      "narration": "Compare two ways to ask for that invitation. On the left, message forty in the old chat: four words resting on an hour of mixed history. On the right, the first message in a new chat: four lines of checked context, then the request. An hour of talk shrank to four lines because only the conclusions need to travel. Some tools have memory or project features that carry information between chats. Check what yours does."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A chat's whole history feeds into every answer",
+        "Stay while the history helps",
+        "New topic or tangled thread: start a new chat",
+        "Carry over a short, checked summary of what is still true"
+      ],
+      "narration": "To recap. A long chat carries its whole history into every answer, including the parts you abandoned. Stay when the history is helping. Start fresh when the topic changes or the thread gets tangled. And when you move, carry a short, checked summary of what is still true. For the exercise, find your longest recent chat and give it a proper handoff."
+    }
+  ],
+  "takeaways": [
+    "The model takes in the whole conversation each turn, including ideas you abandoned.",
+    "Stay in a chat while its history is helping. Leave when it starts causing mistakes.",
+    "New topic: new chat, bring nothing. Tangled project: new chat plus a short summary.",
+    "Always read and correct a handoff summary before pasting it into the new chat."
+  ],
+  "template": {
+    "title": "Handoff summary",
+    "body": "Summarize where things stand so I can continue in a new chat. Include only what is still true:\n- Decisions we settled on\n- Key facts: [THE DETAILS THAT MATTER, SUCH AS DATES, NUMBERS, NAMES]\n- What is still undecided\n\nLeave out ideas we dropped. Keep it under [NUMBER] words, as a bulleted list."
+  },
+  "exercise": {
+    "task": "Open your longest recent AI chat, or any chat that changed direction at least once. Ask it for a handoff summary using the template. Correct the summary by hand, paste it into a new chat and ask the question you would have asked next. Ask the old chat the same question and compare the two answers.",
+    "checklist": [
+      "Your summary request asked only for what is still true",
+      "You checked the summary for stale, wrong or missing details and fixed any you found",
+      "The summary is short enough to read in under a minute",
+      "Your new chat opened with the summary, followed by the request",
+      "The new answer contains nothing from an abandoned idea"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You have been refining one cover letter with an AI for 20 minutes, and each round gets closer to what you want. Should you start a new chat?",
+      "options": [
+        "No. The history is helping, so stay where you are",
+        "Yes. Any chat that long should be restarted",
+        "Yes, and paste the first draft into the new chat",
+        "No, but tell it to forget the earlier drafts"
+      ],
+      "answer": 0,
+      "why": "The earlier rounds contain the feedback that is making each draft better. A new chat is for a new topic or a tangled thread, and this is neither."
+    },
+    {
+      "q": "After a long chat about a kitchen renovation, the AI keeps suggesting the tile you rejected an hour ago. What is the best fix?",
+      "options": [
+        "Repeat the rejection in capital letters",
+        "Ask the AI to explain why it keeps doing that",
+        "Carry on, and delete the tile from each answer by hand",
+        "Start a new chat with a checked summary of decisions"
+      ],
+      "answer": 3,
+      "why": "The rejected tile is still in the history and keeps getting picked up. A fresh chat that holds only the current decisions removes the stale idea altogether."
+    },
+    {
+      "q": "Why should you read a handoff summary before pasting it into a new chat?",
+      "options": [
+        "A summary is always too long to use as written",
+        "It may contain stale details or leave out something vital",
+        "A new chat reads summaries less carefully than it reads questions",
+        "The new chat will refuse text written by another chat"
+      ],
+      "answer": 1,
+      "why": "The summary comes from the same tangled conversation, so the same confusion can leak into it. The new chat has no way to tell which parts are wrong."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "m07-l07",
+  "title": "Killing the Fluff",
+  "summary": "Strip preambles, restated questions, reflex hedges and closing summaries by setting an answer-first default, without losing the caveats that matter.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Killing the Fluff",
+      "sub": "Answer first. Then one line of reasoning. Then stop.",
+      "narration": "You ask a yes or no question. The reply opens by calling it a great question. It repeats the question back. It explains background you already know. Somewhere in paragraph three sits the answer, wrapped in maybe and it depends. Then comes a summary of what you just read and an offer to help further. You wanted one line. You got a small essay with the answer buried inside."
+    },
+    {
+      "type": "prompt",
+      "heading": "Four kinds of padding",
+      "label": "Model output",
+      "text": "Great question! Vacation carry-over is something many employees wonder about.\n\nYou asked whether you can carry your 6 unused vacation days into next year.\n\nGenerally speaking, policies vary and it may depend on several factors. Based on the policy provided, it appears that you can likely carry over up to 5 days.\n\nIn summary, you can probably carry over 5 of your 6 days. Let me know if you have any other questions!",
+      "notes": [
+        "Preamble, then the question restated",
+        "Hedges around a fact the policy states",
+        "Closing summary and an offer of more help"
+      ],
+      "narration": "Here is that kind of reply to a simple question about carrying over vacation days. Four kinds of padding are on display. A preamble that praises the question. A restatement of what was asked. Hedges wrapped around something the policy states plainly. And a closing summary with an offer of more help. Strip those out and one sentence of content remains. The model is not being lazy. It is tuned to sound helpful and careful to a very wide audience."
+    },
+    {
+      "type": "bigidea",
+      "text": "Answer first, then one line of reasoning.",
+      "sub": "A default worth setting. Ask for more when you need more.",
+      "narration": "The fix is to say what shape of answer you want, and a good default is this: answer first, then one line of reasoning. The answer goes in the opening sentence, where you cannot miss it. The line of reasoning lets you check that the answer rests on something. Everything else is available on request. Starting lean costs little, because more detail is one short follow-up away, while digging an answer out of padding costs attention every time."
+    },
+    {
+      "type": "compare",
+      "heading": "Ban the habits, or describe the target?",
+      "left": { "label": "A list of bans", "text": "Don't say \"great question\". Don't repeat my question. Don't hedge. Don't summarize at the end. Don't offer more help." },
+      "right": { "label": "The shape you want", "text": "Start with the direct answer in one sentence. Follow with one sentence giving the reason, citing the policy clause. Then stop. Add a caveat only if it would change what I should do." },
+      "verdict": "Describing the target holds up better than chasing each habit.",
+      "narration": "You could try to ban each habit one by one. That becomes a long list, and the model reaches for a filler phrase you did not think of. Describing the target works better: where the answer goes, how much reasoning follows and when to stop. The last instruction on the right handles hedging with some care. A caveat is allowed only when it would change what you should do. That keeps the warnings that matter and drops the reflexive ones."
+    },
+    {
+      "type": "chat",
+      "heading": "The lean answer",
+      "turns": [
+        { "role": "user", "text": "Policy below. Can I carry over my 6 unused vacation days? Answer in one sentence, then one sentence of reasoning that cites the clause. Add a caveat only if it changes what I should do." },
+        { "role": "ai", "text": "You can carry over 5 of your 6 days. Clause 4.2 caps carry-over at 5 days a year. Caveat: carried days expire on 31 March, so book them before then." },
+        { "role": "user", "text": "What happens to the sixth day?" },
+        { "role": "ai", "text": "You lose it unless you take it by 31 December. Clause 4.3 says unused days above the cap are forfeited." }
+      ],
+      "narration": "And here is the result. The answer arrives in the opening sentence. The reason points to a clause, so you can verify it. One caveat survives, because an expiry date changes what you should do. The follow-up question gets the same treatment without being told again, since a style instruction usually carries forward within a conversation. If a long chat lets the padding creep back, repeat it."
+    },
+    {
+      "type": "table",
+      "heading": "Padding or substance?",
+      "columns": ["It looks like padding", "Keep it when"],
+      "rows": [
+        ["A caveat", "It would change your decision or your next step"],
+        ["A stated assumption", "Your question could be read more than one way"],
+        ["\"I am not sure\"", "The model lacks the facts, which is worth knowing"],
+        ["A closing summary", "The answer is long and you asked for one"]
+      ],
+      "narration": "Be careful not to strip out substance along with the padding. A caveat that changes your decision is content. So is a stated assumption, when your question could be read two ways. And an honest I am not sure is valuable. Ban all hedging in forceful terms and you can push a model into sounding certain about things it ought to flag. The aim is to remove reflexive hedges, not to forbid doubt."
+    },
+    {
+      "type": "steps",
+      "heading": "Make it your standing default",
+      "steps": [
+        { "title": "Write the default once", "text": "Answer first, one line of reasoning, caveats only if they change my action." },
+        { "title": "Save it in your settings", "text": "Many assistants keep custom instructions that apply to every chat." },
+        { "title": "Give the reason", "text": "For example: I read on my phone and want the conclusion up front." },
+        { "title": "Lift it when needed", "text": "Ask for the full explanation when a topic deserves depth." }
+      ],
+      "narration": "Typing this into every chat gets old, so make it a standing default. Many assistants have a place in their settings for instructions that apply to every conversation. Put your preference there, written calmly, with the reason. Then lift it when a topic deserves depth by asking for the full explanation. A default you can override is more useful than a rule that makes every answer terse."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Padding: preambles, restated questions, reflex hedges, summaries",
+        "Default: answer first, then one line of reasoning",
+        "Describe the shape instead of banning phrases",
+        "Keep the caveats that change what you would do"
+      ],
+      "narration": "So. Most padding is one of four things: a preamble, a restated question, a reflex hedge or a closing summary. Describe the shape you want instead of banning phrases: answer first, one line of reasoning, then stop. Protect the caveats that would change your decision. In the exercise you will take a padded reply, set the default and compare the two."
+    }
+  ],
+  "takeaways": [
+    "Padding comes in four forms: preambles, restated questions, reflex hedges and closing summaries.",
+    "A strong default: the answer in the first sentence, one line of reasoning, then stop.",
+    "Describe the shape you want. A list of banned phrases invites new filler.",
+    "Keep caveats, assumptions and honest doubt when they would change what you do."
+  ],
+  "template": {
+    "title": "Answer-first default",
+    "body": "Answer in this shape:\n1. The direct answer in the first sentence.\n2. One sentence giving the main reason or evidence.\n3. Stop there.\n\nAdd a caveat only if it would change what I should do. If you are unsure or lack the facts, say so in one line instead of guessing. Skip greetings, restating my question and closing summaries, because I read quickly and want the conclusion up front. I will ask if I want more detail.\n\nMy question: [YOUR QUESTION]\n\n[ANY MATERIAL THE ANSWER SHOULD BE BASED ON]"
+  },
+  "exercise": {
+    "task": "Ask any AI chat tool the starter question with no extra instructions and save the reply. Mark every preamble, restated question, reflex hedge and closing summary in it. Then write your own answer-first instruction that describes the shape you want and says which caveats to keep. Ask the same question in a new chat with your instruction added, and compare the two replies.",
+    "starter": "I have six years of work experience. Should my resume list education or work experience first?",
+    "checklist": [
+      "You found at least three pieces of padding in the first reply",
+      "Your instruction describes the shape you want, not only what to avoid",
+      "It says which caveats are worth keeping",
+      "The second reply gives the answer in its first sentence",
+      "Nothing you needed was lost in the shorter reply"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which instruction is most likely to remove padding without losing useful warnings?",
+      "options": [
+        "Never hedge, never add caveats, and always sound fully confident",
+        "Be concise at all times and do not waste any of my time",
+        "Do not say \"great question\" or \"in summary\" in your replies",
+        "Answer first, one line of why, only caveats that change my action"
+      ],
+      "answer": 3,
+      "why": "It describes the target shape and keeps the caveats that matter. Banning phrases misses new ones, and forbidding all hedging can make the model sound sure when it is not."
+    },
+    {
+      "q": "You set an answer-first rule. The model replies: \"Yes, if the contract was signed before June. I could not find the signing date in what you pasted.\" How should you treat the second sentence?",
+      "options": [
+        "As a hedge that breaks your rule and should go",
+        "As a closing summary that can be cut",
+        "As useful: it tells you what to check",
+        "As a preamble that landed in the wrong place"
+      ],
+      "answer": 2,
+      "why": "A statement of what the model could not find changes what you do next, so it is substance. The rule targets reflexive filler, not honest gaps."
+    },
+    {
+      "q": "Your standing instruction asks for brief answers. Now you need a thorough explanation of a complicated tax question. What is the sensible move?",
+      "options": [
+        "Ask for the full explanation this time",
+        "Accept the short answer to stay consistent",
+        "Delete your brevity instruction for good",
+        "Ask the same question three times over"
+      ],
+      "answer": 0,
+      "why": "Answer first is a default, and a default can be overridden. Say you want depth for this request and keep the default for quick questions."
+    }
+  ]
+}

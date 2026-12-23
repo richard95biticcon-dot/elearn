@@ -1,0 +1,179 @@
+{
+  "id": "m11-l11",
+  "title": "Prompt Myths: Tips, Threats and Magic Words",
+  "summary": "See why viral prompt hacks are unreliable and fade between model versions, what to write instead, and how to test any claimed trick yourself.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Prompt Myths: Tips, Threats and Magic Words",
+      "sub": "Why viral hacks fade, and how to test one yourself.",
+      "narration": "A post goes around with a screenshot. Offer the AI a two hundred dollar tip, it says, and the answers get better. Another says to tell it your job is on the line. Another swears by a magic phrase. The posts have thousands of likes, and you have real work to do. Should any of this go into your prompts? Mostly, no. Here is the reasoning, and a way to check for yourself."
+    },
+    {
+      "type": "bullets",
+      "heading": "The usual suspects",
+      "items": [
+        "Tips and bribes: \"I will tip you $200\"",
+        "Threats and pressure: \"my job depends on this\"",
+        "Flattery: \"you are the world's greatest expert\"",
+        "Magic phrases, often shouted in capitals"
+      ],
+      "narration": "The hacks come in families. Bribes, where you promise a tip. Threats and emotional pressure, where something terrible happens unless the answer is perfect. Flattery, where the model is told it is the greatest expert alive. And magic phrases, often shouted in capitals. They share one feature. None of them tells the model anything about your task. They try to raise effort, as if the model were holding back."
+    },
+    {
+      "type": "bigidea",
+      "text": "A hack that adds no information is a bet on one model's quirks.",
+      "sub": "Quirks change with every new version. Clear information keeps working.",
+      "narration": "Some of these tricks may well have nudged a particular model at a particular time. That is the weakness. An effect that comes from one model's quirks does not carry over to the next version, and nobody announces when it stops working. The same prompt also gives different answers on different runs, so one lucky screenshot proves nothing. Some hacks even backfire: heavy capitals can make a current model apply a rule far too broadly."
+    },
+    {
+      "type": "compare",
+      "heading": "Pressure versus information",
+      "left": {
+        "label": "Hack prompt",
+        "text": "I will tip you $200 for a perfect answer. Take a deep breath. This is VERY important to my career!!! You are the world's best copywriter. Write a bio for my website."
+      },
+      "right": {
+        "label": "Clear prompt",
+        "text": "Write a 60-word bio for my website. I am a freelance bookkeeper for restaurants in Leeds, 9 years in.\n\nReader: owners who are behind on their books and embarrassed about it.\nTone: calm, no jargon, no sales talk.\nEnd with how to book a free 20-minute call."
+      },
+      "verdict": "The left prompt adds pressure. The right one adds information.",
+      "narration": "Put a hack prompt next to a clear one. The left side spends its words on pressure: a tip, a deep breath, a career at stake. The model still does not know who the bio is for. The right side spends the same effort on information: the profession, the reader, the tone, the ending. That prompt keeps working when the model changes, because any capable writer could act on it."
+    },
+    {
+      "type": "table",
+      "heading": "Translate the hack into information",
+      "columns": [
+        "The hack",
+        "What you meant",
+        "Say this instead"
+      ],
+      "rows": [
+        [
+          "I will tip you $200",
+          "Make it excellent",
+          "Describe what excellent looks like"
+        ],
+        [
+          "My job depends on this",
+          "Mistakes are costly",
+          "Name the real stakes and what to double-check"
+        ],
+        [
+          "World's greatest expert",
+          "Expert-level work",
+          "Give the audience, the level and the standard"
+        ],
+        [
+          "NEVER DO X!!!",
+          "This rule matters",
+          "State it once, calmly, with the reason"
+        ]
+      ],
+      "narration": "Behind every hack is a real intention, and you can state it directly. A tip means you want excellent work, so describe what excellent looks like. Pressure means mistakes are costly, so say what is at stake and what to double-check. Real stakes are useful context. Invented ones are noise. Flattery means you want expert level, so name the audience and the standard. Shouting means a rule matters: say it once, calmly, with the reason."
+    },
+    {
+      "type": "bullets",
+      "heading": "A quick filter for any tip",
+      "items": [
+        "Does it tell the model about the task, the context or the standard?",
+        "Would the same addition help a capable human do the job?",
+        "If yes, it will likely last. If no, test it before you trust it"
+      ],
+      "narration": "Here is a quick filter for any tip. Check whether it tells the model something about the task, the context or the standard, and whether it would help a capable human do the job. Examples pass. So does naming your reader. A promised tip does not. Even sound techniques age: asking a model to think step by step adds little on models that already reason before answering."
+    },
+    {
+      "type": "steps",
+      "heading": "Test a claimed trick yourself",
+      "steps": [
+        {
+          "title": "Pick a real task",
+          "text": "Something you do often, with a clear idea of what better means."
+        },
+        {
+          "title": "Write two prompts",
+          "text": "Identical, except that one includes the trick."
+        },
+        {
+          "title": "Run each several times",
+          "text": "Fresh chats, a few different inputs. One run proves nothing."
+        },
+        {
+          "title": "Judge blind",
+          "text": "Shuffle the outputs so you cannot tell which prompt made which."
+        },
+        {
+          "title": "Keep what earns its place",
+          "text": "Only a consistent difference counts. Retest when the model changes."
+        }
+      ],
+      "narration": "You do not have to take anyone's word for this, including mine. Take a task you do often and write two prompts that are identical except for the trick. Run each several times in fresh chats, on a few different inputs. Then shuffle the outputs and judge them without knowing which is which. If you cannot tell the two groups apart, drop the trick. If you can, keep it, and retest when your model updates."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Hacks add pressure, not information about the task",
+        "Effects tied to one model's quirks fade with the next version",
+        "State the intention behind the hack as a clear instruction",
+        "Test claims: two prompts, several runs, judged blind"
+      ],
+      "narration": "The short version: hacks add pressure, and pressure is not information. Whatever effect they have belongs to one model and fades with the next. Say what you mean, give context, show examples, and test any claim before you rely on it. In the exercise you will put one popular trick on trial with a small blind test of your own."
+    }
+  ],
+  "takeaways": [
+    "Tips, threats, flattery and magic phrases add pressure but no information about your task.",
+    "Any effect comes from one model's quirks and can vanish or backfire with the next version.",
+    "State the intention directly: what excellent looks like, the real stakes, the rule and its reason.",
+    "Test a claimed trick with two otherwise identical prompts, several runs each, judged blind."
+  ],
+  "template": {
+    "title": "Blind test for a prompting trick",
+    "body": "I am testing whether a prompting trick makes a real difference. Below are [NUMBER] outputs for the same task, in shuffled order. Some came from a plain prompt and some from the same prompt with the trick added. You are not told which is which.\n\nTask the outputs were written for: [THE TASK]\nWhat better means: [ONE TO THREE CHECKABLE CRITERIA]\n\n<outputs>\n[PASTE THE OUTPUTS, LABELED A, B, C AND SO ON]\n</outputs>\n\nRank the outputs against the criteria, with one line of reasoning each. Then say whether they fall into two clear quality groups or show no meaningful difference. Do not guess which prompt produced which output."
+  },
+  "exercise": {
+    "task": "Pick a prompting trick you have seen recommended, such as offering a tip or adding a magic phrase. Choose a task you do often and write two prompts that are identical except for the trick. Run each three times in fresh chats. Shuffle the six outputs, judge them blind against one or two criteria, and check whether your ranking separates the two prompts. For a second opinion, paste the shuffled outputs into the blind test template in a fresh chat.",
+    "checklist": [
+      "Your two prompts differ only in the trick being tested",
+      "You ran each prompt at least three times in fresh chats",
+      "You wrote down what better means before reading the outputs",
+      "You judged the outputs without knowing which prompt produced them",
+      "You kept or dropped the trick based on a consistent difference"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A colleague shows one screenshot where adding \"I will tip you $500\" produced a better answer. What is the main reason this is weak evidence?",
+      "options": [
+        "The same prompt varies between runs, so one result proves little",
+        "Screenshots of AI chats are usually edited or faked by the poster",
+        "The tip was too small to motivate the model properly this time",
+        "Tipping only works when the amount is written in capital letters"
+      ],
+      "answer": 0,
+      "why": "Outputs differ from run to run even with an identical prompt. One better answer could be chance. Only repeated, blind comparisons show a real effect."
+    },
+    {
+      "q": "You want an AI to take extra care with the figures in a client report. Which addition is most dependable?",
+      "options": [
+        "THIS IS EXTREMELY IMPORTANT, DO NOT MAKE ANY MISTAKES AT ALL",
+        "I will lose my job if a single number in this report is wrong",
+        "Check each figure against the table and list any mismatch",
+        "You are the most careful and precise accountant in the world"
+      ],
+      "answer": 2,
+      "why": "It tells the model exactly what careful means for this task. The other options add pressure or flattery but no instruction the model can act on."
+    },
+    {
+      "q": "You test a magic phrase: three runs with it, three without. Judged blind, you cannot tell the groups apart. What should you conclude?",
+      "options": [
+        "The phrase works, but the effect is too subtle for you to notice",
+        "For this task and this model, it makes no useful difference",
+        "The phrase never works on any model or for any kind of task",
+        "You should repeat the test until the phrase finally wins"
+      ],
+      "answer": 1,
+      "why": "A small test supports a modest conclusion: no visible benefit for your task on your model. That is enough to drop it, without claiming anything universal."
+    }
+  ]
+}

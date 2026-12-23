@@ -1,0 +1,137 @@
+{
+  "id": "m12-l11",
+  "title": "Versioning: Keep a Prompt Changelog",
+  "summary": "Keep a lightweight changelog for prompts you reuse, with what changed, why and what happened, so you can roll back and build intuition.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Versioning: Keep a Prompt Changelog",
+      "sub": "The best version of your prompt is the one you overwrote last Tuesday.",
+      "narration": "Bea is a recruiter. Her prompt for first-contact messages to candidates was working nicely. Then she improved it a few times. Today the messages are stiff and twice as long, and she wants the old version back. It is gone. She edited it in place, in a notes app, and every improvement erased the one before. All she has is the current prompt and a vague memory that it used to be better."
+    },
+    {
+      "type": "bigidea",
+      "text": "Never edit a working prompt in place. Save a new version, with one line on what changed and why.",
+      "sub": "It takes seconds, and it pays back the first time something breaks.",
+      "narration": "The habit that prevents this is small. When you change a prompt you rely on, do not overwrite it. Save the new text as a new version and add a line saying what changed and why. It costs you seconds per change. In return, your prompt stops being a single fragile draft and becomes a record you can move back and forth along."
+    },
+    {
+      "type": "prompt",
+      "heading": "A changelog in practice",
+      "label": "Changelog",
+      "text": "Candidate outreach prompt\n\nv1  First draft.\nv2  Added: mention one specific detail from the candidate's profile.\n    Why: messages read like mass mail.\n    Result: more personal. Kept.\nv3  Added: max 90 words, end with one question.\n    Why: too long to read on a phone.\n    Result: good. Current best.\nv4  Added: company mission paragraph and benefits list.\n    Why: manager asked for it.\n    Result: 180 words and stiff. Rolled back to v3.",
+      "notes": [
+        "What changed, why, and what happened",
+        "v4 collides with the v3 word limit",
+        "Rollback takes seconds"
+      ],
+      "narration": "Here is the log Bea wishes she had kept. Four versions, each with three short lines: what changed, why, and what happened. Look at version four. A mission paragraph and a benefits list were added on top of a ninety word limit. The log makes the cause of the stiff, bloated messages obvious, and it makes the repair trivial: go back to version three. Without the log, that repair is an afternoon of guesswork."
+    },
+    {
+      "type": "steps",
+      "heading": "What to record",
+      "steps": [
+        { "title": "The full prompt text", "text": "Save the complete version. A description of an edit cannot be restored." },
+        { "title": "What changed", "text": "One line. If it needs a paragraph, you changed too much at once." },
+        { "title": "Why", "text": "The symptom you saw, or the result you were hoping for." },
+        { "title": "What happened", "text": "Better, worse or no difference, and on which test inputs." }
+      ],
+      "narration": "Record four things. The full text of each version, because you cannot roll back to a description of an edit. What changed, in one line. If that line needs a paragraph, you probably changed too much at once. Why you changed it, meaning the symptom you saw. And what happened when you ran it. That last entry is the one people skip, and it is the one that makes the log worth reading later."
+    },
+    {
+      "type": "compare",
+      "heading": "A note that helps, and one that does not",
+      "left": { "label": "Vague note", "text": "v5: improved the prompt, works better now" },
+      "right": { "label": "Useful note", "text": "v5: moved the 90-word limit from the middle to the last line.\nWhy: 2 of 5 test messages ran over 120 words.\nResult: all 5 under 90. Tone unchanged.\nTested with: the same model as v4." },
+      "verdict": "Future you needs the change, the reason and the evidence.",
+      "narration": "The quality of the note matters. The one on the left says the prompt was improved and works better. In two months that will tell you nothing. The one on the right names the exact edit, the symptom behind it and the result on five test messages. It also records the model. A prompt tuned on one model can behave differently on another, or after the model behind your tool is updated."
+    },
+    {
+      "type": "table",
+      "heading": "Where to keep it",
+      "columns": ["Situation", "A lightweight option"],
+      "rows": [
+        ["A few personal prompts", "One document per prompt, newest version on top"],
+        ["A team's shared prompts", "A shared doc or sheet, with an owner for each prompt"],
+        ["Prompts inside software", "The code repository, with the note in the commit message"]
+      ],
+      "narration": "Where should the log live? Wherever you will actually keep it up. For a handful of personal prompts, one document per prompt works, with the newest version on top. For a team, a shared document or spreadsheet with a named owner for each prompt. If your prompts live inside software, they belong in the same version control as the code. A plain text file you maintain beats a clever system you abandon."
+    },
+    {
+      "type": "bullets",
+      "heading": "What the log gives you",
+      "items": [
+        "Rollback: return to the last version that worked",
+        "Diagnosis: the newest change is the first suspect",
+        "Memory: stop retrying edits that already failed",
+        "Intuition: patterns in what works for your tasks and model"
+      ],
+      "narration": "The log earns its place in four ways. Rollback is the obvious one. Diagnosis comes next: when something breaks, the newest change is your first suspect. Then memory, so you stop retrying ideas that failed months ago. The slowest benefit is the most valuable. Read back through a few logs and you start to see which kinds of edits tend to work for your tasks and your model. That is intuition, built on purpose."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Save a new version instead of editing in place",
+        "Log what changed, why and what happened",
+        "Note the model you tested with",
+        "Use it for prompts you reuse, not one-off chats"
+      ],
+      "narration": "To close the module. For any prompt you reuse, save a new version instead of editing in place. Log what changed, why and what happened, and note the model. Skip it for one-off chats. In the exercise you will start a changelog for one prompt you rely on. You now have a full debugging practice: read, diagnose, change one thing, test and record."
+    }
+  ],
+  "takeaways": [
+    "Editing a working prompt in place destroys the version you may need to return to.",
+    "For each version, save the full text plus one line each on what changed, why and what happened.",
+    "When a prompt breaks, the newest change in the log is the first suspect, and rollback is quick.",
+    "Old logs show which edits work for your tasks and model. Note the model you tested with."
+  ],
+  "template": {
+    "title": "Prompt changelog entry",
+    "body": "PROMPT: [NAME]\nPurpose: [WHAT IT IS FOR AND WHO USES IT]\nTest inputs: [TWO OR THREE INPUTS YOU RERUN EVERY TIME]\n\nVersion [NUMBER], [DATE]\nChanged: [THE EXACT EDIT, IN ONE LINE]\nWhy: [THE SYMPTOM YOU SAW OR THE RESULT YOU WANTED]\nResult: [BETTER, WORSE OR NO DIFFERENCE, WITH EVIDENCE]\nTested with: [MODEL OR TOOL]\nStatus: [CURRENT BEST, KEPT OR ROLLED BACK]\n\nFull text of this version:\n[THE COMPLETE PROMPT]"
+  },
+  "exercise": {
+    "task": "Pick one prompt you have used more than twice. Create a document for it with the changelog template, save the current text as version 1 and choose two test inputs. Make one deliberate improvement and save it as version 2, with the change, the reason and the result on both inputs. Make a second change as version 3. Then mark which version is your current best.",
+    "checklist": [
+      "Each version is saved in full, so any of them could be restored",
+      "Every change note fits on one line and names the exact edit",
+      "Each entry records the result on the same test inputs",
+      "One version is clearly marked as the current best"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your reliable weekly-report prompt starts producing rambling reports. Your changelog shows that yesterday you added the line 'cover all team activities'. What is the most sensible first step?",
+      "options": [
+        "Rewrite the whole prompt from scratch using a framework",
+        "Add 'be concise' in capitals to counter the rambling",
+        "Switch to a different AI tool for this report",
+        "Roll back one version and see if the problem goes away"
+      ],
+      "answer": 3,
+      "why": "The newest change is the first suspect. Rolling back tests that theory in one step and restores a working prompt while you decide how to add the new requirement."
+    },
+    {
+      "q": "Which changelog note will be most useful to you in three months?",
+      "options": [
+        "v3: tweaked the wording in several places and it definitely seems better overall now",
+        "v3: big update to the whole prompt after lots of feedback from the team meeting",
+        "v3: added one example reply. Why: tone too formal. Result: warmer on 3 of 3 tests",
+        "v3: final version of the prompt, working really well, please do not change anything"
+      ],
+      "answer": 2,
+      "why": "It records the exact edit, the symptom that motivated it and the evidence of the result. The others say that something changed without saying what, or whether it worked."
+    },
+    {
+      "q": "A colleague says a prompt changelog is overkill. In which case are they right?",
+      "options": [
+        "A one-off question you will never ask again",
+        "A prompt that drafts client emails every day",
+        "A system prompt for the team's support assistant",
+        "A prompt you have tuned over several weeks"
+      ],
+      "answer": 0,
+      "why": "Versioning pays off when a prompt is reused and changed over time. A one-off chat has nothing to roll back to and nothing to learn from later."
+    }
+  ]
+}

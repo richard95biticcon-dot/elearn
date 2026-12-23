@@ -1,0 +1,137 @@
+{
+  "id": "m02-l03",
+  "title": "Give Context: The Why and the Who",
+  "summary": "Learn to add two short lines of context, why you need the answer and who it is for, so the same task produces a response that fits your situation.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Give Context: The Why and the Who",
+      "sub": "The same task has many right answers. Purpose and audience pick one.",
+      "narration": "A bakery owner asks an AI to write a notice about a price increase. Back comes a paragraph about valued customers and rising operational costs. It could hang in any shop on earth, which is exactly the trouble. The model wrote for nobody in particular, because nobody in particular was all it had. Two missing facts would have changed the result: why the notice exists, and who will read it."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model knows the task. Only you know the situation.",
+      "sub": "Start with two facts: why you need it and who it is for.",
+      "narration": "A model has absorbed an enormous amount of text, but it has never met your customers and has no idea what you plan to do with its answer. Without those facts, it writes for a general reader with a general purpose. Tell it the purpose, and it can judge what belongs in the answer. Tell it the reader, and it can judge how to put it. Only you can supply either one."
+    },
+    {
+      "type": "compare",
+      "heading": "Same task, with and without context",
+      "left": { "label": "Task only", "text": "Write a notice saying we are raising our prices." },
+      "right": { "label": "With the why and the who", "text": "Write a notice saying we are raising our prices by about 8 percent from 1 March.\n\nWhy: butter and flour cost far more than last year, and this is our first increase in three years. I want regulars to feel informed, not ambushed.\n\nWho: neighbourhood customers. Many come in daily and know us by name. It goes on a small sign by the till." },
+      "verdict": "The task did not change. The answer will.",
+      "narration": "On the left is the task alone. On the right, the same task with two short additions. The why gives the reason for the increase and the feeling the owner wants to leave behind. The who names the readers and even where they will be standing when they read it. Now the model can write something brief, warm and honest, sized for a sign by the till."
+    },
+    {
+      "type": "table",
+      "heading": "Same task, three purposes",
+      "columns": ["Task", "What it is for", "A good answer gives"],
+      "rows": [
+        ["Summarize this report", "Deciding whether to read it", "A verdict and the three main points"],
+        ["Summarize this report", "Briefing my boss in two minutes", "Decisions needed and key numbers first"],
+        ["Summarize this report", "Challenging it in a meeting", "Weak evidence and unanswered questions"]
+      ],
+      "narration": "Look closer at purpose, with a very common request: summarize this. A summary that helps you decide whether to read a report is a different document from one that briefs your boss, or one that helps you argue against it. The task is identical in all three rows. Only the purpose moves, and the right answer moves with it. If you add one thing beyond the task, say what the answer is for."
+    },
+    {
+      "type": "bullets",
+      "heading": "Describing the who",
+      "items": [
+        "Who will read or use the answer",
+        "What they already know about the subject",
+        "What they care about or worry about",
+        "How you relate to them: client, boss, friend, stranger"
+      ],
+      "narration": "Now the who. A label such as customers or my manager is a start. Three details do the real work: what this person already knows, what they care about, and how you relate to them. A note to an old friend and a note to a new client can carry the same facts and need very different words. If the answer is for you, say so, and say how much you already know."
+    },
+    {
+      "type": "prompt",
+      "heading": "Two lines you can add to any prompt",
+      "label": "Prompt",
+      "text": "Explain how a heat pump works.\n\nWhy I am asking: I am deciding whether to replace my gas boiler this year, and I want to know what to ask an installer.\n\nWho it is for: me. I own an older house and have no engineering background.",
+      "notes": [
+        "The why turns a lecture into help with a decision",
+        "The who sets the starting level"
+      ],
+      "narration": "You do not need a long backstory. Two labeled lines will do, as in the prompt on screen. Without them, this request gets a textbook account of how heat pumps move heat around. With them, the model knows the real goal is a buying decision, so it can focus on what matters for an older house and what to ask an installer. The task line never asked for that. The purpose did."
+    },
+    {
+      "type": "bullets",
+      "heading": "How much context is enough?",
+      "items": [
+        "The colleague test: what would a capable stranger ask first?",
+        "Include the facts that would change the answer",
+        "Leave out background that would not",
+        "A simple factual question needs none"
+      ],
+      "narration": "How much context is enough? Try the colleague test. Picture handing the task to a capable person who has never met you. Whatever they would need to ask before starting, answer that in the prompt, then stop. Extra background is not harmless. The model tends to treat everything you include as relevant, and may work it in where it does not belong. A simple factual question needs no backstory at all."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Purpose and audience change what a good answer is",
+        "Add a why line: what the answer is for",
+        "Add a who line: the reader, what they know, what they care about",
+        "Stop when more background would not change the answer"
+      ],
+      "narration": "Keep these points. The same task has many right answers, and purpose and audience decide which one is yours. A why line says what the answer is for. A who line describes the reader. Enough context means the facts that would change the answer, and no more. In the exercise you will send one task twice, bare and then with a why and a who, and see the gap for yourself."
+    }
+  ],
+  "takeaways": [
+    "The same task has many right answers. Purpose and audience pick the one that fits.",
+    "Say what the answer is for. Purpose decides what belongs in it.",
+    "Say who it is for: what they know, what they care about, how you relate to them.",
+    "Enough context means the facts that would change the answer. Then stop."
+  ],
+  "template": {
+    "title": "The why and who add-on",
+    "body": "[YOUR TASK]\n\nWhy I need this: [WHAT YOU WILL DO WITH THE ANSWER AND WHAT A GOOD OUTCOME LOOKS LIKE]\n\nWho it is for: [THE READER OR USER, WHAT THEY ALREADY KNOW, WHAT THEY CARE ABOUT]\n\nAlso worth knowing: [ONE OR TWO FACTS ABOUT THE SITUATION THAT WOULD CHANGE THE ANSWER]"
+  },
+  "exercise": {
+    "task": "Choose a task where the reader matters, or use the starter. Send it once as a bare task. Then open a new chat and send it again with two added lines: why you need it and who it is for. Compare the two answers and note what changed in content, length and wording.",
+    "starter": "Write a message telling people that Thursday's event is cancelled.",
+    "checklist": [
+      "Your why line says what the answer will be used for",
+      "Your who line names the reader and one thing they know or care about",
+      "Every detail you added would change the answer if you removed it",
+      "The second answer reflects your situation and could not be sent by just anyone"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You paste your refund policy and ask an AI to \"explain this policy\". The result is accurate but reads like a legal summary. You needed something to reassure an upset customer. What was missing from the prompt?",
+      "options": [
+        "A request for a higher quality answer",
+        "The purpose: what the explanation is for",
+        "A longer and more detailed policy text",
+        "A more impressive job title for the AI"
+      ],
+      "answer": 1,
+      "why": "The task was clear and the material was there. Without the purpose, the model could not know the explanation had to calm someone down instead of documenting the rules."
+    },
+    {
+      "q": "Which added sentence gives the most useful \"who\" for the prompt \"Write instructions for using the office printer\"?",
+      "options": [
+        "Make it suitable for a general, non-specialist audience at work",
+        "It is for the people who work in our office",
+        "Write it so that readers of all backgrounds can follow",
+        "For new hires on day one who have never seen this printer"
+      ],
+      "answer": 3,
+      "why": "It names a specific reader and what they already know, which is nothing about this printer. The other options describe almost everyone, so they change almost nothing."
+    },
+    {
+      "q": "For which of these requests is adding background context least worth the effort?",
+      "options": [
+        "Asking for a speech for your sister's wedding",
+        "Asking for feedback on your business plan",
+        "Asking how many days there are in a leap year",
+        "Asking for a reply to a difficult email"
+      ],
+      "answer": 2,
+      "why": "A leap year has the same number of days whoever asks and whatever for. The other three have answers that depend heavily on the purpose and the people involved."
+    }
+  ]
+}

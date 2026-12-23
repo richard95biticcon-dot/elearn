@@ -1,0 +1,144 @@
+{
+  "id": "m21-l06",
+  "title": "Evaluator-Optimizer Loops",
+  "summary": "Set up a loop where one prompt writes, a separate prompt judges against plain criteria, and feedback flows back until a clear exit.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Evaluator-Optimizer Loops",
+      "sub": "One prompt writes. Another judges against criteria. Repeat until it passes.",
+      "narration": "Tomas needs a job posting for an office coordinator. The first draft from his AI assistant is decent. He says, make it better, and gets a longer version. He says better again, and the pay disappears. Better is not a direction. A loop that actually improves work needs two things his chat lacked: written criteria, and a separate judge who checks against them."
+    },
+    {
+      "type": "diagram",
+      "heading": "The loop",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Generate", "sub": "The writer chat produces a draft" },
+        { "label": "Evaluate", "sub": "The judge chat checks each criterion" },
+        { "label": "Decide", "sub": "All pass, or round limit reached? Stop" },
+        { "label": "Revise", "sub": "The writer fixes only what failed" }
+      ],
+      "caption": "Exit when every criterion passes, or after three rounds.",
+      "narration": "This is the evaluator-optimizer loop. One prompt, the generator, writes a draft. A second prompt, the evaluator, checks the draft against fixed criteria and returns specific feedback. The generator revises, and the evaluator checks again. The loop ends when every criterion passes or when you hit a round limit. Two roles, two separate chats, and you carry the messages between them."
+    },
+    {
+      "type": "prompt",
+      "heading": "The generator gets the criteria too",
+      "label": "Generator prompt",
+      "text": "Write a job posting for an office coordinator at Verde Landscaping, a 12-person company.\n\nFacts: 30 hours a week, 24 to 27 dollars an hour, on site, starts in March. Duties: scheduling crews, invoicing, answering customer calls. Apply by email by 14 February.\n\nIt will be checked against these criteria:\n1. Pay and hours appear in the first 5 lines.\n2. No more than 5 must-have requirements.\n3. No jargon or cliches such as \"rockstar\" or \"wear many hats\".\n4. Under 250 words.\n5. Ends with how to apply and by when.",
+      "notes": [
+        "The writer sees the test",
+        "Each criterion can be marked pass or fail"
+      ],
+      "narration": "Start with the generator. It gets the facts and it gets the criteria, because there is no reason to hide the test from the writer. Look at how the criteria are worded. A stranger could mark each one pass or fail. Engaging would not qualify. Pay in the first five lines does. If you cannot write criteria this plain, the loop has nothing to steer by."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The evaluator prompt, labeled",
+      "parts": [
+        { "kind": "role", "text": "You are reviewing a job posting before it is published. You did not write it." },
+        { "kind": "input", "text": "<posting> [the draft] </posting>" },
+        { "kind": "check", "label": "Criteria", "text": "Check each criterion separately: 1. Pay and hours in the first 5 lines. 2. At most 5 must-haves. 3. No jargon or cliches. 4. Under 250 words. 5. Ends with how to apply and by when." },
+        { "kind": "format", "text": "For each: PASS or FAIL, the evidence (a quote or a count), and for a FAIL the exact change needed." },
+        { "kind": "constraints", "text": "Do not rewrite the posting. Do not add criteria. If all five pass, reply ALL PASS." }
+      ],
+      "narration": "Here is the evaluator, in a new chat. It has no memory of writing the draft, so it judges only what is on the page. It checks each criterion separately and must give evidence, a quote or a count. Two limits keep the loop stable: it may not rewrite the posting, and it may not invent new criteria. Otherwise every round would find something new to dislike."
+    },
+    {
+      "type": "chat",
+      "heading": "One round of the loop",
+      "turns": [
+        { "role": "ai", "text": "Evaluator, round 1: Criterion 1 FAIL. Pay first appears in line 14; move it to the opening. 2 PASS. 3 FAIL. \"Wear many hats\"; name the tasks instead. 4 PASS. 5 FAIL. No closing date; add \"apply by 14 February\"." },
+        { "role": "user", "text": "To the writer chat: Revise the posting. Fix only the three FAIL items below. Change nothing that passed. [evaluator feedback]" },
+        { "role": "ai", "text": "Writer, round 2: revised posting. Pay and hours now in line 2, tasks named, closing date added." },
+        { "role": "ai", "text": "Evaluator, round 2: ALL PASS." }
+      ],
+      "narration": "One full round. The evaluator fails three criteria and says exactly what to change. That feedback goes back to the generator with two instructions: fix only the fails, and change nothing that passed. That second instruction is what stops the pay from vanishing while the wording improves. Round two comes back clean, and the loop ends."
+    },
+    {
+      "type": "bullets",
+      "heading": "Exits and limits",
+      "items": [
+        "All criteria pass: stop",
+        "Three rounds without a pass: stop and decide yourself",
+        "Spot-check the evaluator: it can be wrong in both directions",
+        "Check word counts with a tool, not a model"
+      ],
+      "narration": "Every loop needs an exit. All criteria pass: stop. Three rounds without a pass: stop and decide yourself, because by then the problem is often in the criteria or the facts, and more rounds will not fix that. Also remember the evaluator is a model. It can pass a flawed draft or fail a fine one, and models are unreliable at counting words. Check lengths with a word counter."
+    },
+    {
+      "type": "bigidea",
+      "text": "A loop earns its cost only when the criteria are clear and feedback visibly improves the work.",
+      "sub": "If one prompt passes on the first try, there is nothing to loop.",
+      "narration": "When is a loop worth it? Each round is two calls. Try this test first: give feedback yourself, once. If your specific notes make the draft clearly better, and a model can produce notes like yours, the loop will pay. Translation checked for meaning and tone is a good fit. So is copy checked against a style guide. If one prompt passes first time, there is nothing to loop."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Generator writes, evaluator judges, in separate chats",
+        "Criteria a stranger could mark pass or fail",
+        "Revise only the fails; keep what passed",
+        "Exit on all pass or a round limit"
+      ],
+      "narration": "So, the loop in brief. A generator writes, an evaluator in a separate chat checks against plain criteria, and feedback flows back until the draft passes or the round limit hits. Limit each revision to the fails. Spot-check the evaluator. In the exercise, you will write pass or fail criteria for a short piece of your own and run the loop for up to three rounds."
+    }
+  ],
+  "takeaways": [
+    "An evaluator-optimizer loop pairs a writer with a separate judge that checks fixed criteria.",
+    "Criteria must be plain enough for a stranger to mark pass or fail, with evidence.",
+    "Send back only the fails and tell the writer to keep what passed.",
+    "Every loop needs an exit: all criteria pass, or a round limit and a human decision."
+  ],
+  "template": {
+    "title": "Evaluator prompt and revision message",
+    "body": "EVALUATOR PROMPT (new chat)\nYou are reviewing [TYPE OF WORK] before it goes to [AUDIENCE]. You did not write it.\n\n<draft>\n[PASTE THE DRAFT]\n</draft>\n\nCheck the draft above against each criterion separately:\n1. [CRITERION A STRANGER COULD MARK PASS OR FAIL]\n2. [CRITERION]\n3. [CRITERION]\n\nFor each criterion give: PASS or FAIL, the evidence (a quote or a count), and for a FAIL the exact change needed.\nDo not rewrite the draft. Do not add criteria. If every criterion passes, reply ALL PASS.\n\nREVISION MESSAGE (back in the writer chat)\nRevise the draft. Fix only the FAIL items below. Change nothing that passed.\n[PASTE THE FEEDBACK]\n\nStop after [NUMBER] rounds and decide yourself."
+  },
+  "exercise": {
+    "task": "Pick a short piece you need to get right: a posting, an announcement, a product description. Write four or five criteria that a stranger could mark pass or fail. In one chat, generate the draft with the criteria included. In a second, new chat, run an evaluator prompt on the draft. Send only the fails back to the first chat, revise, and evaluate again. Stop at all pass or after three rounds.",
+    "starter": "You are reviewing [type of work] before it is published. You did not write it.\n\n<draft>\n[paste the draft]\n</draft>\n\nCheck the draft above against each criterion separately:\n1. [criterion]\n2. [criterion]\n3. [criterion]\n4. [criterion]\n\nFor each: PASS or FAIL, the evidence (a quote or a count), and for a FAIL the exact change needed. Do not rewrite the draft. Do not add criteria. If every criterion passes, reply ALL PASS.",
+    "checklist": [
+      "Every criterion can be marked pass or fail by someone new to the task",
+      "The evaluator ran in a separate chat from the generator",
+      "The evaluator gave evidence for each verdict",
+      "Your revision message said to fix only the fails and keep what passed",
+      "You stopped at all pass or at three rounds"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A loop keeps revising a product description. Each round the evaluator finds something new to dislike, and after six rounds the text is no better. What is the most likely design flaw?",
+      "options": [
+        "The generator model is too weak for writing tasks",
+        "The generator and the evaluator should share one chat",
+        "Six rounds is too few for a loop like this to settle",
+        "The criteria are open-ended and there is no round limit"
+      ],
+      "answer": 3,
+      "why": "Without fixed, checkable criteria the evaluator can always find another change, and without a round limit nothing stops it. Clear criteria and an exit condition keep a loop from wandering."
+    },
+    {
+      "q": "Which task is the best fit for an evaluator-optimizer loop?",
+      "options": [
+        "Brainstorming twenty possible names for a new cafe",
+        "Answering a customer's one-line question about opening hours",
+        "Translating a safety notice that must keep every warning",
+        "Sorting a day's incoming emails into four folders"
+      ],
+      "answer": 2,
+      "why": "The translation has clear criteria and benefits from targeted revision. The others are open-ended, trivial, or a classification job better served by routing."
+    },
+    {
+      "q": "Why does the revision message say \"change nothing that passed\"?",
+      "options": [
+        "So fixing one criterion does not quietly break another",
+        "So the generator spends fewer tokens on each round it runs",
+        "Because the evaluator can only read changed sentences",
+        "Because a model cannot edit text it wrote earlier"
+      ],
+      "answer": 0,
+      "why": "A revision request without limits invites a full rewrite, and parts that were fine can change for the worse. Limiting the scope keeps each round a net improvement."
+    }
+  ]
+}

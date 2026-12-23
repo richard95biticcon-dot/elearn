@@ -1,0 +1,140 @@
+{
+  "id": "m14-l01",
+  "title": "Scoping a Research Question",
+  "summary": "Turn a fuzzy topic into a question an AI can answer by stating your purpose, scope, time frame, source standard and what you already know.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Scoping a Research Question",
+      "sub": "A topic gets you a tour. A scoped question gets you an answer.",
+      "narration": "Marta runs a thirty-person design agency. Her team keeps asking about a four-day week, so she types the topic into her assistant: tell me about the four-day work week. She gets nine tidy paragraphs on history, benefits and criticisms. All reasonable. None of it tells her what to do. The assistant did its job. She asked about a topic, and a topic is not a question."
+    },
+    {
+      "type": "bigidea",
+      "text": "A topic has no finish line. A question tells the model what would count as an answer.",
+      "sub": "Scoping is the two minutes of work that turns one into the other.",
+      "narration": "Here is why. With a bare topic, the model cannot tell which part matters to you, so it covers a little of everything at the same shallow depth, like an encyclopedia entry. A question is different. It has a shape, and that shape tells the model what to look for, what to skip and when it is done. Scoping is the work of turning the first into the second."
+    },
+    {
+      "type": "steps",
+      "heading": "Five scoping decisions",
+      "steps": [
+        { "title": "Purpose", "text": "What decision or deliverable does the answer feed?" },
+        { "title": "Scope", "text": "Which cases count: size, sector, place. And what is out." },
+        { "title": "Time frame", "text": "How recent must the evidence be to still apply?" },
+        { "title": "Source standard", "text": "What would you trust enough to act on, and what not?" },
+        { "title": "What you already know", "text": "Your starting point, so the answer can skip it." }
+      ],
+      "narration": "Five decisions do the scoping. Purpose: what you will do with the answer. Scope: which cases count and which are out. Time frame: how far back evidence stays relevant. Source standard: what you would trust enough to act on. And what you already know, so the model does not spend half its answer on things you could recite. You will not always need all five. Purpose and scope alone fix most fuzzy questions."
+    },
+    {
+      "type": "compare",
+      "heading": "From topic to question",
+      "left": { "label": "Topic", "text": "Tell me about the four-day work week." },
+      "right": { "label": "Scoped question", "text": "What happened to client delivery, revenue and staff turnover at professional services firms with under 100 staff that moved to a four-day week with no pay cut?\n\nI need this to decide whether to run a six-month pilot at my 30-person design agency." },
+      "verdict": "The right side says which cases count and what the answer is for.",
+      "narration": "Here is Marta's topic next to her scoped question. The question names the outcomes she cares about: client delivery, revenue and staff turnover. It names the cases that resemble hers, small professional services firms, and the exact arrangement, four days with no pay cut. And it states the decision she faces. A factory trial or a national pilot is now out of bounds, and the model knows it."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The full request, labeled",
+      "parts": [
+        { "kind": "goal", "label": "Purpose", "text": "I run a 30-person design agency and must decide by June whether to pilot a four-day week." },
+        { "kind": "task", "label": "Question", "text": "What happened to client delivery, revenue and staff turnover at small professional services firms that tried it with no pay cut?" },
+        { "kind": "constraints", "label": "Scope and time", "text": "Count only firms under 100 staff. Use evidence from the last five years. Leave out manufacturing and the public sector." },
+        { "kind": "context", "label": "Sources", "text": "Prefer published trial results and named company accounts. Treat vendor blogs and opinion pieces as weak. Name the source for every finding." },
+        { "kind": "context", "label": "What I know", "text": "I already know the general arguments for and against, so skip them." },
+        { "kind": "format", "text": "Give the findings, then what is still unknown, then how confident you are and why." }
+      ],
+      "narration": "And here is the full request with its parts labeled. Purpose comes first, because it colors everything after it. The scope and time lines draw the fence. The source line sets a standard and asks for the source of every finding, which you will need when you check them. One line about what Marta already knows saves three paragraphs of background. The last line asks what is still unknown, often the most useful part of the answer."
+    },
+    {
+      "type": "bullets",
+      "heading": "Set the source standard, then check it",
+      "items": [
+        "Say what you would act on: trial results, official data, first-hand accounts",
+        "Say what counts as weak: marketing, opinion, anonymous posts",
+        "Ask for the source beside every finding",
+        "Open the sources your decision rests on"
+      ],
+      "narration": "A word on the source standard, because it is the part people skip. Left alone, a model blends strong and weak evidence into one confident voice. Tell it what you would act on and what you consider weak, and ask for the source beside each finding. Then open the ones your decision rests on. A model can misreport a source or cite one that does not exist. A well scoped question does not change that."
+    },
+    {
+      "type": "chat",
+      "heading": "Cannot scope it yet? Ask for help",
+      "turns": [
+        { "role": "user", "text": "I want to research the four-day work week but cannot phrase a good question. Ask me up to four questions about my purpose and scope, then propose three research questions to choose from." },
+        { "role": "ai", "text": "1. What decision will this feed? 2. What kind of organization are you? 3. Which outcomes matter most? 4. How recent must the evidence be?" },
+        { "role": "user", "text": "Pilot or not, by June. 30-person design agency. Client delivery and staff turnover. Last five years." },
+        { "role": "ai", "text": "A. What happened to client delivery at small service firms that tried it? B. Did staff turnover change, and did the change last? C. Why were some pilots reversed?" }
+      ],
+      "narration": "Sometimes you do not know enough to scope the question. That is normal at the start. Let the model help you get there. In the chat on screen, Marta asks it to question her first and then propose candidate research questions. She picks one, edits it and only then asks for the research. You met this interview move earlier in the course. Here it has one narrow job: finding the question."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A topic gets an overview. A scoped question gets an answer.",
+        "Decide purpose, scope, time frame, source standard, what you know",
+        "Ask what is still unknown, and open the sources that matter"
+      ],
+      "narration": "Keep three things. A topic gets you an overview, and a scoped question gets you an answer. Five decisions do the scoping: purpose, scope, time frame, source standard and what you already know. And ask what remains unknown, then check the sources your decision depends on. Now the exercise. Take a topic you are curious about this week and turn it into a question worth researching."
+    }
+  ],
+  "takeaways": [
+    "A topic produces an overview. A scoped question produces an answer you can use.",
+    "Scope with five decisions: purpose, scope, time frame, source standard and what you already know.",
+    "Ask what is still unknown, and ask for the source of every finding so you can check it.",
+    "If you cannot phrase the question yet, have the model interview you and propose candidates."
+  ],
+  "template": {
+    "title": "The scoped research question",
+    "body": "Research question: [ONE QUESTION THAT A FINDING COULD ANSWER]\n\nPurpose: [THE DECISION OR DELIVERABLE THIS FEEDS]\nScope: [WHICH CASES COUNT, AND WHAT TO LEAVE OUT]\nTime frame: [HOW RECENT THE EVIDENCE MUST BE]\nSources: prefer [SOURCE TYPES YOU TRUST]. Treat [SOURCE TYPES YOU DISTRUST] as weak. Name the source for every finding.\nWhat I already know: [YOUR STARTING POINT, SO IT CAN BE SKIPPED]\n\nAnswer with the findings, then what is still unknown or disputed, then how confident you are and why. If you cannot find good evidence for something, say so instead of filling the gap."
+  },
+  "exercise": {
+    "task": "Pick a topic you have been meaning to look into, or use the starter. Write the five scoping lines: purpose, scope, time frame, source standard and what you already know. Then rewrite the topic as one answerable question. Run the bare topic and the scoped version in any AI chat tool and compare the answers. Finish by opening at least one source the scoped answer names.",
+    "starter": "Tell me about learning a second language as an adult.",
+    "checklist": [
+      "Your question could be answered with a finding, not only a description",
+      "You stated what the answer will be used for",
+      "You named at least one thing that is out of scope",
+      "You said which kinds of sources you trust for this question",
+      "You opened one named source and checked it says what the answer claims"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask an assistant, \"Tell me about solar panels,\" and get a broad overview that does not help you. What is the most likely cause?",
+      "options": [
+        "The model has too little training data about solar panels",
+        "The prompt was too short for the model to take seriously",
+        "You gave a topic with no purpose or scope to guide the answer",
+        "The assistant needs a role such as energy expert before it gives detail"
+      ],
+      "answer": 2,
+      "why": "A bare topic gives the model no way to know which part matters, so it spreads its answer evenly across everything. Purpose and scope tell it where to go deep."
+    },
+    {
+      "q": "Leo wants to know whether his 12-person accounting firm should offer unlimited vacation. Which added line scopes his research best?",
+      "options": [
+        "Firms under 50 staff, last five years; I am deciding on a trial",
+        "Please be thorough and accurate, and cover every angle of the subject",
+        "Act as a world-class human resources researcher with decades of experience",
+        "Write at least 1,500 words so that nothing important gets left out"
+      ],
+      "answer": 0,
+      "why": "It sets the cases that count, the time frame and the purpose. The other lines ask for effort, a persona or length, none of which narrows what the model should look for."
+    },
+    {
+      "q": "Your scoped question returns three paragraphs of basics you already know before it reaches anything new. What should you add?",
+      "options": [
+        "A request for a longer and more detailed answer overall",
+        "An instruction in capitals to be more advanced",
+        "A grander expert role at the top of the prompt",
+        "A line saying what you already know, to be skipped"
+      ],
+      "answer": 3,
+      "why": "The model cannot see your starting point. Telling it what you already know lets it skip the background and spend the answer on what is new to you."
+    }
+  ]
+}

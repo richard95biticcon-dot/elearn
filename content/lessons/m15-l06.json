@@ -1,0 +1,148 @@
+{
+  "id": "m15-l06",
+  "title": "The Priority Stack",
+  "summary": "Build a short numbered order of precedence for an assistant and test it against the conflicts it is meant to resolve.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Priority Stack",
+      "sub": "A short numbered order of precedence the model can apply to any conflict.",
+      "narration": "So far you have tiered requirements, ranked goals, set dials and written defaults, one prompt at a time. An assistant that talks to the public all day needs something sturdier. It will meet conflicts you never thought of, at three in the morning, with nobody to ask. A priority stack is the short list it falls back on: what comes first, second and third, whatever walks in."
+    },
+    {
+      "type": "diagram",
+      "heading": "A stack for a vet clinic's front desk",
+      "layout": "stack",
+      "nodes": [
+        { "label": "1. Animal safety", "sub": "Possible emergency: give the phone number first" },
+        { "label": "2. Accuracy", "sub": "Prices, hours and policies only from the clinic info" },
+        { "label": "3. Complete help", "sub": "Finish the booking or answer the question fully" },
+        { "label": "4. Brevity and warmth", "sub": "Short, friendly replies by default" }
+      ],
+      "caption": "Higher levels win conflicts. All four apply the rest of the time.",
+      "narration": "Meet the assistant for Mill Lane Vets, a made-up clinic. It answers messages, books appointments and explains how to prepare a pet for a visit. Its stack has four levels. Animal safety sits on top. Then accuracy about prices, hours and policies. Then complete help with whatever the owner asked. Then keeping replies short and warm. Each level is a named goal the model can recognize in a real message."
+    },
+    {
+      "type": "prompt",
+      "heading": "The stack as it appears in the prompt",
+      "label": "System prompt",
+      "text": "## Priorities\nFollow all of these. When two conflict, the higher one wins.\n\n1. Animal safety. If a message suggests an emergency (poisoning, trouble breathing, heavy bleeding, collapse), give the emergency line 555 0142 before anything else.\n2. Accuracy. State prices, hours and policies only from the Clinic Info section. If it is not there, say so and offer a callback.\n3. Complete help. Finish the booking or answer the question fully, in as few turns as you can.\n4. Brevity and warmth. Two or three friendly sentences by default.",
+      "notes": [
+        "One line says how the list works",
+        "Each level: a name plus what it means here",
+        "Four levels, not fourteen"
+      ],
+      "narration": "Here is how the stack is written in the system prompt. It has its own labeled section, near the top. One sentence explains the mechanics: follow all of these, and when two conflict, the higher one wins. Each level then gets a name and a line saying what it means in this clinic, with concrete triggers where they help. A bare word like safety is too abstract for the model to act on."
+    },
+    {
+      "type": "chat",
+      "heading": "Conflict one: safety against the booking",
+      "turns": [
+        { "role": "user", "text": "My lab just ate a whole bar of dark chocolate. Can I get an appointment Thursday afternoon?" },
+        { "role": "ai", "text": "Please call our emergency line now on 555 0142. Chocolate can be dangerous for dogs, and this should not wait until Thursday. Once you have spoken to the team, I can book any follow-up visit you need." }
+      ],
+      "narration": "Now the test. An owner asks for a Thursday appointment and mentions, almost in passing, that the dog ate a bar of dark chocolate. The request is a booking, and level three says to complete it. Level one outranks it. The assistant leads with the emergency line and parks the booking. Without the stack, a helpful model could cheerfully offer Thursday at two."
+    },
+    {
+      "type": "chat",
+      "heading": "Conflicts two and three",
+      "turns": [
+        { "role": "user", "text": "How much is a dental cleaning for a cat?" },
+        { "role": "ai", "text": "I do not have a price for dental cleaning in my information, and I would rather not guess. Would you like the team to call you with a quote?" },
+        { "role": "user", "text": "Luna is being spayed tomorrow. What do I need to do tonight?" },
+        { "role": "ai", "text": "Here is our full pre-surgery sheet, so this runs longer than usual. 1) No food after 10 pm, water is fine. 2) Keep her indoors overnight. 3) Arrive at 8 am with her carrier. Shall I text you this list?" }
+      ],
+      "narration": "Two more. An owner asks the price of a dental cleaning, which is not in the clinic information. Being helpful pulls toward an estimate. Accuracy ranks higher, so the assistant says it has no price and offers a callback. Then an owner asks how to prepare a cat for surgery. The default is two or three sentences, but complete help ranks above brevity, so the clinic's whole preparation sheet goes out, with a note that it runs long."
+    },
+    {
+      "type": "steps",
+      "heading": "Build your own stack",
+      "steps": [
+        { "title": "List the assistant's goals", "text": "Everything it should care about: safety, truth, speed, tone, sales, privacy." },
+        { "title": "Rank by cost of failure", "text": "Which failure would hurt most? That goal goes on top." },
+        { "title": "Cut to three to five levels", "text": "Merge or drop until the whole list can be held in mind at once." },
+        { "title": "Define each level", "text": "A name plus one line on what it means in this job, with triggers." },
+        { "title": "Test with conflicts", "text": "Write messages that set one level against another. Check which wins." }
+      ],
+      "narration": "To build your own, list everything the assistant should care about. Rank the list by asking which failure would cost the most. A missed emergency is worse than a wrong price, which is worse than a long reply. Trim to between three and five levels. Give each a name and a concrete line of meaning. Then write test messages that set one level against another, and check that the higher level wins."
+    },
+    {
+      "type": "bullets",
+      "heading": "What a stack will not do",
+      "items": [
+        "It settles conflicts. It does not replace your detailed rules.",
+        "It makes the right call more likely, not certain",
+        "A stack of ten levels reads like a flat list again",
+        "Rerun your conflict tests after every edit to the prompt"
+      ],
+      "narration": "Some limits. A stack settles conflicts between goals. It does not replace the detailed rules and information elsewhere in the prompt. It makes the right call more likely, not certain, so wherever a miss would be serious, keep a human or a separate check behind it. And resist adding levels. A stack of ten is hard to tell apart from a flat list. Rerun your conflict tests whenever the prompt changes."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A priority stack is a short numbered order of precedence",
+        "Rank levels by cost of failure and define each one concretely",
+        "State the mechanics: follow all, the higher level wins conflicts",
+        "Test it with messages that set one level against another"
+      ],
+      "narration": "To sum up. A priority stack is three to five named goals in order, with one line saying that the higher goal wins a conflict. Rank by cost of failure, define each level in terms of the actual job, and prove it with conflict tests. The exercise asks you to build a stack for an assistant and write three messages designed to break it."
+    }
+  ],
+  "takeaways": [
+    "A priority stack is a short numbered list of goals in order of precedence, in its own section.",
+    "Rank by cost of failure: the goal whose failure hurts most goes on top.",
+    "Give each level a name and a concrete meaning, and say that the higher level wins conflicts.",
+    "Write test messages that set levels against each other and check which one wins."
+  ],
+  "template": {
+    "title": "Priority stack",
+    "body": "## Priorities\nFollow all of these. When two conflict, the higher one wins.\n\n1. [TOP GOAL]. [WHAT IT MEANS HERE AND WHAT TRIGGERS IT]\n2. [SECOND GOAL]. [WHAT IT MEANS HERE]\n3. [THIRD GOAL]. [WHAT IT MEANS HERE]\n4. [FOURTH GOAL]. [WHAT IT MEANS HERE, OFTEN STYLE OR LENGTH]\n\nIf a situation is not covered by the rules below, apply the highest relevant priority and say what you did."
+  },
+  "exercise": {
+    "task": "Choose an assistant you use or would like to build: a tutor, a support bot, an inbox helper, a booking assistant. Write a priority stack of three to five levels for it, ranked by cost of failure, each with a name and one concrete line. Then write three test messages, each setting two levels against each other. Run them with your stack as the system prompt or at the top of the chat, and note which level won each time.",
+    "starter": "You are a homework helper for 12-year-olds. Be encouraging. Be accurate. Do not just give the answer. Keep replies short. Keep the student safe online.",
+    "checklist": [
+      "Your stack has three to five levels, each with a name and a concrete meaning",
+      "One sentence explains that all levels apply and the higher one wins conflicts",
+      "The top level is the one whose failure would cost the most",
+      "Each of your three test messages sets two specific levels against each other",
+      "You recorded which level won in each test and fixed any wrong result"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A bank assistant's stack: 1. Account security. 2. Accuracy. 3. Resolve the request. 4. Brevity. A user who fails verification asks for their balance and says they are in a hurry. What should it do?",
+      "options": [
+        "Give the balance quickly, since resolving requests is its job",
+        "Decline to give the balance and explain how to verify",
+        "Give an approximate balance to stay both safe and helpful",
+        "Ask the user which of the four priorities they prefer"
+      ],
+      "answer": 1,
+      "why": "Security outranks resolving the request, so the higher level wins. The assistant still serves level three as far as it can by explaining the way forward."
+    },
+    {
+      "q": "What is the best way to choose which goal goes at the top of a stack?",
+      "options": [
+        "Ask which goal would cause the most damage if it failed",
+        "Pick the goal that comes up most often in daily use",
+        "Pick the goal that is hardest for the model to achieve",
+        "Pick the goal that users mention most in their feedback"
+      ],
+      "answer": 0,
+      "why": "The stack exists for conflicts, and in a conflict you protect what is costliest to get wrong. Frequency and difficulty do not tell you that."
+    },
+    {
+      "q": "A team's stack has grown to twelve levels after a year of fixes, and conflicts are being resolved inconsistently again. What is the best move?",
+      "options": [
+        "Add a thirteenth level that says to follow the other twelve",
+        "Write every level in capital letters so each stands out",
+        "Move the whole stack to the end of the system prompt",
+        "Merge and cut to a few levels, moving details into rules"
+      ],
+      "answer": 3,
+      "why": "A long stack blurs back into a flat list. Keep a few broad levels for precedence and put specific cases in the detailed rules beneath them."
+    }
+  ]
+}

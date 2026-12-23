@@ -1,0 +1,139 @@
+{
+  "id": "m07-l08",
+  "title": "Output Tags and Delimiters",
+  "summary": "Ask for each part of an answer inside named tags or sections, so you or your code can lift out exactly the part you need.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Output Tags and Delimiters",
+      "sub": "Label the parts of the answer so you can lift out the one you need.",
+      "narration": "You ask for an email to a customer. The reply starts with here is a draft you can use, then the email, then a note about what the model assumed, then a question for you. Now you are dragging your mouse to copy only the email. If a script is doing the copying, it has no idea where the email starts and ends. Nothing marks the borders between the parts."
+    },
+    {
+      "type": "bigidea",
+      "text": "Ask the model to label the parts of its answer.",
+      "sub": "Named tags or sections make each part easy to find, copy or extract.",
+      "narration": "The fix is simple. Ask the model to put each part of its output inside a named container. That can be a pair of tags, meaning an opening marker and a closing marker with a name, or a plain labeled section. You may already use delimiters to fence off material you hand to the model. This is the same idea pointed the other way: the model fences off what it hands back."
+    },
+    {
+      "type": "prompt",
+      "heading": "A reply with labeled parts",
+      "label": "Prompt",
+      "text": "Draft a reply to the customer message below. She wants to move her bike tour from 14 June to 21 June.\n\nPut the reply, ready to send, inside <reply> tags. Nothing else goes inside them.\n\nPut anything meant for me inside <notes> tags: assumptions you made, facts I should check, questions for me.\n\n<customer_message>\n[MESSAGE]\n</customer_message>",
+      "notes": [
+        "One tag per part, named for its content",
+        "Says what belongs inside and what does not",
+        "The input is tagged too, under a different name"
+      ],
+      "narration": "Here is a small bike tour company using it. The prompt asks for two containers. One holds the reply to the customer, ready to send, with nothing else inside. The other holds everything addressed to the staff member: assumptions, facts to check, open questions. The names themselves are not special. What matters is that each part has one name, used the same way every time."
+    },
+    {
+      "type": "prompt",
+      "heading": "What comes back",
+      "label": "Model output",
+      "text": "<reply>\nHi Marta, no problem at all. I have moved your Coast Loop tour to Saturday 21 June, same 9:00 start from the harbor office. Your bike size and lunch choice carry over. See you then!\n</reply>\n\n<notes>\n- I assumed 21 June still has space. Please check the booking sheet.\n- Your message did not say whether a change fee applies, so I left it out.\n</notes>",
+      "notes": [
+        "Copy the reply without trimming anything",
+        "Doubts are set apart, not hidden or mixed in"
+      ],
+      "narration": "And this is the kind of answer you get. The customer-facing text sits in one block you can copy whole. The model's doubts sit in another, where you will see them and the customer will not. With nowhere to put them, a model either buries its assumptions inside the email or leaves them out. Give doubts their own container and you get a cleaner draft plus a list of things to verify."
+    },
+    {
+      "type": "diagram",
+      "heading": "When code reads the answer",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Prompt", "sub": "Asks for analysis tags, then verdict tags" },
+        { "label": "Model output", "sub": "Working first, one-word verdict last" },
+        { "label": "Extraction", "sub": "Code keeps only the text inside the verdict tags" },
+        { "label": "Fallback", "sub": "No tag found: retry, or flag for a person" }
+      ],
+      "caption": "The working stays available for review. Only the verdict moves on.",
+      "narration": "Tags matter even more when a program reads the output. Suppose a script sorts supplier quotes into accept, negotiate or reject. The prompt asks for the working inside one pair of tags and a one-word verdict inside another. The code takes only what sits between the verdict tags, and the working stays available for review. Build in a fallback too: now and then a reply arrives without the tag, and your code should retry or flag it."
+    },
+    {
+      "type": "compare",
+      "heading": "Separating working from the final answer",
+      "left": { "label": "Mixed together", "text": "Is this quote within our budget and terms? Think it through and tell me your verdict." },
+      "right": { "label": "Working, then answer", "text": "Check the quote below against our budget and terms. Write your working inside <analysis> tags. Then give the verdict inside <verdict> tags: exactly one word, accept, negotiate or reject." },
+      "verdict": "Working first, answer last, each in its own container.",
+      "narration": "Notice the order on the right: working first, verdict after. For models without built-in reasoning, writing the analysis first gives the answer something to stand on. Models with built-in reasoning already think before they reply, so for them the working section is optional and the tags mainly serve clean extraction. Either way, a model's account of its own reasoning can read well and still be wrong, so treat it as an aid for review."
+    },
+    {
+      "type": "table",
+      "heading": "Tags, sections or a schema?",
+      "columns": ["Container", "Best when", "Looks like"],
+      "rows": [
+        ["Named tags", "Code extracts a part, or parts hold long free text", "<reply> ... </reply>"],
+        ["Labeled sections", "A person reads and copies the parts", "DRAFT: ... NOTES: ..."],
+        ["Enforced schema", "A program needs strict fields every time", "A structured output feature"]
+      ],
+      "narration": "If you are the one reading, plain labeled sections are fine. If code is extracting a part, or a part holds long free text such as an email, tags are sturdier, since a closing marker leaves no doubt about where the part ends. If a program needs strict fields every time, use the schema features from the structured data lesson. And pick names that will not turn up inside the content."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask for each part of the answer in a named tag or section",
+        "Give the model's notes and doubts their own container",
+        "Working first, final answer last",
+        "Keep names consistent, and plan for a missing tag"
+      ],
+      "narration": "Keep these. When an answer has more than one part, ask for each in a named tag or section. Give notes and doubts a separate place, so the main part stays clean. Put working before the final answer. Use the same names every time, and if code is reading, plan for the reply that arrives without them. In the exercise you will build a two-container prompt you will probably keep."
+    }
+  ],
+  "takeaways": [
+    "Named tags or labeled sections let you or your code pull out exactly one part of an answer.",
+    "A separate container for assumptions and questions keeps the main text clean and the doubts visible.",
+    "Put working before the final answer, each in its own container.",
+    "Tag names are not magic. Use them consistently and handle the reply that lacks them."
+  ],
+  "template": {
+    "title": "Labeled-parts output",
+    "body": "[TASK]\n\nPut the [DELIVERABLE], ready to use, inside <[TAG NAME]> tags. Put nothing else inside them.\n\nPut anything meant for me inside <notes> tags: assumptions you made, facts I should verify, questions for me. If there are none, write \"none\" inside the tags.\n\n<input>\n[MATERIAL TO WORK FROM]\n</input>"
+  },
+  "exercise": {
+    "task": "Write a prompt for a message you need to send this week (a reply, a request, an announcement). Ask for the ready-to-send text inside one named tag and the model's assumptions and questions inside another. Leave one fact out of your prompt on purpose and see whether it shows up in the notes. Then add a third tag for a one-line subject or headline, run it again and check that the parts stay separate.",
+    "checklist": [
+      "Your prompt names each tag and says what goes inside it",
+      "The main text can be copied without trimming anything",
+      "The fact you left out appears as an assumption or question in the notes",
+      "The tag names describe their contents and are used consistently"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A script takes the model's translation and posts it to your website. Sometimes the post begins with \"Here is the translation:\". What is the best fix?",
+      "options": [
+        "Ask for the translation inside named tags and extract only that",
+        "Tell the model in firm terms to stop being so chatty and wordy",
+        "Have the code delete the first line of every single reply it gets",
+        "Ask for the translation to be written entirely in bold text"
+      ],
+      "answer": 0,
+      "why": "Tags mark exactly where the wanted part starts and ends, so the code can ignore anything around it. Deleting a line by position breaks whenever the reply varies."
+    },
+    {
+      "q": "You ask for a customer email plus the model's assumptions. Why give the assumptions their own section?",
+      "options": [
+        "It makes the model write a longer and more carefully worded email",
+        "It keeps the email clean and the doubts where you can see them",
+        "It prevents the model from making any assumptions at all",
+        "It is required before the model is able to read your prompt"
+      ],
+      "answer": 1,
+      "why": "With a separate container, assumptions neither leak into the customer-facing text nor get silently dropped. You get a clean draft and a list of things to check."
+    },
+    {
+      "q": "Your code looks for an answer tag, and now and then a reply arrives with no tag at all. What should the code do?",
+      "options": [
+        "Use the whole reply as the answer instead",
+        "Take the last sentence as the answer",
+        "Insert a default answer and carry on",
+        "Retry the request or flag it for review"
+      ],
+      "answer": 3,
+      "why": "A missing tag means the output did not follow the format, so nothing in it should be trusted blindly. Retrying or sending it to a person keeps bad data out of the next step."
+    }
+  ]
+}

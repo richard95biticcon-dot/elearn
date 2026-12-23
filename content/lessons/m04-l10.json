@@ -1,0 +1,145 @@
+{
+  "id": "m04-l10",
+  "title": "Role-Play and Scenario Formats",
+  "summary": "Set up a practice simulation with a scene, rules and pause and end controls, so you can rehearse a hard conversation and get feedback.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Role-Play and Scenario Formats",
+      "sub": "Rehearse the hard conversation before you have the real one.",
+      "narration": "You have a meeting on Thursday to ask for a raise. You have rehearsed it in the shower, where your manager agrees with everything you say. The real one will not. A model can play the other side of a conversation, with pushback, as many times as you like. But a line such as pretend to be my boss gets you a pushover. A good simulation needs a proper setup."
+    },
+    {
+      "type": "diagram",
+      "heading": "What a scenario prompt needs",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Practice scenario", "sub": "A rehearsal with feedback built in" },
+        { "label": "Scene", "sub": "Who the AI plays, who you are, the situation" },
+        { "label": "Rules", "sub": "Stay in character, one turn at a time, how hard to push" },
+        { "label": "Controls", "sub": "A word to pause for coaching, a word to end" },
+        { "label": "Debrief", "sub": "Feedback tied to what you actually said" }
+      ],
+      "caption": "Scene, rules, controls, debrief.",
+      "narration": "Four parts make a simulation work. The scene: who the model plays, who you are, and what the situation is. The rules: how the character behaves and how the exchange runs. The controls: how you step out of the scene and how it ends. And the debrief: what kind of feedback you want afterward. Leave one out and the role-play tends to go soft, run away with itself, or end in vague praise."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The raise rehearsal, labeled",
+      "parts": [
+        { "kind": "role", "label": "Scene: the AI", "text": "Play Dana, my manager at a logistics firm. Dana is fair but under pressure to keep costs flat this year." },
+        { "kind": "context", "label": "Scene: me", "text": "I am a senior analyst, three years in the role, about to ask for a 12 percent raise in our one-to-one." },
+        { "kind": "constraints", "label": "Rules", "text": "Stay in character. Speak only as Dana, one reply at a time, then wait for me. Push back as a real manager would: budget, timing, comparisons. Do not give in unless I make a strong case." },
+        { "kind": "steps", "label": "Controls", "text": "If I type PAUSE, step out of character, coach me on my last reply, then resume. If I type END, stop the scene." },
+        { "kind": "format", "label": "Debrief", "text": "After END, give three things I did well and three to improve, each quoting what I said, plus a better version of my weakest reply." }
+      ],
+      "narration": "Here is the full prompt for the raise conversation, in labeled parts. The scene gives Dana a motive, pressure to keep costs flat, which is what makes her pushback believable. The rules say to speak only as Dana, one reply at a time, and to resist unless the case is strong. The controls define two words: one to pause for coaching, one to end. The debrief asks for feedback tied to quotes, so it cannot be generic."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why each rule is there",
+      "items": [
+        "Left alone, the AI tends to agree: say how hard to push",
+        "It may write your lines too: say to speak only as its character",
+        "It may finish the scene alone: say to wait after every reply",
+        "Give the character a motive, not just a job title"
+      ],
+      "narration": "Each rule answers a habit. Assistants lean toward being agreeable, so an unbriefed manager caves by the second reply. Say how hard to push and what it would take to move them. Models also like to finish things, so without the one reply at a time rule you may get the whole conversation written for you, your lines included. And a motive beats a job title. A manager who must keep costs flat argues differently from just a manager."
+    },
+    {
+      "type": "chat",
+      "heading": "In the scene, then out of it",
+      "turns": [
+        { "role": "user", "text": "Dana, I'd like to talk about my salary. I think I deserve a raise because I've been here three years." },
+        { "role": "ai", "text": "I appreciate you raising it. Three years is solid, but tenure alone isn't something I can take to finance, and budgets are tight. What has changed in your role?" },
+        { "role": "user", "text": "PAUSE" },
+        { "role": "ai", "text": "Coach: you led with tenure, your weakest point. Lead with impact, such as the routing project and what it saved. Try that opening again. Back in character now." }
+      ],
+      "narration": "Here it is in motion. The first attempt leads with time served, and Dana does what a real manager would: she declines that argument and asks what has changed. Then comes the pause word. The model steps out, names the weak point, suggests leading with impact, and goes back into character. That switch between playing and coaching is what turns a role-play into practice."
+    },
+    {
+      "type": "table",
+      "heading": "Same format, other scenes",
+      "columns": ["Scenario", "AI plays", "Useful rule"],
+      "rows": [
+        ["Job interview", "Hiring manager for the role", "Ask one question, then one follow-up on my answer"],
+        ["Difficult customer", "Customer with a specific complaint", "Stay upset until I acknowledge the problem"],
+        ["Negotiation", "The other party, with a hidden limit", "Do not reveal the limit unless I earn it"],
+        ["Language practice", "A shopkeeper in the target language", "Correct my mistakes only when I say PAUSE"]
+      ],
+      "narration": "The same four parts carry over to other rehearsals. An interviewer who asks one question and then digs into your answer. A customer who stays upset until you acknowledge the problem. A supplier with a price limit they will not reveal easily. A shopkeeper who speaks only the language you are learning. In each case, the rule that defines how the character resists is what makes the practice worth your time."
+    },
+    {
+      "type": "bigidea",
+      "text": "A simulation is rehearsal, not prediction.",
+      "sub": "It trains your wording and your nerve. It does not know the real person.",
+      "narration": "Keep one thing in perspective. The model does not know your manager, your interviewer or your customer. It plays a plausible version. So treat the simulation as rehearsal, not as a forecast of what the real person will say. Its value is that you have made your case, heard objections, and repaired your weakest lines before the meeting that counts."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Scene: both characters, the situation and a motive",
+        "Rules: stay in character, one turn, real pushback",
+        "Controls: a pause word and an end word",
+        "Debrief: feedback tied to what you said"
+      ],
+      "narration": "To recap. A scenario prompt needs a scene with a motive, rules that keep the character honest and the turns short, control words to pause and end, and a debrief tied to your actual words. It is practice, not prediction. Now pick a conversation you have been putting off and rehearse it in the exercise."
+    }
+  ],
+  "takeaways": [
+    "A scenario prompt has four parts: scene, rules, controls and debrief.",
+    "Unbriefed characters go soft. Give a motive and say how hard to push back.",
+    "Define a pause word for coaching and an end word that triggers the debrief.",
+    "A simulation is rehearsal, not a prediction of what the real person will say."
+  ],
+  "template": {
+    "title": "Practice scenario",
+    "body": "Let's rehearse a conversation.\n\nScene: You play [WHO THE AI PLAYS], who [THEIR MOTIVE OR PRESSURE]. I am [WHO YOU ARE]. The situation: [WHAT IS HAPPENING AND WHAT YOU WANT].\n\nRules: Stay in character. Speak only as your character, one reply at a time, then wait for me. Push back realistically on [LIKELY OBJECTIONS]. Do not concede unless I make a strong case. Difficulty: [EASY, REALISTIC OR TOUGH].\n\nControls: If I type PAUSE, step out of character, coach me on my last reply, then resume. If I type END, stop the scene.\n\nDebrief after END: three things I did well and three to improve, each quoting what I said, plus a better version of my weakest reply.\n\nBegin the scene with your first line."
+  },
+  "exercise": {
+    "task": "Choose a real conversation you expect to have: asking for something, giving bad news, an interview, a complaint. Write a scenario prompt with all four parts and run it for at least five exchanges. Use your pause word once to get coaching mid-scene, then end the scene and read the debrief. Rerun it with the difficulty raised.",
+    "checklist": [
+      "The AI's character has a motive or pressure, not just a job title",
+      "Your rules say one reply at a time and speak only as the character",
+      "You defined a pause word and an end word, and both worked",
+      "The character pushed back at least twice before conceding anything",
+      "The debrief quoted things you actually said"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "In an interview role-play, the model writes the interviewer's question, your answer and the interviewer's reaction all in one message. Which rule prevents this?",
+      "options": [
+        "Be as realistic as you possibly can throughout the scene",
+        "Speak only as the interviewer, one turn at a time, then wait",
+        "You are a world-class interviewer with decades of experience",
+        "Make sure the interview covers at least ten questions"
+      ],
+      "answer": 1,
+      "why": "Without a turn rule the model tends to complete the whole scene. Limiting it to its own character and one reply hands the next move to you."
+    },
+    {
+      "q": "Your simulated landlord agrees to every request immediately. What is the most effective change to the setup?",
+      "options": [
+        "Give the landlord a motive and say what it takes to move them",
+        "Tell the model to be a much better actor this time",
+        "Add the word difficult to the prompt in capital letters",
+        "Shorten the prompt so that the model improvises more"
+      ],
+      "answer": 0,
+      "why": "Models lean agreeable by default. A concrete motive plus a condition for conceding gives the character a reason to resist realistically."
+    },
+    {
+      "q": "What is the purpose of a pause word in a practice scenario?",
+      "options": [
+        "It saves the conversation so you can return to it later",
+        "It makes the character speak more slowly and simply",
+        "It lets you step out for coaching and then resume the scene",
+        "It ends the role-play and clears everything said so far"
+      ],
+      "answer": 2,
+      "why": "A defined pause word separates playing from coaching, so you can get feedback on a specific reply without derailing the simulation."
+    }
+  ]
+}

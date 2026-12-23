@@ -1,0 +1,149 @@
+{
+  "id": "m03-l03",
+  "title": "Context: Background, Situation, Stakes",
+  "summary": "Choose the context a prompt needs from five kinds, and cut every detail that would not change the answer.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Context: Background, Situation, Stakes",
+      "sub": "The model knows a lot about the world and nothing about your situation.",
+      "narration": "A model has read more about pricing, customers and small businesses than you ever will. And it knows nothing at all about your business. It does not know that you have not raised prices in three years, that many of your regulars are retired, or that the last announcement went badly. You carry all of that in your head, so you forget it is not on the page. Context is the block that puts it there."
+    },
+    {
+      "type": "diagram",
+      "heading": "Five kinds of context",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Context" },
+        { "label": "Situation", "sub": "What is happening right now" },
+        { "label": "History", "sub": "How things got here" },
+        { "label": "Audience", "sub": "Who will read or be affected" },
+        { "label": "Constraints", "sub": "Limits you have to live with" },
+        { "label": "Already tried", "sub": "What did not work, and why" }
+      ],
+      "narration": "Context comes in five useful kinds. The situation: what is going on right now. The history: how things got here. The audience: who will read or be affected by the result. The constraints: limits you have to live within, such as budget, time or policy. And what you have already tried, which people forget most. Telling the model what failed stops it from proudly suggesting the thing you did last month."
+    },
+    {
+      "type": "compare",
+      "heading": "The same task, with and without context",
+      "left": {
+        "label": "No context",
+        "text": "Write a message telling my customers that prices are going up."
+      },
+      "right": {
+        "label": "With context",
+        "text": "Write a message telling my customers that prices are going up.\n\nI run a dog grooming salon. A full groom goes from $55 to $62 on March 1, our first increase in three years. Most customers are regulars and many are retired. Last time I just changed the price list and people felt blindsided."
+      },
+      "verdict": "The task is identical. The context is what makes the message yours.",
+      "narration": "Compare these. The left prompt gets a polished, corporate note about valued customers and rising costs. It could be from an airline. The right one adds four facts: what the business is, the size and date of the increase, who the customers are, and what went wrong last time. Now the model can write something short and personal that gives plenty of notice. You never told it to do that. The facts made it the obvious choice."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The five kinds, labeled",
+      "parts": [
+        { "kind": "task", "text": "Write a message announcing our price increase." },
+        { "kind": "context", "label": "Situation", "text": "I run a dog grooming salon. A full groom goes from $55 to $62 on March 1." },
+        { "kind": "context", "label": "History", "text": "It is our first increase in three years. Last time I changed the price list without notice and regulars felt blindsided." },
+        { "kind": "context", "label": "Audience", "text": "About 200 regular customers. Many are retired and on fixed incomes. They know me by name." },
+        { "kind": "constraints", "text": "It has to work as a text message and as a sign at the counter. I can't offer discounts." },
+        { "kind": "context", "label": "Already tried", "text": "I drafted a version that explained our rising costs in detail. It read like an excuse." }
+      ],
+      "narration": "Here is the full version with each kind labeled. Situation: the price and the date. History: three years without an increase, and a bad experience with no notice. Audience: two hundred regulars, many on fixed incomes. Constraints: it must fit a text message and a counter sign, with no discounts. Already tried: a draft that over-explained and read like an excuse. Each line closes off a wrong answer the model might otherwise have written."
+    },
+    {
+      "type": "bigidea",
+      "text": "Relevance beats volume.",
+      "sub": "Include what would change the answer. Leave out what would not.",
+      "narration": "Now the limit. More context is not automatically better. Everything you paste in competes for the model's attention, and it tends to assume that whatever you mention matters. Tell it the salon opened in a former bakery and you may get a pun about buns. So test every detail. Would a smart stranger do this task differently if they knew it? If yes, include it. If no, it is noise."
+    },
+    {
+      "type": "table",
+      "heading": "Does this detail belong in the prompt?",
+      "columns": ["Detail", "Include?", "Why"],
+      "rows": [
+        ["Many customers are retired", "Yes", "Changes the wording and how much notice to give"],
+        ["Last change came without notice", "Yes", "Names the mistake to avoid"],
+        ["The salon opened in 2016", "No", "The message would be the same either way"],
+        ["I take bookings through an app", "Maybe", "Only if the message has to mention booking"]
+      ],
+      "narration": "Run that test on a few details. Retired customers: yes, that changes the wording and the amount of notice. The failed announcement: yes, it names the mistake to avoid. The year the salon opened: no, the message would be the same either way. The booking app is a maybe. It matters only if the message has to mention booking. This sorting gets faster with practice."
+    },
+    {
+      "type": "bullets",
+      "heading": "How much context is enough?",
+      "items": [
+        "General knowledge questions: little or none",
+        "Personal, specific or consequential tasks: more",
+        "State the stakes: what it costs if this goes wrong",
+        "Generic answer? A fact never left your head"
+      ],
+      "narration": "How much context is enough depends on the task. A general knowledge question needs almost none. The more personal, specific or consequential the task, the more it needs. It also helps to state the stakes. If the wrong tone could cost you long-time customers, say so, because that tells the model where to be careful. And when an answer comes back generic, look for the fact in your head that never reached the page."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The model knows the world, not your situation",
+        "Five kinds: situation, history, audience, constraints, already tried",
+        "Test each detail: would it change the answer?",
+        "Say what is at stake when a mistake would be costly"
+      ],
+      "narration": "Keep four things. The model knows the world in general and your situation not at all. Useful context comes in five kinds. Each detail has to pass one test: would it change the answer. And when a mistake would be costly, say what is at stake. In the exercise, you will take a bare request and add context one kind at a time."
+    }
+  ],
+  "takeaways": [
+    "The model knows the world in general and nothing about your situation unless you write it down.",
+    "Five kinds of context: situation, history, audience, constraints and what you already tried.",
+    "Relevance beats volume. Include a detail only if it would change the answer.",
+    "State the stakes so the model knows where to be careful."
+  ],
+  "template": {
+    "title": "Context block",
+    "body": "[TASK]\n\nSituation: [WHAT IS HAPPENING RIGHT NOW]\nHistory: [HOW THINGS GOT HERE, IN ONE OR TWO SENTENCES]\nAudience: [WHO WILL READ OR BE AFFECTED, AND WHAT THEY CARE ABOUT]\nConstraints: [LIMITS YOU HAVE TO LIVE WITH]\nAlready tried: [WHAT DID NOT WORK, AND WHY]\nStakes: [WHAT IT COSTS IF THIS GOES WRONG]\n\nBefore sending, delete any line that would not change the answer."
+  },
+  "exercise": {
+    "task": "Start from the starter or a real problem of your own. Run the bare request first. Then add context in the five kinds: situation, history, audience, constraints and what you already tried. Before you send, delete every detail that would not change the answer. Run the new version in a fresh chat and compare the two results.",
+    "starter": "Write a note to my upstairs neighbor about the noise late at night.",
+    "checklist": [
+      "Your prompt covers at least four of the five kinds of context",
+      "It says what you already tried or ruled out",
+      "You removed at least one true detail because it would not change the answer",
+      "The second answer reflects facts the first one could not have known"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for ways to bring more people to your book club, and the model suggests starting a social media page, which you already run. What was missing from the prompt?",
+      "options": [
+        "A role such as \"expert community organizer\"",
+        "A request to be more creative and original this time",
+        "A stricter format for the list of ideas",
+        "What you have already tried and how it went"
+      ],
+      "answer": 3,
+      "why": "Without knowing what you already do, the model offers the most typical ideas first. Stating what you tried moves it past them."
+    },
+    {
+      "q": "You want help writing a toast for a colleague's retirement. Which detail is least worth including?",
+      "options": [
+        "She ran the payroll team for 22 years",
+        "The office building was renovated in 2019",
+        "The audience is 40 coworkers and her family",
+        "She dislikes being the center of attention"
+      ],
+      "answer": 1,
+      "why": "The renovation would not change the toast. The other three shape its content, its tone or how personal it should be."
+    },
+    {
+      "q": "Why can adding lots of loosely related background make an answer worse?",
+      "options": [
+        "Models stop reading carefully after the first paragraph or two",
+        "Long prompts are always handed to a weaker, cheaper model",
+        "The model tends to treat whatever you mention as relevant",
+        "Background information cancels out the task instruction itself"
+      ],
+      "answer": 2,
+      "why": "Details you mention compete for attention and tend to be treated as relevant, so irrelevant ones can pull the answer off course."
+    }
+  ]
+}

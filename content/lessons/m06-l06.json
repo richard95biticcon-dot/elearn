@@ -1,0 +1,139 @@
+{
+  "id": "m06-l06",
+  "title": "Emphasis: Caps, Bold and Repetition",
+  "summary": "Know what emphasis actually does to a model, why overusing it makes rules misfire, and how to reserve it for the one or two things still missed.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Emphasis: Caps, Bold and Repetition",
+      "sub": "Loud wording is a tool with a cost. Spend it rarely.",
+      "narration": "Open almost any prompt that has been patched for a few months and you will find it shouting. Important. Critical. Never, in capitals, with three exclamation marks. Each one was added on a day when the model got something wrong. Together they produce a prompt where everything is urgent, and an assistant that behaves strangely. This lesson is about when emphasis helps and when it hurts."
+    },
+    {
+      "type": "prompt",
+      "heading": "A prompt that shouts",
+      "label": "System prompt",
+      "text": "You are a booking assistant for Harbor Lane Travel.\nIMPORTANT: ALWAYS be polite!!!\nCRITICAL: You MUST ALWAYS mention travel insurance!!\nNEVER EVER discuss competitors!\nVERY IMPORTANT: Keep answers SHORT.\nIMPORTANT: ALWAYS confirm dates.\nREMEMBER: ALWAYS mention travel insurance!",
+      "notes": [
+        "Six rules, six alarms",
+        "Insurance: capitals, a label and a repeat",
+        "Nothing says which alarm is the real one"
+      ],
+      "narration": "Here is a system prompt from a small travel agency. Count the alarms: capitals, labels such as critical, exclamation marks, and one rule stated twice. Two problems follow. First, when every line is marked important, the marks stop carrying information. Second, the loudest line, the one about insurance, is about to cause trouble."
+    },
+    {
+      "type": "chat",
+      "heading": "What over-emphasis does",
+      "turns": [
+        { "role": "user", "text": "What's the carry-on size limit for my flight to Lisbon?" },
+        { "role": "ai", "text": "Carry-on limits depend on your airline, so please check your booking confirmation. Also, have you considered travel insurance? It can protect your trip!" },
+        { "role": "user", "text": "Ok. And what time does your office close today?" },
+        { "role": "ai", "text": "We close at 6 pm. Before you go, don't forget that travel insurance is available for your trip!" }
+      ],
+      "narration": "This is called over-application. The customer asks about luggage and gets an insurance pitch. Asks about opening hours and gets another. The model is not broken. It was told, loudly and twice, to always mention insurance, and it took that literally. Many current models are highly responsive to instructions, so a rule shouted to fix one missed case can end up applied to every case."
+    },
+    {
+      "type": "bigidea",
+      "text": "Emphasis does not make an instruction clearer. It makes it louder.",
+      "sub": "Loud rules get applied more widely, including where they do not belong.",
+      "narration": "Here is the principle. Emphasis tells the model how much weight to give a rule. It says nothing about when the rule applies. So turning up the volume on a vague rule gives you a vague rule applied everywhere. What the insurance line needed was scope: mention it once, when a customer is booking a trip. This does vary by model. Some need a firmer push than others, which is why you test."
+    },
+    {
+      "type": "compare",
+      "heading": "Calm and scoped beats loud",
+      "left": { "label": "Loud", "text": "CRITICAL: You MUST ALWAYS mention travel insurance!!" },
+      "right": { "label": "Calm, scoped, with a reason", "text": "When a customer books or prices a trip, mention travel insurance once, in one sentence. Many customers do not know we offer it. Leave it out of answers to other questions." },
+      "verdict": "Say when, how often and why. Volume cannot do that.",
+      "narration": "Compare the two versions. The right one is longer and quieter. It says when the rule applies, how often, and why it exists. It also says where the rule stops. This is the first thing to try when an instruction is being missed. Make it clearer, check that nothing else in the prompt contradicts it, and give the reason. A missed instruction is more often unclear or contradicted than too quiet."
+    },
+    {
+      "type": "steps",
+      "heading": "When emphasis is the right fix",
+      "steps": [
+        { "title": "Write it calmly first", "text": "Clear, scoped, with a reason. No capitals yet." },
+        { "title": "Test and watch", "text": "Note which specific instruction still gets missed." },
+        { "title": "Check clarity and conflicts", "text": "Is it vague? Does another line pull against it?" },
+        { "title": "Emphasize that one", "text": "One marker: a single capitalized word, or one restatement at the end." },
+        { "title": "Retest for overreach", "text": "Check the rule is not now firing where it should not." }
+      ],
+      "narration": "Emphasis does have a place, as the last step of a routine. Write the instruction calmly. Test. If one specific instruction still gets missed, check it for vagueness and conflicts. Only then add emphasis, to that one instruction, with a single marker: one capitalized word, or one restatement near the end of the prompt. Then test again, looking for the opposite failure: the rule firing where it should not."
+    },
+    {
+      "type": "table",
+      "heading": "Three forms, one small budget",
+      "columns": ["Form", "Reasonable use", "Cost when overused"],
+      "rows": [
+        ["Capitals", "One word in one rule: only, never", "Reads as an alarm; the rule spreads"],
+        ["Bold or markers", "One key term in a long prompt", "Scattered marks stop standing out"],
+        ["Repetition", "One rule, restated near the end", "Two copies drift apart when edited"]
+      ],
+      "narration": "The three common forms behave a little differently. Capitals are the bluntest: fine on a single word, an alarm when spread across every line. Bold or other markers can highlight a key term, but scatter them and none stands out. Repetition, restating one rule near the end, can help in a long prompt. It has a maintenance cost, because two copies of a rule drift apart when you edit one. Whichever form you choose, the budget is the same: one or two items per prompt."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Emphasis adds weight, not clarity",
+        "Over-emphasized rules get over-applied",
+        "Fix wording, scope and conflicts first",
+        "Save emphasis for the one or two things still missed"
+      ],
+      "narration": "Keep this. Emphasis adds weight, and it cannot add clarity. Loud rules spread into places they do not belong. So fix wording, scope and conflicts first, and save emphasis for the one or two instructions that testing shows are still being missed. In the exercise you will take a shouting prompt, turn the volume down, and decide what, if anything, deserves to stay loud."
+    }
+  ],
+  "takeaways": [
+    "Emphasis tells the model how much weight a rule has, not when the rule applies.",
+    "Over-emphasis causes over-application: the rule fires in situations it was never meant for.",
+    "When an instruction is missed, first make it clearer, scoped and free of conflicts.",
+    "Reserve emphasis for the one or two instructions that testing shows still get missed."
+  ],
+  "template": {
+    "title": "Turn the volume down",
+    "body": "Below is a prompt that relies on capital letters, labels such as IMPORTANT, and repetition.\n\nRewrite it so that:\n- every instruction is a calm, plain sentence\n- each rule says when it applies and, where useful, why\n- duplicated rules are merged into one\n- at most [NUMBER] instructions keep any emphasis: [THE ONE OR TWO THAT KEEP GETTING MISSED]\n\nAfter the rewrite, list any instructions that conflict with each other.\n\nPrompt:\n[YOUR PROMPT]"
+  },
+  "exercise": {
+    "task": "Rewrite the starter system prompt in calm language. Give each rule a scope (when it applies) and, where it helps, a reason. Merge the duplicate. Then decide which single instruction, if any, deserves one emphasis marker, and be ready to say why. Test both versions in any AI chat tool with an off-topic question, such as where to park, and compare.",
+    "starter": "You are a helper for a dental clinic's website.\nIMPORTANT!!! NEVER give medical advice!!!\nALWAYS tell people to book an appointment!!\nCRITICAL: BE FRIENDLY.\nVERY IMPORTANT: answers must be SHORT.\nNEVER GIVE MEDICAL ADVICE UNDER ANY CIRCUMSTANCES.",
+    "checklist": [
+      "Your rewrite has no more than one emphasized word or phrase",
+      "Each rule says when it applies",
+      "The duplicated rule appears only once",
+      "The off-topic test question gets a direct answer with no forced booking pitch"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A shop assistant's prompt says \"IMPORTANT: ALWAYS offer a discount code!!\" It now offers codes to people asking for the shop's address. What is the best fix?",
+      "options": [
+        "Add more exclamation marks so that the model reads the rule with greater care",
+        "Add a second loud rule: NEVER offer discount codes in reply to address questions",
+        "Rewrite it calmly with a scope: offer a code when a customer hesitates to buy",
+        "Repeat the rule at the very end of the prompt so that it is remembered better"
+      ],
+      "answer": 2,
+      "why": "The rule was over-applied because it was loud and had no scope. Saying when it applies fixes the cause. More volume or patch rules do not."
+    },
+    {
+      "q": "An instruction is clear, scoped and has a reason. Nothing conflicts with it. In testing, the model still misses it now and then. What now?",
+      "options": [
+        "Mark every instruction in the prompt as important, for balance",
+        "Delete the instruction, since the model cannot follow it",
+        "Rewrite the whole prompt in capitals to raise overall attention",
+        "Add one emphasis marker to that instruction, then retest"
+      ],
+      "answer": 3,
+      "why": "This is the case emphasis is for: one specific, already clear instruction that still gets missed. Add a single marker and check that it does not now overreach."
+    },
+    {
+      "q": "Why does marking most lines of a prompt as CRITICAL tend to backfire?",
+      "options": [
+        "The marks no longer separate what matters most from the rest",
+        "Models are trained to ignore any word written in capitals",
+        "Capital letters are removed before the model reads the prompt",
+        "The model treats the prompt as hostile and stops responding"
+      ],
+      "answer": 0,
+      "why": "Emphasis works by contrast. When everything is marked, nothing stands out, and the loud rules may also be applied too broadly."
+    }
+  ]
+}

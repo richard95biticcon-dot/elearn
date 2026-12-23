@@ -1,0 +1,149 @@
+{
+  "id": "m05-l01",
+  "title": "What Frameworks Are Good For",
+  "summary": "See what prompt frameworks really do, which ingredients sit behind every acronym, and when a formula helps or just adds clutter.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "What Frameworks Are Good For",
+      "sub": "A checklist for your prompt, not a spell to cast on the model.",
+      "narration": "Search for prompt advice and you will meet a wall of acronyms. Each one promises the perfect prompt, and each has fans who insist the others are worse. The calmer truth is that a prompt framework is a checklist. It helps you remember what to put in. The model never sees the acronym, only the words you wrote. This lesson shows what frameworks are good for, and where they get in the way."
+    },
+    {
+      "type": "bigidea",
+      "text": "The ingredients matter. The acronym does not.",
+      "sub": "A framework reminds you what to include. Nothing more.",
+      "narration": "Think of a pilot's checklist. It does not fly the plane. It stops a skilled person from skipping a step on a busy day. A prompt framework does the same job. Its letters stand for ingredients such as the task, the context and the format. When those ingredients reach the model, you get the benefit, whatever labels you used. When they do not, no acronym rescues the prompt."
+    },
+    {
+      "type": "diagram",
+      "heading": "Every acronym draws from the same pantry",
+      "layout": "hub",
+      "nodes": [
+        { "label": "The ingredients" },
+        { "label": "Task", "sub": "What to make or do" },
+        { "label": "Context", "sub": "Situation, audience, purpose" },
+        { "label": "Role", "sub": "The viewpoint and focus to take" },
+        { "label": "Format", "sub": "Shape and length of the answer" },
+        { "label": "Examples and limits", "sub": "What good looks like, where the edges are" }
+      ],
+      "caption": "Frameworks differ in which ingredients they include and what they call them.",
+      "narration": "Line the popular frameworks up and you notice they share a pantry. Nearly every letter in every acronym points to one of a handful of ingredients: the task, the context around it, a role, the format of the answer, and examples or limits. Frameworks differ mainly in which ingredients they include and what they call them. A framework is a way to carry those building blocks in your pocket."
+    },
+    {
+      "type": "compare",
+      "heading": "Filled slots are not the same as information",
+      "left": {
+        "label": "Framework, filled badly",
+        "text": "Role: You are a world-class speechwriter.\nTask: Write an anniversary toast.\nFormat: A great, memorable speech."
+      },
+      "right": {
+        "label": "No framework, real detail",
+        "text": "Write a toast for my parents' 40th wedding anniversary dinner. I'm their eldest daughter. About 2 minutes spoken. Include the time Dad drove four hours to bring Mum the reading glasses she forgot, and that they met at a pub quiz they lost. Warm, with one gentle joke. End by raising a glass to them both."
+      },
+      "verdict": "The right side follows no formula and will produce the better toast.",
+      "narration": "Compare these two. The left one follows a formula perfectly, and every slot holds something that tells the model nothing. The right one has no labels at all. It has the speaker, the length, two true stories and the mood. Any assistant will write a better toast from the right side, because it contains the facts a toast is made of. Filling a slot is not the same as informing the model."
+    },
+    {
+      "type": "bullets",
+      "heading": "When a framework helps",
+      "items": [
+        "Blank page: it gives you a place to start",
+        "Recurring tasks: the same ingredients every time",
+        "Teams: a shared way to write and review prompts",
+        "Checking a draft: which letter did I skip?"
+      ],
+      "narration": "A framework is worth using in four situations. When you face a blank page and do not know where to begin. When you do the same kind of task every week and want the same ingredients each time. When a team needs a shared way to write and review prompts. And as a final check on a draft: run down the letters and ask which one you skipped. That last use is the most valuable."
+    },
+    {
+      "type": "table",
+      "heading": "When it adds clutter",
+      "columns": ["Situation", "Better move"],
+      "rows": [
+        ["A quick question or simple lookup", "Ask in one plain line"],
+        ["A slot you have nothing specific to say in", "Leave it out"],
+        ["A follow-up in the middle of a chat", "Add the missing fact, skip the form"],
+        ["A task that does not fit the letters", "Write what the task needs"]
+      ],
+      "narration": "Frameworks also have a cost. A quick question does not need six labeled sections, and wrapping it in them wastes your time. The bigger trap is the empty slot. When a formula has a letter for tone and you have no view on tone, you will be tempted to write something vague just to fill it. Leave it out. And when a task does not fit the letters, trust the task."
+    },
+    {
+      "type": "steps",
+      "heading": "How to use any framework well",
+      "steps": [
+        { "title": "Start with the task", "text": "Write what you want in plain words first." },
+        { "title": "Run the checklist", "text": "Go through the letters. Which ingredient is missing?" },
+        { "title": "Fill only what changes the answer", "text": "Skip slots where you have nothing specific to say." },
+        { "title": "Judge the output", "text": "If it is off, look for missing information before a new acronym." }
+      ],
+      "narration": "Here is how to use any formula in this module. Write the task in plain words first. Run the checklist and see which ingredient is missing. Fill only the slots where you have something specific to say, something that would change the answer. Then judge the output. If it disappoints, the fix is nearly always missing information. Switching to a different acronym with the same thin content changes very little."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A framework is a checklist of ingredients",
+        "The model reads your words, not your acronym",
+        "Use one to start, to repeat, to share or to check",
+        "Skip any slot you cannot fill with something real"
+      ],
+      "narration": "To sum up. A framework is a memory aid for ingredients, and the ingredients do the work. It earns its place on blank pages, repeated tasks, shared team prompts and final checks. It gets in the way when it makes you pad a simple request. The rest of this module walks through the popular formulas one at a time. First, the exercise: take a prompt that follows a formula but says nothing, and give it real substance."
+    }
+  ],
+  "takeaways": [
+    "A framework is a checklist of prompt ingredients. It helps you remember; it does not persuade the model.",
+    "The model responds to the information in your prompt, not to the acronym or its labels.",
+    "Frameworks help with blank pages, recurring tasks, team consistency and checking a draft.",
+    "Leave a slot out rather than filling it with vague filler."
+  ],
+  "template": {
+    "title": "The plain ingredient checklist",
+    "body": "[TASK IN ONE PLAIN SENTENCE]\n\nContext: [THE SITUATION AND WHY YOU NEED THIS]\nAudience: [WHO WILL READ OR USE THE RESULT]\nFormat: [SHAPE AND LENGTH OF THE ANSWER]\nMust include: [FACTS, NAMES AND NUMBERS THE MODEL CANNOT GUESS]\nExample or limits: [A SAMPLE TO AIM AT, OR WHAT WOULD MAKE THE RESULT WRONG FOR YOU]\n\n(Before sending, delete every line you cannot fill with something specific, and delete this note.)"
+  },
+  "exercise": {
+    "task": "The starter below follows a formula but tells the model almost nothing. Rewrite it for a real occasion in your life, such as a farewell, a toast or a thank-you note. Keep or drop the labels as you like, but every line must carry a fact the model could not guess. Run both versions in any AI chat tool and compare the results.",
+    "starter": "Role: You are an expert writer.\nTask: Write a farewell message for a colleague.\nFormat: Professional and engaging.",
+    "checklist": [
+      "Your rewrite names the person and your relationship to them",
+      "It includes at least two true details or stories",
+      "It states a length or a speaking time",
+      "You removed or replaced every line that was only filler",
+      "The second result contains details the first could not have known"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A colleague says their results improved \"because CO-STAR is the best framework\". What is the most likely real cause?",
+      "options": [
+        "The model recognizes the acronym and puts more effort into such prompts",
+        "The section labels switch the model into a slower, more careful mode",
+        "It reminded them to add context and audience they used to skip",
+        "Longer prompts always produce better answers than short ones"
+      ],
+      "answer": 2,
+      "why": "The model only sees the words in the prompt. The framework helped because it reminded them to supply information they used to leave out."
+    },
+    {
+      "q": "Before a camping trip you want to know roughly how altitude affects the boiling point of water. Which approach fits?",
+      "options": [
+        "Ask the question in one plain sentence",
+        "Use a full six-part framework so nothing is missed",
+        "Assign an expert physicist role before asking",
+        "Add tone and format sections to be safe"
+      ],
+      "answer": 0,
+      "why": "A simple factual question gives extra sections nothing to add. Wrapping it in a framework costs time and adds padding."
+    },
+    {
+      "q": "You are filling in a formula and reach the Tone slot, but you have no preference about tone. What should you do?",
+      "options": [
+        "Write \"professional and engaging\" so the slot is not empty",
+        "Switch to a different framework that has no tone letter",
+        "Ask the model which framework it prefers",
+        "Leave the slot out and send the rest"
+      ],
+      "answer": 3,
+      "why": "Vague filler tells the model nothing it would not assume anyway. Fill only the slots where you have something specific that changes the answer."
+    }
+  ]
+}

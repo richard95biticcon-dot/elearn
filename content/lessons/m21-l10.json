@@ -1,0 +1,150 @@
+{
+  "id": "m21-l10",
+  "title": "Handoffs: Passing State Between Steps",
+  "summary": "Write a handoff note that carries the goal, decisions, limits, result so far and next job, so each step starts with what it needs.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Handoffs: Passing State Between Steps",
+      "sub": "Each step knows only what you hand it. Decide what that is.",
+      "narration": "Kofi spends an evening with an AI assistant planning a kitchen renovation. They settle a lot: the budget, the layout, and that the plumbing stays where it is. Next day he opens a new chat and asks for a brief to send to contractors. The brief proposes moving the sink to an island. Nothing malfunctioned. The second chat never heard the decision."
+    },
+    {
+      "type": "diagram",
+      "heading": "State travels in the handoff",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Step 1: decide scope", "sub": "A long planning chat" },
+        { "label": "Handoff note", "sub": "Goal, decisions, limits, result, open items" },
+        { "label": "Step 2: contractor brief", "sub": "New chat, starts blank" },
+        { "label": "Handoff note", "sub": "Updated, same headings" },
+        { "label": "Step 3: schedule", "sub": "New chat, starts blank" }
+      ],
+      "caption": "Each step starts blank. The note is everything it knows about what came before.",
+      "narration": "In a workflow, every step starts blank. A new chat, or a new call in an automation, has no memory of the step before. Whatever it needs must arrive in what you pass. So the state of the work, meaning everything decided and produced so far, has to live in a handoff note that travels from step to step."
+    },
+    {
+      "type": "bigidea",
+      "text": "If it is not in the handoff, the next step does not know it.",
+      "sub": "You remember step one. The model in step two was never there.",
+      "narration": "This is easy to forget because you remember everything. You were there for step one. The model in step two was not. It cannot respect a limit it was never shown, and it will fill each gap with a reasonable guess. Moving a sink to an island is a reasonable guess. It was just the wrong one for Kofi."
+    },
+    {
+      "type": "compare",
+      "heading": "Two handoffs for the same step",
+      "left": {
+        "label": "Passes the topic",
+        "text": "Write a brief for contractors for my kitchen renovation. New cabinets, induction hob, budget 18,000 dollars."
+      },
+      "right": {
+        "label": "Passes the state",
+        "text": "Goal: kitchen renovated by 1 March for at most 18,000 dollars.\nDecided: sink and plumbing stay where they are, because moving them adds cost and time. Induction hob.\nLimit: no weekend work (building rule).\nOpen: countertop material.\nYour job: a one-page brief I can send to three contractors for itemized quotes."
+      },
+      "verdict": "A few extra lines stop the next step from undoing last night's decisions.",
+      "narration": "Compare two handoffs. The thin one passes the topic and a few facts. The full one passes the state: the goal, what was decided and why, a limit still in force, what is still open, and the job for this step. The second is longer by a few lines. Those lines are the difference between a brief Kofi can send and one he has to redo."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The handoff note, labeled",
+      "parts": [
+        { "kind": "goal", "text": "GOAL: a renovated kitchen by 1 March for at most 18,000 dollars." },
+        { "kind": "context", "label": "Decisions and why", "text": "DECIDED: sink and plumbing stay where they are, because moving them adds cost and about two weeks. Induction hob replaces gas. Rejected: an island, because the room is too narrow." },
+        { "kind": "constraints", "label": "Limits in force", "text": "LIMITS: no work on weekends (building rule). The lift must be booked 5 days ahead for deliveries." },
+        { "kind": "input", "label": "Result so far", "text": "RESULT SO FAR: scope list of 9 base units, 6 wall units, new flooring and a repaint. Full list below." },
+        { "kind": "check", "label": "Open or unconfirmed", "text": "OPEN: countertop material. ASSUMED, NOT CONFIRMED: the existing wiring can supply an induction hob." },
+        { "kind": "task", "label": "Next job", "text": "YOUR JOB NOW: a one-page brief to send to three contractors asking for itemized quotes." }
+      ],
+      "narration": "Here is the full note with its six parts labeled. The goal keeps the step pointed at the outcome. Decisions come with a short reason, because a bare decision can look like an oversight to fix. Limits are restated. The result so far is the actual content. Open and unconfirmed items are kept apart from facts. The last part says what this step must produce."
+    },
+    {
+      "type": "bullets",
+      "heading": "What to leave out",
+      "items": [
+        "The full transcript: long, costly, and full of dropped ideas",
+        "The debate: pass the decision and a one-line reason",
+        "Details the next step has no use for",
+        "Exception: list a tempting rejected option as rejected"
+      ],
+      "narration": "What stays out matters too. Do not paste the whole transcript. It is long, it costs more to process, and it mixes what still stands with ideas you dropped, which the next step may revive. Pass the decision and a one-line reason, not the debate. One exception: if a rejected option is tempting, list it as rejected, so nobody proposes it again."
+    },
+    {
+      "type": "prompt",
+      "heading": "Let the step write its own handoff",
+      "label": "Prompt",
+      "text": "We are done with this step. Write a handoff note for a new assistant who has seen none of this conversation. Use exactly these headings:\n\nGOAL\nDECIDED (each with a one-line reason)\nLIMITS STILL IN FORCE\nRESULT SO FAR\nOPEN OR UNCONFIRMED\nYOUR JOB NOW: write a brief to send to contractors\n\nInclude only what still stands. Leave out ideas we dropped, unless the next step might suggest them again. List those under DECIDED as rejected, with the reason.",
+      "notes": [
+        "Same headings at every step",
+        "Written for a reader who knows nothing",
+        "Read it before you pass it on"
+      ],
+      "narration": "You do not have to write the note yourself. Ask the chat that did the work to write it, using fixed headings, for a reader who has seen nothing. Then read it before you pass it on. Summaries drop things, and whatever is missing from the note is missing from every step that follows. This one-minute check protects everything downstream."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Each step sees only what you pass",
+        "Note: goal, decisions and why, limits, result, open items, next job",
+        "Leave the transcript behind",
+        "Check the note before it travels"
+      ],
+      "narration": "Keep this much. Each step sees only what you pass. Carry the state in a note with the same headings every time: goal, decisions with reasons, limits, result so far, open items, and the next job. Leave the transcript behind, and check the note before it travels. In the exercise, you will hand a real conversation to a fresh chat and see what survives."
+    }
+  ],
+  "takeaways": [
+    "A new chat or call starts blank. Anything not in the handoff does not exist for the next step.",
+    "A handoff note carries the goal, decisions with reasons, limits, the result so far, open items and the next job.",
+    "Pass conclusions, not the transcript. Mark tempting rejected options as rejected.",
+    "Let the finishing step draft the note, then check it yourself before passing it on."
+  ],
+  "template": {
+    "title": "Handoff note",
+    "body": "HANDOFF NOTE\n\nGOAL: [THE OVERALL OUTCOME, NOT JUST THIS STEP]\n\nDECIDED:\n- [DECISION], because [ONE-LINE REASON]\n- Rejected: [OPTION], because [REASON]\n\nLIMITS STILL IN FORCE:\n- [BUDGET, DEADLINE, RULE OR PREFERENCE]\n\nRESULT SO FAR:\n[THE ACTUAL OUTPUT OF THE PREVIOUS STEP]\n\nOPEN OR UNCONFIRMED:\n- [QUESTION STILL OPEN]\n- Assumed, not confirmed: [ASSUMPTION]\n\nYOUR JOB NOW: [WHAT THIS STEP MUST PRODUCE, AND IN WHAT FORMAT]\nStay within the decisions and limits above. If one of them blocks you, say so instead of working around it."
+  },
+  "exercise": {
+    "task": "Open a conversation where you and an AI made several decisions, or have a quick ten-message planning chat now. Ask it to write a handoff note using the six headings in the starter. Check the note against what you remember and fix any gap. Then paste only the note into a brand-new chat and ask for the next piece of work. See whether the new chat respects every decision and limit.",
+    "starter": "We are done with this step. Write a handoff note for a new assistant who has seen none of this conversation. Use exactly these headings:\n\nGOAL\nDECIDED (each with a one-line reason)\nLIMITS STILL IN FORCE\nRESULT SO FAR\nOPEN OR UNCONFIRMED\nYOUR JOB NOW: [what you need next]\n\nInclude only what still stands. List tempting ideas we dropped under DECIDED as rejected, with the reason.",
+    "checklist": [
+      "The note states the overall goal, not only the next task",
+      "Each decision carries a one-line reason",
+      "Confirmed facts and assumptions are listed separately",
+      "You found and fixed at least one thing the first version of the note left out",
+      "The new chat's output broke none of the decisions or limits"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Step 2 of a workflow writes a client proposal that offers a discount. In step 1 you had decided against discounts. The handoff said: \"Write a proposal for the Lindqvist account, budget 20,000.\" What went wrong?",
+      "options": [
+        "The decision was never passed, so step 2 could not know it",
+        "The model used in step 2 was less capable than in step 1",
+        "The model ignored the rule because it was not in capitals",
+        "Step 2 should have asked step 1 what had been decided"
+      ],
+      "answer": 0,
+      "why": "Each step sees only what it is handed. A decision that is not written in the handoff does not exist for the next step."
+    },
+    {
+      "q": "Why attach a one-line reason to each decision in a handoff note?",
+      "options": [
+        "Longer notes are read more carefully by the model",
+        "The next step cannot run unless every line has a reason",
+        "So the next step sees it as deliberate and keeps it",
+        "So the next step can reopen the decision before starting"
+      ],
+      "answer": 2,
+      "why": "A bare decision can look like an oversight to fix. With its reason attached, the next step understands the decision is deliberate and can apply it sensibly to cases the note did not foresee."
+    },
+    {
+      "q": "You finish a long planning chat and need to pass the work to a fresh chat. Which handoff is best?",
+      "options": [
+        "The entire transcript, so that nothing can possibly be lost",
+        "Only the final answer from the last message of the chat",
+        "A one-line reminder of the topic and the next task",
+        "A note with the goal, decisions, limits and next job"
+      ],
+      "answer": 3,
+      "why": "The full transcript buries what still stands under what was dropped, and a bare result loses the goal and the limits. A structured note carries the state without the noise."
+    }
+  ]
+}

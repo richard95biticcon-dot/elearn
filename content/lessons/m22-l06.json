@@ -1,0 +1,147 @@
+{
+  "id": "m22-l06",
+  "title": "Plans and To-Do Lists",
+  "summary": "Get an agent to write a plan you can correct and keep a visible to-do list it updates, so long work stays on track.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Plans and To-Do Lists",
+      "sub": "A visible list keeps long work on track and lets you look in.",
+      "narration": "Forty minutes into a long job, an agent has read thirty documents, made a dozen edits and hit two surprises. Ask it at that point what is left to do. Without a list, it has to reconstruct the answer from a very long transcript, and sometimes it reconstructs it wrong. A written plan and a to-do list fix this with very little effort."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why long work drifts",
+      "items": [
+        "The original request gets buried under tool results",
+        "Side problems pull attention away from the main job",
+        "Finished and unfinished items blur together",
+        "Announcing success early is the easy way out"
+      ],
+      "narration": "Long work drifts for reasons you can predict. As a run goes on, the context fills with file contents and tool results, and the original request competes with a lot of newer text. Side problems pull attention away. Finished and unfinished items blur together. And announcing success early is always the easy way out. A list that is rewritten as the work proceeds keeps the state of the job explicit and recent."
+    },
+    {
+      "type": "steps",
+      "heading": "Plan first, then work the list",
+      "steps": [
+        { "title": "Explore", "text": "Read enough to understand the job. Change nothing yet." },
+        { "title": "Write the plan", "text": "A numbered list of concrete items, each one checkable." },
+        { "title": "Get it approved", "text": "You correct the plan before any work is done." },
+        { "title": "Work one item at a time", "text": "Mark it in progress, do it, check it, mark it done." },
+        { "title": "Update when reality changes", "text": "Add, split or drop items, and say why." }
+      ],
+      "narration": "The routine has five parts. Let the agent look around first, because a plan made blind is a guess. Then it writes the plan as a list. You read and correct it, which is the cheapest moment to catch a misunderstanding: fixing a line in a plan takes seconds, fixing finished work takes far longer. Then it works item by item, and edits the list when it learns something new."
+    },
+    {
+      "type": "prompt",
+      "heading": "A list you can inspect",
+      "label": "Agent output: to-do list",
+      "text": "Task: update the staff handbook for the new leave policy\n\n[x] 1. List every section that mentions leave (found 9)\n[x] 2. Confirm the new rules from the March policy memo\n[>] 3. Rewrite sections 4.1 to 4.6 (4 of 6 done)\n[ ] 4. Rewrite the manager FAQ (3 entries)\n[ ] 5. Fix page references in the contents\n[ ] 6. Check that no old figure of 20 days remains\n[ ] 7. Added: section 7.2 also cites carry-over rules\n\nNext: section 4.5",
+      "notes": [
+        "Three statuses: done, in progress, to do",
+        "Counts make progress checkable",
+        "Item 7 was added mid-run, with the reason"
+      ],
+      "narration": "Here is a healthy list, part way through a staff handbook update. Each item is concrete and has a status. One item is in progress, not five. Counts show how far along it is. Item seven did not exist at the start: the agent found another affected section and added it. And item six is a verification step, written into the plan so that it cannot be quietly forgotten."
+    },
+    {
+      "type": "compare",
+      "heading": "Asking for it",
+      "left": {
+        "label": "Hoping",
+        "text": "Update the handbook for the new leave policy. Be thorough and don't miss anything."
+      },
+      "right": {
+        "label": "Structuring",
+        "text": "First read the handbook and the policy memo, and change nothing. Then show me a numbered plan and wait for my OK. Keep the plan as a to-do list: one item in progress at a time, mark an item done only after checking it, and add items when you find more work. Show the updated list each time you report."
+      },
+      "verdict": "Thoroughness is a wish. A list is a mechanism.",
+      "narration": "On the left, the request leans on the word thorough. On the right, it asks for behaviour: read first, plan, wait, then keep the list current. Two details do a lot of work. One item in progress at a time stops the agent from starting everything and finishing nothing. And marking an item done only after checking it stops the list from turning into optimism."
+    },
+    {
+      "type": "table",
+      "heading": "Reading the list as a supervisor",
+      "columns": ["You see", "It suggests", "Your move"],
+      "rows": [
+        ["Vague items, like \"improve FAQ\"", "The agent is unsure what done means", "Ask for checkable items"],
+        ["Everything in progress at once", "The work is scattered", "Ask it to finish one first"],
+        ["No verification item", "Done will mean edited, not correct", "Add a check step"],
+        ["A list that never changes", "It is not being used", "Ask for the list in every update"]
+      ],
+      "narration": "The list is also your window into the run, so learn to read it. Vague items mean the agent is unsure what done looks like. Everything in progress at once means scattered work. No verification item means done will mean edited, not correct. And a list that never changes is decoration. Each has a short fix, and it costs you one message."
+    },
+    {
+      "type": "bigidea",
+      "text": "A plan is cheap to fix. Finished work is not.",
+      "sub": "Review the list before the work starts, and expect it to change.",
+      "narration": "Two cautions. A plan is a starting point, not a contract. When the agent discovers the plan is wrong, you want it to change the list and tell you, not follow it off a cliff. And for a three step job, skip all of this. Some agentic tools have a built-in task list, and you can simply ask the agent to use it. Where there is none, a list kept in a file or in the chat works too."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask for a plan before any changes, and correct it while that is cheap",
+        "One item in progress at a time. Done only after a check",
+        "The list should change when the agent learns something new",
+        "Read the list to see where the run really stands"
+      ],
+      "narration": "Here is the routine once more. Ask for a plan before any changes, and correct it while that is still cheap. Have the agent keep it as a to-do list: one item in progress, done only after a check, updated when reality changes. Read the list to see where the run really stands. In the exercise you will run this routine on a small project of your own and correct a plan before approving it."
+    }
+  ],
+  "takeaways": [
+    "Have the agent explore, then write a plan and wait: a plan is the cheapest place to catch a misunderstanding.",
+    "A to-do list with statuses keeps the state of a long job explicit while the context fills up.",
+    "Useful rules: one item in progress at a time, done only after a check, update the list when things change.",
+    "Vague items, no verification step or a list that never changes are signs to step in."
+  ],
+  "template": {
+    "title": "Plan and to-do list instructions",
+    "body": "Task: [WHAT YOU WANT DONE]\n\nBefore changing anything:\n1. Read [FILES OR SOURCES] to understand the job.\n2. Write a numbered plan of concrete items, each one checkable. Include a final verification item.\n3. Show me the plan and wait for my go-ahead.\n\nWhile working:\n- Keep the plan as a to-do list with a status for each item: to do, in progress, done.\n- Only one item in progress at a time.\n- Mark an item done only after you have checked it.\n- If you find new work or the plan turns out wrong, update the list and say why.\n- Show the current list [AFTER EACH ITEM / EVERY FEW ITEMS / WHEN I ASK]."
+  },
+  "exercise": {
+    "task": "Pick a multi-part job, such as planning a small event, reorganising your notes or updating a long document, or use the starter. Give it to your assistant with the template. When the plan arrives, correct at least one item before approving. Let it complete two or three items, then ask for the current list and check that the statuses match what has actually been done.",
+    "starter": "Task: turn my rough notes below into a complete onboarding guide for a new team member, with sections for tools, people, weekly routines and first-week tasks.\n\n[PASTE YOUR NOTES]",
+    "checklist": [
+      "The assistant showed a plan and waited before doing any work",
+      "Every plan item is concrete enough to check",
+      "You changed at least one item before approving",
+      "The plan includes a verification step",
+      "Statuses in the updated list match the work actually done"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An agent's plan for reformatting 60 recipes includes the item \"Make everything consistent.\" What should you ask for?",
+      "options": [
+        "A promise that it will be extra careful",
+        "Checkable items, such as units converted in all 60",
+        "A much longer plan with at least thirty steps",
+        "Nothing: the details are best left for the agent to decide"
+      ],
+      "answer": 1,
+      "why": "A vague item hides what done means. A checkable item lets both of you see whether it was finished, which is the whole point of the list."
+    },
+    {
+      "q": "When is the cheapest moment to catch an agent misunderstanding the job?",
+      "options": [
+        "When it shows the plan, before any work is done",
+        "When it delivers the final report at the end",
+        "Halfway through, once several items are finished",
+        "After the results have been shared with other people"
+      ],
+      "answer": 0,
+      "why": "Changing a line in a plan takes seconds. The later a misunderstanding is caught, the more finished work has been built on top of it."
+    },
+    {
+      "q": "Midway through, an agent discovers that half the files are in a format its plan did not expect. What do you want it to do?",
+      "options": [
+        "Follow the original plan exactly as it was approved",
+        "Quietly skip the unexpected files and finish the rest",
+        "Drop the list and improvise from that point on",
+        "Update the list, say what changed, then continue"
+      ],
+      "answer": 3,
+      "why": "A plan is a starting point. When reality differs, the list should change visibly, so the work stays tracked and you can see the reason."
+    }
+  ]
+}

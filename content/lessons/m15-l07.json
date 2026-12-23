@@ -1,0 +1,146 @@
+{
+  "id": "m15-l07",
+  "title": "Position and Attention",
+  "summary": "Place critical instructions at the start and end of a long prompt, where they tend to get the most weight, and keep the middle for reference.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Position and Attention",
+      "sub": "In a long prompt, where a rule sits affects how much it counts.",
+      "narration": "A software team uses a long prompt to turn their internal changelog into public release notes. It has a style guide, a glossary, three hundred changelog entries and, somewhere around the middle, one line: leave out anything marked internal. One Friday the notes go out with an internal security fix described in friendly detail. The rule was there. It was just in the worst seat in the house."
+    },
+    {
+      "type": "diagram",
+      "heading": "Where weight tends to fall in a long prompt",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Start", "sub": "Strong: frames how everything after it is read" },
+        { "label": "Middle", "sub": "Weakest: fine for reference, risky for rules" },
+        { "label": "End", "sub": "Strong: the last thing read before answering" }
+      ],
+      "caption": "A tendency, not a law. It grows with prompt length and varies by model.",
+      "narration": "Here is the pattern. In a long prompt, material at the start and at the end tends to get more weight than material in the middle. The start frames how everything after it is read. The end is the last thing the model takes in before it writes. The middle is where details are most likely to be underused. This is a tendency, not a law. It varies by model, and it grows as the prompt gets longer."
+    },
+    {
+      "type": "bigidea",
+      "text": "Position is a priority signal, whether you meant it or not.",
+      "sub": "Rank first. Then give the best seats to the top of your ranking.",
+      "narration": "Why does this belong in a module on priorities? Because placement is a ranking you make by accident. Most long prompts grow by patching. Something goes wrong, someone adds a line wherever the cursor happens to be, and the most important rule ends up wedged between a glossary and a formatting note. Nothing on the page tells the model that this line matters more than its neighbours."
+    },
+    {
+      "type": "compare",
+      "heading": "The same prompt, two layouts",
+      "left": {
+        "label": "Critical rule buried",
+        "text": "1. Role and audience\n2. Style guide\n3. Glossary\n4. Formatting rules, including: leave out entries marked internal\n5. Changelog (300 entries)\n6. Examples of past notes\n7. Task: write the release notes"
+      },
+      "right": {
+        "label": "Critical rule at the edges",
+        "text": "1. Role, audience and the one hard rule: nothing marked internal or embargoed is published, because it can expose customers\n2. Changelog (300 entries)\n3. Glossary and style guide\n4. Examples of past notes\n5. Task: write the release notes\n6. Reminder: check every item against the hard rule before you finish"
+      },
+      "verdict": "Nothing was added except one reminder. The rule moved to where it counts.",
+      "narration": "Compare two layouts of that release notes prompt. On the left, the rule about internal entries hides inside the formatting section, in the middle. On the right, it opens the prompt along with the role and the reason, and it returns as a one-line reminder at the very end, after the task. The long changelog and the reference material fill the middle, where they can be looked up when needed."
+    },
+    {
+      "type": "table",
+      "heading": "What goes where",
+      "columns": ["Position", "Put here", "Example"],
+      "rows": [
+        ["Start", "Purpose, audience, the one or two rules that must hold", "Never publish internal entries"],
+        ["Middle", "Long material and reference, clearly labeled", "Changelog, glossary, style guide"],
+        ["End", "The task, the output format, a short reminder", "Write the notes. Recheck the rule."]
+      ],
+      "narration": "As a working guide: open with the purpose, the audience and the one or two rules that must hold. Fill the middle with long material and reference, each block under a clear label or inside tags so the model can find it. Close with the task, the output format and a brief reminder of the critical rule. The middle is for things the model consults. The edges are for things it must obey."
+    },
+    {
+      "type": "prompt",
+      "heading": "The closing lines of the rebuilt prompt",
+      "label": "End of prompt",
+      "text": "Using the changelog above, write the public release notes for the March release in the style shown in the examples.\n\nGroup items under New, Improved and Fixed. One line each.\n\nBefore you finish, go through your draft and remove anything that came from an entry marked internal or embargoed. If you are unsure about an entry, leave it out and list it under Needs review.",
+      "notes": [
+        "Task and format come last",
+        "Critical rule restated as an action",
+        "A safe default for doubtful entries"
+      ],
+      "narration": "These are the closing lines on screen. The task and format come last, right before the model starts writing. Then the critical rule returns, phrased as an action to perform on the draft instead of a repeated warning. It also carries a default for doubtful entries. Restating works because it is rare. Repeat one rule at the end and it stands out. Repeat eight and you have built a second middle."
+    },
+    {
+      "type": "bullets",
+      "heading": "Before you rearrange anything",
+      "items": [
+        "Short prompt? Position barely matters. Leave it.",
+        "Cutting what you do not need shrinks the middle",
+        "Label middle sections so they are easy to find",
+        "Test on your model: move one rule, rerun, compare"
+      ],
+      "narration": "Some perspective before you rearrange everything. In a prompt of a few lines there is no real middle, so position hardly matters. In a long one, cutting what you do not need is often the best fix, because a shorter prompt has less middle to get lost in. Label what remains. And test on the model you actually use: move the one rule that keeps slipping, run the same input again, and see whether it holds."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Start and end tend to carry the most weight in long prompts",
+        "Decide your top one or two rules before arranging anything",
+        "Open with them, and restate them briefly after the task",
+        "Keep the middle for labeled reference material"
+      ],
+      "narration": "Remember these. In long prompts, the start and the end are the strong positions and the middle is the weak one. So rank first, then place: open with the rules that must hold, restate them briefly after the task, and give the middle to labeled reference material. For the exercise, you will find the most important line in a long prompt and check where it is sitting."
+    }
+  ],
+  "takeaways": [
+    "In long prompts, the start and end tend to get more weight than the middle. This varies by model.",
+    "Placement acts as a priority signal, so decide what matters most before arranging the prompt.",
+    "Put must-hold rules at the start, the task at the end, and restate the critical rule briefly.",
+    "Use the middle for labeled reference material, and shorten the prompt where you can."
+  ],
+  "template": {
+    "title": "Edge-weighted long prompt",
+    "body": "You are [ROLE] writing for [AUDIENCE]. Purpose: [WHAT THE OUTPUT IS FOR].\nOne rule must hold throughout: [CRITICAL RULE], because [REASON].\n\n<material>\n[LONG DOCUMENTS OR DATA]\n</material>\n\n<reference>\n[STYLE GUIDE, GLOSSARY, EXAMPLES]\n</reference>\n\nTask: [WHAT TO PRODUCE FROM THE MATERIAL]\nFormat: [OUTPUT FORMAT]\n\nBefore you finish, check your draft against the rule: [CRITICAL RULE AS AN ACTION]. If unsure about an item, [SAFE DEFAULT]."
+  },
+  "exercise": {
+    "task": "Find the longest prompt you use, such as custom instructions, a project brief or a prompt with pasted documents. If you have none, build one from the starter by adding a page of your own notes. Mark the one or two lines that matter most and note where they sit. Rearrange so they open the prompt, reference material fills the middle, and the task plus a one-line reminder close it. Run both layouts on the same input and compare.",
+    "starter": "Here are my notes from six customer calls. Summarize the top complaints for the product team. Our style: plain English, no jargon. Do not include any customer's name or company. Use bullet points. Keep it to one page. [paste notes here]",
+    "checklist": [
+      "You identified no more than two lines as critical",
+      "Those lines now appear at the start, with a reason",
+      "The task and format sit at the end, followed by a one-line reminder of the critical rule",
+      "Long material and reference sit in the middle under labels or tags",
+      "You ran both layouts on the same input and compared whether the critical rule held"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A long prompt holds a 20-page contract, a style guide and the rule \"quote the clause for every finding\", which the model keeps skipping. The rule sits between the style guide and the contract. What should you try first?",
+      "options": [
+        "Write the rule in capital letters where it currently sits",
+        "Delete the style guide so that the prompt is shorter",
+        "Paste the contract a second time after the rule",
+        "State the rule at the start and restate it after the task"
+      ],
+      "answer": 3,
+      "why": "The rule is in the weakest position. Moving it to the edges, where long prompts tend to get the most weight, is a cheaper first fix than adding emphasis."
+    },
+    {
+      "q": "Which content is best suited to the middle of a long prompt?",
+      "options": [
+        "The single rule that must never be broken",
+        "The question you want answered",
+        "A glossary the model can consult when needed",
+        "The description of who the output is for"
+      ],
+      "answer": 2,
+      "why": "Reference material is looked up when relevant, so it tolerates the weaker middle. Rules, framing and the task belong at the edges."
+    },
+    {
+      "q": "Your prompt is four lines long and one instruction is being ignored. How much should you expect reordering to help?",
+      "options": [
+        "A great deal, since position is the main cause of ignored rules",
+        "Little, since a short prompt has no real middle to get lost in",
+        "Completely, as long as the rule is moved to the last line",
+        "Not at all, since models read every prompt from the end backward"
+      ],
+      "answer": 1,
+      "why": "Position effects grow with length. In a short prompt, look for a competing instruction or unclear wording before blaming placement."
+    }
+  ]
+}

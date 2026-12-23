@@ -1,0 +1,154 @@
+{
+  "id": "m27-l03",
+  "title": "Team Prompt Standards",
+  "summary": "Set up a shared prompt library, a naming scheme, a one-page style guide and a review habit so your team's results stop depending on one person.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Team Prompt Standards",
+      "sub": "Good prompting should survive a holiday, a resignation and a busy week.",
+      "narration": "On most teams, one person is the prompt person. Their prompts live in a notes app, a chat history and their head. Everyone else messages them to ask for the good one for product pages. Then that person goes on holiday, and quality quietly drops. Team standards fix this. They come down to four small things, and none of them needs special software."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four pieces of a team standard",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Team standard", "sub": "Quality that does not depend on one person" },
+        { "label": "Shared library", "sub": "One place that everyone can find" },
+        { "label": "Naming", "sub": "Names that say what a prompt does" },
+        { "label": "Style guide", "sub": "One page on how we write prompts" },
+        { "label": "Review habit", "sub": "A second pair of eyes before sharing" }
+      ],
+      "narration": "Here are the four. A shared library, so there is one place to look. A naming scheme, so people can find the right prompt without asking. A short style guide, so prompts written by different people look and behave alike. And a review habit, so nothing enters the library on one person's say-so. You built a personal prompt library in the buildouts module. This lesson scales it to a team."
+    },
+    {
+      "type": "compare",
+      "heading": "Names people can search",
+      "left": {
+        "label": "What shared folders hold",
+        "text": "final prompt v2\nSam's good one\nblog thing NEW\nproduct page (use this!!)"
+      },
+      "right": {
+        "label": "A naming scheme",
+        "text": "blog-outline-destination-guide-v3\nemail-subject-lines-promo-v2\nproduct-page-hotel-listing-v5\nsocial-caption-instagram-v1"
+      },
+      "verdict": "The pattern: output type, then use case, then version.",
+      "narration": "Start with names, because they cost nothing. The list on the left is what shared folders fill up with. You cannot tell what anything does, which one is current, or whether Sam still stands behind it. The list on the right follows one pattern: the type of output first, then the specific use, then a version number. Sorted alphabetically, related prompts sit together, and a new teammate finds the hotel listing prompt in seconds."
+    },
+    {
+      "type": "prompt",
+      "heading": "A one-page style guide",
+      "label": "Team style guide",
+      "text": "Fernway Travel: prompt style guide\n\n1. Open with the task in one sentence.\n2. Put source material in tags, above the question.\n3. Mark fill-in parts like this: [DESTINATION], [WORD COUNT].\n4. Say who the reader is and what they will do next.\n5. End with an output contract: format, length, what to leave out.\n6. Plain wording. Give a reason for any strict rule. No capitals for emphasis.\n7. Add an example only if tone or format keeps drifting.\n8. Never paste customer names, bookings or payment details.",
+      "notes": [
+        "Eight rules, one page",
+        "Each rule can be checked in a review",
+        "Privacy is part of the standard"
+      ],
+      "narration": "Next, the style guide. Keep it to one page, or nobody reads it. This one, from a travel company's content team, has eight rules, each drawn from earlier in the course: task first, material fenced off, an output contract, calm wording with reasons. Every rule can be checked by looking at a prompt. That matters, because a rule such as write good prompts gives a reviewer nothing to check."
+    },
+    {
+      "type": "steps",
+      "heading": "A review that takes ten minutes",
+      "steps": [
+        { "title": "Author runs it three times", "text": "On three different realistic inputs. Bring the outputs with the prompt." },
+        { "title": "Reviewer reads it cold", "text": "Could a new teammate use this without asking the author anything?" },
+        { "title": "Check it against the guide", "text": "Rule by rule. Note what is missing, not what you would word differently." },
+        { "title": "Try one awkward input", "text": "A real, difficult case that the author did not include." },
+        { "title": "Add it with an owner", "text": "Name, version and date. Then it enters the library." }
+      ],
+      "narration": "The review should take about ten minutes, or people will skip it. The author brings the prompt and the outputs from three realistic inputs. A teammate reads it without any explanation, because that is how the next user will meet it. They check it against the style guide and try one awkward input. If it holds up, it goes into the library with an owner's name on it. Review the behavior, and leave personal phrasing preferences aside."
+    },
+    {
+      "type": "table",
+      "heading": "Keep the library small and trusted",
+      "columns": ["Rule", "Why"],
+      "rows": [
+        ["One home, linked from where people work", "Two libraries means nobody knows which is current"],
+        ["Every prompt has a named owner", "Someone to ask, and someone who keeps it updated"],
+        ["Old versions are archived separately", "People copy whatever they find first"],
+        ["Unused prompts are pruned regularly", "A short trusted list beats a long doubtful one"]
+      ],
+      "narration": "A library only works if people trust it, and four rules keep it that way. Give it one home, in a tool your team already opens every day: a shared document, a wiki or a repository. Put an owner on every prompt. Archive old versions somewhere separate so nobody copies a stale one. And prune. A short list of prompts that all work gets used. A long list of prompts that might work gets ignored."
+    },
+    {
+      "type": "bullets",
+      "heading": "Honest limits",
+      "items": [
+        "Standards raise the floor. They do not replace judgment.",
+        "Too many rules and people go back to private notes",
+        "Start with the five prompts your team uses most",
+        "Revisit the guide when models or tools change"
+      ],
+      "narration": "Some honest limits. Standards raise the floor. They make the average prompt on your team decent, and they will not make anyone brilliant. Pile on rules and people go back to private notes. So start small: standardize the five prompts your team uses most, and expand when people ask for more. Revisit the guide now and then, since advice that suited one generation of models can become unnecessary for the next."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "One shared library with owners, not prompts in private notes",
+        "Names that state output type, use case and version",
+        "A one-page style guide made of rules you can check",
+        "A ten-minute review before anything is shared"
+      ],
+      "narration": "So the standard is four habits: one shared library, names that explain themselves, a one-page style guide with rules you can check, and a quick review before anything is shared. None of it is glamorous, which is rather the point. In the exercise you will draft a style guide for your own team and apply it to a real prompt."
+    }
+  ],
+  "takeaways": [
+    "A team standard has four parts: a shared library, a naming scheme, a one-page style guide and a review habit.",
+    "Name prompts by output type, use case and version so anyone can find the current one.",
+    "Write style rules a reviewer can check by reading a prompt. Vague rules cannot be applied.",
+    "Keep the library small, owned and pruned. People only use a library they trust."
+  ],
+  "template": {
+    "title": "One-page team prompt style guide",
+    "body": "[TEAM NAME] prompt style guide\n\nNaming: [OUTPUT TYPE]-[USE CASE]-v[NUMBER]\nThe library lives at: [ONE LOCATION]\n\nEvery shared prompt must:\n1. Open with the task in one sentence.\n2. Mark fill-in parts as [VARIABLE NAME].\n3. Fence source material with [TAGS OR DELIMITERS WE USE].\n4. State the reader and the purpose.\n5. End with an output contract: [FORMAT, LENGTH, EXCLUSIONS].\n6. [OUR RULE ON WORDING AND EMPHASIS]\n7. [OUR PRIVACY RULE, WHAT NEVER GOES IN A PROMPT]\n\nBefore sharing: run it on three real inputs, have one teammate review it against this page, then add owner, version and date."
+  },
+  "exercise": {
+    "task": "Draft a one-page style guide for your team, or for yourself if you work alone, using the template: five to eight rules, each one checkable by reading a prompt. Then take the starter, rename it with your naming scheme and rewrite it so it passes every rule. Finally, paste your guide and the rewritten prompt into an AI chat tool and ask it to check the prompt against the guide, rule by rule, listing any rule it fails.",
+    "starter": "blog thing NEW (use this one!!)\n\nwrite a blog post about the destination, make it REALLY engaging and not boring, about 800 words or so, use the notes I paste below, DON'T make stuff up",
+    "checklist": [
+      "Your guide fits on one page and has no more than eight rules",
+      "Each rule can be checked by reading a prompt and answering yes or no",
+      "The renamed prompt states output type, use case and version",
+      "The rewritten prompt passes every rule in your own guide",
+      "You named who would own this prompt and who would review it"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A team's shared folder holds 180 prompts. People still message one colleague to ask which prompt to use. What is the most useful first change?",
+      "options": [
+        "Add twenty more prompts to cover the remaining gaps",
+        "Ask everyone to rate each prompt out of five stars",
+        "Move the folder into a tool with a better search box",
+        "Prune to a trusted few, with clear names and owners"
+      ],
+      "answer": 3,
+      "why": "People ask a colleague because they do not trust the folder. A small set of tested, clearly named and owned prompts restores that trust; more prompts or better search do not."
+    },
+    {
+      "q": "You are writing your team's prompt style guide. Which rule is easiest for a reviewer to check?",
+      "options": [
+        "Prompts should be high quality and well thought out",
+        "Every prompt ends with the format and length of the output",
+        "Write prompts the way an expert prompter would write them",
+        "Make sure the model will fully understand the request"
+      ],
+      "answer": 1,
+      "why": "A reviewer can look at the end of a prompt and see whether format and length are stated. The other rules describe an aspiration with nothing concrete to verify."
+    },
+    {
+      "q": "In review, a teammate rewrites half your prompt because they prefer different wording. The outputs were already fine on every test input. What does a good review habit say?",
+      "options": [
+        "Accept the rewrite, since reviewers have the final say on wording",
+        "Put both versions to the whole team and vote on the better style",
+        "Review behavior and the guide's rules, not personal phrasing",
+        "Stop reviewing prompts, because reviews only slow the team down"
+      ],
+      "answer": 2,
+      "why": "The review exists to catch prompts that fail on real inputs or break the shared rules. Taste-based rewrites add cost and risk without evidence of a better result."
+    }
+  ]
+}

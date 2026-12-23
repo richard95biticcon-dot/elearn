@@ -1,0 +1,141 @@
+{
+  "id": "m23-l04",
+  "title": "Code Review Prompts",
+  "summary": "Get code reviews you can act on: name a focus, ask for severity levels and line references, and run the review in a fresh session.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Code Review Prompts",
+      "sub": "A useful review has a focus, a severity scale and line numbers.",
+      "narration": "Paste two hundred lines of code and type review this. You will get a polite essay. The code is well structured. Consider adding comments. Error handling could be improved. All of it is true of nearly any code ever written, and none of it tells you whether Friday's release will leak customer emails. A review becomes useful when you say what to look for and how to report it."
+    },
+    {
+      "type": "compare",
+      "heading": "Open-ended versus focused",
+      "left": { "label": "Open-ended", "text": "Review this code." },
+      "right": { "label": "Focused", "text": "Review this diff. It adds a customer export to our store's admin panel.\n\nFocus: security and correctness. Ignore style.\nFor each finding give: severity (blocker, should fix, minor), file and line, what is wrong, and a suggested fix.\nIf a category has no findings, say so. Do not pad the list." },
+      "verdict": "The focus decides what gets found. The format decides whether you can act on it.",
+      "narration": "The focused version does three things. It says what the change is for, so the reviewer can judge the code against its purpose. It names the focus, security and correctness, and says what to ignore. And it sets the shape of each finding. The final line matters more than it looks. Without it, a model asked to find problems will find some, even when it has to stretch."
+    },
+    {
+      "type": "table",
+      "heading": "Pick one or two focuses per pass",
+      "columns": ["Focus", "Ask it to look for"],
+      "rows": [
+        ["Bugs", "Wrong results, unhandled cases, bad assumptions"],
+        ["Security", "Missing access checks, unsafe input, exposed data or secrets"],
+        ["Readability", "Confusing names, long functions, duplicated logic"],
+        ["Performance", "Slow queries, repeated work, loading everything at once"]
+      ],
+      "narration": "Reviews come in flavors. A bug review hunts for wrong results and unhandled cases. A security review checks who can reach what, and what happens with hostile input. Readability and performance are their own passes. Ask for all of them at once and you tend to get a little of each, mostly the easy observations. Pick one or two per pass. A second pass with a different focus costs you one more message."
+    },
+    {
+      "type": "prompt",
+      "heading": "Findings you can act on",
+      "label": "Model output",
+      "text": "BLOCKER  export.py, line 42\nThe export route has no admin check. Any signed-in customer can download every customer's email.\nFix: require the admin role before building the file.\n\nSHOULD FIX  export.py, line 58\nAll orders load into memory at once. Large stores may time out.\nFix: write rows in batches.\n\nMINOR  export.py, line 71\nColumn header is misspelled: 'Adress'.",
+      "notes": [
+        "Severity first: start with the blockers",
+        "File and line let you check each claim",
+        "Each finding says what to do about it"
+      ],
+      "narration": "Here is what comes back. Severity levels let you triage: the blocker must be fixed before release, the second item should be, the third is cosmetic. The line references are there for a different reason. A reviewing model can misread code and report a problem that does not exist. With a file and a line number, confirming a finding takes seconds. Always confirm the serious ones before anyone changes anything."
+    },
+    {
+      "type": "bigidea",
+      "text": "The session that wrote the code is the wrong one to review it.",
+      "sub": "Open a fresh session. Give it the change and its purpose.",
+      "narration": "Now the part most people miss. The conversation that wrote the code is full of its own reasoning: the plan, the assumptions, the explanation of why each choice was right. Ask that session for a review and it tends to agree with itself. A fresh session carries none of that history. It meets the code cold, the way a human reviewer would. You can go a step further and use a different model as the reviewer."
+    },
+    {
+      "type": "steps",
+      "heading": "A review routine",
+      "steps": [
+        { "title": "Open a fresh session", "text": "No history from the session that wrote the code." },
+        { "title": "Give the diff and the intent", "text": "The change itself, plus a line or two on what it should do." },
+        { "title": "Name focus and format", "text": "One or two focuses, severity levels, file and line per finding." },
+        { "title": "Verify the serious findings", "text": "Open each referenced line and confirm before changing code." },
+        { "title": "Fix, then review again", "text": "A second pass catches fixes that broke something else." }
+      ],
+      "narration": "As a routine it looks like this. Start a new session. Hand over the change and a sentence or two about what it is meant to do. Name your focus and the format for findings. Check the serious findings against the actual lines. Then fix and run the review once more on what changed, because fixes introduce bugs of their own."
+    },
+    {
+      "type": "bullets",
+      "heading": "What an AI review cannot promise",
+      "items": [
+        "A clean review is not proof the code is correct",
+        "Some findings will be wrong: verify before acting",
+        "It only knows the business rules you tell it",
+        "High-risk changes still need a human sign-off"
+      ],
+      "narration": "Keep your expectations honest. A review with no findings does not prove the code is right, since the reviewer can miss things. Some findings will be mistaken. The model does not know your business rules unless you state them, so it cannot tell you that large refunds need a manager's approval. For changes involving money, personal data or access, treat the AI review as a first pass and keep a human sign-off."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Name a focus and say what to ignore",
+        "Ask for severity, file and line, and a suggested fix",
+        "Review in a fresh session, not the one that wrote the code",
+        "Verify findings. A clean review is not proof."
+      ],
+      "narration": "To sum up. Give the review a focus and say what to ignore. Ask for severity levels, a file and line for every finding, and a suggested fix. Run it in a fresh session with only the change and its purpose. And verify what it tells you. For the exercise, you will review a real piece of code this way and check the top findings against the lines they point to."
+    }
+  ],
+  "takeaways": [
+    "An unfocused review request gets generic advice. Name one or two focuses and what to ignore.",
+    "Ask for severity levels, file and line references, and a suggested fix for each finding.",
+    "Review in a fresh session: the one that wrote the code tends to agree with itself.",
+    "Verify serious findings against the code. No findings does not mean no bugs."
+  ],
+  "template": {
+    "title": "Focused code review",
+    "body": "Review the following change. You did not write it. Be direct.\n\nWhat the change is meant to do: [ONE OR TWO SENTENCES, OR THE SPEC]\nFocus on: [ONE OR TWO OF BUGS, SECURITY, READABILITY, PERFORMANCE]\nIgnore: [WHAT IS OUT OF SCOPE, SUCH AS STYLE AND NAMING]\n\nFor each finding give:\n- Severity: blocker, should fix, or minor\n- File and line\n- What is wrong and when it would cause a problem\n- A suggested fix\n\nList blockers first. If a category has no findings, say so instead of padding. If you are unsure whether something is a problem, say what you would need to see to be sure.\n\n<diff>\n[PASTE THE DIFF OR CODE]\n</diff>"
+  },
+  "exercise": {
+    "task": "Take a piece of code: something an AI wrote for you earlier, a script you use, or a short open-source function. In a fresh chat, rewrite the starter into a review prompt that names one or two focuses, says what to ignore, asks for severity levels and line references, and tells the model not to pad. Then open the lines behind the top two findings. Were they real?",
+    "starter": "Review this code and tell me what you think.",
+    "checklist": [
+      "The review runs in a session that did not write the code",
+      "Your prompt names one or two focuses and says what to ignore",
+      "Each finding has a severity and a file or line reference",
+      "You checked the top two findings against the actual lines",
+      "You can say which findings were real and which were not"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An AI coding session has just finished writing a payment feature. What is the best way to get an AI review of it?",
+      "options": [
+        "Open a fresh session and give it the diff and the spec",
+        "Ask the same session whether the code is correct",
+        "Have the same session rate its work from 1 to 10",
+        "Tell the same session to double-check very carefully"
+      ],
+      "answer": 0,
+      "why": "The writing session carries its own reasoning and tends to agree with itself. A fresh session sees only the code and the intent, like an outside reviewer."
+    },
+    {
+      "q": "A review returns twelve findings in one unordered list, all worded as gentle suggestions. What should you add to the prompt next time?",
+      "options": [
+        "A request for a longer and more detailed review",
+        "A senior engineer persona for the reviewer",
+        "Severity levels, with blockers listed first",
+        "An instruction to find at least twenty issues"
+      ],
+      "answer": 2,
+      "why": "Severity levels let you triage: you see at once which findings must be fixed before release and which are minor."
+    },
+    {
+      "q": "A review reports a blocker: user input reaches the database unsafely, at line 88. What should you do first?",
+      "options": [
+        "Ask the AI to rewrite the whole file safely",
+        "Open line 88 and confirm the claim is true",
+        "Dismiss it, since AI reviews are often wrong",
+        "Ask the same model whether it is sure"
+      ],
+      "answer": 1,
+      "why": "Reviewing models can misread code. The line reference exists so you can verify a finding in seconds before anyone changes anything."
+    }
+  ]
+}

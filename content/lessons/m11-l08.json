@@ -1,0 +1,178 @@
+{
+  "id": "m11-l08",
+  "title": "Constraints That Spark Creativity",
+  "summary": "Use forced constraints such as a borrowed format, an analogy domain, banned words or a strict length to push the model off its generic default.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Constraints That Spark Creativity",
+      "sub": "Block the obvious path and the model has to find another.",
+      "narration": "A librarian named Ruth asks for a post announcing the summer reading challenge for adults. The draft invites readers to escape into a world of adventure and embark on a literary journey. You have read that post before. So has everyone in town, which is why nobody will read this one. More freedom will not fix it, and asking the model to be creative rarely does. What helps is taking some freedom away."
+    },
+    {
+      "type": "bigidea",
+      "text": "The default answer is the most traveled road. A constraint closes it.",
+      "sub": "With the obvious route blocked, the model has to take a less familiar one.",
+      "narration": "Left alone, a model produces the most likely response to your request, and for a reading challenge that means adventure, journeys and escape. Telling it to be original changes little, because original is not a direction. A constraint is. Ban the stock words and it must find others. Demand an unusual format and the usual sentences no longer fit. This kind of constraint is arbitrary on purpose. Its job is to make the default impossible."
+    },
+    {
+      "type": "table",
+      "heading": "Four kinds of forcing constraint",
+      "columns": [
+        "Constraint",
+        "Example line",
+        "What it forces"
+      ],
+      "rows": [
+        [
+          "A borrowed format",
+          "Write it as a weather forecast",
+          "New structure and vocabulary"
+        ],
+        [
+          "An analogy domain",
+          "Use only comparisons from cooking",
+          "Fresh comparisons"
+        ],
+        [
+          "A banned word list",
+          "Do not use: journey, escape, adventure",
+          "No stock phrases"
+        ],
+        [
+          "A strict length",
+          "Exactly three sentences",
+          "Choosing what matters most"
+        ]
+      ],
+      "narration": "Four kinds are worth keeping in your pocket. A borrowed format, such as a forecast, a recipe or a classified ad, brings its own structure and vocabulary. An analogy domain makes the model explain one thing in terms of another. A banned word list removes the phrases everyone reaches for. And a strict length forces a choice about what matters. Each closes a different door, so each produces a different kind of surprise."
+    },
+    {
+      "type": "compare",
+      "heading": "Default versus constrained",
+      "left": {
+        "label": "Default",
+        "text": "Escape into a world of adventure this summer! Join our Adult Summer Reading Challenge and embark on a literary journey. Discover new worlds, expand your imagination and win exciting prizes!"
+      },
+      "right": {
+        "label": "With three constraints",
+        "text": "Summer outlook for Eastside Library: long, warm evenings with a strong chance of finishing six books before September. Pressure stays low. No tests, no book reports. Pick up a card at the front desk, read whatever you like, collect a stamp per book. Conditions look ideal for porches."
+      },
+      "verdict": "The right one has a voice. It also carries the real details.",
+      "narration": "Here are both versions. The one on the left could advertise any library on earth. For the one on the right, Ruth supplied the facts and added three constraints: write it as a weather forecast, stay under fifty words, and avoid five named words. The forecast frame supplied a voice, the word ban cleared out the cliches, and the details are real: six books, a stamp card, no pressure. Nothing in her prompt asked it to be creative."
+    },
+    {
+      "type": "prompt",
+      "heading": "The prompt behind it",
+      "label": "Prompt",
+      "text": "Write a social post announcing Eastside Library's Adult Summer Reading Challenge.\n\nFacts: read 6 books before September, any books at all. Collect a stamp per book on a card from the front desk. No reviews or reports.\n\nConstraints:\n- Write it as a weather forecast.\n- Under 50 words.\n- Do not use: adventure, journey, escape, world, imagination.\n\nKeep every fact accurate. The format is the playful part. The details are not.",
+      "notes": [
+        "Facts first, so the play has material",
+        "Three constraints, not six",
+        "Accuracy is protected explicitly"
+      ],
+      "narration": "Now the prompt itself. Notice the order. The facts come first and are stated plainly, because a constraint needs real material to work on. Then three constraints, and only three. Finally a line protecting accuracy, which tells the model where it may play and where it may not. Stack six constraints and the writing turns contorted, with the model solving a puzzle instead of writing a post."
+    },
+    {
+      "type": "chat",
+      "heading": "An analogy domain at work",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Explain what a cash buffer is to a first-time freelancer. Use only comparisons from cooking. Three sentences."
+        },
+        {
+          "role": "ai",
+          "text": "A cash buffer is the stock you keep simmering so one late delivery does not ruin dinner service. You top it up in busy months, the way you batch-cook on a quiet Sunday. Dip into it for real shortfalls only, not because something smells good."
+        },
+        {
+          "role": "user",
+          "text": "Good. Now the same idea, with comparisons from gardening."
+        },
+        {
+          "role": "ai",
+          "text": "A cash buffer is the rain barrel by the shed: you fill it in wet months so the beds survive a dry one..."
+        }
+      ],
+      "narration": "Constraints are not only for playful posts. Here the task is an explanation, and the constraint is an analogy domain: cooking only. The model cannot fall back on its standard definition, so it rebuilds the idea from kitchen parts. If the first domain does not land, swap it. Gardening, sport or travel will each produce a different explanation of the same idea. Think of the constraint as a dial you can turn."
+    },
+    {
+      "type": "bullets",
+      "heading": "Using constraints well",
+      "items": [
+        "Start with one or two. Add a third only if the result is still generic",
+        "Pair a ban with a direction: say what to reach for instead",
+        "Try two different constraints and compare the results",
+        "Judge by fit: clever is useless if it suits the wrong audience"
+      ],
+      "narration": "A few cautions. Start with one or two constraints. Pair any ban with a direction, for example asking for concrete details about the program, so the model knows where to go. Treat exact lengths as approximate, since models count words loosely. And judge the result by fit, not novelty. A weather forecast charms library patrons. It would be a strange way to announce a change to the fines policy."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Generic output is the default. A forced constraint blocks it",
+        "Borrow a format, pick an analogy domain, ban words or fix the length",
+        "State the facts first and protect their accuracy",
+        "Use one or two constraints and judge the result by fit"
+      ],
+      "narration": "To recap: the generic answer is the model's default, and a forced constraint closes that road. Borrow a format, pick an analogy domain, ban the stock words or fix the length. Use one or two, keep the facts accurate, and judge by fit. In the exercise you will ban the five most predictable words from a draft and see what replaces them."
+    }
+  ],
+  "takeaways": [
+    "\"Be creative\" is not a direction. A constraint that blocks the default wording is.",
+    "Four forcing constraints: a borrowed format, an analogy domain, a banned word list, a strict length.",
+    "Give the real facts first and say they must stay accurate. Only the form is up for play.",
+    "One or two constraints are enough. Judge the result by how well it fits the audience."
+  ],
+  "template": {
+    "title": "Creative constraint prompt",
+    "body": "Write [WHAT YOU NEED] for [AUDIENCE].\n\nFacts to include, accurately: [THE REAL DETAILS]\n\nConstraints (pick one or two):\n- Format: write it as [A BORROWED FORMAT, SUCH AS A RECIPE, A FORECAST OR A CLASSIFIED AD]\n- Analogy: use only comparisons from [ANALOGY DOMAIN]\n- Do not use these words: [THE STOCK WORDS FOR THIS TOPIC]. Reach for [WHAT TO USE INSTEAD].\n- Length: [STRICT LIMIT]\n\nKeep every fact accurate. Be playful with the form only.\nGive me [NUMBER] versions that take the constraint in different directions."
+  },
+  "exercise": {
+    "task": "Ask an AI for a short piece you need: an invitation, a product blurb, a bio, an explanation. Read the default result and write down the five most predictable words in it. Then rerun the request with two constraints: ban those five words, and add a borrowed format, an analogy domain or a strict length. Compare the two versions.",
+    "starter": "Write a short post inviting neighbours to our street's annual yard sale.",
+    "checklist": [
+      "You listed the stock words from the first result and banned them",
+      "You added one more constraint: a format, an analogy domain or a strict length",
+      "Your prompt states the real facts and asks for them to stay accurate",
+      "The second version avoids the cliches of the first",
+      "You judged whether the result fits the audience, not only whether it is novel"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your request for a cafe's opening announcement keeps producing \"a cozy haven for coffee lovers\". Adding \"be more original\" has not helped. What should you try?",
+      "options": [
+        "Ban the stock words and require an unusual format",
+        "Repeat \"be original\" with much stronger emphasis",
+        "Ask for a much longer announcement with more detail",
+        "Remove the details about the cafe from the prompt"
+      ],
+      "answer": 0,
+      "why": "\"Original\" gives no direction. A banned list and a borrowed format make the default wording unavailable, so the model has to write something else."
+    },
+    {
+      "q": "You add seven creative constraints to one prompt and the result reads like a tortured puzzle. What is the best adjustment?",
+      "options": [
+        "Add an eighth constraint: make it read naturally",
+        "Cut back to one or two constraints and compare results",
+        "Keep all seven and regenerate until one version works",
+        "Replace every constraint with the word creative"
+      ],
+      "answer": 1,
+      "why": "Each constraint closes options. Too many leave no natural way to write the piece. One or two are enough to push the model off its default."
+    },
+    {
+      "q": "When is a playful borrowed format, such as writing a message as a recipe, a poor choice?",
+      "options": [
+        "When the first draft of the piece sounded generic",
+        "When the piece needs to be under 100 words long",
+        "When telling staff about new sick-leave rules",
+        "When the audience is the general public"
+      ],
+      "answer": 2,
+      "why": "Novelty has to fit the audience and the stakes. A serious policy message needs clarity, and a playful format would distract or seem flippant."
+    }
+  ]
+}

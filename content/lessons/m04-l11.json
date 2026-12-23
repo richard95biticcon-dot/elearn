@@ -1,0 +1,131 @@
+{
+  "id": "m04-l11",
+  "title": "Interview-Me: Let the AI Ask First",
+  "summary": "Flip the usual flow: have the AI ask you one question at a time until it has what it needs, then produce the work.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Interview-Me: Let the AI Ask First",
+      "sub": "When you cannot write the brief, let the model draw it out of you.",
+      "narration": "Your sister is getting married in three weeks and you are giving the toast. You ask an assistant for a wedding speech, and you get one: warm, polished, and about nobody in particular. It could be read at any wedding on earth. The model did not fail. It had no stories to work with, because they are all in your head. The fix is to turn the conversation around."
+    },
+    {
+      "type": "bigidea",
+      "text": "Do not answer yet. Ask me first.",
+      "sub": "The AI interviews you, one question at a time, then writes.",
+      "narration": "Normally you supply the information and the model does the work. In the interview format, the model's first job is to find out what it needs. You state the goal, and it asks you questions until it has enough. This works because the hardest part of a good prompt is knowing what to include. A blank page makes that hard. A good question makes it easy. Most people are far better at answering than at anticipating."
+    },
+    {
+      "type": "prompt",
+      "heading": "The interview-me prompt",
+      "label": "Prompt",
+      "text": "I'm giving a three-minute toast at my sister Leila's wedding to Jonas.\n\nBefore you write anything, interview me to get the material you need. Ask one question at a time and wait for my answer. Build on what I say. Ask for specific stories and details, not general descriptions.\n\nStop after about eight questions, or when I say \"draft it\". Then summarize what you learned in five bullet points. Once I confirm, write the toast.",
+      "notes": [
+        "States the goal first",
+        "One question at a time",
+        "A stopping rule and a checkpoint"
+      ],
+      "narration": "Here is the prompt. It opens with the goal, so the model knows what the questions are for. Then four instructions shape the interview. Ask one question at a time and wait. Build on the answers. Go after specific stories. And stop: after about eight questions, or when a chosen phrase is typed. The last lines add a checkpoint. Before writing, the model summarizes what it learned, so a misunderstanding gets caught before it becomes a speech."
+    },
+    {
+      "type": "chat",
+      "heading": "The interview in action",
+      "turns": [
+        { "role": "ai", "text": "Let's start simple. What is one moment with Leila that makes you laugh every time you remember it?" },
+        { "role": "user", "text": "When she was nine she ran a restaurant in our garage and charged our parents for their own food." },
+        { "role": "ai", "text": "That is a great start. Does that side of her still show up today? Has Jonas ever been on the receiving end?" },
+        { "role": "user", "text": "Yes. On their second date she sent him an invoice for half the pizza. He paid it, then framed it." }
+      ],
+      "narration": "Watch what one question at a time buys you. The first question is easy to answer and produces a story about a garage restaurant. The second question exists only because of that answer. It connects the childhood story to the groom, and out comes the framed invoice, which is now the heart of the toast. A list of ten questions sent all at once could never have asked that. It would also have felt like homework."
+    },
+    {
+      "type": "steps",
+      "heading": "Rules that make the interview work",
+      "steps": [
+        { "title": "Say the goal first", "text": "The model needs to know what the questions are for." },
+        { "title": "One question per turn", "text": "Answers stay easy, and each question can build on the last." },
+        { "title": "Set a limit", "text": "A number of questions, or a phrase that means stop asking." },
+        { "title": "Summary before the work", "text": "Have it play back what it learned so you can correct it." }
+      ],
+      "narration": "Four rules keep the interview useful. State the goal before anything else. Insist on one question per turn, because models often reply with a long numbered list instead. Set a limit, since an interviewer with no stopping rule can keep asking long after it has enough. And ask for a summary before the real work begins. You can also steer along the way: say skip that one, or ask me more about the early years."
+    },
+    {
+      "type": "table",
+      "heading": "When to use it, and when to skip it",
+      "columns": ["Situation", "Interview-me?"],
+      "rows": [
+        ["The material is in your head, unsorted", "Yes"],
+        ["You are not sure what the model needs", "Yes"],
+        ["You already have notes or a document", "No. Paste them and ask"],
+        ["A quick, simple request", "No. It only adds turns"]
+      ],
+      "narration": "When does this format fit? When the raw material lives in your head and has never been written down: a toast, a bio, a business plan, a difficult decision. And when you are not sure what the model would need to know. Skip it when you already have the information in a document, because pasting is faster than being asked. Skip it for simple requests too. An interview costs time and turns, so spend them where they pay."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "State the goal, then ask the AI to interview you",
+        "One question at a time, building on your answers",
+        "Set a limit and a phrase that ends the questions",
+        "Get a summary before the final work"
+      ],
+      "narration": "To recap. When the knowledge is yours and the brief is hard to write, state the goal and let the model interview you. One question at a time, a clear limit, and a summary before it writes. You may be surprised by what a good question pulls out of you. Try it in the exercise, on something only you could supply the material for."
+    }
+  ],
+  "takeaways": [
+    "When the material is in your head, have the AI interview you before it writes anything.",
+    "One question at a time lets each question build on your last answer.",
+    "Give a stopping rule: a question limit or a phrase such as 'draft it'.",
+    "Ask for a summary of what it learned before the final work, and correct it."
+  ],
+  "template": {
+    "title": "Interview me first",
+    "body": "I want to [GOAL, WHAT YOU NEED PRODUCED AND WHO IT IS FOR].\n\nBefore you produce anything, interview me to get what you need. Ask one question at a time and wait for my answer. Build on what I say, and ask for specifics, not generalities.\n\nStop after about [NUMBER] questions, or when I say \"[STOP PHRASE]\". Then summarize what you learned in a few bullet points. Once I confirm the summary, [PRODUCE THE FINAL WORK, WITH LENGTH AND FORMAT]."
+  },
+  "exercise": {
+    "task": "Pick something only you hold the material for: a short bio, a toast, a cover letter, a description of your business, a decision you are weighing. Use the interview-me prompt with a limit of six to eight questions. Steer at least once by skipping a question or asking it to go deeper. Check the summary before letting the model write, then compare the result with what a plain one-line request gives you.",
+    "checklist": [
+      "Your prompt states the goal before asking for the interview",
+      "The model asked one question per turn, not a list",
+      "At least one question built directly on an earlier answer",
+      "You corrected or confirmed a summary before the final work",
+      "The result contains details a one-line request could not have had"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask the AI to 'ask me some questions first' and it replies with twelve numbered questions in one message. What should you add to the prompt?",
+      "options": [
+        "A request to make each of the questions shorter",
+        "A stronger role, such as expert journalist",
+        "A demand that it skip the questions entirely",
+        "Ask one question at a time and wait for my answer"
+      ],
+      "answer": 3,
+      "why": "Models often default to a full list. An explicit one-at-a-time rule turns the list into a real interview, where each question can build on the last."
+    },
+    {
+      "q": "Which task benefits most from the interview-me format?",
+      "options": [
+        "Summarizing a report you have already pasted in",
+        "Converting a list of temperatures to Fahrenheit",
+        "Writing your bio from experience you never wrote down",
+        "Finding the population of a particular country"
+      ],
+      "answer": 2,
+      "why": "The material exists only in your head, and questions are the easiest way to draw it out. The other tasks either have the input ready or do not depend on you."
+    },
+    {
+      "q": "Why ask for a summary of what the model learned before it produces the final work?",
+      "options": [
+        "It makes the final answer longer and more detailed",
+        "It lets you catch misunderstandings while they are cheap to fix",
+        "The model is unable to write without summarizing first",
+        "It resets the chat so that earlier answers are forgotten"
+      ],
+      "answer": 1,
+      "why": "A short playback exposes wrong or missing points before they are built into the finished piece, where they are harder to spot and fix."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "m07-l04",
+  "title": "Tone and Register",
+  "summary": "Set tone on two dials, formality and warmth, by describing the reader and your relationship instead of relying on a single adjective.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Tone and Register",
+      "sub": "Name the reader and the relationship, and the tone follows.",
+      "narration": "You ask for a professional email and get something that sounds like a bank writing to a stranger. You ask for friendly and get three exclamation marks and a joke. Words such as professional and friendly do less work than you would think, because each covers an enormous range. Tone is where a message lands well or stings, so it deserves a better control than one adjective."
+    },
+    {
+      "type": "table",
+      "heading": "Two dials, not one",
+      "columns": ["Mix", "Sounds like", "Fits"],
+      "rows": [
+        ["Formal and warm", "We were sorry to learn about the delay you experienced.", "An apology to a customer"],
+        ["Formal and clinical", "Payment is due within 14 days of this notice.", "A contract or official notice"],
+        ["Casual and warm", "So sorry about that! Let me sort it out right now.", "A reply to a teammate you know well"],
+        ["Casual and clinical", "Build failed. Fix is in. Retest at 3.", "A status note in team chat"]
+      ],
+      "narration": "Tone is at least two things. One is formality, often called register: how dressed up the language is. The other is warmth: how much the writing attends to the person as well as the facts. They move independently. You can be formal and warm, as in a careful apology, or casual and clinical, as in a terse status note. A draft that feels off is usually wrong on one dial."
+    },
+    {
+      "type": "bigidea",
+      "text": "An adjective names a tone. A reader and a relationship define it.",
+      "sub": "Tell the model who is reading and what is between you.",
+      "narration": "Here is the better control. Tell the model who the reader is and what your relationship is. You never decide to be forty percent formal. You know you are writing to a client of three years who has always paid on time, and the right voice follows. A model has read writing between people in every kind of relationship, and a described relationship lets it draw on that. The word professional leaves it guessing."
+    },
+    {
+      "type": "compare",
+      "heading": "Chasing a late invoice",
+      "left": { "label": "Adjectives only", "text": "Write a polite but firm email to a client about an overdue invoice." },
+      "right": { "label": "Reader and relationship", "text": "Write an email to Priya, marketing lead at a client I have worked with for three years. She has always paid on time, so this is probably an oversight. Invoice 214 for 2,400 dollars is 20 days overdue. I want it paid this week, and I want to keep working with her. We are on first-name terms and write short, direct emails." },
+      "verdict": "The right side never names a tone, yet the tone is fully specified.",
+      "narration": "Take a freelancer chasing a late invoice. Polite but firm could produce anything from a timid nudge to a legal threat. The version on the right uses no tone words. It says who Priya is, how long they have worked together, that she normally pays on time and what the writer wants next. From that, a model can work out the voice: direct, unworried, no accusation. If this were the third late payment, the right tone would change with that fact."
+    },
+    {
+      "type": "steps",
+      "heading": "Four facts that set the tone",
+      "steps": [
+        { "title": "Who is reading", "text": "Their role, and what they already know about the situation." },
+        { "title": "The relationship", "text": "How well you know each other, and who has more authority." },
+        { "title": "The moment", "text": "A request, bad news, an apology, a thank-you, a first contact." },
+        { "title": "What you want afterward", "text": "The action you need, and the impression you want to leave." }
+      ],
+      "narration": "Four facts do the job. Who is reading. What the relationship is, including who has more authority. What kind of moment this is: a request, bad news, an apology, a first contact. And what you want afterward, both the action and the impression you leave. Tone words still have a place as a finishing touch. Put them after the facts and pair them with something observable, such as no exclamation marks."
+    },
+    {
+      "type": "chat",
+      "heading": "Adjusting one dial at a time",
+      "turns": [
+        { "role": "user", "text": "This draft reads cold. Keep it this direct, but warmer: add one line acknowledging she is in the middle of a product launch." },
+        { "role": "ai", "text": "Hi Priya, I know launch week is flat out, so I will keep this short. Invoice 214 is now 20 days past due. Could you get it paid by Friday?" },
+        { "role": "user", "text": "Good. Slightly less casual: replace \"flat out\" and \"get it paid\"." },
+        { "role": "ai", "text": "Hi Priya, I know launch week is busy, so I will keep this short. Invoice 214 is now 20 days past due. Could you arrange payment by Friday?" }
+      ],
+      "narration": "When a draft misses, move one dial and say which. Here the first draft was direct enough but cold, so the follow-up keeps the directness and adds warmth in a concrete way: one line about her launch week. The second follow-up raises formality slightly by pointing at two phrases. Pointing at specific words beats asking for it to sound better."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where tone requests go wrong",
+      "items": [
+        "Stacked adjectives pull in different directions",
+        "A strong tone word gets over-applied: enthusiastic turns gushing",
+        "Mild wording is usually enough",
+        "Polite means different things across cultures and industries"
+      ],
+      "narration": "A few cautions. A string of adjectives gives the model several targets that pull apart, and it settles on mush. A single strong tone word can be over-applied: ask for enthusiastic and you may get gushing. Mild wording is usually enough. And what counts as polite differs between countries, industries and generations. If your reader works in a different culture from yours, say so in the prompt."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Formality and warmth are separate dials",
+        "Name the reader, the relationship, the moment and the outcome",
+        "Add observable details: first names, no exclamation marks",
+        "Fix a miss by moving one dial and pointing at the words"
+      ],
+      "narration": "The short version. Tone has at least two dials, formality and warmth, and they move separately. Set them by describing the reader, the relationship, the moment and the result you want, then add a tone word if you still need one. When a draft is off, change one dial at a time. In the exercise you will write one message for two different relationships and watch the voice shift."
+    }
+  ],
+  "takeaways": [
+    "Tone has at least two independent dials: formality (register) and warmth.",
+    "Describe the reader, the relationship, the moment and the outcome you want. Tone follows from those.",
+    "Use tone adjectives sparingly, after the facts, and tie them to something observable.",
+    "When a draft is off, say which dial to move and point at the words that miss."
+  ],
+  "template": {
+    "title": "Tone by relationship",
+    "body": "Write [TYPE OF MESSAGE] to [READER: NAME AND ROLE].\n\nOur relationship: [HOW LONG AND HOW WELL YOU KNOW EACH OTHER, AND WHO HAS MORE AUTHORITY]\nThe situation: [WHAT HAPPENED, AND WHAT KIND OF MOMENT THIS IS]\nWhat I want afterward: [THE ACTION YOU NEED], and [THE IMPRESSION YOU WANT TO LEAVE]\nHow we normally write to each other: [FIRST NAMES OR TITLES, SHORT OR DETAILED, ANY HABITS]\n\nFacts to include: [KEY FACTS, DATES, AMOUNTS]"
+  },
+  "exercise": {
+    "task": "Think of news you might really have to deliver, such as declining an invitation, asking for a deadline extension or raising a price. Write two prompts for the same news: one to a reader you know well, one to a reader you have never met or who outranks you. Use the four facts (reader, relationship, moment, outcome) and no tone adjectives. Run both and compare the voice.",
+    "starter": "Write a message telling [READER] that I need one more week to finish [PIECE OF WORK].",
+    "checklist": [
+      "Each prompt names the reader and describes the relationship",
+      "Each says what kind of moment it is and what you want to happen next",
+      "Neither prompt leans on words such as professional or friendly",
+      "The two drafts differ clearly in formality, warmth or both",
+      "You can say which dial you would adjust in each draft, if any"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need to tell a long-standing customer that her favourite product is being discontinued. Which addition to your prompt will do most for the tone?",
+      "options": [
+        "Use a professional, empathetic and customer-friendly tone",
+        "Make it sound human and warm, and not at all like a robot",
+        "Write it in a formal, respectful register from start to finish",
+        "She has ordered monthly for six years and knows us by name"
+      ],
+      "answer": 3,
+      "why": "A fact about the reader and the relationship lets the model work out the right voice. Adjectives such as professional cover too wide a range to pin it down."
+    },
+    {
+      "q": "A draft message to your team is accurate and brief, but it reads as cold. What is the best follow-up?",
+      "options": [
+        "Rewrite this so that the overall tone comes across better",
+        "Keep it brief, add one line recognizing the extra hours",
+        "Make it much friendlier, more fun and a lot more upbeat",
+        "Rewrite it in a more formal and more respectful register"
+      ],
+      "answer": 1,
+      "why": "It moves only the warmth dial, protects the brevity that already works and gives a concrete way to add warmth. The others are vague or move the wrong dial."
+    },
+    {
+      "q": "Which of these messages is casual in form but clinical in content?",
+      "options": [
+        "A handwritten condolence note to a long-time neighbour",
+        "A formal notice of a change to contract terms",
+        "A two-line chat note: server restarted, checks pass",
+        "A chatty birthday message to an old school friend"
+      ],
+      "answer": 2,
+      "why": "It is informal in form yet contains only facts and status. Formality and warmth are separate dials, so a casual message is not automatically a warm one."
+    }
+  ]
+}

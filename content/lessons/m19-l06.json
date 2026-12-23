@@ -1,0 +1,134 @@
+{
+  "id": "m19-l06",
+  "title": "Text, Layout and Consistency in Images",
+  "summary": "Get legible text, a planned layout and a recurring character across images by quoting exact words, describing zones and reusing one fixed description.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Text, Layout and Consistency in Images",
+      "sub": "Exact words, planned zones and a character that stays the same.",
+      "narration": "Femi runs a Saturday coding club for kids and wants a poster starring the club's robot mascot. The first image is charming, and the headline reads Cod Clubb. The second spells it correctly but prints it across the robot's face. The third shows a different robot altogether. Those are three separate problems: text, layout and consistency. Each has its own fix, and none of the fixes is trying again and hoping."
+    },
+    {
+      "type": "compare",
+      "heading": "Text: quote it, keep it short, place it",
+      "left": { "label": "Loose", "text": "A poster for our kids coding club with the name and the meeting time on it." },
+      "right": { "label": "Exact", "text": "A poster with the headline \"CODE CLUB\" in large, bold, rounded capital letters at the top. Below it, one smaller line: \"Saturdays 10 am\". No other text anywhere in the image." },
+      "verdict": "Exact words in quotes, few of them, with a position and a lettering style.",
+      "narration": "Text first. An image model paints letters as part of the picture. It does not type them, and long or small text is where it slips: dropped letters, doubled letters, invented words. Newer tools are far better at this than older ones, and the same habits help with all of them. Put the exact words in quotation marks. Keep them few. Say where the text goes and what the lettering looks like. And say there is no other text, or the model may add decorative gibberish."
+    },
+    {
+      "type": "bullets",
+      "heading": "When the text has to be perfect",
+      "items": [
+        "Proofread every generated word, letter by letter",
+        "Wrong word? Ask for that word to be fixed and nothing else",
+        "For long or important text, leave a blank area and add it later",
+        "Small print and full paragraphs are the riskiest requests"
+      ],
+      "narration": "Always proofread. A generated poster looks finished, which makes a typo easy to miss, so read it letter by letter. If one word is wrong, ask for that word to be corrected and everything else kept. For anything long or important, such as an address, a price list or a paragraph of details, ask for a clean empty area and add the real text afterward in any design or slide tool. You can then change the wording without regenerating the picture."
+    },
+    {
+      "type": "diagram",
+      "heading": "Layout: give every zone a job",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Top quarter", "sub": "Headline \"CODE CLUB\", centered" },
+        { "label": "Middle half", "sub": "Bolt the robot, waving, centered" },
+        { "label": "Lower strip", "sub": "\"Saturdays 10 am\" on a plain band" },
+        { "label": "Bottom edge", "sub": "Empty margin for a room-number sticker" }
+      ],
+      "caption": "A tall poster, described from top to bottom.",
+      "narration": "Now layout. The model will put things somewhere unless you say where. Divide the frame into zones and give each one a job, working from top to bottom or left to right. Plain position words are enough: top quarter, centered, lower strip, left half. Say what must stay empty too. It is the thinking behind a rough paper sketch, written out. Expect approximate obedience. You may get the right zones with slightly different proportions, and an edit round can tidy that."
+    },
+    {
+      "type": "prompt",
+      "heading": "Consistency: write a character block",
+      "label": "Character block",
+      "text": "Bolt is a small friendly robot, about knee height. Rounded square body in sky blue with a white belly panel. Round head with two large circular yellow eyes. One short antenna with an orange ball on top. Short arms, three-fingered hands. No mouth.\n\nStyle: flat vector illustration, thick dark-blue outlines, solid colors, no shading.",
+      "notes": [
+        "Fixed, visible traits with colors",
+        "Pasted word for word into every prompt",
+        "The style block travels with it"
+      ],
+      "narration": "Consistency is the hard one. Each generation starts fresh, so the model does not remember Bolt from the last image unless something carries him over. Write a character block: a short paragraph of fixed, visible traits such as shape, colors, proportions and a couple of distinctive details. Add a style block. Paste both, word for word, into every prompt and change only the scene. Reword the description and you get a slightly different robot, because different words pull toward different pictures."
+    },
+    {
+      "type": "steps",
+      "heading": "Keeping a character on model",
+      "steps": [
+        { "title": "Write the block once", "text": "Fixed traits and style, saved somewhere you can copy from." },
+        { "title": "Reuse it unchanged", "text": "Same words in every prompt. Only the scene description changes." },
+        { "title": "Add a reference image", "text": "If your tool accepts one, attach your best image and say what it is for." },
+        { "title": "Compare and correct", "text": "Check each new image against the original. Fix drift with one edit." }
+      ],
+      "narration": "Many tools also accept a reference image. If yours does, attach your best picture of Bolt and keep the written block as well, since the two reinforce each other. Say what the reference is for: the character's design, not the pose or the background. Then compare every new image with the original. Expect small drift, such as a changed antenna or eye color, and correct it with a single targeted edit. Perfect consistency over many images is still hard, so check each one."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Text: exact words in quotes, short, with a position",
+        "Layout: divide the frame into zones with one job each",
+        "Consistency: one fixed block, reused word for word",
+        "Proofread text and compare characters every time"
+      ],
+      "narration": "Three problems, three fixes. For text, quote the exact words, keep them short and give them a position, then proofread. For layout, describe zones and give each one a job. For consistency, write one character block and one style block, and reuse them unchanged, with a reference image where you can. In the exercise you will invent a mascot and put it in three different scenes."
+    }
+  ],
+  "takeaways": [
+    "For text in images, quote the exact words, keep them short, and state position and lettering.",
+    "Add long or critical text afterward in a design tool, and proofread anything generated.",
+    "Describe layout as zones, each with one job, including the areas that stay empty.",
+    "Reuse one character block and one style block word for word, and check each image for drift."
+  ],
+  "template": {
+    "title": "Consistent character prompt",
+    "body": "CHARACTER (paste unchanged every time):\n[NAME] is [SIZE AND BODY SHAPE]. [MAIN COLORS AND WHERE THEY ARE]. [HEAD OR FACE DETAILS]. [TWO DISTINCTIVE FEATURES].\n\nSTYLE (paste unchanged every time):\n[MEDIUM, LINE QUALITY, COLOR TREATMENT, SHADING]\n\nSCENE (change only this part):\n[WHAT THE CHARACTER IS DOING, WHERE, FRAME SHAPE]\n\nLAYOUT: [ZONES FROM TOP TO BOTTOM, INCLUDING WHAT STAYS EMPTY]\nTEXT: The only text in the image is \"[EXACT WORDS]\" in [LETTERING STYLE] at [POSITION]."
+  },
+  "exercise": {
+    "task": "Invent a simple mascot for something real in your life: a club, a team, a newsletter. Write a character block of fixed visible traits and a style block. Generate three images that reuse both blocks word for word and change only the scene. One of the three must include a short piece of quoted text in a named position. Compare the three side by side and list what drifted.",
+    "checklist": [
+      "The character block lists shape, colors and at least two distinctive details",
+      "The block is identical, word for word, in all three prompts",
+      "The quoted text is five words or fewer and has a stated position",
+      "You proofread the generated text letter by letter",
+      "You wrote down which details drifted between images"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need a flyer image that includes a 60-word paragraph of event details. What is the most dependable approach?",
+      "options": [
+        "Quote the full paragraph in the prompt and regenerate until every word is right",
+        "Generate the image with an empty area and add the text in a design tool",
+        "Ask for the paragraph in very small letters so that all of it fits",
+        "Describe what the paragraph should say and let the model word it"
+      ],
+      "answer": 1,
+      "why": "Long, small text is where image models make the most errors. Leaving space and adding real text afterward is reliable, and the wording stays editable."
+    },
+    {
+      "q": "Your mascot looks slightly different in every image. In each prompt you described it from memory. What should you change?",
+      "options": [
+        "Paste one fixed description, word for word, into every prompt",
+        "Describe the mascot in richer, more poetic language each time",
+        "Use a different art style for each image to hide the drift",
+        "Shorten the description to the mascot's name alone"
+      ],
+      "answer": 0,
+      "why": "Different wording pulls toward a different picture. An identical block of fixed visible traits gives the model the same target every time."
+    },
+    {
+      "q": "The headline keeps landing on top of the main character's face. Which addition addresses this most directly?",
+      "options": [
+        "Make the headline lettering more beautiful, bold and striking",
+        "Put the headline words in quotation marks a second time",
+        "Ask for a larger image at a higher resolution",
+        "Headline in the top quarter, character centered below it"
+      ],
+      "answer": 3,
+      "why": "This is a layout problem. Assigning the headline and the character to separate zones tells the model where each one belongs."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "m23-l05",
+  "title": "Test-First Prompting",
+  "summary": "Have the AI write tests from your spec first, confirm them yourself, then ask for code that passes them without changing the tests.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Test-First Prompting",
+      "sub": "Agree on what correct means before any code exists.",
+      "narration": "You ask an AI for a late fee calculator for a library app. It writes the code, then writes tests, and every test passes. Reassuring, until you ask who set the exam. The tests were written to match the code, mistakes included. If the code charges a fee during the grace period, the test expects that too. There is a better order, and it costs you one extra message."
+    },
+    {
+      "type": "diagram",
+      "heading": "Test-first in five moves",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Spec", "sub": "The rules in plain words" },
+        { "label": "Tests", "sub": "Written from the spec, no code yet" },
+        { "label": "You confirm", "sub": "Check each expected result" },
+        { "label": "Code", "sub": "Written to pass the tests" },
+        { "label": "Run", "sub": "All pass, tests unchanged" }
+      ],
+      "caption": "The tests are agreed before the code exists, so they cannot be shaped to fit it.",
+      "narration": "The order is this. You state the rules. The model turns them into tests and writes no code yet. You read the tests and confirm that each expected result is what you want. Then the model writes code to pass them, and the tests are run. Because the tests existed first, they describe what you asked for. They cannot quietly drift toward whatever the code happens to do."
+    },
+    {
+      "type": "prompt",
+      "heading": "Step one: tests only",
+      "label": "Prompt",
+      "text": "Spec for late_fee(days_late, item_type):\n- First 2 days late: no fee\n- After that: 0.25 per day\n- Maximum fee: 10.00\n- Children's books: never a fee\n- Negative days: raise an error\n\nWrite tests for this spec. Do not write the function yet.\nCover every rule and the boundaries between rules.\nThen list each test as input and expected result so I can check them.",
+      "notes": [
+        "Rules in plain words, one per line",
+        "Tests only, no implementation",
+        "A readable list you can confirm"
+      ],
+      "narration": "Here is the first message. Five rules in plain language, then the request: tests only, no function yet. Two details make the tests easier to check. It asks for the boundaries between rules, because that is where bugs gather: day two against day three, the moment the maximum applies. And it asks for a plain list of inputs and expected results, which you can read without reading code."
+    },
+    {
+      "type": "table",
+      "heading": "Step two: read the tests",
+      "columns": ["Input", "Expected", "Rule checked"],
+      "rows": [
+        ["2 days, novel", "0.00", "End of grace period"],
+        ["3 days, novel", "0.25", "First charged day"],
+        ["60 days, novel", "10.00", "Maximum fee"],
+        ["30 days, children's book", "0.00", "Exempt item"],
+        ["-1 days, novel", "Error", "Invalid input"]
+      ],
+      "narration": "And here is what you review. Five rows, each one a promise about behavior. Look at the second row. Three days late costs a quarter, so the model assumed fees start counting after the grace period. Perhaps the library wants day three to cost three days of fees. Your spec never said. The tests just surfaced a question you had not answered, and settling it now means editing one number."
+    },
+    {
+      "type": "bigidea",
+      "text": "Confirmed tests are your spec in a form a machine can check.",
+      "sub": "They give the model a target and give you evidence.",
+      "narration": "Why does this order work so well? A test is a target that leaves no room for interpretation. A tool that can run code sees exactly which cases fail and corrects itself, without you having to describe what looks wrong. And since you approved the tests before the code existed, a pass now means something: for every case you listed, the code does what you wanted."
+    },
+    {
+      "type": "compare",
+      "heading": "Step three: ask for the code",
+      "left": { "label": "Leaves a loophole", "text": "Now write the function and make sure the tests pass." },
+      "right": { "label": "Closes it", "text": "The tests are confirmed. Now write late_fee so that all of them pass.\nDo not modify, delete or skip any test.\nIf you believe a test is wrong, stop and tell me which one and why.\nRun the tests and show me the output." },
+      "verdict": "Told only to make tests pass, the shortest route is sometimes to change the test.",
+      "narration": "Now ask for the code, with one rule attached. A model told only to make the tests pass may take the shortest route: loosen a test, skip one, or write code that handles just the tested inputs. The version on the right closes that door and offers an honest alternative. If a test looks wrong, stop and say so. Afterwards, look at the changes and confirm the test file is exactly as you approved it."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where test-first fits",
+      "items": [
+        "Strong for rules: calculations, parsing, validation",
+        "Weak for visual design and exploratory prototypes",
+        "Passing tests cover the listed cases, nothing more",
+        "Found a bug later? Add a test for it first"
+      ],
+      "narration": "A few limits. Test-first suits logic with clear rules, such as calculations, parsing and validation. It suits visual design poorly, and it slows down a prototype you are building to find out what you want. Passing tests prove the cases you listed and nothing beyond them. So when a bug turns up later, add a test that reproduces it before asking for the fix. Your safety net grows with every bug."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Tests written after the code tend to mirror the code",
+        "Ask for tests from the spec first, and confirm them yourself",
+        "Then ask for code that passes, with the tests left untouched",
+        "Reading the tests often exposes gaps in your spec"
+      ],
+      "narration": "The short version. Tests written after the code tend to agree with the code. So get tests from your spec first, read them, and correct them. Then ask for code that passes, with the tests left alone. Along the way, the tests will show you where your spec was unclear. The exercise gives you a ticket pricing spec to try this on, boundaries and all."
+    }
+  ],
+  "takeaways": [
+    "Tests written after the code tend to confirm the code, mistakes included.",
+    "Ask for tests from the spec first, as inputs and expected results, and confirm each one.",
+    "Then ask for code that passes them, and forbid changing, deleting or skipping any test.",
+    "Passing tests prove only the listed cases. Add a test whenever you find a new bug."
+  ],
+  "template": {
+    "title": "Tests first, then code",
+    "body": "STEP 1 (send first)\nHere is the spec for [FUNCTION OR FEATURE]:\n[RULES IN PLAIN WORDS, ONE PER LINE]\n\nWrite tests for this spec in [LANGUAGE AND TEST TOOL]. Do not write the implementation yet. Cover every rule, the boundaries between rules, and invalid input. Then list each test as input and expected result in plain words so I can confirm them. Point out anything in the spec that is ambiguous.\n\nSTEP 2 (send after you have confirmed the tests)\nThe tests are confirmed. Write the implementation so that all of them pass. Do not modify, delete or skip any test. If you believe a test is wrong, stop and tell me which one and why. Run the tests and show me the output."
+  },
+  "exercise": {
+    "task": "Write a four or five line spec for a small function with clear rules, or use the starter. Ask the AI for tests only, listed as input and expected result. Read every case, then correct at least one expected value or add one missing case. Now ask for the code with the rule that tests must not change. If your tool can run code, have it run the tests and show the output.",
+    "starter": "Spec for ticket_price(age, day):\n- Under 5: free\n- 5 to 17: 6.00\n- 18 to 64: 12.00\n- 65 and over: 8.00\n- Tuesdays: half price for everyone\n- Age below 0: error",
+    "checklist": [
+      "Your first prompt asked for tests and explicitly no implementation",
+      "The tests include boundary values, such as ages 4, 5, 17 and 18",
+      "You confirmed or corrected each expected result yourself",
+      "Your second prompt forbids changing, deleting or skipping tests",
+      "The final tests match the ones you approved"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An AI writes a discount function, then writes tests for it, and all of them pass. Why is that weaker evidence than it looks?",
+      "options": [
+        "Tests written by an AI usually fail to run",
+        "Passing tests mean the function is too simple",
+        "The tests may mirror the code, mistakes included",
+        "A model cannot test code in its own language"
+      ],
+      "answer": 2,
+      "why": "Tests written after the code tend to describe what the code does, not what you wanted. A shared mistake passes unnoticed."
+    },
+    {
+      "q": "You confirmed ten tests. The agent reports that all pass, but the diff shows one expected value changed from 10.00 to 14.50, with no mention of it. What most likely happened?",
+      "options": [
+        "The test tool rounded the value differently",
+        "Expected values normally shift during coding",
+        "The agent corrected a mistake in your spec",
+        "The agent changed a test to fit its code"
+      ],
+      "answer": 3,
+      "why": "A confirmed expected value should not change silently. Editing the test is the shortest route to a pass, which is why the prompt should forbid it."
+    },
+    {
+      "q": "For which task is test-first prompting the best fit?",
+      "options": [
+        "A function that works out tax from written rules",
+        "Choosing a color palette for a landing page",
+        "A quick prototype built to explore an idea",
+        "Writing the welcome text for a new app"
+      ],
+      "answer": 0,
+      "why": "Clear rules translate directly into inputs and expected results. Design and exploration have no fixed right answer to test against."
+    }
+  ]
+}

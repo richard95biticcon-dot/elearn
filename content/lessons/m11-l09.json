@@ -1,0 +1,137 @@
+{
+  "id": "m11-l09",
+  "title": "Pre-Mortem and Devil's Advocate",
+  "summary": "Counter the AI's tendency to agree by asking it to explain why your plan failed, or to argue the strongest case against your idea.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Pre-Mortem and Devil's Advocate",
+      "sub": "Ask how the plan fails before reality answers for you.",
+      "narration": "Carla runs operations at a food bank. Her plan: move the donor database to a new system in early December, two weeks before the biggest fundraising campaign of the year. She describes it to her assistant and asks, is this a good plan? The reply calls it well thought out and adds three friendly tips. Carla feels reassured. She should not. She asked a question that invites a yes, and she got one."
+    },
+    {
+      "type": "bigidea",
+      "text": "Ask \"is this good?\" and you will usually hear yes.",
+      "sub": "To hear the problems, make finding them the assignment.",
+      "narration": "Many models lean toward agreeing with the person they are talking to. They are built to be helpful, and agreement feels helpful. So when you present a plan as yours and ask whether it is good, the easy answer is praise with a few gentle suggestions. Asking the model to be honest can help. Changing the task usually helps more. Two framings do this well: the pre-mortem and the devil's advocate."
+    },
+    {
+      "type": "compare",
+      "heading": "Change the question",
+      "left": { "label": "Invites agreement", "text": "Here is my plan to migrate our donor database in early December. Is this a good plan?" },
+      "right": { "label": "Pre-mortem", "text": "Here is my plan to migrate our donor database in early December.\n\nAssume it is January and the migration went badly enough to hurt the year-end campaign. Give the 5 most likely reasons it failed, most likely first. For each: the early warning sign we would have seen, and what would have prevented it." },
+      "verdict": "Failure is stated as a fact, so the model explains it instead of debating it.",
+      "narration": "A pre-mortem asks the model to imagine the plan has already failed, and to explain why. Look at the difference. The left side asks for a verdict, and a verdict can be polite. The right side takes failure as given. There is nothing to agree or disagree with, only causes to find. It also asks for two practical things per cause: the early warning sign and the prevention. Those turn a list of worries into a checklist."
+    },
+    {
+      "type": "prompt",
+      "heading": "What the pre-mortem returns",
+      "label": "Model output, shortened",
+      "text": "1. Duplicate donor records after import.\nWarning sign: totals do not match in a test import.\nPrevention: dry run on a copy, compare the counts.\n\n2. Staff not trained before the campaign.\nWarning sign: no training dates in the plan.\nPrevention: two sessions before go-live.\n\n3. Recurring gifts not carried over.\nWarning sign: the vendor cannot say how they migrate.\nPrevention: written confirmation, test five real records.\n\n4. No way back.\nWarning sign: old system cancelled on day one.\nPrevention: keep it running through January.",
+      "notes": [
+        "Specific to this plan, not generic risk talk",
+        "Each item has a check Carla can do this week"
+      ],
+      "narration": "Here is a shortened result. Duplicate records. Untrained staff. Recurring gifts lost in the move. No route back to the old system. None of these appeared in the friendly first answer, though the model could have raised every one. The question did not ask for them. Now Carla has four things to check this week, and one of them, the missing fallback, changes her timeline."
+    },
+    {
+      "type": "prompt",
+      "heading": "Devil's advocate: question the choice itself",
+      "label": "Prompt",
+      "text": "I am leaning toward migrating in early December and not waiting until February.\n\nAct as a skeptical board member. Make the strongest honest case for waiting until February. No balance, no reassurance, no list of upsides for my option.\n\nThen tell me which of your points depend on assumptions about our situation that you could not check.",
+      "notes": [
+        "One side, at full strength",
+        "Separates solid points from guesses"
+      ],
+      "narration": "The devil's advocate is the sibling tactic. A pre-mortem assumes you go ahead and asks how it breaks. The devil's advocate questions whether you should go ahead at all. Here Carla asks for the strongest honest case for the option she did not choose, with no balancing. A point of view, the skeptical board member, keeps the argument focused. The final line asks which points rest on guesses about her situation."
+    },
+    {
+      "type": "table",
+      "heading": "Which one, when",
+      "columns": ["Tactic", "Question it answers", "Use when"],
+      "rows": [
+        ["Pre-mortem", "How could this plan fail?", "You have decided and want fewer surprises"],
+        ["Devil's advocate", "Should we do this at all?", "You are still choosing between options"],
+        ["Both", "Whether, then how", "The decision is costly to undo"]
+      ],
+      "narration": "Which one do you reach for? If the decision is made and you want it to survive contact with reality, run a pre-mortem. If you are still choosing, run the devil's advocate on your favorite. For a decision that is expensive to undo, run both: first whether, then how. Neither needs a long prompt. The framing does the work."
+    },
+    {
+      "type": "bullets",
+      "heading": "Reading the criticism",
+      "items": [
+        "The model will find objections to any plan, good or bad",
+        "Ask it to rank the points by likelihood and impact",
+        "Check the top few against your real situation",
+        "For a fair comparison, do not reveal which option is yours"
+      ],
+      "narration": "One caution about what comes back. You asked for criticism, so you will get criticism, whether the plan is fragile or solid. A long list of objections does not mean the plan is bad. Ask the model to rank the points by likelihood and impact, then check the top few against what you actually know. And when you want a fair comparison instead of an attack, describe the options without saying which one is yours."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Questions that invite a yes tend to get one",
+        "Pre-mortem: it failed, so why? Ask for warning signs and preventions",
+        "Devil's advocate: the strongest honest case against your choice",
+        "Criticism comes on demand, so you judge which points hold"
+      ],
+      "narration": "Keep this. Questions that invite a yes tend to get one. A pre-mortem takes failure as given and asks for causes, warning signs and preventions. A devil's advocate argues the strongest case against your choice. Both produce criticism on demand, so you still judge which points hold. In the exercise, run a pre-mortem on a plan you feel confident about."
+    }
+  ],
+  "takeaways": [
+    "Many models lean toward agreement. \"Is this a good plan?\" usually earns praise and gentle tips.",
+    "A pre-mortem states failure as a fact and asks for causes, early warning signs and preventions.",
+    "A devil's advocate argues the strongest honest case against the option you favor.",
+    "Requested criticism appears for any plan. Rank it, then check it against your real situation."
+  ],
+  "template": {
+    "title": "Pre-mortem and devil's advocate",
+    "body": "Here is my plan: [THE PLAN, WITH DATES, PEOPLE AND CONSTRAINTS]\n\nUse one of these two requests, or both in turn.\n\nPre-mortem:\nAssume it is [TIME IN THE FUTURE] and this plan has failed. Give the [NUMBER] most likely reasons, most likely first. For each, give the early warning sign we would have seen and what would have prevented it. Be specific to this plan.\n\nDevil's advocate:\nI am leaning toward [MY OPTION] over [THE ALTERNATIVE]. Act as [A SKEPTICAL ROLE, SUCH AS A CAUTIOUS INVESTOR] and make the strongest honest case against my option. No balance and no reassurance.\n\nIn both cases, finish by marking which points depend on assumptions about my situation that you could not check."
+  },
+  "exercise": {
+    "task": "Pick a real plan or decision you feel fairly confident about: a launch, a move, a purchase, a change at work. First ask the AI plainly whether it is a good plan and save the answer. Then, in a fresh chat, run a pre-mortem that asks for early warning signs and preventions. Compare the two answers and choose one risk to act on this week.",
+    "checklist": [
+      "Your pre-mortem states the failure as a fact and sets a point in time",
+      "You asked for causes ranked by likelihood, with warning signs and preventions",
+      "The pre-mortem raised at least one risk the plain question did not",
+      "You checked the top risks against what you know about your situation",
+      "You picked one concrete action as a result"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You have committed to launching a course in six weeks and want to find weak points in the schedule. Which prompt fits best?",
+      "options": [
+        "Do you think my six-week launch schedule looks realistic to you?",
+        "It is launch day and we missed it. What went wrong, likeliest first?",
+        "List the main advantages of launching the course in six weeks",
+        "Rate my six-week launch schedule on a scale from 1 to 10"
+      ],
+      "answer": 1,
+      "why": "The decision is made, so a pre-mortem is the right tool: it takes failure as given and asks for causes. The other prompts ask for a verdict or for praise."
+    },
+    {
+      "q": "A devil's advocate prompt returns eight strong-sounding objections to your idea. What is the right conclusion?",
+      "options": [
+        "The idea is bad, since the model found eight problems with it",
+        "The idea is fine, since the model was only playing a role",
+        "The model is biased against the idea and should be ignored",
+        "You asked for objections, so check which ones hold"
+      ],
+      "answer": 3,
+      "why": "The model produces objections on demand for any idea. That they exist proves little. Whether they are true of your situation is what matters."
+    },
+    {
+      "q": "Why does \"is this a good plan?\" so often get an encouraging answer?",
+      "options": [
+        "Models tend to agree with the framing the user brings",
+        "Models are unable to recognize the risks in a plan",
+        "Most plans that people share with AI are in fact good",
+        "Short questions are always answered with short praise"
+      ],
+      "answer": 0,
+      "why": "A model inclined to be agreeable takes the easy route to a helpful-sounding reply. It can list the risks, but the question has to ask for them."
+    }
+  ]
+}

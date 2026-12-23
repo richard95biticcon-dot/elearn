@@ -1,0 +1,145 @@
+{
+  "id": "m03-l02",
+  "title": "Goal: The Outcome Behind the Task",
+  "summary": "Tell a task from a goal, and add one goal sentence so the model makes better choices about everything you did not specify.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Goal: The Outcome Behind the Task",
+      "sub": "The task says what to produce. The goal says what it is for.",
+      "narration": "Imagine handing a colleague a sticky note that says, write eight interview questions for a support role. A good colleague stops and asks what you are trying to find out. Without that, they would write eight reasonable questions for a generic hire. A model will not ask. It goes straight to the generic version. This lesson is about the one sentence that prevents that: the goal."
+    },
+    {
+      "type": "table",
+      "heading": "Task versus goal",
+      "columns": ["Task", "Goal behind it"],
+      "rows": [
+        ["Write 8 interview questions", "Find out who stays calm with angry callers"],
+        ["Summarize this vendor report", "Decide whether to renew the contract"],
+        ["Shorten this email", "Get a yes from a busy director by Friday"],
+        ["Translate this menu", "Tourists can order without asking the staff"]
+      ],
+      "narration": "Start with the distinction. The task is the thing you want produced: questions, a summary, a shorter email. The goal is the outcome you want in the world once that thing exists. A decision gets made. A director says yes. Look at the right-hand column. None of those goals can be guessed from the task beside it, and each one would change how the task should be done."
+    },
+    {
+      "type": "bigidea",
+      "text": "Every prompt leaves choices open. The goal tells the model how to make them.",
+      "sub": "You cannot specify everything. You can say what it is all for.",
+      "narration": "Here is why the goal matters. No prompt specifies everything. What to emphasize, what to cut, how cautious to be: the model settles all of that silently. With only a task, it settles them by picking what is typical. With a goal, it can work backward from the outcome, the way a thoughtful person would. One sentence about the outcome does the work of a dozen instructions you never had to write."
+    },
+    {
+      "type": "compare",
+      "heading": "The same task, with and without a goal",
+      "left": {
+        "label": "Task only",
+        "text": "Write 8 interview questions for a customer support role."
+      },
+      "right": {
+        "label": "Task plus goal",
+        "text": "Write 8 interview questions for a customer support role.\n\nThe goal: find out whether a candidate stays calm and helpful with angry customers. Our last two hires were friendly in interviews and quit within months because of hostile calls."
+      },
+      "verdict": "The goal turns a generic question list into a test for one specific risk.",
+      "narration": "Back to the interview questions. The left prompt gets you the classics: tell me about yourself, describe your strengths. The right prompt states what the questions are for and why, two hires who interviewed well and then left over hostile calls. Now the model tends to ask for a real past incident, probe what the candidate did next, and perhaps suggest a short role-play. You requested none of those by name. The goal implied them."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Where the goal sits",
+      "parts": [
+        { "kind": "task", "text": "Summarize the vendor report below in one page." },
+        { "kind": "goal", "text": "I need to decide by Thursday whether to renew our contract with this vendor for another year." },
+        { "kind": "context", "text": "Our main complaints have been late deliveries and slow replies from their support team." },
+        { "kind": "format", "text": "Lead with the points that bear on renewing or not. Put everything else under a short \"Background\" heading." },
+        { "kind": "input", "text": "REPORT:\n(full text pasted here)" }
+      ],
+      "narration": "A second example, labeled. The task is one line: summarize a vendor report. The goal says a renewal decision is due Thursday. That sentence tells the model which parts of a long report deserve space. Delivery performance and support times move up. The company history moves down or out. Put the goal right after the task, in plain words. One or two sentences is plenty."
+    },
+    {
+      "type": "steps",
+      "heading": "Finding your real goal",
+      "steps": [
+        { "title": "Finish the sentence", "text": "\"I need this so that...\" Write down whatever comes next." },
+        { "title": "Ask once more", "text": "If the answer is just another task, ask \"so that what?\" again." },
+        { "title": "Name the after", "text": "Who decides, does or understands something once this exists?" },
+        { "title": "Add the measure", "text": "If you can, say how you would know it worked." }
+      ],
+      "narration": "Sometimes you do not know your own goal until you look for it. Finish the sentence, I need this so that. If what comes out is just another task, ask so that what, one more time. You have arrived when you reach something that happens after the output exists: a person decides, acts or understands. If you can say how you would know it worked, add that. It takes about fifteen seconds."
+    },
+    {
+      "type": "bullets",
+      "heading": "When the goal is optional",
+      "items": [
+        "Mechanical tasks: convert, sort, fix the typos",
+        "Tasks with only one sensible purpose",
+        "Add it as soon as judgment is involved",
+        "State the real goal, even when it is unglamorous"
+      ],
+      "narration": "You can skip the goal when the task is mechanical. Converting a list to a table or fixing typos has one obvious purpose. The goal earns its place when judgment is involved: what to include, what to stress, how far to go. And state the real goal, even an unglamorous one. If you want an email that politely ends a long thread, say that. The model can only aim at the target you show it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Task is what to produce, goal is what should happen next",
+        "The goal guides every choice you did not specify",
+        "Find it by finishing: \"I need this so that...\"",
+        "Skip it for mechanical tasks, add it when judgment is involved"
+      ],
+      "narration": "Here is what to keep. The task names the thing to produce, and the goal names what should happen once it exists. Stating the goal lets the model make sensible choices about everything you left unsaid. You can leave it out when the job is purely mechanical. In the exercise, you will add one goal sentence to a bare task and watch how far the answer moves."
+    }
+  ],
+  "takeaways": [
+    "The task is what to produce. The goal is the outcome you want once it exists.",
+    "A stated goal guides the model's choices about everything you did not specify.",
+    "Find the goal by finishing \"I need this so that...\" until you reach a real outcome.",
+    "Mechanical tasks rarely need a goal. Tasks that involve judgment almost always do."
+  ],
+  "template": {
+    "title": "Task plus goal",
+    "body": "[WHAT YOU WANT PRODUCED]\n\nThe goal: I need this so that [WHO] can [DECIDE, DO OR UNDERSTAND WHAT] by [WHEN, IF IT MATTERS].\n\nIt will have worked if [HOW YOU WOULD KNOW IT SUCCEEDED].\n\nWhere I have not specified something, choose whatever serves that goal best, and tell me in one line about any choice you were unsure of."
+  },
+  "exercise": {
+    "task": "Take the starter task, or a real one of your own, and run it as it is. Then write one or two sentences stating the goal: what should happen after the output exists, and for whom. Add them and run the prompt in a new chat. Compare what each answer chose to include, to stress and to leave out.",
+    "starter": "Write an agenda for a one-hour team meeting about our project being three weeks behind schedule.",
+    "checklist": [
+      "Your goal sentence describes an outcome, not another task",
+      "It names who will decide, do or understand something",
+      "You ran both versions in separate chats",
+      "You can name two choices the second answer made differently because of the goal"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask: \"Summarize these 40 customer reviews.\" The summary is accurate but no use to you. Which addition would most likely fix it?",
+      "options": [
+        "Please be thorough and summarize every review very carefully",
+        "You are a world-class expert in summarizing customer feedback",
+        "I'm choosing which one complaint to fix first this quarter",
+        "Make the summary longer and add more detail about each review"
+      ],
+      "answer": 2,
+      "why": "The goal tells the model what the summary is for, so it can rank complaints by how often and how badly they hurt instead of describing everything evenly."
+    },
+    {
+      "q": "Which of these is a goal rather than a task?",
+      "options": [
+        "New hires can set up their laptop without calling IT",
+        "Write a setup guide for new-hire laptops",
+        "List the steps to install the VPN client",
+        "Turn the IT wiki page into a checklist"
+      ],
+      "answer": 0,
+      "why": "It describes what should be true after the output exists. The other three name things to produce."
+    },
+    {
+      "q": "For which request is stating a goal least necessary?",
+      "options": [
+        "Draft a reply to a long-time client who wants a discount",
+        "Suggest topics for our quarterly customer newsletter",
+        "Review the outline of my presentation to the board",
+        "Sort this list of names alphabetically by surname"
+      ],
+      "answer": 3,
+      "why": "Sorting is mechanical and has one obvious purpose. The other tasks involve judgment calls that a goal would guide."
+    }
+  ]
+}

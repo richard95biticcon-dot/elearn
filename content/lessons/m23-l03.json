@@ -1,0 +1,140 @@
+{
+  "id": "m23-l03",
+  "title": "Debugging Prompts",
+  "summary": "Ask for ranked hypotheses and a way to test each before any fix, so you repair the root cause instead of patching the symptom.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Debugging Prompts",
+      "sub": "Diagnose first. Fix second.",
+      "narration": "A clinic's reminder texts start arriving an hour early. You paste the code into an AI and type fix it. It obliges by adding one hour to every send time. The reminders look right again and everyone moves on. Months later the clocks change and every reminder goes out an hour late. The model fixed exactly what you described. Nobody had asked what was actually wrong."
+    },
+    {
+      "type": "compare",
+      "heading": "Two ways to ask",
+      "left": { "label": "Fix request", "text": "Reminders go out an hour early. Fix it." },
+      "right": { "label": "Diagnosis request", "text": "Reminder texts have gone out one hour early since Sunday. Code and logs are below.\n\nBefore changing any code:\n1. List the three most likely causes, ranked, with your reasoning.\n2. For each, give one quick check that would confirm it or rule it out.\n3. Do not propose a fix yet." },
+      "verdict": "The first prompt buys a patch. The second buys an investigation.",
+      "narration": "Compare two requests. The first asks for a repair, so a repair is what comes back, aimed at the symptom as you worded it. The second asks for a diagnosis. It wants the likely causes in order, a quick way to test each one, and no fix for now. It also adds a clue the first left out: the problem began on Sunday. Timing is often the most useful fact in a bug report."
+    },
+    {
+      "type": "bigidea",
+      "text": "Ask what is wrong before you ask for a fix.",
+      "sub": "A fix for the wrong cause is a second bug.",
+      "narration": "Here is why the order matters. Ask a model for a fix and it will produce one, because that is the task. It settles on the first believable story and writes code for it, and tidy code is persuasive. Asking for several causes keeps the alternatives alive. Asking for a test of each turns a guess into something you can check against reality before a single line changes."
+    },
+    {
+      "type": "prompt",
+      "heading": "What a useful diagnosis looks like",
+      "label": "Model output",
+      "text": "1. Most likely: send times use a fixed offset from UTC, so Sunday's clock change shifted them.\n   Check: log the stored time and the computed send time for one appointment.\n\n2. Possible: the server's time zone setting changed in last week's update.\n   Check: print the server time zone and compare with the update notes.\n\n3. Less likely: the SMS provider delivers early.\n   Check: compare our send log with the provider's delivery log.",
+      "notes": [
+        "Ranked, each with a reason",
+        "Every check is quick and changes nothing",
+        "No fix offered yet"
+      ],
+      "narration": "This is the kind of answer you are after. Three candidate causes, most likely first, each with its reasoning. Under each one sits a check that takes minutes and changes nothing: log two values, print a setting, compare two records. Treat the ranking as an order to work through, never as a verdict. The model has not run your system. The checks are how you find out which story is true."
+    },
+    {
+      "type": "steps",
+      "heading": "The debugging loop",
+      "steps": [
+        { "title": "Describe the symptom", "text": "What happens, since when, for whom. Attach the evidence." },
+        { "title": "Ask for ranked causes", "text": "Three to five, most likely first, with reasoning." },
+        { "title": "Ask for a check on each", "text": "Something that confirms it or rules it out without changing behavior." },
+        { "title": "Run the checks, report back", "text": "Paste the real results and let the evidence choose." },
+        { "title": "Then ask for the fix", "text": "Repair the confirmed cause and add a test that would have caught it." }
+      ],
+      "narration": "Put together, it is a five step loop. Describe the symptom with its evidence. Ask for ranked causes. Ask for a check on each. Run the checks and paste back what you actually saw, resisting the urge to paraphrase. Only then ask for a fix, aimed at the cause you confirmed, along with a test that would have caught the bug in the first place."
+    },
+    {
+      "type": "chat",
+      "heading": "Evidence picks the cause",
+      "turns": [
+        { "role": "user", "text": "Check 1: appointment at 15:00, reminder should send at 13:00, computed 12:00. Check 2: server time zone unchanged." },
+        { "role": "ai", "text": "That confirms cause 1 and rules out cause 2. The code subtracts a fixed offset instead of using the clinic's time zone, so it broke when the clocks changed." },
+        { "role": "user", "text": "Fix that root cause. Do not add or subtract hours to compensate. Add tests for dates on both sides of a clock change." },
+        { "role": "ai", "text": "Done. Send times now convert using the clinic's time zone. Two new tests cover a date before and a date after the change. All tests pass." }
+      ],
+      "narration": "Here the results come back. One check confirms the top cause and another cause is ruled out. Now the fix request can be precise. It names the root cause, forbids the tempting shortcut of adding an hour, and asks for tests on both sides of a clock change. That is the difference between the two kinds of fix. One makes today's case look right. The other still holds when the clocks move again."
+    },
+    {
+      "type": "bullets",
+      "heading": "Symptom fix or root-cause fix?",
+      "items": [
+        "A symptom fix makes the reported case look right",
+        "A root-cause fix explains every case you observed",
+        "Ask: why did it start when it did?",
+        "Ask: where else could the same mistake exist?"
+      ],
+      "narration": "Two questions help you tell them apart. Does the explanation account for why the problem started when it did? And could the same mistake exist elsewhere in the code? One honest caveat. This routine is for bugs that are surprising, intermittent or have already survived one fix. For a plain typo or an error message that names its own cause, skip the ceremony and ask for the fix."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A bare fix request gets a patch for the symptom as described",
+        "Ask for ranked causes and a check for each, with no fix yet",
+        "Run the checks and report the real results",
+        "Fix the confirmed root cause and add a test"
+      ],
+      "narration": "So. A bare fix request gets a patch for the symptom as you described it. Ask instead for ranked causes and a check for each. Run the checks, report what you saw, and only then ask for a fix to the confirmed root cause, with a test alongside. In the exercise you will run this loop on a pricing bug and compare it with simply typing fix it."
+    }
+  ],
+  "takeaways": [
+    "Asked for a fix, a model patches the symptom you described. Ask for a diagnosis first.",
+    "Request several causes ranked by likelihood, each with a quick check that changes nothing.",
+    "Run the checks yourself and paste the real results. Evidence picks the cause, not the ranking.",
+    "Fix the confirmed root cause and add a test. Skip the routine for obvious errors."
+  ],
+  "template": {
+    "title": "Diagnose before fixing",
+    "body": "Something is wrong in [PROJECT OR FEATURE].\n\nSymptom: [WHAT HAPPENS, SINCE WHEN, FOR WHOM]\nExpected: [WHAT SHOULD HAPPEN]\nEvidence: [ERROR TEXT, LOGS, RELEVANT CODE]\nRecent changes: [UPDATES, RELEASES OR SETTINGS THAT CHANGED]\n\nDo not change any code yet.\n1. List the [NUMBER] most likely causes, ranked by likelihood, with one line of reasoning each.\n2. For each cause, give one quick check that would confirm it or rule it out without changing behavior.\n3. Tell me which check to run first and why.\n\nI will run the checks and report the results. Then we fix the confirmed root cause, not the symptom, and add a test that would have caught it."
+  },
+  "exercise": {
+    "task": "Use the starter bug or one of your own. Rewrite it as a debugging prompt that asks for ranked causes and a check for each, and forbids a fix for now. Send it. Then invent a plausible result for the top check, report it back, and ask for a root-cause fix plus a test. In a fresh chat, send the original starter unchanged and compare the two fixes.",
+    "starter": "The cart total in our online shop is sometimes one cent higher than the sum of the line items. It only seems to happen when a percentage discount is applied. Fix it.",
+    "checklist": [
+      "Your prompt states the symptom, when it happens and what you expected",
+      "It asks for several causes ranked by likelihood, with reasoning",
+      "Each cause comes with a check that changes nothing",
+      "You asked for the fix only after reporting a check result",
+      "Your fix request names the root cause and asks for a test"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A nightly export fails about once a week with a timeout. You ask an AI to fix it, and it raises the timeout from 30 to 120 seconds. What is the main weakness of this fix?",
+      "options": [
+        "The new timeout value is far too generous",
+        "The model should have rewritten the export",
+        "Timeout settings should never be changed",
+        "It hides the symptom without finding the cause"
+      ],
+      "answer": 3,
+      "why": "Nobody established why the export is sometimes slow. A longer timeout may mask the problem for a while, and the real cause is still there."
+    },
+    {
+      "q": "Which request best follows the diagnose-first approach?",
+      "options": [
+        "Fix this bug and explain what you changed",
+        "List likely causes in order, a check for each, no fix yet",
+        "Rewrite the function so the bug cannot happen",
+        "Think step by step, then fix the bug carefully"
+      ],
+      "answer": 1,
+      "why": "It asks for ranked hypotheses and a way to test each one before any code changes, which keeps the fix tied to evidence."
+    },
+    {
+      "q": "You run the check for the top-ranked cause and it rules that cause out. What is the best next step?",
+      "options": [
+        "Ask for the fix for that cause anyway",
+        "Start a new chat and describe the bug again",
+        "Report the result and test the next hypothesis",
+        "Tell the model to be more confident this time"
+      ],
+      "answer": 2,
+      "why": "The ranking is an order to work through, not a verdict. Reporting the real result lets the evidence narrow the list."
+    }
+  ]
+}

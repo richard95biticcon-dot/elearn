@@ -1,0 +1,146 @@
+{
+  "id": "m04-l01",
+  "title": "Zero-Shot: Just Ask",
+  "summary": "Know when a plain instruction with no examples is enough, spot where it falls short, and make a zero-shot prompt strong.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Zero-Shot: Just Ask",
+      "sub": "An instruction and no examples. Often that is all you need.",
+      "narration": "Most prompts you have ever typed share one feature. You asked for something and showed the model nothing: no sample, no demonstration, just the request. That format has a name, zero-shot, and every other format in this module is measured against it. So before you reach for anything more elaborate, find out how far plain asking takes you, and where it stops."
+    },
+    {
+      "type": "bigidea",
+      "text": "Zero-shot: the model works from your description alone.",
+      "sub": "A shot is an example. Zero-shot means you gave none.",
+      "narration": "The word shot just means example. Zero-shot means you gave none. It works because the model has seen enormous amounts of text during training. It already knows what a summary looks like, how a polite reminder sounds, how a recipe is laid out. You do not have to demonstrate these things. You only have to say which one you want, and for whom."
+    },
+    {
+      "type": "bullets",
+      "heading": "When just asking is enough",
+      "items": [
+        "Common tasks: summarize, explain, translate, draft, brainstorm",
+        "The result has a familiar shape, such as an email or a checklist",
+        "You can describe what you want in a few sentences",
+        "Several different good answers would all be fine"
+      ],
+      "narration": "Zero-shot is enough more often than people expect. It suits common tasks: summarizing, explaining, translating, drafting, brainstorming. It suits results with a familiar shape, such as an email or a checklist. And it suits any job where you can describe what you want in a few sentences and several different answers would all be fine. That covers a large share of everyday prompting, which is why it should be your default."
+    },
+    {
+      "type": "compare",
+      "heading": "No example, so the description does the work",
+      "left": {
+        "label": "Thin",
+        "text": "Write a notice to my neighbors about building work."
+      },
+      "right": {
+        "label": "Strong zero-shot",
+        "text": "Write a notice for the 11 other apartments in my building. We are replacing our kitchen from March 3 to March 21. Noisy work happens only on weekdays, 9am to 4pm. Apologize once, briefly. Give my number, 555 0142, for any problems. Under 120 words, warm but not grovelling. Plain text that I can print and slip under doors."
+      },
+      "verdict": "Both are zero-shot. The right side describes what an example would have shown.",
+      "narration": "With no example to copy, your description carries the whole load. The left version leaves the model guessing at the dates, the hours, the length and the tone. The right version is still zero-shot. It shows nothing. But it states the facts only you know, and it describes the finished notice: who reads it, how long, what voice, even how it will be delivered. That is what makes this format strong."
+    },
+    {
+      "type": "steps",
+      "heading": "Strengthening a zero-shot prompt",
+      "steps": [
+        { "title": "Name the task precisely", "text": "A clear verb and object: write a notice, compare two options, list the risks." },
+        { "title": "Supply your facts", "text": "Dates, names, numbers and anything else the model cannot know." },
+        { "title": "Describe the finished result", "text": "Reader, length, tone and layout, as if briefing someone by phone." },
+        { "title": "Say what it must achieve", "text": "One line on what the result has to include or make happen." }
+      ],
+      "narration": "Think of it as briefing someone over the phone, where you cannot hold up a sample. First, name the task with a precise verb. Second, hand over your facts. Third, describe the finished result in words: the reader, the length, the tone, the layout. Fourth, add one line about what the result has to achieve. If you can do all four comfortably, zero-shot will probably serve you well."
+    },
+    {
+      "type": "table",
+      "heading": "Where zero-shot falls short",
+      "columns": ["You need", "Why describing it fails"],
+      "rows": [
+        ["Your house style or voice", "The model has never seen it, and voice is hard to put in words"],
+        ["Your own labels or categories", "Borderline cases get sorted differently from run to run"],
+        ["An unusual, exact layout", "A sample shows in one glance what a paragraph cannot"],
+        ["The same shape on every run", "Each run interprets your description a little differently"]
+      ],
+      "narration": "Now the limits. Zero-shot struggles when the thing you want lives in your head or your files and resists description. Your newsletter's voice. Your team's own ticket categories. A layout with quirks nobody would guess. Or a task you run fifty times, where every output has to match the last. You can keep adding adjectives, but the output keeps drifting. That drift is the signal that description is the wrong tool."
+    },
+    {
+      "type": "diagram",
+      "heading": "Start at zero, then escalate",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Ask with a clear description", "sub": "Task, facts and what the result looks like" },
+        { "label": "Read the result", "sub": "What kind of miss is it?" },
+        { "label": "Missing facts? Add them", "sub": "Still zero-shot, just a better one" },
+        { "label": "Wrong pattern? Add examples", "sub": "Stop describing and start showing" }
+      ],
+      "caption": "Move up only when the simpler version has actually failed.",
+      "narration": "So here is the working rule. Start zero-shot, with a real description. Read what comes back and work out what kind of miss it is. If the model lacked information, add the information. You are still zero-shot, just a better one. If the facts are all there and the output still has the wrong pattern, stop describing and start showing. Showing is the subject of the next lesson."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Zero-shot is an instruction with no examples",
+        "It is the right default for common tasks you can describe",
+        "Its strength comes from your facts and your description of the result",
+        "When description keeps failing, switch to examples"
+      ],
+      "narration": "To recap. Zero-shot means an instruction with no examples, and it is the right default for common tasks you can describe. Its strength comes from your facts and your description of the finished result. When description keeps failing, move to examples. In the exercise you will write one strong zero-shot prompt and judge honestly whether it was enough."
+    }
+  ],
+  "takeaways": [
+    "Zero-shot means asking with no examples. It is the default format and often all you need.",
+    "With nothing to copy, the model relies on your facts and your description of the result.",
+    "It falls short on house styles, custom categories, unusual layouts and strict consistency.",
+    "Start zero-shot. Add examples only when a clear description has demonstrably failed."
+  ],
+  "template": {
+    "title": "Strong zero-shot prompt",
+    "body": "[TASK, WITH A PRECISE VERB AND WHAT TO PRODUCE]\n\nFacts you need:\n[DATES, NAMES, NUMBERS AND ANYTHING ELSE ONLY YOU KNOW]\n\nThe finished result:\n- Reader: [WHO WILL READ OR USE IT]\n- Length: [WORD COUNT OR NUMBER OF ITEMS]\n- Tone: [TWO OR THREE WORDS]\n- Layout: [PARAGRAPHS, LIST, TABLE OR PLAIN TEXT]\n\nIt must: [WHAT THE RESULT HAS TO INCLUDE OR ACHIEVE]"
+  },
+  "exercise": {
+    "task": "Pick a real task you need done this week, or use the starter. Write a zero-shot prompt for it: no examples, but with your facts and a description of the finished result. Run it. Then judge the output. Is anything wrong because of missing information, or because of a pattern you could not put into words? Fix the first kind and run it again.",
+    "starter": "Write a message to my running group about Saturday.",
+    "checklist": [
+      "Your prompt contains no examples of the output",
+      "It includes at least three facts the model could not have known",
+      "It describes the reader, the length and the tone of the result",
+      "You decided whether each remaining miss is an information gap or a pattern gap"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which task is the best fit for a plain zero-shot prompt?",
+      "options": [
+        "Tagging support tickets with your team's six internal categories",
+        "Writing product titles in your shop's unusual naming pattern",
+        "Explaining compound interest to a fifteen-year-old in 150 words",
+        "Drafting posts that match the voice of your last ten newsletters"
+      ],
+      "answer": 2,
+      "why": "It is a common task with a familiar shape that a few sentences can describe. The others depend on patterns that live in your own files, which the model has never seen."
+    },
+    {
+      "q": "Your zero-shot prompt for a meeting invite comes back with an invented date and a placeholder for the room. What does that tell you?",
+      "options": [
+        "The prompt was missing facts, so add them and stay zero-shot",
+        "Zero-shot cannot handle invites, so add three examples",
+        "The model needs a stronger role, such as expert event planner",
+        "The prompt was too short, so repeat the request twice"
+      ],
+      "answer": 0,
+      "why": "Invented or placeholder details mean the model had to guess information it was never given. Supplying the date and room fixes it without changing format."
+    },
+    {
+      "q": "You have described your company's report style in four rewrites and the output still looks wrong each time. What is the most sensible next step?",
+      "options": [
+        "Add more adjectives describing the style",
+        "Write the style instruction in capital letters",
+        "Ask the model to try harder this time",
+        "Show the model one or two real reports as examples"
+      ],
+      "answer": 3,
+      "why": "When a pattern resists description, more description rarely helps. Showing a sample communicates the pattern directly."
+    }
+  ]
+}

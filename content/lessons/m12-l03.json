@@ -1,0 +1,137 @@
+{
+  "id": "m12-l03",
+  "title": "The Eight Ways Prompts Fail",
+  "summary": "Name the failure before you fix it: a field guide to the eight common ways prompts go wrong, with the first fix to try for each.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Eight Ways Prompts Fail",
+      "sub": "Most bad outputs are one of eight familiar problems.",
+      "narration": "A good mechanic does not start by swapping parts at random. They listen to the noise and say: that is a wheel bearing. Once the fault has a name, the repair is mostly decided. Prompt problems work the same way. Bad outputs look endlessly varied, but most come from a short list of causes. This lesson gives you that list: eight failure types, each with a symptom and a first fix."
+    },
+    {
+      "type": "bigidea",
+      "text": "Name the failure before you touch the prompt.",
+      "sub": "A named problem points to a fix. An unnamed one invites random edits.",
+      "narration": "Why bother naming? Because each failure type has its own fix, and the fixes do not transfer. Adding detail does nothing for a conflict. Stronger wording does nothing for missing facts. Skip the naming step and you end up making random edits, hoping one lands. With a name, you know where in the prompt to look and what kind of change to make."
+    },
+    {
+      "type": "table",
+      "heading": "Four failures of the brief",
+      "columns": ["Failure", "What you see", "First fix"],
+      "rows": [
+        ["Too vague", "Bland, could be for anyone", "Add specifics and an audience"],
+        ["Missing context", "Sensible, but wrong for your situation", "Supply the facts it lacked"],
+        ["Conflicting instructions", "Obeys one rule, breaks another", "Decide which rule wins"],
+        ["Overloaded", "Some tasks done well, others skimmed", "Split it into separate prompts"]
+      ],
+      "narration": "The first four are failures of the brief, meaning what you handed over. Too vague: the output is bland and could be for anyone. Missing context: the answer is sensible in general and wrong for your situation, because the model lacked a fact only you know. Conflicting instructions: it obeys one rule and breaks another, since both could not be met. Overloaded: you asked for six things at once, and a few got care while the rest were skimmed."
+    },
+    {
+      "type": "table",
+      "heading": "Four failures of the response",
+      "columns": ["Failure", "What you see", "First fix"],
+      "rows": [
+        ["Wrong format", "Right content, unusable shape", "Show the shape you want"],
+        ["Made-up facts", "Confident detail you cannot trace", "Give sources, allow 'not found'"],
+        ["Too literal", "Followed the words, missed the point", "State the goal behind the task"],
+        ["Ignored instruction", "A rule you wrote was not followed", "Move it, then look for a conflict"]
+      ],
+      "narration": "The other four show up in how the model responded. Wrong format: the content is right and the shape is unusable, such as paragraphs where you needed a table. Made-up facts: confident details you cannot trace to any source. Too literal: it followed your words exactly and missed the point. Its cousin, doing far more than you asked, belongs here too. And ignored instruction: a rule sits right there in your prompt, and the output breaks it anyway."
+    },
+    {
+      "type": "prompt",
+      "heading": "Spot the failure",
+      "label": "Prompt",
+      "text": "Write a product description for my handmade ceramic mug.\n\nKeep it under 50 words.\n\nDescribe the glaze, the handle shape, the clay, the firing process, the care instructions and the story of my studio in detail.\n\nMake it punchy.",
+      "notes": [
+        "A hard limit: under 50 words",
+        "Six topics, each in detail",
+        "Both cannot be true at once"
+      ],
+      "narration": "Try one. Imke sells ceramics online and sends the prompt on screen. The description comes back at a hundred and forty words. Her first thought is that the model ignored the word limit. Look closer. The prompt asks for under fifty words and also for six topics in detail. Both cannot be true, so the model picked one. That is a conflict, and the fix is deciding which rule wins."
+    },
+    {
+      "type": "steps",
+      "heading": "How to use the list",
+      "steps": [
+        { "title": "Describe the symptom", "text": "Say what is wrong with the output in one plain sentence." },
+        { "title": "Match it to a type", "text": "Pick the closest of the eight. Two can apply at once." },
+        { "title": "Confirm the cause", "text": "Look in the prompt for the gap, conflict or overload that type predicts." },
+        { "title": "Apply the matching fix", "text": "Make that change, run it again and check the symptom is gone." }
+      ],
+      "narration": "Here is how to use the list. Describe the symptom in one plain sentence. Match it to the closest type. Then confirm the cause in the prompt itself, because symptoms can mislead, as Imke's did. An apparently ignored instruction is often a conflict underneath. A too-literal answer is often missing context. Once the cause is confirmed, apply the matching fix and run the prompt again."
+    },
+    {
+      "type": "bullets",
+      "heading": "Honest limits of the list",
+      "items": [
+        "One output can show two failures. Fix the brief first.",
+        "Some misses are model limits, not prompt faults",
+        "Clear prompt, still failing? Change the approach, not the wording"
+      ],
+      "narration": "One output can show two failures at once. When that happens, fix the brief first, because a vague or conflicted prompt makes every later symptom worse. Also, not every miss is your fault. Models have limits: facts they never saw, long exact calculations, very long outputs. If the prompt is clear and complete and the result still fails, change the approach. Supply the source, split the task or bring in a tool."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Brief failures: vague, missing context, conflicting, overloaded",
+        "Response failures: format, made-up facts, too literal, ignored",
+        "Name the type, confirm the cause, then fix"
+      ],
+      "narration": "Keep the eight in your head as two groups of four. Failures of the brief: too vague, missing context, conflicting instructions, overloaded. Failures of the response: wrong format, made-up facts, too literal, ignored instruction. Name the type, confirm the cause in the prompt, then apply the fix. The exercise hands you a faulty prompt to diagnose. The lessons that follow show the repairs in detail."
+    }
+  ],
+  "takeaways": [
+    "Most bad outputs fit eight types: four failures of the brief and four of the response.",
+    "Each type has its own fix. More detail will not cure a conflict, and emphasis will not add facts.",
+    "Symptoms can mislead: an apparently ignored rule is often a conflict. Confirm the cause in the prompt.",
+    "If a clear, complete prompt still fails, change the approach, not the wording."
+  ],
+  "exercise": {
+    "task": "The starter prompt has at least three of the eight failure types built in. Run it in any AI chat tool and read the output. For each problem you see, write down the failure type, the symptom and the words in the prompt that cause it. Then rewrite the prompt to fix them, using real or placeholder facts for an app you know, and run it again.",
+    "starter": "Write something about our new app for the website. It should be short but cover every feature thoroughly, plus pricing, the company history and a comparison with competitors. Include our user numbers.",
+    "checklist": [
+      "You named at least three failure types and tied each to specific words in the starter",
+      "Your rewrite settles the short versus thorough conflict by choosing one",
+      "You supplied the facts the model would otherwise have had to invent",
+      "The second output no longer shows the symptoms you listed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for a week of dinner ideas. The plan is sensible, but four meals contain nuts and your daughter is allergic. You never mentioned the allergy. Which failure type is this?",
+      "options": [
+        "Ignored instruction",
+        "Made-up facts",
+        "Too literal",
+        "Missing context"
+      ],
+      "answer": 3,
+      "why": "The model was never told about the allergy, so it could not account for it. An answer that is fine in general and wrong for your situation is the mark of missing context."
+    },
+    {
+      "q": "One prompt asks for a competitor analysis, a pricing recommendation, three ad headlines and a launch email. The headlines are strong and the analysis is two thin sentences. What is the best first fix?",
+      "options": [
+        "Add 'be thorough' next to the analysis request",
+        "Split the work into separate prompts, one job each",
+        "Ask for the whole output as a single table",
+        "Give the model a senior strategist role"
+      ],
+      "answer": 1,
+      "why": "Uneven depth across many tasks is the overloaded pattern. Giving each job its own prompt lets each one get full attention."
+    },
+    {
+      "q": "Your prompt says 'Use a formal tone' near the top and 'Write like you are texting a friend' near the bottom. The output is casual. What should you do?",
+      "options": [
+        "Repeat the formal tone rule in capital letters at the top",
+        "Regenerate until a formal version happens to appear",
+        "Pick one tone and delete the other instruction",
+        "Add a third line asking for a balanced tone"
+      ],
+      "answer": 2,
+      "why": "The model did not ignore a rule. It was handed two that cannot both be met and chose one. Removing the conflict is the fix, and emphasis would only hide it."
+    }
+  ]
+}

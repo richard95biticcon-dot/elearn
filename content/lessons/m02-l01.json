@@ -1,0 +1,139 @@
+{
+  "id": "m02-l01",
+  "title": "The Anatomy of a Prompt",
+  "summary": "Learn the three parts almost every good prompt has, the task, the context and the format, and how to tell which one a weak answer was missing.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Anatomy of a Prompt",
+      "sub": "Three parts do most of the work: task, context, format.",
+      "narration": "Imagine leaving a note for a new assistant that says only: interview questions, please. They would bring you something, because they are polite. They would also be guessing at nearly everything that matters. Most disappointing AI answers start the same way: the prompt holds one part of the request and the rest stays in your head. Good prompts tend to have three parts, and you can learn to see them."
+    },
+    {
+      "type": "bigidea",
+      "text": "Whatever you leave out of a prompt, the model fills in with a guess.",
+      "sub": "Task, context and format replace the three biggest guesses.",
+      "narration": "Start with how the model sees things. It works from the words in front of it. It cannot see your calendar, your reader or the reason you are asking. Anything you leave out, it fills in with a sensible guess, and a stack of sensible guesses adds up to a generic answer. Writing a good prompt is mostly deciding which guesses you will not leave to chance."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three parts, three questions",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Your prompt", "sub": "All the model has to work with" },
+        { "label": "Task", "sub": "What do you want done?" },
+        { "label": "Context", "sub": "What is the situation?" },
+        { "label": "Format", "sub": "What should the answer look like?" }
+      ],
+      "caption": "Each part answers a question the model would otherwise guess.",
+      "narration": "Here are the three. The task is what you want done: write, explain, compare, plan. The context is the situation around the task, the facts that live in your head and nowhere on the page. The format is the shape you want back, such as a list, a table or a short email. You will meet more parts later in the course, like examples and roles. These three come first because nearly every request needs them."
+    },
+    {
+      "type": "anatomy",
+      "heading": "One prompt, three parts",
+      "parts": [
+        { "kind": "task", "text": "Give me practice questions for a job interview." },
+        { "kind": "context", "text": "The interview is on Thursday, for a customer support team lead role at a software company. I have four years as a support agent and have never managed people." },
+        { "kind": "format", "text": "Give me 10 questions as a numbered list, hardest last. After each one, add a line on what the interviewer is checking for." }
+      ],
+      "narration": "Here is that note to the assistant as a full prompt, color-coded. The task is one short sentence. The context adds the role, the day and the detail that matters most: four years of experience and no time as a manager. The format asks for ten numbered questions, hardest last, each with a line on what the interviewer wants to learn. A few lines of typing, and very little is left to guess."
+    },
+    {
+      "type": "compare",
+      "heading": "What each version gets back",
+      "left": { "label": "Task only", "text": "1. Tell me about yourself.\n2. What are your greatest strengths?\n3. Where do you see yourself in five years?\n4. Why do you want this job?" },
+      "right": { "label": "Task, context, format", "text": "1. Tell me about a time you calmed an angry customer.\nChecking: do you stay steady under pressure?\n...\n10. A friend on the team now reports to you and keeps missing targets. What do you do?\nChecking: can you lead people you used to work beside?" },
+      "verdict": "The left list fits any job. The right one fits this candidate.",
+      "narration": "Here is what comes back. With the task alone, you get the questions every candidate for every job has heard. With all three parts, the questions are about support work and about the jump from teammate to manager, which is exactly where this candidate is exposed. They also arrive ordered and annotated, ready to rehearse with. Same model, same task. The two extra parts did that."
+    },
+    {
+      "type": "table",
+      "heading": "Answer disappointing? Find the missing part",
+      "columns": ["What you got", "Likely missing", "What to add"],
+      "rows": [
+        ["A different job than you wanted", "Task", "A clear verb and the thing to produce"],
+        ["Fine, but could be for anyone", "Context", "Who it is for and what the situation is"],
+        ["Right content, wrong shape or size", "Format", "The layout and the amount"]
+      ],
+      "narration": "The three parts also make a handy diagnostic. When an answer disappoints, ask which part was thin. If the model did a different job from the one you had in mind, the task was unclear. If the answer is fine but could have been written for anyone, context was missing. If the content is right and the shape or size is wrong, you left out the format. Name the gap, fill it, and send again."
+    },
+    {
+      "type": "bullets",
+      "heading": "Writing the three parts",
+      "items": [
+        "Task: start with a verb and name one thing to produce",
+        "Context: the facts a capable stranger would need",
+        "Format: a shape plus an amount",
+        "In a short prompt, any order works. Gaps are the problem.",
+        "A simple factual question needs only the task"
+      ],
+      "narration": "A few practical notes. Start the task with a verb and name one thing to produce. For context, ask what a capable stranger would need to know. For format, give a shape and an amount. In a short prompt, the order matters little. And you will not always need all three. If you want the capital of Australia, the task is the whole prompt. The other parts earn their place when the answer depends on your situation."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Task: what you want done",
+        "Context: the situation the model cannot see",
+        "Format: the shape and size of the answer",
+        "When an answer misses, ask which part was thin"
+      ],
+      "narration": "To sum up: the task says what to do. The context supplies the situation the model cannot see. The format sets the shape and size of what comes back. When an answer misses, work out which part was thin and fix that one. Now head to the exercise and build a three-part prompt for something you need this week."
+    }
+  ],
+  "takeaways": [
+    "Almost every good prompt has three parts: the task, the context and the format.",
+    "Whatever you leave out, the model fills in with a guess. Decide which guesses matter.",
+    "Diagnose a weak answer by asking which part was missing: task, context or format.",
+    "A simple factual question needs only a task. Add the rest when the answer depends on you."
+  ],
+  "template": {
+    "title": "Task, context, format",
+    "body": "Task: [WHAT YOU WANT DONE, STARTING WITH A VERB]\n\nContext: [WHO IT IS FOR, THE SITUATION, AND ANYTHING THE AI COULD NOT KNOW]\n\nFormat: [THE SHAPE AND SIZE OF THE ANSWER, SUCH AS A NUMBERED LIST OF 10 OR A 100-WORD EMAIL]"
+  },
+  "exercise": {
+    "task": "Pick something you need written or worked out this week, or use the starter. Write your prompt as three labeled lines: task, context and format. Send the task line on its own first. Then open a new chat, send all three lines, and compare the two answers.",
+    "starter": "Write a message to my team about the schedule change.",
+    "checklist": [
+      "Your task line starts with a verb and names one thing to produce",
+      "Your context holds at least two facts the AI could not have guessed",
+      "Your format names a shape and an amount",
+      "The second answer uses your facts where the first one used filler"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask: \"Summarize the attached article for my manager, who must decide by Friday whether we switch suppliers.\" The summary is accurate and relevant but runs to five long paragraphs. What should you add?",
+      "options": [
+        "A stronger task verb, such as \"analyze\"",
+        "More background on the manager's career",
+        "A format, such as five one-line bullets",
+        "A request to try harder and be concise"
+      ],
+      "answer": 2,
+      "why": "The task and the context did their jobs: the content is right. The shape and size were left to chance, so the missing part is the format."
+    },
+    {
+      "q": "In the prompt \"Plan a dinner menu for Saturday. Six guests, two vegetarian, no oven. Give me three courses as a simple list with prep times.\", which part is the context?",
+      "options": [
+        "Six guests, two vegetarian, no oven",
+        "Plan a dinner menu for Saturday",
+        "Give me three courses as a simple list with prep times",
+        "None of it: this prompt has no context"
+      ],
+      "answer": 0,
+      "why": "The guests and the missing oven describe the situation, which the model could not have known. The first sentence is the task and the last is the format."
+    },
+    {
+      "q": "Which of these requests most likely works well as a task on its own, with no context or format?",
+      "options": [
+        "Write a cover letter for a job I found online",
+        "Suggest a workout routine that would suit me",
+        "Draft a reply to the email my client sent this morning",
+        "What is the boiling point of water at sea level?"
+      ],
+      "answer": 3,
+      "why": "The boiling point of water does not depend on who is asking. The other three have answers that change with your situation, so they need context and a format."
+    }
+  ]
+}

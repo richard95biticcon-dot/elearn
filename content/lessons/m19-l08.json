@@ -1,0 +1,139 @@
+{
+  "id": "m19-l08",
+  "title": "Voice Mode and Spoken Prompts",
+  "summary": "Use your voice to give AI richer context: think aloud, signal what matters, then have the model restate the request before it acts.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Voice Mode and Spoken Prompts",
+      "sub": "Talk first, tidy second. Then have it repeat the request back.",
+      "narration": "Marco fits kitchens. After a site visit he used to sit in the van and type a two-line note to his assistant: write a quote for the Hartley kitchen. The drafts came back generic, because the note was. Now he talks for ninety seconds instead. The measurements, the awkward corner, what the client is worried about, what he would recommend. Same person, same job, far more detail, and less effort than typing."
+    },
+    {
+      "type": "bullets",
+      "heading": "What changes when you speak",
+      "items": [
+        "Talking is quicker than typing, so more context gets in",
+        "You mention reasons and worries you would never bother to type",
+        "Spoken thoughts arrive out of order, with restarts and corrections",
+        "Names, numbers and jargon can be misheard"
+      ],
+      "narration": "For most people talking takes less effort than typing, so you say more: the background, the reasons, the worries. That is the context that makes an answer specific. Current models cope well with messy input, so tidy sentences are not required. Speech has two costs, though. It arrives out of order, with false starts and changes of mind. And the transcription can mishear names, numbers and trade terms. One habit deals with both."
+    },
+    {
+      "type": "bigidea",
+      "text": "Think aloud, then say: before you do anything, tell me what you heard.",
+      "sub": "The restatement is your checkpoint.",
+      "narration": "End your spoken brain-dump by asking the model to restate the request before it acts. It sorts your ramble into a short summary: the goal, the key facts, the open questions. You read it or listen to it, correct what is wrong, and only then tell it to go ahead. This costs one extra turn. It catches the misheard measurement and the instruction you reversed halfway through, before either is baked into a finished draft."
+    },
+    {
+      "type": "prompt",
+      "heading": "A dictated brain-dump",
+      "label": "Spoken, as transcribed",
+      "text": "OK so I just left the Hartley place, kitchen refit. Room is about three point six by two point eight metres. They want an island but honestly I don't think it fits, maybe a peninsula instead. Oh, and the boiler is in the corner by the window, that has to stay accessible. Budget is around twelve thousand, they said that's firm. Main worry is being without a kitchen for long.\n\nI need a quote email. Before you write anything, tell me back the key facts and what you think I'm asking for, and ask about anything unclear.",
+      "notes": [
+        "Messy and out of order is fine",
+        "Ends with the task and a restate request"
+      ],
+      "narration": "Here is Marco's dictation as the tool transcribed it. It rambles. It contains an oh and an honestly. It also contains the room size, his professional judgment about the island, a constraint about the boiler, the budget and the client's main worry. None of that was in his old typed note. The last two sentences do the organizing: they name the deliverable, then ask for a restatement and for questions."
+    },
+    {
+      "type": "chat",
+      "heading": "The restatement catches the error",
+      "turns": [
+        { "role": "ai", "text": "Here is what I heard. A quote email for the Hartley kitchen refit. Room 3.6 by 2.8 m. Peninsula instead of an island. Boiler by the window stays accessible. Budget firm at 20,000. Main worry: time without a kitchen. One question: how long will the work take?" },
+        { "role": "user", "text": "Budget is twelve thousand, one two, not twenty. About two weeks on site. Otherwise right, go ahead." },
+        { "role": "ai", "text": "Corrected: budget 12,000, about two weeks on site. Drafting the quote email now." }
+      ],
+      "narration": "The restatement comes back tidy, with one mistake. Twelve thousand was heard as twenty thousand. In a finished quote that could have gone straight to the client. Here it takes five seconds to fix. Look at how Marco corrects it: he says the number two different ways. When something matters, say it twice, spell it, or give the digits one at a time."
+    },
+    {
+      "type": "steps",
+      "heading": "Habits for speaking to AI",
+      "steps": [
+        { "title": "Signpost out loud", "text": "Say: the goal is. The most important thing is. One constraint is." },
+        { "title": "Correct yourself plainly", "text": "Say: scratch that, I meant Thursday. Then carry on." },
+        { "title": "Spell what matters", "text": "Names, part numbers and amounts: spell them or repeat them." },
+        { "title": "End with the ask", "text": "Finish with the task, then request the restatement." }
+      ],
+      "narration": "A few speaking habits help. You cannot speak a heading, but you can announce one. Saying, the most important thing is this, does the same job. When you misspeak, correct yourself out loud and keep going, since the model follows corrections. Spell or repeat anything that must be exact. And put the ask at the end, after the material, so the last thing the model hears is what to do with it all."
+    },
+    {
+      "type": "bullets",
+      "heading": "Dictation or live voice conversation?",
+      "items": [
+        "Dictation into a text chat: spoken input, written answer you can check",
+        "Live voice: good for thinking aloud and rehearsing a conversation",
+        "In live voice, ask for short answers and one question at a time",
+        "Move to text for final drafts and anything you must verify",
+        "Speaking aloud is not private: mind who can overhear"
+      ],
+      "narration": "Dictating into a normal chat gives you spoken input and a written answer you can check. A live voice conversation answers in speech, and you cannot skim audio, so ask for short replies and one question at a time. It suits thinking through a decision or rehearsing a difficult conversation. For the final document, read it on a screen. And remember that discussing a client's budget aloud in a cafe shares it with the cafe."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Speak freely: rich, messy context beats a tidy two-line note",
+        "Signpost, self-correct and spell what must be exact",
+        "End with the ask and a request to restate it",
+        "Check names and numbers before you say go"
+      ],
+      "narration": "So. Talk freely, because a messy minute of real context beats a tidy two-line note. Signpost what matters and spell anything that must be exact. End with the ask, and have the model tell you what it heard before it does any work. Check the names and numbers, then say go. The exercise asks you to dictate a real task you have been putting off."
+    }
+  ],
+  "takeaways": [
+    "Speaking gets more context into a prompt than typing, and models handle messy input well.",
+    "End a spoken brain-dump with the task and a request to restate it before acting.",
+    "Signpost out loud, correct yourself plainly, and spell or repeat names and numbers.",
+    "Use live voice for thinking aloud. Switch to text for final drafts and anything you must check."
+  ],
+  "template": {
+    "title": "Brain-dump closer",
+    "body": "[SPEAK FREELY: THE SITUATION, FACTS, NUMBERS, WHAT YOU THINK AND WHAT WORRIES YOU]\n\nThat is everything on my mind. What I need from you is [DELIVERABLE] for [WHO IT IS FOR].\n\nBefore you write anything:\n1. Tell me back, in five bullet points or fewer, what you think I am asking for and the key facts you heard.\n2. List any names, numbers or dates you are not sure you heard correctly.\n3. Ask me up to three questions about anything unclear.\n\nWait for my reply before you start."
+  },
+  "exercise": {
+    "task": "Pick a real task you have been putting off: a tricky email, a plan, a decision. Using dictation or voice mode in any AI tool, talk about it for at least sixty seconds without stopping to tidy up. Include at least one number and one name. End with the task, and ask the model to restate the request and list anything it is unsure it heard before it acts. Correct the restatement, then let it proceed.",
+    "checklist": [
+      "You spoke for a full minute and included background you would not have typed",
+      "Your last sentences named the deliverable and asked for a restatement",
+      "You checked every name and number in the restatement",
+      "You corrected the restatement, or confirmed it was right, before saying go"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You dictate a long, rambling request that includes a delivery date and a client's name. What is the best way to end it?",
+      "options": [
+        "Ask the model to restate the request and flag what it may have misheard",
+        "Apologize for rambling and ask it to ignore the messy parts of the request",
+        "Say the whole thing once more from the start, slowly and carefully",
+        "Tell it to begin immediately so that no time is wasted on questions"
+      ],
+      "answer": 0,
+      "why": "A restatement turns the ramble into a summary you can check, and it exposes misheard names and numbers before any work is done."
+    },
+    {
+      "q": "In a live voice conversation you ask for a detailed project plan and get three minutes of speech you cannot keep track of. What is the better approach?",
+      "options": [
+        "Ask it to speak faster so the plan takes less time to hear",
+        "Talk the plan through by voice, then get it in text to review",
+        "Repeat the request and try to listen more carefully this time",
+        "Stop using voice for anything that involves planning"
+      ],
+      "answer": 1,
+      "why": "You cannot skim audio. Voice works well for thinking a plan through, and text is the right form for a long result you need to review."
+    },
+    {
+      "q": "Halfway through dictating, you realize you said Tuesday but meant Thursday. What should you do?",
+      "options": [
+        "Stop, delete the transcript and start again",
+        "Carry on and hope the model works it out",
+        "Say that you meant Thursday, then keep going",
+        "Finish, then send the same dictation a second time"
+      ],
+      "answer": 2,
+      "why": "Models follow spoken corrections. A plain correction in the flow is quicker than starting over, and the restatement at the end confirms it landed."
+    }
+  ]
+}

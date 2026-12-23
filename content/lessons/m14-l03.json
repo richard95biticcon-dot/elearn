@@ -1,0 +1,144 @@
+{
+  "id": "m14-l03",
+  "title": "Synthesizing Multiple Sources",
+  "summary": "Get a real synthesis from several sources: where they agree, where they disagree and what none of them covers, with every claim tied to its source.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Synthesizing Multiple Sources",
+      "sub": "Four summaries are not a synthesis. Make the sources answer each other.",
+      "narration": "Ravi sits on a neighborhood council that must take a position on a proposed bike lane. He has four documents: a city traffic study, a letter from the business association, a survey from a cycling group and a local news article. He pastes them in and asks for a summary. He gets four neat summaries, one per document. There is less to read now, but the real work, figuring out who is right about what, is still his."
+    },
+    {
+      "type": "compare",
+      "heading": "Summary versus synthesis",
+      "left": { "label": "Per-source summary", "text": "Traffic study: predicts minor delays at peak hours.\n\nBusiness letter: warns of lost parking and lower sales.\n\nCycling survey: riders feel unsafe on Harlow Street.\n\nNews article: reports a divided public meeting." },
+      "right": { "label": "Synthesis", "text": "Agree: 22 parking spaces would be removed (A, B, D).\n\nDisagree: effect on shop sales. B predicts a drop (B). A found no data either way (A).\n\nGap: no source counted how many people cycle on Harlow Street today." },
+      "verdict": "Organize by question, not by document.",
+      "narration": "Compare the two shapes. On the left, the output is organized by document. Each source is described alone, and they never meet. On the right, it is organized by question. What do they all accept? Where do they clash, and who says what? What has nobody measured? The letters in parentheses tie each statement to a source. That is synthesis: the sources are made to answer each other."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why you have to ask for it",
+      "items": [
+        "\"Summarize\" is taken literally: one summary per document",
+        "Comparing across documents is a separate task, so name it",
+        "Without labels, four voices blend into one"
+      ],
+      "narration": "Why does the model not do this unprompted? Because summarize is an instruction it follows literally, and the simplest reading is one summary per document. Comparing across documents is a different task, so you have to name it. There is a second risk. Without labels, the model can merge the sources into one smooth voice, and a claim from a lobbying letter ends up sounding like a finding from the traffic study."
+    },
+    {
+      "type": "steps",
+      "heading": "Set up the synthesis",
+      "steps": [
+        { "title": "Label each source", "text": "Give every document an ID and wrap it in its own tags." },
+        { "title": "State your question", "text": "Say what you are trying to decide or understand." },
+        { "title": "Ask for three lists", "text": "Where they agree, where they disagree, what none of them covers." },
+        { "title": "Tie claims to IDs", "text": "Every statement carries the ID of the source it came from." }
+      ],
+      "narration": "The setup has four moves. Give every document a short label and fence it off, so the model can tell where one ends and the next begins. Put the documents first and your request after them. State the question you are trying to answer, because agreement on irrelevant points is noise. Then ask for agreements, disagreements and gaps, with a source label on every statement."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ravi's synthesis prompt",
+      "label": "Prompt",
+      "text": "<source id=\"A\" type=\"city traffic study\">...</source>\n<source id=\"B\" type=\"business association letter\">...</source>\n<source id=\"C\" type=\"cycling group survey\">...</source>\n<source id=\"D\" type=\"news article\">...</source>\n\nI must recommend whether our council supports the Harlow Street bike lane.\n\nUsing only these sources:\n1. Where do they agree?\n2. Where do they disagree? Say who claims what, with a short quote from each side.\n3. What matters for this decision that no source addresses?\n\nPut the source ID after every claim. Do not settle disagreements for me. Show them.",
+      "notes": [
+        "Each label says what kind of document it is",
+        "The decision is stated",
+        "Disagreements are shown, not resolved"
+      ],
+      "narration": "Here is the prompt. Each source has a label and a note saying what kind of document it is, which helps you and the model weigh it. The decision is stated. The three questions are numbered. Now look at the last line: do not settle the disagreements, show them. Models like to smooth a conflict into a balanced-sounding conclusion. For a decision, you want to see the conflict."
+    },
+    {
+      "type": "table",
+      "heading": "What comes back",
+      "columns": ["Point", "Who says what", "Status"],
+      "rows": [
+        ["Parking spaces removed", "22, according to A, B and D", "Agreed"],
+        ["Effect on shop sales", "B: sales will fall. A: no data.", "Disputed"],
+        ["Cyclist safety", "C: riders feel unsafe. A: 3 crashes in 5 years.", "Different measures"],
+        ["Current cyclist numbers", "No source", "Gap"]
+      ],
+      "narration": "The result looks something like this. One point is agreed by three sources. One is disputed, and you can see that one side predicts a loss while the other simply has no data, which is not the same as disagreeing. One looks like a conflict but is two different measures: how riders feel, and how many crashes were recorded. And one question has no source at all. That row tells Ravi what to find out next."
+    },
+    {
+      "type": "bullets",
+      "heading": "Check before you rely on it",
+      "items": [
+        "Spot-check: does source B really say what the table claims?",
+        "Agreement can be an echo: one original, repeated",
+        "A gap means missing from these documents, not unknowable",
+        "Weigh who is speaking: a study, an advocate, a reporter"
+      ],
+      "narration": "Now verify. Pick the rows that matter and check them against the documents. Models sometimes attach a claim to the wrong source, and the labels make that quick to catch. Be careful with agreement too. If the news article simply repeats the business letter, that is one source counted twice. And remember what a gap means here: absent from these four documents. The answer may exist somewhere you have not looked."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask for agreements, disagreements and gaps, not summaries",
+        "Label every source and require the label on every claim",
+        "Keep disagreements visible instead of smoothed over",
+        "Spot-check the attributions that matter"
+      ],
+      "narration": "So. A summary describes each source alone, and a synthesis makes them answer each other. Label every source, state your question, and ask for agreements, disagreements and gaps with a label on every claim. Keep the disagreements visible. Then spot-check the attributions that matter. For the exercise, gather three or four short texts on one topic and run a synthesis of your own."
+    }
+  ],
+  "takeaways": [
+    "Per-source summaries leave the comparing to you. Ask for agreements, disagreements and gaps.",
+    "Label every source and require its label after every claim.",
+    "Tell the model to show disagreements, not to resolve them for you.",
+    "Check key attributions, and watch for sources that only repeat each other."
+  ],
+  "template": {
+    "title": "Agree, disagree, gaps",
+    "body": "<source id=\"A\" type=\"[KIND OF DOCUMENT]\">\n[PASTE SOURCE A]\n</source>\n<source id=\"B\" type=\"[KIND OF DOCUMENT]\">\n[PASTE SOURCE B]\n</source>\n[ADD MORE SOURCES THE SAME WAY]\n\nMy question: [WHAT YOU ARE TRYING TO DECIDE OR UNDERSTAND]\n\nUsing only the sources above:\n1. Agreements: points that two or more sources support.\n2. Disagreements: who claims what, with a short quote from each side. Do not resolve them.\n3. Gaps: what matters for my question that no source addresses.\n\nPut the source ID after every claim. If two sources appear to repeat the same original information, say so."
+  },
+  "exercise": {
+    "task": "Collect three or four short texts on one topic: articles, reviews of the same product, or emails from different people about one project. Paste them with an ID for each, then write a prompt that asks where they agree, where they disagree and what none of them covers, with the source ID after every claim. Pick two claims from the answer and confirm each one in the source it is attributed to.",
+    "starter": "Here are three reviews of the same laptop. Summarize them.",
+    "checklist": [
+      "Every source has its own ID and clear start and end markers",
+      "Your prompt states the question you are trying to answer",
+      "The answer is organized by point, not by document",
+      "Every claim in the answer carries a source ID",
+      "You checked two attributions against the original text"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You paste five articles and ask, \"Summarize these.\" You get five separate summaries. Which change gets you a synthesis?",
+      "options": [
+        "Ask for the summaries to be shorter and in bullet points",
+        "Tell the model to act as an expert research analyst",
+        "Paste the articles one at a time in separate messages",
+        "Ask where the articles agree, disagree and leave gaps"
+      ],
+      "answer": 3,
+      "why": "Synthesis is a comparison across sources, and the model does that when you name it. Shorter summaries, a role or separate messages still describe each article alone."
+    },
+    {
+      "q": "In a synthesis, three of your four sources agree on a figure. What should you check before treating it as well supported?",
+      "options": [
+        "Whether the figure appears in the longest source",
+        "Whether the three took it from the same original",
+        "Whether the model sounds confident about the figure",
+        "Whether the fourth source is shorter than the others"
+      ],
+      "answer": 1,
+      "why": "If three sources repeat one original, you have one piece of evidence counted three times. Independent agreement is what adds weight."
+    },
+    {
+      "q": "A synthesis says \"residents strongly oppose the plan\" with no source label. Two of your documents are advocacy letters and one is a survey. Why does the missing label matter?",
+      "options": [
+        "Unlabeled claims make the answer longer than it needs to be",
+        "The model cannot process documents that have no labels",
+        "You cannot tell whose claim it is, or check it in the text",
+        "Labels are what make the model read every document fully"
+      ],
+      "answer": 2,
+      "why": "The same sentence means something different coming from a survey than from an advocacy letter. The label shows whose claim it is and where to verify it."
+    }
+  ]
+}

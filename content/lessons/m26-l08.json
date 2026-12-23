@@ -1,0 +1,149 @@
+{
+  "id": "m26-l08",
+  "title": "Migrating Prompts to a New Model",
+  "summary": "Move a production prompt to a new model with a repeatable routine: baseline, run unchanged, read failures, adjust, and remove old workarounds.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Migrating Prompts to a New Model",
+      "sub": "Run the eval, read the failures, adjust, then remove what is no longer needed.",
+      "narration": "Picture a legal team with a prompt that flags risky clauses in supplier contracts. It took months to tune, and it works. Then the provider announces a newer model and a retirement date for the old one. The team swaps the model name, runs one contract, sees a sensible answer and ships. A week later, a lawyer notices that auto-renewal clauses are no longer being flagged. One good-looking output is not a migration."
+    },
+    {
+      "type": "bigidea",
+      "text": "A new model is a new reader. Your prompt was written for the old one.",
+      "sub": "Treat every upgrade as a change you test, not a setting you flip.",
+      "narration": "A simple swap is risky because your prompt carries months of small adjustments made in response to one model's behavior. Some lines patch its weaknesses. Some rely on its habits. A new model has different weaknesses and different habits, so those lines can now do nothing, or do harm. The new model may be better overall. Your prompt, on your task, can still get worse until you adapt it."
+    },
+    {
+      "type": "steps",
+      "heading": "The migration routine",
+      "steps": [
+        { "title": "Record the baseline", "text": "Run your eval on the current model. Save the scores and the outputs." },
+        { "title": "Run the prompt unchanged", "text": "Same eval, new model. Do not edit anything yet." },
+        { "title": "Read the failures", "text": "Group them by cause: too literal, over-applied rule, format, length." },
+        { "title": "Adjust wording and emphasis", "text": "Fix one cause at a time. Rerun the eval after each change." },
+        { "title": "Remove old workarounds", "text": "Delete one, rerun, and keep the deletion if scores hold." }
+      ],
+      "narration": "The routine has five steps. Record a baseline on the current model, so you have something to compare against. Run the same prompt, untouched, on the new model. Read the failures and sort them by cause. Adjust wording and emphasis, one cause at a time. Then remove the workarounds the new model no longer needs. Your eval runs after every change. If you have no eval yet, building even twenty cases comes first."
+    },
+    {
+      "type": "table",
+      "heading": "Reading the failures",
+      "columns": ["What you see", "Likely cause", "Typical fix"],
+      "rows": [
+        ["Misses clauses it used to catch", "Reads the request more literally", "Name the clause types you want"],
+        ["Flags half the contract", "Over-applies an emphasized rule", "Calm wording, scope and a reason"],
+        ["Longer or shorter answers", "Different length defaults", "State the length you need"],
+        ["New headings or preambles", "Different format defaults", "Specify the output shape"]
+      ],
+      "narration": "Reading failures is where the real work happens. In the legal example, the old model treated a loose request to flag risky clauses as an invitation to be generous. The new one flagged only what clearly matched, and auto-renewals slipped through. The fix was to name the clause types. Other common patterns: an emphasized rule now over-applied, and answers that changed length or format. The provider's migration notes often predict these."
+    },
+    {
+      "type": "compare",
+      "heading": "The prompt on both sides of the move",
+      "left": {
+        "label": "Tuned for the old model",
+        "text": "IMPORTANT: Read the ENTIRE contract. Do NOT stop halfway.\nFlag risky clauses.\nOutput ONLY the list. I repeat: ONLY the list.\nThink step by step.\nNEVER invent clause numbers."
+      },
+      "right": {
+        "label": "Adapted for the new one",
+        "text": "Flag every clause about auto-renewal, liability caps, indemnity, termination fees or unilateral price changes, plus anything else a cautious buyer would question.\nReturn a list: clause number, quoted text, one-line risk.\nQuote clause numbers exactly as printed. If a clause has no number, write \"unnumbered\"."
+      },
+      "verdict": "Fewer shouts, more specifics. Each removed line was tested before it was deleted.",
+      "narration": "Here is the prompt before and after. On the left, capitals and repetition added over months to keep an older model on task. On the right, the adapted version. The vague request became a named list with room for judgment. The shouted rules became plain ones. The reminder to read the whole contract and the step-by-step line were deleted, after the eval showed that scores held without them."
+    },
+    {
+      "type": "bullets",
+      "heading": "Spotting workarounds",
+      "items": [
+        "Repetition: the same instruction two or three times",
+        "Shouted rules: capitals added after a bad day",
+        "Scripted reasoning the model now does itself",
+        "Patches for one model's quirks or verbal habits",
+        "Remove one at a time; keep what the eval says still matters"
+      ],
+      "narration": "A workaround is anything that was added after a failure instead of being designed in. Instructions repeated two or three times. Rules in capitals. Scripted reasoning steps that a reasoning model now handles itself. Patches for one model's quirks. Each is a candidate, not a certainty. Delete one, rerun the eval, and keep the deletion only if scores hold. Leftover workarounds are not harmless. A more literal model can over-apply them."
+    },
+    {
+      "type": "diagram",
+      "heading": "Ship it like a release",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Pin exact versions", "sub": "Avoid aliases that move to the newest model" },
+        { "label": "Recheck settings", "sub": "Effort, sampling, output limits, cost and speed" },
+        { "label": "Roll out gradually", "sub": "A share of traffic first, with outputs reviewed" },
+        { "label": "Keep a way back", "sub": "Old prompt and model stay ready until the new pair is proven" }
+      ],
+      "caption": "The prompt and the model version ship together, as one pair.",
+      "narration": "Finally, shipping. Treat the prompt and the model as a pair and release them together. Pin an exact model version in production, because an alias that always points to the newest model can change behavior without warning. Recheck settings such as reasoning effort and output limits, which may work differently now. Send a share of traffic to the new pair first, and keep the old pair ready until the new one has proven itself."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Baseline first, then run the prompt unchanged on the new model",
+        "Read failures by cause before editing anything",
+        "Swap emphasis for specifics; delete workarounds one at a time",
+        "Pin versions, roll out gradually, keep a way back"
+      ],
+      "narration": "Record a baseline, then run the untouched prompt on the new model. Read the failures and group them by cause before you edit. Swap emphasis for specifics, and delete old workarounds one at a time with the eval as referee. Ship the prompt and model as a pinned pair, gradually, with a way back. In the exercise, you will audit one of your own prompts for workarounds and write a migration checklist."
+    }
+  ],
+  "takeaways": [
+    "Swapping the model name is not a migration. Run your eval on the old and the new model and compare.",
+    "Group failures by cause: more literal reading, over-applied emphasis, changed length or format defaults.",
+    "Replace shouted rules with specifics, and remove workarounds one at a time while the eval confirms scores hold.",
+    "Pin exact model versions, roll out gradually and keep the old prompt and model pair ready."
+  ],
+  "template": {
+    "title": "Workaround audit before a migration",
+    "body": "Below is a production prompt that was tuned over time for an older model. I am migrating it to a newer model.\n\n<prompt>\n[PASTE PROMPT]\n</prompt>\n\nThe task it performs: [ONE-SENTENCE DESCRIPTION]\n\nGo through the prompt line by line and label each instruction as one of:\n- REQUIREMENT: describes what the task needs, on any model\n- PREFERENCE: a style or format choice\n- POSSIBLE WORKAROUND: repetition, heavy emphasis, scripted reasoning steps, or a patch for one model's quirk\n\nFor each possible workaround, write a calmer and more specific replacement, or recommend deleting it. Present the result as a table.\n\nTreat your labels as hypotheses. I will change one item at a time and rerun my test set."
+  },
+  "exercise": {
+    "task": "Choose a prompt you have been tweaking for a while, or use the starter. Mark each line as a requirement, a preference or a possible workaround. Rewrite one shouted or repeated rule as a calm, specific instruction with a reason, and delete one workaround. Run the old and new versions on three saved inputs, on the newest model you can access. Then write a five-step migration checklist for your next upgrade.",
+    "starter": "IMPORTANT: Read the ENTIRE document. Do NOT stop halfway. Summarize the key risks. Output ONLY the list. I repeat: ONLY the list. Think step by step. NEVER make things up.",
+    "checklist": [
+      "Every line of the prompt is labeled requirement, preference or workaround",
+      "One emphasized rule is rewritten with scope and a reason",
+      "One workaround is removed, and you tested whether results held",
+      "You compared old and new versions on the same three inputs",
+      "Your checklist starts with a baseline and ends with a way to roll back"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A newer model is released. What is the first step in migrating a production prompt to it?",
+      "options": [
+        "Run the eval on the current model and save a baseline",
+        "Rewrite the prompt in the new model's recommended style",
+        "Delete every instruction written in capital letters",
+        "Switch production over and watch for user complaints"
+      ],
+      "answer": 0,
+      "why": "Without a baseline you cannot tell whether the new model is better or worse on your task. Everything that follows is measured against it."
+    },
+    {
+      "q": "After a model upgrade, a recipe assistant whose prompt says 'CRITICAL: NEVER give medical advice' starts refusing to say whether a dish contains nuts. What is the best fix?",
+      "options": [
+        "Add a second capitalized rule saying allergy questions are fine",
+        "Raise the temperature so the refusals become less frequent",
+        "Rewrite the rule calmly, with its scope and the reason for it",
+        "Stay on the old model until the provider changes the new one"
+      ],
+      "answer": 2,
+      "why": "The new model is over-applying an emphasized rule. Calm wording that states what is and is not covered lets it apply the rule where it belongs."
+    },
+    {
+      "q": "Your old prompt repeats the output format instruction three times. On the new model, how do you decide whether to keep the repeats?",
+      "options": [
+        "Keep them all, since extra instructions can never hurt",
+        "Remove them, rerun the eval, and keep the cut if scores hold",
+        "Ask the new model whether it needs the repetition",
+        "Remove them all without testing, since new models never need repeats"
+      ],
+      "answer": 1,
+      "why": "Repetition is a likely workaround, but only the eval shows whether it still matters. Changing one thing at a time tells you which deletions are safe."
+    }
+  ]
+}

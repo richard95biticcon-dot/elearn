@@ -1,0 +1,152 @@
+{
+  "id": "m20-l07",
+  "title": "Stage 6: Test, Measure, Refine",
+  "summary": "Score a prompt on a small test set against your stage 1 criteria, fix the worst failure, re-run everything, and know when to stop.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Stage 6: Test, Measure, Refine",
+      "sub": "A small test set, a scorecard, and one fix at a time.",
+      "narration": "Version four of Dana's prompt handled last week's feedback beautifully, and she is tempted to call it finished. But one good run on one input proves very little. The prompt will meet weeks she has not seen: quiet ones, strange ones, weeks dominated by a single outage. Stage six replaces the feeling that it works with evidence, using the criteria she wrote in stage one."
+    },
+    {
+      "type": "table",
+      "heading": "Dana's test set: seven weeks",
+      "columns": ["Test input", "Why it is in the set"],
+      "rows": [
+        ["3 real past weeks, hand-counted", "Typical cases with a known right answer"],
+        ["Quiet week: 6 items", "Thin input rule"],
+        ["120 items, one about lost data", "Severe item must be flagged"],
+        ["Week with spam and a planted instruction", "Off-topic and data-not-orders rules"],
+        ["One outage: 60 of 150 items", "A lopsided week still fits the contract"]
+      ],
+      "narration": "A test set is a handful of inputs chosen on purpose. Dana picks seven weeks. Three are real past weeks where she counted the themes by hand, so she knows the right answer. The other four each target one worry: a quiet week, a single severe item among a hundred and twenty, a week with spam and an instruction planted in a review, and a week dominated by one outage."
+    },
+    {
+      "type": "table",
+      "heading": "Round 1 scorecard",
+      "columns": ["Criterion", "How it was checked", "Passed"],
+      "rows": [
+        ["Quotes word for word", "Search for each quote in the input", "7 of 7"],
+        ["Counts within 1", "Compare with hand counts", "1 of 3"],
+        ["Under 400 words, fixed headings", "Word count, compare headings", "7 of 7"],
+        ["Bugs and requests apart", "Read each theme", "7 of 7"],
+        ["Special cases handled", "Read the four edge weeks", "4 of 4"]
+      ],
+      "narration": "She scores every output against the spec, one criterion at a time. Some checks are mechanical: search for each quote in the input, count the words. Others need a hand count or a careful read. Quotes, length, headings and labels pass everywhere. All four edge weeks are handled. But counts land within one of her hand count on only one of the three real weeks. The spec ranks wrong counts as costly, so that bug comes first."
+    },
+    {
+      "type": "compare",
+      "heading": "Fixing the worst failure",
+      "left": { "label": "Version 4", "text": "How to work, step 3:\nRank themes by number of mentions.\n\nOutput:\nEdited jobs appear twice after calendar sync\nBug | Calendar | 14 mentions\n(Dana's hand count: 9)" },
+      "right": { "label": "Version 5", "text": "Added to step 3:\nUnder each theme, list the item numbers. The mention count must equal the length of that list.\n\nOutput:\nEdited jobs appear twice after calendar sync\nBug | Calendar | 9 mentions\nItems: 4, 17, 23, 31, 58, 77, 90, 104, 126" },
+      "verdict": "The count is now a list that anyone can check in a minute.",
+      "narration": "Why were the counts off? Keeping an exact tally across a hundred and fifty items is something models often get wrong. So Dana changes one thing. Her export already numbers each item, and the prompt now says: under each theme, list the item numbers, and make the count equal the length of that list. The model has to point at its evidence. On the re-run, counts match on all three real weeks."
+    },
+    {
+      "type": "diagram",
+      "heading": "The refine loop",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Run the whole test set", "sub": "Every input, every time" },
+        { "label": "Score against the spec", "sub": "One criterion at a time" },
+        { "label": "Pick the worst failure", "sub": "Worst by cost, not by how often" },
+        { "label": "Change one thing", "sub": "Save it as a new version" }
+      ],
+      "caption": "Re-run everything each time: a fix for one case can break another.",
+      "narration": "That is the loop. Run the whole set. Score it against the spec. Pick the worst failure, judged by cost. Change one thing. Then run the whole set again, including the cases that already passed, because a fix for one input can break another. One change at a time is slower than rewriting three sections at once. It is also the only way to know which change helped."
+    },
+    {
+      "type": "bullets",
+      "heading": "When to stop",
+      "items": [
+        "Every costly criterion passes on the whole set, on repeat runs",
+        "What still fails is cheap, or a human check catches it",
+        "New fixes start trading one failure for another",
+        "If prompt edits stop helping, change the design or keep the check"
+      ],
+      "narration": "No prompt is ever perfect, so you need a stopping rule. Stop when every costly criterion passes across the set, on more than one run. Stop when what still fails is cheap, or is caught by a person. And stop when each new fix breaks something else. Some problems wording cannot solve. Then the answer is a different design, such as splitting the job into steps, or keeping a human check. Dana still reads every report before it goes out."
+    },
+    {
+      "type": "diagram",
+      "heading": "The finished prompt, stage by stage",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Purpose and background", "sub": "Stage 3: product, readers, what a theme is" },
+        { "label": "How to work", "sub": "Stage 4 steps, plus the item-number rule from stage 6" },
+        { "label": "Examples", "sub": "Stage 3: two varied theme entries" },
+        { "label": "Output contract", "sub": "Stage 4: headings, fields, labels, limits" },
+        { "label": "Special cases", "sub": "Stage 5: rules for failures seen or foreseen" },
+        { "label": "Weekly message", "sub": "Stage 2: numbered feedback in tags, then the request" }
+      ],
+      "caption": "Kept alongside it: the spec from stage 1 and the test set from stage 6.",
+      "narration": "Here is the whole prompt, version five, with the stage that produced each part. It began as two sentences. Everything added since has a reason Dana can name and a test that would notice if it broke. She saves the prompt, the spec and the test set together. When the model behind her assistant changes, or someone edits the prompt, she runs the set again."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Build a small test set: typical cases plus targeted edges",
+        "Score every output against the stage 1 criteria",
+        "Fix the worst failure, one change at a time, then re-run all",
+        "Stop when costly criteria pass and fixes start to trade off"
+      ],
+      "narration": "Stage six in short. Build a small test set with typical cases and a few targeted edges. Score against the criteria from stage one. Fix the worst failure with one change and run everything again. Stop when the costly criteria pass and further fixes only trade problems. In the exercise you will build a five-input test set for your own prompt."
+    }
+  ],
+  "takeaways": [
+    "A test set is a few inputs chosen on purpose: typical cases plus the edges that worry you.",
+    "Score outputs against the stage 1 criteria, then fix the costliest failure first.",
+    "Change one thing, then re-run the whole set: fixes can break cases that passed.",
+    "Stop when costly criteria pass reliably. Keep the spec and test set with the prompt."
+  ],
+  "template": {
+    "title": "Test set planner",
+    "body": "Here is the job spec for a prompt I am building. Help me plan a small test set. Do not write the prompt.\n\n<spec>\n[YOUR JOB SPEC, WITH SUCCESS CRITERIA AND COSTLY FAILURES]\n</spec>\n\n1. Propose 6 to 8 test inputs: 3 typical ones, and the rest each aimed at one edge case or costly failure. For each, say in one line what it tests.\n2. For each success criterion, suggest how I can check it on one output: by search, by count or by reading.\n3. Give me a scorecard table with one row per criterion and one column per test input.\n\nWhere a typical input is needed, tell me what real material to collect. Do not invent it."
+  },
+  "exercise": {
+    "task": "Build a test set of five inputs for your prompt: three typical real ones and two aimed at edge cases from the last lesson. Run all five and score each output against your stage 1 criteria in a simple table. Pick the costliest failure, make one change to the prompt, and run all five again. Note what improved and whether anything that passed before now fails.",
+    "checklist": [
+      "Your test set has at least three real, typical inputs",
+      "Every criterion from your spec has a row in the scorecard",
+      "You changed one thing between round one and round two",
+      "You re-ran all five inputs, not only the one that failed",
+      "You wrote down a stopping rule for this prompt"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your scorecard shows two failures: one output had a clumsy sentence, and one contained a made-up customer quote. The spec ranks invented quotes as costly. What do you fix first?",
+      "options": [
+        "The made-up quote, because cost decides the order",
+        "The clumsy sentence, because it is quicker to fix",
+        "Both at once, to save a round of testing",
+        "Neither, until each failure appears a second time"
+      ],
+      "answer": 0,
+      "why": "The refine loop fixes the worst failure by cost. Fixing both at once would hide which change did what."
+    },
+    {
+      "q": "You fix a counting bug, and the three inputs that failed now pass. What is the right next step?",
+      "options": [
+        "Ship the prompt, since the bug has been fixed",
+        "Add two more fixes while the prompt is open",
+        "Re-run the whole test set, including inputs that passed before",
+        "Delete the test inputs that pass to keep the set small"
+      ],
+      "answer": 2,
+      "why": "A change that fixes one case can break another. Only a full re-run shows whether the prompt improved overall."
+    },
+    {
+      "q": "After several rounds, each new fix makes one test pass and another fail. The remaining failures are minor wording issues. What does this suggest?",
+      "options": [
+        "Add stronger emphasis to every rule in the prompt",
+        "Start again from a blank prompt and a new spec",
+        "The test set is too strict and should be thrown away",
+        "It is time to stop: costly criteria pass and fixes now trade off"
+      ],
+      "answer": 3,
+      "why": "Trading one failure for another, with only cheap failures left, is the stopping signal. Further edits add risk without meaningful gain."
+    }
+  ]
+}

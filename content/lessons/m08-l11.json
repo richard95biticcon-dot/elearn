@@ -1,0 +1,137 @@
+{
+  "id": "m08-l11",
+  "title": "From Brain-Dump to Structured Prompt",
+  "summary": "Turn a messy brain-dump into an organized prompt by letting the AI restructure it, then checking what it kept, dropped and assumed.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "From Brain-Dump to Structured Prompt",
+      "sub": "Think messy, then organize. The AI tidies. You check.",
+      "narration": "Everything so far in this module assumes you know what you want to say before you arrange it. Real work is rarely that polite. Your thoughts arrive as fragments: half a constraint, a detail you remembered in the shower, a worry, a number. Writing a structured prompt straight from that state is slow, and you leave things out. So separate the two jobs. Get it all out first. Organize second."
+    },
+    {
+      "type": "prompt",
+      "heading": "The brain-dump",
+      "label": "Raw notes",
+      "text": "ok so I'm running a workshop at the library, 2 hrs, on spotting online scams, for seniors. maybe 15 people?? some barely use email, a few are on facebook a lot. Karen from the library says no slides, the projector is broken. want them to practice not just listen. last time people got lost when I went too fast. need a plan for the session. oh and a handout they can stick on the fridge. don't want to scare them. real examples would be good, like the fake delivery text one. break in the middle. I'm not a tech person myself btw",
+      "notes": [
+        "No order, no structure, typos welcome",
+        "Facts, constraints and worries all mixed together",
+        "Two deliverables are buried in the middle"
+      ],
+      "narration": "Here is a dump from someone planning a library workshop on online scams. No order, no polish. And yet nearly everything a good prompt needs is in there: the audience, the time limit, a broken projector, a lesson from last time, a worry about scaring people. Two separate deliverables are hiding in the middle. Typing or dictating like this takes a minute or two. Its value comes from not filtering."
+    },
+    {
+      "type": "steps",
+      "heading": "From dump to prompt in five steps",
+      "steps": [
+        { "title": "Dump", "text": "Type or dictate everything. Do not sort and do not edit." },
+        { "title": "Ask for a restructure", "text": "Have the AI organize the notes into a prompt, without doing the task." },
+        { "title": "Review it", "text": "Check what was dropped, what was added and what is ranked wrong." },
+        { "title": "Fix and fill the gaps", "text": "Answer its questions. Restore lost details. Resolve conflicts." },
+        { "title": "Run it", "text": "Use the finished prompt in a fresh chat." }
+      ],
+      "narration": "The method has five steps. Dump everything. Then ask the AI to restructure your notes into a prompt, and tell it clearly not to do the task yet. Third, review what it produced. This is the step that decides whether the method works. Fourth, fix what the review turned up and fill any gaps. Fifth, run the finished prompt, ideally in a fresh chat, so the messy draft is not sitting in the background."
+    },
+    {
+      "type": "prompt",
+      "heading": "The restructuring request",
+      "label": "Prompt",
+      "text": "<notes>\n[your brain-dump]\n</notes>\n\nTurn the notes above into a clear, well-organized prompt that I can give to an AI assistant. Do not carry out the task itself.\n\n- Group related points under labeled sections.\n- Keep every fact, number and constraint from the notes.\n- Add nothing I did not say. If you had to assume something, list it separately.\n- After the prompt, list: missing information, points that conflict, and anything too vague to act on.",
+      "notes": [
+        "Says what to produce: a prompt, not the answer",
+        "Protects your facts from being dropped or invented",
+        "Asks for gaps and conflicts as a separate list"
+      ],
+      "narration": "This is the request that does the organizing. Your notes sit in tags on top. Below them, the instructions guard against the usual failures. Group related points under labels, as you learned earlier in this module. Keep every fact. Add nothing, and list any assumption separately. Then report what is missing, what conflicts and what is too vague. That last list is often the most useful part, because it shows you the holes in your own thinking."
+    },
+    {
+      "type": "chat",
+      "heading": "What comes back, and the review",
+      "turns": [
+        { "role": "ai", "text": "Audience: about 15 seniors, some rarely use email.\nSession: 2 hours, one break, no slides, hands-on practice.\nDeliverables: session plan, fridge handout.\nAssumed: attendees bring their own phones.\nQuestions: Is there wifi? What is the one key takeaway?" },
+        { "role": "user", "text": "You dropped two things: I went too fast last time, and I don't want to scare them. Add both under Tone and pacing. Don't assume phones, half won't bring one. Key takeaway: when in doubt, stop and ask someone." },
+        { "role": "ai", "text": "Updated. Added a Tone and pacing section, removed the phone assumption, and put the takeaway first in the Goal section." }
+      ],
+      "narration": "And here is why the review matters. The restructured version looks excellent: clean sections, sensible labels. But compare it with the dump. Two things are gone, the pacing problem from last time and the wish not to frighten anyone. They are soft, human details, the kind a tidy summary can quietly lose. One assumption crept in as well. A neat layout makes a prompt look complete. Only a check against your own notes tells you whether it is."
+    },
+    {
+      "type": "bullets",
+      "heading": "Five checks for the review",
+      "items": [
+        "Dropped: is every point from your dump still there?",
+        "Added: did it assume or invent anything you never said?",
+        "Ranked: is the thing you care about most still prominent?",
+        "Conflicts: did your dump hold two wishes that cannot both be met?",
+        "Gaps: have you answered the questions it raised?"
+      ],
+      "narration": "Review with five checks. What was dropped. What was added. Whether your top priority still looks like the top priority, or got filed as one bullet among twelve. Whether your dump contained conflicts, which is common, since you wrote it without worrying about consistency. And whether you have answered the open questions. This takes two or three minutes. It is where the prompt becomes yours, and stops being the model's best guess at what you meant."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Dump first, without sorting or editing",
+        "Ask for a restructured prompt, not for the answer",
+        "Check for dropped, added, misranked and conflicting points",
+        "Run the reviewed prompt in a fresh chat"
+      ],
+      "narration": "So the method is this. Dump without filtering. Ask for a restructured prompt, not the answer. Review for what was dropped, added, misranked or in conflict. Run the result in a fresh chat. That brings the module together: order, grouping, fences, names and a contradiction check, applied to your own raw thinking. In the exercise you will take a real task from your week through all five steps."
+    }
+  ],
+  "takeaways": [
+    "Separate thinking from organizing: dump everything first, then structure it.",
+    "Ask the AI to turn your notes into a prompt, keep every fact, add nothing and list the gaps.",
+    "A tidy restructure can drop soft details and add assumptions. Check it against your notes.",
+    "Run the reviewed prompt in a fresh chat."
+  ],
+  "template": {
+    "title": "Dump to prompt",
+    "body": "<notes>\n[PASTE OR DICTATE YOUR BRAIN-DUMP]\n</notes>\n\nTurn the notes above into a clear, well-organized prompt that I can give to an AI assistant. Do not carry out the task itself.\n\n- Group related points under labeled sections.\n- Keep every fact, number and constraint from the notes.\n- Add nothing I did not say. List any assumptions separately.\n- Put what matters most to me near the top. If you cannot tell what that is, ask me.\n\nAfter the prompt, list: missing information, points that conflict, and anything too vague to act on."
+  },
+  "exercise": {
+    "task": "Pick a real task from your week that you have not started. Set a timer for three minutes and dump everything about it into a chat, by typing or dictating, without sorting. Use the template to have the AI restructure the dump into a prompt. Review the result against your notes with the five checks, fix it, then run the final prompt in a fresh chat.",
+    "checklist": [
+      "Your dump was unfiltered and included constraints, worries and loose details",
+      "You asked for a prompt, and the AI did not start the task itself",
+      "You found at least one dropped point, added assumption or open question",
+      "Your most important point is prominent in the final prompt",
+      "You ran the final prompt in a new chat and it needed little correction"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You paste a brain-dump and write: \"Clean this up.\" The AI responds with a finished event plan instead of a prompt. What was missing from your request?",
+      "options": [
+        "A longer brain-dump with more background detail in it",
+        "A role for the AI, such as expert prompt engineer",
+        "An instruction to think step by step before answering",
+        "A clear statement to write a prompt, not do the task"
+      ],
+      "answer": 3,
+      "why": "The model did what the notes seemed to ask for. Saying exactly what to produce, a prompt, and telling it not to carry out the task prevents that."
+    },
+    {
+      "q": "The restructured prompt looks clean and well organized. What should you do before using it?",
+      "options": [
+        "Use it right away, since the structure shows it is complete",
+        "Ask the AI whether it is confident in the result",
+        "Check it against your notes for anything dropped or added",
+        "Shorten it by half so that it is easier to read"
+      ],
+      "answer": 2,
+      "why": "Tidy structure is not proof of completeness. A restructure can lose details or add assumptions, and only a check against your notes reveals that."
+    },
+    {
+      "q": "Your dump says both \"keep it under one page\" and \"include all twelve case studies in full.\" What is the best outcome of the restructuring step?",
+      "options": [
+        "The AI flags the conflict and you decide which wins",
+        "The AI silently picks whichever seems more reasonable",
+        "The AI keeps both rules, placed in separate sections",
+        "The AI deletes both rules to keep the prompt consistent"
+      ],
+      "answer": 0,
+      "why": "A dump often contains wishes that clash. Asking for conflicts to be listed puts the decision in your hands and keeps a hidden contradiction out of the prompt."
+    }
+  ]
+}

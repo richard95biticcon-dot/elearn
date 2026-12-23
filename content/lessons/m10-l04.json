@@ -1,0 +1,145 @@
+{
+  "id": "m10-l04",
+  "title": "Decomposition: Break the Problem Down",
+  "summary": "Learn to split a big question into sub-questions, answer each one, then combine the answers, in a single prompt or across several turns.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Decomposition: Break the Problem Down",
+      "sub": "Big questions get mushy answers. Smaller ones get answers you can use and check.",
+      "narration": "Ask an AI whether you should replace your nine-year-old car with an electric one, and you get a balanced, pleasant essay that ends with it depends. The trouble is that one big question hides several smaller ones, and the model tried to answer all of them at once. Each got a sentence. None got real work. Decomposition is the habit of pulling those smaller questions apart before anything gets answered."
+    },
+    {
+      "type": "bigidea",
+      "text": "A big question is several small questions stacked together. Answer them one at a time.",
+      "sub": "Then combine the answers into the conclusion.",
+      "narration": "Here is why it works. When a model handles one narrow question, the whole response goes to that question: the relevant facts, the arithmetic, the caveats. When it handles six at once, each one is compressed, and an error in one part is hard to spot. Splitting also makes the logic visible. You can see which sub-answer the conclusion rests on, and challenge exactly that piece."
+    },
+    {
+      "type": "diagram",
+      "heading": "One question becomes four",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Replace the car now?", "sub": "The big question" },
+        { "label": "Cost", "sub": "Five-year cost of each path" },
+        { "label": "Fit", "sub": "Does my driving suit electric?" },
+        { "label": "Charging", "sub": "Where would I realistically charge?" },
+        { "label": "Timing", "sub": "What changes if I wait three years?" }
+      ],
+      "caption": "Each sub-question can be answered and checked on its own.",
+      "narration": "Here is the car question pulled apart. Cost: what does each path cost over five years, counting purchase, running costs and resale? Fit: does an electric car suit the way I actually drive? Charging: where would I plug in, given that I park on the street? Timing: what is likely to change if I wait? Good sub-questions cover the big question between them, overlap as little as possible, and are small enough to answer with facts."
+    },
+    {
+      "type": "prompt",
+      "heading": "Decomposition in a single prompt",
+      "label": "Prompt",
+      "text": "I'm deciding whether to replace my 9-year-old petrol hatchback with an electric car this year, or keep it for 3 more years.\n\nFacts: I drive 40 km on workdays and take 4 long trips a year. I park on the street. Budget: $28,000. My car is worth about $5,000 now.\n\nDo not answer yet. First list the 4 to 6 sub-questions this decision depends on. Then answer each one in turn, saying which of my facts you used and what you had to assume. Finally, combine the answers into a recommendation.",
+      "notes": [
+        "Sub-questions first, answers second",
+        "Assumptions exposed for every part",
+        "Combining is its own final step"
+      ],
+      "narration": "The quickest version fits in one prompt. Look at the last paragraph on screen. First the model lists the sub-questions without answering. Then it answers each one separately, stating which facts it used and what it assumed. Only at the end does it combine them. Asking for assumptions matters. It shows you which sub-answers stand on your facts and which stand on guesses you should replace."
+    },
+    {
+      "type": "chat",
+      "heading": "Across several turns, you steer each part",
+      "turns": [
+        { "role": "user", "text": "Before answering, list the sub-questions this decision depends on." },
+        { "role": "ai", "text": "1. Five-year cost of each path. 2. Fit with your driving. 3. Charging with street parking. 4. What changes if you wait." },
+        { "role": "user", "text": "Start with 3. There is a public charger 300 m from my flat at $0.45 per kWh. Does that work for 40 km a day?" },
+        { "role": "ai", "text": "Yes, with one or two charging sessions a week. Public charging usually costs more than charging at home, so I will use your $0.45 rate when we get to question 1." }
+      ],
+      "narration": "The multi-turn version gives you more control. You ask for the sub-questions, then take them one at a time. Here the learner starts with charging, because it is the part most likely to rule the idea out, and adds a fact the model did not have. That answer then feeds the cost question. Working this way, you can correct one part before it spoils the rest, and spend your time on the sub-questions that decide the outcome."
+    },
+    {
+      "type": "table",
+      "heading": "One prompt or several?",
+      "columns": ["Choose", "When", "Watch out for"],
+      "rows": [
+        ["One prompt", "Parts are small and you have the facts ready", "Later parts can get thinner as the reply grows"],
+        ["Several turns", "Parts need your input or a correction", "Takes longer; keep track of each sub-answer"],
+        ["Separate chats", "Parts are large and independent", "You carry the results into a final prompt"]
+      ],
+      "narration": "One prompt is fine when the parts are small and you already have the facts. Its weakness is that later parts can get thinner as the reply grows. Several turns suit problems where you need to add information or fix something along the way. For large, independent parts, separate chats keep each one focused, but then combining is your job: paste the sub-answers into a final prompt and ask for the conclusion."
+    },
+    {
+      "type": "bullets",
+      "heading": "Getting the split and the merge right",
+      "items": [
+        "Read the list of sub-questions before any are answered",
+        "Ask what is missing that could change the decision",
+        "Combine on purpose: which sub-answer decides it, and why",
+        "Already a small question? Just ask it."
+      ],
+      "narration": "Two places need your attention. The first is the list. If a sub-question is missing, careful answers to the others will not recover it, so read the list and ask what else could change the decision. The second is the merge. A pile of sub-answers is not a conclusion. Ask the model which sub-answer carries the most weight and where they pull against each other. And if a question is already small, just ask it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Split a big question into sub-questions before answering",
+        "Answer each part separately, with assumptions shown",
+        "Combine on purpose and name the part that decides it",
+        "One prompt for small parts, several turns when you need to steer"
+      ],
+      "narration": "The pattern again. List the sub-questions first and check that the list is complete. Answer each one separately with its assumptions in view. Then combine them deliberately, naming the part that decides the outcome. Use one prompt when the parts are small, and several turns when you want to steer. For the exercise, pick a decision you are actually facing and take it through the whole pattern."
+    }
+  ],
+  "takeaways": [
+    "A big question hides several smaller ones. Pull them apart before anything is answered.",
+    "Have each sub-question answered separately, stating the facts used and the assumptions made.",
+    "Review the list for gaps, then combine deliberately: which sub-answer decides the outcome?",
+    "Use one prompt for small parts and several turns when you need to add facts or correct course."
+  ],
+  "template": {
+    "title": "Split, answer, combine",
+    "body": "Question: [THE BIG QUESTION OR DECISION]\n\nWhat I know: [FACTS, NUMBERS, CONSTRAINTS]\n\nDo not answer the question yet.\n1. List the [NUMBER] sub-questions the answer depends on. Together they should cover the whole question with little overlap.\n2. Answer each sub-question separately. For each, say which of my facts you used and what you had to assume.\n3. Combine the sub-answers into [A RECOMMENDATION, AN ESTIMATE OR A CONCLUSION]. Say which sub-answer carries the most weight and what would change the result."
+  },
+  "exercise": {
+    "task": "Pick a real decision or open question you are facing, or use the starter. Write a prompt that asks for the sub-questions first, without answers. Review the list and add or remove at least one item. Then have each sub-question answered with its assumptions, and ask for a combined conclusion that names the deciding factor.",
+    "starter": "Should our 6-person design studio give up its office and go fully remote when the lease ends in May?",
+    "checklist": [
+      "Your prompt asks for sub-questions before any answers",
+      "You changed the list at least once before moving on",
+      "Each sub-answer states what was assumed",
+      "You replaced at least one assumption with a real fact",
+      "The conclusion names which sub-answer mattered most"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask a model whether your shop should start offering delivery, and you get a vague two-sided essay. Which follow-up applies decomposition?",
+      "options": [
+        "List the questions this depends on, then answer each",
+        "Give me a more confident answer with a clear yes or no",
+        "Rewrite your answer at half the length, using clear bullet points",
+        "Answer again, but this time think much harder about it"
+      ],
+      "answer": 0,
+      "why": "Decomposition splits the decision into sub-questions that each get focused work. The other options change tone, length or effort but leave the question as one lump."
+    },
+    {
+      "q": "The model lists five sub-questions for a hiring decision. What should you do before it answers them?",
+      "options": [
+        "Ask it to answer all five in a single paragraph",
+        "Ask for ten more sub-questions to be thorough",
+        "Check whether an important question is missing",
+        "Skip straight to asking for the final hiring recommendation"
+      ],
+      "answer": 2,
+      "why": "A missing sub-question cannot be recovered by careful answers to the others. Reviewing the list is the cheapest moment to fix the direction."
+    },
+    {
+      "q": "When is splitting the work across several turns better than one decomposition prompt?",
+      "options": [
+        "When the question is small and you want a fast, simple answer",
+        "When some parts need facts or corrections from you",
+        "When you want the reply to be as short as possible",
+        "When the model has no built-in reasoning mode"
+      ],
+      "answer": 1,
+      "why": "Several turns let you add information and fix one part before it affects the rest. For small questions with the facts in hand, one prompt is enough."
+    }
+  ]
+}

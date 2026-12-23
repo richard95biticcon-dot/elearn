@@ -1,0 +1,149 @@
+{
+  "id": "m05-l05",
+  "title": "CARE and RACE",
+  "summary": "Compare CARE and RACE on one task, see what each formula leaves out, and merge the two when a prompt needs both a sample and firm rules.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "CARE and RACE",
+      "sub": "Two four-letter formulas, one task, and what each one leaves out.",
+      "narration": "Two formulas, four letters each, and they overlap by half. Care is context, action, result, example. Race is role, action, context, expectation. People argue about which is better. A more useful question is what each one makes you remember that the other does not. To find out, this lesson runs both on the same task: thanking a local business for a donation."
+    },
+    {
+      "type": "table",
+      "heading": "Half shared, half different",
+      "columns": ["Ingredient", "CARE", "RACE"],
+      "rows": [
+        ["Context and Action", "Yes", "Yes"],
+        ["Result: the outcome you want", "Yes", "No"],
+        ["Example: a sample to learn from", "Yes", "No"],
+        ["Role: the viewpoint to take", "No", "Yes"],
+        ["Expectation: format and standard", "No", "Yes"]
+      ],
+      "narration": "Start with the overlap. Both include context, which is the situation, and action, the thing you want done. Then they split. Care adds result, the outcome you are after, and example, a sample of what good looks like. Race adds role, the viewpoint to write from, and expectation, the format and standard the answer must meet. One leans on showing. The other leans on specifying."
+    },
+    {
+      "type": "anatomy",
+      "heading": "CARE on a thank-you note",
+      "parts": [
+        { "kind": "context", "text": "I direct Riverside Community Choir. Benton's Hardware, a local shop, gave us $400. It paid for new risers, so our back row can be seen at the spring concert on May 18." },
+        { "kind": "task", "label": "Action", "text": "Write a thank-you note to the owner, Mr Benton." },
+        { "kind": "goal", "label": "Result", "text": "He feels the gift was noticed and knows exactly what it bought, so helping us again feels natural." },
+        { "kind": "examples", "label": "Example", "text": "A note of ours that I liked: \"Dear Mrs Pell, your sheet music arrived Tuesday and the altos have already argued over it. Thank you. Come and hear it on May 4. Sam, choir director.\"" }
+      ],
+      "narration": "Here is Care. The context gives the facts: who gave, how much, and what the money bought. The action is one line. The result looks past the note itself, to a donor who feels noticed and would help again. Then the example, a past note the director liked. That one sample carries length, warmth, a touch of humor, the invitation and the sign-off, without a single rule being written."
+    },
+    {
+      "type": "anatomy",
+      "heading": "RACE on the same task",
+      "parts": [
+        { "kind": "role", "text": "You are the director of a small community choir who writes every thank-you personally." },
+        { "kind": "task", "label": "Action", "text": "Write a thank-you note to a local business owner." },
+        { "kind": "context", "text": "Benton's Hardware gave us $400. It paid for new risers for our spring concert on May 18." },
+        { "kind": "format", "label": "Expectation", "text": "Under 70 words. Name the gift and what it bought. Invite Mr Benton to the concert. Sound like a neighbor, not a charity appeal. Sign as Sam, choir director." }
+      ],
+      "narration": "And here is Race with the same facts. The role does some of the work the example did, since a director who writes personally will not sound like a fundraising department. The big difference is expectation. Where Care showed a sample and trusted the model to pick up its qualities, Race lists them: a word limit, what to name, the invitation, the voice, the sign-off. Nothing is left to inference."
+    },
+    {
+      "type": "bullets",
+      "heading": "What each one risks",
+      "items": [
+        "CARE: the model may copy the example too closely",
+        "CARE: length and format are only implied by the sample",
+        "RACE: rules can miss the feel a real sample conveys",
+        "RACE: no stated outcome, so the model does not know why"
+      ],
+      "narration": "Each approach has a risk. Models imitate examples closely, so Care may give you a note that echoes the sample's phrasing, right down to the joke, and the format is only implied. Race makes the rules explicit, but a list of rules can miss the feel a real sample carries. It also has no letter for the outcome, so the model knows what to produce without knowing what it is for."
+    },
+    {
+      "type": "prompt",
+      "heading": "Take the best of both",
+      "label": "Prompt",
+      "text": "You are the director of Riverside Community Choir. You write every thank-you personally.\n\nContext: Benton's Hardware gave us $400 for new risers, so our back row can be seen at the spring concert on May 18.\n\nWrite a thank-you note to the owner, Mr Benton. I want him to feel the gift was noticed, so helping us again feels natural.\n\nUnder 70 words. Name the gift and what it bought, invite him to the concert, sign as Sam, choir director.\n\nA past note I liked, for voice only. Use fresh wording:\n\"Dear Mrs Pell, your sheet music arrived Tuesday and the altos have already argued over it. Thank you.\"",
+      "notes": [
+        "Role and Expectation come from RACE",
+        "Result and Example come from CARE",
+        "The example is marked: for voice only"
+      ],
+      "narration": "Nothing stops you combining them. The prompt on screen takes role and expectation from Race, and result and example from Care. Look at how the example is introduced: for voice only, with a request for fresh wording. That sentence handles the copying risk. This is the pattern for the whole module. Use a formula to check what you have, then add whichever missing ingredient the task needs."
+    },
+    {
+      "type": "table",
+      "heading": "Which one, when",
+      "columns": ["You have", "Reach for"],
+      "rows": [
+        ["A sample of what good looks like", "CARE: lead with the example"],
+        ["Clear rules but no sample", "RACE: spell out the expectation"],
+        ["A voice that is hard to describe", "CARE: a sample beats adjectives"],
+        ["Both a sample and firm rules", "Merge the two"]
+      ],
+      "narration": "A quick guide. If you have a good sample on hand, start from Care, because showing is faster than describing. If you have no sample but you know the rules, such as a word limit or a required invitation, use Race. If the voice is hard to put into words, a sample beats a pile of adjectives. And when you have both a sample and firm requirements, use both."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "CARE: Context, Action, Result, Example. It shows.",
+        "RACE: Role, Action, Context, Expectation. It specifies.",
+        "Each one misses what the other includes",
+        "Merge ingredients when the task needs both"
+      ],
+      "narration": "To wrap up. Care and Race share context and action. Care adds the outcome and a sample. Race adds a viewpoint and explicit expectations. Each leaves out something the other covers, which is the real lesson: every formula is a partial checklist. In the exercise you will write both versions for a message of your own, then merge them."
+    }
+  ],
+  "takeaways": [
+    "CARE is Context, Action, Result, Example. RACE is Role, Action, Context, Expectation.",
+    "CARE shows what good looks like with a sample. RACE spells it out as explicit expectations.",
+    "Each formula leaves out ingredients the other includes. Every framework is a partial checklist.",
+    "When you include an example, say what to take from it so the model does not copy its wording."
+  ],
+  "template": {
+    "title": "CARE and RACE, merged",
+    "body": "You are [ROLE AND VIEWPOINT TO WRITE FROM].\n\nContext: [THE SITUATION AND THE FACTS THAT MATTER]\n\n[ACTION, THE ONE THING YOU WANT DONE]. The result I want: [WHAT SHOULD BE TRUE FOR THE READER AFTERWARD].\n\nExpectation: [LENGTH, FORMAT, MUST-INCLUDE POINTS]\n\nAn example I like, for [VOICE, STRUCTURE OR LENGTH] only. Use fresh wording:\n[PASTE EXAMPLE]"
+  },
+  "exercise": {
+    "task": "Pick a short message you need to write: a thank-you, a reply to a complaint or a piece of feedback. Write it once as a CARE prompt and once as a RACE prompt, using the same facts, and run each in a fresh chat. Then merge the two into one prompt that keeps the role, the result, the expectation and the example, and run that.",
+    "checklist": [
+      "Both versions contain the same facts about the situation",
+      "Your CARE example is a real sample you would be happy to have sent",
+      "Your RACE expectation has a length and at least one must-include point",
+      "The merged prompt says what to take from the example",
+      "You can name one thing each output got right that the other missed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You have three past product announcements you love but cannot describe what makes them work. Which approach fits best?",
+      "options": [
+        "RACE, because a strong role replaces the need for any samples",
+        "CARE, because its Example slot lets the samples do the showing",
+        "Neither, because past announcements would only confuse the model",
+        "RACE, because the Expectation slot is where samples belong"
+      ],
+      "answer": 1,
+      "why": "When you can recognize good work but not describe it, showing beats specifying. CARE has a slot for a sample; RACE asks you to write the rules out."
+    },
+    {
+      "q": "A CARE prompt returns a message that reuses whole sentences from your example. What is the best change?",
+      "options": [
+        "Delete the Result line so the model leans less on the example",
+        "Retype the whole example in capital letters so it stands out",
+        "Say the example is for voice only and ask for fresh wording",
+        "Paste a second copy of the same example underneath the first"
+      ],
+      "answer": 2,
+      "why": "Models imitate examples closely. Saying what to take from the example, and asking for new wording, keeps the qualities without the copying."
+    },
+    {
+      "q": "A RACE prompt for a refund-policy email returns a tidy email that follows every rule but misses the point, which was to keep the customer. Which CARE ingredient would have helped most?",
+      "options": [
+        "Result: stating the outcome the email should achieve",
+        "Action: naming more precisely the thing to be produced",
+        "Context: describing the situation in more detail",
+        "Role: assigning a more senior viewpoint to write from"
+      ],
+      "answer": 0,
+      "why": "RACE has no letter for the outcome, so the model knew the rules but not the purpose. A Result line tells it what the email is for."
+    }
+  ]
+}

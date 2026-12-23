@@ -1,0 +1,143 @@
+{
+  "id": "m24-l04",
+  "title": "Three Ways to Grade: Code, Human, Model",
+  "summary": "Choose the right grader for each criterion: exact code checks, human judgment or a model judge with a rubric, and know what each one costs.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Three Ways to Grade: Code, Human, Model",
+      "sub": "Match the grader to the quality you are measuring.",
+      "narration": "Mei teaches biology. Her prompt turns a page of lesson notes into ten flashcards, and her test set has twenty pages of notes. That means two hundred cards to check after every prompt change. Reading all of them by hand, every time, is not going to happen. So the practical question is: who, or what, does the grading? There are three options, and good evals mix them."
+    },
+    {
+      "type": "table",
+      "heading": "The three graders",
+      "columns": ["Grader", "Good at", "Weak at", "Cost"],
+      "rows": [
+        ["Code or formula", "Exact, countable things", "Meaning and quality", "Fast, nearly free"],
+        ["Human", "Judgment and nuance", "Volume, staying consistent", "Slow, tiring"],
+        ["Model judge", "Fuzzy qualities at scale", "Can be wrong, needs a clear rubric", "Cheap, needs checking"]
+      ],
+      "narration": "Here they are side by side. Code checks, which include spreadsheet formulas, are fast and exact, but only see what can be counted or matched. A human grader understands meaning and catches what nobody thought to write down, but is slow and gets tired. A model judge is a second AI prompt that grades outputs against a rubric. It handles fuzzy qualities at volume, and it can be wrong, so it needs checking too."
+    },
+    {
+      "type": "bullets",
+      "heading": "Code checks: fast and exact",
+      "items": [
+        "Exact match: is the output the expected label?",
+        "Format: ten cards, each with a question and an answer",
+        "Length: every answer within the limit",
+        "Contains, or does not contain, a given phrase"
+      ],
+      "narration": "Start with code, because it is cheapest. Anything with a definite right answer belongs here: does the output equal the expected label, are there exactly ten cards, is every answer short enough, does a banned phrase appear. You do not need to be a programmer. A spreadsheet can measure length, compare two cells and search for a phrase. Developers write the same checks as short scripts that run across thousands of outputs."
+    },
+    {
+      "type": "prompt",
+      "heading": "Checks as spreadsheet formulas",
+      "label": "Spreadsheet formulas",
+      "text": "One flashcard per row. A: question, B: answer\n\nQuestion ends with a question mark:\n=RIGHT(A2,1)=\"?\"\n\nAnswer is 150 characters or fewer:\n=LEN(B2)<=150\n\nAnswer avoids the phrase it depends:\n=NOT(ISNUMBER(SEARCH(\"it depends\",B2)))\n\nShare of ten cards that passed (results in C):\n=COUNTIF(C2:C11,TRUE)/10",
+      "notes": [
+        "Each check returns TRUE or FALSE",
+        "Some regional settings use ; instead of ,"
+      ],
+      "narration": "On screen are four checks written as spreadsheet formulas, with one flashcard per row. One confirms the question ends in a question mark. One limits the length of the answer. One searches for a phrase Mei does not want. The last counts how many rows passed. Your AI assistant can write formulas like these if you describe the check in plain words. Each one gives a true or false answer, instantly, every time."
+    },
+    {
+      "type": "bullets",
+      "heading": "Human grading: the reference standard",
+      "items": [
+        "Best for correctness, usefulness and anything subtle",
+        "Grade against written criteria, not gut feel",
+        "Hide which prompt version produced each output",
+        "Too slow for every run, so use it on a sample"
+      ],
+      "narration": "Some qualities need a person. Is the card factually right according to the notes? Would it actually help a fifteen year old study? Human judgment is the standard the other graders are measured against. It also has limits. People get tired, and are swayed by knowing which version they hope will win. So grade against your written criteria, hide the version labels where you can, and save this for a sample."
+    },
+    {
+      "type": "chat",
+      "heading": "A model judge at work",
+      "turns": [
+        { "role": "user", "text": "Notes: Mitochondria release energy from glucose through respiration.\n\nCard: Q: What do mitochondria do? A: They store the cell's DNA.\n\nDoes the card's answer agree with the notes? Explain briefly, then write PASS or FAIL." },
+        { "role": "ai", "text": "The notes say mitochondria release energy through respiration. The card says they store the cell's DNA, which the notes do not support.\n\nFAIL" }
+      ],
+      "narration": "The third grader is a model. You give a second prompt the output, the source material and one question to answer, and it returns a verdict. On screen, a judge checks whether a flashcard answer agrees with the notes, and catches one that does not. A judge can read two hundred cards without tiring. It can also be wrong, so you compare it with your own grading. The next lesson covers how to write one well."
+    },
+    {
+      "type": "steps",
+      "heading": "Choosing a grader for each criterion",
+      "steps": [
+        { "title": "Can it be counted or matched?", "text": "Use a code check or a formula. Fast, exact and nearly free." },
+        { "title": "Needs judgment, many outputs?", "text": "Use a model judge, and spot-check its verdicts yourself." },
+        { "title": "High stakes or new territory?", "text": "Have a person grade, at least on a sample." }
+      ],
+      "narration": "So for each criterion on your list, pick the cheapest grader that can truly measure it. If it can be counted or matched, use a formula. If it needs judgment and there are too many outputs to read, use a model judge and spot check it. If the stakes are high, or you do not yet know what good looks like, a person grades. Most real evals use all three, each on different criteria."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Code checks: exact and instant, for countable things",
+        "Humans: the best judgment and limited time, so use samples",
+        "Model judges: scale for fuzzy qualities, and need verifying",
+        "Pick the cheapest grader that truly measures the criterion"
+      ],
+      "narration": "Three graders, then. Code and formulas for anything exact. People for judgment, used where it counts. Model judges for fuzzy qualities at volume, with a human keeping them honest. Assign one to each criterion, starting from the cheapest that does the job. In the exercise you will take a criteria list and decide, line by line, who or what should grade it."
+    }
+  ],
+  "takeaways": [
+    "Code checks and spreadsheet formulas grade exact things instantly: matches, counts, lengths, banned phrases.",
+    "Human grading is the reference standard but slow. Use it on samples and high-stakes cases.",
+    "A model judge scales judgment to many outputs and must itself be checked against human grades.",
+    "For each criterion, choose the cheapest grader that can really measure it."
+  ],
+  "template": {
+    "title": "Grading plan builder",
+    "body": "Here are the success criteria for a prompt I am testing:\n[PASTE YOUR CRITERIA LIST]\n\nMy outputs will sit in a spreadsheet, one output per row, in column [COLUMN LETTER].\n\nFor each criterion, recommend the cheapest grading method that can really measure it:\n- Code check: give me a spreadsheet formula that returns TRUE or FALSE, and explain it in one line.\n- Model judge: write the single yes-or-no question a judge prompt should answer.\n- Human: say what the grader should look for and how many outputs to sample.\n\nReturn a table with these columns: Criterion, Method, How to check, Limitations. If a criterion is too vague to grade, say so and suggest a sharper wording."
+  },
+  "exercise": {
+    "task": "Take the criteria list for one of your prompts, or use the starter. For each criterion decide: code check, human or model judge, and write one line on how the check works. Then build one code check for real. Paste three outputs into a spreadsheet and write a formula that returns TRUE or FALSE for one criterion. Ask your AI assistant to write the formula if you need help.",
+    "starter": "Criteria for a prompt that writes event invitations:\n1. Includes the date, time and venue exactly as given\n2. Between 60 and 100 words\n3. Sounds warm but not gushing\n4. Ends with one clear RSVP instruction\n5. Does not mention the ticket price",
+    "checklist": [
+      "Every criterion has exactly one grading method assigned",
+      "Countable or matchable criteria went to a code check, not a person",
+      "At least one criterion that needs judgment went to a human or a model judge",
+      "Your formula returns TRUE or FALSE for each of the three outputs",
+      "You confirmed the formula's verdicts by eye on those three outputs"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt must return one of four labels: Billing, Technical, Account or Other. You have 200 outputs and the expected label for each. Which grader fits best?",
+      "options": [
+        "A formula that checks each output against its expected label",
+        "A model judge with a detailed rubric that describes each of the labels",
+        "Two human graders who each read all 200 of the outputs",
+        "One human grader who reads a random sample of twenty"
+      ],
+      "answer": 0,
+      "why": "There is one right answer per case and it can be matched exactly, so a code check is the fastest, cheapest and most reliable grader here."
+    },
+    {
+      "q": "You need to know whether 300 generated study summaries are clear to a first-year student. You cannot read them all. What is the most sensible setup?",
+      "options": [
+        "A formula that counts the words per sentence in every summary, and nothing else",
+        "Skip this criterion, because clarity cannot be measured",
+        "A model judge with a rubric, plus your own grades on a sample to check it",
+        "Read the first ten summaries and assume the rest are similar"
+      ],
+      "answer": 2,
+      "why": "Clarity is a fuzzy quality, so a formula cannot capture it, and the volume rules out reading everything. A judge scales it, and the human sample shows whether the judge can be trusted."
+    },
+    {
+      "q": "When grading outputs by hand to compare two prompt versions, which habit most protects the result?",
+      "options": [
+        "Grading the outputs of the version you expect to win first",
+        "Hiding which version produced each output while you grade",
+        "Grading quickly, so that your first impressions decide",
+        "Changing the criteria whenever an output surprises you"
+      ],
+      "answer": 1,
+      "why": "Knowing which version wrote an output nudges your judgment toward the one you hope is better. Blind grading against written criteria removes that pull."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "m10-l11",
+  "title": "Perspectives and Debate",
+  "summary": "Learn to have the model argue several sides or stakeholder views before it synthesizes, so you get a balanced answer instead of a one-sided one.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Perspectives and Debate",
+      "sub": "One question, one framing, one-sided answer. Ask for the other sides.",
+      "narration": "The committee of a youth football club is thinking about raising the annual fee from 120 to 150 dollars to pay for a part-time coach. The treasurer asks an assistant why raising the fee is a good idea, and gets five solid reasons. A parent on the committee asks why it is a bad idea, and gets five solid reasons too. Each walks into the meeting sure the AI agrees with them. Both are right about that, which is the problem."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why answers come out one-sided",
+      "items": [
+        "The model follows the framing of your question",
+        "It tends to lean toward a view you signal",
+        "A single voice smooths over real conflicts of interest"
+      ],
+      "narration": "A model answers the question as framed. Ask for the benefits and you get benefits. Hint at your own opinion and the answer tends to lean your way, because agreeing with the user is a pattern models fall into easily. Even a neutral question often gets a smooth, single-voiced answer that mentions trade-offs without giving them any weight. To see a decision properly, you need the opposing cases made at full strength."
+    },
+    {
+      "type": "table",
+      "heading": "Two ways to bring in other views",
+      "columns": ["Pattern", "How it works", "Use for"],
+      "rows": [
+        ["Debate", "Strongest case for, strongest case against, then weigh", "Yes or no decisions"],
+        ["Stakeholders", "The view of each affected group, then reconcile", "Choices that land differently on different people"]
+      ],
+      "narration": "Debate: the model argues the strongest case for, then the strongest case against, and only then weighs them. It suits yes or no decisions. Stakeholder views: the model speaks for each group the decision touches, one at a time, and then looks for what reconciles them. It suits choices that land differently on different people. Both end with a synthesis. Opposing views without one are just a pile of arguments."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A perspectives prompt, labeled",
+      "parts": [
+        { "kind": "context", "text": "Our youth football club (85 players aged 7 to 14) may raise the annual fee from $120 to $150 to fund a part-time coach. Coaching is currently done by 6 parent volunteers." },
+        { "kind": "task", "text": "Do not give your own view yet. Write the position of each group in turn: parents, volunteer coaches, the treasurer, and the players." },
+        { "kind": "constraints", "label": "For each group", "text": "Give their strongest argument, their biggest worry, and what would change their mind. Make each case as its best advocate would." },
+        { "kind": "steps", "label": "Synthesis", "text": "Then synthesize: where the groups agree, where they truly conflict, and one option that addresses the main worries." },
+        { "kind": "check", "label": "Open questions", "text": "Finish with what we should find out before deciding." }
+      ],
+      "narration": "Here is a stakeholder prompt for the club's decision. It starts with neutral facts and no hint of a preferred answer. It tells the model to hold back its own view. It names four groups and asks each for the same things: strongest argument, biggest worry, and what would change their mind. Then comes the synthesis, and a final line asking what to find out before deciding."
+    },
+    {
+      "type": "prompt",
+      "heading": "What the synthesis adds",
+      "label": "Model output",
+      "text": "Where they agree: everyone wants better coaching and less strain on the volunteers.\n\nReal conflict: a flat $30 rise is simple for the treasurer but falls hardest on families with two or three children in the club.\n\nOption: raise the fee to $150, add a sibling discount and a small hardship fund, and review after one season.\n\nFind out first: how many families have more than one child enrolled, and whether the volunteers want to step back or coach alongside a paid coach.",
+      "notes": [
+        "Separates shared ground from real conflict",
+        "Proposes an option nobody started with",
+        "Names the facts that would settle it"
+      ],
+      "narration": "A good synthesis does more than average the views. In this excerpt, it separates what everyone agrees on from the one point where interests truly collide. It proposes an option that was in nobody's opening position. And it names the facts that would settle the question, without pretending to know them. The model has no idea how many families have several children at the club. You can find out."
+    },
+    {
+      "type": "compare",
+      "heading": "Keep your thumb off the scale",
+      "left": {
+        "label": "Leading",
+        "text": "I think we should raise the fee. Give me the arguments for and against."
+      },
+      "right": {
+        "label": "Neutral",
+        "text": "We are deciding whether to raise the fee. Make the strongest case for and the strongest case against, at equal length. Do not say which you favor until both are written."
+      },
+      "verdict": "State your own view after the debate, not before it.",
+      "narration": "One habit makes or breaks this technique: keep your own opinion out of the prompt. On the left, the writer reveals a preference first, and the case against may come back thinner, a token objection or two. On the right, the framing is neutral, both cases get equal length, and the model holds its verdict until both exist. If you want to test your own view, ask for the strongest case against it."
+    },
+    {
+      "type": "bullets",
+      "heading": "Limits and good sense",
+      "items": [
+        "The views are plausible reconstructions, not real people's opinions",
+        "Do not force two sides onto a settled factual question",
+        "Use it to prepare for real conversations, not to replace them"
+      ],
+      "narration": "Know the limits. The parents in the model's answer are an educated guess at what parents might say. That is useful for preparing, and no substitute for asking actual parents. And do not stage a debate where none belongs. On a settled factual question, demanding both sides manufactures doubt. Save this for decisions and judgment calls, where reasonable people with different interests really would disagree."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "One-sided questions get one-sided answers",
+        "Ask for the strongest case on each side, or each group's view",
+        "Always end with a synthesis and what to find out",
+        "Keep your own view out until the cases are made"
+      ],
+      "narration": "Here is what to keep. The framing of your question shapes the answer, so ask for the strongest case on each side, or the view of each affected group, at equal strength. Keep your own opinion out until those are written. Always finish with a synthesis and a list of what to find out. For the exercise, bring a real decision and see what the other sides have to say."
+    }
+  ],
+  "takeaways": [
+    "A model follows your framing and tends to lean toward a view you signal, so ask neutrally.",
+    "Use debate for yes or no decisions and stakeholder views for choices that affect groups differently.",
+    "Ask each side for its strongest argument, biggest worry and what would change its mind.",
+    "End with a synthesis and open questions. Simulated views help you prepare; they are not real opinions."
+  ],
+  "template": {
+    "title": "Stakeholder views, then synthesis",
+    "body": "Decision: [THE DECISION, STATED NEUTRALLY, WITH THE KEY FACTS AND NUMBERS]\n\nDo not give your own view yet. Write the position of each of these groups in turn: [GROUP 1], [GROUP 2], [GROUP 3].\nFor each group give: their strongest argument, their biggest worry, and what would change their mind. Make each case as its best advocate would, at similar length.\n\nThen synthesize:\n- where the groups agree\n- where their interests truly conflict\n- one or two options that address the main worries\n- what we should find out before deciding\n\n(For a yes or no decision, replace the groups with the strongest case for and the strongest case against.)"
+  },
+  "exercise": {
+    "task": "Pick a real decision that affects more than one group of people: a policy at work, a family plan, a pricing change, or the starter. Write a neutral prompt that asks for each group's strongest argument, biggest worry and what would change their mind, followed by a synthesis. Before you run it, check the prompt for any hint of your own preference and remove it.",
+    "starter": "Our 12-person team is deciding whether to move the weekly planning meeting from Monday 9:00 to Friday 15:00. Three people work part-time and two are in a time zone six hours behind.",
+    "checklist": [
+      "Your prompt states the decision without signalling your preference",
+      "It names at least three groups, or two opposing sides",
+      "Each view gets the same questions and similar length",
+      "The output ends with a synthesis, not just a list of views",
+      "You noted at least one thing to find out from real people"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You want an honest assessment of a plan to switch suppliers. Which prompt opening is most likely to produce a balanced answer?",
+      "options": [
+        "I'm excited about switching suppliers. What do you think?",
+        "We may switch suppliers. Make the strongest case each way.",
+        "Explain why switching suppliers is the smart move for us.",
+        "Switching suppliers seems quite risky to me. Am I right to worry?"
+      ],
+      "answer": 1,
+      "why": "A neutral framing that requests both cases avoids steering the model. The other openings signal a preferred answer, which the model tends to follow."
+    },
+    {
+      "q": "A model has written four stakeholder views on a new office policy. What is the most important thing to ask for next?",
+      "options": [
+        "A fifth and sixth stakeholder view for completeness",
+        "A longer version of each of the four views",
+        "A synthesis: agreements, real conflicts and options",
+        "A vote on which stakeholder is correct"
+      ],
+      "answer": 2,
+      "why": "Separate views are raw material. The synthesis shows where interests truly conflict and what option could address them, which is what a decision needs."
+    },
+    {
+      "q": "For which question is a both-sides debate a poor fit?",
+      "options": [
+        "How many days are there in a leap year?",
+        "Should our club raise its membership fee?",
+        "Should we hire a specialist or train someone internally?",
+        "Is it better to launch in spring or wait until autumn?"
+      ],
+      "answer": 0,
+      "why": "A settled factual question has an answer to look up, and forcing two sides onto it manufactures doubt. The other three are judgment calls with real trade-offs."
+    }
+  ]
+}

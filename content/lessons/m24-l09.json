@@ -1,0 +1,142 @@
+{
+  "id": "m24-l09",
+  "title": "Evaluating Across Models",
+  "summary": "Run one eval on different models or versions to choose a model or migrate safely, and adapt the prompt when a new model reads it differently.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Evaluating Across Models",
+      "sub": "Same test set, same grading, different model.",
+      "narration": "Hana writes social posts for a city museum, with help from a carefully tuned prompt. Then two things happen in one month. Her tool announces that its model is being replaced by a newer one. And her manager asks whether a cheaper, faster model would do the job just as well. Both questions sound like matters of opinion. With an eval, they are things you can measure in an afternoon."
+    },
+    {
+      "type": "bullets",
+      "heading": "Two reasons to test across models",
+      "items": [
+        "Choosing: which model is good enough, at what cost and speed?",
+        "Migrating: does my prompt still work when the model changes?",
+        "Either way: prompt, test set and grading stay fixed",
+        "Only the model changes"
+      ],
+      "narration": "There are two situations. In the first you are choosing: several models could do the task, and you want the cheapest and fastest one that clears your bar. In the second you are migrating: the model under your prompt is changing, by your choice or not, and you need to know what breaks. The method is the same for both. Keep the prompt, the test set and the grading fixed, and change only the model."
+    },
+    {
+      "type": "table",
+      "heading": "Hana's comparison",
+      "columns": ["Criterion", "Current model", "Newer model", "Smaller model"],
+      "rows": [
+        ["Date, time and place correct", "20 of 20", "20 of 20", "19 of 20"],
+        ["Under 280 characters", "18 of 20", "20 of 20", "15 of 20"],
+        ["Warm, not salesy (judge)", "17 of 20", "13 of 20", "16 of 20"],
+        ["Speed and cost", "Baseline", "About the same", "Faster, cheaper"]
+      ],
+      "narration": "Here is her result sheet: one row per criterion, one column per model. The newer model is better at the length limit and noticeably worse on tone. The smaller model is quicker and cheaper, but misses the length limit in a quarter of the cases. A single overall score would have hidden all of that. Speed and cost get a row too, since they are often the reason for looking at another model."
+    },
+    {
+      "type": "compare",
+      "heading": "Why tone dropped on the newer model",
+      "left": {
+        "label": "Tuned for the old model",
+        "text": "Write in a warm, friendly voice.\nIMPORTANT: NEVER sound like an ad. NO hype. NO exclamation marks. This is CRITICAL."
+      },
+      "right": {
+        "label": "Reworded for the new model",
+        "text": "Write in a warm, friendly voice, like a staff member telling a neighbor about the event. Leave out sales language and exclamation marks, because our followers tune out posts that read like ads."
+      },
+      "verdict": "Shouting that one model needed can make a more literal model overcorrect.",
+      "narration": "Why did tone drop? The old prompt carries a line in capitals, added long ago because the earlier model kept sounding like an ad. In this case the newer model follows instructions more literally. It took the shouting seriously and produced posts as flat as a bus schedule. The version on the right states the same wish calmly, with a reason. Hana ran the full set again, and tone on the newer model rose to eighteen of twenty."
+    },
+    {
+      "type": "steps",
+      "heading": "Migrating safely",
+      "steps": [
+        { "title": "Baseline the current model", "text": "Run the full eval now, so you have numbers to compare against." },
+        { "title": "Run the same eval on the new one", "text": "Same prompt, test set and graders. Change nothing else yet." },
+        { "title": "Compare case by case", "text": "Which criteria and cases moved, and in which direction?" },
+        { "title": "Adapt the prompt and re-run", "text": "One change at a time, until the new model clears your bar." },
+        { "title": "Switch when it clears the bar", "text": "Keep the old setup available until the new one has passed." }
+      ],
+      "narration": "For a migration, follow this order. Record a baseline on the model you use today, while you still can. Run the identical eval on the new model, changing nothing else. Compare criterion by criterion and case by case. Then adapt the prompt, one change at a time, until the new model clears your bar. Only then switch. A prompt tuned for one model often needs changes for another, and the eval tells you which ones."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep the comparison fair",
+      "items": [
+        "Model judge? Use the same judge for every candidate",
+        "Small gaps may be chance: repeat the runs",
+        "Newer or bigger does not automatically win on your task",
+        "For big decisions, compare each model with a prompt adapted to it"
+      ],
+      "narration": "Some cautions. If a model judge grades the outputs, use the same judge for every candidate, or you change the ruler along with the thing you measure. Small gaps on twenty cases can be chance, so repeat the runs. Do not assume the newest or largest model wins on your task. The eval decides. And when the choice really matters, give each model a prompt adapted to it, or you partly measure which model your old prompt happens to suit."
+    },
+    {
+      "type": "bigidea",
+      "text": "Your test set outlives every model.",
+      "sub": "Models change. What good means for your task stays put.",
+      "narration": "Step back for a moment. Models will keep changing, and any prompt you write today will eventually run on something else. The prompt may need rewriting each time. Your criteria and your test set will not. They describe what good means for your task, whichever model does the work. That makes the eval the most durable thing you own."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "To compare models, fix the prompt, test set and grading",
+        "Read results per criterion, with speed and cost alongside",
+        "Before migrating, baseline the model you use now",
+        "Expect to adapt the prompt, and re-run after each change"
+      ],
+      "narration": "In short. To compare models, hold everything else still and read the results one criterion at a time, with speed and cost alongside. Before a migration, record a baseline on the old model. Expect the prompt to need some adapting, and let the eval show you where. In the exercise you will run a small test set on two different models and see where they part ways."
+    }
+  ],
+  "takeaways": [
+    "To compare models, keep the prompt, test set and grading fixed and change only the model.",
+    "Compare criterion by criterion, with speed and cost alongside. One overall score hides trade-offs.",
+    "Before migrating, record a baseline on the current model, then compare the new results case by case.",
+    "A prompt tuned for one model may need rewording for another. The eval shows where."
+  ],
+  "exercise": {
+    "task": "Take a prompt and five test inputs with expected results or properties, or write five inputs for the starter. Run all five on the model you normally use and record pass or fail per criterion. Then run the same five, unchanged, on a second model: a different assistant, or another model offered in your tool. Compare per criterion. If the second model fails something the first passed, make one prompt change and re-run all five on it.",
+    "starter": "Turn this announcement into one social post of under 280 characters. Keep the date, time and place exactly as written. Warm, not salesy. No hashtags.\n\nAnnouncement:\n[PASTE AN ANNOUNCEMENT]",
+    "checklist": [
+      "The prompt and the five inputs were identical for both models",
+      "You graded both models by the same written criteria",
+      "Results are recorded per criterion, not as one overall impression",
+      "You noted differences in speed, length or style between the models",
+      "Any prompt change for the second model was re-tested on all five inputs"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your team wants to know whether a cheaper model can replace the current one for drafting support replies. What is the soundest way to find out?",
+      "options": [
+        "Try three or four of your favorite examples on the cheaper model",
+        "Check which model ranks higher on public leaderboards",
+        "Run your test set and grading on both models, then compare",
+        "Ask the cheaper model whether it can handle the task"
+      ],
+      "answer": 2,
+      "why": "Only your own test set reflects your task and your bar. Holding the prompt, cases and grading fixed isolates the effect of the model. General rankings and a few examples do not."
+    },
+    {
+      "q": "After a model upgrade, your summarizer's outputs become oddly terse. The prompt says in capitals: BE CONCISE. NEVER PAD. THIS IS CRITICAL. Which change is most likely to help?",
+      "options": [
+        "Add more capital letters so that the model sees the priority",
+        "Go back to the old model for good and stop upgrading",
+        "Remove the test cases that now fail on length from the set",
+        "State it calmly with a target length, then re-run the eval"
+      ],
+      "answer": 3,
+      "why": "Emphasis added for an older model can make a more literal model overcorrect. Calm, specific wording usually restores the balance, and the re-run confirms whether it did."
+    },
+    {
+      "q": "You compare three models, using a model judge to grade tone. Which practice keeps the comparison fair?",
+      "options": [
+        "Let each model act as the judge of its own set of outputs",
+        "Use one fixed judge prompt and judge model for all three",
+        "Use a stricter judge for the most expensive model",
+        "Drop the judge and compare average output length"
+      ],
+      "answer": 1,
+      "why": "If the grader changes along with the model being tested, you cannot tell which one caused the difference in scores. The measuring tool has to stay constant."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "m06-l07",
+  "title": "Ask, Command or Delegate",
+  "summary": "Choose between asking a question, giving a command and delegating a goal, and word your prompt so the model takes the stance you mean.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Ask, Command or Delegate",
+      "sub": "Three stances. The model tends to give you the one you worded.",
+      "narration": "You paste a draft and type: could you suggest some ways to improve this? The model replies with seven suggestions. You sigh, because what you wanted was a better draft. But look at what you asked for. Suggestions. You got exactly that. With models that read wording closely, the stance you take in a sentence decides what kind of reply comes back."
+    },
+    {
+      "type": "table",
+      "heading": "Three stances",
+      "columns": ["Stance", "Sounds like", "You get back"],
+      "rows": [
+        ["Ask", "Could you suggest changes?", "Advice and options. Nothing is changed."],
+        ["Command", "Make these changes.", "The exact changes, carried out."],
+        ["Delegate", "Here is the goal. Decide how.", "A result shaped by the model's judgment."]
+      ],
+      "narration": "There are three basic stances. Ask: you pose a question and get advice or options back, with your material untouched. Command: you specify the action and the model carries it out. Delegate: you give a goal and some room, and the model decides how to get there. None is better than the others. Each suits a different moment, and trouble starts when your wording picks one and your intention another."
+    },
+    {
+      "type": "chat",
+      "heading": "The stance mismatch",
+      "turns": [
+        { "role": "user", "text": "Here's our spring fundraising email. Can you suggest how to make it stronger?" },
+        { "role": "ai", "text": "Sure. 1. Open with Biscuit's story instead of the statistics. 2. Move the donate link higher. 3. Cut the paragraph about the board meeting." },
+        { "role": "user", "text": "Good. Apply all three and show me the full new email." },
+        { "role": "ai", "text": "Here is the revised email: When Biscuit arrived at the shelter in January, he was too scared to leave his crate..." }
+      ],
+      "narration": "Here is the mismatch in a real exchange. Jo runs a small animal shelter and asks whether the model can suggest improvements. It suggests three. Nothing in the email has changed, because nobody asked for changes. Her second message is a command: apply all three. Now she gets the email. How literally a model takes this varies. Some lean the other way and rewrite when you only wanted an opinion. Either way, word the stance you mean."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model answers the sentence you wrote, not the one you meant.",
+      "sub": "A question invites an answer. A command invites action. A goal invites judgment.",
+      "narration": "Many current models follow instructions closely. They are less inclined to guess that a polite question was secretly an order, or that a small request was a licence to redo everything. That is mostly a good thing: you get what you ask for. It also means the choice between asking, commanding and delegating is yours to make on purpose, in the wording itself."
+    },
+    {
+      "type": "prompt",
+      "heading": "One email, three stances",
+      "label": "Three prompts",
+      "text": "ASK\nWhat are the two weakest parts of this email, and why? Do not rewrite anything yet.\n\nCOMMAND\nCut paragraph two to three sentences. Move the donate link above the photo. Change nothing else.\n\nDELEGATE\nGoal: more first-time donations from people who adopted from us. Restructure freely. Keep Biscuit's story and the 4,000 dollar target. Tell me what you changed.",
+      "notes": [
+        "Ask: a question, plus a line that holds off edits",
+        "Command: named actions and a stop line",
+        "Delegate: a goal, room to move, fixed points"
+      ],
+      "narration": "Here are all three stances aimed at the same fundraising email. The ask version poses a question and adds a line that holds off any rewriting. The command version names two actions and ends with a stop line, so nothing else gets touched. The delegate version states an outcome, grants freedom, protects two things and asks for a report. Three prompts, three different kinds of reply."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A delegation has four parts",
+      "parts": [
+        { "kind": "input", "text": "Here is our spring fundraising email: [EMAIL DRAFT]" },
+        { "kind": "goal", "text": "Goal: more first-time donations from people who adopted a pet from us." },
+        { "kind": "context", "label": "Latitude", "text": "You can restructure, cut and rewrite freely." },
+        { "kind": "constraints", "label": "Fixed points", "text": "Keep Biscuit's story, the 4,000 dollar target and the 30 April deadline. Stay under 200 words." },
+        { "kind": "format", "label": "Report back", "text": "Give me the new email, then three bullet points on what you changed and why." }
+      ],
+      "narration": "Delegation is the stance people handle worst, because they hand over a goal and nothing else. A good delegation has four parts. The goal, stated as an outcome. The latitude: what the model is free to change. The fixed points: what it has to leave alone. And a report back, so you can see the judgment calls it made. Skip the fixed points and the model may cut the one story your donors love."
+    },
+    {
+      "type": "bullets",
+      "heading": "Which stance, when",
+      "items": [
+        "Ask when you are still deciding or want to approve edits first",
+        "Command when you already know the change you want",
+        "Delegate when you know the outcome but not the route",
+        "Want advice only? Say so: suggest, and change nothing yet"
+      ],
+      "narration": "So which do you pick? Ask when you are still deciding, want to learn, or want to approve changes before they happen. Command when you know exactly what should change. Delegate when you know the outcome and the model can find the route as well as you could. And if you want advice only, say that outright: suggest changes, and do not edit anything yet. One sentence removes the guessing."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask gets advice, command gets action, delegate gets judgment",
+        "Models tend to follow the stance you worded",
+        "Delegate with goal, latitude, fixed points and a report back"
+      ],
+      "narration": "Keep three things. Asking gets you advice, commanding gets you the action, and delegating gets you the model's judgment. Models tend to follow the stance in your wording, so choose it on purpose. And when you delegate, give the goal, the latitude, the fixed points and a report back. In the exercise you will write all three stances for one piece of your own work and compare the replies."
+    }
+  ],
+  "takeaways": [
+    "A question gets advice, a command gets the action, a delegation gets a result shaped by the model's judgment.",
+    "Models tend to take the stance literally: ask for suggestions and you get suggestions, not edits.",
+    "Delegate with four parts: goal, latitude, fixed points and a report of what was changed.",
+    "If you want advice only, or action only, say so in the prompt."
+  ],
+  "template": {
+    "title": "Delegation brief",
+    "body": "[MATERIAL OR SITUATION]\n\nGoal: [THE OUTCOME YOU WANT, NOT THE STEPS]\nYou are free to: [WHAT THE MODEL MAY CHANGE OR DECIDE]\nKeep fixed: [WHAT HAS TO STAY AS IT IS]\nLimits: [LENGTH, DEADLINE, BUDGET OR OTHER BOUNDS]\n\nDo the work, then tell me in three bullet points what you changed or decided and why. If something important is unclear, ask before starting."
+  },
+  "exercise": {
+    "task": "Pick a short piece of your own writing, such as an email, a bio or a product blurb, or use the starter. Write three prompts for it: one that asks for advice only, one that commands two or three specific changes, and one that delegates a goal with latitude and fixed points. Run each in a fresh chat and compare what kind of reply each stance produces.",
+    "starter": "Our community garden is having a plant sale on Saturday. There will be lots of plants and also some tools. Everyone is welcome and we hope you will come because the money helps us.",
+    "checklist": [
+      "Your ask prompt produced advice and left the text unchanged",
+      "Your command prompt names specific actions, and the reply carried out only those",
+      "Your delegate prompt states a goal, what may change and what has to stay",
+      "You can say which stance suited this piece of work best, and why"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You type \"Can you think of a better subject line for this email?\" but what you want is the subject line replaced in the draft. Which wording is more reliable?",
+      "options": [
+        "Replace the subject line with a stronger one and show me the full email.",
+        "Is there maybe a better subject line you could think of for this email?",
+        "What do you think about the subject line I used in this email draft?",
+        "I wonder whether the subject line is really as strong as it could be."
+      ],
+      "answer": 0,
+      "why": "It is a command that names the action and the output. The other versions are questions or musings, which invite opinions rather than edits."
+    },
+    {
+      "q": "You know the outcome you want from a slide deck (the board approves the budget) but not how to restructure it. Which stance fits?",
+      "options": [
+        "Ask: could you tell me what you think of these slides?",
+        "Delegate: state the goal, what can change and what has to stay",
+        "Command: list every edit to every slide, one line at a time",
+        "Ask: is there anything about this deck that seems wrong to you?"
+      ],
+      "answer": 1,
+      "why": "When you know the destination but not the route, give the goal plus latitude and fixed points, and let the model work out the route."
+    },
+    {
+      "q": "A delegation says only \"Make this newsletter better.\" The model rewrites it and removes the sponsor paragraph your contract requires. What was missing?",
+      "options": [
+        "A polite opening so that the model would take more care",
+        "A request to think step by step before rewriting anything",
+        "The fixed points: what the model had to leave in place",
+        "A stronger verb than make, such as transform or elevate"
+      ],
+      "answer": 2,
+      "why": "Latitude without fixed points lets the model change anything. Naming what has to stay protects the parts only you know are essential."
+    }
+  ]
+}

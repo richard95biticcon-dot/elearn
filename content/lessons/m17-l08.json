@@ -1,0 +1,143 @@
+{
+  "id": "m17-l08",
+  "title": "Memory: Notes, Summaries and Files",
+  "summary": "Understand how AI memory really works, as text that is saved and reloaded, and build your own with a short notes file you control.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Memory: Notes, Summaries and Files",
+      "sub": "A model remembers only what gets stored and loaded back in.",
+      "narration": "You spend an hour with an AI tutor practicing Spanish. It learns that you mix up two past tenses, that you are moving to Valencia in the autumn and that you like short drills. The next day you open a new chat, and it greets you like a stranger. Nothing is broken. This is how the technology works, and once you see why, you can fix it yourself."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model does not remember you. Memory is text that gets saved, then loaded back into the context.",
+      "sub": "Sometimes the app does it. Sometimes you do.",
+      "narration": "A model's knowledge is fixed when its training ends. Chatting with it changes nothing inside it. Within one conversation it seems to remember because the whole history is sent again on every turn. A new chat starts with that history empty. So anything that looks like memory across sessions is the same mechanism every time: something writes information down, and something loads it back into the context later."
+    },
+    {
+      "type": "diagram",
+      "heading": "Every memory system is this loop",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Work", "sub": "A session happens" },
+        { "label": "Save", "sub": "Key facts are written down" },
+        { "label": "Store", "sub": "Notes live outside the model" },
+        { "label": "Reload", "sub": "Notes enter the next context" }
+      ],
+      "caption": "No save or no reload means no memory.",
+      "narration": "Every memory system, simple or sophisticated, is this loop. A session happens. Key facts are saved. They are stored somewhere outside the model. Next time, they are loaded into the context. Break either the saving or the reloading and nothing is remembered. Two consequences follow. Memory is context, so it spends your budget and it can go stale. And whatever was saved wrongly comes back wrongly."
+    },
+    {
+      "type": "table",
+      "heading": "Three kinds of memory",
+      "columns": ["Kind", "Who writes it", "Watch for"],
+      "rows": [
+        ["Built-in chat memory", "The app, automatically or on request", "Stale or wrong entries you never chose"],
+        ["Custom or project instructions", "You, once", "Forgetting to update them"],
+        ["Your own notes file", "You, or the model when you ask", "An extra step at start and end"]
+      ],
+      "narration": "You will meet three kinds. Many chat assistants have built-in memory that saves facts about you or draws on past chats. How it works varies by product and changes often, so look in your tool's settings, where you can usually view and delete what is stored. It is convenient, but you do not choose what gets saved. Custom or project instructions are memory you write once. And a notes file is memory you fully control, in any tool."
+    },
+    {
+      "type": "prompt",
+      "heading": "End of session: write the notes",
+      "label": "Prompt",
+      "text": "We are done for today. Write session notes that I will paste at the start of our next lesson. Use these headings:\n\nLearner profile: level, goal, deadline, preferences\nCovered today: topics, and what went well\nRecurring mistakes: one example each\nNext session: where to start\n\nMaximum 150 words. Facts only, no encouragement. These notes replace last session's notes, so keep what is still true and drop what is not.",
+      "notes": [
+        "Fixed headings keep notes comparable",
+        "The word limit forces selection",
+        "Replace, never append"
+      ],
+      "narration": "Here is the do-it-yourself version. At the end of a session, the prompt on screen asks the model to write the notes. Fixed headings keep them comparable from week to week. The word limit forces the model to choose what matters. The final instruction is easy to overlook and important: the notes replace the previous ones. Notes that only grow turn into the cluttered history you were trying to escape."
+    },
+    {
+      "type": "chat",
+      "heading": "Next session: reload and go",
+      "turns": [
+        { "role": "user", "text": "My notes from last time: Level A2 Spanish. Moving to Valencia in October. Likes five-minute drills. Recurring mistake: uses fui where iba is needed. Next: imperfect tense for habits. Please start where the notes say." },
+        { "role": "ai", "text": "Five-minute drill on the imperfect for habits. Tell me in Spanish what you used to do on Saturdays as a child. Use iba at least once." },
+        { "role": "user", "text": "Cuando era niño, iba al mercado con mi abuela." },
+        { "role": "ai", "text": "Correct, and a good use of iba. Next: what did you use to eat there?" }
+      ],
+      "narration": "Reloading is one paste. The next session opens with the notes and a request to start where they say. The tutor picks up the right tense, the right drill length and the right starting point, without a single reminder. It has not remembered anything. It has read a short, accurate briefing, and that is all memory ever is. And because the briefing is plain text, you can read it and correct it before it is used."
+    },
+    {
+      "type": "bullets",
+      "heading": "What belongs in memory",
+      "items": [
+        "Stable facts: goals, level, constraints, preferences",
+        "Decisions, with the reason for each",
+        "Current state and the next step",
+        "Leave out: transcripts, one-off details, anything sensitive"
+      ],
+      "narration": "Choose what goes in with care. Stable facts: goals, level, constraints, preferences. Decisions, with the reason. The current state and the next step. Leave out full transcripts and one-off details, since they cost budget every session. Leave out anything sensitive too, because memory is stored text, and stored text can be read by anyone with access to the account. For bigger projects, keep the notes as a file that lives with the work."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Models do not remember between sessions",
+        "Memory means saving information and loading it back in",
+        "Review what built-in memory has stored about you",
+        "Keep your own notes small, current and replaceable"
+      ],
+      "narration": "The short version. Models do not remember between sessions. Memory is information that gets saved and loaded back in, by the app or by you. Review what built-in memory holds, and keep your own notes small, current and replaceable. In the exercise, you will end a session with notes, restart from them in a new chat, and tidy your assistant's saved memories."
+    }
+  ],
+  "takeaways": [
+    "A model does not learn from your chats. A new session starts empty unless something reloads information.",
+    "Every memory system saves text outside the model and puts it back into the context later.",
+    "Built-in memory is convenient but can hold stale entries. Review and prune it.",
+    "Do-it-yourself memory: end with short notes under fixed headings, then paste them to start the next session."
+  ],
+  "template": {
+    "title": "Session notes for next time",
+    "body": "We are done for now. Write notes I can paste at the start of our next session on [PROJECT OR TOPIC]. Use these headings:\n\nProfile: [WHAT TO RECORD, SUCH AS GOAL, LEVEL, DEADLINE, PREFERENCES]\nDone this session: main points only\nDecisions and reasons\nProblems that keep coming up: one example each\nNext session: exactly where to start\n\nMaximum [WORD LIMIT] words. Facts only. These notes replace the previous ones: keep what is still true, update what changed, delete what no longer applies."
+  },
+  "exercise": {
+    "task": "Pick something you work on with AI across several sessions: a language, a fitness plan, a job search, a long document. At the end of your next session, ask for session notes under fixed headings with a word limit, and save them in a file. Open a brand-new chat, paste the notes and ask the model to continue. Then, if your assistant has a memory feature, open its settings and delete one entry that is out of date.",
+    "checklist": [
+      "Your notes use fixed headings and stay under your word limit",
+      "They include the current state and the next step",
+      "A fresh chat picked up where you left off using only the notes",
+      "Nothing sensitive is stored in the notes or in built-in memory",
+      "You reviewed what your assistant has saved about you, if it has memory"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An assistant with no memory feature still uses your name ten turns after you mentioned it in the same chat. How?",
+      "options": [
+        "The whole conversation is sent to the model again on every turn",
+        "The model updated its training when it read your first message",
+        "Your name was written into the model's weights after one mention",
+        "The assistant looked up your name on the internet"
+      ],
+      "answer": 0,
+      "why": "Within a chat, earlier turns are part of the context on each new turn. The model itself does not change, and a new chat starts without that history."
+    },
+    {
+      "q": "Your assistant keeps tailoring advice to a job you left three months ago. It has a memory feature. What is the best fix?",
+      "options": [
+        "Mention the new job once and trust the assistant to sort itself out",
+        "Stop using the assistant for anything that is related to your work",
+        "Open the memory settings and fix or delete the stale entry",
+        "Write every prompt in capitals so that the new job stands out"
+      ],
+      "answer": 2,
+      "why": "A stored memory is loaded into the context again and again. Until the stale entry is edited or removed, it keeps shaping answers."
+    },
+    {
+      "q": "Which set of session notes will serve you best when pasted into a new chat next week?",
+      "options": [
+        "The complete transcript of the session, so that no detail can be lost",
+        "Goal, decisions made, recurring problems and where to start next",
+        "A one-line note saying that the session went well and should continue",
+        "Only the model's final message from the session, copied word for word"
+      ],
+      "answer": 1,
+      "why": "Good memory is small and current: stable facts, the state of the work and the next step. A full transcript spends budget on material that no longer matters."
+    }
+  ]
+}

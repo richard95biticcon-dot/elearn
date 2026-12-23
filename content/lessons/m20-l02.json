@@ -1,0 +1,130 @@
+{
+  "id": "m20-l02",
+  "title": "Stage 1: Define the Job",
+  "summary": "Write a one-page job spec before any prompt: who uses it, what goes in, what comes out, how you will judge success and what failures cost.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Stage 1: Define the Job",
+      "sub": "Write the spec before you write the prompt.",
+      "narration": "Meet Dana, head of product at Joblark, a small company that makes a job scheduling app for plumbers, electricians and landscapers. Every Friday she reads about a hundred and fifty pieces of customer feedback and writes a report for Monday. She wants an AI to do the first pass. The tempting move is to open a chat and start typing a prompt. Hold off. Stage one has no prompt in it at all."
+    },
+    {
+      "type": "bigidea",
+      "text": "The spec is the brief for your prompt and the answer key for your tests.",
+      "sub": "Ten minutes of writing now saves hours of guessing later.",
+      "narration": "Stage one produces a job spec: half a page that says what the prompt is for and how you will know it works. It does two jobs. Now, it tells you what to put in the prompt. Later, in stage six, it becomes the standard you score results against. Without it, you end up judging outputs by mood. Something looks fine on Tuesday and wrong on Thursday, and you cannot say why."
+    },
+    {
+      "type": "steps",
+      "heading": "Five questions the spec answers",
+      "steps": [
+        { "title": "Who uses it?", "text": "Who runs the prompt, who reads the result, and what do they do with it?" },
+        { "title": "What goes in?", "text": "The real input: its source, size, format and how messy it gets." },
+        { "title": "What comes out?", "text": "The deliverable, its length and where it goes next." },
+        { "title": "What does good look like?", "text": "Three to five success criteria you could check on a real output." },
+        { "title": "What does a mistake cost?", "text": "Which failures are expensive, and which are only annoying." }
+      ],
+      "narration": "A spec answers five questions. Who uses this, meaning who runs it and who reads the result. What goes in: the real input, with its real mess. What comes out, and where it goes next. What good looks like, as criteria you could check. And what a mistake costs. Notice that the runner and the reader can be different people. Dana runs the prompt. Seven busy colleagues read the report, and they are the ones it has to serve."
+    },
+    {
+      "type": "prompt",
+      "heading": "Joblark's spec, on one screen",
+      "label": "Job spec",
+      "text": "JOB: Weekly feedback insights report for Joblark\nRUN BY: Dana, head of product, every Friday\nREAD BY: product team of five and two founders, on Monday, to pick what to fix\nINPUT: 80 to 200 feedback items pasted as text: support tickets, app reviews, cancellation surveys\nOUTPUT: one-page report: top themes, a count and a real quote for each, a next step\nSUCCESS:\n1. Every quote appears word for word in the input\n2. Theme counts within 1 of a hand count\n3. Under 400 words, same headings every week\n4. Bugs and feature requests never mixed\nCOSTLY FAILURES: invented quotes, wrong counts, a severe issue left out",
+      "notes": [
+        "Runner and readers are different people",
+        "Each criterion can be checked on a real output",
+        "Costs decide where the effort goes"
+      ],
+      "narration": "Here is Dana's spec. It fits on one screen, and nothing in it is a prompt instruction yet. Look at the input line. It gives the real volume and the three sources, because a prompt tuned for twenty tidy items will not survive two hundred messy ones. The output line describes a deliverable a person could hand over. Then come four numbered criteria, and a short list of the failures that would hurt."
+    },
+    {
+      "type": "compare",
+      "heading": "Criteria you can check",
+      "left": { "label": "Wishes", "text": "The report should be accurate, insightful and concise, and it should highlight what matters most to customers." },
+      "right": { "label": "Checkable criteria", "text": "Every quote appears word for word in the input.\nTheme counts are within 1 of a hand count.\nUnder 400 words, with the same headings every week.\nBugs and feature requests are never mixed in one theme." },
+      "verdict": "If two people could disagree on whether an output passed, sharpen the criterion.",
+      "narration": "The criteria are where most specs go soft. The left side is a list of wishes. Accurate, insightful, concise: nobody would argue with them, and nobody could test them. The right side turns each wish into something you can check by looking at an output. Accurate becomes quotes that appear word for word, and counts that match a hand count. Concise becomes a word limit. A good test is whether two people would agree that an output passed."
+    },
+    {
+      "type": "table",
+      "heading": "What each failure costs",
+      "columns": ["Failure", "Cost", "So the design must"],
+      "rows": [
+        ["Invented quote", "Team stops trusting every report", "Make quotes checkable"],
+        ["Wrong theme count", "Team fixes the wrong thing first", "Show how counts were reached"],
+        ["Severe issue left out", "A serious bug runs another week", "Flag severity, not only volume"],
+        ["Slightly stiff wording", "Almost nothing", "Spend no effort here"]
+      ],
+      "narration": "The last question is the one people skip, and it shapes everything after. Failures are not equal. An invented quote costs Dana the team's trust in every future report. A serious problem that goes unmentioned can run for another week. Slightly stiff wording costs nothing. Ranking failures by cost tells you where to spend effort in later stages, and where a human check is still worth having. It also tells you what to leave alone."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Stage 1 produces a spec, not a prompt",
+        "Answer five questions: user, input, output, success, cost",
+        "Write criteria you can check on a real output",
+        "Rank failures by cost to know where effort goes"
+      ],
+      "narration": "So, stage one. Write the spec before the prompt. Answer the five questions: who uses it, what goes in, what comes out, what good looks like and what a mistake costs. Make every criterion checkable, and rank the failures. If you cannot fill in a line, that is useful news: go and ask the person who can. Now write the spec for your own prompt in the exercise. In the next lesson Dana finally writes a prompt, and it is two sentences long."
+    }
+  ],
+  "takeaways": [
+    "Stage 1 produces a written job spec. No prompt yet.",
+    "A spec covers who uses it, the real input, the output, success criteria and failure costs.",
+    "Success criteria must be checkable: two people should agree whether an output passed.",
+    "Rank failures by cost. That ranking steers every later stage."
+  ],
+  "template": {
+    "title": "Job spec",
+    "body": "Help me tighten this job spec before I write any prompt. Point out every line that is vague or could not be checked on a real output, then ask me about anything missing. Do not write the prompt.\n\nJOB: [ONE SENTENCE]\nRUN BY: [WHO RUNS IT AND HOW OFTEN]\nREAD BY: [WHO USES THE RESULT AND WHAT THEY DO WITH IT]\nINPUT: [SOURCE, SIZE, FORMAT, HOW MESSY]\nOUTPUT: [DELIVERABLE, LENGTH, WHERE IT GOES NEXT]\nSUCCESS CRITERIA:\n1. [CHECKABLE CRITERION]\n2. [CHECKABLE CRITERION]\n3. [CHECKABLE CRITERION]\nCOSTLY FAILURES: [THE MISTAKES THAT WOULD HURT MOST]\nCHEAP FAILURES: [THE MISTAKES YOU CAN LIVE WITH]"
+  },
+  "exercise": {
+    "task": "Write a job spec for the prompt you chose in the last lesson, or improve the weak starter below. Fill in every line of the template yourself first. Then paste it into any AI chat tool, keeping the template's first paragraph, and let the model challenge your vague spots. Revise until each success criterion could be checked on a real output.",
+    "starter": "JOB: Turn my rough meeting notes into a follow-up email for attendees.\nSUCCESS: The email should be clear and professional and cover the important points.",
+    "checklist": [
+      "The spec names who runs the prompt and who reads the result",
+      "The input line describes real size and messiness, not an ideal case",
+      "You have three to five success criteria, each checkable on one output",
+      "At least one costly failure and one cheap failure are written down",
+      "The spec contains no prompt instructions yet"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which success criterion for a meeting-summary prompt can be checked on a real output?",
+      "options": [
+        "The summary captures the spirit of the meeting",
+        "Every action item names an owner and a due date",
+        "The summary is professional and well organized",
+        "Readers find the summary genuinely useful"
+      ],
+      "answer": 1,
+      "why": "You can look at one summary and verify whether each action item has an owner and a date. The other options are wishes that two reviewers could judge differently."
+    },
+    {
+      "q": "Your spec lists two possible failures: slightly stiff wording, and a wrong price copied into a customer quote. How should that shape the build?",
+      "options": [
+        "Treat both the same, since any flaw lowers quality",
+        "Fix the wording first, because readers notice tone at once",
+        "Ignore both until users start to complain about them",
+        "Put effort and a human check on prices, and leave tone alone"
+      ],
+      "answer": 3,
+      "why": "Failures are not equal. The cost ranking tells you where to add checks and testing, and which imperfections are not worth extra instructions."
+    },
+    {
+      "q": "You are writing the input line of a spec for a prompt that will sort incoming support tickets. Which version is most useful?",
+      "options": [
+        "40 to 120 tickets a day as pasted text, from one-word notes to long threads",
+        "Support tickets submitted by customers through the help page",
+        "Clear, well-written tickets that follow one consistent format",
+        "Whatever material the support lead decides to paste in that day"
+      ],
+      "answer": 0,
+      "why": "It gives the real volume, format and variation. A prompt designed for an idealized input fails when it meets the real, messy one."
+    }
+  ]
+}

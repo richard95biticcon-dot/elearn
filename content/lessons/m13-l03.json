@@ -1,0 +1,148 @@
+{
+  "id": "m13-l03",
+  "title": "Capturing Your Voice in a Style Card",
+  "summary": "Turn samples of your writing into a short style card of checkable habits that you can paste into any prompt to get your own voice back.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Capturing Your Voice in a Style Card",
+      "sub": "Turn your writing samples into a description you can reuse.",
+      "narration": "Pasting an old email into every prompt so the AI sounds like you works, up to a point. The sample takes up room, you have to find one each time, and the model keeps borrowing its content along with its tone. There is a tidier way. Have the model study your writing once, write down what makes it yours, and hand you that description to keep."
+    },
+    {
+      "type": "bullets",
+      "heading": "What a style card is",
+      "items": [
+        "A description of how you write, about 150 words",
+        "Built by the model from three to five real samples",
+        "Made of observable habits, not flattering adjectives",
+        "Pasted into prompts or saved in your tool's standing instructions"
+      ],
+      "narration": "That description is a style card: a short block of text, around a hundred and fifty words, that states your writing habits plainly enough for a model to follow. You build it once from a handful of real samples. Then you paste it wherever you need your voice, or save it in your tool's custom instructions. Keep it short. A card you can read in thirty seconds is a card you will maintain."
+    },
+    {
+      "type": "compare",
+      "heading": "Adjectives versus habits",
+      "left": {
+        "label": "Vague card",
+        "text": "Tone: friendly, warm, professional and engaging. Clear and concise. Conversational but polished."
+      },
+      "right": {
+        "label": "Useful card",
+        "text": "Sentences: mostly 8 to 15 words, plus a one-line paragraph for emphasis. Opens with a small scene from the shop, never a greeting. Says you and I, never we. Plain words: buy, not purchase. One dry joke per piece, at her own expense. Ends on a single practical tip. No exclamation marks, no hashtags."
+      },
+      "verdict": "If a line could describe anyone, it will not make the output sound like you.",
+      "narration": "The quality of a card rests on one distinction. The left card is made of adjectives: friendly, warm, professional. Almost everyone would claim those words, so they steer the model toward the same voice it uses by default. The right card describes behavior you could count on the page: sentence length, how a piece opens, which words appear and which never do. A model can follow those, and you can check whether it did."
+    },
+    {
+      "type": "prompt",
+      "heading": "The analysis prompt",
+      "label": "Prompt",
+      "text": "<samples>\n(three newsletter issues pasted here)\n</samples>\n\nThese are samples of my own writing. Analyze how I write, not what I write about.\n\nProduce a style card of at most 150 words covering: sentence length and rhythm, how I open and close, word choice, punctuation habits, humor, and things I never do.\n\nState each point as an observable habit another writer could follow. Support each with a short quote from the samples. Leave out any trait you cannot support with a quote.",
+      "notes": [
+        "How, not what: keeps topics out of the card",
+        "Categories steer it away from adjectives",
+        "A quote shows the trait is really there"
+      ],
+      "narration": "Here is the prompt that builds the card. The samples go first, fenced off, and the request follows. Three details are worth copying. It asks how you write and tells the model to ignore the subject matter. It lists categories to cover, which pushes the answer toward concrete habits. And it demands a quote for each trait. Left alone, a model describes your style in flattering generalities. The quote ties it to the page."
+    },
+    {
+      "type": "steps",
+      "heading": "Build it, then test it",
+      "steps": [
+        { "title": "Pick three to five samples", "text": "Writing you are happy with, all the same kind of text, a few hundred words each." },
+        { "title": "Generate the card", "text": "Run the analysis prompt. Delete any trait you do not recognize in yourself." },
+        { "title": "Test it blind", "text": "In a fresh chat, give only the card and a new topic. Read what comes back." },
+        { "title": "Correct the card", "text": "Where the draft sounds wrong, add or sharpen a rule. Then test again." }
+      ],
+      "narration": "Building a good card takes one loop. Choose samples of the same kind of writing, because your newsletter voice and your contract voice are different voices. Generate the card and remove anything that does not ring true. Then test it: open a fresh chat, paste only the card, and ask for a piece on a new topic. Whatever sounds wrong points to a missing or fuzzy rule. Fix the card, not the draft."
+    },
+    {
+      "type": "prompt",
+      "heading": "Using the card",
+      "label": "Prompt",
+      "text": "Write this week's newsletter intro, about 120 words.\n\nTopic: the plant swap on Saturday.\nFacts: 2 to 5 pm in the yard behind the shop. Bring up to three cuttings, labeled. Free entry. The till closes at 1 pm that day.\n\nFollow this style card:\n<style>\n(style card pasted here)\n</style>",
+      "notes": [
+        "The card replaces the pasted samples",
+        "The facts still come from you"
+      ],
+      "narration": "Using the card is the easy part. The prompt on screen has a task, a length, the facts, and the card in its own fenced section. The card carries the voice, so everything else can stay short. Keep one thing in mind. The card describes how you sound and knows nothing about what you think. The facts, the opinions and the point of the piece still come from you each time."
+    },
+    {
+      "type": "bullets",
+      "heading": "Limits worth knowing",
+      "items": [
+        "A card captures surface habits, not your judgment or ideas",
+        "For a closer match, add one short sample next to the card",
+        "Keep a separate card for each kind of writing",
+        "Revisit it every few months, because your voice moves"
+      ],
+      "narration": "Some honest limits. A card gets you most of the way, and the last stretch is still your own edit. When a piece really matters, add one short sample next to the card, since a description and a demonstration together usually work better than either alone. Make separate cards for different kinds of writing. And revisit the card now and then. A stale card pulls you back to last year's habits."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A style card is your voice as about 150 words of checkable habits",
+        "Build it from real samples and demand a quote for every trait",
+        "Test it in a fresh chat, then fix the card, not the draft"
+      ],
+      "narration": "Here is what to keep. A style card turns your voice into a short list of habits a model can follow and you can check. Build it from real samples, insist on quotes, and test it in a fresh chat before you trust it. Then store it somewhere you can reach quickly. The exercise walks you through making your first card, so go and find three pieces of writing you are proud of."
+    }
+  ],
+  "takeaways": [
+    "A style card is a short, reusable description of how you write, built from your own samples.",
+    "Observable habits such as sentence length, openings and banned words work. Adjectives do not.",
+    "Ask for a quote behind every trait so the card describes your writing, not flattery.",
+    "Test the card in a fresh chat and correct the card itself when a draft sounds wrong."
+  ],
+  "template": {
+    "title": "Style card builder",
+    "body": "[PASTE 3 TO 5 SAMPLES OF YOUR WRITING, SEPARATED BY A LINE OF DASHES]\n\nThe samples above are my own writing, all [TYPE OF WRITING, SUCH AS CLIENT EMAILS]. Analyze how I write, not what I write about.\n\nProduce a style card of at most 150 words covering: sentence length and rhythm, how I open and close, word choice, punctuation habits, humor, and things I never do.\n\nState each point as an observable habit another writer could follow. Support each with a short quote from the samples. Leave out any trait you cannot support with a quote. Then give the card again on its own, without the quotes, ready to paste."
+  },
+  "exercise": {
+    "task": "Gather three pieces of your own writing of the same kind, such as emails to clients or posts you published. Run the style card builder on them. Delete any trait you do not recognize. Then open a fresh chat, paste only the card, and ask for 100 words on a new topic. Note what sounds wrong and add or sharpen one rule in the card.",
+    "checklist": [
+      "All samples are the same kind of writing and are text you are happy with",
+      "Every line in the card is a habit you could check on the page",
+      "Each trait came with a quote from your samples",
+      "You tested the card in a fresh chat without the samples",
+      "You changed at least one rule after reading the test draft"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which line belongs in a style card that will actually change what the model writes?",
+      "options": [
+        "Opens with a question, never with a greeting",
+        "Writes in a warm, approachable and authentic voice",
+        "Sounds professional while staying conversational",
+        "Communicates clearly, with a strong personal touch"
+      ],
+      "answer": 0,
+      "why": "It names a habit the model can follow and you can verify on the page. The other three are adjectives that describe almost any writer and leave the default voice in place."
+    },
+    {
+      "q": "You test a new card in a fresh chat. The draft uses long, formal sentences you would never write. What should you do?",
+      "options": [
+        "Rewrite the draft by hand and leave the card as it is",
+        "Add the word casual to the first line of the card",
+        "Add a rule on sentence length and test again",
+        "Paste ten more samples into the test chat as backup"
+      ],
+      "answer": 2,
+      "why": "A wrong-sounding test draft points to a missing or fuzzy rule. Fixing the card with a concrete, checkable rule improves every future use, while fixing the draft helps once."
+    },
+    {
+      "q": "Why does the analysis prompt demand a quote from your samples for each trait?",
+      "options": [
+        "Quotes make the finished card longer and more detailed",
+        "It keeps each trait tied to your samples, not to generic praise",
+        "A model cannot analyze text unless it copies parts of it",
+        "Quoted text is given extra weight in all later prompts"
+      ],
+      "answer": 1,
+      "why": "Models readily describe a style in flattering generalities. Requiring evidence filters out traits that are not really in your writing."
+    }
+  ]
+}

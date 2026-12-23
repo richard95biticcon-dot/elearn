@@ -1,0 +1,146 @@
+{
+  "id": "m26-l04",
+  "title": "Reasoning Effort and Thinking Budgets",
+  "summary": "Choose how much a model thinks per task: high effort where reasoning decides the result, low where it only adds time and cost.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Reasoning Effort and Thinking Budgets",
+      "sub": "A dial for how hard the model thinks. Set it to fit the task.",
+      "narration": "Picture a bookkeeping firm that gives a reasoning model two jobs. First, label four thousand card transactions as travel, software, meals or other. Second, work out why a client's bank statement and ledger disagree by one thousand two hundred and forty dollars. The team runs both on maximum thinking. The labels take all night and the bill is painful. The reconciliation is excellent. One setting, two very different verdicts."
+    },
+    {
+      "type": "bigidea",
+      "text": "Thinking is a resource you spend. Spend it where the problem is hard.",
+      "sub": "More effort buys accuracy on hard tasks, and only cost on easy ones.",
+      "narration": "Many current models let you choose how much they reason before answering. The name varies: an effort level, a thinking budget in tokens, or an automatic mode where the model decides. Whatever it is called, the trade is the same. More thinking lets the model explore, check and correct itself. It also means more tokens generated, a longer wait and a higher bill. So the question is always whether the task repays it."
+    },
+    {
+      "type": "table",
+      "heading": "What the dial trades",
+      "columns": ["Effort", "You gain", "You pay"],
+      "rows": [
+        ["Low or off", "Fast, cheap answers", "Weaker on multi-step problems"],
+        ["Medium", "A sensible start for mixed work", "Moderate time and tokens"],
+        ["High", "More exploring and checking", "Slow replies, many thinking tokens"]
+      ],
+      "narration": "Low effort is quick and cheap, and it is enough for lookups, labels and simple rewrites. High effort gives the model room to work through problems with many steps, competing constraints or hidden traps. The middle is a reasonable starting point for mixed work. Thinking tokens are typically billed like output tokens, and you wait while they are produced, even when you never see them."
+    },
+    {
+      "type": "compare",
+      "heading": "Set effort per step, not per project",
+      "left": {
+        "label": "One setting for all",
+        "text": "Label 4,000 transactions: high effort\nReconcile the ledger: high effort\nDraft the client email: high effort\n\nCorrect, but slow, and most of the thinking went to labels that were never in doubt."
+      },
+      "right": {
+        "label": "Matched to the job",
+        "text": "Label 4,000 transactions: low effort\nReconcile the ledger: high effort\nDraft the client email: low or medium\n\nThe same quality on the reconciliation, and far less waiting on the easy steps."
+      },
+      "verdict": "Each step in a workflow gets the effort its difficulty deserves.",
+      "narration": "The firm's fix is simple. Labeling a coffee shop charge as meals does not get more correct with ten times the thought, so that step drops to low effort. The reconciliation keeps high effort, because it means comparing hundreds of entries, forming a theory and checking it. The client email sits in the middle. If your workflow has several steps, each one gets its own setting."
+    },
+    {
+      "type": "bullets",
+      "heading": "Signs a task deserves more thinking",
+      "items": [
+        "Several steps where an early slip ruins the result",
+        "Constraints that pull against each other",
+        "Numbers that must add up, or logic that must hold",
+        "Ambiguity the model has to resolve before acting",
+        "Test failures that look like rushed reasoning"
+      ],
+      "narration": "How do you tell which tasks are hard in the way thinking helps? Look for chains of steps where one early slip spoils everything. Constraints that compete. Arithmetic or logic that must hold together. Real ambiguity. And the strongest sign: failures in your tests where the model knew enough but jumped to an answer. One caution: thinking harder does not supply facts the model lacks."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Briefing a model that thinks for itself",
+      "parts": [
+        { "kind": "input", "text": "Above: the March bank statement and the ledger for Pryce Dental, each in its own tags." },
+        { "kind": "goal", "text": "Find out why the two closing balances differ by 1,240 dollars." },
+        { "kind": "constraints", "text": "Do not call an entry wrong without evidence from both files. Amounts are in dollars. Dates are written day first." },
+        { "kind": "check", "label": "What good looks like", "text": "A good answer names the specific entries that explain the whole difference, and their amounts sum to exactly 1,240." },
+        { "kind": "format", "text": "Give the explanation in three sentences first, then a table of the entries involved." }
+      ],
+      "narration": "When effort is high, the prompt changes shape. You do not need to tell a reasoning model to think step by step or script its method. Give it what the prompt on screen gives: the goal, the constraints and a description of what a good answer looks like. That last part matters most. A clear finish line, here amounts that sum to the exact difference, lets the model check its own work while it thinks."
+    },
+    {
+      "type": "steps",
+      "heading": "Find the right level with a small test",
+      "steps": [
+        { "title": "Pick 10 to 20 real cases", "text": "Mix easy ones with the hard ones that have gone wrong before." },
+        { "title": "Run two or three levels", "text": "Same prompt each time. Record accuracy, time and tokens used." },
+        { "title": "Find where gains stop", "text": "Choose the lowest level at which accuracy stops improving." },
+        { "title": "Recheck the output cap", "text": "Thinking may count against it. Leave room for the final answer." }
+      ],
+      "narration": "Take a handful of real cases, including ones that have gone wrong before. Run the same prompt at two or three effort levels and write down accuracy, time and tokens for each. Usually there is a point where more effort stops buying accuracy. Choose the lowest level that reaches it. Then check your output limit, since thinking may count against it. A thinking budget is usually a ceiling, not a quota the model must use up."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Effort trades accuracy on hard problems for time and tokens",
+        "Set it per step: low for labels, high for real reasoning",
+        "At high effort, give goal, constraints and what good looks like",
+        "Test two or three levels; pick the lowest that holds accuracy"
+      ],
+      "narration": "To sum up. Reasoning effort is a trade: better results on hard problems, paid for in time and tokens. Set it per step, low for simple labels and high where reasoning decides the outcome. At high effort, brief the model with the goal, the constraints and a clear picture of done. And choose the level by testing, taking the lowest one that keeps accuracy. The exercise has you run that comparison on a problem of your own."
+    }
+  ],
+  "takeaways": [
+    "More reasoning effort helps multi-step, constraint-heavy problems and costs time and tokens on every call.",
+    "Set effort per step. Simple labels and rewrites rarely improve with more thinking.",
+    "At high effort, state the goal, the constraints and what a good answer looks like. Skip scripted reasoning steps.",
+    "Test two or three levels on real cases and pick the lowest level where accuracy holds."
+  ],
+  "template": {
+    "title": "High-effort brief",
+    "body": "[PASTE THE MATERIAL FIRST, EACH PIECE IN ITS OWN TAGS]\n\nGoal: [THE OUTCOME YOU NEED, IN ONE OR TWO SENTENCES]\n\nConstraints:\n- [LIMIT OR RULE 1]\n- [LIMIT OR RULE 2]\n\nWhat a good answer looks like: [THE TEST A CORRECT ANSWER MUST PASS, FOR EXAMPLE TOTALS THAT MATCH OR EVERY CONSTRAINT MET]\n\nBefore you answer, check your result against that test. If it fails, keep working. If the material is not enough to reach a sound answer, say what is missing.\n\nFormat: [CONCLUSION FIRST, THEN SUPPORTING DETAIL IN THE SHAPE YOU NEED]"
+  },
+  "exercise": {
+    "task": "Pick one hard problem from your work with several constraints, or use the starter, plus one easy task such as labeling ten items. Run each twice: once with your tool's fastest or lowest-thinking option, and once with extended thinking or a reasoning model. Time each run and judge the answers. Then write a one-line rule for each task saying which effort level it should get and why.",
+    "starter": "Schedule 5 people into 3 shifts on Saturday. The morning and afternoon shifts need 2 people each; the evening needs 1. Ana cannot work mornings. Ben and Chidi cannot share a shift. Dee works at most one shift. Eli must work the morning. Nobody works more than 2 shifts. A correct answer meets every rule above. Give a valid schedule, or explain why none exists.",
+    "checklist": [
+      "You ran both tasks at a low and a high thinking setting",
+      "You recorded the time taken and whether each answer was correct",
+      "You can say whether extra thinking changed the result on the easy task",
+      "Your hard-problem prompt states what a correct answer must satisfy",
+      "You wrote a one-line effort rule for each task, with a reason"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A pipeline tags incoming receipts by category, then looks for possible duplicate payments across a quarter of records. Where does high reasoning effort belong?",
+      "options": [
+        "On the duplicate check, with tagging kept at low effort",
+        "On the tagging step, because it runs far more often",
+        "On both steps, so the whole pipeline is consistent",
+        "On neither step, since effort only affects speed"
+      ],
+      "answer": 0,
+      "why": "Cross-checking many records is multi-step reasoning that benefits from thinking. Simple tagging gains little, and it runs so often that extra effort is costly."
+    },
+    {
+      "q": "You raise effort from medium to high on a contract comparison task. Accuracy on your 20 test cases stays the same, and responses take much longer. What should you do?",
+      "options": [
+        "Keep high effort, since more thinking is always safer",
+        "Add think step by step so the extra effort counts",
+        "Go back to medium, where accuracy was the same",
+        "Raise the temperature to put the extra thinking to use"
+      ],
+      "answer": 2,
+      "why": "If accuracy does not improve, the extra effort only adds time and cost. The right level is the lowest one that keeps your results."
+    },
+    {
+      "q": "Which prompt addition best suits a model running at high reasoning effort?",
+      "options": [
+        "First list your steps, then follow them one by one, showing all work",
+        "A correct plan meets every constraint above and totals 40 hours",
+        "THINK VERY HARD. This is extremely important to my career",
+        "Answer in a single word, to keep the thinking time down"
+      ],
+      "answer": 1,
+      "why": "Reasoning models do their own planning. A clear statement of what a correct answer must satisfy gives them a target to check against while they think."
+    }
+  ]
+}

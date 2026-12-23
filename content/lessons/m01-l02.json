@@ -1,0 +1,137 @@
+{
+  "id": "m01-l02",
+  "title": "Tokens: How AI Reads Your Words",
+  "summary": "Learn what tokens are, how to estimate them, and how to budget long pasted material and long answers so nothing gets cut off.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Tokens: How AI Reads Your Words",
+      "sub": "The unit behind every limit, cost and wait.",
+      "narration": "You paste in a long report and the tool says the message is too long. Or you ask for a full manual and the answer stops in the middle of a sentence. Or a long reply takes ages to arrive. Three annoyances, one cause. The model does not measure text in pages or words. It measures in tokens, and everything it reads or writes draws on a token budget."
+    },
+    {
+      "type": "bigidea",
+      "text": "The model does not read letters or words. It reads tokens.",
+      "sub": "In English: roughly four characters, or three quarters of a word, per token.",
+      "narration": "Before a model sees your text, the text is chopped into tokens. A token is a small chunk: often a whole short word, sometimes a piece of a longer or rarer one, sometimes just punctuation. As a rule of thumb for English, one token is about four characters, or three quarters of a word. The exact split varies by model, and other languages and computer code often need more tokens for the same content."
+    },
+    {
+      "type": "table",
+      "heading": "A rough conversion for English",
+      "columns": ["Text", "Approximate tokens"],
+      "rows": [
+        ["A short common word", "1"],
+        ["75 words, a short paragraph", "100"],
+        ["750 words, a long article section", "1,000"],
+        ["A 3,000-word report", "4,000"],
+        ["A 30,000-word handbook", "40,000"]
+      ],
+      "narration": "You never need to count tokens by hand. You need a feel for scale. Take the word count and add a third. Seventy-five words is about a hundred tokens. A three thousand word report is about four thousand. If you only know the character count, divide by four. These are estimates, and estimates are all you need for planning."
+    },
+    {
+      "type": "bullets",
+      "heading": "What tokens control",
+      "items": [
+        "Limits: how much the model can take in, and how long one reply can be",
+        "Cost: developer pricing and plan usage allowances are counted in tokens",
+        "Speed: answers are written token by token, so long ones take longer",
+        "Both directions count: what you send and what you get back"
+      ],
+      "narration": "Tokens matter because three things are counted in them. Limits: there is a cap on how much a model can take in at once, and a separate cap on how long a single reply can be. Cost: developers pay per token, and on many chat plans heavy text uses up your allowance faster. And speed: an answer is produced one token after another, so a long one takes longer. Input and output both count."
+    },
+    {
+      "type": "compare",
+      "heading": "Budgeting the input",
+      "left": { "label": "Everything in", "text": "(all 2,400 reviews our shop has ever received pasted here)\n\nWrite a full report on everything customers think." },
+      "right": { "label": "What the task needs", "text": "(140 one-star and two-star reviews from the last 30 days pasted here)\n\nFrom the reviews above, list the five most common complaints, most frequent first. For each, give one short quote. Under 250 words." },
+      "verdict": "Send what the task needs. Ask for an answer of the size you will actually read.",
+      "narration": "Here is an online shop owner with a pile of customer reviews. The prompt on the left pastes every review ever received and asks for a report on everything. It may not fit at all. If it does, it is slow, and the open-ended request invites a sprawling answer. The prompt on the right sends only recent unhappy reviews, because the task is finding complaints, and it sets a size for the reply."
+    },
+    {
+      "type": "prompt",
+      "heading": "Budgeting the output: work in batches",
+      "label": "Prompt",
+      "text": "I need new descriptions for 80 products in my shop. We will do them in batches of 10 so every reply is complete.\n\nFor each product write 2 sentences, 40 words at most, warm and plain. Start with the product name.\n\nBatch 1 of 8:\n(10 product names and notes pasted here)\n\nFinish all 10, then stop and wait for the next batch.",
+      "notes": [
+        "Splits one huge answer into eight complete ones",
+        "A length limit per item keeps each batch small",
+        "Tells the model when to stop"
+      ],
+      "narration": "The same thinking applies to what you ask for. Eighty product descriptions in one reply is a long output, and long outputs are where answers can get cut off or rushed near the end. The prompt on screen breaks the job into batches of ten, gives each item a length limit and tells the model when to stop. If a reply ever does stop midway, ask it to continue from where it left off."
+    },
+    {
+      "type": "bullets",
+      "heading": "Two side effects worth knowing",
+      "items": [
+        "Exact letter and word counts are shaky: the model sees tokens, not characters",
+        "Treat a requested word count as a target, not a guarantee",
+        "Pasted clutter costs tokens too: signatures, menus, repeated headers"
+      ],
+      "narration": "Tokens also explain a couple of quirks. Because the model works with chunks and not individual letters, it can slip on tasks such as counting the letters in a word or hitting an exact word count. Ask for three hundred words and expect something close. And everything you paste is counted, including email signatures, website menus and repeated headers. Trimming that clutter leaves more of the budget for the material that matters."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "One token is roughly four characters or three quarters of a word",
+        "Tokens set the limits, the cost and the speed, in both directions",
+        "Paste what the task needs, and split big outputs into parts"
+      ],
+      "narration": "So, the essentials. A token is roughly four characters, or three quarters of an English word. Limits, cost and speed are all counted in tokens, for what you send and for what comes back. That gives you a budget: paste what the task needs, state the size of answer you want, and split big jobs into parts. In the exercise, you will estimate a real document and write a prompt that fits the budget."
+    }
+  ],
+  "takeaways": [
+    "Models read tokens: roughly four characters or three quarters of a word in English. It varies by model and language.",
+    "Limits, cost and speed are counted in tokens, for input and output alike.",
+    "Budget the input: paste the part the task needs, not everything you have.",
+    "Budget the output: state a length, and split very large jobs into batches."
+  ],
+  "template": {
+    "title": "Big job in batches",
+    "body": "I need to [TASK] for [NUMBER] [ITEMS]. We will work in batches of [BATCH SIZE] so every reply is complete.\n\nFor each item, produce: [WHAT TO WRITE, WITH A LENGTH LIMIT PER ITEM]\n\nBatch [BATCH NUMBER] of [TOTAL BATCHES]:\n[PASTE THE ITEMS FOR THIS BATCH]\n\nFinish every item in this batch. Then stop and wait for the next batch."
+  },
+  "exercise": {
+    "task": "Find a long text you have at hand: a report, an article or a long email thread of at least 2,000 words. Estimate its size in tokens with the rule of thumb (word count plus a third, or characters divided by four). Then write a prompt that pastes only the part your task needs and states how long the answer should be. Run it and check that the reply arrives complete.",
+    "checklist": [
+      "You wrote down a token estimate for the full text",
+      "Your prompt includes only the section the task needs",
+      "Your prompt states a length or an item count for the answer",
+      "The reply arrived complete, not cut off, and close to the size you asked for"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You want to paste a 6,000-word contract into a chat. Roughly how many tokens is that in English?",
+      "options": [
+        "About 1,500 tokens",
+        "About 4,500 tokens",
+        "About 8,000 tokens",
+        "About 24,000 tokens"
+      ],
+      "answer": 2,
+      "why": "At roughly three quarters of a word per token, add a third to the word count: 6,000 words is about 8,000 tokens. It is an estimate that varies by model."
+    },
+    {
+      "q": "You ask for a complete 40-page employee handbook in one reply. The answer stops halfway through section 5. What is the most likely cause and the best response?",
+      "options": [
+        "The reply hit its output limit, so ask for it one section at a time",
+        "The topic was flagged as sensitive, so rephrase it more politely",
+        "The model ran out of knowledge, so paste in more reference material",
+        "The prompt was too short, so add more detail about the company"
+      ],
+      "answer": 0,
+      "why": "A single reply has a maximum length in tokens. Asking for the handbook section by section keeps each reply inside that limit."
+    },
+    {
+      "q": "You need the main risks from a 300-page annual report. Which request is the most token-aware?",
+      "options": [
+        "Paste the whole report and ask for everything important it contains",
+        "Paste the whole report twice so the model reads it carefully",
+        "Paste nothing and ask what a report like this usually says",
+        "Paste the risk chapters and ask for five findings in 200 words"
+      ],
+      "answer": 3,
+      "why": "It sends only the material the task needs and sets a size for the answer, which respects the budget on both the input and the output side."
+    }
+  ]
+}

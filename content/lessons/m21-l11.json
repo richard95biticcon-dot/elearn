@@ -1,0 +1,155 @@
+{
+  "id": "m21-l11",
+  "title": "Choosing an Architecture",
+  "summary": "Match the shape of a task to the right workflow pattern with a decision table, and stop at the simplest design that passes your test.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Choosing an Architecture",
+      "sub": "Read the shape of the task, then pick the least design that does the job.",
+      "narration": "Ravi produces a weekly interview podcast. He wants show notes, three pull quotes and a newsletter blurb from each transcript. Fresh from learning six patterns, he sketches a design with an orchestrator, five workers and an evaluator loop. It looks impressive. It would also cost about ten calls an episode to solve problems he has not seen yet. The skill here is choosing the least architecture that does the job."
+    },
+    {
+      "type": "table",
+      "heading": "Shape to pattern: steps known in advance",
+      "columns": ["If the task...", "Use", "Watch for"],
+      "rows": [
+        ["Has fixed stages that feed each other", "Prompt chain", "Early errors flowing downstream"],
+        ["Arrives in distinct types", "Routing", "Wrong labels: add an unsure route"],
+        ["Has independent parts", "Sectioning", "A weak combine step"],
+        ["Needs a more trusted answer", "Voting", "Runs sharing a blind spot"],
+        ["Is too big for one careful pass", "Map-reduce", "Information lost at the seams"]
+      ],
+      "narration": "Start by reading the shape of the task. Fixed stages that feed each other point to a chain. Inputs that arrive in distinct types point to routing. Independent parts suggest sectioning, and a need for a more trusted answer suggests voting. An input too big for one careful pass calls for map-reduce. In all five, you know the steps before you see the input."
+    },
+    {
+      "type": "table",
+      "heading": "Shape to pattern: less fixed",
+      "columns": ["If the task...", "Use", "Watch for"],
+      "rows": [
+        ["Has parts you cannot list in advance", "Orchestrator and workers", "Thin briefs: review the plan"],
+        ["Has clear criteria; feedback helps", "Evaluator-optimizer loop", "No exit: set a round limit"],
+        ["Needs the model to pick each step", "Agent (next module)", "Harder to predict and check"]
+      ],
+      "narration": "Some shapes are less fixed. When you cannot list the parts until you see the request, an orchestrator plans them and workers carry them out. When you have clear criteria and feedback visibly improves the work, an evaluator loop fits. And when the model must choose each next step from what it finds, you are past workflows and into agents, the subject of the next module."
+    },
+    {
+      "type": "diagram",
+      "heading": "The ladder: start at the bottom",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Agent", "sub": "The model chooses every next step" },
+        { "label": "Orchestrator or evaluator loop", "sub": "The model shapes part of the path" },
+        { "label": "Parallel or map-reduce", "sub": "Several calls in a design you fixed" },
+        { "label": "Chain or route", "sub": "Two or three fixed steps" },
+        { "label": "One good prompt", "sub": "Start here" }
+      ],
+      "caption": "Each rung up adds calls, waiting and places to fail. Climb for a failure you have seen.",
+      "narration": "It helps to see the options as a ladder. One good prompt is the bottom rung. Each rung up adds calls, waiting and places to fail, and the top rungs also hand the model more of the decisions. The order is rough, but the habit is firm: start at the bottom, and climb one rung only when a test shows the rung below failing."
+    },
+    {
+      "type": "steps",
+      "heading": "Five questions, in order",
+      "steps": [
+        { "title": "Does one prompt pass?", "text": "Test a clear single prompt on a handful of real inputs. If it passes, stop." },
+        { "title": "What exactly fails?", "text": "Name it: one job done badly, a type mishandled, an input too long." },
+        { "title": "Which pattern targets it?", "text": "Choose the single pattern that addresses the failure you named." },
+        { "title": "Did it help?", "text": "Rerun the same inputs. Keep the new step only if results improve." },
+        { "title": "Where is the risk?", "text": "Add a gate or a human checkpoint where a mistake would be costly." }
+      ],
+      "narration": "In practice that is five questions in order. Does one clear prompt pass on a handful of real inputs? If so, stop. If not, what exactly fails? Then, which single pattern targets that failure? After adding it, did the same inputs come out better? And last, wherever a mistake would be costly, does a gate or a human checkpoint protect that step?"
+    },
+    {
+      "type": "compare",
+      "heading": "Ravi's podcast workflow",
+      "left": {
+        "label": "First sketch",
+        "text": "An orchestrator plans each episode. Five workers: summary, quotes, links, blurb, titles. An evaluator loop on every output. About ten calls an episode, designed before any failure was seen."
+      },
+      "right": {
+        "label": "After testing one prompt",
+        "text": "One prompt handled the show notes and blurb well. One failure: pull quotes were tidied up, not word for word. Fix: a two-step chain. Step 1 extracts exact quotes. Ravi confirms them with a search. Step 2 writes from the checked quotes."
+      },
+      "verdict": "Two calls and a ten-second check fixed the only problem that was real.",
+      "narration": "Back to Ravi. He set the big sketch aside and tested one prompt on three episodes. Show notes and blurb came out well. One thing failed: the pull quotes were tidied up, no longer the guest's exact words. That is a specific, observed failure, and it points to a small fix. Extract the quotes first, check them, then write."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ravi's two prompts",
+      "label": "Step 1, then Step 2",
+      "text": "STEP 1\n[episode transcript]\n\nFrom the transcript above, copy out the guest's 6 strongest quotes, word for word, each with its timestamp. Change nothing, not even filler words.\n\nCHECK: search the transcript for each quote.\n\nSTEP 2 (new chat)\n[checked quotes]\n[episode transcript]\n\nWrite show notes (5 bullets) and a 60-word newsletter blurb. Use 3 of the checked quotes as pull quotes, exactly as written.",
+      "notes": [
+        "Step 1 has one job: exact quotes",
+        "The gate is a plain text search",
+        "Step 2 may not alter the quotes"
+      ],
+      "narration": "Here are his two prompts. Step one copies quotes word for word. Ravi searches the transcript for each one, a ten-second gate. Step two writes from the checked quotes. A chain with one gate. Real workflows are usually like this: two or three patterns snapped together, such as a router in front of a chain, or a human checkpoint before anything is sent."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Match the pattern to the shape of the task",
+        "Add a step only for a failure you have seen",
+        "Combine patterns sparingly; guard the costly steps",
+        "The simplest design that passes wins"
+      ],
+      "narration": "Here is the whole lesson in a few lines. Match the pattern to the shape of the task and to a failure you have actually seen. Start with one prompt and climb only when a test tells you to. Combine patterns sparingly, and protect costly steps with a gate or a checkpoint. The simplest design that passes wins. In the exercise, you will test a single prompt on a real task and decide whether it needs anything more."
+    }
+  ],
+  "takeaways": [
+    "The shape of the task points to the pattern: stages, types, independent parts, size, or unknown parts.",
+    "Start with one prompt. Add a pattern only to fix a specific failure you have observed.",
+    "Each added step costs calls and waiting and adds a place to fail, so test that it helped.",
+    "Real workflows combine two or three patterns, with gates or checkpoints at the costly steps."
+  ],
+  "template": {
+    "title": "Architecture picker",
+    "body": "Help me choose the simplest design for an AI task. Do not recommend more steps than the evidence supports.\n\nTask: [WHAT GOES IN AND WHAT MUST COME OUT]\nInputs: [HOW LONG, HOW VARIED, HOW MANY]\nWhat I tried: [THE SINGLE PROMPT OR CURRENT SETUP]\nWhat fails, and how often: [THE SPECIFIC FAILURE YOU HAVE SEEN]\nCost of a mistake: [LOW, MEDIUM OR HIGH, AND WHY]\n\n1. Say whether improving the single prompt could fix this, and how.\n2. If not, name the one pattern that targets the failure: chain, routing, sectioning, voting, map-reduce, orchestrator and workers, or evaluator loop. Explain in two sentences.\n3. List the steps and what each hands to the next.\n4. Say where a gate or a human check belongs, if anywhere.\n5. Say what this design costs me compared with one prompt."
+  },
+  "exercise": {
+    "task": "Pick a real recurring task you would like AI to handle. Write one clear prompt for it and test it on three real inputs. Write down exactly what fails, if anything. Use the decision tables to pick the single pattern that targets that failure, write the prompts for it, and rerun the same three inputs. If nothing failed, write one sentence on why one prompt is enough.",
+    "checklist": [
+      "You tested a single prompt on real inputs before designing anything bigger",
+      "You named a specific, observed failure, or confirmed there was none",
+      "The pattern you chose targets that failure and nothing else",
+      "You reran the same inputs to compare the results",
+      "You can state what your design costs in extra calls and checks"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A law office wants AI help with incoming documents: leases, employment contracts and invoices each need a different checklist. A single long prompt mixes the checklists up. Which pattern targets this failure?",
+      "options": [
+        "Map-reduce, since legal documents tend to be long",
+        "Routing, since the inputs come in distinct types",
+        "Voting, since legal work calls for extra certainty",
+        "An evaluator loop, since quality matters so much"
+      ],
+      "answer": 1,
+      "why": "The observed failure is that different input types get the wrong treatment. A router that classifies the document and sends it to a type-specific prompt targets exactly that."
+    },
+    {
+      "q": "Your single prompt passes on all ten test inputs. A colleague suggests adding an evaluator loop \"to be safe\". What is the best response?",
+      "options": [
+        "Keep the single prompt until a test shows a failure",
+        "Add the loop, because extra checking never hurts results",
+        "Add the loop, but limit it to a maximum of ten rounds",
+        "Replace the prompt with an agent that decides for itself"
+      ],
+      "answer": 0,
+      "why": "Every added step brings cost, delay and a new place to fail. Without an observed failure there is nothing for the loop to fix, and its evaluator can introduce errors of its own."
+    },
+    {
+      "q": "A charity wants a workflow that takes any funder's call for proposals and produces a tailored application. Each funder asks for different sections. Which pattern fits the shape of this task?",
+      "options": [
+        "Sectioning with one fixed set of section prompts for all funders",
+        "A prompt chain that runs the same four stages for every funder",
+        "Orchestrator and workers, since the parts vary by input",
+        "Voting across three runs of one long prompt"
+      ],
+      "answer": 2,
+      "why": "The subtasks cannot be listed in advance because every funder's requirements differ. An orchestrator reads the call, decides the sections and writes a brief for each."
+    }
+  ]
+}

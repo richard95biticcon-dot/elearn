@@ -1,0 +1,142 @@
+{
+  "id": "m06-l11",
+  "title": "Options or a Decision?",
+  "summary": "Tell a request for a menu apart from a request for a commitment, and word each one so you get real variety or a defended pick.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Options or a Decision?",
+      "sub": "A menu and a commitment are different commands.",
+      "narration": "You ask an AI which of two things you should do, and it answers: both have merits, and the best choice depends on your priorities. Accurate, balanced and no use at all. Or the reverse happens. You wanted to see what was possible, and it handed you a single answer as if the matter were closed. Both times the model gave a reasonable reply to a command you did not quite give."
+    },
+    {
+      "type": "table",
+      "heading": "Three different commands",
+      "columns": ["Command", "You get", "Use it when"],
+      "rows": [
+        ["Give me options", "A menu. You choose.", "Taste decides, or you are still exploring"],
+        ["Pick one and defend it", "A commitment with reasons.", "The options are known and you need a call"],
+        ["Options, then recommend", "A menu plus a pick.", "You want range and a starting point"]
+      ],
+      "narration": "Asking for options and asking for a decision are different commands. A menu request returns a range and leaves the choosing to you. It suits early exploration and anything where your taste decides. A decision request returns one answer with reasons. It suits the moment when the options are on the table and you need a call. There is a hybrid too: options first, then a recommendation."
+    },
+    {
+      "type": "bigidea",
+      "text": "Ask for a menu and you get a menu. If you need a choice, command a choice.",
+      "sub": "Which should I pick is a question. Pick one is a command.",
+      "narration": "Why does a plain which should I choose so often produce a hedge? With little information about you, the balanced answer is the safe one, because it is never wrong. Assistants also often lean toward laying out considerations over taking a side. So a commitment has to be requested in so many words. Choose one. Do not give me a list. Tell me what you would do in my position, and why."
+    },
+    {
+      "type": "prompt",
+      "heading": "A menu request, done properly",
+      "label": "Prompt",
+      "text": "Give me ten name ideas for a podcast about the history of everyday objects: zips, teabags, traffic lights.\n\nMake them differ from each other: three playful, three plain and descriptive, two one-word names, two that would surprise me.\nOne line each: the name and a six-word reason.\nDo not rank them or pick a favorite.",
+      "notes": [
+        "A count and a spread, so the options really differ",
+        "Short entries that are easy to scan",
+        "No ranking: the choosing stays with you"
+      ],
+      "narration": "Rae is launching a podcast about the history of everyday objects and needs a name. That is a question of taste, so she asks for a menu. A good menu request does three things. It sets a count. It asks for spread, because ten variations of one idea is not a real choice. And it tells the model not to pick, so the list arrives without a favorite already chosen for her."
+    },
+    {
+      "type": "chat",
+      "heading": "From hedge to commitment",
+      "turns": [
+        { "role": "user", "text": "Should I publish weekly or every two weeks?" },
+        { "role": "ai", "text": "Both schedules have advantages. Weekly builds a listening habit faster, while every two weeks is easier to sustain. The right choice depends on your goals and available time." },
+        { "role": "user", "text": "I have five free hours a week and an episode takes eight. Pick one, give your main reason, and tell me what would change your mind." },
+        { "role": "ai", "text": "Every two weeks. At eight hours an episode and five free hours a week, weekly is not sustainable. I would change my mind if you got production under five hours an episode." }
+      ],
+      "narration": "A few weeks later Rae has a different problem: how often to publish. Her bare question gets the classic hedge. Notice that the hedge is honest. The model knew nothing about her. The second message supplies two numbers and commands a choice, and the answer commits in its first three words. It also says what would reverse the decision, which tells Rae exactly which assumption to check."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A decision request, labeled",
+      "parts": [
+        { "kind": "context", "text": "I'm launching a podcast about the history of everyday objects. I have a full-time job and about five free hours a week. Each episode takes me roughly eight hours to research and record." },
+        { "kind": "task", "text": "Should I publish weekly or every two weeks? Pick one." },
+        { "kind": "constraints", "label": "Commitment", "text": "Do not answer that it depends. If you need a fact to decide, ask me for it first." },
+        { "kind": "format", "text": "Give your choice in the first sentence, then your three strongest reasons." },
+        { "kind": "check", "label": "Stress test", "text": "Then give the best argument against your choice and say what would change your mind." }
+      ],
+      "narration": "For a decision that matters, build the request in full. Context comes first, because a pick is only as good as the facts behind it. Then the command to choose one, and a line that closes the it depends exit while leaving a door open for a question. Then the format: choice first, reasons after. Last comes a stress test, the best argument against, so you see the weak side before you commit."
+    },
+    {
+      "type": "bullets",
+      "heading": "Before you trust a pick",
+      "items": [
+        "A pick made without your context is a coin flip with reasons attached",
+        "Ask for the case against, and what would change its mind",
+        "Ask again in a fresh chat: if the pick flips, it is a close call",
+        "The model recommends. You decide, and you own the result."
+      ],
+      "narration": "A commitment from a model is an input, not a verdict. A few checks keep it honest. Make sure the decision used your facts, since a pick made without context is a coin flip with reasons attached. Ask for the case against. And for anything important, ask again in a fresh chat. Models can give different answers to the same prompt, so if the pick flips, you have learned it is a close call. Either way, the decision stays yours."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Menu: a count, real spread, no ranking",
+        "Decision: context, pick one, reasons, the case against",
+        "A hedge usually means missing facts or a missing command",
+        "Treat the pick as input; the decision is yours"
+      ],
+      "narration": "Keep this. Decide first whether you want a menu or a commitment, then word it that way. For a menu, ask for a count and real spread. For a decision, give your context, command a single pick, and ask for the reasons and the case against. In the exercise you will take one real choice of your own and run it both ways."
+    }
+  ],
+  "takeaways": [
+    "Give me options and pick one are different commands. Decide which you need before you write.",
+    "A good menu request sets a count, asks for real variety and tells the model not to choose.",
+    "A good decision request gives context, commands one pick, and asks for reasons and the case against.",
+    "A model's pick is an input to your decision, not a replacement for it."
+  ],
+  "template": {
+    "title": "Pick one and defend it",
+    "body": "Context: [YOUR SITUATION, GOAL AND THE FACTS THAT MATTER]\n\nOptions:\n1. [OPTION A]\n2. [OPTION B]\n3. [OPTION C, IF ANY]\n\nPick one. Do not answer that it depends: if you need a fact to decide, ask me for it first.\nGive your choice in the first sentence, then your [NUMBER] strongest reasons.\nThen give the best argument against your choice and say what would change your mind."
+  },
+  "exercise": {
+    "task": "Take a real choice you are facing with two or three options, such as which course to take, which tool to buy or how to spend a free weekend. First write a menu prompt that asks for more options with real variety and no ranking. Then write a decision prompt that gives your context and commands one pick, with reasons and the case against. Run both in any AI chat tool and compare.",
+    "starter": "Which is better for me, [OPTION A] or [OPTION B]?",
+    "checklist": [
+      "Your menu prompt sets a count and asks for options that differ from each other",
+      "Your decision prompt includes at least three facts about your situation",
+      "It commands a single pick and asks for the strongest argument against it",
+      "The decision reply names its choice in the first sentence, with no it-depends hedge"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are planning a logo and want to see a range of directions before your own taste narrows them down. Which command fits?",
+      "options": [
+        "Tell me which logo style is the best one for my company.",
+        "Pick the right logo direction and then defend it in three short points.",
+        "Describe six logo directions that clearly differ from each other.",
+        "Decide on my logo style so I can brief the designer today."
+      ],
+      "answer": 2,
+      "why": "When your taste will make the final call, you need a menu with real variety. The other options ask the model to choose for you."
+    },
+    {
+      "q": "You ask \"Should we launch in March or September?\" and get \"each has advantages, it depends on your priorities.\" What is the most effective follow-up?",
+      "options": [
+        "Ask the same question again with the word please added",
+        "Tell the model that its previous answer was unhelpful",
+        "Ask for a longer list of advantages for each month",
+        "Give your key facts and say: pick one, with your main reason"
+      ],
+      "answer": 3,
+      "why": "A hedge usually signals missing context or a missing command to commit. Supplying facts and asking for one pick addresses both."
+    },
+    {
+      "q": "A model recommends option B with three convincing reasons. The decision is important. What is a sensible next step?",
+      "options": [
+        "Ask for the strongest case against B and what would change its mind",
+        "Accept it at once, since three good reasons show the model is certain",
+        "Ask it to restate the same three reasons with more enthusiasm",
+        "Discard the answer, since models cannot help with any decision"
+      ],
+      "answer": 0,
+      "why": "Convincing reasons can be produced for almost any option. The case against, and the conditions that would reverse the pick, show how solid it is."
+    }
+  ]
+}

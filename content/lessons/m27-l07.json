@@ -1,0 +1,153 @@
+{
+  "id": "m27-l07",
+  "title": "Capstone 3: Build an Eval Suite",
+  "summary": "Guided project: define criteria, assemble a twenty-case test set, write a judge prompt and use them to compare two versions of a prompt.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Capstone 3: Build an Eval Suite",
+      "sub": "Criteria, twenty cases, a judge prompt and a fair comparison of two versions.",
+      "narration": "You rewrite a prompt, and the new output looks better. You ship it. A week later someone finds it now invents features that were never built. Looking better on one example told you almost nothing. This final capstone builds the tool that replaces the gut check: a small eval suite, so that the question of which version is better gets an answer you can show to someone else."
+    },
+    {
+      "type": "diagram",
+      "heading": "The four parts of the suite",
+      "layout": "flow",
+      "nodes": [
+        { "label": "1. Criteria", "sub": "What good means, in checkable terms" },
+        { "label": "2. Test set", "sub": "Twenty inputs, saved and reused" },
+        { "label": "3. Grading", "sub": "Code checks plus a judge prompt" },
+        { "label": "4. Comparison", "sub": "Version A against version B, same cases" }
+      ],
+      "caption": "Build them in this order. The criteria shape everything after.",
+      "narration": "The suite has four parts, each from the evaluation module: criteria that define good in checkable terms, a test set of twenty saved inputs, a way to grade that mixes simple checks with a judge prompt, and a comparison of two prompt versions over the same cases. My running example is a prompt that turns a developer's change log into release notes for customers. Pick a prompt of your own that matters."
+    },
+    {
+      "type": "table",
+      "heading": "Stage 1: criteria you can check",
+      "columns": ["Criterion", "Pass means", "Graded by"],
+      "rows": [
+        ["Faithful", "Mentions nothing that is absent from the change log", "Judge prompt"],
+        ["Breaking changes first", "Any breaking change appears in the first line", "Judge prompt"],
+        ["Plain language", "No ticket numbers or internal code names", "Pattern search"],
+        ["Length", "120 words or fewer", "Word count"]
+      ],
+      "narration": "Stage one. Write three to five criteria, each worded as a pass or fail test. A vague word such as faithful becomes a question: does the output mention anything the change log does not? Then decide how each is graded. Anything countable or searchable, such as length or a banned term, is checked by code or a plain search, which is cheap and exact. Save the judge prompt for criteria that need reading comprehension."
+    },
+    {
+      "type": "bullets",
+      "heading": "Stage 2: a twenty-case test set",
+      "items": [
+        "10 typical: ordinary change logs of varied length",
+        "6 edge: empty log, one-line log, breaking change buried mid-list",
+        "4 adversarial: a log containing an instruction, or misleading jargon",
+        "For every case: one line on what a correct output must contain"
+      ],
+      "narration": "Stage two is the test set. Twenty cases can be built in one sitting and still show patterns. Take about half from typical inputs. Add edge cases: an empty log, a one-liner, a breaking change hidden in the middle. Add a few adversarial ones, such as a log that contains an instruction. Next to each case, note what a correct output must include. Use real inputs where you can, with private details removed."
+    },
+    {
+      "type": "prompt",
+      "heading": "Stage 3: the judge prompt",
+      "label": "Judge prompt",
+      "text": "You are grading release notes against one criterion.\n\n<change_log>\n{{change_log}}\n</change_log>\n<release_notes>\n{{release_notes}}\n</release_notes>\n\nCriterion: Faithful. The notes mention no feature, fix or change that is absent from the change log.\n\nFirst list each claim in the notes and whether the change log supports it.\nThen give the verdict alone on the last line: PASS or FAIL.\nIf the notes are empty, the verdict is FAIL.",
+      "notes": [
+        "One criterion per judge call",
+        "Evidence first, verdict last",
+        "A binary result is easy to count"
+      ],
+      "narration": "Stage three is the judge. The prompt on screen grades one criterion, which keeps the judgment sharp. It gets the original input and the output in separate tags. It lists the evidence before the verdict, so the grade follows from the checking, and the verdict is pass or fail, which is easy to count. Before you trust it, grade five outputs yourself. Where you and the judge disagree, fix the judge's wording first."
+    },
+    {
+      "type": "compare",
+      "heading": "Stage 4: the comparison",
+      "left": {
+        "label": "Version A, passes of 20",
+        "text": "Faithful: 16\nBreaking changes first: 12\nPlain language: 19\nLength: 20"
+      },
+      "right": {
+        "label": "Version B, passes of 20",
+        "text": "Faithful: 19\nBreaking changes first: 19\nPlain language: 18\nLength: 14"
+      },
+      "verdict": "B fixed two problems and created one. Now you know which.",
+      "narration": "Stage four. Run both versions over all twenty cases with the same settings, and grade them the same way. Read the results by criterion, never as one blended score. Here version B is more faithful and far better on breaking changes, and it has started running long. You would have missed that regression by eye. With twenty cases, trust large gaps and treat a difference of one or two as noise."
+    },
+    {
+      "type": "steps",
+      "heading": "Read the failures, then decide",
+      "steps": [
+        { "title": "Open every failing case", "text": "Read the actual output, not only the verdict." },
+        { "title": "Sort failures by cause", "text": "Prompt problem, judge problem, or an unfair test case." },
+        { "title": "Fix one thing", "text": "Make version C with a single change aimed at the biggest cause." },
+        { "title": "Re-run the full set", "text": "Same twenty cases. Keep the results as your new baseline." }
+      ],
+      "narration": "The numbers point you to the failures, and reading them tells you why. Sort each failed case: the prompt got it wrong, the judge got it wrong, or the test case was unfair. Fix the largest cause with a single change, call it version C, and run all twenty again. Save every result. The suite is now your regression test, ready for the next edit or the next model update."
+    },
+    {
+      "type": "recap",
+      "heading": "The standard to hit",
+      "items": [
+        "Three to five pass or fail criteria, each with a grading method",
+        "Twenty saved cases: typical, edge and adversarial",
+        "A judge prompt checked against your own grades",
+        "A per-criterion table for two versions, and a written decision"
+      ],
+      "narration": "The standard for this capstone: three to five pass or fail criteria, twenty saved cases, a judge prompt whose verdicts you have checked against your own, and a per-criterion table for two versions, with a written decision about which you keep and why. All of it can be done by hand with a chat tool and a spreadsheet. You will finish with evidence where most people have a hunch."
+    }
+  ],
+  "takeaways": [
+    "An eval suite has four parts: checkable criteria, a saved test set, a grading method and a comparison.",
+    "Grade countable things with code or search. Use a judge prompt only where reading comprehension is needed.",
+    "Check the judge against your own grades before you trust its verdicts.",
+    "Compare versions by criterion, read the failing cases, and treat small gaps on twenty cases as noise."
+  ],
+  "template": {
+    "title": "Single-criterion judge prompt",
+    "body": "You are grading one output against one criterion.\n\n<input>\n[THE ORIGINAL INPUT GIVEN TO THE PROMPT UNDER TEST]\n</input>\n<output>\n[THE OUTPUT TO GRADE]\n</output>\n\nCriterion: [NAME]. [PASS CONDITION IN ONE CHECKABLE SENTENCE]\n\nFirst list the evidence: [WHAT TO CHECK, SUCH AS EACH CLAIM AND WHETHER THE INPUT SUPPORTS IT].\nThen write the verdict alone on the last line: PASS or FAIL.\nIf [THE OUTPUT IS EMPTY OR CANNOT BE GRADED], the verdict is FAIL.\nJudge only this criterion. Ignore every other quality of the output."
+  },
+  "exercise": {
+    "task": "Build an eval suite for a prompt that matters to you. Write three to five pass or fail criteria and choose how each is graded. Assemble twenty test inputs: about ten typical, six edge and four adversarial. Write a judge prompt for one criterion and check it against your own grades on five outputs. Run two versions of your prompt over all twenty cases, fill in a per-criterion table and write down which version you keep and why. A spreadsheet helps.",
+    "starter": "Below are a prompt I want to evaluate and three real inputs for it. Propose 20 test inputs as a table: 10 typical, 6 edge cases and 4 adversarial. For each, add one line on what a correct output must contain. Vary the length and difficulty. Do not write the outputs.\n\n<prompt>\n[PASTE PROMPT]\n</prompt>\n\n<real_inputs>\n[PASTE THREE REAL INPUTS]\n</real_inputs>",
+    "checklist": [
+      "Each criterion is a pass or fail test that two people would grade the same way",
+      "The test set has twenty saved cases, including edge and adversarial ones",
+      "Your judge agreed with your own grades on at least four of five outputs",
+      "Both versions ran on the same cases with the same settings",
+      "Your decision cites the per-criterion table and at least one failure you read"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Version B passes more checks in total than version A, but on the length criterion it dropped from 20 passes to 14. What should you conclude?",
+      "options": [
+        "B is simply better, because the total is what counts",
+        "The length criterion must be badly written, so drop it",
+        "The judge prompt is unreliable and should be replaced",
+        "B gained on some criteria and regressed on length"
+      ],
+      "answer": 3,
+      "why": "A blended total hides trade-offs. Reading by criterion shows that B gained in some areas and lost on length, which tells you exactly what to fix next."
+    },
+    {
+      "q": "You are deciding how to grade four criteria. Which one is best checked by code rather than by a judge prompt?",
+      "options": [
+        "The summary captures the customer's main complaint",
+        "The reply has a tone that suits an upset reader",
+        "The output is valid JSON with all five required fields",
+        "The explanation would make sense to a beginner"
+      ],
+      "answer": 2,
+      "why": "Whether JSON parses and contains the required fields is exact and mechanical, so code checks it cheaply and reliably. The other three need reading comprehension."
+    },
+    {
+      "q": "Your judge prompt passes an output that you would clearly fail. What do you do first?",
+      "options": [
+        "Trust the judge, since it is more consistent than a person",
+        "Fix the judge's wording, then re-check on graded examples",
+        "Remove that case from the test set to keep results clean",
+        "Switch every criterion to a one to ten scale for more detail"
+      ],
+      "answer": 1,
+      "why": "A judge is a prompt like any other and has to be tested. When it disagrees with a careful human grade, fix its criterion wording and confirm on examples you have graded yourself."
+    }
+  ]
+}

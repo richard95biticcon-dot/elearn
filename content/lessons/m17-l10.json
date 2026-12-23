@@ -1,0 +1,145 @@
+{
+  "id": "m17-l10",
+  "title": "Context Files: Standing Instructions for Projects",
+  "summary": "Write a short, current context file that gives an AI tool the stable facts, conventions and commands for a project in every session.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Context Files: Standing Instructions for Projects",
+      "sub": "Write it once. The tool loads it every session.",
+      "narration": "Every morning, a developer opens her coding assistant and types the same paragraph. This is the booking site for a climbing gym. Run the tests before you finish. Leave the generated folder alone. Prices are stored in cents. Every morning the assistant has forgotten all of it. She is doing by hand what a context file does automatically."
+    },
+    {
+      "type": "table",
+      "heading": "One idea, several names",
+      "columns": ["Tool", "Typical name"],
+      "rows": [
+        ["Claude Code", "CLAUDE.md"],
+        ["Many other coding agents", "AGENTS.md"],
+        ["AI code editors", "Rules files"],
+        ["Chat assistants", "Custom or project instructions"]
+      ],
+      "narration": "A context file is a file of standing instructions that a tool loads into the context at the start of every session. Claude Code reads the claude dot M D file. A growing number of coding agents read an agents dot M D file. AI code editors have rules files. Chat assistants have custom instructions and project instructions, the same idea behind a settings screen. Names and locations differ by tool. The writing advice does not."
+    },
+    {
+      "type": "bullets",
+      "heading": "What belongs in a context file",
+      "items": [
+        "Stable facts: what the project is and how it is laid out",
+        "Conventions: naming, style and patterns to follow",
+        "Commands: how to run, test and build",
+        "Known traps: what a newcomer would get wrong"
+      ],
+      "narration": "For the contents, picture a capable new colleague on day one, and ask what they could not work out from reading the project. What the project is. The conventions the team follows. The exact commands to run and test it. And the traps: things that look wrong but are deliberate, or mistakes every newcomer makes once. One test covers every line. Would the AI get this wrong, or waste time, without being told?"
+    },
+    {
+      "type": "prompt",
+      "heading": "A context file that earns its place",
+      "label": "AGENTS.md",
+      "text": "# Ridgeline Climbing booking site\n\nWeb app where members book classes and day passes.\n\n## Commands\n- Run locally: npm run dev\n- Tests: npm test (run before calling a task done)\n\n## Conventions\n- TypeScript only. No new JavaScript files.\n- Money is stored in cents as integers, to avoid rounding errors.\n- Dates: use the helpers in lib/dates so time zones stay correct.\n\n## Do not edit\n- generated/ is built by a script. Change schema.yaml instead.",
+      "notes": [
+        "Commands are exact and ready to run",
+        "Rules carry their reason",
+        "Readable in under a minute"
+      ],
+      "narration": "Here is a file that passes that test. It opens with one sentence about the project. The commands are exact, ready to run. Each convention comes with its reason, so the model can apply it sensibly to cases the file never mentions. And the last rule says what to do as well as what to leave alone. The whole file takes less than a minute to read, which is the right size to aim for."
+    },
+    {
+      "type": "compare",
+      "heading": "What to leave out",
+      "left": {
+        "label": "Bloated",
+        "text": "Full API documentation, pasted in\nThe history of the project\nThis week's task list\nOne style rule, repeated five times in capitals\n\"You are a world-class engineer\"\nA key for the staging server"
+      },
+      "right": {
+        "label": "Lean",
+        "text": "One line: API details are in docs/api.md\nNo history\nTasks go in the task prompt\nEach rule once, calmly, with its reason\nNo flattery\nNo secrets, ever"
+      },
+      "verdict": "Every line loads in every session. Each one has to earn that.",
+      "narration": "What you leave out matters as much. Every line is loaded in every session, so every line spends budget and competes with the lines that count. On the left: pasted documentation, project history, this week's tasks, a rule shouted five times, flattery and a secret key. The lean version points to the documentation so the agent can open it when needed. It never contains secrets, because the file is shared and sent to a model provider."
+    },
+    {
+      "type": "bigidea",
+      "text": "A stale line in a context file gets followed faithfully, every session.",
+      "sub": "Out of date is worse than missing.",
+      "narration": "One risk is specific to context files. The model cannot know that a command was renamed last month. It will run the old one, with complete confidence, because the file told it to. A missing line costs you a reminder. A wrong line costs you a mistake in every session until someone notices. So when a convention changes, update the file as part of the same change."
+    },
+    {
+      "type": "steps",
+      "heading": "Start small, then maintain it",
+      "steps": [
+        { "title": "Begin with a few lines", "text": "What the project is, and how to run and test it." },
+        { "title": "Add from real mistakes", "text": "Corrected the same thing twice? That is a new line." },
+        { "title": "Prune regularly", "text": "Delete lines that are stale or no longer change behavior." },
+        { "title": "Review changes", "text": "In a shared project, treat edits to the file like any other change." }
+      ],
+      "narration": "Start with a few lines: what the project is and how to run and test it. Some tools can draft a first version by reading the project, and that draft usually needs cutting. When you correct the same thing twice, add a line. Prune regularly, and in a shared project, review edits to the file like any other change. If you do not code, the same approach works for project instructions in a chat assistant."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A context file is standing instructions, loaded every session",
+        "Fill it with stable facts, conventions, commands and traps",
+        "Short: every line is paid for each time",
+        "Current: stale lines are obeyed"
+      ],
+      "narration": "The points to keep. A context file holds standing instructions that load every session. Fill it with stable facts, conventions, commands and known traps. Keep it short, because each line is paid for every time, and keep it current, because stale lines are obeyed. In the exercise, you will write one for a real project in a hundred and fifty words or fewer and test it in a fresh session."
+    }
+  ],
+  "takeaways": [
+    "Context files such as CLAUDE.md, AGENTS.md, rules files and custom instructions load automatically each session.",
+    "Include what a capable newcomer could not guess: project facts, conventions, exact commands, known traps.",
+    "Keep it short. Point to long documentation instead of pasting it, and never include secrets.",
+    "Keep it current. Update the file whenever a convention or command changes."
+  ],
+  "template": {
+    "title": "Context file skeleton",
+    "body": "# [PROJECT NAME]\n\n[ONE OR TWO SENTENCES ON WHAT THIS PROJECT IS AND WHO IT IS FOR]\n\n## Commands\n- Run: [COMMAND]\n- Test: [COMMAND] (run before calling a task done)\n\n## Conventions\n- [CONVENTION, WITH A SHORT REASON]\n- [CONVENTION, WITH A SHORT REASON]\n\n## Watch out\n- [KNOWN TRAP, AND WHAT TO DO INSTEAD]\n\n## More detail\n- [TOPIC]: see [FILE OR LINK]"
+  },
+  "exercise": {
+    "task": "Write a context file for a project you return to often. If you code, write an AGENTS.md or CLAUDE.md for one repository. If you do not, write project or custom instructions for a recurring job such as a newsletter or client reports. Limit yourself to 150 words: what the project is, the conventions to follow, the commands or steps to use and one known trap. Then start a new session and give a small task without repeating any of it.",
+    "checklist": [
+      "The file is 150 words or fewer",
+      "Every line is something the AI would get wrong or waste time on without it",
+      "Rules say what to do and include a short reason",
+      "It contains no secrets, no one-off tasks and no pasted documentation",
+      "In a fresh session the AI followed at least one convention without a reminder"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which line most deserves a place in a project's context file?",
+      "options": [
+        "Today, fix the typo on the pricing page",
+        "You are the best programmer in the world",
+        "Run npm test before reporting a task as finished",
+        "The full text of the framework's documentation"
+      ],
+      "answer": 2,
+      "why": "It is a stable, project-specific command the tool needs in every session. The others are a one-off task, flattery, and bulk reference that should be pointed to instead of loaded."
+    },
+    {
+      "q": "Your team's context file has grown to nine pages, and the agent has started ignoring some of its rules. What is the best response?",
+      "options": [
+        "Cut it to the lines that change behavior, and point to the rest",
+        "Add a line at the very top saying that all of the rules are critical",
+        "Repeat each of the ignored rules three times throughout the file",
+        "Split it into nine files and load all of them in every session"
+      ],
+      "answer": 0,
+      "why": "Every line is loaded each session and competes for attention. A short file of high-value rules is followed more reliably than a long one."
+    },
+    {
+      "q": "The test command was renamed two weeks ago, but the context file still lists the old one. What is the likely effect?",
+      "options": [
+        "The agent spots the mismatch and silently uses the new command",
+        "Nothing, because context files are read only once, at install",
+        "The tool refuses to start until the file is corrected",
+        "The agent runs the old command, because the file tells it to"
+      ],
+      "answer": 3,
+      "why": "Standing instructions are followed as written. The model cannot tell from the file that a line is stale, so outdated entries cause confident mistakes."
+    }
+  ]
+}

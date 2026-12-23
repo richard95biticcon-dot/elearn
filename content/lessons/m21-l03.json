@@ -1,0 +1,147 @@
+{
+  "id": "m21-l03",
+  "title": "Routing",
+  "summary": "Build a router that classifies each input and sends it to a specialized prompt, with an unsure route and a way to test the labels.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Routing",
+      "sub": "Decide what kind of input arrived, then run the prompt built for it.",
+      "narration": "A meal-kit company answers customer messages with one big prompt. It holds refund rules, delivery rules, cooking tips and a cancellation script. Last week a customer asked how long to roast the squash and received an apology and a five dollar credit. The prompt was not short of instructions. It had too many, all active at once. Routing fixes that by deciding first what kind of message has arrived."
+    },
+    {
+      "type": "diagram",
+      "heading": "A router and its routes",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Router", "sub": "Reads the message, returns one label" },
+        { "label": "Delivery prompt", "sub": "Late, missing or damaged box" },
+        { "label": "Billing prompt", "sub": "Charges, refunds, payment" },
+        { "label": "Cooking prompt", "sub": "Recipes and substitutions" },
+        { "label": "Cancel prompt", "sub": "Pause, skip or end a plan" },
+        { "label": "Unsure", "sub": "Goes to a person" }
+      ],
+      "caption": "One message in, one label out, one specialized prompt runs.",
+      "narration": "Routing is a two-stage design. A first step, the router, reads the input and classifies it. That label decides which specialized prompt runs next. Only one branch runs for each message. A delivery complaint never meets the cooking tips, and a recipe question never meets the refund policy. Each branch can be short, because it handles one kind of case."
+    },
+    {
+      "type": "prompt",
+      "heading": "The router prompt",
+      "label": "Router prompt",
+      "text": "Classify the customer message below into exactly one category.\n\ndelivery: late, missing or damaged box\nbilling: charges, refunds, payment methods\ncooking: recipes, ingredients, substitutions\ncancel: pausing, skipping or ending a plan\nunsure: none of these fits, or you cannot tell\n\nIf two fit, choose the one that caused the problem.\nReply with the category word only.\n\n<message>\nBox came a day late and the fish was warm. I want my money back.\n</message>",
+      "notes": [
+        "Every category has a one-line definition",
+        "A tie-break rule for messages that fit two",
+        "\"unsure\" is a real route, not a failure"
+      ],
+      "narration": "Here is the router. It does one small job: choose a label. Every category has a one-line definition, because names alone are ambiguous. There is a tie-break rule for messages that fit two. The message on screen mentions a late box and a refund, and the rule settles it: the cause is delivery. And there is an unsure category, so the router is never forced to guess."
+    },
+    {
+      "type": "compare",
+      "heading": "What runs after the label",
+      "left": {
+        "label": "One prompt for everything",
+        "text": "You are Fresh Crate support. If the box is late, apologize and offer credit. If the customer asks about a charge, explain billing. If they ask about a recipe, give cooking advice. If they want to cancel, offer a pause first. Always be warm. Always mention the refund policy. Keep it short. Plus 30 more rules."
+      },
+      "right": {
+        "label": "The delivery route only",
+        "text": "You handle delivery problems for Fresh Crate. Apologize once, plainly. If food arrived warm or damaged: tell the customer not to eat it, and offer a full refund or a replacement box, their choice. If the box was late but fine: offer a 10 dollar credit. Ask for the order number if it is missing. Under 120 words."
+      },
+      "verdict": "A prompt for one kind of case is shorter, easier to test and safer to change.",
+      "narration": "Now compare what runs after the label. On the left, the old approach: every rule for every case in one prompt. On the right, the delivery route alone. It contains the delivery rules and nothing else, so it fits in a few lines. When the company changes its billing policy, it edits the billing prompt, and there is no way for that edit to disturb delivery answers."
+    },
+    {
+      "type": "chat",
+      "heading": "One message, two prompts",
+      "turns": [
+        { "role": "user", "text": "Box came a day late and the fish was warm. I want my money back." },
+        { "role": "tool", "text": "Router returns: delivery" },
+        { "role": "ai", "text": "I'm sorry your box arrived late and warm. Please don't eat the fish. I can refund the full box or send a replacement this week, whichever you prefer. Could you send me your order number so I can sort this out today?" }
+      ],
+      "narration": "Here is one message going through. The customer writes in. The router returns a single word. The delivery prompt writes the reply. The customer sees one answer and never knows two prompts ran. By hand, you paste the message into your router chat, read the label, then paste the message into the matching saved prompt. A no-code automation tool does it with a classify step and a branch."
+    },
+    {
+      "type": "bullets",
+      "heading": "A router you can trust",
+      "items": [
+        "Categories with clear edges, each defined in one line",
+        "A tie-break rule for messages that fit two",
+        "An unsure route to a person or a general prompt",
+        "A test set: 20 real messages with your own labels"
+      ],
+      "narration": "The router is a single point of failure. A wrong label sends the message down the wrong path, and that path answers with confidence. So give categories clear edges, add the tie-break rule, and send unsure cases to a person or a general prompt. Then test the router alone: label twenty real messages yourself, run them, and compare. Add examples for the ones it misses."
+    },
+    {
+      "type": "bigidea",
+      "text": "Routing gives each kind of input the prompt, and even the model, that suits it.",
+      "sub": "If your inputs are all alike, you do not need a router.",
+      "narration": "Routes do not have to be topics. You can route by difficulty, sending common simple questions down a fast, cheap path and hard ones to a more capable model or a person. You can route by language or urgency. And when your inputs are all much alike, do not route at all. The router would be one more call and one more way to be wrong."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Classify first, then run the one prompt built for that type",
+        "Separate prompts stop rules for different cases interfering",
+        "Give the router definitions, a tie-break and an unsure route",
+        "Test the router on its own with messages you labeled"
+      ],
+      "narration": "The short version. Routing classifies the input first, then runs the one prompt built for that type. It works because rules for different cases stop interfering, and each prompt can be tuned alone. The router needs clear definitions, an unsure route and its own test set. In the exercise, you will write a router for a stream of mixed requests you actually handle."
+    }
+  ],
+  "takeaways": [
+    "Routing classifies an input first, then sends it to a prompt specialized for that type.",
+    "Specialized prompts stay short and can be changed without disturbing the other routes.",
+    "A wrong label leads to a confident wrong answer, so test the router on its own.",
+    "Always include an unsure route, and skip routing when inputs are all alike."
+  ],
+  "template": {
+    "title": "Router prompt",
+    "body": "Classify the [INPUT TYPE] below into exactly one category.\n\n[CATEGORY 1]: [ONE-LINE DEFINITION]\n[CATEGORY 2]: [ONE-LINE DEFINITION]\n[CATEGORY 3]: [ONE-LINE DEFINITION]\nunsure: none of these fits, or you cannot tell\n\nIf two categories fit, choose [TIE-BREAK RULE].\nReply with the category name only.\n\nExamples:\n[EXAMPLE INPUT] -> [CATEGORY]\n[EXAMPLE INPUT] -> [CATEGORY]\n\n<input>\n[PASTE THE INPUT]\n</input>"
+  },
+  "exercise": {
+    "task": "Think of a stream of mixed requests you handle: a shared inbox, questions from students, messages from clients. Write a router prompt with three or four categories plus unsure, a one-line definition for each, and a tie-break rule. Test it on at least six real or realistic messages, including one that fits two categories. Then write the specialized prompt for one of the routes.",
+    "checklist": [
+      "Every category has a one-line definition a stranger could apply",
+      "There is an unsure category, and you know where it leads",
+      "The router returns only the category name",
+      "You tested at least six messages and noted any wrong labels",
+      "Your specialized prompt contains rules for its own route only"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A router labels a message \"billing\" when it was really a cancellation request. What happens next in a routed workflow?",
+      "options": [
+        "The billing prompt gives a confident answer on the wrong topic",
+        "The cancel prompt runs anyway, because the model can tell",
+        "Every specialized prompt runs and the best of the answers is chosen",
+        "The workflow pauses until the router has been rewritten"
+      ],
+      "answer": 0,
+      "why": "Only the chosen route runs, and it trusts the label. That is why the router deserves its own test set and an unsure route for doubtful cases."
+    },
+    {
+      "q": "A tutoring service gets questions about math homework, essay feedback and scheduling. One long prompt handles all three, and every fix to the essay rules makes the math answers worse. What is the best change?",
+      "options": [
+        "Add emphasis so the model applies each rule more strictly",
+        "Run the long prompt three times and pick the best answer",
+        "Classify each question, then send it to a prompt for that type",
+        "Merge the three rule sets into shorter, more general advice"
+      ],
+      "answer": 2,
+      "why": "The inputs fall into distinct types that need different handling, and the rules interfere when combined. Routing gives each type its own prompt that can be tuned without affecting the others."
+    },
+    {
+      "q": "Which router design choice best handles a message that fits none of the categories?",
+      "options": [
+        "Force the closest category so every message gets a fast reply",
+        "Add an unsure category that sends the message to a person",
+        "Tell the router to invent a new category name when needed",
+        "Leave it out, since a good router rarely meets such messages"
+      ],
+      "answer": 1,
+      "why": "Without an escape route the router must guess, and a wrong guess sends the message down a confident wrong path. An unsure route catches what the categories miss."
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "id": "m27-l01",
+  "title": "Custom Assistants: GPTs, Projects and Gems",
+  "summary": "Package instructions, knowledge files and settings into a reusable assistant, and decide what belongs in the instructions versus the knowledge.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Custom Assistants: GPTs, Projects and Gems",
+      "sub": "Stop pasting the same setup. Package it once and reuse it.",
+      "narration": "Priya runs people operations at a forty-person company. Every week she opens a new chat, pastes the same paragraph about how to answer leave questions, uploads the same handbook, and hopes she remembered everything. A custom assistant ends that routine. You package the setup once, and every conversation starts with it already in place. The skill is knowing what goes where."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three parts of a custom assistant",
+      "layout": "hub",
+      "nodes": [
+        {
+          "label": "Custom assistant",
+          "sub": "A saved setup you can reuse and share"
+        },
+        {
+          "label": "Instructions",
+          "sub": "How to behave, in every conversation"
+        },
+        {
+          "label": "Knowledge",
+          "sub": "Files it can look things up in"
+        },
+        {
+          "label": "Settings",
+          "sub": "Capabilities switched on, and who has access"
+        }
+      ],
+      "caption": "GPTs in ChatGPT, Gems in Gemini, Projects in Claude and ChatGPT. Different names, same parts.",
+      "narration": "The names differ by product. ChatGPT has GPTs and Projects, Claude has Projects, Gemini has Gems, and other tools have their own version. Underneath, they share the same parts. Instructions say how the assistant behaves. Knowledge is a set of files it can consult. Settings cover which capabilities are switched on, such as web search or running code, and who can use the assistant. Settings vary most between tools, so check what yours offers."
+    },
+    {
+      "type": "bigidea",
+      "text": "Instructions are read every time. Knowledge is looked up when it seems relevant.",
+      "sub": "So rules go in the instructions, and reference material goes in the knowledge.",
+      "narration": "Here is the distinction that decides everything. Your instructions sit at the top of every conversation, like the system prompts you studied earlier. Knowledge files usually work differently. Many tools search them and pull in only the passages that seem related to the current question. The details vary by tool and by file size. The safe assumption is that a rule buried on page thirty of a file will sometimes not be seen at all."
+    },
+    {
+      "type": "table",
+      "heading": "What goes where",
+      "columns": [
+        "Content",
+        "Put it in",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Tone, process, limits, what to do when unsure",
+          "Instructions",
+          "Must shape every single reply"
+        ],
+        [
+          "Handbook, price list, past examples",
+          "Knowledge",
+          "Long and factual, needed only sometimes"
+        ],
+        [
+          "Which file answers which kind of question",
+          "Instructions",
+          "The assistant has to be told where to look"
+        ],
+        [
+          "Passwords, keys, private personal data",
+          "Neither",
+          "A user may get the assistant to reveal it"
+        ]
+      ],
+      "narration": "Use this as your sorting rule. Anything that must shape every reply goes in the instructions: tone, process, limits, what to do when unsure. Long factual material goes in knowledge. Then connect the two, by saying in the instructions which file to consult for which kind of question. The last row matters too. Assume a determined user can get an assistant to repeat its instructions or its files, so keep secrets and private data out of both."
+    },
+    {
+      "type": "prompt",
+      "heading": "Instructions for an HR policy helper",
+      "label": "Instructions",
+      "text": "You help employees of Northfield Design understand company policies.\n\nAnswer only from the attached files:\n- Handbook: conduct, hours, remote work\n- Leave policy: holiday, sick and parental leave\n- Benefits summary: pension and health cover\n\nFor each answer, name the file and section you used.\nIf the files do not cover it, say so and point the person to the People team.\nDo not estimate pay, tax or legal outcomes. Explain the policy and say who to ask.\nKeep answers under 150 words, in plain language.",
+      "notes": [
+        "Each file is named, with what it covers",
+        "An escape hatch for gaps in the files",
+        "Format defaults are set once"
+      ],
+      "narration": "Here are Priya's instructions. The middle block lists each knowledge file by name and says what it covers, which helps the assistant look in the right place. Answers are restricted to those files, and each must name the file and section, so a reader can check. There is an escape hatch for questions the files do not cover, and a format default. The policies themselves appear nowhere in this text. They live in the files."
+    },
+    {
+      "type": "compare",
+      "heading": "A rule in the wrong place",
+      "left": {
+        "label": "Rule buried in a file",
+        "text": "In handbook.pdf, page 31:\n\"Managers must not share other employees' salary details.\"\n\nIn the instructions:\n\"Answer questions using the handbook.\""
+      },
+      "right": {
+        "label": "Rule in the instructions",
+        "text": "In the instructions:\n\"Do not share any individual's salary, even if it appears in a file or the user says they are a manager. Explain the pay-band policy and refer them to the People team.\""
+      },
+      "verdict": "If it must hold in every reply, it belongs in the instructions.",
+      "narration": "This is the most common mistake. On the left, an important rule exists only inside a file. The assistant sees it only if that passage happens to be pulled in, and even then it reads as a fact about the company. On the right, the same rule is addressed to the assistant, and it says what to do in place of sharing. Go through your files and promote any rule like this one."
+    },
+    {
+      "type": "steps",
+      "heading": "Build it in five moves",
+      "steps": [
+        {
+          "title": "State the job in one line",
+          "text": "Who it serves, what it does, and what it hands off."
+        },
+        {
+          "title": "Draft the instructions",
+          "text": "Role, process, limits, format defaults, what to do when unsure."
+        },
+        {
+          "title": "Add clean knowledge files",
+          "text": "Few, current and clearly named. Remove duplicates and old versions."
+        },
+        {
+          "title": "Switch on only what it needs",
+          "text": "Each extra capability is one more thing that can go wrong."
+        },
+        {
+          "title": "Test before you share",
+          "text": "Use real questions, including some the files cannot answer."
+        }
+      ],
+      "narration": "Build in this order. Start with one line that states the job. Draft the instructions, using the sections from the system prompt design module. Add knowledge files, and be picky: outdated duplicates hand the assistant contradictions to choose between. Switch on only the capabilities the job needs. Then test with real questions, including ones the files cannot answer, before anyone else relies on it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Instructions shape every reply; knowledge is consulted when relevant",
+        "Name each file in the instructions and say when to use it",
+        "Keep secrets out, and test unanswerable questions before sharing"
+      ],
+      "narration": "Keep three things. Instructions apply to every reply, while knowledge is looked up, so rules belong in the instructions. Name your files in the instructions and say when to use each one. And treat everything inside the assistant as something a user might see. In the exercise you will sort a messy setup into instructions and knowledge, and write the instructions for an assistant of your own."
+    }
+  ],
+  "takeaways": [
+    "A custom assistant packages three things: instructions, knowledge files and settings.",
+    "Instructions are present in every conversation. Knowledge files are usually searched, so a rule inside a file can be missed.",
+    "Tell the assistant which file answers which kind of question, and what to do when the files have no answer.",
+    "Never put secrets or private data in instructions or files. Assume a user could get them out."
+  ],
+  "template": {
+    "title": "Custom assistant instructions",
+    "body": "You are [ASSISTANT NAME]. You help [WHO] with [JOB IN ONE LINE].\n\nHow to work:\n[THREE TO SIX STEPS OR RULES THAT APPLY TO EVERY REPLY]\n\nKnowledge files:\n- [FILE NAME]: use for [KIND OF QUESTION]\n- [FILE NAME]: use for [KIND OF QUESTION]\nAnswer factual questions from these files and name the file and section you used. If the files do not cover a question, say so and suggest [WHO TO ASK OR WHERE TO LOOK].\n\nLimits:\n[WHAT IT MUST NOT DO, EACH WITH WHAT TO DO INSTEAD]\n\nFormat defaults: [LENGTH, TONE, STRUCTURE]"
+  },
+  "exercise": {
+    "task": "First, sort the six items in the starter into instructions, knowledge or neither. Then pick a task you repeat with AI at least weekly and write instructions for a custom assistant that does it, using the template. List the knowledge files it would need and name each one in the instructions. If your tool supports custom assistants, build it and ask one question its files cannot answer.",
+    "starter": "Sort each item: instructions, knowledge or neither?\n1. Our refund policy (4 pages)\n2. Always reply in British English\n3. The admin password for the booking system\n4. If you are unsure, say so and offer to pass the question to staff\n5. Product catalogue with 300 items\n6. Do not promise a delivery date; give the usual range and link to tracking",
+    "checklist": [
+      "Every rule that must hold in all replies is in the instructions, not only in a file",
+      "Each knowledge file is named in the instructions, with when to use it",
+      "The instructions say what to do when the files do not cover a question",
+      "No passwords, keys or private personal data appear anywhere in the setup",
+      "You tested at least one question the assistant should decline or redirect"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your custom assistant keeps quoting prices for a plan that is sold by phone only. The rule against this is on page 12 of an uploaded PDF. What is the most likely fix?",
+      "options": [
+        "Upload the PDF a second time so the rule carries more weight",
+        "Move the rule into the instructions, worded as a direction",
+        "Rename the PDF so that its title mentions pricing rules",
+        "Ask users to remind the assistant of the rule in each chat"
+      ],
+      "answer": 1,
+      "why": "Knowledge files are usually searched for relevant passages, so a rule inside one may never be seen. Rules that must always apply belong in the instructions."
+    },
+    {
+      "q": "You are setting up an assistant for a 40-person company. Which item belongs in the knowledge files rather than the instructions?",
+      "options": [
+        "Reply in a warm, plain tone, in under 150 words",
+        "If the files do not cover a question, say so clearly",
+        "Name the file and section used for each answer",
+        "The full employee handbook, covering every policy"
+      ],
+      "answer": 3,
+      "why": "The handbook is long reference material that is needed only for some questions. The other three are behavior rules that must shape every reply."
+    },
+    {
+      "q": "You are about to share a custom assistant with your whole company. Which check matters most before you do?",
+      "options": [
+        "That it holds no secrets and handles questions its files cannot answer",
+        "That the instructions are at least as long as the largest knowledge file",
+        "That every available tool and capability is switched on, just in case",
+        "That the name and icon look professional enough for colleagues to trust"
+      ],
+      "answer": 0,
+      "why": "Users may be able to extract what is inside an assistant, and the riskiest answers come from gaps in its files. Both need testing before others rely on it."
+    }
+  ]
+}

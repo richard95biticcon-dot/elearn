@@ -1,0 +1,143 @@
+{
+  "id": "m14-l08",
+  "title": "Fact-Checking and Source Verification",
+  "summary": "Check an AI answer before you rely on it: list the claims, ask for sources, verify the important ones yourself and spot citations that only look real.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Fact-Checking and Source Verification",
+      "sub": "Fluent is not the same as true. Here is a routine for telling them apart.",
+      "narration": "Kofi has a sales meeting on Thursday with a freight company. He asks his assistant for a background briefing and gets a polished paragraph: headquarters, headcount, a new chief executive, a recent acquisition and a quote about emissions. He plans to open the meeting by congratulating them on the acquisition. One problem. He has no idea which of those five things are true, and the paragraph reads exactly the same either way."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why you cannot tell by reading",
+      "items": [
+        "True and false statements come out in the same confident voice",
+        "The model's knowledge stops at a cutoff; the world keeps changing",
+        "\"Are you sure?\" checks its memory against its own memory"
+      ],
+      "narration": "You cannot judge accuracy from the writing. A model produces a false statement in the same fluent voice as a true one, because both are generated the same way. Its knowledge also stops at a training cutoff, and companies change leaders and owners all the time. Asking are you sure does not settle it. Without a source, the model is only checking its memory against its own memory."
+    },
+    {
+      "type": "steps",
+      "heading": "The fact-check routine",
+      "steps": [
+        { "title": "List the claims", "text": "Have the AI split the text into separate, checkable claims." },
+        { "title": "Ask for sources", "text": "Where does each claim come from? \"No source\" is allowed." },
+        { "title": "Rank by stakes", "text": "Which claims will you repeat, act on or put your name to?" },
+        { "title": "Verify those yourself", "text": "Open the original source and find the passage." }
+      ],
+      "narration": "Use a four-step routine instead. First, have the model break the text into separate claims, because a paragraph hides how many facts it contains. Second, ask where each one comes from, and let the model say so when it has no source. Third, rank by stakes: which claims will you repeat out loud, act on or sign? Fourth, verify those few yourself at the original source. You are checking what would hurt if it were wrong, not everything."
+    },
+    {
+      "type": "prompt",
+      "heading": "Kofi's claim-listing prompt",
+      "label": "Prompt",
+      "text": "List every factual claim in the briefing above as a table row:\nClaim | Type | Source | Status\n\nRules:\n- One claim per row. Types: number, name, date, event, quote.\n- Source: a link I can open, or \"No source\". Never fill in a source from memory. A missing source helps me; an invented one harms me.\n- Status: \"Supported\" only if the source states the claim directly. Otherwise \"Unverified\".\n- Quotes: give the exact wording and where it was said, or mark the quote Unverified.",
+      "notes": [
+        "One claim per row",
+        "\"No source\" is an allowed answer",
+        "Gives the reason, not a threat"
+      ],
+      "narration": "Here is the prompt for the first two steps. It asks for one claim per row, with its type, its source and a status. The rules matter most. A source must be something Kofi can open. Supported is reserved for claims the source states directly. And the prompt explains why a missing source is fine while an invented one does harm. A reason works better than a stern warning, because the model can see what you are protecting."
+    },
+    {
+      "type": "table",
+      "heading": "Kofi's claim list",
+      "columns": ["Claim", "Source", "Status"],
+      "rows": [
+        ["Headquartered in Rotterdam", "Company website, About page", "Supported"],
+        ["About 2,400 employees", "No source", "Unverified"],
+        ["Acquired Norlund Cold Storage", "News article, link given", "Supported"],
+        ["Chief executive's quote on emissions", "No source", "Unverified"]
+      ],
+      "narration": "The table changes the picture. Two claims have sources he can open. Two have none, including the quote, the kind of detail models readily produce and people readily repeat. The acquisition is marked supported, and since he plans to say it out loud, it goes to the top of his list. Supported is still the model's judgment. The label tells Kofi where to look. It does not do the looking for him."
+    },
+    {
+      "type": "compare",
+      "heading": "Looks real versus is real",
+      "left": { "label": "Looks real", "text": "Has authors, a title, a year, a journal or site name, perhaps page numbers or a link.\n\nReads like every citation you have ever seen." },
+      "right": { "label": "Is real", "text": "The link opens.\nThe page is the one described.\nIt states the claim, in context.\nYou found the sentence yourself." },
+      "verdict": "Format proves nothing. Opening the source does.",
+      "narration": "Now the trap. A citation can have authors, a title, a year and a tidy link, and still point at nothing. A model writing from memory can assemble a reference with the right format and no real document behind it. A real citation can fail too, when the page exists but does not say what is claimed. So never judge a citation by its looks. Open it, find the sentence and read the lines around it."
+    },
+    {
+      "type": "bullets",
+      "heading": "Search-enabled modes help, with limits",
+      "items": [
+        "With search on, the assistant reads live pages and links to them",
+        "That handles stale knowledge and gives you something to open",
+        "It can still misread a page or lean on a weak one",
+        "For key claims, go to the primary source"
+      ],
+      "narration": "Search-enabled modes make this easier. With search on, the assistant reads current pages and links to them, which deals with stale knowledge and gives you something concrete to open. Use that mode for anything recent or specific. It is still no guarantee. The assistant can misread a page, or cite a blog that got the story wrong. For claims that matter, follow the trail to the primary source, such as the company's own announcement."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "List claims one by one and ask for a source for each",
+        "Allow \"No source\". Distrust any source you cannot open.",
+        "Verify what you will repeat or act on, at the original",
+        "Use search mode for recent facts, then still click through"
+      ],
+      "narration": "So: break the text into claims and ask for a source for each, letting the model admit when it has none. Verify the few that matter yourself, at the original. Judge citations by opening them, and use search mode for recent facts. Kofi checked, by the way. The acquisition was real. The quote was not. Your turn, in the exercise."
+    }
+  ],
+  "takeaways": [
+    "Fluent writing says nothing about accuracy. True and false claims read the same.",
+    "Have the model list claims one per row with a source for each, and allow No source.",
+    "Verify the claims you will repeat or act on yourself, at the original source.",
+    "A citation counts only once you have opened it and found the claim. Search modes help but can misread."
+  ],
+  "template": {
+    "title": "The claims ledger",
+    "body": "[PASTE THE TEXT TO CHECK ABOVE THIS LINE]\n\nList every factual claim in the text above as a separate row in a table with these columns:\nClaim | Type (number, name, date, event, quote, cause) | Source | Status\n\nRules:\n- Source: a link I can open or a document I provided. If you have none, write \"No source\". Do not supply sources from memory.\n- Status: \"Supported\" only if the source states the claim directly. \"Contradicted\" if a source says otherwise. \"Unverified\" for everything else.\n- For quotes, give the exact wording and where it was said, or mark the quote Unverified.\n\nAfter the table, list the [NUMBER] claims that would matter most if they were wrong, given that I will use this text for [PURPOSE]."
+  },
+  "exercise": {
+    "task": "Ask an AI assistant for a short briefing on a company, place or event that you are able to check. Then use a claims prompt to turn that briefing into a table of claims with a source and a status for each. Pick the three claims you would be most embarrassed to get wrong and verify each at its original source, using search mode if you have it. Note how many held up.",
+    "checklist": [
+      "Each row of your table holds exactly one claim",
+      "Your prompt allowed No source as an answer",
+      "You opened the source for three claims and found the supporting passage",
+      "You judged each citation by what the page says, not by how it looks",
+      "You know which claims you would now remove or reword"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An assistant without search gives you a statistic and a reference with authors, journal, year and page numbers. What does the detailed reference tell you?",
+      "options": [
+        "Nothing yet; it has to be opened and read to count",
+        "The statistic is reliable, since the reference is specific",
+        "The model looked the paper up before it answered",
+        "The paper exists, though the statistic may be off"
+      ],
+      "answer": 0,
+      "why": "A model writing from memory can produce a reference in perfect format with no real document behind it. Only finding the source and the claim inside it settles the matter."
+    },
+    {
+      "q": "You have a 600-word AI-written market overview and 20 minutes before it goes to a client. What is the best use of the time?",
+      "options": [
+        "Ask the model to confirm that everything in it is accurate",
+        "List the claims, then verify the few the client will act on",
+        "Read it twice and cut anything that sounds too confident",
+        "Regenerate it and keep whatever both versions agree on"
+      ],
+      "answer": 1,
+      "why": "You cannot check everything, so check by stakes. Listing the claims shows what is there, and verifying the few that matter covers the real risk."
+    },
+    {
+      "q": "With search mode on, an assistant cites a real, working link for a claim you plan to rely on. What still needs checking?",
+      "options": [
+        "Nothing; a working link means the claim is verified",
+        "Whether the link was published on a secure website",
+        "Whether the page states the claim and is a reliable source",
+        "Whether the model has cited the same link before"
+      ],
+      "answer": 2,
+      "why": "A working link proves the page exists. The assistant can still misread it, or the page itself can be wrong, so read the passage and consider who published it."
+    }
+  ]
+}

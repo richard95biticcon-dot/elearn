@@ -1,0 +1,151 @@
+{
+  "id": "m17-l05",
+  "title": "Working with Long Documents",
+  "summary": "Lay out prompts with long documents so the model finds the right passages: tagged documents first, question last, quotes before the answer.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Working with Long Documents",
+      "sub": "Tags, order and quotes: three habits for big inputs.",
+      "narration": "A pipe leaks under your kitchen sink. You have a forty-page home insurance policy and a six-page renewal notice that changed some of its terms, and you want to know whether the damage is covered. You paste both, ask, and get a confident answer that blends the old terms with the new. The model read both documents. It lost track of which was which."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why long documents go wrong",
+      "items": [
+        "Documents run together when nothing marks where one ends",
+        "The model cannot tell which source is newer or official",
+        "A question at the top is far from where the answer is written",
+        "It answers from an overall impression, not the exact clause"
+      ],
+      "narration": "Long documents fail in predictable ways. Pasted one after another, they run together, and nothing marks where the first ends. The model cannot tell which one is newer or which is official. A question placed at the top sits dozens of pages away from the point where the answer gets written. And with that much text, the model tends to answer from an overall impression instead of the exact clause. Each problem has a simple fix."
+    },
+    {
+      "type": "prompt",
+      "heading": "The layout: wrapped documents, question last",
+      "label": "Prompt",
+      "text": "<document>\n<title>Home policy HP-2207</title>\n<source>Northgate Insurance, issued last January</source>\n<content>(full policy text)</content>\n</document>\n\n<document>\n<title>Renewal notice</title>\n<source>Northgate Insurance, in force since this January</source>\n<content>(full notice text)</content>\n</document>\n\nA pipe under my kitchen sink leaked for two days and damaged the cabinet floor. Is this covered under the terms in force now?",
+      "notes": [
+        "Each document gets its own wrapper",
+        "Title and source travel with the text",
+        "The question comes after the material"
+      ],
+      "narration": "Here is the layout. Each document sits inside its own wrapper, and inside that wrapper are a title, a source and the content. Now the model can tell the policy from the notice and can see which is more recent. The question comes after both documents, so it is the last thing read before the answer begins. The tag names are not special. Any clear, consistent labels do the job."
+    },
+    {
+      "type": "table",
+      "heading": "Metadata worth adding",
+      "columns": ["Field", "What it does"],
+      "rows": [
+        ["Title", "Gives you and the model a name to refer to"],
+        ["Source", "Separates the official text from talk about it"],
+        ["Date or version", "Settles which text wins when two disagree"],
+        ["Type", "Contract, email or transcript: a hint at how to read it"]
+      ],
+      "narration": "The lines of metadata are cheap, and they do real work. A title gives you and the model a name to refer to. The source says who wrote it, which separates an official policy from an email about the policy. A date or version settles which text wins when two disagree. And a short label for the type of document, such as contract or transcript, hints at how to read it."
+    },
+    {
+      "type": "compare",
+      "heading": "Add one instruction: quotes first",
+      "left": {
+        "label": "Answer directly",
+        "text": "(both documents)\n\nIs this covered under the terms in force now?"
+      },
+      "right": {
+        "label": "Quotes, then answer",
+        "text": "(both documents)\n\nIs this covered under the terms in force now?\n\nFirst, quote the passages from each document that bear on this question, word for word, inside <quotes> tags. Name the document for each quote.\n\nThen answer inside <answer> tags, pointing to the quotes. If the documents do not settle it, say what is missing."
+      },
+      "verdict": "The model finds its evidence before it writes the answer.",
+      "narration": "The third habit is the one people skip: ask for the relevant quotes before the answer. This makes the model find its evidence first. The quoted passages then sit at the end of the context, right where the answer is composed, so the answer builds on exact wording instead of a blurred memory of forty pages. You also get something you can check, which a bare answer never gives you."
+    },
+    {
+      "type": "prompt",
+      "heading": "What quotes-first gives you",
+      "label": "Model output",
+      "text": "<quotes>\nHome policy HP-2207, section 4.2: \"We cover sudden and accidental discharge of water from plumbing.\"\nRenewal notice, change 3: \"Damage from leakage that continues for 14 days or more is excluded.\"\n</quotes>\n\n<answer>\nLikely covered. The leak was sudden and lasted two days, well under the 14-day exclusion added at renewal. The documents do not state your deductible for water damage, so check the declarations page.\n</answer>",
+      "notes": [
+        "Each quote names its document",
+        "The answer leans on the quotes",
+        "It says what the documents leave out"
+      ],
+      "narration": "This is what comes back. Two quotes, each naming its document, then an answer that leans on them and admits what the documents leave out. Before you rely on it, search the original for a few words of each quote. Models can misquote, and a quote that is not in the document is worth nothing. For something like an insurance claim, treat the result as preparation for the call to your insurer, not as their decision."
+    },
+    {
+      "type": "bullets",
+      "heading": "Adjust to the situation",
+      "items": [
+        "One short document: a plain line above and below is enough",
+        "Attached files: name each file and ask for quotes by file name",
+        "Tag names are your choice. Keep them consistent",
+        "Too big for the window: split it and work in stages"
+      ],
+      "narration": "Adjust the recipe to the situation. For a single short document, a plain line above and below is enough. If you attach files instead of pasting text, name each file in your prompt, keep the question after them, and ask for quotes labeled by file name. Whatever tags you choose, use the same ones throughout. And if the material is too large for the window, it has to be split and handled in stages, which the architectures module covers."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Wrap each document in tags with a title and a source",
+        "Documents first, question last",
+        "Ask for the relevant quotes before the answer",
+        "Spot-check the quotes against the original"
+      ],
+      "narration": "Three habits for long documents. Wrap each one in tags with a title and a source. Put the documents first and the question last. Ask for the relevant quotes before the answer, then spot-check those quotes yourself. In the exercise, you will take two related documents of your own, build this layout and verify two quotes against the originals."
+    }
+  ],
+  "takeaways": [
+    "Wrap each document in its own tags with a title and source so the model can tell them apart.",
+    "Put long material first and the question last, next to where the answer is written.",
+    "Asking for word-for-word quotes before the answer makes the model locate its evidence first.",
+    "Quotes can be wrong. Search the original for the ones your decision depends on."
+  ],
+  "template": {
+    "title": "Long-document question with quotes first",
+    "body": "<document>\n<title>[DOCUMENT 1 TITLE]</title>\n<source>[WHO WROTE IT, DATE OR VERSION]</source>\n<content>\n[PASTE DOCUMENT 1]\n</content>\n</document>\n\n<document>\n<title>[DOCUMENT 2 TITLE]</title>\n<source>[WHO WROTE IT, DATE OR VERSION]</source>\n<content>\n[PASTE DOCUMENT 2]\n</content>\n</document>\n\nQuestion: [YOUR SPECIFIC QUESTION]\n\nFirst, quote the passages from the documents that are relevant to the question, word for word, inside <quotes> tags. Name the document for each quote.\n\nThen answer inside <answer> tags, based on those quotes. If the documents do not contain the answer, say so and say what is missing."
+  },
+  "exercise": {
+    "task": "Take two related documents you have on hand, such as a contract and its amendment, two versions of a policy, or a report and its summary. Build a prompt with each document wrapped in tags with a title and source, your question at the end, and a request for word-for-word quotes before the answer. Run it, then search the originals for two of the quotes to confirm they are real.",
+    "checklist": [
+      "Each document sits in its own wrapper with a title and a source or date",
+      "Your question comes after all the document text",
+      "The prompt asks for quotes first and the answer second",
+      "The answer refers to the quotes instead of general knowledge",
+      "You found at least two quotes word for word in the originals"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need to ask one question about three long meeting transcripts. Which layout follows this lesson?",
+      "options": [
+        "The question first, then the three transcripts pasted one after another",
+        "Each transcript in its own tagged block with a title, then the question",
+        "The three transcripts merged into one long block of text, then the question",
+        "The question first, then your own short summary of each transcript"
+      ],
+      "answer": 1,
+      "why": "Separate wrappers with metadata keep the sources distinct, and placing the question after the material keeps it next to where the answer is written."
+    },
+    {
+      "q": "Why ask the model to quote relevant passages before it answers a question about a long document?",
+      "options": [
+        "It lets the model skip reading the rest of the document, which saves time",
+        "It guarantees that nothing in the final answer can turn out to be false",
+        "It reduces the number of tokens that the document takes up in the window",
+        "It makes the model find its evidence first, and you can verify it"
+      ],
+      "answer": 3,
+      "why": "Extracting quotes pulls the relevant wording out of the noise before the answer is composed, and each quote can be checked against the original."
+    },
+    {
+      "q": "Two versions of a pricing policy are in your prompt, and the answer mixes rules from both. What is the most useful change?",
+      "options": [
+        "Tell the model to be more careful and accurate with pricing rules",
+        "Move the question to the very top of the prompt, above both versions",
+        "Label each version with a title and date, and ask which is in force",
+        "Remove all tags and labels so that the text flows more naturally"
+      ],
+      "answer": 2,
+      "why": "Without metadata the model cannot tell which document is current. A title and date on each wrapper let it separate the versions and apply the right one."
+    }
+  ]
+}

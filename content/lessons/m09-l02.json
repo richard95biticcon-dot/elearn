@@ -1,0 +1,139 @@
+{
+  "id": "m09-l02",
+  "title": "How Many Examples?",
+  "summary": "Choose how many examples a task needs: none, one to fix a format, three to five to teach a pattern, and more only for subtle judgment.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "How Many Examples?",
+      "sub": "Match the count to the difficulty, not to a magic number.",
+      "narration": "You are studying for a biology exam and want an AI to turn your lecture notes into flashcards. You paste in one sample card. The cards come back in the right layout, but every single one is a definition question, just like the sample. You did not want forty definitions. You wanted cards that make you apply and compare. One example taught the format. It could not teach the pattern. So how many would?"
+    },
+    {
+      "type": "table",
+      "heading": "A ladder of example counts",
+      "columns": ["Count", "What it teaches", "Use it when"],
+      "rows": [
+        ["Zero", "Nothing. The model uses its defaults", "The task is common and the defaults suit you"],
+        ["One", "The format", "You need a layout or shape copied exactly"],
+        ["Three to five", "The pattern behind the examples", "Style, judgment or a house way of doing things"],
+        ["More", "Fine distinctions", "The task is subtle and testing shows gaps"]
+      ],
+      "narration": "Think of it as a ladder. With zero examples, the model falls back on its defaults, which is fine for common tasks. One example pins down a format. Three to five let the model see what the examples have in common, which is the pattern you are really teaching. Beyond that, extra examples help on subtle tasks, but each one adds less than the last. Climb only as high as the task needs."
+    },
+    {
+      "type": "chat",
+      "heading": "One example: format, yes. Pattern, no.",
+      "turns": [
+        { "role": "user", "text": "Make flashcards from my notes on cell transport. Use this format.\nQ: What is osmosis?\nA: Water moving across a membrane toward the side with more solute." },
+        { "role": "ai", "text": "Q: What is diffusion?\nA: Particles spreading from high to low concentration.\nQ: What is active transport?\nA: Moving substances against a gradient, using energy.\nQ: What is turgor pressure?\nA: The push of the cell contents against the cell wall." }
+      ],
+      "narration": "Here is that first attempt. One sample card, and the model gets the layout right. Now look at the questions. Each one copies the shape of the sample. With a single example, the model cannot tell which features are the point and which are accidents. Is the lesson the layout, or definition questions? It plays safe and copies everything."
+    },
+    {
+      "type": "bigidea",
+      "text": "One example is a thing to copy. Several examples are a pattern to find.",
+      "sub": "The model learns from what the examples share and where they differ.",
+      "narration": "This is why the count matters. From one example, the model can only copy. From several, it can compare. Whatever stays the same across them reads as the rule. Whatever changes reads as free to vary. Two examples start that comparison, and three to five make the common thread hard to miss. That is where the usual advice comes from. Treat it as a rule of thumb, not a law."
+    },
+    {
+      "type": "prompt",
+      "heading": "Four examples, one pattern",
+      "label": "Prompt",
+      "text": "Make flashcards from my notes. Follow the pattern of these cards.\n<examples>\nQ: What is osmosis?\nA: Water moving across a membrane toward the side with more solute.\n\nQ: A plant cell sits in salt water. What happens, and why?\nA: It loses water and its contents shrink, because the outside is more concentrated.\n\nQ: How does active transport differ from diffusion?\nA: It uses energy to move substances against the gradient.\n\nQ: Why do red blood cells burst in pure water?\nA: Water rushes in and there is no cell wall to resist.\n</examples>\n\n<notes>(lecture notes pasted here)</notes>",
+      "notes": [
+        "The same question and answer layout every time",
+        "Four question types: define, apply, compare, explain"
+      ],
+      "narration": "Here is the stronger version. Four cards in the same layout, each asking a different kind of question: a definition, a scenario, a comparison and a why. Now the model can see that the layout is fixed and the question type is meant to vary. It can also see the level, with answers short enough to say aloud. None of that was written as a rule. The set of examples said it."
+    },
+    {
+      "type": "bullets",
+      "heading": "When to add more, and when to stop",
+      "items": [
+        "Add an example when testing shows a specific gap",
+        "Subtle judgment tasks can justify a longer set",
+        "Each extra example adds less than the one before",
+        "Every example costs space and needs upkeep"
+      ],
+      "narration": "Going past five is sometimes worth it. If outputs keep missing in one specific way, add an example showing that case handled well. Tasks with fine judgment, such as grading essays against a rubric, can reward a longer set. But returns diminish, and every example takes space and needs keeping current. Add examples to fix a gap you have seen, not for comfort."
+    },
+    {
+      "type": "steps",
+      "heading": "Pick your number",
+      "steps": [
+        { "title": "Try zero first", "text": "Run the plain request. If the result is right, you are done." },
+        { "title": "Wrong shape? Add one", "text": "A single example fixes most layout and format problems." },
+        { "title": "Wrong pattern? Go to three", "text": "Three to five varied examples teach style and judgment." },
+        { "title": "Still missing? Add by gap", "text": "One new example per failure you can name. Retest after each." }
+      ],
+      "narration": "In practice, work up from the bottom. Run the plain request first, because many tasks need no examples at all. If the shape is wrong, add one. If the shape is right but the substance is off, as with the definition cards, move to three or more varied examples. After that, add only for a failure you can name, and retest each time."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Zero for common tasks, one to fix a format",
+        "Three to five to teach a pattern",
+        "More only for subtle tasks, with diminishing returns",
+        "Add examples to fix gaps you have actually seen"
+      ],
+      "narration": "To sum up: no examples when the defaults suit you, one to fix a format, three to five to teach a pattern, and more only when a subtle task and your own testing call for it. The count follows the difficulty. In the exercise you will run one task with zero, one and four examples, and see where the output stops improving."
+    }
+  ],
+  "takeaways": [
+    "Zero examples for common tasks, one to pin down a format, three to five to teach a pattern.",
+    "With one example the model can only copy. With several it can see what is fixed and what may vary.",
+    "More examples help on subtle tasks, but each adds less than the last and costs space and upkeep.",
+    "Work up from zero and add an example only to fix a failure you have observed."
+  ],
+  "template": {
+    "title": "Pattern set of four",
+    "body": "[TASK IN ONE SENTENCE]\n\nFollow the pattern of these examples. They share [WHAT STAYS THE SAME] and differ in [WHAT IS FREE TO VARY].\n\n<examples>\n[EXAMPLE 1]\n\n[EXAMPLE 2]\n\n[EXAMPLE 3]\n\n[EXAMPLE 4, ADDED TO FIX A GAP YOU SAW IN TESTING]\n</examples>\n\nNow do the same for:\n[NEW INPUT]"
+  },
+  "exercise": {
+    "task": "Choose a task where you care about the pattern, not only the layout: quiz questions, product names, feedback comments, flashcards. Or use the starter. Run it three times in fresh chats: with no examples, with one example, and with four varied examples. Note what each step up changed. Then decide the smallest count that gives output you would accept.",
+    "starter": "Write 6 quiz questions for new restaurant staff about food safety basics: hand washing, storage temperatures, cross-contamination and allergens.",
+    "checklist": [
+      "You ran all three versions in separate fresh chats",
+      "Your four examples share one layout but differ in type or topic",
+      "You can say what changed from zero to one, and from one to four",
+      "You chose the smallest count that produced acceptable output"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need meeting notes returned as 'Decision, Owner, Due date' lines. The content is fine but the layout keeps drifting. What is the leanest fix?",
+      "options": [
+        "Add eight examples covering many kinds of meeting",
+        "Rewrite the whole prompt in capital letters",
+        "Add one example that shows the exact layout",
+        "Ask the model to be more consistent next time"
+      ],
+      "answer": 2,
+      "why": "A drifting layout is a format problem, and a single example is usually enough to pin a format down. More examples would add cost without adding information."
+    },
+    {
+      "q": "You give one sample name, 'CloudNap', and ask for twenty names for a mattress brand. Most come back as two short words fused together. Why?",
+      "options": [
+        "One example gives nothing to compare, so the model copies it all",
+        "The model has a strong built-in preference for compound brand names",
+        "Twenty is too many items to request in a single prompt",
+        "The model ignored the example and fell back on its defaults"
+      ],
+      "answer": 0,
+      "why": "With a single example the model cannot tell which features are essential. Several different examples would show what is fixed and what is free to vary."
+    },
+    {
+      "q": "Your prompt has five examples and works well, except that it mishandles sarcastic reviews. What should you do next?",
+      "options": [
+        "Double the set to ten general-purpose examples",
+        "Remove the examples and rely on a description",
+        "Replace the set with a single, longer example",
+        "Add one or two examples of sarcastic reviews handled well"
+      ],
+      "answer": 3,
+      "why": "Extra examples pay off when they target a failure you have observed. More general examples would bring diminishing returns and leave the gap open."
+    }
+  ]
+}

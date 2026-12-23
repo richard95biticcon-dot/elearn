@@ -1,0 +1,148 @@
+{
+  "id": "m03-l08",
+  "title": "Constraints: Fences and Boundaries",
+  "summary": "Add scope limits, must-includes, exclusions and source limits so the answer lands inside the space you can actually use.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Constraints: Fences and Boundaries",
+      "sub": "Show the model where the edges are, and the answer lands inside them.",
+      "narration": "You ask an AI for a toast for your brother's wedding. It writes a warm, funny speech. It also invents a fishing trip that never happened, runs to six minutes, and jokes about his bachelor days in front of his new in-laws. The writing is fine. The speech is unusable. The task was clear enough. What was missing were the fences. This lesson covers four kinds of constraint and how to write them."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four kinds of constraint",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Constraints" },
+        { "label": "Scope", "sub": "How far the answer goes" },
+        { "label": "Must include", "sub": "What has to appear" },
+        { "label": "Exclusions", "sub": "What stays out" },
+        { "label": "Sources", "sub": "What the answer may draw on" }
+      ],
+      "narration": "Constraints come in four kinds. Scope limits set how far the answer goes: how long, how broad, which part of the topic. Must-includes name what has to appear. Exclusions name what stays out. And source limits say what material the answer may draw on, which is a key defense against confident invention. Each kind removes a region of possible answers. What remains is a smaller space with your target inside it."
+    },
+    {
+      "type": "compare",
+      "heading": "Open field versus fenced",
+      "left": {
+        "label": "No constraints",
+        "text": "Write a toast for my brother Sam's wedding to Jo. Make it warm and funny."
+      },
+      "right": {
+        "label": "With constraints",
+        "text": "Write a toast for my brother Sam's wedding to Jo. Make it warm and funny.\n\nKeep it under 3 minutes spoken, about 400 words. Mention how they met at the climbing gym, and thank both sets of parents. No jokes about exes or drinking. Use only the stories in my notes below. Do not invent any."
+      },
+      "verdict": "Each added line rules out a speech you could not have given.",
+      "narration": "Here is the toast, before and after. The left prompt leaves the field wide open, so the model fills it with whatever a typical toast contains, invented stories included. The right prompt adds one line of each kind: a three-minute scope limit, two must-includes, an exclusion covering exes and drinking, and a source limit. The request for warm and funny has not changed. The space it has to work in has."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The four kinds, labeled",
+      "parts": [
+        { "kind": "task", "text": "Write a toast for my brother Sam's wedding to Jo. Warm, with a little humor." },
+        { "kind": "constraints", "label": "Scope", "text": "Under 3 minutes when spoken, about 400 words. Keep it about Sam and Jo as a couple, not my childhood with Sam." },
+        { "kind": "constraints", "label": "Must include", "text": "How they met at the climbing gym. A thank-you to both sets of parents. A closing line to raise a glass on." },
+        { "kind": "constraints", "label": "Exclusions", "text": "Nothing about exes, drinking or money. Grandparents will be there, so keep every joke gentle." },
+        { "kind": "constraints", "label": "Sources", "text": "Use only the stories in my notes. If you need a detail I have not given, leave a marked gap instead of inventing one." },
+        { "kind": "input", "text": "MY NOTES:\n(three short stories pasted here)" }
+      ],
+      "narration": "Now with labels. Scope sets the length and narrows the subject to the couple. The exclusions come with a reason, grandparents in the room, which helps the model judge cases you did not list. The source line does two jobs. It restricts the toast to real stories, and it says what to do when something is missing: leave a marked gap. Without that second half, the model tends to fill holes with fiction."
+    },
+    {
+      "type": "bigidea",
+      "text": "Constraints narrow the space so the answer lands where you need it.",
+      "sub": "The fewer wrong places an answer can go, the likelier it ends up in the right one.",
+      "narration": "It is tempting to see constraints as limits on what the model can do for you. Look at it the other way round. An open request has an enormous number of acceptable answers, and most of them are wrong for you. Every constraint cuts that space down. The task gets no harder. The target gets easier to hit."
+    },
+    {
+      "type": "bullets",
+      "heading": "Writing constraints that hold",
+      "items": [
+        "Make them checkable: \"400 words\", not \"keep it brief\"",
+        "Add the reason when the limit is not self-explanatory",
+        "Pair each exclusion with what to do instead",
+        "Check for clashes: five must-includes will not fit in 100 words"
+      ],
+      "narration": "A few rules for writing them. Make each constraint checkable. Four hundred words can be verified, and keep it brief cannot. Give a short reason when the limit is not self-explanatory. When you exclude something, say what should happen instead. And look for clashes before you send. Five must-includes and a hundred-word limit cannot both be met, and the model will usually drop one without telling you which."
+    },
+    {
+      "type": "table",
+      "heading": "How many fences?",
+      "columns": ["Situation", "Constraints to add"],
+      "rows": [
+        ["Brainstorming or early exploration", "Few. Leave room to be surprised"],
+        ["Facts that must be right", "A source limit, plus permission to say \"unknown\""],
+        ["A fixed slot: a slide, a text, three minutes", "A scope limit with a number"],
+        ["The last answer strayed somewhere unwanted", "One fence for that, then run it again"]
+      ],
+      "narration": "How many constraints do you need? Fewer than you might think at the start. When you are brainstorming, leave the field open. When facts must be right, add a source limit and allow the model to say it does not know. When the result has to fit a slot, give the number. Beyond that, add fences in response to what you see. A wall of twenty rules written in advance tends to produce stiff, cautious answers."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Four kinds: scope, must-include, exclusions, sources",
+        "Constraints shrink the space of answers around your target",
+        "Make them checkable and say what to do instead",
+        "Start with few, add one when an answer strays"
+      ],
+      "narration": "To finish. Constraints come as scope limits, must-includes, exclusions and source limits. Their job is to narrow the space of answers until what is left is what you need. Write them so they can be checked. Start with a few and add more only when an answer strays. In the exercise, you will fence in a request of your own, one kind at a time."
+    }
+  ],
+  "takeaways": [
+    "Four kinds of constraint: scope limits, must-includes, exclusions and allowed sources.",
+    "Constraints narrow the space of possible answers so the result lands where you need it.",
+    "Write constraints you can check, add a reason, and say what to do when one applies.",
+    "Start with few constraints. Add one when an answer goes somewhere unwanted."
+  ],
+  "template": {
+    "title": "Four fences",
+    "body": "[TASK]\n\nScope: [LENGTH LIMIT, AND WHICH PART OF THE TOPIC TO COVER]\nMust include: [ITEMS THAT HAVE TO APPEAR]\nLeave out: [WHAT TO EXCLUDE], because [REASON]\nSources: use only [THE MATERIAL OR SOURCES ALLOWED]. If something is not covered there, [WHAT TO DO INSTEAD, FOR EXAMPLE SAY SO OR LEAVE A MARKED GAP].\n\nIf two of these conflict, tell me instead of silently dropping one."
+  },
+  "exercise": {
+    "task": "Choose something you need written for a real occasion, or use the starter. Run the bare request once. Then add at least one constraint of each kind: a scope limit with a number, a must-include, an exclusion with a reason, and a source limit that says what to do when information is missing. Run it again and check the result against each constraint.",
+    "starter": "Write a short speech for my colleague Renata's farewell party. She is leaving after eight years on our team.",
+    "checklist": [
+      "Your prompt has a scope limit that includes a number",
+      "It lists at least one must-include and one exclusion with a reason",
+      "It says which material may be used and what to do if something is missing",
+      "You checked the result against every constraint and found no invented details"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for a bio of your company's founder based on notes you pasted. The result includes an award she never won. Which constraint was missing?",
+      "options": [
+        "A source limit: use only the notes, and mark any gaps",
+        "A scope limit: keep the bio under 150 words in total",
+        "A must-include: mention the year the company was founded",
+        "An exclusion: do not use bullet points or subheadings"
+      ],
+      "answer": 0,
+      "why": "Without a source limit, the model fills gaps with plausible details. Restricting it to your notes and naming a fallback gives it something better to do than invent."
+    },
+    {
+      "q": "Which constraint is written so that you can check it?",
+      "options": [
+        "Keep it reasonably short",
+        "No more than 120 words, and no prices",
+        "Do not make it too salesy",
+        "Stay roughly on topic"
+      ],
+      "answer": 1,
+      "why": "A word limit and a named exclusion can be verified against the output. The others depend on what \"short\", \"salesy\" or \"roughly\" mean to the model."
+    },
+    {
+      "q": "Your prompt requires six specific points and sets a 60-word limit. What is the most likely outcome?",
+      "options": [
+        "The model asks you which requirement matters more",
+        "The model declines to answer until the conflict is fixed",
+        "One requirement gets broken, often without any notice",
+        "Both are met, because constraints are always obeyed"
+      ],
+      "answer": 2,
+      "why": "Conflicting constraints cannot both be satisfied, and models usually resolve the clash on their own. Check for conflicts, or ask to be told about them."
+    }
+  ]
+}

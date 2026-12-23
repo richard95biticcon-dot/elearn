@@ -1,0 +1,134 @@
+{
+  "id": "m06-l01",
+  "title": "Direct Commands: Imperatives That Work",
+  "summary": "Write instructions that start with a verb and carry one action each, so the model never has to hunt for what you are asking.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Direct Commands: Imperatives That Work",
+      "sub": "Start with the verb. Give each action its own sentence.",
+      "narration": "Mira runs a yoga studio. Her Thursday instructor is ill, so she types a long, friendly, slightly rambling message to her AI assistant. Sometimes the model guesses what she wants. Sometimes it sends back sympathy, a few questions, or a formal email three times too long. The facts were all there. What was missing was a sentence that plainly said what to make."
+    },
+    {
+      "type": "compare",
+      "heading": "Polite fog versus a clear imperative",
+      "left": { "label": "Polite fog", "text": "Hi! I was wondering if you might be able to help with something. Our Thursday class probably can't happen because Dana is sick, so I guess people should know, and it would be great if there was maybe something about Saturday too? Nothing too long hopefully." },
+      "right": { "label": "Imperative", "text": "Write a cancellation notice for Thursday's 6 pm yoga class.\nGive the reason in one sentence: the instructor is ill.\nOffer the make-up class on Saturday at 10 am.\nKeep it under 80 words." },
+      "verdict": "Same facts. On the right, every sentence is a job the model can do.",
+      "narration": "Here are two versions of her message. The left one contains the facts, wrapped in hedges: wondering, probably, I guess, maybe. The model has to work out which parts are requests and which are thinking out loud. The right one has four sentences, and each begins with a verb: write, give, offer, keep. Nothing is left to interpret."
+    },
+    {
+      "type": "bigidea",
+      "text": "Put the verb first. Give each action its own sentence.",
+      "sub": "The model should never have to hunt for the request.",
+      "narration": "Why does the verb matter so much? A model reads your message and predicts what a helpful reply to it looks like. If the message reads like someone musing, a helpful reply is a conversation: sympathy, questions, suggestions. If it reads like an instruction, a helpful reply is the finished work. A verb at the front of a sentence is the clearest signal you can give about which one you want."
+    },
+    {
+      "type": "steps",
+      "heading": "Turning fog into commands",
+      "steps": [
+        { "title": "Find the real request", "text": "Ask what you want made or done. That gives you the first verb." },
+        { "title": "Lead with the verb", "text": "Write, list, shorten, check. Move it to the front of the sentence." },
+        { "title": "Split the actions", "text": "One action per sentence. Three jobs means three sentences." },
+        { "title": "Cut the hedges", "text": "Drop maybe, kind of, I guess, if possible. Keep the facts." }
+      ],
+      "narration": "The conversion is a short routine. First, find the real request: what do you want made or done? Second, put that verb at the front. Third, split the actions, so a sentence that asks for three things becomes three sentences. Fourth, cut the hedging words and keep the facts they were hiding. This usually takes less time than writing the foggy version did."
+    },
+    {
+      "type": "compare",
+      "heading": "One sentence, one action",
+      "left": { "label": "Stacked", "text": "Read the reviews below and summarize them and also pull out any complaints about delivery and suggest a reply to the angriest one, keeping it short." },
+      "right": { "label": "Split", "text": "Summarize the reviews below in three sentences.\nList every complaint about delivery.\nDraft a reply to the angriest review, under 60 words." },
+      "verdict": "Stacked sentences are where instructions get dropped.",
+      "narration": "The one action rule deserves a closer look. The left sentence stacks three jobs and a length limit into a single breath. It is unclear which job the limit belongs to, so the model has to guess. And when one sentence carries several jobs, it is easy for one of them to get thin treatment or be skipped. On the right, each job has its own line and its own limit, and you can check the result line by line."
+    },
+    {
+      "type": "chat",
+      "heading": "Clear command in, finished work out",
+      "turns": [
+        { "role": "user", "text": "Write a cancellation notice for Thursday's 6 pm yoga class. Give the reason in one sentence: the instructor is ill. Offer the make-up class on Saturday at 10 am. Keep it under 80 words." },
+        { "role": "ai", "text": "Thursday's 6 pm class is cancelled because our instructor is ill. We are sorry for the short notice. A make-up class runs on Saturday at 10 am, and we would love to see you there." },
+        { "role": "user", "text": "Add a line telling people to reply if they cannot make Saturday." },
+        { "role": "ai", "text": "...we would love to see you there. If Saturday does not work for you, reply to this message and we will find another time." }
+      ],
+      "narration": "Here is Mira's imperative version in use. The reply is the notice itself, ready to send, with each instruction visibly followed. Then look at her follow-up. It is one more imperative: add a line. When every instruction is its own sentence, changing the result means adding or editing one sentence, with no need to rewrite the whole request."
+    },
+    {
+      "type": "bullets",
+      "heading": "What direct does not mean",
+      "items": [
+        "Not rude: please and thank you are fine",
+        "Not short: keep every fact the job needs",
+        "Not for everything: exploring can stay a question",
+        "The real problem is hedging: maybe, I guess, if possible"
+      ],
+      "narration": "Direct sometimes gets confused with rude, so a few clarifications. You can say please. Courtesy does not confuse a model. Fog does. Direct does not mean short either: Mira's version still carries the time, the reason and the make-up class. And you do not need imperatives for everything. When you are exploring an idea, a loose question is the right tool. Use commands when you know what you want made."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Put the verb at the front of the sentence",
+        "One action per sentence, each with its own limit",
+        "Cut the hedges; keep the facts and the courtesy"
+      ],
+      "narration": "Keep three things. Start instructions with the verb. Give each action its own sentence, so nothing gets dropped and each limit attaches to the right job. Cut the hedges, and keep the facts and the courtesy. Now go to the exercise. You will take a foggy message, find the verbs hiding in it, and rewrite it as commands."
+    }
+  ],
+  "takeaways": [
+    "A verb at the start of a sentence tells the model plainly that this is a job to do.",
+    "One action per sentence keeps instructions from being dropped and makes results easy to check.",
+    "Hedges such as maybe and if possible blur the request. Politeness does not.",
+    "Use commands when you know what you want made. Loose questions are fine for exploring."
+  ],
+  "template": {
+    "title": "Verb-first command block",
+    "body": "[VERB] [WHAT TO MAKE OR CHANGE] for [WHO IT IS FOR].\n[VERB] [SECOND ACTION, WITH ITS OWN LIMIT].\n[VERB] [THIRD ACTION, IF NEEDED].\nKeep it [LENGTH OR OTHER LIMIT].\n\nFacts to use:\n[NAMES, DATES, NUMBERS AND OTHER DETAILS]"
+  },
+  "exercise": {
+    "task": "Rewrite the foggy message below as direct commands. Find each thing the writer wants done, start each instruction with a verb, give each action its own sentence, and cut the hedges while keeping every fact. Run both versions in any AI chat tool and compare what comes back.",
+    "starter": "Hey, so I was kind of hoping you could maybe help me out. My neighbour's tree is hanging over our fence and dropping branches, and I guess I should say something? I don't want to be mean about it. Probably a note would be good, and maybe it could mention that I'd split the cost of trimming, if that's not weird. Not too long.",
+    "checklist": [
+      "Every instruction sentence begins with a verb",
+      "No sentence asks for more than one action",
+      "Hedges such as maybe, kind of and I guess are gone",
+      "Every fact from the original is still in your version",
+      "The reply to your version is usable without a round of questions first"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A colleague's prompt reads: \"It would be awesome if we could maybe get something together for the client about the delay.\" What is the most useful first fix?",
+      "options": [
+        "Add the word please so the model treats the request as serious",
+        "Make it longer by describing how important the client is",
+        "Start with a verb that names the output: Write a short email to the client",
+        "Put the whole sentence in capital letters so it stands out"
+      ],
+      "answer": 2,
+      "why": "The sentence never states what to make. A leading verb plus the output turns a musing into a job the model can carry out."
+    },
+    {
+      "q": "Which instruction follows the one action per sentence rule?",
+      "options": [
+        "List the five largest expenses in the sheet. Flag any that rose by more than 10 percent.",
+        "List the largest expenses and flag the ones that rose and also suggest some cuts, briefly.",
+        "Could you look at the expenses and do whatever seems useful with them, if possible?",
+        "Expenses: the biggest ones, the increases and some ideas for cuts would all be good."
+      ],
+      "answer": 0,
+      "why": "Each sentence starts with a verb and carries a single action with its own limit. The others stack jobs, hedge, or never state a command."
+    },
+    {
+      "q": "You want to explore whether a side business idea is any good and have no specific output in mind yet. What fits best?",
+      "options": [
+        "A numbered list of imperatives, one action on each line",
+        "A single command with a strict limit on the word count",
+        "The same request repeated twice to add some emphasis",
+        "An open question that invites thinking it through with you"
+      ],
+      "answer": 3,
+      "why": "Imperatives are for when you know what you want made. For exploring, an open question is the right stance and loses nothing."
+    }
+  ]
+}

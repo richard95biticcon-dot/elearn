@@ -1,0 +1,137 @@
+{
+  "id": "m01-l06",
+  "title": "Hallucinations: Why AI Makes Things Up",
+  "summary": "Understand why models state false things fluently, spot the high-risk zones, and apply the first defenses: sources, quotes, an honest out and checks.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Hallucinations: Why AI Makes Things Up",
+      "sub": "Fluent is not the same as true.",
+      "narration": "Picture a nursing student finishing an essay at midnight. She asks an AI for five sources on sleep and memory. Back come five references, each with authors, a journal, a year and page numbers. They look perfect. When she searches the library, two of them do not exist. The model did not malfunction, and it was not trying to deceive her. It did exactly what it always does."
+    },
+    {
+      "type": "bigidea",
+      "text": "Fluent is not the same as true.",
+      "sub": "The model writes what is plausible. Plausible and correct usually overlap. Not always.",
+      "narration": "A model writes the most plausible continuation of your text. Nowhere in that process does it look a claim up and confirm it. When it has learned a topic well, plausible and true line up. When its knowledge is thin, the same process keeps going and produces something with the right shape: a reference that looks like a reference, a statistic that sounds like a statistic. This is called hallucination, and it arrives in the same confident voice as everything else."
+    },
+    {
+      "type": "table",
+      "heading": "Where fabrication is most likely",
+      "columns": ["Risk zone", "Examples"],
+      "rows": [
+        ["Citations and links", "Papers, court cases, page numbers, web addresses"],
+        ["Exact numbers", "Statistics, prices, dates, measurements"],
+        ["Names", "People, small organisations, job titles"],
+        ["Obscure facts", "Local history, niche products, rare conditions"],
+        ["False premises", "Questions that assume something untrue"]
+      ],
+      "narration": "Fabrication is not evenly spread. It clusters where an answer has to be exact and the model has seen little. Citations and links come first. Then precise numbers, and the names of people and small organisations. Then obscure facts of any kind. One more trap is a question built on a false premise. Ask for a summary of chapter fourteen of a book that has twelve chapters, and a model may write one."
+    },
+    {
+      "type": "compare",
+      "heading": "Two ways to ask for evidence",
+      "left": { "label": "Asks it to recall", "text": "Give me five peer-reviewed sources showing that poor sleep harms memory in nursing students. Include authors, journal, year and page numbers." },
+      "right": { "label": "Asks it to read", "text": "(abstracts of three articles from my university library pasted here)\n\nUsing only the abstracts above, list each finding about sleep and memory. Give a short direct quote for each and say which article it is from. If the abstracts do not cover something, say so. Do not add other sources." },
+      "verdict": "Recalling exact references is the risky zone. Reading supplied text is far safer.",
+      "narration": "Back to the student. The prompt on the left asks the model to recall exact references from memory, which is about the riskiest request there is. The prompt on the right changes the job. She finds real articles in her library, pastes the abstracts and asks the model to work only from those, with quotes. The model is now reading text in front of it, which is far more dependable than recalling."
+    },
+    {
+      "type": "steps",
+      "heading": "First defenses",
+      "steps": [
+        { "title": "Give the source", "text": "Paste or attach the material so the answer can come from the page." },
+        { "title": "Restrict the answer to it", "text": "Say it plainly: use only this material." },
+        { "title": "Ask for quotes", "text": "A quote you can find in the source is a claim you can check." },
+        { "title": "Allow \"I don't know\"", "text": "Offer a no-answer option so the model does not have to guess." },
+        { "title": "Verify what matters", "text": "Check names, numbers and citations before you rely on them." }
+      ],
+      "narration": "Five defenses, in the order you would use them. Give the model the source. Tell it to answer only from that source. Ask for direct quotes, since a quote can be checked in seconds. Give it permission to say it does not know. And verify whatever you plan to rely on. The fourth matters more than it looks. A question pulls toward an answer, so unless you offer a way out, a guess is the likely result."
+    },
+    {
+      "type": "chat",
+      "heading": "Permission to not know",
+      "turns": [
+        { "role": "user", "text": "From the abstracts above: how many students took part in each study? If an abstract does not say, write \"not stated\"." },
+        { "role": "ai", "text": "Article 1: 212 students. Quote: \"a cohort of 212 second-year students\".\nArticle 2: not stated.\nArticle 3: not stated in the abstract. The full paper may give it." }
+      ],
+      "narration": "Here is that permission at work. The student asks how many people took part in each study and adds one line: if the abstract does not say, write not stated. The model gives a number with a quote for the first article and admits the gap for the other two. Without that line, there is a real chance it would have supplied three tidy numbers."
+    },
+    {
+      "type": "bullets",
+      "heading": "Honest limits",
+      "items": [
+        "These defenses reduce fabrication. They do not remove it",
+        "Quotes can be misquoted, so spot-check them against the source",
+        "\"Are you sure?\" is a weak test: it may defend an error or drop a correct answer",
+        "The higher the stakes, the more you verify"
+      ],
+      "narration": "Now the honest part. None of this makes a model fully reliable. A quote can be slightly wrong, so compare it with the source. Asking the model whether it is sure settles little. It may defend a wrong answer, or abandon a right one because you sounded doubtful. Match your effort to the stakes. A birthday poem needs no checking. A figure in a client report, a legal point or anything medical does."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Models write what is plausible, with no built-in fact check",
+        "Highest risk: citations, numbers, names, obscure facts",
+        "Give sources, allow \"I don't know\", verify what matters"
+      ],
+      "narration": "To recap. A model produces plausible text and has no built-in fact check, so a fluent answer can be false. The risk is highest for citations, exact numbers, names and obscure facts. Your first defenses are to supply the source, allow an honest gap and verify what matters. In the exercise, you will test this on a document of your own, including one question it cannot answer."
+    }
+  ],
+  "takeaways": [
+    "A model writes plausible text and does not check facts as it goes, so confident answers can be wrong.",
+    "Fabrication is most likely with citations, exact numbers, names, obscure facts and false premises.",
+    "Supply the source, restrict the answer to it, ask for quotes and allow \"I don't know\".",
+    "These defenses lower the risk without removing it. Verify anything you will rely on."
+  ],
+  "template": {
+    "title": "Answer only from the source",
+    "body": "[PASTE THE SOURCE MATERIAL]\n\nUsing only the material above, answer this question: [QUESTION]\n\nRules:\n- Support each point with a short direct quote from the material.\n- If the material does not contain the answer, reply \"The source does not say\" and stop. Do not fill gaps from general knowledge.\n- At the end, list anything you are unsure about."
+  },
+  "exercise": {
+    "task": "Pick a document you have at hand: an article, a policy, a contract or a report. Paste it and ask three questions using the template, one at a time: two that the text clearly answers and one that it does not. Check that every quote really appears in the document, and see whether the model admits the gap on the third question.",
+    "checklist": [
+      "Your prompt restricts the answer to the pasted material",
+      "It asks for a direct quote to support each point",
+      "It gives an explicit option to say the source does not say",
+      "You found each quote in the original text, word for word",
+      "The question the text cannot answer got an honest admission, not a guess"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which request carries the highest risk of a fabricated answer?",
+      "options": [
+        "Explain in simple terms how vaccines train the immune system",
+        "Rewrite the paragraph I pasted in a friendlier tone",
+        "Give the page numbers where three court rulings discuss this",
+        "Suggest ten possible names for a weekend hiking club"
+      ],
+      "answer": 2,
+      "why": "Exact citations such as rulings and page numbers are where models most often produce convincing inventions. The other tasks rely on well-covered knowledge or supplied text."
+    },
+    {
+      "q": "An AI answer includes a statistic with a named source. It reads professionally and you plan to put it in a client report. What should you do first?",
+      "options": [
+        "Find the source yourself and confirm the number is in it",
+        "Ask the AI whether it is sure, and trust a clear yes",
+        "Use it, since a named source means the figure was looked up",
+        "Regenerate, and use the number if it appears again"
+      ],
+      "answer": 0,
+      "why": "Numbers and sources are high-risk zones, and a model's own reassurance is not evidence. Only the source itself can confirm the figure."
+    },
+    {
+      "q": "You paste a 10-page supplier contract and ask about the late-delivery penalty. Which added line best guards against a made-up answer?",
+      "options": [
+        "You are a world-class contract lawyer with decades of experience",
+        "Answer with full confidence and do not hedge your reply",
+        "Be extremely accurate, because this is critically important",
+        "Quote the clause, or say the contract does not cover this"
+      ],
+      "answer": 3,
+      "why": "Asking for a quote ties the answer to the text, and the explicit out means the model does not need to invent a clause when none exists."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "m04-l12",
+  "title": "Choosing the Right Format",
+  "summary": "Match the task in front of you to the simplest prompt format that does the job, using a short decision guide.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Choosing the Right Format",
+      "sub": "A full toolbox of formats. Most days you need one or two.",
+      "narration": "You now have a full toolbox of prompt formats. That creates a new risk. Faced with a simple question, you might wrap it in tags, add three examples and a JSON schema, because you can. The opposite mistake is just as common: one bare line for a job that needed structure. Choosing a format is a judgment call, and this lesson gives you a way to make it quickly."
+    },
+    {
+      "type": "bigidea",
+      "text": "The simplest format that does the job wins.",
+      "sub": "Add structure when a simpler prompt has actually fallen short.",
+      "narration": "The rule is short. Use the simplest format that does the job. Every added element, an example, a tag, a schema, a template, costs you time to write and gives the model more to interpret. Structure earns its place when it solves a problem you can name: the output keeps drifting, the model confuses data with instructions, a program has to read the result. If you cannot name the problem, you probably do not need the format."
+    },
+    {
+      "type": "table",
+      "heading": "Match the task to a format",
+      "columns": ["If the task is...", "Reach for"],
+      "rows": [
+        ["Common and easy to describe", "Zero-shot: just ask"],
+        ["A pattern or voice that is hard to describe", "Few-shot examples"],
+        ["Built on long or mixed material", "Material first, each piece in tags"],
+        ["Feeding a program", "A JSON output spec"],
+        ["Repeated with new inputs", "A template with slots"]
+      ],
+      "narration": "Here is the first half of the guide, about the task itself. If it is common and easy to describe, just ask. If it follows a pattern or voice you struggle to put into words, show examples. If it rests on long or mixed material, put the material first and tag each piece. If a program will read the output, specify JSON. If you will run it again with new inputs, make it a template."
+    },
+    {
+      "type": "table",
+      "heading": "Match your situation to a format",
+      "columns": ["If you...", "Reach for"],
+      "rows": [
+        ["Have a long prompt with several sections", "Markdown headings or tags"],
+        ["Do not know what you want yet", "Multi-turn, then consolidate"],
+        ["Hold the material in your head", "Interview-me"],
+        ["Need to rehearse a conversation", "A role-play scenario"],
+        ["Must fix how the reply begins", "Format instruction, or prefill where supported"]
+      ],
+      "narration": "The second half is about your situation. A long prompt with several sections wants headings or tags. If you do not yet know what you want, explore over several turns, then consolidate. If the material is in your head, let the model interview you. To practice a conversation, set up a scenario. And if the reply must begin a certain way, say so exactly, or prefill where your platform allows it."
+    },
+    {
+      "type": "compare",
+      "heading": "Overbuilt versus fitted",
+      "left": {
+        "label": "Overbuilt",
+        "text": "<role>You are a world-class culinary linguist.</role>\n<task>Translate the input.</task>\n<input>Soup of the day</input>\n<output_format>{\"translation\": string}</output_format>\n<examples>[three examples]</examples>"
+      },
+      "right": {
+        "label": "Fitted",
+        "text": "Translate \"Soup of the day\" into Italian for a menu board."
+      },
+      "verdict": "Five tags added nothing that the one-line version lacked.",
+      "narration": "Meet Marco, who runs a bistro. His first task of the day is translating one menu line. On the left is that request dressed up with a role, tags, a schema and examples. On the right is the same request as a sentence. The answers will be much the same. The left one took far longer to write and is harder to fix when something goes wrong. When zero-shot works, zero-shot is the professional choice."
+    },
+    {
+      "type": "prompt",
+      "heading": "Formats combine when the task needs it",
+      "label": "Combined prompt",
+      "text": "Write this week's specials post for our bistro's social page.\n\n<past_posts>\n[three earlier posts we liked]\n</past_posts>\n\n<specials>\n{{this_weeks_dishes_and_prices}}\n</specials>\n\nMatch the voice and length of the past posts. Mention every dish inside <specials> with its price. End with our opening hours: {{hours}}.",
+      "notes": [
+        "Few-shot: past posts set the voice",
+        "Tags: examples and data kept apart",
+        "Template: two slots change each week"
+      ],
+      "narration": "Formats also combine. Marco's second task is a weekly post about the specials, in the bistro's own voice. That is a voice problem, a mixed material problem and a repeated task all at once. So the prompt on screen uses three formats: past posts as examples, tags to keep those examples apart from this week's data, and two slots that change each week. Each element answers a specific need."
+    },
+    {
+      "type": "steps",
+      "heading": "A thirty-second format check",
+      "steps": [
+        { "title": "Picture the plain version", "text": "Would one clear paragraph do the job? Then send that." },
+        { "title": "Name the gap", "text": "A pattern, mixed material, machine output, repetition, or missing facts?" },
+        { "title": "Add the format that closes it", "text": "One gap, one addition. Do not add the rest for good measure." },
+        { "title": "Run it and read the result", "text": "Add more only if the output shows a new, specific problem." }
+      ],
+      "narration": "Before a prompt that matters, run this check. Picture the plain version first. If a clear paragraph would do the job, send that. If not, name the gap: a pattern, mixed material, output for a machine, repetition, or facts you have not supplied. Add the one format that closes that gap. Then run it and read the result before adding anything else. The output tells you which problems you actually have."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The simplest format that does the job wins",
+        "Name the problem before you add structure",
+        "Formats combine when a task has several needs",
+        "Let the output tell you what to add next"
+      ],
+      "narration": "To recap the lesson and the module. Start with the simplest format. Add structure only for a problem you can name. Combine formats when a task has more than one need. And let real output, not habit, decide what you add next. In the exercise you will choose formats for three tasks of your own and defend each choice in a sentence."
+    }
+  ],
+  "takeaways": [
+    "Use the simplest format that does the job. Extra structure costs effort and adds things to misread.",
+    "Add a format to solve a problem you can name: a pattern, mixed material, machine output, repetition.",
+    "Formats combine. A weekly task in your own voice can be a template with examples and tags.",
+    "Run the simple version first and let the output show what is missing."
+  ],
+  "exercise": {
+    "task": "List three AI tasks from your own week: one quick, one you repeat, and one that involves long or messy material. For each, write one sentence naming the format or combination you would use and the specific problem it solves. Then write and run the prompt for the hardest of the three. If it works, remove one element and see whether the result gets worse.",
+    "checklist": [
+      "Each of your three choices names a specific problem the format solves",
+      "At least one task is handled with a plain zero-shot prompt",
+      "The prompt you wrote contains no element you cannot justify",
+      "You tested whether removing one element changed the result"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A shop owner needs to turn 300 pasted customer feedback forms into rows for a tracking sheet, in the same shape every time. Which combination fits?",
+      "options": [
+        "A template with a slot for each form, plus a JSON output spec",
+        "A role-play scenario with a pause word and a debrief",
+        "A one-line zero-shot request typed fresh for each form",
+        "An interview in which the AI questions the shop owner"
+      ],
+      "answer": 0,
+      "why": "The task repeats with new inputs and feeds a system, so a fixed template and a defined output shape address both needs."
+    },
+    {
+      "q": "You want to ask what 'al dente' means. A colleague suggests XML tags, a role and two examples. What is the best response?",
+      "options": [
+        "Agree, since more structure always improves accuracy",
+        "Just ask, since a plain question already does this job",
+        "Use JSON instead, since it is stricter than XML",
+        "Keep the examples but drop the tags and the role"
+      ],
+      "answer": 1,
+      "why": "A common question that is easy to state needs no added structure. Extra elements cost effort and solve no problem here."
+    },
+    {
+      "q": "Your plain prompt for product descriptions returns accurate text, but never in your brand's dry, understated voice, despite three attempts to describe it. Which format addresses the gap?",
+      "options": [
+        "Markdown headings around the same tone description",
+        "A JSON schema that defines the output fields",
+        "A longer list of adjectives describing the tone",
+        "Few-shot examples of descriptions you already like"
+      ],
+      "answer": 3,
+      "why": "The gap is a voice that resists description. Examples show the pattern directly, which is the problem few-shot exists to solve."
+    }
+  ]
+}

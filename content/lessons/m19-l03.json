@@ -1,0 +1,142 @@
+{
+  "id": "m19-l03",
+  "title": "Image Generation: Subject, Style, Composition",
+  "summary": "Write image prompts that describe what is in the frame: subject, setting, style and composition, with no vague wishes about quality.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Image Generation: Subject, Style, Composition",
+      "sub": "Describe the picture, not the wish.",
+      "narration": "Tomas edits the newsletter for a community garden and needs a header image. He types: a beautiful, inspiring image for our spring newsletter. He gets a glowing field of tulips at sunrise. Pretty, and nothing like his garden, which is twelve raised beds squeezed between apartment blocks. The image model did what it was asked. It was asked for a feeling, so it chose its own picture to match."
+    },
+    {
+      "type": "bigidea",
+      "text": "An image model draws what you describe. A wish is not something it can draw.",
+      "sub": "Beautiful, professional, eye-catching: none of these is a thing in the frame.",
+      "narration": "An image model turns words into things you can see. Words such as beautiful, professional or inspiring do not point at anything visible, so the model falls back on its most typical picture for that mood. To get your picture, describe it the way you would describe a photograph to someone over the phone: what is in it, where it is, and how it is drawn. Four ingredients cover most of that."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four ingredients of an image prompt",
+      "layout": "hub",
+      "nodes": [
+        { "label": "The picture", "sub": "What you want to see" },
+        { "label": "Subject", "sub": "Who or what, doing what" },
+        { "label": "Setting", "sub": "Where and when" },
+        { "label": "Style", "sub": "How it is rendered" },
+        { "label": "Composition", "sub": "How the frame is arranged" }
+      ],
+      "caption": "Lighting, lens and medium come in the next lesson.",
+      "narration": "Subject is who or what the image is about, with a few visible details and an action. Setting is where and when. Style is the kind of image: photograph or illustration, its texture, its colors. Composition is how the frame is arranged: its shape, how close we are, where we stand and where the subject sits. Lighting, lens and medium refine the look further. They get the next lesson."
+    },
+    {
+      "type": "anatomy",
+      "heading": "An image prompt, labeled",
+      "parts": [
+        { "kind": "task", "label": "Subject", "text": "A woman in her sixties with short grey hair and a green apron kneels to plant a tomato seedling" },
+        { "kind": "context", "label": "Setting", "text": "in a raised wooden bed in a small city community garden. Brick apartment blocks rise behind the fence. Early spring morning." },
+        { "kind": "tone", "label": "Style", "text": "Warm editorial illustration with visible brush texture. Muted greens, terracotta and cream." },
+        { "kind": "format", "label": "Composition", "text": "Wide horizontal frame, seen from a low angle at the height of the bed. The woman is in the right third. The left third is open sky, kept empty for a headline." }
+      ],
+      "narration": "Here is the rewrite, labeled. The subject is one specific person doing one specific thing. The setting puts her in a real kind of place, with the apartment blocks that make this garden what it is. The style names a kind of image and a palette. The composition sets the frame shape, the viewpoint and her position, and reserves empty sky for the headline. Every phrase is something you could point to in the finished picture."
+    },
+    {
+      "type": "compare",
+      "heading": "Translate the wish into a picture",
+      "left": { "label": "The wish", "text": "A stunning, professional hero image that makes our garden look welcoming and full of life." },
+      "right": { "label": "The picture", "text": "Three neighbours of different ages share a bench between raised beds overflowing with lettuce and marigolds. One pours tea from a flask. A hand-painted sign marks each bed." },
+      "verdict": "For each wish word, ask what would be visibly different if it were true.",
+      "narration": "Any wish can be translated. Take each wish word and ask what would be visibly different if it were true. Welcoming might be neighbours sharing a bench and a flask of tea. Full of life might be beds overflowing with lettuce. Now the model has people, objects and actions to draw, and the feeling arrives as a result. You know what welcoming looks like in your world. The model does not."
+    },
+    {
+      "type": "bullets",
+      "heading": "Composition words that travel",
+      "items": [
+        "Distance: close-up, medium shot, wide shot",
+        "Viewpoint: eye level, low angle, high angle, top-down",
+        "Placement: centered, off to one side, foreground, background",
+        "Empty space: where a headline or logo will sit",
+        "Frame shape: wide, square or tall"
+      ],
+      "narration": "Composition is the ingredient beginners skip, and it decides whether the image fits where it is going. A newsletter header needs a wide frame, a phone screen a tall one. Say how close we are, where we stand and where the subject sits. If text will go over the image, ask for a calm, empty area. Frame shape is set differently by tool: some have a setting, others take it from your words."
+    },
+    {
+      "type": "bullets",
+      "heading": "Three habits and a caveat",
+      "items": [
+        "Lead with the subject, then setting, style and composition",
+        "Describe a style by its traits: line, texture, palette, era",
+        "Say what should be there, not what should be missing",
+        "Expect variation: run the prompt a few times and choose"
+      ],
+      "narration": "A few habits. Put the subject first. Describe a style by its traits, such as line, texture and palette. That is more precise than naming an artist, and it does not lean on a living person's work. Say what belongs in the picture. Writing no cars puts cars in the prompt, and some tools then draw them, so write an empty street. And the caveat: even a precise prompt gives a different image on each run."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Describe the picture, not the wish",
+        "Cover subject, setting, style and composition",
+        "Turn each wish word into something visible",
+        "Say the frame shape and leave space for text"
+      ],
+      "narration": "So. Describe the picture, not the wish. Cover four ingredients: subject, setting, style and composition. When you catch yourself writing a quality word, swap it for something a camera could capture. And state the frame shape and where the empty space goes. In the exercise you will write a lazy prompt and a four-part prompt for the same real use, then compare."
+    }
+  ],
+  "takeaways": [
+    "Image models draw what is described. Quality words like beautiful or professional describe nothing visible.",
+    "Cover four ingredients: subject, setting, style and composition.",
+    "Translate each wish into visible people, objects and actions.",
+    "Describe styles by their traits, and state frame shape, viewpoint and empty space."
+  ],
+  "template": {
+    "title": "Four-part image prompt",
+    "body": "[SUBJECT: WHO OR WHAT, WITH TWO OR THREE VISIBLE DETAILS, DOING WHAT]\n\nSetting: [PLACE, TIME OF DAY OR SEASON, WHAT IS AROUND THE SUBJECT]\nStyle: [KIND OF IMAGE, TEXTURE OR LINE QUALITY, COLOR PALETTE]\nComposition: [FRAME SHAPE, HOW CLOSE, VIEWPOINT, WHERE THE SUBJECT SITS, ANY EMPTY SPACE NEEDED]"
+  },
+  "exercise": {
+    "task": "Pick a real use: a newsletter header, an invitation, a slide background. First write the lazy version in one line, using wish words. Then write the four-part version: subject, setting, style, composition. Every phrase must describe something visible. Generate both in any image tool and note which details in the second image came straight from your words.",
+    "starter": "A beautiful, modern image for my [USE].",
+    "checklist": [
+      "The subject is specific: who or what, with visible details, doing something",
+      "The setting says where and when",
+      "The style is described by its traits, not by an artist's name",
+      "The composition gives frame shape, distance and where the subject sits",
+      "No word in the prompt describes quality without describing content"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which prompt gives an image model the most to work with for a yoga studio's homepage?",
+      "options": [
+        "A calming, premium, high-quality yoga image that feels warm and authentic",
+        "The best possible photo for a modern yoga studio website",
+        "Yoga studio hero image, award-winning, ultra detailed, perfect",
+        "A woman in a grey top holds a low lunge on a cork mat by a tall window"
+      ],
+      "answer": 3,
+      "why": "It names a subject, an action and a setting the model can draw. The other options are wishes about quality and mood with nothing visible in them."
+    },
+    {
+      "q": "Your generated illustration looks right, but the subject fills the whole frame and there is nowhere to put the event title. Which ingredient did the prompt leave out?",
+      "options": [
+        "Subject",
+        "Composition",
+        "Style",
+        "Setting"
+      ],
+      "answer": 1,
+      "why": "Composition covers how the frame is arranged: distance, placement and empty space. Without it the model chooses, and it rarely leaves room for text."
+    },
+    {
+      "q": "You want an image that feels cozy. What is the most reliable way to get it?",
+      "options": [
+        "Repeat the word cozy several times in the prompt",
+        "Write the word cozy in capital letters at the start",
+        "Describe a wool blanket, a lit lamp and rain on the window",
+        "Add that the image must be of extremely high quality and detail"
+      ],
+      "answer": 2,
+      "why": "A feeling is produced by visible things. Describing the objects and conditions that create it gives the model something to draw."
+    }
+  ]
+}

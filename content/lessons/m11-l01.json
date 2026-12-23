@@ -1,0 +1,138 @@
+{
+  "id": "m11-l01",
+  "title": "Make the AI Interview You",
+  "summary": "Have the AI ask a limited set of clarifying questions before it starts, with a clear rule for when to stop asking and begin the work.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Make the AI Interview You",
+      "sub": "The facts it needs are in your head. Let it ask for them.",
+      "narration": "You ask for a toast for your mum's retirement party. Thirty seconds later you have one. It is warm, well paced, and about nobody in particular. It praises her dedication and wishes her well in her next chapter. The model did not fail. It never met your mum, and you did not think to introduce her. There is a tactic that fixes this before the first word is written."
+    },
+    {
+      "type": "bigidea",
+      "text": "When facts are missing, the model does not stop. It fills the gap with a guess.",
+      "sub": "An interview swaps the guesses for your real answers.",
+      "narration": "The cause is simple. By default, most assistants try to answer in one go. When a fact is missing, they rarely stop to ask. They fill the gap with something plausible and keep writing. A human speechwriter would have phoned you first. You can get the same behavior by asking for it. The model is good at spotting what is missing. It just needs permission to say so."
+    },
+    {
+      "type": "compare",
+      "heading": "Two ways to invite questions",
+      "left": { "label": "Open invitation", "text": "Write a toast for my mum's retirement party. Ask me any questions you have first." },
+      "right": { "label": "Interview with limits", "text": "I need a 3-minute toast for my mum's retirement party.\n\nBefore writing, ask me up to 5 questions, one at a time. Only ask what would change the toast. With each question, suggest a likely answer I can accept or correct.\n\nAfter 5 questions, or when I say \"go\", list your assumptions in one line and write the toast." },
+      "verdict": "A budget, a filter and a start signal keep the interview short and useful.",
+      "narration": "Compare two ways of asking. The left version is better than nothing, but it sets no limits. Some models respond with fifteen questions, half of them about things you do not care about. Others ask one polite question and start anyway. The right version sets a budget of five, says which questions are worth asking, and defines the moment the interview ends and the writing begins."
+    },
+    {
+      "type": "steps",
+      "heading": "Four controls on the interview",
+      "steps": [
+        { "title": "Set a budget", "text": "Name a maximum. Three to five questions suits most everyday tasks." },
+        { "title": "Filter the questions", "text": "Only questions whose answers would change the result, most important first." },
+        { "title": "Ask for a suggested answer", "text": "Each question comes with a likely answer you can accept or correct." },
+        { "title": "Define stop and start", "text": "After the last question or on your signal: state assumptions, then begin." }
+      ],
+      "narration": "Four controls make this work. A budget keeps the interview short and forces the model to rank its questions, so the important ones come first. A filter removes questions that would not change the result. A suggested answer saves typing, since often you just say yes. The stop rule matters most. Without one, some models keep asking, and others begin without telling you what they assumed."
+    },
+    {
+      "type": "chat",
+      "heading": "The interview in action",
+      "turns": [
+        { "role": "ai", "text": "Question 1 of 5: What was her job, and for how long? My guess: a long career in one place." },
+        { "role": "user", "text": "School nurse, 31 years, same primary school." },
+        { "role": "ai", "text": "Question 2 of 5: Is there a story people always tell about her? If not, I will build on her daily routine." },
+        { "role": "user", "text": "She kept a drawer of spare gloves for kids who forgot theirs. Go." },
+        { "role": "ai", "text": "Assuming: warm tone, light humor, spoken by her child. Here is the toast. For 31 winters, one drawer in the nurse's office was never empty..." }
+      ],
+      "narration": "Here it is in action. The first question asks for the basic facts and offers a guess. The second goes looking for a story, which is what a toast lives on. Then you say go, with three questions unused. The model states its assumptions and starts writing. Look at the opening of the toast. No model could have invented the glove drawer. Two short answers put it there."
+    },
+    {
+      "type": "table",
+      "heading": "One at a time, all at once, or not at all",
+      "columns": ["Approach", "Best when", "Trade-off"],
+      "rows": [
+        ["One question at a time", "The task is personal or fuzzy", "Slower, so keep the budget small"],
+        ["One numbered batch", "You are busy and the questions are predictable", "Later questions cannot adapt"],
+        ["No interview", "The task is small or the brief is clear", "You write the details yourself"]
+      ],
+      "narration": "Two choices are left to you. One question at a time lets each answer shape the next, which suits personal or fuzzy tasks. A single numbered batch is quicker when you are busy and the questions are predictable. And sometimes you should skip the interview. If the task is small, or you already know what the brief should say, questions only add a round trip."
+    },
+    {
+      "type": "bullets",
+      "heading": "Getting more from your answers",
+      "items": [
+        "Answer with specifics: names, numbers, one real story",
+        "Say \"skip\" or \"you decide\" when a question does not matter",
+        "Ask for a short brief of your answers to reuse later"
+      ],
+      "narration": "An interview is only as good as your answers, so make them specific. A name, a number or one real story beats a paragraph of adjectives. If a question does not matter to you, say skip and let the model choose. When an interview goes well, ask for a short brief of what you told it. Paste that into a fresh chat next time and skip the questions."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Models guess at missing facts unless you invite questions",
+        "Set a budget and ask only for questions that change the result",
+        "Define the stop rule: last question or your signal, then assumptions",
+        "Skip the interview when the task is small or the brief is clear"
+      ],
+      "narration": "Keep these points. A model fills missing facts with guesses unless you invite it to ask. A good interview has a budget, a filter and a clear rule for when the asking stops and the work starts. Small tasks do not need one. Now try it in the exercise: pick something where the facts live in your head, and let the model interview you first."
+    }
+  ],
+  "takeaways": [
+    "Models fill missing facts with plausible guesses unless you invite them to ask first.",
+    "Cap the interview: a question budget, and only questions whose answers would change the result.",
+    "Define the stop rule: after the last question or on your signal, state assumptions and start.",
+    "Skip the interview for small tasks or when you can write the brief yourself."
+  ],
+  "template": {
+    "title": "The limited interview",
+    "body": "I need [WHAT YOU WANT MADE] for [WHO OR WHAT IT IS FOR].\n\nBefore you start, interview me.\n- Ask up to [NUMBER] questions, [ONE AT A TIME / IN ONE NUMBERED LIST].\n- Ask only questions whose answers would change the result. Most important first.\n- With each question, suggest a likely answer I can accept or correct.\n- If I answer \"skip\", make a sensible choice yourself.\n\nWhen the questions run out, or as soon as I say \"go\", list your assumptions in one or two lines and then produce the work."
+  },
+  "exercise": {
+    "task": "Pick a task where the important facts live in your head: a toast, a cover letter, a plan for a real event. Write an interview prompt with a question budget, a filter for which questions to ask, and a stop rule. Run it and answer the questions honestly. Then send a one-line version of the same request in a fresh chat and compare the two results.",
+    "starter": "Write a toast for my friend's 40th birthday.",
+    "checklist": [
+      "Your prompt gives a maximum number of questions",
+      "It says to ask only questions that would change the result",
+      "It defines when the model stops asking and starts working",
+      "The model stated its assumptions before producing the work",
+      "The final result contains details the one-line version could not have known"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask an assistant to plan a team offsite and add \"ask me questions first\". It replies with 14 questions. What is the best change to your prompt?",
+      "options": [
+        "Tell it to stop asking questions and simply write the plan from now on",
+        "Answer all 14 so the plan is as thorough as it can possibly be",
+        "Cap it at 5 questions and ask only for ones that would change the plan",
+        "Repeat the request in capital letters so it takes you seriously"
+      ],
+      "answer": 2,
+      "why": "A budget plus a filter forces the model to rank its questions, so you get the few that matter instead of an interrogation."
+    },
+    {
+      "q": "Why does an interview often beat a single request for something like a personal speech?",
+      "options": [
+        "The model can spot which facts it lacks, and only you have them",
+        "Answering questions gives the model extra time to think before writing",
+        "Models write better after several turns of conversation",
+        "Questions make the model treat the task as more important than usual"
+      ],
+      "answer": 0,
+      "why": "The value comes from information. The model identifies the gaps, and your answers fill them with facts it could never guess."
+    },
+    {
+      "q": "Which line gives the clearest stop rule for an interview?",
+      "options": [
+        "Ask as many questions as you need in order to do a truly great job",
+        "Keep asking until you feel fully confident that you understand the brief",
+        "Please try not to ask me too many questions this time",
+        "After 4 questions or when I say go, state assumptions and begin"
+      ],
+      "answer": 3,
+      "why": "It names a limit, a signal you control and what happens next. The others leave the end of the interview to the model's judgment."
+    }
+  ]
+}

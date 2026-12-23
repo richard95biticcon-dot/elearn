@@ -1,0 +1,141 @@
+{
+  "id": "m09-l08",
+  "title": "Examples for Classification and Extraction",
+  "summary": "Build example sets for sorting and extraction tasks: cover every label, balance and shuffle them, and define each label in words.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Examples for Classification and Extraction",
+      "sub": "Cover every label, balance them, mix the order, define them.",
+      "narration": "You export a month of bank transactions and ask an AI to sort them into five budget categories. You give six examples, and four of them happen to be groceries. The results come back with a suspicious amount of groceries: the bakery cafe, the gas station, even a sandwich at the airport. The model was not being careless. It was reflecting the examples it was given. Sorting tasks have their own rules for examples, and this lesson covers four."
+    },
+    {
+      "type": "table",
+      "heading": "Four rules for sorting tasks",
+      "columns": ["Rule", "Without it"],
+      "rows": [
+        ["Cover every label", "A label with no example is used rarely or wrongly"],
+        ["Balance the labels", "The model leans toward the label it saw most"],
+        ["Mix the order", "A run of one label, or the last one shown, pulls answers"],
+        ["Define labels in words", "Borderline items are settled by guesswork"]
+      ],
+      "narration": "Here are the four. Show at least one example of every label, or the missing ones will be neglected. Keep the labels roughly balanced, because the model can lean toward whichever label it saw most. Mix the order, since a long run of one label, or the most recent one, can tug at the answer. And define each label in words, because examples alone cannot settle the borderline cases. How strong these pulls are varies by model, so test."
+    },
+    {
+      "type": "compare",
+      "heading": "Lopsided versus balanced",
+      "left": {
+        "label": "Lopsided",
+        "text": "Freshways Market 23.40 -> Groceries\nHarvest Foods 41.12 -> Groceries\nDaily Basket 18.75 -> Groceries\nFreshways Market 9.60 -> Groceries\nCityCab 12.30 -> Transport\nStreamBox 10.99 -> Subscriptions"
+      },
+      "right": {
+        "label": "Balanced and mixed",
+        "text": "Harvest Foods 41.12 -> Groceries\nStreamBox 10.99 -> Subscriptions\nLuigi's Pizzeria 27.50 -> Dining\nCityCab 12.30 -> Transport\nParcel Point 4.85 -> Other\nNoodle Bar 6.20 -> Dining\nFuelStop 52.00 -> Transport\nTuneCloud 11.99 -> Subscriptions\nFreshways Market 23.40 -> Groceries\nKey Kiosk 8.00 -> Other"
+      },
+      "verdict": "Left: four of six are Groceries, and two labels never appear. Right: two of each, shuffled.",
+      "narration": "Compare the lopsided set with a repaired one. On the left, four of six examples are groceries, they arrive in a row, and two of the five categories never appear at all. On the right, every category shows up twice and the order is shuffled. Nothing about the instructions changed. The repaired set simply stops telling the model that most things are groceries."
+    },
+    {
+      "type": "prompt",
+      "heading": "Define the labels in words too",
+      "label": "Prompt",
+      "text": "Sort each transaction into exactly one category.\n\n<categories>\nGroceries: food and household items bought to use at home.\nDining: prepared food or drink, eaten out, taken away or delivered.\nTransport: fuel, fares, taxis, parking.\nSubscriptions: recurring charges for a service.\nOther: fits none of the above. Do not force a fit.\n</categories>\n\nIf two categories could apply, decide by what was bought, not where.",
+      "notes": [
+        "Each label gets a one-line definition",
+        "Other is a real option, not a failure",
+        "A tie-break rule settles borderline cases"
+      ],
+      "narration": "Examples show the model typical members of each category. They do not show where one category stops and the next begins. A sandwich from a supermarket: groceries or dining? The prompt on screen settles it with a short definition for each label, a catch-all for things that fit nowhere, and a tie-break rule. Definitions handle the borderline cases. Examples handle the typical ones. You want both, and they must agree with each other."
+    },
+    {
+      "type": "prompt",
+      "heading": "The same thinking for extraction",
+      "label": "Examples",
+      "text": "<example>\nText: CARD 4471 LUIGIS PIZZERIA LEEDS 14 MAR 27.50\nMerchant: Luigi's Pizzeria\nDate: 14 March\nAmount: 27.50\nCategory: Dining\n</example>\n\n<example>\nText: DD STREAMBOX 10.99 MONTHLY\nMerchant: StreamBox\nDate: not stated\nAmount: 10.99\nCategory: Subscriptions\n</example>",
+      "notes": [
+        "Every field appears in every example",
+        "A missing value is shown, not skipped",
+        "Details sit in different places in each text"
+      ],
+      "narration": "For extraction, your field names play the part of labels, and the same thinking applies. Every field should appear in every example, in the same order, including when its value is missing. Vary where the details sit in the source text, so the model learns to find the merchant by meaning and not by position. And show the exact form you want back. Here the merchant name is cleaned up and the date written out, so outputs will follow."
+    },
+    {
+      "type": "steps",
+      "heading": "Audit your example set",
+      "steps": [
+        { "title": "Count per label", "text": "Tally the examples under each label. Fill any label that has none." },
+        { "title": "Even them out", "text": "Bring the counts close together across all labels." },
+        { "title": "Shuffle", "text": "Break up runs of the same label. Never leave the list sorted." },
+        { "title": "Test the borders", "text": "Try a few borderline items. Fix definitions where the answers surprise you." }
+      ],
+      "narration": "Before you trust a sorting prompt, audit the examples. Tally them by label and fill any gaps. Even out the counts. Shuffle the order so no label arrives in a block. Then test a handful of borderline items, the supermarket sandwich kind, and see where the answers surprise you. A surprise usually points to a fuzzy definition, not a missing example. One caveat: with many labels you cannot show several of each, so lean harder on definitions."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Show every label at least once",
+        "Keep label counts roughly even, and shuffle",
+        "Define each label, with a catch-all and a tie-break",
+        "Extraction: every field, every time, in one order"
+      ],
+      "narration": "Four rules, then. Cover every label. Keep the counts roughly even. Mix the order. Define each label in words, with a catch-all and a tie-break. For extraction, treat fields the same way: all of them, every time, in one order. The exercise gives you a lopsided set of examples to audit and repair, and a borderline message to test it on."
+    }
+  ],
+  "takeaways": [
+    "Show at least one example of every label, in roughly equal numbers, in shuffled order.",
+    "A model can lean toward the label it saw most or most recently. How strongly varies, so test.",
+    "Examples show typical cases. Written definitions and a tie-break rule decide the borderline ones.",
+    "In extraction examples, include every field in the same order, with a marker when a value is missing."
+  ],
+  "template": {
+    "title": "Balanced classifier prompt",
+    "body": "Sort each item into exactly one of these labels.\n\n<labels>\n[LABEL A]: [ONE-LINE DEFINITION]\n[LABEL B]: [ONE-LINE DEFINITION]\n[LABEL C]: [ONE-LINE DEFINITION]\nOther: fits none of the above. Do not force a fit.\n</labels>\n\nIf two labels could apply: [TIE-BREAK RULE]\n\n<examples>\n[ITEM] -> [LABEL B]\n[ITEM] -> [LABEL A]\n[ITEM] -> [LABEL C]\n[ITEM] -> Other\n[ITEM] -> [LABEL A]\n[ITEM] -> [LABEL C]\n[ITEM] -> Other\n[ITEM] -> [LABEL B]\n</examples>\n\nReply with the label only.\n\nItem: [NEW ITEM]"
+  },
+  "exercise": {
+    "task": "The starter sorts customer messages for a small online shop, but its examples are lopsided. Audit it: count the examples per label, find the labels with none, and note the order. Rebuild the set so every label appears twice in shuffled order, add a one-line definition for each label and a tie-break rule, then test it on this message: 'Love the mug, but the box arrived crushed. Can I get a new one?'",
+    "starter": "Label each customer message as Praise, Complaint, Question or Return request.\n\n\"Where is my order?\" -> Question\n\"Do you ship to Canada?\" -> Question\n\"What size is the large mug?\" -> Question\n\"Can I change my address?\" -> Question\n\"The handle broke after a week.\" -> Complaint",
+    "checklist": [
+      "Every label has the same number of examples, or close to it",
+      "The examples are shuffled, with no label arriving in a block",
+      "Each label has a one-line definition in words",
+      "A tie-break rule covers messages that fit two labels",
+      "The mixed test message gets the label your tie-break rule predicts"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A sentiment prompt has seven examples: five positive, one negative, one neutral. Neutral reviews keep coming back as positive. What is the most direct fix?",
+      "options": [
+        "Even out the examples so each label appears about equally",
+        "Add the word 'accurately' to the instruction line at the top",
+        "Move all five positive examples to the end of the example list",
+        "Remove the neutral label from the task so only two remain"
+      ],
+      "answer": 0,
+      "why": "The model can lean toward the label it saw most. Balancing the examples removes that pull, and a written definition of neutral would help the borderline cases."
+    },
+    {
+      "q": "Your examples are balanced and shuffled, yet 'gym membership' is sometimes labeled Health and sometimes Subscriptions. What is missing?",
+      "options": [
+        "A much larger number of examples for each of the labels",
+        "A firmer instruction telling the model to stay consistent",
+        "Label definitions and a rule for items that fit two labels",
+        "A different running order for the examples in the prompt"
+      ],
+      "answer": 2,
+      "why": "Examples show typical members of each label, not the boundary between labels. A written definition and a tie-break rule decide the borderline cases."
+    },
+    {
+      "q": "In an extraction prompt, one example leaves out the 'Phone' field because its source text had no phone number. What should that example show instead?",
+      "options": [
+        "A realistic placeholder number, so the format stays clear",
+        "The Phone field present, with a marker such as 'not stated'",
+        "Nothing: leaving the field out is the clearest signal of all",
+        "A sentence explaining that phone numbers are optional here"
+      ],
+      "answer": 1,
+      "why": "Every field should appear in every example so the output shape never changes. A fixed marker shows the model what to write when a value is missing."
+    }
+  ]
+}

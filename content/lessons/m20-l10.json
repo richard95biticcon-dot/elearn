@@ -1,0 +1,144 @@
+{
+  "id": "m20-l10",
+  "title": "Buildout Walkthrough: Brand-Voice Content Engine",
+  "summary": "Follow a prompt that turns product updates into on-brand social posts through six stages, with facts as a must and voice as a should.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Buildout Walkthrough: Brand-Voice Content Engine",
+      "sub": "From a product update to three posts that sound like the brand.",
+      "narration": "Ask an AI for a social post about a product update and you know what comes back. Big news, we are thrilled, three hashtags. It could belong to any company on earth. Sam does all the marketing at Sudsmith, a small company that sells refillable cleaning products, and Sudsmith does not talk like that. Its voice is dry and plain. Sam wants a prompt that turns a product update into three posts in that voice."
+    },
+    {
+      "type": "bullets",
+      "heading": "Stage 1: the job, with weights",
+      "items": [
+        "Input: a product update of a few plain lines",
+        "Output: three posts, one per length",
+        "Must: every factual claim comes from the update",
+        "Should: sounds like Sudsmith, so Sam edits lightly",
+        "Costly failure: a wrong price or an unsupported green claim"
+      ],
+      "narration": "Stage one. The input is a product update of a few plain lines. The output is three posts of different lengths. Then Sam weights the criteria. Facts are a must: every claim has to come from the update. Voice is a should, because Sam reads every post before it goes out and can fix a flat line in seconds. A wrong price, or a green claim the company cannot back up, costs far more than a dull sentence."
+    },
+    {
+      "type": "chat",
+      "heading": "Stage 2: the baseline",
+      "turns": [
+        { "role": "user", "text": "Write a social post in a friendly brand voice about this update: Dish soap refills now ship in a letterbox-size pack. Same formula. Price drops from 9 pounds to 7. Out 3 March." },
+        { "role": "ai", "text": "Big news!!! We are THRILLED to announce our revolutionary new refill packs! 100% plastic-free and kinder to the planet. Grab yours today! #EcoFriendly #ZeroWaste #CleanLiving" }
+      ],
+      "narration": "Stage two, the baseline. The voice is the default voice of the internet, as expected. Now look at the facts. The update never said plastic free. It never mentioned the planet. The model added claims that sound right for a refill brand, and one of them could get Sudsmith into trouble. Meanwhile the real news, a lower price and a pack that fits a letterbox, is missing."
+    },
+    {
+      "type": "prompt",
+      "heading": "Stage 3: describe the voice, then show it",
+      "label": "Added: voice",
+      "text": "# Voice\nSudsmith sounds like a practical friend who knows a lot about soap. Plain words, short sentences, dry humor. We say what changed and what it costs. We do not lecture about the planet.\n\n# Real posts (match the voice, not the topics)\n<post>We made the bottle uglier. It is also 40 percent lighter. We are fine with this trade.</post>\n<post>Refills are back in stock. Thank you for your patience, and for the emails. So many emails.</post>\n<post>New scent: pine. It smells like pine. We did not overthink this one.</post>",
+      "notes": [
+        "Says what the voice does",
+        "Three real posts on three topics",
+        "Told to copy the voice, not the content"
+      ],
+      "narration": "Stage three. Friendly and witty would describe a thousand brands, so Sam describes what the voice does: plain words, short sentences, the change and the cost. Then three real posts on three different topics, which do more than any description. The heading above them matters. It tells the model to match the voice, not the topics. Examples are imitated closely, and Sam does not want every future post to be about ugly bottles."
+    },
+    {
+      "type": "prompt",
+      "heading": "Stage 4: the output contract",
+      "label": "Output contract",
+      "text": "# Output\nWrite three posts from the update inside the update tags:\nSHORT: under 200 characters\nCAPTION: 40 to 70 words\nLONG: 100 to 150 words, for a professional audience\n\nThen add:\nFACTS USED: every factual claim in the posts, copied from the update\nMISSING: anything a reader would ask that the update does not say\n\nHouse style: full stops only. No hashtags, emoji or exclamation marks.",
+      "notes": [
+        "Three fixed lengths",
+        "A facts line makes checking quick",
+        "A place for what the update left out"
+      ],
+      "narration": "Stage four, the contract. Three posts with fixed lengths. Then two lines that exist for Sam, not for the audience. Facts used lists each claim, copied from the update, so checking a post takes seconds. Missing gives the model a place to say the update has no launch date, so it does not invent one. The last line turns the baseline's habits into a plain statement of house style."
+    },
+    {
+      "type": "table",
+      "heading": "Stage 5: edge cases",
+      "columns": ["Situation", "Rule"],
+      "rows": [
+        ["Update has no price or date", "Leave it out and list it under Missing"],
+        ["A green or health claim is tempting", "Use only claims that appear in the update"],
+        ["Bad news: a delay or a price rise", "Plain and direct. Drop the jokes."],
+        ["Update is one vague line", "Ask for details instead of padding"]
+      ],
+      "narration": "Stage five. Four situations, each foreseeable. If the update lacks a price or a date, leave it out and flag it. Green and health claims come only from the update, because those are the claims with consequences. Bad news changes the register: a price rise announced with a joke reads as contempt. And when the update is one vague line, the right output is a question back to Sam, not three posts of padding."
+    },
+    {
+      "type": "compare",
+      "heading": "Stage 6: the copycat problem",
+      "left": { "label": "Version 4, two short posts", "text": "We made the pack flatter. It now fits your letterbox. We are fine with this.\n\nWe made the price lower. It is now 7 pounds. We are fine with this." },
+      "right": { "label": "Version 5, two short posts", "text": "Refills now fit through your letterbox. No more cards from the courier. 7 pounds, down from 9.\n\nDish soap refills: flatter pack, same soap, 2 pounds cheaper. Out 3 March." },
+      "verdict": "Examples are imitated closely. Vary them, and say what to vary.",
+      "narration": "Stage six. Sam runs six past updates, including a price rise and a one-line update. Facts pass on all six. The voice sounds right, but most short posts reuse the skeleton of the first example, down to its closing line. Sam adds two more example posts with different shapes, and one instruction to vary sentence structure. Then all six again. The echo is gone and the facts still pass."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Weight the criteria: facts were a must, voice a should",
+        "Describe what the voice does, then show real posts",
+        "A facts line and a missing line make review fast",
+        "Watch for outputs that copy one example's skeleton"
+      ],
+      "narration": "From this build. Weighting the criteria told Sam where to be strict and where a quick edit was enough. A voice is pinned down by saying what it does and showing real samples. A facts line turns review into a quick check. And when outputs echo one example, add variety. Sam stops here: facts pass and posts need a light edit. Build your own voice engine in the exercise."
+    }
+  ],
+  "takeaways": [
+    "Weight your criteria. Here facts were a must and voice a should, because a person edits every post.",
+    "Adjectives do not pin down a voice. Say what it does and show a few varied real samples.",
+    "Ask for a 'facts used' line so a reviewer can check claims against the source in seconds.",
+    "If outputs echo one example's structure, add more varied examples and say what to vary."
+  ],
+  "template": {
+    "title": "Brand-voice post engine",
+    "body": "# Voice\n[BRAND] sounds like [A PERSON OR CHARACTER, IN ONE LINE]. [WHAT THE VOICE DOES: WORD CHOICE, SENTENCE LENGTH, HUMOR]. [ONE THING IT STAYS AWAY FROM, AND WHY].\n\n# Real posts (match the voice, not the topics or sentence patterns)\n<post>[REAL POST 1]</post>\n<post>[REAL POST 2, DIFFERENT TOPIC AND SHAPE]</post>\n<post>[REAL POST 3, DIFFERENT AGAIN]</post>\n\n# Output\nWrite [NUMBER] posts from the update below:\n[LABEL]: [LENGTH LIMIT]\n[LABEL]: [LENGTH LIMIT]\nFACTS USED: every factual claim in the posts, copied from the update.\nMISSING: anything a reader would ask that the update does not say.\n\n# Rules\nUse only facts from the update. If a detail is missing, leave it out and list it under MISSING.\nFor bad news, be plain and direct, with no jokes.\nIf the update is too thin to write from, ask me for details.\n\n<update>\n[PRODUCT UPDATE]\n</update>"
+  },
+  "exercise": {
+    "task": "Build a voice engine for a brand, a newsletter or your own professional posts. Collect three real posts that sound right and differ in topic and shape. Write two sentences on what the voice does. Fill in the template, run it on a real update, and check the 'facts used' line against the update. Then run it on a thin, one-line update and see what it does.",
+    "checklist": [
+      "Your voice description says what the voice does, not only adjectives",
+      "Your three sample posts differ in topic and in structure",
+      "Every item under 'facts used' appears in the update you supplied",
+      "No post repeats the sentence pattern of a single example",
+      "The thin update produced a question or a 'missing' note, not padding"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A bakery wants posts in its voice and writes: 'Use a fun, friendly, engaging tone.' The posts sound like every other brand. What is the strongest improvement?",
+      "options": [
+        "Add more adjectives, such as quirky and authentic",
+        "Tell the model it is an award-winning social media manager",
+        "Describe what the voice does and include three varied real posts",
+        "Ask for longer posts so the personality has room to show"
+      ],
+      "answer": 2,
+      "why": "Adjectives fit countless voices. Concrete behavior plus real samples give the model something specific to match."
+    },
+    {
+      "q": "A post generated from a short product update says the product is 'dermatologist approved'. The update never said that. Which part of the build is aimed at this failure?",
+      "options": [
+        "The length limits set for each of the posts",
+        "The description of the brand's sense of humor",
+        "The instruction to vary sentence structure",
+        "The facts-only rule and the 'facts used' line"
+      ],
+      "answer": 3,
+      "why": "Restricting claims to the update helps prevent invented ones, and the 'facts used' line makes any that slip through quick to spot."
+    },
+    {
+      "q": "Every post from your engine ends with the same punchline shape as your first example. What should you try first?",
+      "options": [
+        "Add examples with different shapes and say to vary the structure",
+        "Delete all the examples and rely on the description alone",
+        "Raise the randomness setting as high as it will go",
+        "Repeat the voice description at the end of the prompt"
+      ],
+      "answer": 0,
+      "why": "The model is imitating one example closely. More varied examples, plus an explicit instruction to vary structure, widen what it imitates."
+    }
+  ]
+}

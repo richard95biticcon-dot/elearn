@@ -1,0 +1,147 @@
+{
+  "id": "m20-l04",
+  "title": "Stage 3: Add Context and Examples",
+  "summary": "Fix baseline bugs by supplying the background the model lacked and two or three varied examples of the output you want.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Stage 3: Add Context and Examples",
+      "sub": "Give the model what it was missing, then show it what good looks like.",
+      "narration": "Dana's baseline report said many users find the app slow, and it recommended a loyalty program nobody asked for. It is easy to call that a lazy model. A better reading is an uninformed one. It did not know what Joblark does, who reads the report or what a good theme entry looks like. Stage three fixes bugs by supplying information, before reaching for a single rule."
+    },
+    {
+      "type": "table",
+      "heading": "Trace each bug to what was missing",
+      "columns": ["Baseline bug", "What the model lacked"],
+      "rows": [
+        ["Themes too broad to act on", "What the product is and what a theme means here"],
+        ["Invented recommendations", "Who reads the report and what they decide"],
+        ["No counts, no quotes", "A sample of the entry you want"],
+        ["Headings change each run", "A fixed format: wait for stage 4"]
+      ],
+      "narration": "Start by asking, for each bug, what the model would have needed to know. Broad themes come from not knowing the product or what counts as a theme. The invented loyalty program comes from not knowing that readers act only on real feedback. Missing counts and quotes are easiest to fix by showing an entry that has them. One bug, the drifting headings, is not a knowledge gap. It waits for the next stage."
+    },
+    {
+      "type": "prompt",
+      "heading": "Added in version 2: context",
+      "label": "Added: context",
+      "text": "Joblark is a job scheduling app for small trades businesses: plumbers, electricians, landscapers. Most customers are owners running crews of 2 to 10 from a phone.\n\nThe product team and both founders read this report on Monday to choose what to fix or investigate. They act only on claims they can trace to real feedback.\n\nA theme is one underlying problem or request raised in at least 3 items. Name it precisely: \"Edited jobs appear twice after calendar sync\", not \"Calendar issues\".",
+      "notes": [
+        "Who the customers are",
+        "What readers do with it, and why evidence matters",
+        "A working definition of a theme"
+      ],
+      "narration": "Here is the context Dana adds, in three short paragraphs. The first says what the product is and who uses it. The second says who reads the report and what they do with it, including why evidence matters. That reason does real work: a model that knows readers act only on traceable claims has a motive to stay close to the feedback. The third defines a theme and shows how specific its name should be."
+    },
+    {
+      "type": "prompt",
+      "heading": "Added in version 2: examples",
+      "label": "Added: examples",
+      "text": "<example>\nEdited jobs appear twice after calendar sync\nBug | Calendar | 14 mentions\nMoving a synced job creates a copy instead of updating it.\n\"Every time I move a job it shows up twice. Sent two guys to the same house.\" (support, 3 Jun)\nNext step: reproduce by editing a synced job on mobile.\n</example>\n<example>\nReminder texts in Spanish\nRequest | Reminders | 4 mentions\nOwners with Spanish-speaking clients rewrite reminders by hand.\n\"Half my clients would rather get the text in Spanish.\" (review, 5 Jun)\nNext step: check how many accounts have asked before.\n</example>",
+      "notes": [
+        "One bug, one request: varied on purpose",
+        "14 mentions and 4: different sizes",
+        "Count, quote and source shown, not explained"
+      ],
+      "narration": "Then two examples of a finished theme entry. They carry a lot without a word of instruction: the count, the quote with its source, the label that separates a bug from a request, the short next step. They differ on purpose. One is a bug with fourteen mentions, the other a request with four. If both were big calendar bugs, the model would lean toward finding big calendar bugs."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep examples from taking over",
+      "items": [
+        "Vary type, size and topic across the examples",
+        "Say what they show: level of detail, not content",
+        "Wrap each one in the same tags",
+        "Test on an input where the example topics do not occur"
+      ],
+      "narration": "Models imitate examples closely. That is their power and their risk. So Dana adds one line above them: these show the level of detail, do not reuse their content. She wraps each one in the same tags, so it cannot be mistaken for this week's feedback. And she makes a note for testing: run a week with no calendar complaints, and check that calendar sync does not show up anyway."
+    },
+    {
+      "type": "compare",
+      "heading": "Same model, same feedback",
+      "left": { "label": "Version 1 output", "text": "2. Calendar and scheduling\nSeveral customers would like improvements to the calendar experience." },
+      "right": { "label": "Version 2 output", "text": "Edited jobs appear twice after calendar sync\nBug | Calendar | 11 mentions\nChanging a synced job's time creates a second copy.\n\"I moved Tuesday's job and now there are two of them.\" (support, 10 Jun)\nNext step: test edits on jobs synced before the last update." },
+      "verdict": "Nothing about the model changed. What it knew changed.",
+      "narration": "Run version two on the same week and compare. On the left, the baseline's calendar theme: one vague sentence. On the right, the new one: a precise name, a label, a count, a quote with its source and a next step someone could start on Monday. No rule said include a count. The examples showed one. Whether that count is correct is a separate question, and stage six will check it."
+    },
+    {
+      "type": "diagram",
+      "heading": "The prompt so far",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Feedback", "sub": "From v1: the week's items, inside feedback tags" },
+        { "label": "Context", "sub": "New: product, readers, what a theme is" },
+        { "label": "Examples", "sub": "New: two varied theme entries, in example tags" },
+        { "label": "Task", "sub": "From v1: summarize the main themes" }
+      ],
+      "caption": "Still open: the shape of the report changes from run to run.",
+      "narration": "Here is the prompt after stage three: the feedback, then the new context, the two examples and the original one-line task. Much of the bug list is cleared. Themes are specific, labeled and backed by quotes. But the report as a whole still changes shape between runs. Sometimes it opens with a summary paragraph, sometimes it has seven themes, sometimes three. More information will not fix that. Structure will."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "For each bug, ask what the model did not know",
+        "Add context: the product, the readers, the reason",
+        "Add two or three varied examples of the output you want",
+        "Re-run on the same input and compare with the baseline"
+      ],
+      "narration": "Stage three in short. Trace each bug to missing knowledge. Add the background a new colleague would need, including the reason behind the work. Show two or three varied examples and say what they are examples of. Then run the same input again and compare with your baseline. Do that for your own prompt in the exercise."
+    }
+  ],
+  "takeaways": [
+    "Many baseline bugs are knowledge gaps. Fix them with information before adding rules.",
+    "Useful context: what the thing is, who reads the output, what they do with it and why.",
+    "Two or three varied examples show the output you want better than a description does.",
+    "Label examples as illustrations and test that their content does not leak into results."
+  ],
+  "template": {
+    "title": "Context and examples block",
+    "body": "# Background\n[WHAT THE PRODUCT, PROJECT OR SITUATION IS, IN TWO SENTENCES]\n[WHO READS THE OUTPUT AND WHAT THEY DO WITH IT]\n[THE REASON BEHIND THE MAIN REQUIREMENT]\n[DEFINITION OF ANY TERM THE MODEL MUST APPLY, WITH ONE GOOD AND ONE BAD CASE]\n\n# Examples\nThese show the level of detail and the format. Do not reuse their content.\n<example>\n[A REAL OR REALISTIC OUTPUT YOU WOULD BE HAPPY WITH]\n</example>\n<example>\n[A SECOND ONE THAT DIFFERS IN TYPE, SIZE OR TOPIC]\n</example>\n\n# Task\n[THE TASK FROM YOUR MINIMAL DRAFT]"
+  },
+  "exercise": {
+    "task": "Take your bug list from the last lesson. Next to each bug, write what the model would have needed to know to avoid it. Then extend your minimal draft: add a short background section and two varied examples of the output you want. Run it on the same input as your baseline and compare the two outputs side by side.",
+    "checklist": [
+      "Each addition traces back to a bug on your list",
+      "Your background says who reads the output and what they do with it",
+      "Your two examples differ in type, size or topic",
+      "A line tells the model the examples show format, not content",
+      "You compared the new output with the saved baseline on the same input"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt for product descriptions keeps producing copy aimed at teenagers. The shop sells hiking gear to retirees. Which stage 3 fix fits best?",
+      "options": [
+        "Add a rule in capitals: NEVER write for young people",
+        "Raise the word limit so the model has more room to adapt",
+        "Tell the model it is the world's best copywriter",
+        "Add background on who the customers are and what they care about"
+      ],
+      "answer": 3,
+      "why": "The model lacked knowledge of the audience. Supplying that context fixes the cause, where a prohibition only blocks one symptom."
+    },
+    {
+      "q": "You add two examples to a report prompt. Both are about billing problems. Next week's report finds a billing theme although no feedback mentions billing. What is the most likely cause?",
+      "options": [
+        "The model has a built-in preference for billing topics",
+        "The examples were too similar, and the model imitated their content",
+        "The feedback was too long for the model to read in full",
+        "Two examples are always too many for a report prompt"
+      ],
+      "answer": 1,
+      "why": "Models imitate examples closely. Similar examples pull the output toward their content, so vary them and state that they show format only."
+    },
+    {
+      "q": "Which baseline bug points to stage 4, structure and an output contract, more than to missing context or examples?",
+      "options": [
+        "The model does not know who the readers are",
+        "Theme names are too broad to act on",
+        "Section headings differ from one run to the next",
+        "Recommendations ignore what the business sells"
+      ],
+      "answer": 2,
+      "why": "Drifting headings mean the overall format was never pinned down, which calls for an explicit output contract. The other three are knowledge gaps."
+    }
+  ]
+}

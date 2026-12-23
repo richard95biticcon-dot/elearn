@@ -1,0 +1,143 @@
+{
+  "id": "m23-l08",
+  "title": "Project Rules Files",
+  "summary": "Write a short project rules file with commands, conventions, architecture notes and things to avoid, and grow it when a mistake repeats.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Project Rules Files",
+      "sub": "Standing instructions your coding tool reads every session.",
+      "narration": "Every new session, your coding agent arrives like a contractor on day one. It does not remember that this project uses a particular package manager, that tests need a special command, or that one folder is generated and must never be edited by hand. You explain. Next session, you explain again. A project rules file ends that. You write the standing instructions once, and the tool reads them at the start of every session."
+    },
+    {
+      "type": "table",
+      "heading": "One idea, several file names",
+      "columns": ["Where", "Typical name"],
+      "rows": [
+        ["Some coding agents", "CLAUDE.md"],
+        ["A convention shared across tools", "AGENTS.md"],
+        ["Editors with AI built in", "A rules file or rules folder"],
+        ["Assistants on code hosting sites", "A repository instructions file"]
+      ],
+      "narration": "The file goes by different names. Some agents look for one called Claude dot M D. Others follow a shared convention called agents dot M D. Editors with AI built in often have their own rules files, and assistants on code hosting sites may read a repository instructions file. Check your tool's documentation for the name and location. The idea is the same everywhere: plain text, stored with the project, loaded automatically."
+    },
+    {
+      "type": "prompt",
+      "heading": "A rules file that earns its place",
+      "label": "AGENTS.md",
+      "text": "# Lingo Cards\n\n## Commands\n- Install: pnpm install\n- Test: pnpm test (one file: pnpm test path/to/file)\n- Lint and types: pnpm check\n\n## Conventions\n- TypeScript strict mode. No any.\n- Named exports only.\n\n## Architecture\n- api/ server, web/ React app, shared/ types used by both\n\n## Avoid\n- Never edit shared/generated/. Run pnpm codegen instead.",
+      "notes": [
+        "Exact commands, ready to run",
+        "Only what differs from the default",
+        "The avoid line names the alternative"
+      ],
+      "narration": "Here is a complete rules file for a flashcard app, in four sections. Commands: how to install, test and check the code, written exactly as you would type them. Conventions: the few places where this project differs from common habits. Architecture: three folders and what lives in each. And things to avoid, where the entry also says what to do instead. The whole file is sixteen lines, on purpose."
+    },
+    {
+      "type": "bigidea",
+      "text": "Every line is read every session. Make each one earn its place.",
+      "sub": "For each line, ask: would the agent get this wrong without it?",
+      "narration": "Why so short? The file is loaded into the model's context before every task, relevant or not. A long file costs attention each time, and the one rule that matters today sits among fifty that do not. A line such as write clean code changes nothing, because the model attempts that anyway. Test each line with one question. Would the agent get this wrong without it? If not, delete the line."
+    },
+    {
+      "type": "compare",
+      "heading": "Rules that work, rules that do nothing",
+      "left": { "label": "Vague", "text": "Write good tests.\nFollow best practices.\nBe careful with the database.\nKeep the code clean." },
+      "right": { "label": "Specific", "text": "Tests sit next to the file they test, named *.test.ts.\nDatabase changes go through a migration: pnpm db:migrate.\nNever edit schema.sql by hand, because production is built from the migrations." },
+      "verdict": "If the agent could have guessed it, it is not a rule. Write what is particular to this project.",
+      "narration": "Compare two sets of rules. The ones on the left could be pasted into any project on earth, which is exactly why they do nothing. The ones on the right are facts about this project that no model could guess: where tests go, how the database gets changed. The last one also carries a reason, and a rule with a reason is easier to apply sensibly to situations you did not list."
+    },
+    {
+      "type": "diagram",
+      "heading": "Grow it from mistakes",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Agent repeats a mistake", "sub": "The same slip, a second time" },
+        { "label": "Correct it in the session" },
+        { "label": "Add one line to the file", "sub": "Specific, with the alternative" },
+        { "label": "Next session starts right" },
+        { "label": "Prune now and then", "sub": "Remove what no longer helps" }
+      ],
+      "caption": "A rule earns its line by preventing a mistake that actually happened.",
+      "narration": "Do not try to write the perfect file on day one. Start with the commands and two or three things newcomers always get wrong. After that, let evidence drive it. When the agent makes a mistake once, correct it in the session. When it makes the same mistake again, add a line to the file. And every so often, read the file through and remove what no longer applies."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep it trustworthy",
+      "items": [
+        "A rule raises the odds. It does not guarantee.",
+        "Must-never rules need a real guard: permissions or automated checks",
+        "No passwords or keys: the file travels with the code",
+        "Review changes to it like code"
+      ],
+      "narration": "Three cautions. A rules file raises the odds of good behavior without guaranteeing it, and an agent can still overlook a line late in a long session. Anything that must never happen needs a real guard, such as restricted permissions or an automated check. Keep passwords and keys out, because the file travels with the code. And review edits to it like code, since a wrong rule misleads every session that follows."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A rules file holds standing project instructions, loaded every session",
+        "Commands, conventions, architecture, things to avoid",
+        "Keep it short and specific to this project",
+        "Add a rule when a mistake repeats, and prune regularly"
+      ],
+      "narration": "To wrap up. A rules file gives your coding tool standing instructions for a project: commands, conventions, layout and things to avoid. Keep it short, and keep only the lines the agent would otherwise get wrong. Grow it when a mistake repeats. In the exercise you will draft one in under twenty five lines, then have an AI challenge every line that is not pulling its weight."
+    }
+  ],
+  "takeaways": [
+    "A project rules file gives a coding tool standing instructions it reads at the start of every session.",
+    "Cover four things: exact commands, project conventions, architecture notes and things to avoid.",
+    "Keep it short. Cut any line the agent would follow anyway, and give reasons for the rest.",
+    "Add a rule when a mistake repeats. Rules raise the odds, so guard must-never cases separately."
+  ],
+  "template": {
+    "title": "Starter rules file",
+    "body": "# [PROJECT NAME]\n[ONE SENTENCE ON WHAT THE PROJECT IS]\n\n## Commands\n- Install: [COMMAND]\n- Run locally: [COMMAND]\n- Test: [COMMAND, AND HOW TO RUN A SINGLE TEST]\n- Lint or type check: [COMMAND]\n\n## Conventions\n- [CONVENTION THAT DIFFERS FROM THE COMMON DEFAULT, WITH A SHORT REASON]\n- [ANOTHER, ONLY IF AN AGENT WOULD GET IT WRONG]\n\n## Architecture\n- [FOLDER]: [WHAT LIVES THERE]\n- [FOLDER]: [WHAT LIVES THERE]\n\n## Avoid\n- Do not [THING TO AVOID]. Instead [WHAT TO DO]. Reason: [WHY].\n\n## Before you say you are done\n- Run [TEST AND LINT COMMANDS] and report the result."
+  },
+  "exercise": {
+    "task": "Draft a rules file for a project you work on, or an imagined one such as a personal website. Keep it under 25 lines with four sections: commands, conventions, architecture and things to avoid. Then send it to an AI chat with the starter prompt below, and cut or sharpen every line it flags as something an agent would do anyway or as too vague to act on.",
+    "starter": "Here is my project rules file for a coding agent. For each line, tell me: would a capable coding agent do this anyway without being told? Is it specific enough to act on? Suggest cuts and rewrites. Do not add new rules.\n\n[PASTE YOUR FILE]",
+    "checklist": [
+      "The file has exact commands for install, test and lint",
+      "Every convention is specific to this project, not general good practice",
+      "Each thing to avoid says what to do instead",
+      "The file is under 25 lines and contains no passwords or keys",
+      "You removed at least one line the agent would follow anyway"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your agent has used the wrong test command in three separate sessions. What is the best response?",
+      "options": [
+        "Add the exact test command to the project rules file",
+        "Correct it by hand each time it happens again",
+        "Add a long section on your testing philosophy",
+        "Type the command in capitals in your next message"
+      ],
+      "answer": 0,
+      "why": "A repeated mistake is the signal to add a rule. One exact line in the file fixes it for every later session."
+    },
+    {
+      "q": "Which line most deserves a place in a project rules file?",
+      "options": [
+        "Write clean, readable and well-structured code",
+        "Prices are stored as whole cents, never as decimals",
+        "Think carefully before you make any changes",
+        "Use meaningful names for variables and functions"
+      ],
+      "answer": 1,
+      "why": "It is a fact about this project that the agent could not guess and would plausibly get wrong. The others describe what a model attempts anyway."
+    },
+    {
+      "q": "A team's rules file has grown to four hundred lines, and the agent seems to overlook more and more of it. What is the most promising fix?",
+      "options": [
+        "Repeat the overlooked rules in capital letters",
+        "Split each rule into several more detailed ones",
+        "Cut it back to the rules that prevent real mistakes",
+        "Move the file into a different project folder"
+      ],
+      "answer": 2,
+      "why": "Every line is loaded each session and competes for attention. Removing rules the agent would follow anyway makes the important ones stand out."
+    }
+  ]
+}

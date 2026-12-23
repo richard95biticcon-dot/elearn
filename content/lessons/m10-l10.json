@@ -1,0 +1,146 @@
+{
+  "id": "m10-l10",
+  "title": "Verification: Make It Check Its Work",
+  "summary": "Learn four ways to make a model test its own answer, and why verification questions answered independently of the draft catch more errors.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Verification: Make It Check Its Work",
+      "sub": "A fluent answer is not a checked answer. Ask for the check.",
+      "narration": "You paste a nine-page site inspection report into a chat and ask for a summary to send to the client. It reads well. It also says four defects were urgent when the report says three, and it puts the water damage on the wrong floor. A model states a wrong detail in the same confident voice as a right one. So before you send anything that matters, make the model test what it wrote."
+    },
+    {
+      "type": "table",
+      "heading": "Four checks, matched to the work",
+      "columns": ["Check", "Ask the model to", "Best for"],
+      "rows": [
+        ["Recompute", "Redo the calculation by a different route", "Numbers, totals, dates"],
+        ["Check against source", "Find the passage that supports each claim", "Summaries, extractions"],
+        ["Test cases", "Run the answer on typical and awkward inputs", "Formulas, code, rules"],
+        ["List assumptions", "State what it took for granted", "Plans, estimates, advice"]
+      ],
+      "narration": "Match the check to the work. For numbers, have the model recompute by a different route, such as adding the figures in another order. For summaries and extractions, have it find the passage that supports each claim. For formulas, code or rules, have it run test cases, including awkward ones. For plans and estimates, have it list what it assumed, because a hidden assumption is where those go wrong."
+    },
+    {
+      "type": "bigidea",
+      "text": "A model that rereads its own answer tends to agree with it. Make the check independent.",
+      "sub": "Fresh questions, answered from the source and not from the draft.",
+      "narration": "If you simply ask, are you sure, the model looks at its answer and often confirms it, or backs down and changes something that was right. Neither is a check, because rereading is not testing. A real check does not lean on the draft. It goes back to the source or the raw numbers and answers a fresh question. Then you compare that fresh answer with what the draft claimed."
+    },
+    {
+      "type": "steps",
+      "heading": "Verification questions, step by step",
+      "steps": [
+        { "title": "Draft", "text": "Get the answer as usual." },
+        { "title": "Turn claims into questions", "text": "One short, neutral question for each checkable fact in the draft." },
+        { "title": "Answer independently", "text": "From the source only, without the draft in view. A fresh chat is best." },
+        { "title": "Compare and correct", "text": "Fix every place where the draft and the check disagree." }
+      ],
+      "narration": "Here is the routine. Get the draft. Have the model turn each checkable fact into a short, neutral question: how many defects were rated urgent, which floor had the water damage. A neutral question does not contain the draft's answer. Then get those questions answered from the source alone. The strongest version uses a fresh chat that has the report and the questions but has never seen the summary. Finally, compare and correct."
+    },
+    {
+      "type": "prompt",
+      "heading": "The independent check",
+      "label": "Prompt",
+      "text": "<report>\n[the full inspection report]\n</report>\n\nAnswer each question using only the report above. For each one, quote the sentence that supports your answer. If the report does not say, write: Not stated.\n\n1. On what date was the inspection carried out?\n2. How many defects are rated urgent?\n3. On which floor was water damage found?\n4. What is the deadline for the electrical repairs?\n5. Who is responsible for arranging the re-inspection?",
+      "notes": [
+        "The draft summary is not in this chat",
+        "A quote is required for every answer",
+        "Not stated is an allowed answer"
+      ],
+      "narration": "This is the check for the inspection summary, run in a new chat. The report comes first and the questions last. The summary is deliberately absent, so the model cannot be nudged by what it wrote before. Each answer must carry a supporting quote, which lets you confirm it at a glance. And there is an explicit way out when the report is silent. Without one, a model may fill the gap with something plausible."
+    },
+    {
+      "type": "compare",
+      "heading": "What the check catches",
+      "left": {
+        "label": "Draft summary said",
+        "text": "Four defects were rated urgent.\n\nWater damage was found on the second floor.\n\nElectrical repairs must be completed within 30 days."
+      },
+      "right": {
+        "label": "Independent check found",
+        "text": "Urgent defects: 3. \"Three items require urgent attention.\"\n\nWater damage: first floor. \"Water ingress at the first-floor rear window.\"\n\nElectrical deadline: Not stated."
+      },
+      "verdict": "Two errors and one invented deadline, none of them visible in the summary alone.",
+      "narration": "Put the two side by side and the problems surface. The count of urgent defects was wrong. The floor was wrong. And the thirty-day deadline appears nowhere in the report. The model supplied it, most likely because reports of this kind often contain one. Each mismatch is now a specific, fixable item. Go back to the first chat, give it the corrections, and have the summary revised."
+    },
+    {
+      "type": "bullets",
+      "heading": "What verification cannot do",
+      "items": [
+        "It reduces errors. It does not eliminate them.",
+        "With no source and nothing to recompute, it is only a second opinion",
+        "Where your tool can run code, let it do the arithmetic that way",
+        "For high stakes, check the key facts yourself"
+      ],
+      "narration": "A model checking a model catches a lot and still misses things, so the error rate goes down without reaching zero. A check with no source to consult and nothing to recompute is just a second opinion from the same model. Where your tool can run code, have it do the arithmetic that way. And when the stakes are high, check the key facts yourself. The quotes make that quick."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Fluent is not the same as checked",
+        "Match the check: recompute, source, test cases, assumptions",
+        "Verify independently: neutral questions, answered from the source",
+        "Compare, correct, and check the critical points yourself"
+      ],
+      "narration": "In short. Confident wording tells you nothing about correctness, so ask for a check that fits the work: recompute, compare with the source, run test cases or list assumptions. Make it independent by turning claims into neutral questions and answering them without the draft in view. Then compare and correct. In the exercise, you will summarize a document, verify it this way, and count what the check finds."
+    }
+  ],
+  "takeaways": [
+    "Models state wrong details as fluently as right ones, so confident wording is not evidence.",
+    "Match the check to the work: recompute, check against the source, run test cases, list assumptions.",
+    "Asking whether it is sure is weak. Turn claims into neutral questions and answer them from the source.",
+    "Verification lowers the error rate without removing it. Check high-stakes facts yourself."
+  ],
+  "template": {
+    "title": "Independent verification check",
+    "body": "<source>\n[PASTE THE SOURCE DOCUMENT OR DATA]\n</source>\n\nAnswer each question below using only the source above. For each answer, quote the sentence or figure that supports it. If the source does not say, write: Not stated. Do not guess.\n\n1. [NEUTRAL QUESTION ABOUT A CLAIM IN YOUR DRAFT]\n2. [NEUTRAL QUESTION]\n3. [NEUTRAL QUESTION]\n4. [NEUTRAL QUESTION]\n\n(To get the questions, ask in your original chat: List every checkable fact in your answer as a short, neutral question, without the answers. Run this check in a fresh chat that has not seen the draft, then compare.)"
+  },
+  "exercise": {
+    "task": "Take a document of a page or more: a report, a contract, meeting notes or an article. Ask an AI to summarize it. Then use the starter to turn the summary's facts into neutral questions. Open a fresh chat, paste the document and the questions, and require a supporting quote for each answer. Compare the answers with the summary and correct every mismatch.",
+    "starter": "List every checkable fact in your summary as a short, neutral question. Do not include the answers, and do not word a question so that it suggests one.",
+    "checklist": [
+      "Your questions are neutral and do not contain the draft's answers",
+      "The check ran in a chat that never saw the summary",
+      "Every answer has a supporting quote or says not stated",
+      "You compared each answer with the summary",
+      "You corrected the summary wherever the two disagreed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A model's summary says a contract runs for 24 months. Which question is best to ask in the independent check?",
+      "options": [
+        "The contract runs for 24 months, is that correct?",
+        "Are you sure about the 24 months?",
+        "Why does the contract run for 24 months?",
+        "How long does the contract run? Quote it."
+      ],
+      "answer": 3,
+      "why": "A neutral question does not hand the model the draft's answer, so the reply has to come from the source. The other three assume or suggest the claim being tested."
+    },
+    {
+      "q": "With AI help, you built a spreadsheet formula that calculates tiered sales commission. Which check fits best?",
+      "options": [
+        "Run test cases, including values at each tier boundary",
+        "Ask the model whether it is fully confident that the formula works",
+        "Ask for a supporting quote from a source document",
+        "Have the model rewrite the formula in a tidier style"
+      ],
+      "answer": 0,
+      "why": "Formulas and rules are verified by running inputs with known results, especially edge values, where tier logic tends to break."
+    },
+    {
+      "q": "Why is asking a model whether it is sure a weak form of verification?",
+      "options": [
+        "It makes the model refuse to answer again",
+        "It uses too many tokens to be practical",
+        "The model rereads its answer without testing it",
+        "Models are unable to read their own previous answers"
+      ],
+      "answer": 2,
+      "why": "Rereading is not testing, so the model may reaffirm a wrong answer or change a right one. A real check goes back to the source or recomputes, then compares."
+    }
+  ]
+}

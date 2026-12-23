@@ -1,0 +1,127 @@
+{
+  "id": "m02-l07",
+  "title": "Five Prompt Makeovers",
+  "summary": "Watch five everyday prompts get rebuilt, each with a different move from this module, and learn to match the right fix to the symptom.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Five Prompt Makeovers",
+      "sub": "Five weak prompts, five different fixes, one move each.",
+      "narration": "You now have five moves: be specific, give context, define done, ask for a format, and set the dials. Knowing them is the easy part. The skill is looking at a weak prompt and seeing which move it needs most. So here are five ordinary prompts, the kind people send every day. Each gets a single fix. Try to guess the fix from the before version each time."
+    },
+    {
+      "type": "compare",
+      "heading": "Makeover 1: a gift for dad",
+      "left": { "label": "Before", "text": "Suggest a gift for my dad." },
+      "right": { "label": "After", "text": "Suggest five gifts for my dad's 70th birthday. He fishes, loves jazz and says he has too much stuff, so nothing that needs a shelf. Budget: up to 60 dollars. I would rather give something he can use up or do." },
+      "verdict": "Move: be specific. Who, what exactly, how much.",
+      "narration": "First, a gift for dad. The before version would suit any father anywhere, so the answer will be a list of mugs and gadgets. The after version adds the occasion, two interests, a budget and one sharp constraint: nothing that needs a shelf. Those details knock out most of the obvious suggestions and leave the ones this particular father might enjoy."
+    },
+    {
+      "type": "compare",
+      "heading": "Makeover 2: an extension request",
+      "left": { "label": "Before", "text": "Write an email to my professor asking for three extra days on Friday's history essay." },
+      "right": { "label": "After", "text": "Write an email to my professor asking for three extra days on Friday's history essay.\n\nWhy: I was ill for a week and have a doctor's note. My outline is finished and I can attach it.\n\nWho: Dr. Okafor is strict but fair and gets many of these requests. I want to sound responsible, not desperate." },
+      "verdict": "Move: give context. Purpose and reader shape what gets said.",
+      "narration": "Second, an extension request. The before prompt is already specific about what to ask for, so more detail on the email itself is not the cure. What is missing is the situation. The after version says why the extension is needed and who will read the request. Knowing the professor is strict and sees many of these, the model can lead with the doctor's note and the finished outline, and drop the long apology."
+    },
+    {
+      "type": "compare",
+      "heading": "Makeover 3: a wedding toast",
+      "left": { "label": "Before", "text": "Write a toast for my best friend Maya's wedding. Make it really good." },
+      "right": { "label": "After", "text": "Write a toast for my best friend Maya's wedding. A good toast here:\n- takes under two minutes to say\n- tells the story of our flooded camping trip (details below)\n- has one warm line about her husband, Sam\n- uses no joke her grandparents would not follow\n- ends by asking everyone to raise a glass" },
+      "verdict": "Move: define done. Trade \"really good\" for things you can check.",
+      "narration": "Third, a wedding toast that should be really good. Those two words are carrying a lot of weight. The after version replaces them with five things a good toast does, each one checkable: a time limit, a particular story, a line for the groom, jokes the grandparents can follow, and a clear ending. When the draft arrives, it can be tested against the list instead of against a feeling."
+    },
+    {
+      "type": "compare",
+      "heading": "Makeover 4: dinners for the week",
+      "left": { "label": "Before", "text": "Plan five weeknight dinners for two adults, each ready in 30 minutes, no fish." },
+      "right": { "label": "After", "text": "Plan five weeknight dinners for two adults, each ready in 30 minutes, no fish.\n\nGive me a table with three columns: day, dish and cooking time. Under it, put one combined shopping list grouped by supermarket section." },
+      "verdict": "Move: ask for the format. Name the shape and what goes in it.",
+      "narration": "Fourth, dinner for the week. The before prompt is specific, and the answer will still be awkward to use: a few paragraphs of meal ideas with ingredients scattered through them. The after version changes one thing only. It asks for a table of days and dishes, then a single shopping list grouped the way a supermarket is laid out. That answer can go straight to the shop."
+    },
+    {
+      "type": "compare",
+      "heading": "Makeover 5: bad news for the sales team",
+      "left": { "label": "Before", "text": "Write an update telling the sales team that the new booking feature is delayed until May." },
+      "right": { "label": "After", "text": "Write an update telling the sales team that the new booking feature is delayed until May.\n\nLength: five sentences at most.\nTone: straight and calm, no spin.\nAudience: sales reps who promised it to customers for March and need one line they can say to them." },
+      "verdict": "Move: set length, tone and audience. One sentence each.",
+      "narration": "Fifth, bad news for a sales team. The before prompt has the facts, and the model may well wrap them in a long, upbeat message about exciting improvements. The after version sets three dials: five sentences, a straight and calm tone, and an audience of reps who made promises to customers. That last detail tells the model the update has to include something the reps can say."
+    },
+    {
+      "type": "table",
+      "heading": "Match the symptom to the move",
+      "columns": ["The answer is", "Move to make"],
+      "rows": [
+        ["Generic, could be for anyone", "Be specific"],
+        ["Sensible, but wrong for your situation", "Give the why and the who"],
+        ["Fine, though you cannot tell if it is good", "Define done"],
+        ["Right content, awkward to use", "Ask for the format"],
+        ["Too long, too stiff or over the reader's head", "Set the dials"]
+      ],
+      "narration": "Here is the pattern behind those five. Each weak prompt produces its own kind of disappointment, and each kind points to a move. Generic means add specifics. Sensible but wrong for you means add context. If you cannot tell whether it is good, define done. Right content in an awkward shape is a format problem. Too long, too stiff or too advanced means a dial needs turning. Real prompts often need two moves. Start with the one behind your biggest complaint."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Diagnose first: what kind of disappointing is this answer?",
+        "Make the one move that fits your biggest complaint",
+        "Add a second move only if the first was not enough"
+      ],
+      "narration": "The takeaway is a habit more than a rule. Before you rewrite a prompt, name what is wrong with the answer it gets. Make the single move that fits your biggest complaint, and add a second only if you need it. In the exercise, three weak prompts are waiting. Pick the move for each one before you change a word."
+    }
+  ],
+  "takeaways": [
+    "Each kind of disappointing answer points to a different fix. Diagnose before you rewrite.",
+    "Generic needs specifics. Wrong for you needs context. Unjudgeable needs a definition of done.",
+    "Awkward to use needs a format. Too long, stiff or advanced needs a dial turned.",
+    "Start with the one move behind your biggest complaint. Add another only if needed."
+  ],
+  "exercise": {
+    "task": "The starter holds three weak prompts. For each one, decide which single move it needs most: specifics, context, a definition of done, a format, or a dial. Rewrite each prompt using only that move, inventing realistic details where you need them. Then run one original and its rewrite in any AI chat tool and compare the answers.",
+    "starter": "1. Write a bio for me.\n2. Explain how a mortgage works.\n3. Here are my notes on three job offers. Which one should I take? [PASTE NOTES]",
+    "checklist": [
+      "You named one move for each prompt before rewriting it",
+      "You can say what kind of disappointing answer each original would produce",
+      "Each rewrite adds one move and leaves the rest of the prompt alone",
+      "The rewritten prompt gave an answer that needs less editing than the original's"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You paste two phone plans and ask an AI to compare them for a family of four that mostly uses data at home. The answer is accurate but buried in long paragraphs. Which move fixes it?",
+      "options": [
+        "Add more specifics about the family",
+        "Ask for a format, such as a table",
+        "Explain why you are asking",
+        "Define what a good plan would be"
+      ],
+      "answer": 1,
+      "why": "The content is right and fits the situation, so specifics and context are covered. Right content that is awkward to use is the symptom of a missing format."
+    },
+    {
+      "q": "A prompt reads: \"Write a speech for my retirement party. It should be amazing.\" Which addition applies the define-done move?",
+      "options": [
+        "It should be truly amazing and memorable",
+        "It is for a party with about 40 guests at my old office",
+        "Under three minutes, thanks my team, ends on a joke",
+        "Write it as a numbered list of talking points"
+      ],
+      "answer": 2,
+      "why": "It replaces amazing with three things you can check. The guest count adds a specific and the numbered list sets a format, but neither says what a good speech must do."
+    },
+    {
+      "q": "You ask an AI to \"suggest a weekend activity\" and get a list anyone could have received. What does that symptom point to?",
+      "options": [
+        "The format was never stated",
+        "The tone dial was set wrong",
+        "The chat had become too long",
+        "The prompt lacked specifics"
+      ],
+      "answer": 3,
+      "why": "A generic answer means the model had nothing that set your request apart from anyone else's. Adding who, what exactly and how much narrows it to you."
+    }
+  ]
+}

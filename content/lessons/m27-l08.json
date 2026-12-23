@@ -1,0 +1,147 @@
+{
+  "id": "m27-l08",
+  "title": "Teaching Others to Prompt",
+  "summary": "Raise a team's prompting fast with shared makeovers, a short checklist and a small library, and sharpen your own prompts by explaining them.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Teaching Others to Prompt",
+      "sub": "Makeovers, a checklist and a small library beat any slide deck.",
+      "narration": "Once people notice you get better results from AI, they start asking how. The tempting answer is a long presentation on prompting theory. It rarely works. People nod, go back to their desks and type the same one-line requests as before. There is a faster way to raise a whole team, and it has a side effect: it makes your own prompts better too."
+    },
+    {
+      "type": "bigidea",
+      "text": "One makeover of a colleague's own prompt teaches more than ten general rules.",
+      "sub": "Show the before, the after and the reason for each change.",
+      "narration": "The fastest teaching tool is the makeover, which you met early in the course. Take a prompt a colleague really sent, show the weak result, improve the prompt in front of them, and show the new result. It works because the task is theirs, so the improvement is obvious and they care about it. General rules ask people to translate advice into their own work. A makeover does the translation for them."
+    },
+    {
+      "type": "compare",
+      "heading": "A makeover worth sharing",
+      "left": {
+        "label": "Before",
+        "text": "Make a quiz on photosynthesis."
+      },
+      "right": {
+        "label": "After",
+        "text": "Write a 10-question quiz on photosynthesis for 13-year-olds who have just finished the unit. Use 6 multiple-choice and 4 short-answer questions. Two questions should target the common mix-up between photosynthesis and respiration. Add an answer key with a one-line explanation for each."
+      },
+      "verdict": "Share it with one line per change: reader, count, mix, known mix-up, answer key.",
+      "narration": "Here is a makeover from a school science department. The before is what most people type. The after names the pupils and what they have covered, sets the count and the mix, targets a misunderstanding the teacher knows is common, and asks for an answer key. When you share one, add a line per change saying why you made it. Without the reasons, colleagues copy this prompt and learn nothing for the next."
+    },
+    {
+      "type": "steps",
+      "heading": "A thirty-minute session that works",
+      "steps": [
+        { "title": "Collect real prompts first", "text": "Ask three colleagues for a prompt that disappointed them." },
+        { "title": "Do one makeover live", "text": "Show before, after and both outputs. Explain each change." },
+        { "title": "Everyone makes over their own", "text": "Ten minutes with the checklist. Working in pairs helps." },
+        { "title": "Share one win each", "text": "One sentence: what I changed and what improved." },
+        { "title": "Save the best to the library", "text": "With the author's name on it." }
+      ],
+      "narration": "If you get half an hour with a team, spend it like this. Beforehand, collect a few real prompts that disappointed people. Do one makeover live, outputs included. Something will probably go slightly wrong, which is useful, because it shows that iteration is normal. Then everyone makes over a prompt of their own, and each person shares one change that helped. The best results go into the shared library with the author's name attached."
+    },
+    {
+      "type": "prompt",
+      "heading": "A checklist short enough to use",
+      "label": "Team checklist",
+      "text": "Before you send:\n1. Who is this for? Name the reader.\n2. What exactly? One task, one angle.\n3. What does done look like? Length, format, must-haves.\n4. What do you know that the AI does not? Paste it in.\n\nAfter you read the answer:\n5. What is missing or wrong? Say so in a follow-up.\n6. Does anything need checking? Verify the facts that matter.",
+      "notes": [
+        "Six questions, small enough for a sticky note",
+        "Questions make people think, not recite",
+        "Covers the follow-up and the check"
+      ],
+      "narration": "Pair the makeovers with a checklist, and keep it very short. This one has six questions. Four come before sending: the reader, the task, the definition of done and missing context. Two come after, and they matter as much: follow up on what is wrong, and verify what matters. Beginners often treat the first answer as final and as fact, so a checklist that stops at the prompt leaves out half the skill."
+    },
+    {
+      "type": "bullets",
+      "heading": "Explaining sharpens your own prompts",
+      "items": [
+        "Saying why a line is there exposes lines with no reason",
+        "A colleague's question reveals context you forgot to include",
+        "If you cannot explain a prompt simply, it may be too tangled",
+        "Their makeovers show you tasks and fixes you had not met"
+      ],
+      "narration": "Now the side effect. When you explain a prompt line by line to someone else, you find lines you cannot justify. Those are usually leftovers, worth testing without. A colleague's innocent question, such as how would it know that, points to context that lives only in your head. And if you struggle to explain how a prompt works, the model may be struggling with it too. Teaching is a review you get for free."
+    },
+    {
+      "type": "table",
+      "heading": "Meet people where they are",
+      "columns": ["They say", "Try this"],
+      "rows": [
+        ["I tried it once and it was useless", "Make over that exact prompt with them"],
+        ["I have no time to write long prompts", "Show the four questions. Seconds, not minutes."],
+        ["It makes things up", "Agree, then show grounding and checking"],
+        ["Just give me your prompts", "Share them with the reasons attached"]
+      ],
+      "narration": "You will meet some familiar reactions. For the person who tried it once and gave up, make over that exact prompt with them. For the person with no time, show that specifics take seconds. For the skeptic who says it makes things up, agree, because they are right, then show how supplying sources and checking facts keeps that under control. And for the person who only wants your prompts, hand them over with the reasons attached."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Teach with makeovers of real prompts, reasons included",
+        "Give a six-question checklist that covers sending and checking",
+        "Seed a small shared library with the team's own wins",
+        "Explain your prompts aloud to find their weak lines"
+      ],
+      "narration": "To recap. Teach with makeovers of real prompts, and always include the reasons. Hand out a checklist short enough to be used, covering what happens after the answer arrives. Start a small library from the team's own wins. And notice what explaining does for your own work. In the exercise you will make over one real prompt and write it up so that someone else can learn from it."
+    }
+  ],
+  "takeaways": [
+    "A makeover of someone's own prompt teaches faster than general rules, because the task is already theirs.",
+    "Share the reason for each change. Without reasons, people copy one prompt and cannot adapt it.",
+    "A team checklist should also cover what happens after the answer: follow up and verify.",
+    "Explaining a prompt line by line exposes the lines you cannot justify."
+  ],
+  "template": {
+    "title": "Makeover write-up",
+    "body": "Task: [WHAT THE PERSON WAS TRYING TO GET DONE]\n\nBefore:\n[THE ORIGINAL PROMPT, EXACTLY AS SENT]\nWhat came back: [ONE LINE ON WHY THE RESULT DISAPPOINTED]\n\nAfter:\n[THE IMPROVED PROMPT]\nWhat came back: [ONE LINE ON WHAT IMPROVED]\n\nChanges and reasons:\n1. [CHANGE]: [WHY IT HELPS THE MODEL]\n2. [CHANGE]: [WHY IT HELPS THE MODEL]\n3. [CHANGE]: [WHY IT HELPS THE MODEL]\n\nTry it on your own task: [ONE QUESTION THE READER SHOULD ASK ABOUT THEIR OWN PROMPT]"
+  },
+  "exercise": {
+    "task": "Ask a colleague, friend or family member for a prompt that gave them a disappointing answer, or use the starter. Make it over, run both versions, and write it up with the template: before, after, and one reason per change. Then explain the after version aloud, line by line, as if to that person. Test the prompt without any line you cannot justify, and remove the line if nothing changes. Share the write-up with them.",
+    "starter": "Write a job advert for a receptionist.",
+    "checklist": [
+      "The before prompt is quoted exactly as it was sent",
+      "Each change has a reason based on how the model behaves, not only \"it is better\"",
+      "You ran both versions and noted how the outputs differ",
+      "You explained every line aloud, and tested any line you could not justify",
+      "At least one other person has read the write-up"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You have thirty minutes to improve how a sales team prompts. Which plan is most likely to change what they actually do?",
+      "options": [
+        "Make over a real prompt live, then have everyone make over their own",
+        "Present a slide deck that covers twelve prompting frameworks in order",
+        "Email everyone a list of fifty prompts that have worked well for you",
+        "Explain how language models predict text, with detailed diagrams"
+      ],
+      "answer": 0,
+      "why": "People change habits when they see their own task improve and then repeat the move themselves. Theory, frameworks and prompt lists rarely transfer to their next request."
+    },
+    {
+      "q": "You share a strong prompt with a colleague. A week later they are stuck on a slightly different task. What was probably missing from what you shared?",
+      "options": [
+        "A longer version of the prompt with more rules in it",
+        "The reasons behind each part, so they could adapt it",
+        "A strict instruction to use it exactly as written",
+        "A separate prompt for every variation of the task"
+      ],
+      "answer": 1,
+      "why": "A prompt without its reasons can only be copied. Knowing why each part is there lets someone rebuild it for a task the original never covered."
+    },
+    {
+      "q": "While explaining your prompt to a new teammate, you realize you cannot say why one sentence is there. What is the best response?",
+      "options": [
+        "Keep it, since removing anything from a working prompt is risky",
+        "Move it to the top in case it turns out to be important",
+        "Test the prompt without it, and remove it if nothing changes",
+        "Rewrite it in capitals so the model takes it more seriously"
+      ],
+      "answer": 2,
+      "why": "A line you cannot justify is either a leftover or doing something you have forgotten. A quick test without it tells you which, and leftovers make prompts harder to maintain."
+    }
+  ]
+}

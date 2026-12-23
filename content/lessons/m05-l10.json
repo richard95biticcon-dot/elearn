@@ -1,0 +1,144 @@
+{
+  "id": "m05-l10",
+  "title": "Build Your Own Framework",
+  "summary": "Turn the corrections you keep making on a recurring task into a personal checklist with fixed parts and blanks, then test and prune it.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Build Your Own Framework",
+      "sub": "Turn what you always end up specifying into your own checklist.",
+      "narration": "The formulas in this module are general-purpose. None of them was written for your work. Now look at your own chat history. For any task you repeat, you will find the same follow-ups again and again: shorter, less formal, you forgot the deadline. Each of those repeated corrections is a slot in a framework you have not written yet. This lesson shows you how to write it."
+    },
+    {
+      "type": "bigidea",
+      "text": "Your repeated follow-ups are your missing framework.",
+      "sub": "What you correct every time belongs in the first prompt.",
+      "narration": "Here is the idea in one line. Anything you correct every time should have been in the first prompt. A generic formula cannot know that your customers hate jargon, or that your manager reads only the first two lines. You know. A personal framework is the list of things that are always true for one kind of task you do, written down once so you stop retyping them and stop forgetting them."
+    },
+    {
+      "type": "chat",
+      "heading": "Spot the pattern in your history",
+      "turns": [
+        { "role": "user", "text": "Summarize this week's sales numbers. (table pasted)" },
+        { "role": "ai", "text": "Weekly Sales Performance Overview. This week demonstrated robust performance across multiple categories, with revenue showing notable momentum driven by seasonal demand..." },
+        { "role": "user", "text": "Too wordy, and you guessed the cause. Managers read this on Monday. Lead with what changed since last week, give the numbers, and only state a reason the data supports." },
+        { "role": "ai", "text": "Sales were $48,200, up 6% on last week. Outdoor furniture accounts for most of the rise. The table does not show why..." },
+        { "role": "user", "text": "Better. Now 5 lines at most, and end with one thing to watch." }
+      ],
+      "narration": "Meet Ines, an analyst at a furniture retailer who turns the week's sales table into a short summary every Monday. On screen is how it usually goes. A one-line request, a wordy draft that guesses at causes, then corrections. Managers read this. Lead with what changed. Give the numbers. Only state a reason the data supports. Keep it to five lines. She types some version of this every week. Those are her slots, hiding in plain sight."
+    },
+    {
+      "type": "steps",
+      "heading": "From history to checklist",
+      "steps": [
+        { "title": "Pick one recurring task", "text": "Choose something you ask for at least a few times a month." },
+        { "title": "Collect your follow-ups", "text": "Gather three to five past chats. List every correction you made." },
+        { "title": "Group them into slots", "text": "Merge duplicates. Aim for four to six slots, named in your own words." },
+        { "title": "Split fixed from variable", "text": "Write the always-true parts once. Leave blanks for what changes." },
+        { "title": "Test and prune", "text": "Use it three times. Cut slots that never change the result." }
+      ],
+      "narration": "The method has five steps. Pick one task you repeat. Collect a few past conversations and list every correction you made after the first draft. Group the corrections into four to six slots, named in your own words. Split each slot into the part that is always true, which you write once, and the part that changes, which becomes a blank. Then use it three times and cut any slot that never changes the result."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ines's weekly summary formula",
+      "label": "Personal template",
+      "text": "Summarize the sales table below for Monday's managers' meeting.\n\nReader: store managers. They know the business, not the spreadsheet.\n\nLead: the biggest change since last week, in one sentence.\n\nNumbers: give each figure as an amount and a percent change.\n\nReasons: state a cause only if the table shows it. Otherwise write \"cause not clear from the data\".\n\nShape: 5 lines at most. End with one thing to watch next week.\n\nSales table:\n[PASTE THIS WEEK'S TABLE]",
+      "notes": [
+        "Five slots, named in her words",
+        "Fixed parts are written once",
+        "One blank for what changes"
+      ],
+      "narration": "Here is what Ines ended up with. Five slots: reader, lead, numbers, reasons and shape. There is no acronym, and no slot for role or tone, because those never came up in her corrections. Look at the reasons slot. It gives the model permission to say the cause is not clear, which makes an invented one less likely. Most of the text is fixed. One blank holds what changes: this week's table."
+    },
+    {
+      "type": "bullets",
+      "heading": "Design notes",
+      "items": [
+        "Name slots in the words you already think in",
+        "Order them the way you would explain the task aloud",
+        "No acronym needed; a memorable one helps a team",
+        "One framework per type of task, not one for everything"
+      ],
+      "narration": "A few design notes. Name the slots in the words you already think in. If you call it the so-what, do not relabel it objective. Order the slots the way you would explain the task out loud. You do not need an acronym, though a memorable one helps if you share it with a team. And build one framework per type of task. A single formula stretched over everything turns back into a generic one."
+    },
+    {
+      "type": "table",
+      "heading": "Keep it alive",
+      "columns": ["Signal", "Change"],
+      "rows": [
+        ["The same new correction keeps coming up", "Add a slot for it"],
+        ["A slot never changes the output", "Delete it and watch what happens"],
+        ["A fixed line stopped being true", "Rewrite it or turn it into a blank"],
+        ["You moved to a different model", "Test again before trusting it"]
+      ],
+      "narration": "A personal framework is never finished. If a new correction starts repeating, give it a slot. If a slot never seems to change the output, delete it and see whether anything gets worse. If a fixed line stops being true, because your audience or product changed, rewrite it. And if you move to a different model, test the template again, since models respond differently to the same wording."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Your repeated corrections reveal your slots",
+        "Four to six slots, named in your own words",
+        "Fixed parts written once, blanks for what changes",
+        "Test it, prune it, keep it current"
+      ],
+      "narration": "That closes the module. Frameworks are checklists, the information inside them does the work, and the best checklist is one cut to fit your own tasks. Find a task you repeat, mine your follow-ups for slots, write the fixed parts once and leave blanks for the rest. The exercise walks you through building your first one, ready for the next time that task comes up."
+    }
+  ],
+  "takeaways": [
+    "The corrections you repeat after first drafts are the slots of your personal framework.",
+    "Group them into four to six slots, named in your own words, one framework per task type.",
+    "Write the always-true parts once and leave blanks for what changes each time.",
+    "Test on real tasks, delete slots that change nothing, and test again when you switch models."
+  ],
+  "template": {
+    "title": "Framework finder",
+    "body": "I want to build a personal prompt checklist for a task I repeat: [THE RECURRING TASK].\n\nBelow are prompts and follow-up corrections from my past chats about this task:\n[PASTE THREE TO FIVE PAST PROMPTS WITH YOUR FOLLOW-UPS]\n\n1. List every correction or addition I made after a first draft.\n2. Group them into four to six slots and suggest a plain name for each.\n3. For each slot, say which part looks always true and which part changes each time.\n4. Write a reusable prompt template with the fixed parts filled in and blanks in square brackets for the rest.\n\nBase this only on what I pasted. Leave out any slot my corrections do not support."
+  },
+  "exercise": {
+    "task": "Choose a task you ask an AI to do at least a few times a month. Open three past chats about it, or recall them, and list every correction you made after the first draft. Group the corrections into four to six slots, name each in your own words, and write a template with the fixed parts filled in and blanks for what changes. Use it on a real instance of the task.",
+    "checklist": [
+      "Every slot traces back to a correction you really made",
+      "Slot names are words you would use, not borrowed labels",
+      "Fixed parts are written out; only the changing parts are blanks",
+      "You counted the follow-ups the first draft needed and compared with your usual",
+      "You noted one slot to add, cut or reword after the test"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Sam writes weekly project updates with AI and wants a personal formula for them. What should Sam examine first?",
+      "options": [
+        "The follow-up corrections in Sam's past update chats",
+        "A ranking of the most popular prompt frameworks",
+        "The longest framework available, to trim it down",
+        "A complete list of every possible prompt ingredient there is"
+      ],
+      "answer": 0,
+      "why": "Repeated corrections show exactly what Sam's first prompts keep missing for this task. Those gaps are the slots a personal framework needs."
+    },
+    {
+      "q": "Your personal template has a Tone slot. You fill it in differently each time, yet the outputs look the same with or without it. What should you do?",
+      "options": [
+        "Rewrite the tone line in capital letters",
+        "Delete the slot and check that nothing gets worse",
+        "Add two more tone slots for finer control",
+        "Keep it, since every good framework needs a tone slot"
+      ],
+      "answer": 1,
+      "why": "A slot that never changes the result is clutter. Removing it and watching the output is how you confirm it was doing no work."
+    },
+    {
+      "q": "In a personal template for a weekly sales summary, which element should be a blank to fill in each time?",
+      "options": [
+        "The description of who the readers are and what they know",
+        "The rule about stating a cause only when the data shows it",
+        "The table of this week's sales figures",
+        "The limit of five lines and the closing item to watch"
+      ],
+      "answer": 2,
+      "why": "The readers, rules and shape stay the same from week to week, so they are fixed text. Only the sales table is different every time."
+    }
+  ]
+}

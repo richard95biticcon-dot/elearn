@@ -1,0 +1,145 @@
+{
+  "id": "m07-l05",
+  "title": "Style Matching: Write Like This Sample",
+  "summary": "Match a writing style in two steps: have the model describe the style of your samples, correct the description, then apply it to new content.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Style Matching: Write Like This Sample",
+      "sub": "First have the model describe the style. Then have it write.",
+      "narration": "You paste in something you wrote and say, write the next one like this. What comes back borrows your topic, repeats two of your phrases and sounds nothing like you. The model did imitate something. It picked the wrong features. Getting an AI to match a style is very doable, and it works much better as two steps than as one."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why \"write like me\" misses",
+      "items": [
+        "No sample: the model has never seen your writing",
+        "One sample: style and topic are tangled, so it copies both",
+        "It grabs surface features, such as a catchphrase",
+        "You cannot see what it thinks your style is"
+      ],
+      "narration": "The one-step version fails for a few reasons. With no sample, the model has never seen your writing, so write like me means write like an average person. With one sample, style and subject are tangled together, and the model tends to copy both. It also latches onto the most visible features, such as a catchphrase. And the process is hidden. You never see what the model decided your style was, so you cannot correct it."
+    },
+    {
+      "type": "diagram",
+      "heading": "Two-step style transfer",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Samples", "sub": "Two or three pieces on different topics" },
+        { "label": "Step 1: Describe", "sub": "The model writes a style description" },
+        { "label": "You correct it", "sub": "Fix what it got wrong or missed" },
+        { "label": "Step 2: Apply", "sub": "New content, written to the description" }
+      ],
+      "caption": "The description makes the style visible, editable and reusable.",
+      "narration": "So split it. In step one, you give the model samples and ask it to describe the style, without writing anything new. In step two, you ask for new content that follows the description. The value is in the middle, where you read the description and correct it. Now the model's idea of your style is out where you can fix it, and the corrected version can be saved and reused."
+    },
+    {
+      "type": "prompt",
+      "heading": "Step 1: Ask for a description",
+      "label": "Prompt",
+      "text": "Below are three of my shop newsletters, each on a different topic.\n\nDescribe the writing style so that another writer could imitate it without seeing the samples. Cover: sentence length and rhythm, word choice, how I open and close, humor, how I address the reader, and anything I never do.\n\nDescribe the style only, not the topics. Quote short phrases as evidence.\n\n<samples>\n[THREE NEWSLETTERS]\n</samples>",
+      "notes": [
+        "Several samples on different topics",
+        "Names the features to look at",
+        "Style only, with quoted evidence"
+      ],
+      "narration": "Here is step one for the owner of an independent bookshop who wants help with her weekly newsletter. She supplies three past issues on different topics, so the model can tell what stays constant across them. She names the features to look at. She asks what she never does, because what a writer avoids defines a voice as much as what they do. And she asks for quoted evidence, which keeps the description tied to the text."
+    },
+    {
+      "type": "prompt",
+      "heading": "What comes back, ready for your edit",
+      "label": "Style description",
+      "text": "- Short sentences, often a fragment for effect. Rarely over 15 words.\n- Opens mid-scene in the shop: \"The radiator is clanking again.\"\n- Dry, self-mocking humor. Never jokes about customers.\n- Talks to one reader as \"you\". Never \"dear readers\".\n- One book recommended per issue, with one concrete reason.\n- No exclamation marks. No sales language.\n- Closes on a small practical note, such as opening hours.",
+      "notes": [
+        "Observable habits, not vague praise",
+        "Delete what is wrong, add what is missing"
+      ],
+      "narration": "The description comes back as a list of observable habits. Read it the way you would read someone's impression of you: some lines are right, one or two are off, and something is missing. Perhaps the model missed that she always signs off with the shop cat's name. Edit the list. It takes two minutes, and it turns a rough imitation into a close one. You are the authority on your own voice."
+    },
+    {
+      "type": "compare",
+      "heading": "Step 2: Apply the description",
+      "left": { "label": "One step", "text": "Here is a newsletter I wrote. Write one like it about our new poetry shelf." },
+      "right": { "label": "Two steps", "text": "Using the style description above, write this week's newsletter. Content: the new poetry shelf by the window, 40 titles chosen by Sam. Featured book: a pocket anthology of sea poems, because it fits in a coat pocket. Follow every point in the description. Do not reuse sentences or images from the samples. Three short paragraphs." },
+      "verdict": "Style comes from the description. Content comes from you.",
+      "narration": "Step two keeps two ingredients apart. Style comes from the corrected description. Content comes from you: the shelf, the featured book and the reason for it. Notice the request not to reuse sentences from the samples. Models imitate examples closely, and without that line the clanking radiator may open the newsletter again. If the draft still drifts, point to the line in the description it broke, which is more useful than saying it does not sound like you."
+    },
+    {
+      "type": "bullets",
+      "heading": "Limits worth knowing",
+      "items": [
+        "One short sample gives a thin description",
+        "Expect a close match, then edit",
+        "Voice is also what you choose to say: supply the content",
+        "Use it for your own voice or a house style"
+      ],
+      "narration": "Some limits. A description built from one short sample will be thin. Expect a close match, not a perfect one, and plan to edit. Voice also lives in what you choose to say, and the model only has what you supply. Finally, this is a tool for your own voice or your organization's house style. Passing off writing as someone else's is a different matter."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Give two or three samples on different topics",
+        "Step 1: have the model describe the style, with evidence",
+        "Correct the description, then save it",
+        "Step 2: apply it to content you supply"
+      ],
+      "narration": "So remember the sequence. Samples on different topics. A description of the style, with quoted evidence. Your corrections. Then new content written to the corrected description, with facts supplied by you. The description is reusable, so the extra step costs you once. In the exercise you will run both steps on your own writing and see what the model thinks you sound like."
+    }
+  ],
+  "takeaways": [
+    "A bare \"write like me\" fails because the model cannot see your style or copies the wrong features.",
+    "Step one: give two or three samples on different topics and ask for a style description.",
+    "Correct the description before using it. You are the authority on your own voice.",
+    "Step two: apply the saved description to content you supply, without reusing sample sentences."
+  ],
+  "template": {
+    "title": "Two-step style transfer",
+    "body": "STEP 1. Send this first.\nBelow are [NUMBER] samples of [WHOSE] writing, each on a different topic. Describe the writing style so that another writer could imitate it without seeing the samples. Cover sentence length and rhythm, word choice, openings and closings, humor, how the reader is addressed, and what the writer never does. Describe style only, not topics. Quote short phrases as evidence.\n\n<samples>\n[PASTE SAMPLES]\n</samples>\n\nSTEP 2. Send this after you have corrected the description.\nUsing the style description below, write [WHAT TO WRITE].\nContent to include: [FACTS, POINTS AND DETAILS]\nLength: [LENGTH]\nFollow every point in the description. Do not reuse sentences from the samples.\n\n<style>\n[YOUR CORRECTED STYLE DESCRIPTION]\n</style>"
+  },
+  "exercise": {
+    "task": "Find two or three things you wrote yourself on different topics (emails, posts, notes), each at least a paragraph long. Run step one: ask the model to describe your style with quoted evidence, without writing anything new. Correct at least two points in the description. Then run step two: have it write a short message on a new topic using the corrected description and facts you supply.",
+    "checklist": [
+      "Your samples cover different topics",
+      "Step one asked for a description only, with quotes as evidence",
+      "You changed or added at least two points in the description",
+      "Step two supplied the content and told the model not to reuse sample sentences",
+      "The result sounds closer to you than a plain \"write like me\" request would"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You give the AI one of your blog posts about cycling and ask for a post \"in the same style\" about budgeting. The result keeps mentioning bikes. What went wrong?",
+      "options": [
+        "The model cannot handle two different topics in one chat",
+        "The sample was too long for the model to read in full",
+        "With one sample, style and topic were not separated",
+        "Style matching only works for famous, published writers"
+      ],
+      "answer": 2,
+      "why": "A single sample tangles voice with subject, and the model imitates both. Several samples on different topics, or a style description, separate the two."
+    },
+    {
+      "q": "What is the main benefit of asking for a style description before any writing?",
+      "options": [
+        "You can see and correct what the model thinks the style is",
+        "It makes the model spend much longer on the writing task",
+        "It stops the model from reading your samples more than once",
+        "It guarantees that the output will match your voice exactly"
+      ],
+      "answer": 0,
+      "why": "The description makes the model's reading of your style visible and editable. You can fix errors before they shape the draft, and reuse the corrected version later."
+    },
+    {
+      "q": "The draft from step two sounds mostly right but uses long, winding sentences. Your description says \"short sentences, rarely over 15 words\". What is the best follow-up?",
+      "options": [
+        "This does not sound like me at all, so please try once more",
+        "Follow the sentence-length point in the description",
+        "Here are five more samples, so start again from scratch",
+        "Write it again, but make it better and much more natural"
+      ],
+      "answer": 1,
+      "why": "Pointing to the specific line that was broken gives the model a precise correction. Vague feedback forces it to guess which feature you disliked."
+    }
+  ]
+}

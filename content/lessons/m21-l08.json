@@ -1,0 +1,143 @@
+{
+  "id": "m21-l08",
+  "title": "Gates and Validation Between Steps",
+  "summary": "Add checks between workflow steps: cheap format and sanity checks first, a narrow pass-or-fail prompt for judgment, and a plan for fails.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Gates and Validation Between Steps",
+      "sub": "Check each step's output before the next step builds on it.",
+      "narration": "A science teacher builds a neat three-step chain: pull the key rules from the lab safety handbook, write ten quiz questions, produce the answer key. On Friday a student points out that question seven has two correct answers. The teacher traces it back. Step one had squeezed two rules into one muddled line, and every later step treated that line as true. Nothing in the chain ever checked."
+    },
+    {
+      "type": "diagram",
+      "heading": "A chain with two gates",
+      "layout": "flow",
+      "nodes": [
+        { "label": "1. Extract rules", "sub": "From the lab safety handbook" },
+        { "label": "Gate A", "sub": "Does every rule have a quote that is really in the handbook?" },
+        { "label": "2. Write questions", "sub": "Ten questions, four options each" },
+        { "label": "Gate B", "sub": "Is exactly one option correct for each question?" },
+        { "label": "3. Answer key", "sub": "Built only from questions that passed" }
+      ],
+      "caption": "A gate passes the output on, sends it back once, or stops the chain.",
+      "narration": "The fix is a gate: a check on one step's output before the next step is allowed to start. Here the chain has two. Gate A sits after extraction and asks whether every rule is backed by a quote from the handbook. Gate B sits after the questions are written. A gate has three possible outcomes: pass it on, send it back once, or stop."
+    },
+    {
+      "type": "bigidea",
+      "text": "Each step treats its input as true. A gate stops a mistake before the next step builds on it.",
+      "narration": "Why bother? Because each step treats its input as true. The question writer does not doubt the rule list. The answer key does not doubt the questions. A mistake that enters early gets built on, and by the end it is hard to see and expensive to fix. A gate catches it while it is still one bad line."
+    },
+    {
+      "type": "table",
+      "heading": "Three kinds of gate",
+      "columns": ["Gate", "It asks", "In the quiz chain"],
+      "rows": [
+        ["Format check", "Is it the right shape?", "10 questions, 4 options each, 1 marked correct"],
+        ["Sanity check", "Does it agree with something I trust?", "Each quoted line really appears in the handbook"],
+        ["Pass-or-fail prompt", "Does it meet a judgment call?", "Only one option is correct, given the rules"]
+      ],
+      "narration": "There are three kinds of gate. A format check asks about shape: ten questions, four options each, one marked correct. A sanity check asks whether the content agrees with something you trust, such as whether each quoted line really appears in the handbook. And a pass or fail prompt handles judgment calls that simple rules cannot, such as whether only one option is truly correct."
+    },
+    {
+      "type": "bullets",
+      "heading": "Cheap checks first",
+      "items": [
+        "Count: the right number of items, no empty fields",
+        "Search: each quote appears in the source, word for word",
+        "Add up: totals and dates are consistent",
+        "Shape each step's output so these checks take seconds"
+      ],
+      "narration": "Prefer the cheap checks. Counting, searching and adding up are things rules do better than models, and they give the same result every time. So design each step's output to be easy to check. Ask for a quote with every rule, then use your document's search to confirm it exists. In an automation tool these are simple condition steps. By hand, they take seconds."
+    },
+    {
+      "type": "prompt",
+      "heading": "Gate B: a pass-or-fail prompt",
+      "label": "Gate prompt",
+      "text": "<rules>\n[checked rule list]\n</rules>\n<question>\n[one quiz question, its 4 options and the marked answer]\n</question>\n\nJudge the question against the rules above. Answer in order:\n1. Is the marked answer supported by a rule? Quote the rule.\n2. Could any other option also be correct under the rules?\n3. Does the question rely on anything that is not in the rules?\n\nLast line: PASS if 1 is yes and 2 and 3 are no. Otherwise FAIL, plus the reason in one sentence.",
+      "notes": [
+        "Three narrow questions, not \"is this good?\"",
+        "Evidence comes before the verdict",
+        "One word at the end that you can act on"
+      ],
+      "narration": "For judgment, use a small, strict prompt in a fresh chat. This one gets only the rules and one question. It asks three narrow things instead of asking whether the question is good. It wants the evidence before the verdict, so the verdict rests on something it has just written down. And it ends with one word you can act on."
+    },
+    {
+      "type": "chat",
+      "heading": "Handling a fail",
+      "turns": [
+        { "role": "tool", "text": "Gate B, question 7: FAIL. The rules require goggles when heating glassware and when handling acids, so options A and B are both correct." },
+        { "role": "user", "text": "To the question writer: question 7 failed because two options are correct. Rewrite only question 7 so exactly one option is right. Leave the other nine unchanged." },
+        { "role": "ai", "text": "7. According to the handbook, goggles are required in which pair of situations? A. Heating glassware and handling acids B. Handling acids and washing hands C. Heating glassware and reading labels D. Only when the teacher says so" },
+        { "role": "tool", "text": "Gate B, question 7, second try: PASS." }
+      ],
+      "narration": "Here is a fail being handled. The gate explains what is wrong with question seven. That reason goes back to the writing step, with an instruction to change only that question. The second try passes. If it had failed again, the right move is to stop and look upstream, because repeated failure often means the problem is in the input. The one thing you never do is pass a fail along quietly."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A gate checks one step's output before the next begins",
+        "Use a rule where a rule can decide; a prompt for judgment",
+        "On a fail: one retry with the reason, then stop and look upstream",
+        "Gate where mistakes are likely or expensive, not everywhere"
+      ],
+      "narration": "In short. A gate checks one step's output before the next begins. Use format and sanity checks where a rule can decide, and a narrow pass or fail prompt where judgment is needed. Decide in advance what a fail triggers. And do not gate everything: each gate costs a call and can be wrong itself, so place them where mistakes are likely or expensive. The exercise has you add two."
+    }
+  ],
+  "takeaways": [
+    "Each step treats its input as true, so an unchecked early mistake gets built on.",
+    "Format and sanity checks are cheap and consistent. Save model gates for judgment calls.",
+    "A gate prompt asks narrow questions, wants evidence first, and ends in PASS or FAIL.",
+    "Decide what a fail triggers: one retry with the reason, then stop. Never pass it on silently."
+  ],
+  "template": {
+    "title": "Pass-or-fail gate prompt",
+    "body": "<reference>\n[WHAT THE OUTPUT MUST AGREE WITH: SOURCE, FACTS OR RULES]\n</reference>\n<output>\n[THE STEP OUTPUT TO CHECK]\n</output>\n\nJudge the output against the reference above. Answer each question in order, with evidence:\n1. [NARROW YES-OR-NO CHECK]\n2. [NARROW YES-OR-NO CHECK]\n3. [NARROW YES-OR-NO CHECK]\n\nLast line: PASS if [PASS CONDITION]. Otherwise FAIL, plus the reason in one sentence.\nDo not fix the output. Only judge it."
+  },
+  "exercise": {
+    "task": "Take a two-step task you do with AI where step 2 builds on step 1, for example extract facts, then write from them. Add one cheap check after step 1 that you can do by eye or by search. Then write a pass-or-fail gate prompt for step 2's output with three narrow questions, and run it in a fresh chat. If the gate fails, send the reason back for one retry.",
+    "checklist": [
+      "Step 1's output is shaped so your cheap check takes under a minute",
+      "Your gate prompt asks narrow questions instead of \"is this good?\"",
+      "The gate asks for evidence before the PASS or FAIL line",
+      "The gate ran in a fresh chat with only the reference and the output",
+      "You decided in advance what happens on a fail"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A step must return exactly eight product names, each with a price. Which gate fits best?",
+      "options": [
+        "A format check: count the rows and confirm each has a price",
+        "A pass-or-fail prompt asking whether the list looks complete",
+        "Three runs of the same step, combined by a majority vote",
+        "A full human review of every list before the next step"
+      ],
+      "answer": 0,
+      "why": "Counting rows and checking for a missing field is a question about shape. A simple rule or a quick look answers it more cheaply and more consistently than a model."
+    },
+    {
+      "q": "A gate fails a draft twice in a row, even after a retry that included the reason. What should the workflow do next?",
+      "options": [
+        "Keep retrying with the reason until the gate passes",
+        "Stop and flag it for a person to look upstream",
+        "Skip the gate this once and carry on",
+        "Loosen the gate's questions until the draft gets through"
+      ],
+      "answer": 1,
+      "why": "Repeated failure often means an earlier step or the input is wrong, which more retries will not fix. Passing it along silently is the one outcome a gate exists to prevent."
+    },
+    {
+      "q": "Which gate prompt is likely to give the most dependable verdict on a summary?",
+      "options": [
+        "\"Is this summary good enough to send? Answer yes or no.\"",
+        "\"Rate this summary from 1 to 10 for overall quality.\"",
+        "\"Improve this summary if it has any problems.\"",
+        "\"Is each figure in the source? Quote each one.\""
+      ],
+      "answer": 3,
+      "why": "A narrow question with required evidence gives the model something specific to verify. Broad quality questions invite a vague verdict, and asking for a fix is no longer a gate."
+    }
+  ]
+}

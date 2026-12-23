@@ -1,0 +1,147 @@
+{
+  "id": "m26-l02",
+  "title": "Adapting Prompts Across Model Families",
+  "summary": "Spot the five things that tend to vary between model families and adapt a prompt with explicit defaults and a small, tested adapter.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Adapting Prompts Across Model Families",
+      "sub": "Five things that tend to vary, and how to adjust for each.",
+      "narration": "Imagine an IT team that runs its helpdesk assistant on one model, with a model from another provider as a backup. One afternoon the backup takes over. Same prompt. Suddenly a password reset answer arrives as six headed sections, and the assistant searches the knowledge base before replying to a thank you. Nobody changed a word. The prompt had been leaning on habits of the first model that the second does not share."
+    },
+    {
+      "type": "table",
+      "heading": "Five things that tend to vary",
+      "columns": ["Dimension", "What you might see"],
+      "rows": [
+        ["Literalness", "Does exactly what was asked, or adds what it guesses you want"],
+        ["Verbosity", "Two lines from one model, two screens from another"],
+        ["Formatting defaults", "Plain paragraphs, or headings and bullets everywhere"],
+        ["Response to emphasis", "A capitalized rule is weighed normally, or over-applied"],
+        ["Tool-use eagerness", "Calls tools at every turn, or answers from memory"]
+      ],
+      "narration": "Five things tend to differ between model families. How literally the model reads a request. How much it writes when you set no length. What formatting it reaches for by default. How strongly it reacts to emphasis. And how eager it is to call tools. Notice the word tend. These are patterns to test for, not fixed traits, and they shift between versions inside one family too."
+    },
+    {
+      "type": "bigidea",
+      "text": "Every preference you leave unstated gets filled in by the model's defaults.",
+      "sub": "Different model, different defaults. State what you were leaving to luck.",
+      "narration": "Why does a prompt behave differently when nothing in it changed? Because of everything it never said. Where your prompt is silent, the model falls back on its own defaults, and defaults are what differ. If the first model happened to answer briefly, you never needed a length rule. The second model reveals the gap. Adapting a prompt mostly means finding those silences and filling them in."
+    },
+    {
+      "type": "compare",
+      "heading": "Make the implicit explicit",
+      "left": {
+        "label": "Relied on defaults",
+        "text": "You are the IT helpdesk assistant for Kestrel staff. Answer questions about accounts, devices and software. Use the knowledge base tool."
+      },
+      "right": {
+        "label": "States the defaults",
+        "text": "You are the IT helpdesk assistant for Kestrel staff.\nLength: 2 to 5 sentences unless steps are needed.\nFormat: plain text; a numbered list only for procedures.\nScope: answer what was asked; add one tip only if it prevents a repeat ticket.\nTools: search the knowledge base for how-to and policy questions. Skip it for greetings and thanks."
+      },
+      "verdict": "The right version behaves more alike across models, because less is left to each model's habits.",
+      "narration": "Here is the helpdesk prompt before and after. The left one works on a model whose habits happen to match what the team wanted. The right one says it out loud: length, format, how far to go beyond the question, and when to use the search tool. Nothing in it is aimed at a particular model. It simply removes guesswork, which is why it travels better."
+    },
+    {
+      "type": "diagram",
+      "heading": "A shared core plus a small adapter",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Shared core", "sub": "Task, context, facts and rules. Same for every model." },
+        { "label": "Explicit defaults", "sub": "Length, format, scope and tool use, written out once." },
+        { "label": "Model adapter", "sub": "A few lines per model, each justified by a failed test." }
+      ],
+      "caption": "If an adapter keeps growing, the shared core is probably underspecified.",
+      "narration": "For teams running more than one model, a simple layout helps. Keep one shared core: the task, the context, the facts and the rules. Add the explicit defaults you just saw. Then, only where a test still fails on one model, add a short adapter for that model. It might be two lines telling an eager model when to hold back on a tool. Every adapter line should point to a failure it fixes."
+    },
+    {
+      "type": "prompt",
+      "heading": "An adapter, with its reasons",
+      "label": "Adapter notes",
+      "text": "Adapter for the backup model\n\n1. Search only when the question needs company-specific facts.\n   Why: it searched on 9 of 10 small-talk turns in testing.\n\n2. Do not add headings to answers under 150 words.\n   Why: short answers came back as multi-section documents.\n\n3. Rewritten for this model: the capitalized line about admin passwords.\n   Why: calm wording passed all 12 security test cases. Capitals caused refusals of ordinary password reset questions.",
+      "notes": [
+        "Each line names the test that justified it",
+        "Removing emphasis is an adaptation too"
+      ],
+      "narration": "On screen is what a real adapter can look like. Three entries, and each carries its evidence. The backup model searched during small talk, so one line narrows when to search. It dressed short answers in headings, so one line stops that. And one entry is a rewrite: a capitalized rule that this model over-applied now reads calmly. Adapting is as often taking force out as putting words in."
+    },
+    {
+      "type": "steps",
+      "heading": "Test rather than assume",
+      "steps": [
+        { "title": "Pick ten real inputs", "text": "Include easy ones, a tricky one, small talk and one that needs a tool." },
+        { "title": "Run them on both models", "text": "Same prompt, same settings where possible. Save every output." },
+        { "title": "Score the five dimensions", "text": "Mark literalness, length, format, emphasis effects and tool calls." },
+        { "title": "Fix the core first", "text": "State the missing default. Add a model adapter only if that is not enough." }
+      ],
+      "narration": "Finding the gaps takes testing, not opinions about which model is chatty. Take ten real inputs, including small talk and something that needs a tool. Run them through both models with the same prompt. Then read the outputs against the five dimensions and mark what differs. Fix differences in the shared core first, by stating the default. Reach for a model-specific line only when that is not enough."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Literalness, verbosity, format, emphasis and tool use tend to vary",
+        "Differences show up where your prompt was silent",
+        "State defaults in a shared core; keep model adapters small",
+        "Ten real inputs on both models beat any assumption"
+      ],
+      "narration": "Keep four things. Model families tend to differ in literalness, verbosity, formatting, response to emphasis and eagerness with tools. Those differences surface wherever your prompt left a decision unstated. So state the defaults in a shared core, and keep any model-specific adapter short and backed by a failed test. And trust real inputs over reputation. In the exercise, you will run one prompt on two assistants and write your own defaults block."
+    }
+  ],
+  "takeaways": [
+    "Model families tend to differ in literalness, verbosity, formatting defaults, response to emphasis and tool-use eagerness.",
+    "A prompt behaves differently on a new model wherever it relied on the old model's unstated defaults.",
+    "Write defaults for length, format, scope and tool use into a shared core, then add a small adapter per model.",
+    "Run the same real inputs on each model and adjust from what you observe, not from reputation."
+  ],
+  "template": {
+    "title": "Explicit defaults block with model adapter",
+    "body": "Defaults for every answer:\n- Length: [RANGE, AND WHEN LONGER IS ALLOWED]\n- Format: [PLAIN TEXT, LISTS, HEADINGS OR A FIXED STRUCTURE]\n- Scope: [ANSWER ONLY WHAT WAS ASKED, OR WHICH EXTRAS ARE WELCOME]\n- Tools: use [TOOL NAME] when [CONDITION]. Do not use it for [CASES TO SKIP].\n- If information is missing: [ASK, STATE AN ASSUMPTION, OR SAY YOU DO NOT KNOW]\n\nAdapter for [MODEL OR FAMILY], added only where tests still fail:\n- [INSTRUCTION]. Why: [THE TEST FAILURE THIS LINE FIXES]"
+  },
+  "exercise": {
+    "task": "Take a prompt you rely on, or the starter below, and run it unchanged on two assistants from different providers with the same two inputs. Compare the outputs on literalness, length, formatting and anything extra they added. Then add an explicit defaults block so both produce answers of the same shape, and run it again on both.",
+    "starter": "You help staff at a small company with IT questions. Answer this: my laptop will not connect to the office printer.",
+    "checklist": [
+      "You ran the same prompt and inputs on two different model families",
+      "You noted at least two concrete differences, such as length or formatting",
+      "Your defaults block states length, format and scope in plain words",
+      "After the change, the two outputs are closer in shape than before",
+      "Any model-specific line you added is tied to a difference you observed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your summarizer gives three tight sentences on model A and a page with headings on model B. The prompt says nothing about length or format. What should you change first?",
+      "options": [
+        "Add a line in capitals telling model B to be brief",
+        "Lower the temperature on model B until answers shorten",
+        "State the length and format you want in the prompt",
+        "Write a separate, completely different prompt for model B"
+      ],
+      "answer": 2,
+      "why": "The difference comes from each model's defaults filling a gap. Stating length and format in the shared prompt removes the gap for both models."
+    },
+    {
+      "q": "A tool-using assistant on a new model calls the search tool on nearly every turn, including greetings. Which adjustment fits best?",
+      "options": [
+        "Say when to search and which turns should skip it",
+        "Remove the search tool so the model cannot overuse it",
+        "Tell the model that searching too often will be penalized",
+        "Ask the model to explain why it likes searching so much"
+      ],
+      "answer": 0,
+      "why": "Tool eagerness varies by model. Clear conditions for when to use and when to skip a tool steer it without losing the tool where it is needed."
+    },
+    {
+      "q": "A colleague says a certain model family is known to ignore formatting rules, so your prompt needs triple emphasis there. What is the sound response?",
+      "options": [
+        "Add the emphasis, since reputations are usually accurate",
+        "Add the emphasis for every model, just to be safe",
+        "Avoid that model family for any formatted output",
+        "Test your real inputs there and adjust only on a failure"
+      ],
+      "answer": 3,
+      "why": "Behavior varies by version and task. Testing your own inputs shows whether a problem exists, and unneeded emphasis can cause a rule to be over-applied."
+    }
+  ]
+}

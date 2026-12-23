@@ -1,0 +1,140 @@
+{
+  "id": "m19-l01",
+  "title": "Prompting with Images as Input",
+  "summary": "Give an uploaded image a job: say where to look and what to do, label multiple images, and send pictures the model can actually read.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Prompting with Images as Input",
+      "sub": "A picture with no instruction gets a description. Give it a job.",
+      "narration": "You are about to buy a used road bike. You upload the seller's photo and type: is this a good bike? The answer tells you it is a blue road bike leaning against a wall, and that it appears to be in decent condition. Pleasant, and useless. The model could see far more than that. It just had no idea what you needed it to look for."
+    },
+    {
+      "type": "bigidea",
+      "text": "An image is input, not a question. You still have to ask one.",
+      "sub": "Say where to look, and what to do with what is there.",
+      "narration": "A photo holds a huge amount of information: the frame, the tires, the wall, the light. With no direction, the model does the safe thing and describes the scene in general, treating every part of the picture as equally interesting. Two pieces of direction change that. Say where to look, and say what to do with what is found there. The picture stays the same. The answer does not."
+    },
+    {
+      "type": "compare",
+      "heading": "Same photo, two prompts",
+      "left": { "label": "No direction", "text": "[photo of the bike attached]\n\nIs this a good bike?" },
+      "right": { "label": "Where to look, what to do", "text": "[photo of the bike attached]\n\nI may buy this used road bike for 450 euros. Look at the chain, the gears and the tires. List any visible rust, wear or damage. Then tell me what you cannot judge from this photo, and give me three questions to ask the seller." },
+      "verdict": "Same photo. The instruction decides what the model does with it.",
+      "narration": "Here are two prompts for the same photo. On the left, the model has to guess what good means to you. On the right it gets a reason, three places to look and a job: list visible wear. Then come two requests most people skip: what cannot be judged from this photo, and what to ask next. A vision model answers confidently even when a detail is too small or out of frame. Asking for the limits gives it room to say so."
+    },
+    {
+      "type": "bullets",
+      "heading": "One image, several possible jobs",
+      "items": [
+        "Describe: write alt text or a listing from the photo",
+        "Inspect: find damage, errors or what is missing",
+        "Compare: how does image 1 differ from image 2?",
+        "Critique: what would improve this layout or design?",
+        "Explain: what is this part, and what does it do?"
+      ],
+      "narration": "The same bike photo could serve five different requests. You might want a sales listing written from it. You might want it inspected for damage, compared with another listing, or critiqued as a photograph. You might only want to know what that part near the back wheel is called. Identical pixels, five different answers. So open your prompt with the job, as a verb, then add where to look."
+    },
+    {
+      "type": "prompt",
+      "heading": "Several images: label each one",
+      "label": "Prompt",
+      "text": "Image 1: the whole bike, from the listing.\nImage 2: close-up of the chain and rear gears.\nImage 3: close-up of the frame where the pedals attach.\n\nI may buy this used road bike for 450 euros.\n\nGo through the images in order. For each one, list visible rust, cracks, dents or worn parts. Refer to images by number.\n\nThen tell me what you cannot judge from these photos, and three questions to ask the seller.",
+      "notes": [
+        "Labels follow the upload order",
+        "Each image has a stated purpose",
+        "Claims must cite an image number"
+      ],
+      "narration": "With several images, give each one a label and say what it shows, in the same order you upload them. Now you can point: compare image one with image two, check the frame in image three. Ask the model to cite image numbers in its answer as well, so you can hold each claim against the right picture. Without labels, observations from different photos blur together."
+    },
+    {
+      "type": "steps",
+      "heading": "Send a picture the model can read",
+      "steps": [
+        { "title": "Crop to what matters", "text": "Cut away background so the important area fills the frame." },
+        { "title": "Get close for detail", "text": "Small text and fine wear need their own close-up shot." },
+        { "title": "Fix light and focus", "text": "Blur, glare and deep shadow hide details from the model as well." },
+        { "title": "Keep it upright", "text": "Rotate the image the right way up and shoot flat things head-on." }
+      ],
+      "narration": "Image quality limits everything that follows. Many tools shrink large images before the model sees them, so a small detail in a wide shot can blur away. That is why the bike prompt includes close-ups: nobody can judge chain rust from a photo of the whole bike. Crop to what matters, get close, and fix glare and blur first. A fair rule of thumb: if you have to squint, assume the model is guessing."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where to stay skeptical",
+      "items": [
+        "Counting many similar objects",
+        "Exact sizes, distances and angles",
+        "Small, handwritten or stylized text",
+        "Anything in shadow, blurred or out of frame"
+      ],
+      "narration": "Now the honest part. Vision models are strong at describing scenes and reading clear text. They are less reliable at counting many similar things, judging exact sizes and distances, and reading tiny or stylized lettering. They can also fill a gap with a plausible detail. So treat the answer as a sharp friend's opinion from a photo. It can flag visible rust. It cannot tell you the frame is sound."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "An image needs a job: where to look and what to do",
+        "Label multiple images and ask for answers by number",
+        "Crop, get close and fix the light before uploading",
+        "Ask what cannot be judged from the picture"
+      ],
+      "narration": "Keep four things. An image needs a job: where to look and what to do. Label multiple images in upload order and ask for answers by number. Send pictures that are cropped, close and clear. Ask what cannot be judged from the image, and verify what matters yourself. Now the exercise: photograph something you want an opinion on, and brief the model properly."
+    }
+  ],
+  "takeaways": [
+    "An image with no instruction gets a generic description. Say where to look and what to do.",
+    "Label each image in upload order and ask the model to refer to images by number.",
+    "Crop to the detail that matters. Small details in wide shots are often lost.",
+    "Ask what cannot be judged from the image, and check counts, sizes and small text yourself."
+  ],
+  "template": {
+    "title": "Image briefing",
+    "body": "Image 1: [WHAT IT SHOWS]\nImage 2: [WHAT IT SHOWS]\n\nWhy I am asking: [SITUATION AND WHAT YOU WILL DECIDE OR DO]\nLook at: [THE PARTS OR AREAS THAT MATTER]\nYour job: [DESCRIBE, INSPECT, COMPARE, CRITIQUE OR EXPLAIN], and give me [WHAT YOU WANT BACK].\nRefer to images by number.\n\nFinish with what you cannot judge from these images, and what else I should photograph or ask."
+  },
+  "exercise": {
+    "task": "Take two or three photos of something you want an opinion on: a room to rearrange, a plant that looks unwell, an item you might sell. Include one wide shot and at least one close-up. Upload them with a prompt that labels each image, says where to look, names the job and asks what cannot be judged from the photos. Then, in a new chat, send only the wide shot with a one-line question and compare the two answers.",
+    "starter": "Image 1: [WIDE SHOT OF WHAT]\nImage 2: [CLOSE-UP OF WHAT]\n\nI am trying to decide [DECISION]. Look at [AREAS]. [JOB]. Refer to images by number. Then tell me what you cannot judge from these photos.",
+    "checklist": [
+      "Every image has a label that matches the upload order",
+      "Your prompt names specific areas to look at",
+      "It states one job with a verb: describe, inspect, compare, critique or explain",
+      "It asks what cannot be judged from the photos",
+      "The briefed answer mentions details the one-line answer missed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You upload a photo of your desk setup and type \"Thoughts?\". The reply describes the desk, the monitor and the lamp. What is the best fix?",
+      "options": [
+        "Upload a much higher resolution version of the photo",
+        "Add that the answer should be detailed, thorough and insightful",
+        "Name the job: check monitor height and lighting for strain",
+        "Send the same message again in a brand new chat"
+      ],
+      "answer": 2,
+      "why": "A photo with no task gets a general description. Naming what to examine and why turns the same image into a focused answer."
+    },
+    {
+      "q": "You send four photos of a rental flat and ask where there are signs of damp. The answer says \"one of the bedrooms\". What would have made the answer checkable?",
+      "options": [
+        "Labelling each image and asking for answers by number",
+        "Sending the four photos in four separate chats",
+        "Telling the model it is an experienced building surveyor",
+        "Merging the four photos into one collage first"
+      ],
+      "answer": 0,
+      "why": "Labels let the model say which picture a claim comes from, so you can check each observation against the right photo."
+    },
+    {
+      "q": "You need the model to read the serial number on a small sticker at the back of a washing machine. Your photo shows the whole machine. What should you do first?",
+      "options": [
+        "Ask the model to enhance the image before reading it",
+        "Tell the model to reason step by step about the digits",
+        "Send the same photo twice so it gets a second look",
+        "Retake the photo so the sticker fills the frame, sharp and lit"
+      ],
+      "answer": 3,
+      "why": "Large images are often shrunk before the model sees them, so small text in a wide shot is lost. A close, clear shot puts the detail within reach."
+    }
+  ]
+}

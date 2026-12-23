@@ -1,0 +1,142 @@
+{
+  "id": "m01-l09",
+  "title": "Tools, Search and Live Information",
+  "summary": "Tell whether your assistant is searching or answering from memory, and ask for a search with dated sources when freshness matters.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Tools, Search and Live Information",
+      "sub": "Know when your AI is looking things up and when it is remembering.",
+      "narration": "You are booked on a train next Thursday and you have heard there may be a strike. You ask your AI assistant whether it is going ahead, and you get a calm, confident answer. Before you act on it, there is one thing to find out. Did the assistant check the news just now, or did it answer from what it absorbed in training, possibly long before the strike was announced?"
+    },
+    {
+      "type": "diagram",
+      "heading": "A model with tools",
+      "layout": "hub",
+      "nodes": [
+        { "label": "The model", "sub": "Decides when a tool would help" },
+        { "label": "Web search", "sub": "Fresh facts, news, prices" },
+        { "label": "Code execution", "sub": "Exact maths, data files, charts" },
+        { "label": "File reading", "sub": "Your documents and spreadsheets" },
+        { "label": "Connectors", "sub": "Calendar, email, company systems" }
+      ],
+      "caption": "Which tools you have depends on the app, your plan and your settings.",
+      "narration": "A model by itself can only write text from what is in its window. Tools extend that. An app can let the model request a web search, run a piece of code or open a file. The app carries out the action and places the result in the context window, where the model reads it and writes the answer. So a tool does not change what the model is. It changes what the model has in front of it."
+    },
+    {
+      "type": "chat",
+      "heading": "A search, seen from the inside",
+      "turns": [
+        { "role": "user", "text": "Is the rail strike still on for my Lyon to Paris train next Thursday?" },
+        { "role": "tool", "text": "web search: rail strike Lyon Paris Thursday\nResults: operator notice (updated yesterday), national news report (2 days old)" },
+        { "role": "ai", "text": "According to the operator's notice, updated yesterday, the strike is going ahead on Thursday and a reduced timetable will run on your route. Sources: operator notice, news report. Check the notice again the evening before." }
+      ],
+      "narration": "Here is the strike question with search switched on. The middle message is the tool at work: a search query goes out and results come back, each with a date. The assistant's answer is then built from those results and points to them. An answer from memory would have no results to draw on, and no way of knowing what was announced last week."
+    },
+    {
+      "type": "table",
+      "heading": "Is memory good enough?",
+      "columns": ["Question", "Memory enough?", "Better move"],
+      "rows": [
+        ["How does compound interest work?", "Yes, stable knowledge", "Just ask"],
+        ["What is the current mortgage rate?", "No, changes constantly", "Ask it to search and cite"],
+        ["Is this cafe open on Sundays?", "No, niche and changeable", "Search, then check the source"],
+        ["Totals from my 4,000-row sales file?", "No, needs exact maths", "Ask it to run code on the file"]
+      ],
+      "narration": "Not every question needs a tool. How compound interest works has not changed, so memory is fine. Today's mortgage rates, a cafe's Sunday hours or anything in the news need a live lookup. A third category is exact calculation. Models can slip on long arithmetic done in their heads. When your assistant can run code, ask it to calculate with code, so the numbers come from a real computation on your actual data."
+    },
+    {
+      "type": "compare",
+      "heading": "Asking for a lookup",
+      "left": { "label": "Leaves it to chance", "text": "What are the entry requirements for travelling to Japan?" },
+      "right": { "label": "Asks for search and sources", "text": "Search the web for the current entry requirements for a UK passport holder visiting Japan as a tourist for 10 days next month.\n\nUse official government sources where possible. Link each source and give the date it was last updated. If sources disagree or you cannot confirm something, say so." },
+      "verdict": "When freshness matters, ask for the search, the sources and the dates.",
+      "narration": "When freshness matters, say so in the prompt. The left prompt may or may not trigger a search, and you would have to guess which happened. The right prompt asks for a web search, gives the details that change the answer, prefers official sources and asks for links with dates. It also invites the model to report disagreement. You end up with an answer you can check in two clicks."
+    },
+    {
+      "type": "bullets",
+      "heading": "Which mode are you in?",
+      "items": [
+        "Look for a searching indicator and source links in the answer",
+        "No sign of a search and no links: assume it answered from memory",
+        "Check your tool's settings: search may need switching on",
+        "When it matters, say it: search the web, or use only this file"
+      ],
+      "narration": "To tell which mode you are in, look at the screen. Many tools show when a search or another tool is running, and a searched answer normally comes with links. If you see neither, assume the answer came from memory. Check your settings as well, because search and other tools can be switched off or limited to certain plans. And you can always ask outright for a search."
+    },
+    {
+      "type": "bullets",
+      "heading": "Tools help. They do not guarantee",
+      "items": [
+        "Search results can be wrong or old, and the model can misread them",
+        "Open the sources for anything you will act on",
+        "No tools? Paste the current information in yourself"
+      ],
+      "narration": "A caution to finish. Search makes an answer fresher, not automatically right. The pages it finds may be outdated or mistaken, and the model can misread a good page. For anything you will act on, open the source and confirm the claim is there. And when you have no tools at all, you still have the oldest one: find the current information yourself and paste it in."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Without tools, a model answers from training memory",
+        "Tools put fresh results into the window for the model to read",
+        "For fresh facts, ask for a search with dated sources, then check them"
+      ],
+      "narration": "The summary. Without tools, a model answers from memory, which stops at its training cutoff. With tools, fresh results are placed in its window for it to read. So know which mode you are in, and when freshness matters, ask for a search with dated sources, then check them. In the exercise you will put a recent question to your assistant both ways and follow one source to confirm it."
+    }
+  ],
+  "takeaways": [
+    "Tools such as web search, code execution and file reading put new information into the model's window.",
+    "Without tools, the model answers from training memory, which may be out of date.",
+    "When freshness matters, ask for a search, linked sources and their dates.",
+    "Search results can be wrong. Open the source before acting on anything important."
+  ],
+  "template": {
+    "title": "Fresh facts request",
+    "body": "Search the web for: [WHAT YOU NEED TO KNOW]\n\nMy situation: [DETAILS THAT CHANGE THE ANSWER, SUCH AS LOCATION, DATES OR NATIONALITY]\n\nRequirements:\n- Prefer [OFFICIAL OR PRIMARY SOURCES].\n- Link every source and give the date it was published or last updated.\n- Tell me if sources disagree or if you could not confirm something.\n- If you cannot search, say so first. Then tell me what you remember and how old it may be."
+  },
+  "exercise": {
+    "task": "Pick a question whose answer has probably changed in the last month: opening hours, a price, a rule, a schedule or a news story. Ask it plainly and note whether your tool searched or answered from memory. Then ask again with the template, requesting a search, linked sources and dates. Open at least one source and confirm that the key claim is really there.",
+    "checklist": [
+      "You can say whether the first answer came from a search or from memory, and how you could tell",
+      "Your second prompt asks for a search, linked sources and their dates",
+      "It includes the personal details that change the answer",
+      "You opened at least one source and found the key claim in it"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An assistant gives you today's exchange rate. There are no source links and no sign that it searched. How should you treat the number?",
+      "options": [
+        "As current, because exchange rates are basic facts",
+        "As a figure from training that may be well out of date",
+        "As current, because models refresh their data each day",
+        "As wrong, because models are unable to handle numbers"
+      ],
+      "answer": 1,
+      "why": "With no search, the answer comes from training memory, which ends at a cutoff. A rate that changes daily cannot be current from memory."
+    },
+    {
+      "q": "You have a spreadsheet of 4,000 sales rows and need exact totals per region. Your assistant can run code. What is the best request?",
+      "options": [
+        "Read through the rows and estimate the totals per region",
+        "Describe the general pattern you notice in the sales data",
+        "Tell me what totals a business of this size usually has",
+        "Use code to calculate the totals per region from the file"
+      ],
+      "answer": 3,
+      "why": "Running code performs a real calculation on the actual data. Asking the model to add up thousands of rows itself invites arithmetic slips."
+    },
+    {
+      "q": "Which prompt best handles a question where freshness matters?",
+      "options": [
+        "What is the latest on the new data privacy rules for shops? Be very accurate.",
+        "You are a leading expert on privacy law. What are the rules for online shops?",
+        "Search for current privacy rules for small UK online shops and cite dated sources.",
+        "Tell me everything you know about data privacy rules that apply to online shops."
+      ],
+      "answer": 2,
+      "why": "It asks for a search, names the situation and requests dated sources, so the answer rests on current material you can check, not on memory."
+    }
+  ]
+}

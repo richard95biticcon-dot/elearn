@@ -1,0 +1,138 @@
+{
+  "id": "m01-l07",
+  "title": "Chat Models vs. Reasoning Models",
+  "summary": "Choose between a fast model and a thinking one for the task at hand, and brief a reasoning model with goals and constraints, not steps.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Chat Models vs. Reasoning Models",
+      "sub": "Some models answer at once. Some think first.",
+      "narration": "You have probably seen it. You send a question and, instead of an instant reply, a small note says the model is thinking. Twenty seconds later the answer appears. Or your tool offers a choice between a fast model and a slower, more careful one. That choice is not cosmetic. These are two ways of working. They suit different jobs, and they respond best to slightly different prompts."
+    },
+    {
+      "type": "table",
+      "heading": "Two ways of working",
+      "columns": ["Aspect", "Standard chat model", "Reasoning model"],
+      "rows": [
+        ["How it answers", "Starts writing straight away", "Works on the problem first, then answers"],
+        ["Speed and cost", "Fast, uses fewer tokens", "Slower, uses more tokens"],
+        ["Strong at", "Drafting, summarizing, quick questions", "Multi-step problems, planning, hard analysis"],
+        ["Weak spot", "Can rush multi-step logic", "Overkill for simple requests"]
+      ],
+      "narration": "A standard chat model begins its answer immediately. Whatever working-out it does happens in the answer itself. A reasoning model, or a thinking mode, first spends time on the problem and then responds. Many assistants offer both, sometimes as separate models, sometimes as a mode you switch on, and some decide for you. The fast kind is great for drafting and quick questions. The thinking kind earns its wait on problems with many steps or conditions."
+    },
+    {
+      "type": "diagram",
+      "heading": "What thinking adds",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Your prompt" },
+        { "label": "Private working-out", "sub": "Plans, tries approaches, checks itself" },
+        { "label": "Final answer", "sub": "Written with that work behind it" }
+      ],
+      "caption": "The working-out is extra generated text. You may see a summary of it, or nothing.",
+      "narration": "During the wait, the model writes itself a kind of scratch work before the real answer. It lays out the problem, tries an approach, notices a mistake, tries another. Then it writes the final answer with all of that in view. It is still the same prediction machine. It has simply been given room to work before committing. That room costs time and tokens, which is why you do not want it for everything."
+    },
+    {
+      "type": "bullets",
+      "heading": "Which one to pick",
+      "items": [
+        "Quick, clear, low stakes: the fast model",
+        "Many steps, conditions or trade-offs: the reasoning model",
+        "A fast answer looks shallow or wrong: retry with thinking on"
+      ],
+      "narration": "A simple way to choose. If the task is quick and clear, such as rewording an email or summarizing a page, use the fast model. If it has several steps, conditions that pull against each other or a real cost for being wrong, use the reasoning one. And if a fast answer comes back shallow or mistaken on a hard problem, try again with thinking switched on before you rewrite the prompt."
+    },
+    {
+      "type": "bigidea",
+      "text": "Give a reasoning model the destination, not turn-by-turn directions.",
+      "sub": "Goal, constraints and what good looks like. This varies by model, so test it.",
+      "narration": "The prompting changes too. With a reasoning model, you do not need to add think step by step. It already does. And scripting every step can backfire. These models follow instructions closely, so if you dictate the route, you get your route, even when a better one exists. With a standard model the opposite nudge still helps: asking it to work through the problem before answering gives it text to build the answer on."
+    },
+    {
+      "type": "compare",
+      "heading": "Briefing a reasoning model",
+      "left": { "label": "Step-by-step script", "text": "Think step by step. First list the vets. Then list the days. Then fill Monday. Then check Monday. Then fill Tuesday. Then check Tuesday. Continue like this and show the rota." },
+      "right": { "label": "Goal and constraints", "text": "Build next week's rota for our vet clinic.\n\nGoal: every shift covered, hours as even as possible.\nFacts: 4 vets (Amira, Ben, Chloe, Dev). Early and late shift, Monday to Saturday, one vet each.\nConstraints: Ben is off Wednesday. Chloe works 3 shifts at most. Nobody works a late shift then an early one.\nGood looks like: a table, plus a note on any rule you could not meet." },
+      "verdict": "The left dictates a method. The right says what a good rota must achieve.",
+      "narration": "Here is a rota for a small vet clinic. The prompt on the left scripts a day-by-day method and never says what makes a rota good. Fill Monday first and you may box yourself in by Thursday. The prompt on the right gives the goal, the facts, three constraints and a picture of a good result, including what to do if a rule cannot be met. The method is left to the model."
+    },
+    {
+      "type": "steps",
+      "heading": "The reasoning brief",
+      "steps": [
+        { "title": "State the goal", "text": "The outcome you want and why it matters." },
+        { "title": "Give the facts", "text": "Everything about the situation the model cannot guess." },
+        { "title": "List the constraints", "text": "Hard limits and anything that must not change." },
+        { "title": "Say what good looks like", "text": "How you will judge the answer, and the format you want." },
+        { "title": "Leave the method open", "text": "Add steps only if results show the model needs them." }
+      ],
+      "narration": "As a pattern, a brief for a reasoning model has four parts. The goal. The facts of the situation. The constraints. And a description of a good answer. Then you leave the method open. If the result shows the model needs more direction, add it then. A later module covers reasoning techniques in depth. For now, the habit is to spend your words on where to end up."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Fast models answer at once. Reasoning models work on the problem first",
+        "Pick reasoning for multi-step, high-stakes or constraint-heavy tasks",
+        "Brief it with goal, facts, constraints and what good looks like"
+      ],
+      "narration": "To wrap up. Standard chat models answer immediately, and reasoning models work on the problem first, at a cost in time and tokens. Choose the reasoning kind when a task has many steps or constraints, or when being wrong is expensive. And brief it with a goal, facts, constraints and what good looks like, not a script. In the exercise you will write that brief for a real problem and compare both modes."
+    }
+  ],
+  "takeaways": [
+    "Standard chat models answer straight away. Reasoning models work through the problem first, which costs time and tokens.",
+    "Use reasoning for multi-step, constraint-heavy or high-stakes tasks, and the fast model for everything simple.",
+    "Give a reasoning model the goal, facts, constraints and what good looks like. Leave the method open.",
+    "A model without built-in reasoning still benefits from being asked to work through a problem first."
+  ],
+  "template": {
+    "title": "Reasoning model brief",
+    "body": "Goal: [THE OUTCOME YOU WANT, AND WHY IT MATTERS]\n\nFacts: [THE DETAILS OF THE SITUATION THE MODEL CANNOT GUESS]\n\nConstraints:\n- [HARD LIMIT 1]\n- [HARD LIMIT 2]\n- [HARD LIMIT 3]\n\nA good answer: [HOW YOU WILL JUDGE IT]\n\nOutput: [FORMAT AND LENGTH]\n\nIf a constraint cannot be met, say which one and propose the closest alternative."
+  },
+  "exercise": {
+    "task": "Choose a real problem with at least three constraints: a schedule, a budget split, a travel plan or a seating plan. Write it as a brief with a goal, the facts, the constraints and what a good answer looks like, without prescribing any steps. Run it in a reasoning or thinking mode if your tool has one, and again in the fast mode. Check each answer against every constraint.",
+    "checklist": [
+      "Your brief states the goal in one or two sentences",
+      "It lists at least three explicit constraints",
+      "It describes what a good answer looks like",
+      "It does not dictate the order of steps",
+      "You checked each answer against every constraint and noted any that were broken"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which task most clearly benefits from a reasoning model or thinking mode?",
+      "options": [
+        "Turning rough meeting notes into a friendly recap email for the team",
+        "Translating a short lunch menu into Spanish",
+        "Suggesting a subject line for a monthly newsletter",
+        "Planning delivery routes with time windows and van limits"
+      ],
+      "answer": 3,
+      "why": "Route planning has several interacting constraints and many steps, which is where working through the problem first pays off. The others are quick, single-step tasks."
+    },
+    {
+      "q": "You are asking a model with built-in reasoning to choose between three suppliers. Which prompt style fits best?",
+      "options": [
+        "A numbered script of every thinking step that it has to follow",
+        "The goal, the facts, the constraints and how you will judge",
+        "A single line, since reasoning models need no background",
+        "The phrase 'think step by step' at both the start and end"
+      ],
+      "answer": 1,
+      "why": "A reasoning model already works through problems. It needs the destination and the limits. Scripting its steps can lock it into a worse route, and it still needs your facts."
+    },
+    {
+      "q": "A fast model without built-in reasoning keeps getting a multi-step word problem wrong. What is a sensible first move?",
+      "options": [
+        "Ask it to work through the problem before answering",
+        "Shorten the prompt so that it has less text to read",
+        "Promise it a reward if the next answer is correct",
+        "Repeat the same question in capital letters"
+      ],
+      "answer": 0,
+      "why": "For models that do not reason on their own, writing out the working first gives the final answer something to build on. Switching to a reasoning mode is the other good option."
+    }
+  ]
+}

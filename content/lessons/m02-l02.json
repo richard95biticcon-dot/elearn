@@ -1,0 +1,137 @@
+{
+  "id": "m02-l02",
+  "title": "Be Specific: The Number One Upgrade",
+  "summary": "Learn the four questions that turn a vague request into a specific one, and why specifics matter more than length.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Be Specific: The Number One Upgrade",
+      "sub": "Vague requests get average answers. Details get useful ones.",
+      "narration": "Ask an AI to write a blog post about coffee, and you will get a blog post about coffee. It will be fine. It will also be the same post anyone else would get. If your answers keep feeling generic, the model is rarely the problem. The request is. This lesson fixes that with one habit: being specific."
+    },
+    {
+      "type": "bigidea",
+      "text": "A vague prompt gets the average of every possible answer.",
+      "sub": "Specifics tell the model which answer is yours.",
+      "narration": "Here is why. A model answers by predicting what a good response to your words looks like. When your words could mean a thousand things, it aims for the middle of all of them. That middle is safe, bland and forgettable. Every detail you add removes wrong answers from the pile, until what is left is the answer you actually wanted."
+    },
+    {
+      "type": "compare",
+      "heading": "Same request, two versions",
+      "left": { "label": "Vague", "text": "Write a blog post about coffee." },
+      "right": { "label": "Specific", "text": "Write a 600-word blog post for first-time home brewers explaining why grind size matters. Friendly, practical tone. Include one common mistake and how to fix it. End with a three-item shopping list under $50." },
+      "verdict": "Twenty extra seconds of writing saves three rounds of revision.",
+      "narration": "Look at these two side by side. The first leaves every decision to chance: how long, for whom, about what part of coffee, in what voice. The second makes those decisions. It names the reader, the angle, the length, the tone and even how the post should end. Nothing here is clever. It is simply the information a human writer would ask you for before starting."
+    },
+    {
+      "type": "steps",
+      "heading": "Four questions that add specifics",
+      "steps": [
+        { "title": "Who is it for?", "text": "Name the reader and what they already know." },
+        { "title": "What exactly?", "text": "Pick the angle, the scope and what to leave out." },
+        { "title": "How much?", "text": "Give a length, a count or a level of depth." },
+        { "title": "What for?", "text": "Say what the reader should do or decide afterward." }
+      ],
+      "narration": "You do not need to memorize a formula. Ask yourself four questions before you send. Who is this for? What exactly do I want covered? How much of it? And what is it for, meaning what happens after someone reads it? Answer each in a few words and put those words in the prompt. That alone moves most prompts from weak to solid."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Specifics, labeled",
+      "parts": [
+        { "kind": "task", "text": "Plan a 3-day trip to Lisbon" },
+        { "kind": "context", "text": "for two adults in late October who like food markets and walking, and dislike museums." },
+        { "kind": "constraints", "text": "Budget: 150 euros a day excluding the hotel. No rental car." },
+        { "kind": "format", "text": "Give one morning, afternoon and evening idea per day, as a table." }
+      ],
+      "narration": "Here is a second example with the pieces labeled. The task is short. Then comes context: who is travelling, when, and what they like. Then constraints: the budget and no car. Then the format. Notice that each piece answers one of the four questions. Read only the task line and you can imagine a hundred trips. Read all four and you can picture one."
+    },
+    {
+      "type": "bullets",
+      "heading": "Specific does not mean long",
+      "items": [
+        "Add details that change the answer",
+        "Skip details the model would get right anyway",
+        "One precise number beats three adjectives",
+        "If you would tell a human assistant, tell the AI"
+      ],
+      "narration": "A warning. Specific does not mean long. The goal is not to write an essay before every request. Add the details that would change the answer, and skip the ones that would not. A single number, like six hundred words or a fifty dollar budget, does more work than a string of adjectives such as short, great and engaging. Precision, not volume."
+    },
+    {
+      "type": "chat",
+      "heading": "Missed a detail? Add it in the follow-up",
+      "turns": [
+        { "role": "user", "text": "Draft a note asking my landlord to fix the heating." },
+        { "role": "ai", "text": "Dear Landlord, I am writing to request a repair to the heating system in my apartment..." },
+        { "role": "user", "text": "Make it firmer. It has been broken for 9 days, I emailed twice, and I need a repair date by Friday." },
+        { "role": "ai", "text": "This is my third request. The heating has been out for nine days. Please confirm a repair date by Friday..." }
+      ],
+      "narration": "And if you forget something, you have not failed. Specifics work just as well in a follow-up. Here the first draft comes back polite and generic. The follow-up adds three facts: nine days, two emails, a Friday deadline. The next draft is a different letter. Whenever an answer feels generic, ask which fact you know that the model does not, and add it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Vague prompts get the average answer",
+        "Ask: who, what exactly, how much, what for",
+        "Add details that change the answer, not just more words"
+      ],
+      "narration": "So, three things to keep. A vague prompt gets you the average answer. Four quick questions, who, what exactly, how much and what for, supply the specifics. And being specific means adding details that change the result, not adding length. Try it now in the practice exercise: take a prompt you sent recently and give it the four-question treatment."
+    }
+  ],
+  "takeaways": [
+    "Vague prompts produce the average of all possible answers; specifics select yours.",
+    "Before sending, answer four questions: who is it for, what exactly, how much, and what for.",
+    "Add details that would change the answer. Precision matters more than length.",
+    "A follow-up that adds new facts fixes a generic first draft."
+  ],
+  "template": {
+    "title": "The four-question prompt",
+    "body": "[TASK: WHAT YOU WANT MADE OR DONE]\n\nWho it is for: [READER OR USER, AND WHAT THEY ALREADY KNOW]\nWhat exactly: [ANGLE, SCOPE, WHAT TO INCLUDE, WHAT TO LEAVE OUT]\nHow much: [LENGTH, COUNT OR DEPTH]\nWhat it is for: [WHAT HAPPENS AFTER SOMEONE READS OR USES IT]"
+  },
+  "exercise": {
+    "task": "Find a prompt you sent recently that got a generic answer, or use the starter below. Rewrite it by answering the four questions: who is it for, what exactly, how much, and what for. Run both versions in any AI chat tool and compare the two answers side by side.",
+    "starter": "Give me some ideas for a team offsite.",
+    "checklist": [
+      "Your rewrite names a specific reader or user",
+      "It narrows the topic to one angle or scope",
+      "It includes at least one number (length, count, budget or time)",
+      "It says what the result will be used for",
+      "The new answer contains details the first one could not have guessed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Why do vague prompts tend to produce generic answers?",
+      "options": [
+        "The model saves its effort for harder questions",
+        "The model aims for a response that fits everything you might have meant",
+        "Short prompts are handled by a weaker model",
+        "The model ignores prompts under ten words"
+      ],
+      "answer": 1,
+      "why": "With little to go on, the model predicts a response that suits the widest range of possible intentions, which lands in the bland middle."
+    },
+    {
+      "q": "Which addition makes this prompt most specific? \"Write a product description for our water bottle.\"",
+      "options": [
+        "Make it really great and engaging",
+        "Please take your time and do your best work",
+        "It should be high quality and professional",
+        "For hikers, 80 words, lead with 24-hour cold retention"
+      ],
+      "answer": 3,
+      "why": "It names the reader, a length and the key selling point. The other options add adjectives or encouragement but no information that changes the answer."
+    },
+    {
+      "q": "A first draft comes back generic. What is the most useful next move?",
+      "options": [
+        "Follow up with the facts you know that the model does not",
+        "Send the identical prompt again until it improves",
+        "Tell the model to try harder",
+        "Switch to a different AI tool"
+      ],
+      "answer": 0,
+      "why": "Generic output usually means missing information. A follow-up that adds concrete facts changes what the model is able to write."
+    }
+  ]
+}

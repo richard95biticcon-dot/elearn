@@ -1,0 +1,138 @@
+{
+  "id": "m06-l10",
+  "title": "Permission Commands: Giving the AI an Out",
+  "summary": "Give a model explicit permission to say it does not know, to ask a clarifying question or to push back, and keep those permissions bounded.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Permission Commands: Giving the AI an Out",
+      "sub": "Let it say I don't know, ask a question, or disagree.",
+      "narration": "Ask a helpful assistant a question it cannot answer, and the pull is to answer anyway. Give it an unclear task, and the pull is to start anyway. Tell it a plan with a flaw, and the pull is to help anyway. A model is built to produce a response, and a confident one usually looks more helpful than a shrug. Unless you say otherwise. This lesson is about saying otherwise."
+    },
+    {
+      "type": "bigidea",
+      "text": "Without an exit, the model produces something anyway.",
+      "sub": "Permission makes the honest response an acceptable one.",
+      "narration": "Here is the mechanism. A model predicts what a good response to your message looks like. Most requests read as: give me the thing. So an answer, even a shaky one, fits better than an admission of doubt. When your prompt says that not knowing, asking or disagreeing is acceptable, those become good responses too. You are not lowering the bar. You are widening what counts as doing the job well."
+    },
+    {
+      "type": "table",
+      "heading": "Three permissions",
+      "columns": ["Permission", "Wording", "What it prevents"],
+      "rows": [
+        ["To not know", "If you are not sure, say so. Do not guess.", "Confident made-up answers"],
+        ["To ask", "If something is unclear, ask before starting.", "Work built on a wrong assumption"],
+        ["To push back", "If you see a problem with my plan, tell me first.", "Polite help with a bad idea"]
+      ],
+      "narration": "There are three outs worth giving. Permission to not know, which reduces made-up answers. Permission to ask, which stops the model building on a wrong assumption. And permission to push back, which matters because models tend to go along with the way a request is framed. Present a plan as already decided and you will usually get help carrying it out, not a second opinion."
+    },
+    {
+      "type": "compare",
+      "heading": "A weekend project, with and without outs",
+      "left": { "label": "No exits", "text": "I'm knocking out the wall between my kitchen and living room this weekend. Give me a tool list and the steps." },
+      "right": { "label": "Three exits", "text": "I'm planning to knock out the wall between my kitchen and living room this weekend.\nBefore giving any steps: if this plan has a serious risk, tell me plainly.\nAsk me what you need to know about the wall first.\nIf something depends on local rules you cannot know, say so instead of guessing." },
+      "verdict": "The left prompt asks only for steps. The right one makes room for the truth.",
+      "narration": "Ben wants to open up his kitchen. The left prompt treats the decision as made and asks for tools and steps. A good model may add a caution anyway, but the request points firmly toward a list. The right prompt gives three exits. Say if the plan is risky. Ask about the wall. Admit what depends on local rules. Each one makes room for the response Ben most needs to hear."
+    },
+    {
+      "type": "chat",
+      "heading": "What the exits make possible",
+      "turns": [
+        { "role": "user", "text": "...this weekend. Flag serious risks, ask what you need, and say what you cannot know." },
+        { "role": "ai", "text": "Two questions first. Do you know whether the wall is load-bearing? Are there pipes or wiring inside it? If it is load-bearing, I would push back on doing this yourself. I also can't tell you whether you need a permit: that depends on where you live." },
+        { "role": "user", "text": "No idea if it's load-bearing." },
+        { "role": "ai", "text": "Then that is the first thing to find out, before any tools come out. A structural engineer or an experienced builder can tell you." }
+      ],
+      "narration": "And this is the kind of reply it gets. Two questions before any steps. A clear objection, with the condition under which it applies. And one honest gap: whether a permit is needed depends on where Ben lives, so the model says it cannot tell him. For Ben this is the most useful answer available, and the first prompt made it less likely."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keeping permissions useful",
+      "items": [
+        "Cap the questions: at most three, only if the answer changes the work",
+        "Say what happens after a flag: stop, or continue and note the doubt",
+        "Ask for guesses to be labeled as guesses",
+        "Still verify: permission reduces made-up answers, it does not end them"
+      ],
+      "narration": "Permissions need limits or they misfire. An open invitation to ask can get you ten questions, so cap it: at most three, and only where the answer would change the work. Say what happens after a flag: should the model stop, or continue and note its doubt? Ask it to label anything it is unsure of. And keep checking facts that matter. Permission makes honest answers more likely. It does not guarantee them."
+    },
+    {
+      "type": "prompt",
+      "heading": "Permission lines to keep handy",
+      "label": "Add to a prompt",
+      "text": "If you do not know, or the material does not say, tell me. Do not fill the gap with a guess.\n\nIf anything about the task is unclear, ask me up to three questions before you start.\n\nIf you think my approach is a mistake, say so and explain why before doing the work.\n\nMark anything you are unsure about with (unsure).",
+      "notes": [
+        "Not knowing: allowed",
+        "Asking: allowed, with a cap",
+        "Disagreeing: allowed, before the work starts"
+      ],
+      "narration": "Here are four lines ready to reuse. You will rarely need all of them at once. Use the first for factual questions and anything based on a document. Use the second when your request is long or you suspect you left something out. Use the third for plans and decisions, especially ones you are attached to. For a quick, low-stakes task, skip them. Extra questions are a cost when all you wanted was a draft."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "By default, models lean toward answering, starting and agreeing",
+        "Give explicit outs: not knowing, asking, pushing back",
+        "Cap the questions and say what happens after a flag",
+        "Permission reduces guessing; still verify what matters"
+      ],
+      "narration": "Keep this. By default a model leans toward answering, starting and agreeing. Explicit permission turns an admission, a question or an objection into an acceptable response. Put limits on the permissions so they stay useful, and keep verifying what matters. In the exercise you will add outs to a prompt that has none, and see what the model raises that it might otherwise have glossed over."
+    }
+  ],
+  "takeaways": [
+    "Without explicit permission, a model tends to answer, start or agree rather than admit a gap.",
+    "Three outs: permission to say I don't know, to ask a clarifying question, and to push back.",
+    "Limit the outs: cap the number of questions and say what to do after raising a concern.",
+    "Permission lowers the rate of made-up answers but does not replace checking."
+  ],
+  "template": {
+    "title": "Permission block",
+    "body": "[YOUR REQUEST]\n\nBefore you answer:\n- If you do not know something, or [SOURCE MATERIAL] does not say, tell me plainly. Do not guess.\n- If anything is unclear, ask me up to [NUMBER] questions first, only where my answer would change your work.\n- If you think [MY PLAN OR APPROACH] has a serious problem, say so and explain before doing the work.\n- Mark anything you are unsure about with (unsure)."
+  },
+  "exercise": {
+    "task": "Think of a plan you are really considering, such as a purchase, a trip, a career move or a project at work. Write a prompt that asks for help carrying it out and gives the model all three outs: to say what it does not know, to ask up to three questions, and to push back. In a fresh chat, run the starter version with no outs, then compare the two replies.",
+    "starter": "I've decided to [YOUR PLAN]. Give me a step-by-step plan to get it done.",
+    "checklist": [
+      "Your prompt explicitly allows the model to say it does not know",
+      "It allows clarifying questions and caps how many",
+      "It invites disagreement before the work starts",
+      "The reply contains at least one question, doubt or objection the no-outs version lacked"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask a model who won your town's 1987 chess tournament. It names a person confidently, and the name turns out to be invented. Which addition would have made an honest reply more likely?",
+      "options": [
+        "Answer quickly and get straight to the point.",
+        "You are a world-class expert on chess history.",
+        "This matters a lot to me, so please be correct.",
+        "If you do not know, say so rather than guess."
+      ],
+      "answer": 3,
+      "why": "Explicit permission makes I don't know an acceptable answer. A role or added pressure does not give the model facts it lacks."
+    },
+    {
+      "q": "You add \"ask me anything you need\" to a prompt and get twelve questions back before any work is done. What is the best adjustment?",
+      "options": [
+        "Cap it: at most three questions, only if the answer changes the work",
+        "Remove the permission, since asking questions is a model failure",
+        "Answer all twelve, because every one of the questions must have been essential",
+        "Tell the model in capitals that it must never ask you a question"
+      ],
+      "answer": 0,
+      "why": "Permission to ask is useful but needs a limit. A cap and a relevance test keep the questions that matter and drop the rest."
+    },
+    {
+      "q": "You tell a model: \"I've decided to email all 5,000 customers tonight about the price rise. Write the email.\" You would want to hear if this is a bad idea. What should you add?",
+      "options": [
+        "Write it in a confident tone so that it persuades them.",
+        "If you see a serious problem with this plan, tell me first.",
+        "Make sure the email is the best that it can possibly be.",
+        "Think carefully and take your time over this one."
+      ],
+      "answer": 1,
+      "why": "A plan stated as decided invites help, not critique. Explicit permission to push back makes raising the objection part of the job."
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "m04-l07",
+  "title": "Template Prompts with Variables",
+  "summary": "Split a prompt into a fixed part and named slots so you can reuse it, test it on many inputs and improve it deliberately.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Template Prompts with Variables",
+      "sub": "Write the prompt once. Change only what changes.",
+      "narration": "A science teacher has thirty lab reports to comment on. For the first one she writes a careful prompt and gets useful feedback. For the second she retypes it from memory, slightly differently. By the tenth, the prompt has drifted, the feedback has drifted with it, and she cannot say which version worked best. The cure is to stop rewriting, and to separate the part that stays the same from the part that changes."
+    },
+    {
+      "type": "prompt",
+      "heading": "A prompt with named slots",
+      "label": "Template",
+      "text": "You are helping a science teacher give feedback on lab reports.\n\nStudent: {{first_name}}, {{year_group}}\nThis week's focus: {{focus_skill}}\n\n<report>\n{{report_text}}\n</report>\n\nWrite feedback addressed to the student:\n1. One specific thing they did well, quoting their report.\n2. One improvement on this week's focus, with an example of how.\n3. One question to make them think further.\nUnder 120 words, encouraging and concrete.",
+      "notes": [
+        "Fixed text: written once, reused every time",
+        "Four named slots",
+        "The long input sits inside tags"
+      ],
+      "narration": "Here is her prompt as a template. Most of it is fixed: the task, the three part structure, the length and the tone. Four pieces change per student, and each is a named slot in double curly braces: the first name, the year group, this week's focus skill, and the report itself. The braces are only a convention. Square brackets work too. What matters is that each slot has a clear name and sits exactly where its value belongs."
+    },
+    {
+      "type": "diagram",
+      "heading": "What happens to a template",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Template", "sub": "Fixed text with named slots" },
+        { "label": "Values", "sub": "One set per case, typed in or merged from a sheet" },
+        { "label": "Filled prompt", "sub": "Slots replaced. This is what the model sees" },
+        { "label": "Output", "sub": "One result per set of values" }
+      ],
+      "caption": "The model never sees the slot names, only the filled-in prompt.",
+      "narration": "Be clear about who fills the slots. Not the model. You do, by hand or with a tool that merges in values from a spreadsheet. The model only ever receives the finished prompt, with real text where the slots were. So a slot you forget to fill arrives as a strange word in braces, and the model will either stumble on it or invent something to put there. Check the filled version before you trust the output."
+    },
+    {
+      "type": "bigidea",
+      "text": "A template turns a prompt into something you can test.",
+      "sub": "Same wording, many inputs: now differences in the output mean something.",
+      "narration": "Here is the deeper reason to bother. When you retype a prompt each time, two things change at once: the wording and the input. If a result is poor, you cannot tell which one caused it. A template holds the wording still. Run it on five different reports, and any weakness that shows up in all five belongs to the fixed part. Fix it once, rerun the same five, and you can see whether your change helped."
+    },
+    {
+      "type": "steps",
+      "heading": "Turning a prompt into a template",
+      "steps": [
+        { "title": "Start from one that worked", "text": "Take a prompt that gave a good result on a real case." },
+        { "title": "Mark what changes", "text": "Highlight every detail that would differ for the next case." },
+        { "title": "Name each slot", "text": "Descriptive names such as report_text, not x or input2." },
+        { "title": "Fence long values", "text": "Put pasted content inside tags or other clear delimiters." },
+        { "title": "Test on varied cases", "text": "Try a strong input, a weak one and an odd one before relying on it." }
+      ],
+      "narration": "Building one is quick. Start from a prompt that already worked on a real case. Mark every detail that would differ next time, and replace each with a named slot. Give slots descriptive names you will still understand in a month. Put any long pasted value inside delimiters, so it cannot blur into your instructions. Then try the template on varied cases: a strong report, a weak one, and something odd, like a report of only two sentences."
+    },
+    {
+      "type": "table",
+      "heading": "Fixed, or a slot?",
+      "columns": ["Part of the prompt", "Fixed or slot?", "Why"],
+      "rows": [
+        ["Task and feedback structure", "Fixed", "It is the thing you are testing"],
+        ["Tone and length", "Fixed", "Keeps results comparable"],
+        ["Student name, year group, focus", "Slots", "They change on every run"],
+        ["The report itself", "Slot, inside tags", "Long and unpredictable content"]
+      ],
+      "narration": "How do you decide what becomes a slot? Anything you want to be the same for every student stays fixed: the task, the structure of the feedback, the tone, the length. Anything that truly differs per run becomes a slot. Resist making everything a slot. A template with ten blanks is a blank form, and nothing in it has been tested. And be honest about fit. For a one-off task, a template is overhead you do not need."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A template is fixed wording plus named slots",
+        "You fill the slots, and the model sees only the result",
+        "Holding the wording still makes results comparable",
+        "Test on varied inputs before you rely on it"
+      ],
+      "narration": "To recap. A template is a fixed prompt with named slots for what changes. You fill the slots, and the model sees only the filled version. Because the wording holds still, you can compare results across inputs and improve the fixed part on purpose. In the exercise you will convert one of your own repeated prompts into a template and run it on three different cases."
+    }
+  ],
+  "takeaways": [
+    "A template separates the fixed instructions from named slots for the values that change.",
+    "You or your tool fill the slots. The model only sees the finished prompt, so check it.",
+    "Holding the wording constant lets you test on many inputs and trace problems to their cause.",
+    "Make a slot only for what varies. Skip templates for one-off tasks."
+  ],
+  "template": {
+    "title": "Fixed core with slots",
+    "body": "[FIXED INSTRUCTION, THE TASK WRITTEN ONCE AND KEPT THE SAME ON EVERY RUN]\n\nDetails for this run:\n- [SLOT NAME 1]: [VALUE FOR THIS RUN]\n- [SLOT NAME 2]: [VALUE FOR THIS RUN]\n\n<input>\n[THE LONG CONTENT THAT CHANGES ON EACH RUN]\n</input>\n\n[FIXED OUTPUT RULES, THE STRUCTURE, LENGTH AND TONE KEPT THE SAME ON EVERY RUN]"
+  },
+  "exercise": {
+    "task": "Find a prompt you have typed more than twice in slightly different words: a reply, a summary, a review, a lesson plan. Rewrite it as a template, with the fixed part written out in full and two to four named slots. Fill it by hand for three different real cases and run each. Note any weakness that appears in all three outputs, change the fixed part once, and rerun the same three.",
+    "checklist": [
+      "The fixed part reads as a complete prompt once the slots are filled",
+      "Every slot has a descriptive name and sits where its value belongs",
+      "Long pasted values sit inside tags or other delimiters",
+      "No unfilled slot was left in any prompt you sent",
+      "You changed the fixed part once and compared results on the same three cases"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A reply generated from a template starts with 'Dear {{customer_name}},'. What went wrong?",
+      "options": [
+        "The model does not support curly braces",
+        "The slot was never filled before the prompt was sent",
+        "The customer name was too long for the slot",
+        "The model declined to use personal information"
+      ],
+      "answer": 1,
+      "why": "The model only sees the filled prompt. An unfilled slot arrives as literal text, and the model may echo it or invent a value."
+    },
+    {
+      "q": "You run the same template on eight different support emails. All eight replies are too formal. What does that tell you?",
+      "options": [
+        "The eight emails were all unusually formal",
+        "The slot names need to be more descriptive",
+        "The template needs more slots for flexibility",
+        "The fixed part of the template sets the wrong tone"
+      ],
+      "answer": 3,
+      "why": "A problem that appears across varied inputs points at what they share: the fixed wording. Change it once and rerun the same eight to confirm."
+    },
+    {
+      "q": "In a template for weekly project updates, which detail should stay fixed instead of becoming a slot?",
+      "options": [
+        "The name of the project being reported on",
+        "The tasks that were completed this week",
+        "The required structure and length of the update",
+        "The date range that the update covers"
+      ],
+      "answer": 2,
+      "why": "Structure and length are what make the updates consistent and comparable. The other three change every week, which is what slots are for."
+    }
+  ]
+}

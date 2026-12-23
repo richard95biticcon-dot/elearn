@@ -1,0 +1,143 @@
+{
+  "id": "m14-l07",
+  "title": "Decision Support: Options, Criteria, Trade-offs",
+  "summary": "Use AI to lay out a decision with options, weighted criteria, a comparison table and the case against your favorite, while you keep the final call.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Decision Support: Options, Criteria, Trade-offs",
+      "sub": "Let the AI lay out the decision. Keep the deciding for yourself.",
+      "narration": "Priya has three job options and a deadline on Friday. She describes them to her assistant and asks which one she should take. It recommends the startup, with five confident reasons. She pushes back a little, and it switches to the bank, with five new confident reasons. The assistant has no stake in her life and no knowledge of what she values. It was following her mood. She needs a different kind of help."
+    },
+    {
+      "type": "compare",
+      "heading": "Ask for structure, not a verdict",
+      "left": { "label": "Verdict request", "text": "I have three job options: stay as team lead, join a 25-person startup, or move to a big bank. Which should I take?" },
+      "right": { "label": "Structure request", "text": "Help me structure a decision between three job options. First ask me for my criteria and how much each one matters. Then build a comparison table from the facts I give you. Do not recommend an option until I ask." },
+      "verdict": "The model organizes. Your priorities drive.",
+      "narration": "Change the request. On the left, Priya asks for a verdict, so the model must assume what matters to her, and it assumes what matters to an average person. On the right, she asks it to structure the decision: collect her criteria, ask how much each one weighs and build a table from her facts. She also tells it to hold its recommendation. The model is good at organizing. The priorities have to be hers."
+    },
+    {
+      "type": "steps",
+      "heading": "Four parts of a structured decision",
+      "steps": [
+        { "title": "Options", "text": "List them, then ask which option you have missed." },
+        { "title": "Criteria", "text": "What matters to you. Ask which common ones you left out." },
+        { "title": "Weights", "text": "Split 100 points across the criteria. Your call, not the AI's." },
+        { "title": "Evidence", "text": "Facts for each option. Mark what is known and what is a guess." }
+      ],
+      "narration": "A structured decision has four parts. Options, including one you may have missed, such as renegotiating your current role. Criteria: what you care about. Weights, because criteria are never equally important, and splitting one hundred points among them forces you to admit that. And evidence for each option, with a clear mark on anything that is a guess. The model can suggest options and criteria you overlooked. It cannot know your weights."
+    },
+    {
+      "type": "prompt",
+      "heading": "Priya's decision brief",
+      "label": "Prompt",
+      "text": "Help me structure a job decision. Do not recommend anything yet.\n\nOptions:\nA. Stay, promoted to team lead, +8% pay\nB. Startup of 25 people, head of analytics, -10% pay plus equity\nC. Large bank, senior analyst, +20% pay, 70-minute commute\n\nMy criteria and weights (100 points):\nLearning 35, family time 30, income stability 20, long-term upside 15\n\nScore each option 1 to 5 on each criterion in a table, with one line of reasoning per score. Mark any score that rests on an assumption. Show weighted totals. Then tell me which weight, moved by 10 points, would change the ranking.",
+      "notes": [
+        "The weights are hers and total 100",
+        "Assumptions must be marked",
+        "Asks what would flip the result"
+      ],
+      "narration": "Here is her brief. The options carry real numbers. The weights are hers and add up to one hundred. She asks for a line of reasoning behind each score, so she can disagree with a specific judgment instead of arguing with a total. Any score built on an assumption must be marked. And the last line asks a sharp question: which weight, nudged slightly, would change the ranking? That shows how firm the result is."
+    },
+    {
+      "type": "table",
+      "heading": "The comparison table",
+      "columns": ["Criterion (weight)", "A. Stay", "B. Startup", "C. Bank"],
+      "rows": [
+        ["Learning (35)", "3", "5", "3"],
+        ["Family time (30)", "4", "3, assumes normal hours", "2"],
+        ["Stability (20)", "4", "2", "5"],
+        ["Upside (15)", "3", "4, equity terms unknown", "3"],
+        ["Weighted total", "3.50", "3.65", "3.10"]
+      ],
+      "narration": "A table like this comes back. The startup leads, but look at the notes. Its family time score assumes reasonable hours, and its upside score rests on equity terms Priya has not seen. Those two cells are where she needs real information. Treat the totals as a summary of her own judgments. The scores are opinions with numbers attached, and a lead that small is not a measurement."
+    },
+    {
+      "type": "chat",
+      "heading": "Then ask for the case against your favorite",
+      "turns": [
+        { "role": "user", "text": "I am leaning toward B. Make the strongest honest case against it using my own criteria and weights. Then list what I should find out before Friday." },
+        { "role": "ai", "text": "Family time is your second-heaviest criterion, and B's score there is an assumption. If the hours run long, B falls behind A. You also have not seen how long the funding lasts. Find out: typical weekly hours, months of funding, equity terms in writing." }
+      ],
+      "narration": "One more move before deciding. Once you have a favorite, ask for the strongest honest case against it, built from your own criteria. Models tend to go along with the preference you signal, so you have to request the opposition. Here the answer is useful: the startup's lead depends on an assumption about hours. If that is wrong, staying wins. Priya now has three concrete things to find out before Friday."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where the AI's part ends",
+      "items": [
+        "It only knows the facts you gave it or it could check",
+        "Scores are judgments. Totals are not measurements.",
+        "If your gut disagrees with the table, look for a missing criterion",
+        "The decision, and living with it, is yours"
+      ],
+      "narration": "Keep the limits in view. The model does not know the startup's finances or your manager's plans, so any fact in the table that you did not supply needs checking. The totals feel objective and are not. And if the table says one thing while your gut says another, pay attention. You may hold a criterion you never wrote down. Add it and rerun. The table makes your thinking visible. The choice stays with you."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask for structure before any recommendation",
+        "Your options, your criteria, your weights",
+        "Mark assumptions and test what would flip the ranking",
+        "Hear the case against your favorite, then decide"
+      ],
+      "narration": "In short. Ask for structure before any recommendation. Bring your own options, criteria and weights. Have assumptions marked, and test what would flip the ranking. Then ask for the strongest case against your favorite and decide for yourself. The exercise asks you to do this with a real decision you are facing. Pick one that is still open."
+    }
+  ],
+  "takeaways": [
+    "Ask the AI to structure the decision before it recommends anything.",
+    "Options, criteria and weights come from you. The model can suggest what you missed.",
+    "Have assumptions marked, and ask which change would flip the ranking.",
+    "Request the strongest case against your favorite. Scores are judgments; the decision is yours."
+  ],
+  "template": {
+    "title": "The decision table",
+    "body": "Help me structure a decision. Do not recommend an option until I ask.\n\nDecision: [WHAT YOU ARE DECIDING, AND BY WHEN]\n\nOptions:\nA. [OPTION AND KEY FACTS]\nB. [OPTION AND KEY FACTS]\nC. [OPTION AND KEY FACTS]\n\nCriteria and weights, totalling 100: [EACH CRITERION WITH ITS POINTS]\n\n1. Tell me if I have missed an obvious option or criterion.\n2. Build a table: score each option from 1 to 5 on each criterion, with one line of reasoning per score. Mark every score that rests on an assumption instead of a fact I gave you. Show the weighted totals.\n3. Tell me which weight or assumption, if changed, would alter the ranking.\n4. Make the strongest honest case against the leading option, and list what I should find out before deciding."
+  },
+  "exercise": {
+    "task": "Pick a real decision you face with at least three options: a purchase, a tool for your team, a holiday destination, how to spend next quarter's budget. Write a decision brief with the options, three to five criteria and weights that total 100. Ask for a scored table with assumptions marked, then for the strongest case against the leader. Finish by writing one sentence: what you will find out before you decide.",
+    "checklist": [
+      "Your prompt asks for structure and holds back the recommendation",
+      "You set the weights yourself and they total 100",
+      "The table marks which scores rest on assumptions",
+      "You asked what change would flip the ranking",
+      "The case against the leading option uses your own criteria"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask an assistant whether to lease or buy a delivery van, and it says lease. You mention that you like owning things, and it switches to buy. What does this show?",
+      "options": [
+        "The model updated its financial data during the conversation",
+        "Leasing and buying are always equally good choices",
+        "The model needs a stricter role, such as financial adviser",
+        "It is following your cues, not your real priorities"
+      ],
+      "answer": 3,
+      "why": "Without your criteria and weights, the model fills the gap with generic assumptions and with whatever preference you signal. Structure the decision first."
+    },
+    {
+      "q": "While helping you choose between apartments, an assistant offers to suggest sensible weights for your criteria. What is the best response?",
+      "options": [
+        "Accept them, since the model has seen many similar decisions",
+        "Ask it to weight every criterion equally to stay neutral",
+        "Set the weights yourself, since they express what you value",
+        "Skip weights; the raw scores will show the best option"
+      ],
+      "answer": 2,
+      "why": "Weights are a statement of your priorities, which the model cannot know. It can suggest criteria you overlooked, but how much each matters is your call."
+    },
+    {
+      "q": "Your table shows option B ahead by 0.2 points, and two of B's scores are marked as assumptions. What is the sensible next step?",
+      "options": [
+        "Choose B, since a weighted total is objective",
+        "Check those assumptions, since they could flip the ranking",
+        "Ask the model to recalculate until the gap is larger",
+        "Add more criteria until one option clearly wins"
+      ],
+      "answer": 1,
+      "why": "A narrow lead built on unverified scores is not a result yet. Finding out the facts behind those cells is what turns the table into something you can lean on."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "m15-l02",
+  "title": "Must-Haves vs. Nice-to-Haves",
+  "summary": "Sort your requirements into required, preferred and optional tiers, label them in the prompt, and tell the model what to drop first.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Must-Haves vs. Nice-to-Haves",
+      "sub": "Three labels that tell the model what it may trade away.",
+      "narration": "You ask for a home workout plan and list eight things you want. The plan comes back with a lovely warm-up, plenty of variety, and jump squats. You have a knee injury. It was right there, item five of eight, tucked between the warm-up and a note about dumbbells. The model treated it as one wish among many, because that is how you wrote it."
+    },
+    {
+      "type": "compare",
+      "heading": "A flat list hides what matters",
+      "left": {
+        "label": "Flat list",
+        "text": "Make me a 4-week home workout plan. Three sessions a week, 30 minutes max, fun and varied, include a warm-up, no jumping or deep knee bends because of a knee injury, only dumbbells and a mat, add stretching for rest days, suggest a playlist."
+      },
+      "right": {
+        "label": "Tiered",
+        "text": "Required: no jumping or deep knee bends (knee injury). Max 30 minutes a session. Only two dumbbells and a mat.\n\nPreferred: three sessions a week, each with a different focus. A warm-up at the start.\n\nOptional: rest-day stretches. A playlist idea."
+      },
+      "verdict": "Same eight wishes. Now the model can see which three are not up for negotiation.",
+      "narration": "Compare the two versions. On the left, eight requirements share one sentence and one level of importance. On the right, the same eight are sorted into three tiers with a label on each. The knee restriction no longer competes with the playlist. Sorting took a minute, and it forced a useful question on you as well: which of these would actually make you throw the plan away?"
+    },
+    {
+      "type": "bigidea",
+      "text": "A flat list tells the model what you want. Tiers tell it what to give up first.",
+      "sub": "The dropping order is information the model cannot guess.",
+      "narration": "Here is why this works. A model reads a flat list as a set of roughly equal demands. When they cannot all be met, it has to trade, and it has no way to know that one item protects your knee while another is a passing thought. Tiers hand over the dropping order. The model stops guessing which sacrifice you would forgive."
+    },
+    {
+      "type": "table",
+      "heading": "What each tier means",
+      "columns": ["Tier", "Meaning", "If it cannot be met"],
+      "rows": [
+        ["Required", "The result is useless without it", "Stop and tell me"],
+        ["Preferred", "Do it unless a required item blocks it", "Drop it and say so"],
+        ["Optional", "Welcome if it costs nothing above", "Skip it quietly"]
+      ],
+      "narration": "Each tier carries a meaning and a failure rule. Required means the result is useless without it, so if the model cannot comply, it should stop and say so. Preferred means do this whenever nothing required stands in the way, and report when you had to let it go. Optional is a bonus that should never cost anything above it. The third column is the part most people leave out, and it does a lot of the work."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The tiered prompt, labeled",
+      "parts": [
+        { "kind": "task", "text": "Build a 4-week home strength plan for a 41-year-old beginner returning to exercise." },
+        { "kind": "constraints", "label": "Required", "text": "Required, do not break these: no jumping, running or deep knee bends (recovering knee). Each session 30 minutes or less. Equipment: two 5 kg dumbbells and a mat." },
+        { "kind": "priority", "label": "Preferred", "text": "Preferred, when the required items allow: three sessions a week with different focus areas. A 5-minute warm-up inside the 30 minutes." },
+        { "kind": "context", "label": "Optional", "text": "Optional, only if it costs nothing above: a short stretch routine for rest days." },
+        { "kind": "check", "label": "Failure rule", "text": "If a preferred item had to go, list it at the end with the reason. If a required item cannot be met, stop and ask me." },
+        { "kind": "format", "text": "One table per week: day, exercises, sets and reps." }
+      ],
+      "narration": "Here is the full prompt with its parts marked. The task comes first and stays short. Then the three tiers, each opening with its label and a few words on what the label means. Near the end sits the failure rule, which tells the model to report any preferred item it dropped and to stop if a required one cannot be met. That report is how you find out a trade happened."
+    },
+    {
+      "type": "steps",
+      "heading": "How to sort your own list",
+      "steps": [
+        { "title": "Write every wish down", "text": "One per line. Do not judge them yet." },
+        { "title": "Apply the rejection test", "text": "Would you reject the result without it? Only then is it required." },
+        { "title": "Keep required short", "text": "Expect a handful at most. If most items pass, test them again." },
+        { "title": "Split the rest", "text": "Preferred if you would miss it. Optional if you would merely enjoy it." },
+        { "title": "Add the failure rule", "text": "Say what happens when an item in each tier cannot be met." }
+      ],
+      "narration": "To sort your own list, write every wish on its own line first. Then apply one test to each: would I reject the result without this? If yes, it is required. Expect only a few to pass. When most of your list ends up required, you have rebuilt the flat list with a sterner label, and the model is back to guessing. Split what remains into things you would miss and things you would simply enjoy."
+    },
+    {
+      "type": "bullets",
+      "heading": "Honest limits",
+      "items": [
+        "A required label raises the odds. It is not a guarantee.",
+        "Check the required items yourself in the output",
+        "For a request with two or three instructions, tiers are overkill",
+        "Too many required items brings back the flat list"
+      ],
+      "narration": "A few honest limits. Labeling something required makes the model more likely to protect it, but a prompt is a request, so check the required items yourself in the result. That is quick, because the list is short. And you do not need tiers for a small request with two or three instructions. Reach for them when the list grows past what you can hold in your head."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Sort requirements into required, preferred and optional",
+        "Required means you would reject the result without it",
+        "Give each tier a rule for when it cannot be met",
+        "Ask for a report of anything that was dropped"
+      ],
+      "narration": "To recap. Sort what you want into three tiers and label them in the prompt. Keep the required tier short and reserve it for things you would reject the result without. Give each tier a failure rule, and ask to be told what was dropped. Now open the exercise and tier a real request of your own."
+    }
+  ],
+  "takeaways": [
+    "A flat list of requirements makes every item look equally important to the model.",
+    "Label three tiers: required, preferred and optional, with a few words on what each means.",
+    "Tell the model what to do when an item cannot be met: stop, drop and report, or skip.",
+    "Keep the required tier short. If everything is required, nothing is ranked."
+  ],
+  "template": {
+    "title": "Three-tier requirements",
+    "body": "[TASK IN ONE OR TWO SENTENCES]\n\nRequired (the result is useless without these):\n- [MUST-HAVE 1]\n- [MUST-HAVE 2]\n\nPreferred (do these unless a required item prevents it):\n- [PREFERENCE 1]\n- [PREFERENCE 2]\n\nOptional (include only if it costs nothing above):\n- [NICE-TO-HAVE]\n\nIf you cannot meet a required item, stop and tell me before writing anything. If you dropped a preferred item, list it at the end with the reason.\n\nFormat: [OUTPUT FORMAT]"
+  },
+  "exercise": {
+    "task": "Pick something you want an AI to plan or produce that has at least six requirements: a job advert, a study schedule, a purchase shortlist, an event. Write every requirement on its own line, apply the rejection test, and rewrite the request with Required, Preferred and Optional sections plus a failure rule. Run it, then check each required item in the answer yourself.",
+    "starter": "Help me pick a laptop. Under 900 dollars, light, good battery, nice screen, runs video editing software, has at least two USB ports, looks professional, quiet fan, available this week.",
+    "checklist": [
+      "Your required tier has no more than four items, and each passes the rejection test",
+      "Each tier is labeled and says in a few words what the label means",
+      "The prompt says what to do when a required item cannot be met",
+      "The answer reports any preferred item it dropped, or you can see none were",
+      "You verified every required item in the output yourself"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are sorting requirements for a catering quote. Which one belongs in the Required tier?",
+      "options": [
+        "The menu should feel seasonal",
+        "A printed menu card for each table would be a nice touch",
+        "No shellfish, because a guest has an allergy",
+        "Ideally the dessert includes chocolate"
+      ],
+      "answer": 2,
+      "why": "Apply the rejection test: you would reject any menu that includes shellfish. The others are things you would like, so they sit in lower tiers."
+    },
+    {
+      "q": "A tiered prompt marks nine of its ten items as Required. What is the likely effect?",
+      "options": [
+        "The model is back to trading between equal demands unguided",
+        "The model follows all nine more carefully than it otherwise would",
+        "The model ignores the one item that was not marked Required",
+        "The model asks you to shorten the list before it starts"
+      ],
+      "answer": 0,
+      "why": "When nearly everything shares the top tier, the label no longer ranks anything. If the nine cannot all be met, the model must guess again."
+    },
+    {
+      "q": "Your plan came back without the warm-up you listed as Preferred, and nothing mentions it. What was missing from the prompt?",
+      "options": [
+        "A stronger word than Preferred, such as Essential or Vital",
+        "A second copy of the warm-up line at the end",
+        "An example of a finished plan to imitate",
+        "A rule to report any preferred item that was dropped"
+      ],
+      "answer": 3,
+      "why": "Dropping a preferred item can be legitimate when a required one blocks it. The failure rule makes the trade visible so you can judge it."
+    }
+  ]
+}

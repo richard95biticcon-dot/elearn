@@ -1,0 +1,155 @@
+{
+  "id": "m05-l08",
+  "title": "The Brief: Prompting Like a Creative Director",
+  "summary": "Write a prompt as a professional brief with objective, audience, deliverable, constraints, references and scope, using the freelancer test.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Brief: Prompting Like a Creative Director",
+      "sub": "The document professionals already use to hand off work.",
+      "narration": "Long before AI, people had to hand work to other people and get back what they wanted. Agencies, studios and editors settled on a tool for that: the brief. It is a short document that says what is needed, for whom, and within what limits. Nobody memorizes an acronym to write one. They answer the questions any capable freelancer would ask. That habit transfers to AI almost unchanged."
+    },
+    {
+      "type": "diagram",
+      "heading": "Six parts of a brief",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Objective", "sub": "Why this work exists and what it should change" },
+        { "label": "Audience", "sub": "Who it is for and what they think now" },
+        { "label": "Deliverable", "sub": "Exactly what you want handed back" },
+        { "label": "Constraints", "sub": "Must-haves and limits" },
+        { "label": "References", "sub": "Samples to aim at or steer away from" },
+        { "label": "Scope", "sub": "How much to do, and where to stop" }
+      ],
+      "caption": "A human deadline becomes scope: with a model you ration effort and length.",
+      "narration": "A working brief has six parts. The objective: why this work exists and what it should change. The audience: who it is for and what they think right now. The deliverable: exactly what gets handed back. Constraints: the must-haves and the limits. References: samples to aim at or steer away from. And scope: how much to do and where to stop. With a human you would set a deadline. With a model you ration effort and length, so scope takes its place."
+    },
+    {
+      "type": "prompt",
+      "heading": "A brief, written out",
+      "label": "Prompt",
+      "text": "Brief: 45-second video script\n\nObjective: get renters in their 20s and 30s to borrow from our library's free tool-lending shelf. Most do not know it exists.\n\nAudience: people in small flats who need a drill twice a year and resent buying one.\n\nDeliverable: a voiceover script of about 110 words, with a hook in the first sentence.\n\nConstraints: say it is free with a library card. One call to action. Everyday words only.\n\nReferences: sound like a friend's tip, not an advert.\n\nScope: one script plus two alternative opening lines. No storyboard.",
+      "notes": [
+        "The objective names a change in behavior",
+        "The audience line includes a feeling",
+        "Scope says what to skip"
+      ],
+      "narration": "Here is a brief for a public library that lends tools for free and wants more young renters to know about it. Notice the texture. The objective names a change in behavior. The audience line includes a feeling: these people resent buying a drill they will use twice a year. That detail hands the writer an angle. The scope line says what to make and what to skip, so no storyboard arrives uninvited."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why a brief often beats an acronym",
+      "items": [
+        "Written in sentences, so reasons come along naturally",
+        "Starts from the work, not from a list of letters",
+        "Says where to stop",
+        "A capable person could act on it: a good test of any prompt"
+      ],
+      "narration": "Here is why this often beats a formula. A brief is written in sentences, and sentences carry reasons. A slot labeled tone gets one adjective. A sentence about the audience explains why the tone should be what it is, and the model can apply that reasoning to choices you never listed. A brief also starts from the work itself, so nothing is forced into a letter that does not fit."
+    },
+    {
+      "type": "compare",
+      "heading": "Slot answer or brief answer",
+      "left": {
+        "label": "Slot filling",
+        "text": "Audience: young adults.\nTone: casual.\nFormat: video script."
+      },
+      "right": {
+        "label": "Brief writing",
+        "text": "Audience: renters in small flats who need a drill twice a year and resent buying one. Speak to that annoyance first.\n\nDeliverable: a 45-second voiceover, about 110 words, with a hook in the first sentence."
+      },
+      "verdict": "Both name an audience. Only one gives the writer something to work with.",
+      "narration": "The difference shows up in the detail. On the left, three slots, each technically filled. On the right, the same ground covered the way a creative director would brief a writer. The audience has a situation and an annoyance. The deliverable has a duration, a word count and a requirement for the opening. A model can write from the right side. From the left it can only guess, and it will guess the average."
+    },
+    {
+      "type": "steps",
+      "heading": "The freelancer test",
+      "steps": [
+        { "title": "Imagine the handoff", "text": "Picture a skilled freelancer who knows nothing about your project." },
+        { "title": "List their questions", "text": "What would they ask before starting? Write the questions down." },
+        { "title": "Answer in the brief", "text": "Put each answer under the part where it belongs." },
+        { "title": "Cut what they would not need", "text": "Remove background that would not change their work." }
+      ],
+      "narration": "To write one quickly, use the freelancer test. Picture handing this job to a skilled freelancer who has never heard of your project. What would they ask before starting? Who is it for, what exactly do you need back, is there anything like it that you love or hate, how far should they go? Write your answers under the six parts. Then cut any background that would not change their work."
+    },
+    {
+      "type": "table",
+      "heading": "Brief, formula or neither",
+      "columns": ["Task", "Use"],
+      "rows": [
+        ["Creative or strategic work with a real audience", "A brief"],
+        ["A quick ask with one clear output", "A three-line formula"],
+        ["A strict procedure to follow", "Numbered steps"],
+        ["You are still working out what you want", "A conversation first, a brief later"]
+      ],
+      "narration": "A brief is not always the answer. It takes a few minutes, which is too long for a quick ask. A task with a strict procedure is better served by numbered steps. And sometimes you cannot write the objective because you do not know it yet. In that case, talk the problem through with the model first, and write the brief once the goal is clear."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A brief answers what a capable freelancer would ask",
+        "Objective, audience, deliverable, constraints, references, scope",
+        "Sentences carry reasons that slots leave out",
+        "Scope tells the model where to stop"
+      ],
+      "narration": "Keep this. A brief is the professional way to hand off work, and it suits AI well. Cover the objective, audience, deliverable, constraints, references and scope, in plain sentences with reasons attached. Use the freelancer test to find what is missing. Now go to the exercise and brief a real piece of work you have been putting off."
+    }
+  ],
+  "takeaways": [
+    "A brief covers objective, audience, deliverable, constraints, references and scope.",
+    "Write it in sentences with reasons, so the model can handle choices you did not list.",
+    "Use the freelancer test: answer what a skilled outsider would ask before starting.",
+    "State the scope: how much to produce and what to leave out."
+  ],
+  "template": {
+    "title": "The creative brief",
+    "body": "Brief: [NAME OF THE PIECE OF WORK]\n\nObjective: [WHY THIS EXISTS AND WHAT IT SHOULD CHANGE]\n\nAudience: [WHO IT IS FOR, THEIR SITUATION, WHAT THEY THINK OR FEEL NOW]\n\nDeliverable: [EXACTLY WHAT TO HAND BACK, WITH LENGTH AND FORMAT]\n\nConstraints: [MUST-HAVES AND LIMITS, WITH THE REASON FOR EACH]\n\nReferences: [SAMPLES OR DESCRIPTIONS OF WHAT TO AIM AT OR STEER AWAY FROM]\n\nScope: [HOW MUCH TO PRODUCE, AND WHAT TO LEAVE OUT]\n\nIf anything in this brief is unclear, ask me before you start."
+  },
+  "exercise": {
+    "task": "Pick a real piece of creative or strategic work: a landing page section, a talk outline, an event invitation, a product description. Apply the freelancer test by listing five questions a skilled outsider would ask before starting. Then write a six-part brief that answers them and run it in any AI chat tool. Check the result against your Deliverable and Scope lines.",
+    "starter": "Objective:\nAudience:\nDeliverable:\nConstraints:\nReferences:\nScope:",
+    "checklist": [
+      "Your objective names a change you want, not just a thing to produce",
+      "Your audience line includes a situation or feeling, not only a demographic",
+      "The deliverable has a length and a format",
+      "Scope says what to leave out",
+      "A person with no background could act on your brief"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A yoga studio is briefing an AI for a newsletter. Which Objective line would a creative director accept?",
+      "options": [
+        "Get lapsed members to book one class this month",
+        "Write an email newsletter for our studio's full member list",
+        "Create high-quality, engaging content about yoga",
+        "Use a friendly and motivating tone throughout"
+      ],
+      "answer": 0,
+      "why": "An objective names the change the work should cause. The others describe the deliverable, a wish for quality, and a tone, which belong elsewhere in the brief."
+    },
+    {
+      "q": "You ask for a tagline and receive a tagline, a logo concept, a color palette and a launch plan. Which part of the brief was missing?",
+      "options": [
+        "References",
+        "Audience",
+        "Objective",
+        "Scope"
+      ],
+      "answer": 3,
+      "why": "Scope says how much to produce and where to stop. Without it, the model may helpfully add related work you did not want."
+    },
+    {
+      "q": "You are unsure whether your prompt is complete. What does the freelancer test tell you to do?",
+      "options": [
+        "Ask the model to rate your prompt out of ten and fix weak spots",
+        "Answer what a skilled outsider would ask before starting",
+        "Add a role line naming a famous creative agency",
+        "Rewrite the prompt using the longest framework you know"
+      ],
+      "answer": 1,
+      "why": "The questions a capable newcomer would ask are exactly the information the model lacks. Answering them in the prompt fills the gaps."
+    }
+  ]
+}

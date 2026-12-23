@@ -1,0 +1,149 @@
+{
+  "id": "m24-l06",
+  "title": "A/B Testing Prompts",
+  "summary": "Compare two prompt versions fairly: same test set, same model, same grading, one change at a time, and read the cases that flipped.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "A/B Testing Prompts",
+      "sub": "Two versions, one test set and a fair comparison.",
+      "narration": "Ines uses a prompt to sort her bank transactions into budget categories. It keeps filing the bakery under shopping. She adds a line about food shops, tries the bakery again, and it works. Is the new prompt better? She knows it is better at one bakery. To know more, both versions have to face the same set of transactions and be scored the same way. That is an A B test."
+    },
+    {
+      "type": "prompt",
+      "heading": "Version A, the baseline",
+      "label": "Prompt, version A",
+      "text": "Sort this bank transaction into exactly one category:\nGroceries, Eating out, Transport, Bills, Shopping, Other.\n\nReply with the category name only.\n\nTransaction: [description and amount]",
+      "notes": [
+        "Scores 15 of 20 on the test set",
+        "Record the baseline before changing anything"
+      ],
+      "narration": "This is version A, her baseline. One instruction, six categories, a single word back. On her twenty test transactions it gets fifteen right, which is seventy five percent. Write that number down before changing anything. A baseline is what gives the word better a meaning. Without it, every new version is compared with your memory of the old one, and memory is generous."
+    },
+    {
+      "type": "diagram",
+      "heading": "The shape of an A/B test",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Same test set", "sub": "All 20 cases" },
+        { "label": "Run version A", "sub": "The current prompt" },
+        { "label": "Run version B", "sub": "A plus one change" },
+        { "label": "Same grading", "sub": "Same rules for both" },
+        { "label": "Compare", "sub": "Totals, then case by case" }
+      ],
+      "caption": "Only the prompt differs. Model, settings and test cases stay fixed.",
+      "narration": "The setup is simple. Take your test set and run every case through version A, the prompt you have now. Run the same cases through version B. Grade both sets of outputs by the same rules. Then compare. The point is that only one thing differs between the two runs: the prompt. Same model, same settings, same cases, same grader. Otherwise you cannot say what caused the difference."
+    },
+    {
+      "type": "compare",
+      "heading": "One change at a time",
+      "left": {
+        "label": "Three changes at once",
+        "text": "Version B adds a rule about food shops, rewrites the category list and adds two examples.\n\nScore: 15, then 17 of 20.\n\nWhich change helped? Did one of them hurt? There is no way to tell."
+      },
+      "right": {
+        "label": "One change",
+        "text": "Version B adds one line:\nBakeries, butchers and markets count as Groceries.\n\nScore: 15, then 17 of 20.\n\nThe line is the cause. Keep it, and test the next idea as version C."
+      },
+      "verdict": "A bundle of changes gives you a score. A single change gives you a lesson.",
+      "narration": "The rule that makes this work: one change per version. Suppose version B bundles a new rule, a rewritten category list and two examples, and the score rises by two. You cannot tell which change earned it, or whether one of them lost a case that another won back. With a single change, the result has a single explanation. It feels slower. It is faster than untangling a bundle."
+    },
+    {
+      "type": "table",
+      "heading": "Ines's results",
+      "columns": ["Transaction", "Expected", "A", "B"],
+      "rows": [
+        ["Corner bakery", "Groceries", "Fail", "Pass"],
+        ["Farmers market", "Groceries", "Fail", "Pass"],
+        ["Butcher", "Groceries", "Fail", "Pass"],
+        ["Bakery cafe, lunch for two", "Eating out", "Pass", "Fail"],
+        ["Total", "20 cases", "15 pass", "17 pass"]
+      ],
+      "narration": "Here are the cases where the two versions differ, plus the totals. Version B scores seventeen against fifteen. Better, but look closer. It fixed three cases and broke one: a bakery cafe lunch that used to be filed correctly as eating out. The total hides that. Always read the cases that flipped, in both directions. They show what the change really did, and often what version C should be."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep the comparison fair",
+      "items": [
+        "A fresh chat for every case, so nothing leaks between them",
+        "The same model and settings for both versions",
+        "Grade without knowing which version wrote the output",
+        "Save every output beside its case in the sheet"
+      ],
+      "narration": "A few habits keep the test fair when you run it by hand. Start a fresh chat for every case, so an earlier transaction cannot influence a later one. Use the same model and settings for both versions. If you grade by judgment, hide the version labels until you finish. And paste every output into the sheet beside its case. With code, a script does this for you, but the rules are identical."
+    },
+    {
+      "type": "bigidea",
+      "text": "A small gap on a small test set may be luck.",
+      "sub": "Outputs vary between runs. Re-run before you believe a one-case win.",
+      "narration": "One caution about small numbers. The same prompt can give different outputs on different runs. So with twenty cases, a difference of one, or even two, may be nothing more than chance. Before you trust a narrow win, run both versions again, or add more cases of the kind that flipped. If B wins by a similar margin each time, believe it. If the lead swaps around, the versions are about equal, and you keep the simpler one."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Same test set, model and grading for both versions",
+        "One change per version",
+        "Read the flipped cases, not only the totals",
+        "A small gap needs a re-run before you trust it"
+      ],
+      "narration": "So, an A B test in four rules. Both versions face the same test set, model and grading. Each version differs by one change. You read the cases that flipped, not only the totals. And you treat a tiny gap as a maybe until it repeats. In the exercise you will run a real A B test on six cases and decide which version to keep."
+    }
+  ],
+  "takeaways": [
+    "An A/B test runs two prompt versions on the same test set with the same model and grading.",
+    "Change one thing per version, so the result has one explanation.",
+    "Look at which cases flipped in each direction. A total can hide a new failure.",
+    "On a small set, a gap of one or two cases may be chance. Re-run before deciding."
+  ],
+  "template": {
+    "title": "A/B flip analysis",
+    "body": "I ran two versions of a prompt on the same test cases.\n\n<version_a>\n[PASTE VERSION A]\n</version_a>\n<version_b>\n[PASTE VERSION B]\n</version_b>\n\nThe only intended difference is: [THE ONE CHANGE].\n\nHere are the cases where the two versions got different results, with the input, the expected result and both outputs:\n<flipped_cases>\n[PASTE THE ROWS THAT CHANGED]\n</flipped_cases>\n\nFor each case, say whether B improved or worsened it, and give your best guess at which wording caused the difference. These are hypotheses for me to test, so say how confident you are in each.\n\nThen suggest one single change for a version C that keeps the improvements and repairs anything B broke. Do not rewrite the whole prompt."
+  },
+  "exercise": {
+    "task": "Take a prompt you reuse and six test inputs with expected results, or use the starter. Record version A's score on all six, one fresh chat per case. Then make exactly one change to create version B, run the same six, and grade both by the same rule. Note the totals and list each case that flipped. Decide: keep B, go back to A, or re-run because the gap is too small.",
+    "starter": "Version A:\nSort this message into one category: Question, Complaint, Order, Other. Reply with the category only.\nMessage: [PASTE ONE TEST INPUT]\n\nTest inputs:\n1. Where is my package? It was due Monday.\n2. Do you ship to Norway?\n3. I'd like two more of the blue mugs please.\n4. This is the second time the lid arrived cracked.\n5. Thanks, got it!\n6. Can I change my order, and also why was I charged twice?",
+    "checklist": [
+      "Version A's score was recorded before you wrote version B",
+      "B differs from A by exactly one change that you can state in a sentence",
+      "Both versions ran on the same inputs, each in a fresh chat",
+      "You listed the cases that flipped, in both directions",
+      "Your decision takes the small size of the test set into account"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Jon's version B adds an example, shortens the instructions and changes the output format. It scores two points higher than A. What can he conclude?",
+      "options": [
+        "The new example is what caused the improvement in the score",
+        "B scored higher, but he cannot tell which change helped",
+        "Shorter instructions will always lead to higher scores",
+        "All three changes worked and should be kept permanently"
+      ],
+      "answer": 1,
+      "why": "With several changes bundled, the score cannot be traced to any one of them. One may have helped while another hurt. Testing one change at a time gives a clear cause."
+    },
+    {
+      "q": "Version A passes 16 of 20 cases and version B passes 17 of 20. What is the most sensible reading?",
+      "options": [
+        "Too close to call, so re-run or add cases before deciding",
+        "B is clearly the better prompt and should replace A straight away",
+        "A is better, because the original prompt is more trustworthy",
+        "The test set is broken, since the scores should differ more"
+      ],
+      "answer": 0,
+      "why": "Outputs vary from run to run, so a one-case gap on a small set may be chance. Repeat the runs or add relevant cases and see whether the lead holds."
+    },
+    {
+      "q": "B beats A by 18 to 15. Before adopting B, what else should you check?",
+      "options": [
+        "Whether B is longer than A, since longer prompts are riskier",
+        "Whether the model says that it prefers B's wording",
+        "Whether B would also win under a different grading rule",
+        "Which cases flipped, including any that passed under A and now fail"
+      ],
+      "answer": 3,
+      "why": "A higher total can hide new failures. Reading the flipped cases shows what the change really did, and whether a broken case matters more than the gains."
+    }
+  ]
+}

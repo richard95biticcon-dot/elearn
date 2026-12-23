@@ -1,0 +1,139 @@
+{
+  "id": "m03-l05",
+  "title": "Instructions: Steps and Rules",
+  "summary": "Separate procedures from rules, write each so the model can follow it, and decide when to prescribe steps and when to leave the method open.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Instructions: Steps and Rules",
+      "sub": "Steps say what to do in order. Rules say what holds the whole way through.",
+      "narration": "You paste in a messy contact list and ask the model to clean it up. It does. It also deletes the duplicates you wanted to review, reformats the phone numbers its own way, and quietly corrects a company name that was spelled oddly on purpose. Nothing it did was unreasonable. You just never said how you wanted the job done. Instructions are the block for that, and they come in two kinds worth telling apart."
+    },
+    {
+      "type": "table",
+      "heading": "Two kinds of instruction",
+      "columns": ["Kind", "Answers", "Example"],
+      "rows": [
+        ["Procedure", "What do I do, and in what order?", "First group the duplicates, then sort by surname"],
+        ["Rule", "What must hold the whole time?", "Never delete a row. Flag it instead"]
+      ],
+      "narration": "The first kind is a procedure: do this, then that. It describes a sequence, and the order matters. The second kind is a rule: always, never, only. A rule has no place in the sequence. It applies at every step, from first to last. Mixing the two causes trouble. Bury a rule in the middle of a list of steps, and the model can treat it as something to do once, at step three, and then move on."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Steps and rules, kept apart",
+      "parts": [
+        { "kind": "task", "text": "Clean up the contact list below so I can import it into our newsletter tool." },
+        { "kind": "steps", "text": "1. Put every name in \"First Last\" order.\n2. Group rows that look like the same person.\n3. Sort by last name." },
+        { "kind": "constraints", "label": "Rules", "text": "Never delete a row: mark suspected duplicates in a new \"Check\" column instead. Keep company names exactly as written. If an email looks invalid, flag it and leave it unchanged." },
+        { "kind": "format", "text": "Return the full list as a table, then a short note on every row you flagged and why." },
+        { "kind": "input", "text": "CONTACTS:\n(87 rows pasted here)" }
+      ],
+      "narration": "Here is the cleanup prompt done properly. The steps are numbered, because their order matters: fix the names, group likely duplicates, then sort. The rules sit in their own block, because they apply throughout: never delete a row, keep company names as written, flag a doubtful email and leave it alone. Separated like this, the rules read as standing orders that cover every step, and you can check the result against each block in turn."
+    },
+    {
+      "type": "bullets",
+      "heading": "Instructions that are easy to follow",
+      "items": [
+        "One action per step, numbered when order matters",
+        "Rules in their own block, not hidden among the steps",
+        "Every \"never\" gets a \"do this instead\"",
+        "Say what happens when a step cannot be done"
+      ],
+      "narration": "A few habits make instructions easier to follow. Give each step one action, and number the steps when order matters. Keep rules out of the step list. Pair every never with what to do instead: do not delete the row, mark it. A rule that only forbids leaves the model guessing about the alternative. And say what happens when a step cannot be done, such as a row with no name at all. Where you leave a gap, the model fills it with a guess."
+    },
+    {
+      "type": "compare",
+      "heading": "A recipe, or a destination?",
+      "left": {
+        "label": "Method dictated",
+        "text": "Plan my dinners for the week.\n1. List 20 recipes.\n2. Score each one from 1 to 10.\n3. Pick the top 5.\n4. Write a shopping list."
+      },
+      "right": {
+        "label": "Goal and rules",
+        "text": "Plan five weeknight dinners for two. I want variety, and under 30 minutes of cooking each.\n\nRules: vegetarian, no mushrooms, reuse ingredients across meals where you can.\n\nEnd with one combined shopping list."
+      },
+      "verdict": "When only the result matters, give the goal and the rules. Skip the recipe.",
+      "narration": "Steps are not always a gift. On the left, a dinner-planning prompt dictates a method: list twenty recipes, score them, pick five. The model will obey, and you get a long scoring exercise you never wanted to read. On the right, the same request states the outcome and the rules and leaves the route open. You get five dinners. Dictating the method made sense for the contact list, where you needed a predictable process. Here it only added work."
+    },
+    {
+      "type": "table",
+      "heading": "Prescribe the steps, or leave the method open?",
+      "columns": ["Situation", "What to write"],
+      "rows": [
+        ["A process that must run the same way each time", "Prescribe the steps"],
+        ["The model keeps skipping or reordering something", "Prescribe the steps"],
+        ["You care about the result, not the route", "Goal and rules. Leave the method open"],
+        ["A hard problem for a reasoning model", "Goal, rules and what good looks like"],
+        ["A simple one-step request", "The task line is enough"]
+      ],
+      "narration": "So when do you spell out the steps? Prescribe them when a process must run the same way every time, or when the model keeps skipping something. Leave the method open when you care about the result and not the route. Capable models, especially those with built-in reasoning, often find a better path than the one you would have dictated, and a rigid recipe holds them to yours, flaws included. Rules are different. Keep those either way. And for a simple request, the task line is all the instruction you need."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Procedures are ordered steps, rules hold at every step",
+        "Keep rules in their own block and pair each never with an instead",
+        "Prescribe steps when the route matters, otherwise state the goal",
+        "Keep the rules even when the method is open"
+      ],
+      "narration": "To recap. Instructions come as procedures, which are ordered steps, and rules, which hold the whole way through. Keep them in separate blocks, and give every never an alternative. Prescribe the steps when the route itself matters. When only the result matters, state the goal and the rules and let the model choose its method. The exercise gives you a tangled paragraph of instructions to sort into steps and rules."
+    }
+  ],
+  "takeaways": [
+    "A procedure is a sequence: do this, then that. A rule holds at every step: always, never, only.",
+    "Keep steps and rules in separate blocks so a rule is not treated as a one-time step.",
+    "Prescribe steps when the process must be consistent or the model keeps skipping something.",
+    "When only the result matters, give the goal and the rules and leave the method open."
+  ],
+  "template": {
+    "title": "Steps and rules",
+    "body": "[TASK IN ONE SENTENCE]\n\nSteps, in this order:\n1. [FIRST ACTION]\n2. [SECOND ACTION]\n3. [THIRD ACTION]\n\nRules that apply throughout:\n- Always [WHAT MUST HOLD AT EVERY STEP]\n- Never [WHAT TO AVOID]. Instead, [WHAT TO DO IN THAT CASE]\n- If [A SITUATION WHERE A STEP CANNOT BE DONE], then [WHAT TO DO]\n\nIf you only care about the result, delete the steps, state the goal and keep the rules."
+  },
+  "exercise": {
+    "task": "The starter is a tangled paragraph that mixes steps and rules. Rewrite it as a prompt with two separate blocks: numbered steps in the order they should happen, and a short list of rules that apply throughout. Give every \"never\" a \"do this instead\". Then decide whether the steps need prescribing at all, and run your version on some real or made-up meeting notes.",
+    "starter": "Go through my meeting notes and pull out the action items, don't invent owners if none is named, then group them by person, and always keep the original wording of deadlines, and after that sort each person's items by due date, and never drop an item just because it is vague.",
+    "checklist": [
+      "Steps are numbered and each one contains a single action",
+      "Rules sit in their own block, apart from the steps",
+      "Every \"never\" or \"do not\" says what to do instead",
+      "You decided, with a reason, whether the steps need to be prescribed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Your prompt lists five numbered steps. Step 3 reads: \"Use British spelling.\" The output uses British spelling in one section only. What is the most likely cause?",
+      "options": [
+        "The model cannot keep track of more than four steps at a time",
+        "British spelling has to be requested in capital letters to stick",
+        "A rule was written as a step, so it was applied once only",
+        "Numbered lists always take priority over style instructions"
+      ],
+      "answer": 2,
+      "why": "Spelling is a rule that should hold everywhere. Placed inside a sequence, it can be treated as one action at that point. Move it to a separate rules block."
+    },
+    {
+      "q": "For which task is it most useful to prescribe the exact steps?",
+      "options": [
+        "Suggest a memorable name for my new sourdough bakery",
+        "Explain to a curious six-year-old why the sky is blue",
+        "Write a warm birthday message for my aunt who turns 70",
+        "Handle every refund request in the same checkable way"
+      ],
+      "answer": 3,
+      "why": "A process that must be consistent and checkable is where prescribed steps pay off. The other tasks care about the result, not the route."
+    },
+    {
+      "q": "A rule in your prompt says: \"Never guess a missing phone number.\" What should you add?",
+      "options": [
+        "What to do instead: leave it blank and flag the row",
+        "The same rule a second time, in capital letters",
+        "A warning about what happens if it guesses anyway",
+        "A step number, so that the rule runs at the right moment"
+      ],
+      "answer": 0,
+      "why": "A rule that only forbids leaves the model to invent the alternative. Naming the fallback tells it exactly what to do in that case."
+    }
+  ]
+}

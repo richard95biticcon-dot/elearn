@@ -1,0 +1,141 @@
+{
+  "id": "m08-l01",
+  "title": "Order Matters: First, Middle, Last",
+  "summary": "Arrange any prompt in a dependable order (who and why, material, task, format) and understand why the start and the end carry the most weight.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Order Matters: First, Middle, Last",
+      "sub": "The same sentences in a better order get a better answer.",
+      "narration": "You can get every sentence of a prompt right and still receive a muddled answer, because the sentences arrive in the wrong order. The format request comes first, the background is buried in the middle, and the actual task turns up as an afterthought. A model takes your prompt in from top to bottom, and each line colors how it reads the next. This lesson gives you an order you can rely on, and the reason behind it."
+    },
+    {
+      "type": "compare",
+      "heading": "Same facts, two orders",
+      "left": {
+        "label": "Scrambled",
+        "text": "Keep it under 90 words and don't sound defensive. Write a reply. Here's the review: \"Waited 6 days for a simple brake job and nobody called me. Two stars.\" I own Pedal Works, a bike repair shop, by the way. We were short one mechanic that week. I want this customer back."
+      },
+      "right": {
+        "label": "Ordered",
+        "text": "I own Pedal Works, a bike repair shop. A customer left a two-star review and I want to win them back.\n\nReview: \"Waited 6 days for a simple brake job and nobody called me. Two stars.\"\nBackground: we were short one mechanic that week.\n\nWrite a public reply that owns the delay and invites them to call me.\n\nUnder 90 words. Warm, not defensive."
+      },
+      "verdict": "Nothing was added. On the right, each line prepares the model for the next.",
+      "narration": "Here are two prompts with identical facts. On the left, the model meets a word limit before it knows what it is writing, then a review before it knows whose side it is on. It will cope, because short prompts are forgiving. On the right, nothing has to be reinterpreted. The model learns who is asking and why, then sees the review, then gets the job, then the shape of the answer."
+    },
+    {
+      "type": "diagram",
+      "heading": "A dependable order",
+      "layout": "stack",
+      "nodes": [
+        { "label": "1. Who and why", "sub": "Your situation and what the result is for" },
+        { "label": "2. Material", "sub": "The text, data or notes to work from" },
+        { "label": "3. Task", "sub": "What to do with that material" },
+        { "label": "4. Output format", "sub": "Length, shape and tone of the answer" }
+      ],
+      "caption": "The top frames everything below it. The bottom is read last, right before the answer.",
+      "narration": "Make this your default order. Start with who and why: your situation and what the result is for. Next comes the material, meaning whatever text, data or notes the model should work from. Then the task. Finish with the output format. Think of briefing a painter at your front door. You would say which house and why before handing over the color chart."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why the start and the end matter most",
+      "items": [
+        "The start frames: it sets how everything after it is read",
+        "The end is freshest: it sits right before the answer begins",
+        "In long prompts, the middle tends to get the least weight",
+        "These are tendencies. Their strength varies by model."
+      ],
+      "narration": "Why does this order work? A model builds its understanding as it goes, so early lines color everything after them. Tell it first that you are a shop owner who wants a customer back, and it reads the review as a relationship to repair. The end matters for a different reason. It is the last thing in view when writing starts, so a task and format placed there are fresh. In long prompts, details buried in the middle tend to get the least weight, though how much varies by model."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The order, labeled",
+      "parts": [
+        { "kind": "context", "label": "Who and why", "text": "I manage a 12-person design studio. We are moving from five office days a week to three, and some staff worry about losing their own desks." },
+        { "kind": "input", "label": "Material", "text": "Notes from the leadership meeting:\n- Starts 1 March\n- Office days: Tuesday to Thursday\n- Desks become shared, lockers provided\n- Home-office budget: 300 euros each" },
+        { "kind": "task", "text": "Write the announcement email to all staff. Lead with what changes and when, then address the desk worry directly." },
+        { "kind": "format", "text": "Under 200 words. Plain and friendly, no corporate language. End with who to ask about questions." }
+      ],
+      "narration": "Here is the same order on a different job, with the parts labeled. The opening tells the model who is writing and what the staff are nervous about. The meeting notes come second, as raw material. The task arrives once the model has everything it needs to carry it out. The format closes the prompt. Notice how short the task line can be, because the lines above it have done the explaining."
+    },
+    {
+      "type": "table",
+      "heading": "How much does order matter?",
+      "columns": ["Situation", "What to do"],
+      "rows": [
+        ["A two-line request", "Any order works. Do not fuss."],
+        ["About a paragraph of material", "Use the four-part order as a habit"],
+        ["Pages of material", "Material high, task and format at the very end"],
+        ["A rule that must not be missed", "Keep it out of the middle: put it first or last"]
+      ],
+      "narration": "You do not need to be strict about this everywhere. A two-line request works in any order. The habit starts to pay off at about a paragraph of material, and it matters most when you paste in pages, which the next lesson covers. One more use. If a prompt has a rule that must not be missed, check where it sits. If it is wedged between two blocks of background, move it to the start or the end."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Default order: who and why, material, task, output format",
+        "The start frames how everything after it is read",
+        "The end is freshest when the model starts writing",
+        "Short prompts are forgiving. Long ones reward good order."
+      ],
+      "narration": "Keep these. Your default order is who and why, then the material, then the task, then the output format. The start frames everything after it, and the end is freshest when the model begins to write. Short prompts forgive a messy order. Long ones reward a good one. Now go to the exercise, where you will take a scrambled prompt, put it in order, and see whether the answer improves."
+    }
+  ],
+  "takeaways": [
+    "A dependable prompt order: who and why, then the material, then the task, then the output format.",
+    "Early lines frame how the model reads everything after them, so put your situation first.",
+    "The end of a prompt is freshest when writing begins, so the task and format belong there.",
+    "Order barely matters in short prompts and matters more as prompts get longer."
+  ],
+  "template": {
+    "title": "The four-part order",
+    "body": "[WHO YOU ARE AND WHY YOU NEED THIS]\n\nMaterial:\n[PASTE THE TEXT, DATA OR NOTES TO WORK FROM]\n\nTask: [WHAT TO DO WITH THE MATERIAL]\n\nOutput: [LENGTH, SHAPE AND TONE OF THE ANSWER]"
+  },
+  "exercise": {
+    "task": "The starter prompt has all the right information in a poor order. Rearrange it into the four-part order: who and why, material, task, output format. Do not add or remove any facts. Run the original and your version in any AI chat tool, then compare which answer needed less correcting.",
+    "starter": "Make it a table with three columns. Compare them. I'm choosing a laptop for my daughter, who starts an architecture degree in September. Budget is 1,400 dollars. Don't recommend anything over 2 kg. Option A: 16 GB memory, dedicated graphics, 2.1 kg, 1,350 dollars. Option B: 16 GB memory, integrated graphics, 1.3 kg, 1,100 dollars. Option C: 32 GB memory, dedicated graphics, 1.9 kg, 1,390 dollars. Tell me which to buy and why, in one sentence at the end.",
+    "checklist": [
+      "Your version opens with who the laptop is for and why",
+      "The three options sit together as one block of material",
+      "The task comes after the material, not before it",
+      "The format instructions are the last thing in the prompt",
+      "No fact was added or dropped while reordering"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are asking an AI to rewrite a product page. Which order follows the dependable default?",
+      "options": [
+        "Output format, then the task, then the page text, then who you are",
+        "The task, then who you are, then the output format, then the page text",
+        "Who you are and why, then the page text, then the task, then the format",
+        "The page text, then the output format, then who you are, then the task"
+      ],
+      "answer": 2,
+      "why": "Your situation comes first so it frames the material. The material follows, then the task, with the format last where it is freshest when writing begins."
+    },
+    {
+      "q": "Why put your situation and purpose at the start of a prompt?",
+      "options": [
+        "Early lines shape how the model reads the rest",
+        "Models stop reading closely after the first few sentences",
+        "The first sentence is the only part treated as an instruction",
+        "Putting it first makes the whole prompt cheaper to process"
+      ],
+      "answer": 0,
+      "why": "A model builds its reading as it goes. Knowing who is asking and why changes how the material and the task are understood."
+    },
+    {
+      "q": "A long prompt has a must-follow rule sitting between two large blocks of background, and the model keeps missing it. What is the best first fix?",
+      "options": [
+        "Rewrite the rule in capital letters where it is",
+        "Delete the background so the prompt is shorter",
+        "Add a second copy of the background just above the rule",
+        "Move the rule to the start or the end of the prompt"
+      ],
+      "answer": 3,
+      "why": "In long prompts the middle tends to get the least weight. Moving the rule to the start or the end changes its position without adding noise or losing context."
+    }
+  ]
+}

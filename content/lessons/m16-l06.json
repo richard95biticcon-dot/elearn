@@ -1,0 +1,147 @@
+{
+  "id": "m16-l06",
+  "title": "Nested Structure Inside a Prompt",
+  "summary": "Lay out a prompt in levels, with sections, subsections and nested rules, so the model can tell a general rule from a local detail.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Nested Structure Inside a Prompt",
+      "sub": "Where a rule sits tells the model how far it reaches.",
+      "narration": "A podcast producer has a prompt for show notes: fourteen rules in one flat list. One of them says, keep it under sixty characters. She meant the episode title. The model applied it to the summary too, and every episode now gets a summary the length of a text message. The rule was fine. Its position gave no clue about what it governed, so the model made a guess."
+    },
+    {
+      "type": "compare",
+      "heading": "Flat list or nested outline",
+      "left": {
+        "label": "Flat",
+        "text": "- Write show notes\n- Keep it under 60 characters\n- No spoilers\n- Friendly tone\n- Two sentences\n- Use timestamps\n- Three to five items\n- Never invent a quote"
+      },
+      "right": {
+        "label": "Nested",
+        "text": "Rules for everything:\n- Never invent a quote\n\n1. Title\n   - Under 60 characters\n   - No spoilers\n2. Summary\n   - Two sentences, friendly tone\n3. Chapters\n   - Three to five\n   - Each starts with a timestamp"
+      },
+      "verdict": "Same rules. Now each one has an address.",
+      "narration": "Here are the same rules twice. In the flat list, every line looks equally general. Under sixty characters could govern anything. Two sentences of what? In the nested version, the questions answer themselves. The character limit sits under Title, so it belongs to the title. The timestamp rule sits under Chapters. And the one rule that applies everywhere is lifted to the top and labeled that way."
+    },
+    {
+      "type": "bigidea",
+      "text": "Layout is an instruction. Position tells the model what a rule applies to.",
+      "sub": "A line under a heading belongs to that heading.",
+      "narration": "Why does this work? Models have read vast amounts of structured writing: manuals, contracts, documentation, outlines. In all of it, a line under a heading belongs to that heading, and an indented line is a detail of the line above. The model brings that reading habit to your prompt. So structure is doing real work. It carries scope, and it saves you from writing, this applies only to the title, again and again."
+    },
+    {
+      "type": "table",
+      "heading": "Three levels are usually enough",
+      "columns": ["Level", "Holds", "Show notes example"],
+      "rows": [
+        ["Whole prompt", "Rules that apply everywhere", "Never invent a quote"],
+        ["Section", "Rules for one part of the output", "Chapters: three to five"],
+        ["Detail", "A limit or exception to one rule", "Timestamps from the transcript only"]
+      ],
+      "narration": "Think in three levels. The whole prompt: rules that hold everywhere, stated once at the top. The section: rules for one part of the output, such as the chapter list. And the detail: a limit or exception attached to a single rule, indented beneath it. You can go deeper, but past three levels a human reader loses the thread, and a prompt you cannot follow is a prompt you cannot debug."
+    },
+    {
+      "type": "prompt",
+      "heading": "The show notes prompt, nested",
+      "label": "Prompt",
+      "text": "Write show notes for the episode transcript above.\n\n# Rules for the whole output\n- Plain language, no hype words\n- Never invent a quote or a timestamp\n\n# Parts\n## 1. Title\n- Under 60 characters\n## 2. Summary\n- Two sentences: who the guest is, what listeners learn\n## 3. Chapters\n- 3 to 5 chapters, each a timestamp plus a short label\n  - Timestamps come from the transcript only",
+      "notes": [
+        "Top level: applies everywhere",
+        "Each limit lives under the part it governs",
+        "Indented: a rule within a rule"
+      ],
+      "narration": "Here is the producer's prompt rebuilt. The task comes first in one line, pointing at the transcript above it. Then a short block of rules for the whole output. Then three numbered parts, each with its own rules beneath it. Under Chapters, look at the indented line: a rule about timestamps, tucked under the rule that mentions timestamps. The headings, numbers and indentation are plain text. Any consistent marking works."
+    },
+    {
+      "type": "bullets",
+      "heading": "Rules of thumb for nesting",
+      "items": [
+        "State global rules once, at the top level",
+        "Put each detail under the thing it governs",
+        "Indent exceptions beneath the rule they modify",
+        "Use one marking scheme throughout: headings, numbers or tags",
+        "Three rules and one output? Skip the structure"
+      ],
+      "narration": "A few rules of thumb. Global rules go at the top level, once. Each detail goes under the thing it governs, and an exception sits indented beneath its rule. Pick one marking scheme and keep to it, because mixed signals blur the levels. And be honest about size. A prompt with three rules and one output does not need an outline. Structure pays off when rules start competing for scope."
+    },
+    {
+      "type": "steps",
+      "heading": "Converting a flat list",
+      "steps": [
+        { "title": "Tag each rule", "text": "Does it apply everywhere, or to one part of the output?" },
+        { "title": "Name the parts", "text": "Create a heading for each part of the job or the output." },
+        { "title": "File the rules", "text": "Move every one-part rule under its heading. Global rules go on top." },
+        { "title": "Tuck in the details", "text": "Indent limits and exceptions beneath the rule they belong to." },
+        { "title": "Read each heading alone", "text": "Everything beneath it should be about that heading and nothing else." }
+      ],
+      "narration": "To convert a flat list, go rule by rule and ask one question: everywhere, or one part? Create a heading for each part, file the one-part rules beneath them, and lift the global ones to the top. Indent limits and exceptions under their rule. Then read each heading with only its own contents. If something beneath it is about a different part, it is misfiled, and the model is likely to misapply it."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "In a flat list, every rule looks global",
+        "Top level for global rules, sections for parts, indents for details",
+        "One marking scheme, about three levels deep",
+        "Small prompts do not need an outline"
+      ],
+      "narration": "To keep. A flat list hides scope, so the model has to guess what each rule covers. Nesting shows it: global rules on top, a section for each part, details indented under the rule they modify. Stay consistent and stay shallow. In the exercise you will take a flat prompt whose rules are fighting over scope, rebuild it as an outline, and check whether the output finally respects the boundaries."
+    }
+  ],
+  "takeaways": [
+    "In a flat list every rule looks equally general, so the model must guess what each one covers.",
+    "Nesting shows scope: global rules on top, one section per part, details indented under their rule.",
+    "Use one marking scheme and about three levels. Deeper outlines are hard to follow and debug.",
+    "Short prompts with a few rules do not need nested structure."
+  ],
+  "template": {
+    "title": "Nested prompt skeleton",
+    "body": "[MATERIAL, IF ANY, GOES HERE FIRST]\n\n[ONE-LINE TASK]\n\n# Rules for the whole output\n- [RULE THAT APPLIES EVERYWHERE]\n- [RULE THAT APPLIES EVERYWHERE]\n\n# Parts\n## 1. [FIRST PART OF THE OUTPUT]\n- [RULE FOR THIS PART ONLY]\n  - [LIMIT OR EXCEPTION TO THAT RULE]\n## 2. [SECOND PART]\n- [RULE FOR THIS PART ONLY]\n## 3. [THIRD PART]\n- [RULE FOR THIS PART ONLY]"
+  },
+  "exercise": {
+    "task": "Rebuild the flat starter prompt as a nested outline. Decide which rules apply to the whole email and which belong to one part: the subject line, the body or the sign-off. Then run both versions on a real or invented situation, such as telling customers about a price change, and compare how each output handles the length and tone rules.",
+    "starter": "Write a customer email.\n- Under 50 characters\n- Friendly but direct\n- No exclamation marks\n- Three short paragraphs\n- Start with the customer's first name\n- One sentence only\n- Include the support phone number\n- Never promise a date we have not confirmed",
+    "checklist": [
+      "Global rules sit in one block at the top, stated once",
+      "Each part of the email has its own heading or number",
+      "Every length limit sits under the part it applies to",
+      "You used one marking scheme and no more than three levels",
+      "The nested version's output applied each limit to the right part"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A flat prompt for a product page includes the line 'Maximum 12 words'. The model shortens every paragraph to 12 words, but you meant the headline. What is the best fix?",
+      "options": [
+        "Write the line in capitals so that it stands out more",
+        "Move the line under a Headline heading in a sectioned prompt",
+        "Repeat the line three times at the end of the prompt",
+        "Delete the limit and shorten the headline yourself by hand each time"
+      ],
+      "answer": 1,
+      "why": "The rule was sound but had no stated scope. Placing it under the part it governs tells the model exactly what the limit applies to."
+    },
+    {
+      "q": "In a nested prompt, where should the rule 'Never invent statistics' go if it applies to every section?",
+      "options": [
+        "Once, in a top-level block of rules for the whole output",
+        "Under the first section only, since that one is read first",
+        "Indented beneath the last rule of the final section",
+        "Inside whichever section happens to be the longest"
+      ],
+      "answer": 0,
+      "why": "A rule that holds everywhere belongs at the top level, stated once. Its position there signals that it governs all the sections below."
+    },
+    {
+      "q": "Which prompt is least likely to benefit from nested structure?",
+      "options": [
+        "A report prompt with five sections, each with its own format rules",
+        "A system prompt with global policies and per-topic exceptions",
+        "A newsletter prompt with separate limits for subject, intro and links",
+        "A request to translate one sentence into informal Spanish"
+      ],
+      "answer": 3,
+      "why": "With one output and one or two rules, there is no scope to confuse. Structure helps when several parts and rules compete."
+    }
+  ]
+}

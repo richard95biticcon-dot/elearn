@@ -1,0 +1,159 @@
+{
+  "id": "m15-l01",
+  "title": "Why Prompts Need Priorities",
+  "summary": "Spot the hidden conflicts inside a multi-instruction prompt, see how the model settles them without telling you, and decide the winner yourself.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Why Prompts Need Priorities",
+      "sub": "When two instructions compete, one wins. Make sure you chose it.",
+      "narration": "You ask for a client update that is brief and thorough. The model sends back four tidy sentences that skip the one risk your client needed to hear about. Nothing went wrong, exactly. You gave two instructions that could not both win, and the model picked one for you. This lesson is about noticing those moments before the model does."
+    },
+    {
+      "type": "prompt",
+      "heading": "A prompt that looks perfectly reasonable",
+      "label": "Prompt",
+      "text": "Write this week's update for our client Dana at Northfield Dental about their new website.\n\n- Keep it brief, under 120 words.\n- Be thorough: cover every open issue.\n- Be upfront that launch slips from 3 March to 17 March.\n- Keep the tone positive and reassuring.\n- Sound friendly, like a colleague.\n- Stay professional and formal.\n\nOpen issues: booking form fails on phones, 14 staff photos still missing, domain transfer waiting on their IT contact.",
+      "notes": [
+        "Six instructions, each sensible alone",
+        "No line says which matters most"
+      ],
+      "narration": "Here is the prompt on screen. An agency is writing a weekly update to a client about a delayed website. Read each instruction on its own and you would nod at every one. Brief, thorough, upfront, reassuring, friendly, formal. That is the trap. Conflicts in prompts rarely look like mistakes. They look like a list of good intentions."
+    },
+    {
+      "type": "table",
+      "heading": "Three hidden conflicts",
+      "columns": ["Instruction", "Pulls against", "Where it bites"],
+      "rows": [
+        ["Under 120 words", "Cover every open issue", "Three issues plus a delay will not fit"],
+        ["Upfront about the delay", "Positive and reassuring", "Does the bad news go first or last?"],
+        ["Friendly, like a colleague", "Professional and formal", "Every greeting and sign-off"]
+      ],
+      "narration": "Pair them up and three tensions appear. The word limit fights the demand to cover every issue. Honesty about the delay fights the reassuring tone: does the slip go in the first line or the last? Friendly fights formal in every sentence. None is a flat contradiction. They only bite once the content gets tight, which is why they are easy to miss."
+    },
+    {
+      "type": "prompt",
+      "heading": "Same prompt, two runs, two silent decisions",
+      "label": "Model output",
+      "text": "Run one:\nHi Dana, great progress this week! The site is looking sharp and the team is excited. We are polishing a few final details and now expect to go live on 17 March. More soon!\n\nRun two:\nDear Dana, Launch moves from 3 March to 17 March. Open issues: 1) the booking form fails on phones, 2) 14 staff photos are outstanding, 3) the domain transfer awaits your IT contact. We will report again next week.",
+      "notes": [
+        "Run one: brief and positive won",
+        "Run two: thorough and upfront won",
+        "Neither says what it dropped"
+      ],
+      "narration": "Run that prompt twice and you can get these two updates. In the first, brief and reassuring won: the delay hides in a cheerful sentence and the open issues are gone. In the second, upfront and thorough won, and the warmth went missing. The model did not ask which you wanted or mention what it dropped. It settled the conflict silently."
+    },
+    {
+      "type": "bigidea",
+      "text": "If you do not rank your instructions, the model will, and it will not tell you how.",
+      "sub": "Every unranked conflict is a decision you handed away.",
+      "narration": "This is the idea the whole module rests on. A prompt with more than a few instructions almost always contains tensions like these, and they get resolved every time, because the model has to produce one answer. The only open question is who does the resolving."
+    },
+    {
+      "type": "diagram",
+      "heading": "What tips a silent decision",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Unranked conflict", "sub": "Two instructions, one answer" },
+        { "label": "Position", "sub": "What came first or last" },
+        { "label": "Wording", "sub": "Which line sounds more forceful" },
+        { "label": "Specificity", "sub": "A number tends to beat an adjective" },
+        { "label": "Examples", "sub": "A sample can outweigh a rule" },
+        { "label": "Model habits", "sub": "Its usual length, tone and caution" }
+      ],
+      "caption": "None of these is a choice you made on purpose.",
+      "narration": "So what decides the winner when you have not? Accidents, mostly. Which instruction sits first or last. Which is worded more forcefully. A precise limit, like a word count, tends to beat a soft word like thorough. An example can outweigh a rule. Underneath sit the model's own habits for length and tone. These differ by model and even by run, which is why results feel inconsistent."
+    },
+    {
+      "type": "steps",
+      "heading": "Find the conflicts before the model does",
+      "steps": [
+        { "title": "List the instructions", "text": "One per line, including the ones hiding inside long sentences." },
+        { "title": "Pair them up", "text": "For each pair ask: could meeting one fully ever cost me the other?" },
+        { "title": "Pick the winner", "text": "For each real tension, decide which side you would give up first." },
+        { "title": "Write it down", "text": "Add one plain sentence to the prompt that states your choice." }
+      ],
+      "narration": "The fix starts with a short audit. List your instructions one per line. Pair them and ask one question of each pair: could meeting one fully ever cost me the other? Most pairs are harmless. For the few that are not, decide which you would give up first, and write that decision into the prompt as a plain sentence."
+    },
+    {
+      "type": "compare",
+      "heading": "The same wishes, with decisions attached",
+      "left": {
+        "label": "No priorities",
+        "text": "Keep it brief, under 120 words. Be thorough: cover every open issue. Be upfront about the delay. Keep the tone positive and reassuring. Sound friendly. Stay formal."
+      },
+      "right": {
+        "label": "Priorities stated",
+        "text": "Lead with the new launch date, 17 March, and the reason. Then list all three open issues, one line each. Covering every issue matters more than the word count: aim for 120 words, go up to 180 if needed. Warm, plain tone. No spin about the delay."
+      },
+      "verdict": "One sentence of priority removes the guesswork.",
+      "narration": "Here is the client update again. On the left, the original tug of war. On the right, the same wishes with decisions attached. The delay leads. Every issue gets a line. One sentence says coverage matters more than the word limit, with a ceiling so the model knows how far it may go. Nothing was deleted. The instructions simply stopped competing."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Sensible instructions can still compete with each other",
+        "Unranked conflicts get settled silently, and not the same way every run",
+        "Pair up your instructions to find the real tensions",
+        "State the winner in one plain sentence"
+      ],
+      "narration": "Keep these. A list of sensible instructions can still contain conflicts. Leave them unranked and the model settles them silently, not always the same way twice. A pairing audit surfaces them, and one plain sentence settles them. The rest of this module sharpens that sentence. For now, open the exercise and audit a prompt of your own."
+    }
+  ],
+  "takeaways": [
+    "Any prompt with more than a few instructions probably contains tensions between them.",
+    "The model resolves unranked conflicts silently, and the result can differ from run to run.",
+    "Position, wording strength, specificity and examples tip the decision when you have not made it.",
+    "Pair up instructions, find the real tensions, and state which side wins."
+  ],
+  "template": {
+    "title": "Conflict audit prompt",
+    "body": "Here is a prompt I plan to use:\n\n<prompt>\n[PASTE YOUR PROMPT]\n</prompt>\n\nDo not run it. Audit it instead.\n1. List every instruction in it, one per line.\n2. Name each pair of instructions that could pull against each other, and describe a situation where both cannot be fully met.\n3. For each pair, ask me which should win. Do not decide for me.\n\nWhat this prompt is for: [WHAT THE OUTPUT IS USED FOR AND WHO READS IT]"
+  },
+  "exercise": {
+    "task": "Take a prompt of your own with at least five instructions, or use the starter. List the instructions one per line, then find at least two pairs that could pull against each other. Decide which side wins in each pair and add one sentence per pair saying so. Run the old and the new version twice each and compare how much the outputs vary.",
+    "starter": "Write a product announcement for our new budgeting app. Keep it short. Explain every feature. Sound exciting. Do not exaggerate. Make it suitable for both investors and everyday users.",
+    "checklist": [
+      "You listed every instruction on its own line",
+      "You found at least two pairs that can conflict, and can say when they would",
+      "Each conflict has one sentence in the prompt naming the winner",
+      "You ran each version twice and noted where the outputs differ"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt says: \"Summarize the report in three sentences. Include all key figures.\" The report has eleven key figures. What will most likely happen?",
+      "options": [
+        "The model will refuse until you clarify which rule matters",
+        "The model will quietly favor one instruction over the other",
+        "The model will always follow whichever instruction came first",
+        "The model will return an error about conflicting instructions"
+      ],
+      "answer": 1,
+      "why": "Models usually produce one output and settle the tension on their own. You see the result, not the decision, and it may differ on the next run."
+    },
+    {
+      "q": "Which pair of instructions hides a conflict that only appears when the content gets tight?",
+      "options": [
+        "Use British spelling. Write in the second person.",
+        "Address the reader as you. Use short paragraphs.",
+        "Write in plain English. Put the date at the top.",
+        "List every complaint. Stay under 80 words."
+      ],
+      "answer": 3,
+      "why": "A full list and a tight word limit coexist only while there is little to list. Once there are many complaints, one of the two has to give."
+    },
+    {
+      "q": "Your prompt gives inconsistent results: sometimes long and complete, sometimes short with gaps. What is the best first move?",
+      "options": [
+        "Look for two instructions that compete and state which wins",
+        "Add the word IMPORTANT in front of every instruction",
+        "Run it several more times and keep the version you like best",
+        "Rewrite the whole prompt as one long paragraph"
+      ],
+      "answer": 0,
+      "why": "Swinging between two styles is a sign of an unranked conflict, here length against completeness. Deciding it in the prompt removes the coin flip."
+    }
+  ]
+}

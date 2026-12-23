@@ -1,0 +1,147 @@
+{
+  "id": "m24-l10",
+  "title": "The Eval-Driven Workflow",
+  "summary": "Combine the module into one loop: criteria, test set, baseline, one change, measure, keep or revert, and know when to stop.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Eval-Driven Workflow",
+      "sub": "Criteria, test set, baseline, change, measure, keep or revert.",
+      "narration": "Luis has a prompt that turns messy sales call notes into tidy records for the customer database. He has improved it eleven times this month. Ask him whether version eleven is better than version four, and he will say he thinks so. This lesson replaces I think so with a number, by joining everything from this module into one loop you can run on any prompt."
+    },
+    {
+      "type": "diagram",
+      "heading": "The loop",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Criteria", "sub": "What good means" },
+        { "label": "Test set", "sub": "Twenty cases to start" },
+        { "label": "Baseline", "sub": "Score the current prompt" },
+        { "label": "Change", "sub": "One thing" },
+        { "label": "Measure", "sub": "Full set, same grading" },
+        { "label": "Keep or revert", "sub": "Then the next change" }
+      ],
+      "caption": "Criteria, test set and baseline are set up once. The last three steps repeat.",
+      "narration": "Here is the whole loop. Two steps happen once at the start: write the criteria and build the test set. Then score the prompt you have now, which gives you a baseline. After that the loop turns. Make one change. Run the full set with the same grading. If the score rose and nothing important broke, keep the change. If not, revert it. Each lesson in this module was one of these boxes."
+    },
+    {
+      "type": "prompt",
+      "heading": "Luis's setup, on one page",
+      "label": "Eval plan",
+      "text": "Prompt: call notes to CRM record\n\nCriteria, grader and bar:\n1. Company, contact and next step match the notes. Human. 20 of 20.\n2. Missing details are written as Unknown, never guessed. Human. 20 of 20.\n3. Five fields in the fixed order. Formula. 20 of 20.\n4. Summary under 60 words. Formula. 18 of 20.\n\nTest set: 20 call notes (10 typical, 6 edge, 4 past failures)\n\nBaseline, version 1: 11 of 20 pass every criterion",
+      "notes": [
+        "Criteria came first",
+        "Each criterion has a grader and a bar",
+        "The baseline is written down"
+      ],
+      "narration": "This is his setup, on a single page. Four criteria, each with a grader and a pass bar. A test set of twenty call notes, including four that went wrong in the past. And a baseline: the current prompt passes every criterion on eleven of the twenty. That number looks bad. It is also the most useful thing on the page, because every change from here on is judged against it."
+    },
+    {
+      "type": "table",
+      "heading": "The change log",
+      "columns": ["Version", "One change", "Result", "Decision"],
+      "rows": [
+        ["v1", "None: the baseline", "11 of 20", "Starting point"],
+        ["v2", "Added one filled-in example record", "15 of 20", "Keep"],
+        ["v3", "Asked for more concise output", "14 of 20, 3 newly broken", "Revert"],
+        ["v4", "Missing detail: write Unknown", "18 of 20", "Keep"],
+        ["v5", "Length rule applies to the summary only", "19 of 20", "Keep and ship"]
+      ],
+      "narration": "And here is the loop running. Version two adds one example record and the score jumps to fifteen. Keep. Version three asks for more concise output. The score dips, and three records that used to pass now drop the next step. Revert. Version four tells the model what to write when information is missing: eighteen. Version five narrows the length rule: nineteen. Each decision was made on evidence, and even the reverted idea taught him something."
+    },
+    {
+      "type": "bullets",
+      "heading": "Keep or revert: the rules",
+      "items": [
+        "Keep if the score rose and no must-pass criterion got worse",
+        "Revert if the score fell or a must-pass case broke",
+        "A tie? Keep the simpler prompt",
+        "A one-case gain? Re-run before you believe it"
+      ],
+      "narration": "The decision rule is short. Keep a change if the score went up and nothing on your must pass list got worse. Revert if the score fell or a must pass case broke, however clever the change felt. If two versions tie, keep the simpler prompt, since extra instructions are extra things to go wrong. And if the gain is a single case, run it again before you celebrate."
+    },
+    {
+      "type": "bullets",
+      "heading": "When to stop",
+      "items": [
+        "Stop when every criterion clears its bar",
+        "Or when several changes in a row bring no gain",
+        "Failures left over: accept them, add a human check, or redesign",
+        "After release, each real failure restarts the loop"
+      ],
+      "narration": "The loop also tells you when to stop. If every criterion clears its bar, you are done, even if you can imagine more polish. If several changes in a row bring nothing, the prompt may have reached what this approach can do. Then you choose: accept the remaining failures, put a human check on those cases, or try a different design. Once the prompt is in real use, each new failure joins the test set and the loop restarts."
+    },
+    {
+      "type": "bigidea",
+      "text": "A passing score means the prompt passed your test set, not that it is right about the world.",
+      "sub": "An eval is only as good as its cases and its criteria.",
+      "narration": "One honest limit. Nineteen out of twenty means the prompt handles your twenty cases by your criteria. It says nothing about inputs unlike those cases, or qualities you never thought to measure. So keep reading real outputs now and then, and when one surprises you, add a case or a criterion. With code, all of this can run automatically on hundreds of cases. The thinking stays the same."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Set up once: criteria, test set, baseline",
+        "Then loop: one change, full run, keep or revert",
+        "Log every version, including the ones you reverted",
+        "Stop at the bar, and restart when real failures arrive"
+      ],
+      "narration": "That is the workflow. Set up criteria, a test set and a baseline. Then loop: one change, a full run, keep or revert, and a line in the log. Stop when you clear the bar, and start again when real use shows you something new. Improving a prompt stops being a matter of taste and becomes work you can show. In the exercise, you will run two full turns of the loop yourself."
+    }
+  ],
+  "takeaways": [
+    "Set up once: success criteria, a test set and a baseline score for the current prompt.",
+    "Then loop: make one change, re-run the full set, keep it if the score rose and nothing vital broke.",
+    "Log every version with its score and decision, including the ideas you reverted.",
+    "A passing score covers your test cases only. Keep adding real failures to the set."
+  ],
+  "template": {
+    "title": "One-page eval plan",
+    "body": "Help me set up an eval for a prompt. I will run it by hand in a spreadsheet.\n\n<prompt>\n[PASTE YOUR PROMPT]\n</prompt>\n\nWhat it is for: [TASK AND WHO USES THE OUTPUT]\nWhat a bad output costs: [CONSEQUENCE]\n\nWrite a one-page eval plan with these sections:\n1. Success criteria: up to five, each with how to check it (formula, human or model judge) and a pass bar out of 20.\n2. Test set outline: the kinds of input to cover, split into typical cases, edge cases and past failures. I will supply the real cases.\n3. Spreadsheet layout: the column headings I need, with one row per test case and one pass or fail column per criterion.\n4. Change log layout: columns for version, the one change, score, newly broken cases, and keep or revert.\n\nIf anything about the task is unclear, ask me up to three questions before you write the plan."
+  },
+  "exercise": {
+    "task": "Run two turns of the loop on a prompt you reuse. Write three criteria with pass bars, collect eight test inputs with expected results, and record the baseline score. Make one change, re-run all eight, and decide: keep or revert. Then make a second single change and repeat. Log each version with the change, the score, any newly broken cases and your decision.",
+    "checklist": [
+      "Criteria, test inputs and expected results existed before the baseline run",
+      "The baseline score is written down",
+      "Each version differs from the last by exactly one change",
+      "All eight cases were re-run for every version",
+      "The log gives a keep or revert decision, with a reason, for each version"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You have a prompt, success criteria and a test set, and an idea for an improvement. What should you do before trying the idea?",
+      "options": [
+        "Apply the improvement first, then test the new version afterwards",
+        "Score the current prompt on the test set to get a baseline",
+        "Ask the model to predict whether the idea will help",
+        "Bundle the idea with two others to save a test run"
+      ],
+      "answer": 1,
+      "why": "Without a baseline there is nothing to compare the new score with. The baseline turns better into a claim you can check."
+    },
+    {
+      "q": "A change you were proud of lowers the score from 17 to 15 and breaks a must-pass case. A re-run gives the same result. What does the workflow say?",
+      "options": [
+        "Revert the change and log what you learned",
+        "Keep it, because the reasoning behind it was sound",
+        "Keep it and lower the pass bar for that criterion",
+        "Remove the newly failing cases from the test set"
+      ],
+      "answer": 0,
+      "why": "The loop decides by evidence. A repeated drop plus a broken must-pass case means revert, and logging it stops you from retrying the same idea later."
+    },
+    {
+      "q": "Your prompt now scores 20 of 20 on your test set. What can you correctly conclude?",
+      "options": [
+        "The prompt will handle any input that users might send it",
+        "The test set is too easy and should be thrown away",
+        "No further checking is needed once the prompt is released",
+        "It meets your criteria on those cases, nothing more"
+      ],
+      "answer": 3,
+      "why": "An eval measures performance on its own cases and criteria. Inputs unlike the test set can still fail, so real failures should keep feeding the set."
+    }
+  ]
+}

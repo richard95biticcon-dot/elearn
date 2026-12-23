@@ -1,0 +1,149 @@
+{
+  "id": "m03-l10",
+  "title": "Full Build: Assembling All the Blocks",
+  "summary": "Build a complete prompt in passes, see which blocks improve the output most, and decide which ones a small task can skip.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Full Build: Assembling All the Blocks",
+      "sub": "One prompt, built block by block, with the output improving at each pass.",
+      "narration": "You now have nine building blocks: role, goal, context, input, instructions, examples, output spec, constraints and tone. Knowing which ones a given task needs, and how they fit together, is the actual skill. So in this lesson you watch one prompt grow from a single line into a full build. The job: a volunteer coach has to email the parents of an under-ten soccer team about the new season."
+    },
+    {
+      "type": "chat",
+      "heading": "Pass 1: the bare task",
+      "turns": [
+        { "role": "user", "text": "Write an email to the parents of my soccer team about the new season." },
+        { "role": "ai", "text": "Subject: Exciting New Season Ahead!\n\nDear Parents,\n\nI hope this message finds you well. I am thrilled to welcome you to another wonderful season of soccer! As we kick off, I wanted to share a few important updates..." }
+      ],
+      "narration": "Start with the task alone. The model produces a cheerful, generic welcome. It has no dates, because it was given none. It mentions no deadline, because it does not know there is one. This is the baseline: a perfectly good email for an average team that does not exist. Every block you add from here replaces a guess with a fact or a decision."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Pass 2: the information blocks",
+      "parts": [
+        { "kind": "task", "text": "Write an email to the parents of my under-10 soccer team about the new season." },
+        { "kind": "goal", "text": "I need every family to register by March 8 and sign up for one snack duty." },
+        { "kind": "context", "text": "I'm Ben, the volunteer coach. 14 families, half of them new this year. Last season my emails were long and several parents missed the deadline." },
+        { "kind": "input", "text": "SEASON DETAILS:\nPractice: Tuesdays 5:30 pm, Lincoln Park, field 2\nFirst game: Saturday, March 22\nRegistration form: due Saturday, March 8\nSnack sign-up: shared sheet, one date per family" }
+      ],
+      "narration": "First, add the blocks that carry information. The goal: every family registered by March eighth and signed up for a snack duty. The context: fourteen families, half of them new, and a history of missed deadlines. The input: the real season details. The output changes at once. The deadline moves to the top, the dates are right, and new parents get things explained. In most builds, these three blocks do the heaviest lifting."
+    },
+    {
+      "type": "prompt",
+      "heading": "Pass 3: the shaping blocks",
+      "label": "Added to the prompt",
+      "text": "Format: a subject line, then an email under 150 words. Put the two things parents must do in a numbered list.\n\nRules: open with the deadline. Write every date with its weekday. Use only the details above, and do not mention fees.\n\nTone: a friendly neighbor who respects your time. Plain words, no exclamation marks, one warm line at the end.",
+      "notes": [
+        "Output spec: shape and length",
+        "Instructions and constraints",
+        "Tone, tied to behaviors"
+      ],
+      "narration": "Next come the blocks that shape the result. An output spec: a subject line, a word limit, the two actions in a numbered list. Rules: open with the deadline, give every date its weekday, use only the details provided, leave fees out. And tone: a friendly neighbor who respects your time, with behaviors attached. None of this adds information. It decides what the information should look and sound like."
+    },
+    {
+      "type": "prompt",
+      "heading": "The result of the full build",
+      "label": "Model output",
+      "text": "Subject: Register by Saturday, March 8\n\nHi everyone,\n\nTwo things to do by Saturday, March 8:\n1. Fill in the registration form\n2. Pick one snack date on the shared sheet\n\nPractice is Tuesdays at 5:30 pm at Lincoln Park, field 2. Our first game is Saturday, March 22.\n\nNew this year? Reply with any questions.\n\nSee you on the field,\nBen",
+      "notes": [
+        "Deadline first, and stated twice",
+        "Every date carries its weekday",
+        "Nothing that was not in the details"
+      ],
+      "narration": "Here is the result of the full build. The deadline is in the subject line and again at the top. The two actions are numbered. Every date carries its weekday. It is short, and it sounds like a person. Compare it with the thrilled, wonderful season email from the start. The model did not get smarter in between. It got informed, and then it got a shape to fill. You still check the dates before sending."
+    },
+    {
+      "type": "table",
+      "heading": "Which blocks does a task need?",
+      "columns": ["Block", "Include when"],
+      "rows": [
+        ["Task", "Always"],
+        ["Goal, context", "Almost always, for anything involving judgment"],
+        ["Input", "Whenever the material already exists"],
+        ["Output spec, constraints", "The result must fit a shape or stay within limits"],
+        ["Role, examples, tone, steps", "The default voice or method misses"]
+      ],
+      "narration": "Notice what this build never used: a role and an example. The context and tone lines already said who is writing to whom, and the coach had no past email worth copying. Treat the blocks as a menu. The task is always there. Goal and context belong in almost anything involving judgment. Input goes in whenever material exists. The rest come in when the default shape or voice misses. For a quick question, the task alone is a complete prompt."
+    },
+    {
+      "type": "steps",
+      "heading": "A build order you can reuse",
+      "steps": [
+        { "title": "Write the task", "text": "One sentence: what you want produced." },
+        { "title": "Add what you know", "text": "Goal, context and the real material." },
+        { "title": "Run it and read the result", "text": "The output shows which block is missing." },
+        { "title": "Add shape where it misses", "text": "Output spec, rules, constraints or tone, only as needed." },
+        { "title": "Consider role and examples", "text": "Add them if the voice or the pattern is still off." }
+      ],
+      "narration": "When you build your own, work in this order. Write the task in one sentence. Add what you know: the goal, the context, the material. Then run it, and read what comes back before adding anything, because the output tells you which block is missing. Wrong shape, add an output spec. Strayed somewhere, add a constraint. Wrong voice, add tone or a sample. That keeps the prompt as short as the job allows."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Goal, context and input do the heaviest lifting",
+        "Output spec, constraints and tone shape the result",
+        "Role and examples go in only when they change the output",
+        "Build in passes: task, information, run, then shape"
+      ],
+      "narration": "That is the whole module in one build. The information blocks, goal, context and input, usually move the output furthest. The shaping blocks make it fit. Role and examples go in when they change the result. Build in passes, running the prompt between them, so each addition answers a problem you have seen. Your turn. The exercise walks you through a full build of your own."
+    }
+  ],
+  "takeaways": [
+    "Goal, context and input replace the model's guesses with facts and usually improve output most.",
+    "Output spec, constraints and tone shape a well-informed answer into a usable one.",
+    "No task needs every block. Include a block only when it changes the result.",
+    "Build in passes and run the prompt between them, so the output shows which block is missing."
+  ],
+  "template": {
+    "title": "Full build",
+    "body": "Task: [WHAT TO PRODUCE, IN ONE SENTENCE]\nGoal: [WHAT SHOULD HAPPEN ONCE IT EXISTS]\nContext: [SITUATION, AUDIENCE, HISTORY, WHAT YOU ALREADY TRIED]\n\nMaterial:\n\"\"\"\n[PASTE THE REAL TEXT OR DATA]\n\"\"\"\n\nOutput: [SECTIONS, FIELDS, LENGTH]\nRules: [STEPS IN ORDER, OR ALWAYS AND NEVER RULES]\nConstraints: [SCOPE, MUST-INCLUDES, EXCLUSIONS, SOURCES ALLOWED]\nTone: [A COMPARISON, PLUS A BEHAVIOR FOR EACH TONE WORD]\n\nOptional role: [SPECIALTY AND WHO THEY SERVE]\nOptional examples: [ONE OR TWO VARIED SAMPLES]\n\nDelete every line that would not change the answer."
+  },
+  "exercise": {
+    "task": "Choose a real task that matters this week, or use the starter. Pass 1: send only the task sentence. Pass 2: add the goal, the context and any real material, then run it again. Pass 3: look at what is still off and add only the shaping blocks that fix it, such as an output spec, constraints or tone. Keep all three outputs and note which block made the biggest difference.",
+    "starter": "Write an announcement inviting my neighbors to a street cleanup day.",
+    "checklist": [
+      "You ran at least three passes and kept each output",
+      "Pass 2 added a goal, context and real details",
+      "Every block added in pass 3 answers a problem you saw in the output",
+      "You left out at least one block on purpose and can say why",
+      "You can name the block that improved the result most"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "The first run of a new prompt gives accurate content as a rambling essay, and you needed a one-page brief. Which block should you add next?",
+      "options": [
+        "A grander and more senior role for the model to play",
+        "An output spec with sections and a length limit",
+        "More background about your company and its history",
+        "A second copy of the task sentence"
+      ],
+      "answer": 1,
+      "why": "The content is right and the shape is wrong, so the missing block is the output spec. The output itself shows which block to add."
+    },
+    {
+      "q": "You want to know the capital of Australia. Which blocks does the prompt need?",
+      "options": [
+        "The task alone",
+        "Task, role and tone",
+        "Task, goal, context and output spec",
+        "All nine blocks, kept short"
+      ],
+      "answer": 0,
+      "why": "A simple factual question gives the other blocks nothing to change. Adding them only makes the prompt longer."
+    },
+    {
+      "q": "A prompt reads: \"You are a world-class communications expert. Write a warm, engaging update for our customers. Use three sections.\" The result is polished and generic. What is missing?",
+      "options": [
+        "A stronger role with more years of experience",
+        "More tone words to describe the voice",
+        "A stricter section count and a word limit",
+        "The goal, the context and the real details to include"
+      ],
+      "answer": 3,
+      "why": "The prompt has a role, tone and format but no information. Without the goal, the situation and the actual facts, the model can only write a generic update."
+    }
+  ]
+}

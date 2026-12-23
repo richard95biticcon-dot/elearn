@@ -1,0 +1,144 @@
+{
+  "id": "m23-l09",
+  "title": "Plan Before Code",
+  "summary": "Ask for a plan before any edits, review it for scope and surprises, and correct the approach while changes still cost one sentence.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Plan Before Code",
+      "sub": "Changing a plan costs a sentence. Unwinding code costs an afternoon.",
+      "narration": "You ask an agent to add recurring events to a community calendar app. Twenty minutes later it reports success. It has changed fourteen files, added a new date library and restructured how events are stored. Maybe that was the right approach. You cannot tell without reading fourteen files of changes. Had you seen the approach as a short list before any of it happened, you could have redirected it in seconds."
+    },
+    {
+      "type": "bigidea",
+      "text": "Catch the wrong approach while it is still a paragraph.",
+      "sub": "A plan is the cheapest thing you will ever review.",
+      "narration": "A plan is a small document standing in for a large one. A dozen lines you can read in a minute represent hundreds of lines of code. A wrong assumption shows up in both. In the plan, correcting it costs one sentence. In the code, it costs an undo, a new brief and another wait. Planning first also tends to produce better code, because the approach is settled before the editing starts."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask for the plan",
+      "label": "Prompt",
+      "text": "I want to add recurring events (weekly and monthly) to the calendar.\n\nDo not edit any files yet. Read the relevant code, then give me a plan:\n1. Approach, in two or three sentences\n2. Files you will change or create, one line each\n3. Anything new: libraries, database changes\n4. Risks: what could break\n5. How you will test it\n6. Questions you need answered first\n\nKeep it under 25 lines and wait for my approval.",
+      "notes": [
+        "No edits until you approve",
+        "Additions are declared up front",
+        "Questions expose hidden decisions"
+      ],
+      "narration": "The request on screen has two halves. The first says what you want and forbids edits for now. The second asks for six things: the approach, the files involved, anything new being added, the risks, the testing and the open questions. Many coding tools include a planning mode that blocks edits while the plan is drafted. If yours has none, the sentence about not editing files does the same job."
+    },
+    {
+      "type": "bullets",
+      "heading": "How to review a plan",
+      "items": [
+        "Scope: does it touch more than you expected?",
+        "Additions: any library or data change you did not ask for?",
+        "Reuse: does it ignore something that already exists?",
+        "Tests: is there a concrete way to know it works?",
+        "Questions: answer every one"
+      ],
+      "narration": "You can review a plan without reading a line of code. Check the scope first. If a small feature touches fourteen files, ask why. Look for additions you never requested, such as a new library or a change to stored data. Ask whether it reuses what the project already has. Make sure the testing step is concrete. And answer the open questions, because each one is a decision the agent will otherwise make for you."
+    },
+    {
+      "type": "chat",
+      "heading": "Three sentences that change the build",
+      "turns": [
+        { "role": "ai", "text": "Plan: add a date-recurrence library, add a recurrence column to the events table, rewrite CalendarView to expand repeats. 9 files. Question: if someone edits one occurrence, does the whole series change?" },
+        { "role": "user", "text": "No new library: weekly and monthly are simple enough to compute ourselves. Extend CalendarView, do not rewrite it. Editing one occurrence changes only that one. Revise the plan." },
+        { "role": "ai", "text": "Revised: no new dependency. CalendarView gets one helper function. Single edits are stored as exceptions to the series. 5 files. Ready when you approve." }
+      ],
+      "narration": "Here is a review in action. The first plan wants a new library and a rewrite of the calendar view, and it raises a good question about editing a single occurrence. The reply declines the library, narrows the rewrite to an extension and settles the question. The revised plan is nearly half the size. All of that took three sentences, typed before any code existed."
+    },
+    {
+      "type": "steps",
+      "heading": "From plan to finished change",
+      "steps": [
+        { "title": "Ask for a plan", "text": "No edits. Approach, files, additions, risks, tests, questions." },
+        { "title": "Review and revise", "text": "Push back until it is a plan you would sign off." },
+        { "title": "Approve explicitly", "text": "Say go. For a big job, have the plan saved to a file." },
+        { "title": "Build in stages", "text": "For larger work, pause for a check after each stage." },
+        { "title": "Compare result with plan", "text": "Anything changed that the plan did not mention needs a reason." }
+      ],
+      "narration": "The full sequence has five steps. Ask for the plan. Revise it until you would sign it. Approve it in so many words, and for a large job have it saved to a file so it survives a long session. Let the agent build, in stages if the work is big. Then use the plan as a yardstick: any file that changed without appearing in the plan deserves a question."
+    },
+    {
+      "type": "table",
+      "heading": "When is a plan worth it?",
+      "columns": ["Change", "Plan first?"],
+      "rows": [
+        ["Typo, rename, one-line fix", "No. Just ask for it."],
+        ["One function with a clear spec", "Optional. A sentence on approach is enough."],
+        ["Several files or a new feature", "Yes. Review before any edit."],
+        ["Stored data, security or payments", "Yes, and have a second person read it."]
+      ],
+      "narration": "Planning is not free. It adds a round trip, and for a typo that is pure overhead. A rough guide: skip the plan for one-line changes, make it optional for a single well specified function, and insist on it once a change spans several files. For anything involving stored data, security or payments, have a second person read the plan as well. The bigger the cost of unwinding, the more a plan pays."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask for a plan and forbid edits until you approve",
+        "Review scope, additions, reuse, tests and open questions",
+        "Correct the plan in sentences, not the code in hours",
+        "Afterwards, compare what changed against the plan"
+      ],
+      "narration": "To recap. Before any real change, ask for a plan and hold back the edits. Review it for scope, for additions you did not request, and for open questions. Correct it while corrections are cheap. Then compare the finished change against it. In the exercise you will ask for a plan, send at least two corrections, and notice what the first version would have cost you."
+    }
+  ],
+  "takeaways": [
+    "A plan is a short stand-in for a large change. Fixing it costs a sentence, not a rollback.",
+    "Ask for approach, files, additions, risks, tests and open questions, with no edits until you approve.",
+    "Review for scope, unrequested additions and reuse. Answer every open question.",
+    "Skip the plan for trivial changes. Afterwards, check the result against the plan."
+  ],
+  "template": {
+    "title": "Plan first",
+    "body": "Task: [WHAT YOU WANT BUILT OR CHANGED, AND WHY]\n\nDo not edit any files yet. Read the relevant code first, then write a plan:\n1. Approach, in two or three sentences\n2. Files you will change or create, one line each\n3. Anything new you will add: libraries, database or settings changes\n4. Risks: what could break, and how you will guard against it\n5. How you will test and verify the result\n6. Open questions, and any assumptions you are making\n\nConstraints the plan must respect: [THINGS NOT TO TOUCH, THINGS TO REUSE]\nKeep the plan under [NUMBER] lines and wait for my approval before editing."
+  },
+  "exercise": {
+    "task": "Choose a feature for a real or imagined project, or use the starter. Ask an AI for a plan only, with the six parts from the lesson, and forbid edits. Review the plan for scope, unrequested additions and open questions. Send at least two corrections, ask for a revised plan, and only then approve it. Write down one thing that would have gone wrong if the first plan had been built.",
+    "starter": "Add user accounts to my recipe website so people can save their favorite recipes.",
+    "checklist": [
+      "Your prompt forbids edits until you approve",
+      "The plan lists files to change and anything new it will add",
+      "You answered every open question the AI raised",
+      "You sent at least two corrections and received a revised plan",
+      "You can name one problem the first plan would have caused"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An agent's plan for adding a newsletter signup says it will replace your form library with a different one. You did not ask for that. What is the best move?",
+      "options": [
+        "Approve it, since the agent has read the codebase",
+        "Cancel the task and write the feature by hand",
+        "Tell it to keep the current library and revise the plan",
+        "Let it build, then undo the library change afterwards"
+      ],
+      "answer": 2,
+      "why": "An unrequested addition is exactly what plan review is for. Correcting it now costs one sentence, while undoing it later means untangling code."
+    },
+    {
+      "q": "Why is a plan a better place than finished code to catch a wrong approach?",
+      "options": [
+        "A plan is always more accurate than the code",
+        "Models do not make mistakes while they plan",
+        "Review tools cannot read AI-written changes",
+        "It is quick to read and costs a sentence to change"
+      ],
+      "answer": 3,
+      "why": "A short plan stands in for a large change. You can read it in a minute and redirect it before any code has to be unwound."
+    },
+    {
+      "q": "For which request is asking for a plan first least worth the time?",
+      "options": [
+        "Moving user data into a new database structure",
+        "Correcting a typo in a button label",
+        "Adding card payments to a booking app",
+        "Splitting one large service into three modules"
+      ],
+      "answer": 1,
+      "why": "A one-line change is cheap to make and cheap to undo, so a plan adds only a delay. Plans pay off as the cost of unwinding grows."
+    }
+  ]
+}

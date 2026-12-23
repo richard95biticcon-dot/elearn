@@ -1,0 +1,513 @@
+{
+  "stages": [
+    { "id": "s1", "rank": "Novice", "title": "Foundations", "blurb": "How AI actually works and the handful of habits that fix most bad prompts.", "modules": ["m01", "m02", "m03"] },
+    { "id": "s2", "rank": "Apprentice", "title": "Formats and Commands", "blurb": "Every prompt format, every way to give a command, and how to assemble instructions that hold together.", "modules": ["m04", "m05", "m06", "m07", "m08"] },
+    { "id": "s3", "rank": "Practitioner", "title": "Techniques", "blurb": "Examples, reasoning methods, power tactics and debugging, applied to real writing and research work.", "modules": ["m09", "m10", "m11", "m12", "m13", "m14"] },
+    { "id": "s4", "rank": "Specialist", "title": "Control", "blurb": "Priorities, hierarchies, context and system prompts: deciding what wins when instructions compete.", "modules": ["m15", "m16", "m17", "m18", "m19"] },
+    { "id": "s5", "rank": "Architect", "title": "Systems", "blurb": "Buildouts, multi-step architectures, agents, coding workflows and the tests that prove they work.", "modules": ["m20", "m21", "m22", "m23", "m24"] },
+    { "id": "s6", "rank": "Master", "title": "Mastery", "blurb": "Security, production practice and capstone builds that turn skill into a repeatable craft.", "modules": ["m25", "m26", "m27"] }
+  ],
+  "modules": [
+    {
+      "id": "m01",
+      "title": "How AI Actually Works",
+      "blurb": "The mental model every prompter needs: tokens, context, prediction and why models behave the way they do.",
+      "brief": "Audience is a complete beginner. No math. Every concept must end in a practical prompting consequence ('so when you prompt, do X'). Keep model claims generic: no version names, no exact context sizes.",
+      "lessons": [
+        { "id": "m01-l01", "title": "What a Language Model Really Is", "goal": "A model predicts the next token from patterns learned in training; it is not a database or search engine. Consequence: your wording steers the prediction, so better input gives better output." },
+        { "id": "m01-l02", "title": "Tokens: How AI Reads Your Words", "goal": "Text is split into tokens (roughly four characters or three quarters of a word in English). Tokens drive limits, cost and speed. Consequence: long pasted material and long outputs have a budget." },
+        { "id": "m01-l03", "title": "The Context Window: AI's Working Memory", "goal": "Everything the model can see at once: instructions, the conversation, files. It has a size limit and nothing outside it exists for the model. Consequence: if it is not in the window, the model does not know it." },
+        { "id": "m01-l04", "title": "What the Model Knows and Doesn't", "goal": "Training data, knowledge cutoffs, and the fact that the model knows nothing about you, your company or your files unless told. Consequence: supply private context yourself." },
+        { "id": "m01-l05", "title": "Why the Same Prompt Gives Different Answers", "goal": "Sampling and temperature make outputs vary. Regenerating is a tool, not a bug. Preview how structure and examples reduce variance." },
+        { "id": "m01-l06", "title": "Hallucinations: Why AI Makes Things Up", "goal": "Fluent is not the same as true. When fabrication is most likely (obscure facts, citations, numbers, names). First defenses: give sources, allow 'I don't know', verify." },
+        { "id": "m01-l07", "title": "Chat Models vs. Reasoning Models", "goal": "Some models think before answering (reasoning or thinking modes). When to pick which, and how prompting shifts: give reasoning models the goal and constraints rather than step-by-step hand-holding." },
+        { "id": "m01-l08", "title": "System, User, Assistant: The Three Voices", "goal": "Conversations have roles: system instructions set standing behavior, the user asks, the assistant answers. Where custom instructions live and why the same question behaves differently in different apps." },
+        { "id": "m01-l09", "title": "Tools, Search and Live Information", "goal": "Models can be connected to web search, code execution and files. Know which mode you are in; ask it to search or cite when freshness matters; without tools it answers from memory." },
+        { "id": "m01-l10", "title": "The Colleague Mental Model", "goal": "Treat the AI as a brilliant new colleague with zero context on your situation. The stranger test: would a smart person outside your head understand this request? Sets up the rest of the course." }
+      ]
+    },
+    {
+      "id": "m02",
+      "title": "Your First Great Prompts",
+      "blurb": "The basic moves that turn vague requests into useful answers, with before-and-after makeovers.",
+      "brief": "Beginner level. Everyday examples (emails, trip planning, study help, small business). Heavy use of compare scenes: weak prompt vs strong prompt. Lesson m02-l02 already exists as the house exemplar: do not rewrite it, but match its quality.",
+      "lessons": [
+        { "id": "m02-l01", "title": "The Anatomy of a Prompt", "goal": "Three parts almost every good prompt has: the task, the context, the format. Show one prompt broken into those parts." },
+        { "id": "m02-l02", "title": "Be Specific: The Number One Upgrade", "goal": "Vague in, vague out. Add specifics: who, what, how much, for whom. (Exemplar lesson, already written.)" },
+        { "id": "m02-l03", "title": "Give Context: The Why and the Who", "goal": "Purpose and audience change the answer. Tell the AI why you need it and who it is for. Show the same task with and without context." },
+        { "id": "m02-l04", "title": "Define Done", "goal": "Success criteria: describe what a good answer looks like before the AI starts. Turn 'make it good' into checkable criteria." },
+        { "id": "m02-l05", "title": "Ask for the Format You Want", "goal": "Lists, tables, steps, an email, a script: say it explicitly. The model cannot guess whether you want three bullets or three pages." },
+        { "id": "m02-l06", "title": "Set Length, Tone and Audience", "goal": "Three dials you can set in one sentence each. Show how each dial changes the same answer." },
+        { "id": "m02-l07", "title": "Five Prompt Makeovers", "goal": "Walk through five everyday prompts, each improved with a different move from this module. Mostly compare scenes." },
+        { "id": "m02-l08", "title": "The Follow-Up: Steering a Conversation", "goal": "You rarely get it in one shot. Give feedback like an editor: what to keep, what to change, what is missing. Be specific in follow-ups too." },
+        { "id": "m02-l09", "title": "When to Start a Fresh Chat", "goal": "Long, wandering chats carry baggage. New topic or tangled thread means new chat; carry over a short summary of what matters." },
+        { "id": "m02-l10", "title": "The 60-Second Prompt Checklist", "goal": "A pre-send checklist: task clear, context given, format stated, done defined, material attached. Practice running it on a rough prompt." }
+      ]
+    },
+    {
+      "id": "m03",
+      "title": "The Building Blocks of a Prompt",
+      "blurb": "Role, goal, context, input, instructions, examples, output spec, constraints and tone, one block at a time.",
+      "brief": "Beginner to early intermediate. Each lesson isolates one block, shows a prompt with and without it, and says when the block is optional. Use anatomy scenes often. Examples get only an introduction here; module m09 goes deep.",
+      "lessons": [
+        { "id": "m03-l01", "title": "Role: Who Should the AI Be?", "goal": "A role sets tone, vocabulary and focus; it does not add knowledge. Specific roles beat grand ones ('senior tax accountant for freelancers' vs 'world-class expert'). When to skip it." },
+        { "id": "m03-l02", "title": "Goal: The Outcome Behind the Task", "goal": "Task is what to do; goal is why it matters. Stating the goal lets the model make better choices about everything you did not specify." },
+        { "id": "m03-l03", "title": "Context: Background, Situation, Stakes", "goal": "What context to include: situation, history, audience, constraints, what you already tried. Relevance beats volume." },
+        { "id": "m03-l04", "title": "Input: Handing Over the Material", "goal": "Paste the actual data, draft or document instead of describing it. Label it and keep it visibly separate from instructions." },
+        { "id": "m03-l05", "title": "Instructions: Steps and Rules", "goal": "Two kinds of instruction: procedures (do this, then that) and rules (always, never). When to prescribe steps and when to leave the method open." },
+        { "id": "m03-l06", "title": "Examples: Show, Don't Just Tell", "goal": "One example can replace a paragraph of description. Introduce the idea and the risk of the model copying too closely. Deep dive comes in the Examples module." },
+        { "id": "m03-l07", "title": "Output Spec: The Shape of the Answer", "goal": "Specify structure, sections, fields and length as a small contract. Show an output skeleton the model fills in." },
+        { "id": "m03-l08", "title": "Constraints: Fences and Boundaries", "goal": "Scope limits, must-includes, exclusions, sources allowed. Constraints narrow the space so the answer lands where you need it." },
+        { "id": "m03-l09", "title": "Tone and Voice", "goal": "Describing voice precisely: adjectives are weak, comparisons and samples are strong. Pair a tone word with a concrete behavior." },
+        { "id": "m03-l10", "title": "Full Build: Assembling All the Blocks", "goal": "Build one prompt block by block and watch the output improve. Which blocks are essential and which are optional for small tasks." }
+      ]
+    },
+    {
+      "id": "m04",
+      "title": "Prompt Formats",
+      "blurb": "Zero-shot, few-shot, Markdown, XML tags, JSON, templates, prefill, role-play and interview formats, and when each one fits.",
+      "brief": "Intermediate. Each lesson defines the format, shows a realistic example on screen, and states when to use it and when not to. For prefill, note that some chat products and newer APIs do not let you prefill the assistant turn, and give the alternative (explicit format instruction or structured outputs). XML tags have no magic names; consistency matters.",
+      "lessons": [
+        { "id": "m04-l01", "title": "Zero-Shot: Just Ask", "goal": "An instruction with no examples. When it is enough, where it falls short, and how to make a zero-shot prompt strong." },
+        { "id": "m04-l02", "title": "One-Shot and Few-Shot", "goal": "Adding one or several examples of input and output. The basic layout of a few-shot prompt and what it buys you." },
+        { "id": "m04-l03", "title": "Instruction-First vs. Data-First Layouts", "goal": "Short prompts: instruction first is fine. Long material: put the material first and the question last. Show both layouts." },
+        { "id": "m04-l04", "title": "Markdown-Structured Prompts", "goal": "Headings and bullets as structure for longer prompts. Side effect: the model tends to mirror the style of the prompt in its answer." },
+        { "id": "m04-l05", "title": "XML-Tagged Prompts", "goal": "Wrap each kind of content in its own tag so the model cannot confuse instructions, context and data. Name tags sensibly, stay consistent, refer to tags by name, nest when needed." },
+        { "id": "m04-l06", "title": "JSON and Schema-Style Prompts", "goal": "Using JSON for structured input and for describing the output you want. Pitfall: stuffing long prose instructions into JSON usually reads worse than plain text." },
+        { "id": "m04-l07", "title": "Template Prompts with Variables", "goal": "Separate the fixed part of a prompt from the parts that change, using named slots. Why templates make prompts testable and reusable." },
+        { "id": "m04-l08", "title": "Multi-Turn Conversation as a Format", "goal": "Building context over several turns versus one complete prompt. When each is better and how to combine them." },
+        { "id": "m04-l09", "title": "Prefill and Completion-Style Prompts", "goal": "Starting the answer for the model or framing the task as a document to continue. Where it works, where it is not supported, and the alternatives." },
+        { "id": "m04-l10", "title": "Role-Play and Scenario Formats", "goal": "Simulations: interview practice, negotiation rehearsal, a difficult customer. Set the scene, the rules, and how to end or pause the scene for feedback." },
+        { "id": "m04-l11", "title": "Interview-Me: Let the AI Ask First", "goal": "Flip the interaction: the AI asks you questions one at a time until it has what it needs, then produces the work." },
+        { "id": "m04-l12", "title": "Choosing the Right Format", "goal": "A decision guide mapping task types to formats. Use a table scene. Simplest format that does the job wins." }
+      ]
+    },
+    {
+      "id": "m05",
+      "title": "Frameworks and Formulas",
+      "blurb": "RTF, CO-STAR, RISEN, CARE, RACE and the rest: what each acronym gives you and what actually changes the output.",
+      "brief": "Intermediate. Frameworks are memory aids, not magic. Expand every acronym exactly: RTF = Role, Task, Format. CO-STAR = Context, Objective, Style, Tone, Audience, Response. RISEN = Role, Instructions, Steps, End goal, Narrowing. CARE = Context, Action, Result, Example. RACE = Role, Action, Context, Expectation. TAG = Task, Action, Goal. APE = Action, Purpose, Expectation. BAB = Before, After, Bridge. CRISPE = Capacity and Role, Insight, Statement, Personality, Experiment. CREATE = Character, Request, Examples, Adjustments, Type of output, Extras. Do not attribute frameworks to specific people or claim research backing. Each lesson shows a worked example prompt using the framework (anatomy scenes are ideal).",
+      "lessons": [
+        { "id": "m05-l01", "title": "What Frameworks Are Good For", "goal": "A framework is a checklist that stops you forgetting ingredients. The ingredients matter, the acronym does not. When frameworks help and when they add clutter." },
+        { "id": "m05-l02", "title": "RTF: Role, Task, Format", "goal": "The simplest useful formula. Worked example and where it runs out (no context, no criteria)." },
+        { "id": "m05-l03", "title": "CO-STAR", "goal": "Context, Objective, Style, Tone, Audience, Response. Worked example for a piece of writing. Strong on voice and audience." },
+        { "id": "m05-l04", "title": "RISEN", "goal": "Role, Instructions, Steps, End goal, Narrowing. Worked example for a process-heavy task. Strong on procedure and constraints." },
+        { "id": "m05-l05", "title": "CARE and RACE", "goal": "CARE: Context, Action, Result, Example. RACE: Role, Action, Context, Expectation. Compare them on the same task." },
+        { "id": "m05-l06", "title": "Quick Formulas: TAG, APE, BAB", "goal": "Three short formulas for fast prompts: Task-Action-Goal, Action-Purpose-Expectation, Before-After-Bridge. One example each." },
+        { "id": "m05-l07", "title": "CRISPE and CREATE", "goal": "Two longer frameworks and what their extra letters add (asking for multiple variants, adjustments, extras). When the extra structure pays off." },
+        { "id": "m05-l08", "title": "The Brief: Prompting Like a Creative Director", "goal": "Write the prompt as a professional brief: objective, audience, deliverable, constraints, references, deadline-style scope. Often better than any acronym." },
+        { "id": "m05-l09", "title": "Same Task, Five Frameworks", "goal": "Run one task through several frameworks and notice the outputs converge once the same information is present. The lesson: information beats format." },
+        { "id": "m05-l10", "title": "Build Your Own Framework", "goal": "Derive a personal formula from your recurring tasks: list what you always end up specifying and turn it into your own checklist." }
+      ]
+    },
+    {
+      "id": "m06",
+      "title": "The Language of Commands",
+      "blurb": "The different ways to tell an AI what to do: imperatives, verbs, reasons, force, emphasis, conditions, scope and permission.",
+      "brief": "Intermediate. This module is about wording at the sentence level. Modern models follow instructions closely and literally, so precise wording matters. Shouting (ALL CAPS, 'CRITICAL') is rarely needed and can make a model over-apply a rule; calm, clear language with a reason usually works better. Prefer telling the model what to do over what not to do.",
+      "lessons": [
+        { "id": "m06-l01", "title": "Direct Commands: Imperatives That Work", "goal": "Verb-first instructions, one action per sentence. Compare polite fog with a clear imperative." },
+        { "id": "m06-l02", "title": "The Command Verb Vocabulary", "goal": "Summarize, extract, classify, rewrite, critique, compare, rank, expand, translate, outline. Each verb is a different job; choosing the precise verb fixes many prompts. Use a table scene." },
+        { "id": "m06-l03", "title": "Say What to Do, Not What to Avoid", "goal": "Positive instructions give a target; negative ones only name what to miss. Convert 'don't use jargon' into 'use words a ten-year-old knows'." },
+        { "id": "m06-l04", "title": "Explain Why: Reasons Beat Rules", "goal": "Giving the reason behind an instruction lets the model generalize it correctly. Example: 'this will be read aloud by a voice assistant, so avoid symbols and lists'." },
+        { "id": "m06-l05", "title": "Degrees of Force: Must, Should, May", "goal": "Modal verbs signal how binding an instruction is. Use them deliberately and consistently so requirements and preferences are distinguishable." },
+        { "id": "m06-l06", "title": "Emphasis: Caps, Bold and Repetition", "goal": "When emphasis helps and how overuse backfires. Reserve it for the one or two things that keep getting missed." },
+        { "id": "m06-l07", "title": "Ask, Command or Delegate", "goal": "Three stances: a question ('could you suggest changes?'), a command ('make these changes'), a delegation (goal plus latitude). Models tend to take the wording literally, so pick the stance you mean." },
+        { "id": "m06-l08", "title": "Conditional Commands: If, Then, Otherwise", "goal": "Handle variable inputs with conditions and always include the default branch. Example: 'if the text is not in English, translate first; otherwise proceed'." },
+        { "id": "m06-l09", "title": "Scope Commands: Only, Exactly, At Most", "goal": "Quantifiers and limiters bound the job: 'exactly three', 'only from the text provided', 'at most one sentence each'." },
+        { "id": "m06-l10", "title": "Permission Commands: Giving the AI an Out", "goal": "Explicit permission to say 'I don't know', to ask a clarifying question, or to push back. Without permission the model tends to produce something anyway." },
+        { "id": "m06-l11", "title": "Options or a Decision?", "goal": "Asking for a menu versus asking for a commitment. 'Give me three options' and 'pick one and defend it' are different commands; know which you need." }
+      ]
+    },
+    {
+      "id": "m07",
+      "title": "Controlling the Output",
+      "blurb": "Length, structure, data formats, tone, style matching and consistency: getting the answer in the shape you need.",
+      "brief": "Intermediate. Practical and example-driven. For length, note that exact word counts drift and structural limits (sentences, bullets, sections) hold better. For structured data, mention that many APIs offer structured output features that enforce a schema. For human-sounding writing, focus on specificity and voice, not tricks to evade detectors.",
+      "lessons": [
+        { "id": "m07-l01", "title": "Length Control That Actually Works", "goal": "Word counts drift; sentences, bullets and sections hold. Give a range and a reason, and use structure to cap length." },
+        { "id": "m07-l02", "title": "Structure: Headings, Bullets, Tables", "goal": "Match structure to content: steps for sequence, table for comparison, prose for reasoning. Ask for prose explicitly when you do not want bullets." },
+        { "id": "m07-l03", "title": "Structured Data: JSON, CSV and Schemas", "goal": "Specify field names, types and allowed values, show one example record, and say what to do with missing data. Mention schema-enforcing features." },
+        { "id": "m07-l04", "title": "Tone and Register", "goal": "Formal to casual, warm to clinical. Calibrate by naming the reader and the relationship, not just an adjective." },
+        { "id": "m07-l05", "title": "Style Matching: Write Like This Sample", "goal": "Give a sample and ask the model to first describe the style, then apply it. Two-step style transfer beats 'write like me'." },
+        { "id": "m07-l06", "title": "Reading Level and Audience Tuning", "goal": "Same content for a child, a busy executive and a specialist. Control jargon, assumed knowledge and depth." },
+        { "id": "m07-l07", "title": "Killing the Fluff", "goal": "Remove preambles, hedges, restated questions and closing summaries. 'Answer first, then one line of reasoning' as a default." },
+        { "id": "m07-l08", "title": "Output Tags and Delimiters", "goal": "Ask for the answer inside named tags or sections so you (or code) can pull out exactly the part you need, and separate working from final answer." },
+        { "id": "m07-l09", "title": "Consistency: Same Shape Every Time", "goal": "Templates, a filled example and fixed field order reduce run-to-run variation. Useful when output feeds another step." },
+        { "id": "m07-l10", "title": "Making AI Writing Sound Human", "goal": "Common tells (stock phrases, forced triads, uniform rhythm, empty enthusiasm) and the fix: specific details, a defined voice, real examples and an edit pass." }
+      ]
+    },
+    {
+      "id": "m08",
+      "title": "Assembling Instructions",
+      "blurb": "Ordering, grouping, delimiters, referencing and modular blocks: how to put many instructions together so they work as one.",
+      "brief": "Intermediate. This module is about the architecture of a single prompt. Guidance to reflect: long documents go near the top with the question at the end; related instructions belong together; data must be visibly separated from instructions; contradictions are the most common hidden bug in long prompts.",
+      "lessons": [
+        { "id": "m08-l01", "title": "Order Matters: First, Middle, Last", "goal": "A dependable order: who and why, then material, then the task, then the output format. Why the start frames and the end is freshest." },
+        { "id": "m08-l02", "title": "Long Material on Top, Question at the Bottom", "goal": "With long documents, put the documents first and your instructions and question last. Show the layout." },
+        { "id": "m08-l03", "title": "Grouping: One Section per Job", "goal": "Chunk related instructions under a labeled section so nothing about tone hides inside the formatting rules." },
+        { "id": "m08-l04", "title": "Delimiters: Fencing Off Data", "goal": "Triple quotes, tags or fences mark where pasted material starts and ends, so text inside the material is not mistaken for an instruction." },
+        { "id": "m08-l05", "title": "Steps, Bullets or Prose?", "goal": "Numbered steps for sequences, bullets for parallel rules, prose for nuance, priorities and reasons. Choosing the wrong one loses information." },
+        { "id": "m08-l06", "title": "Name Your Parts and Point to Them", "goal": "Give each block a name and refer to it: 'using the notes in the meeting notes section', 'follow the style guide below'. Removes ambiguity about what 'this' means." },
+        { "id": "m08-l07", "title": "Hunting Contradictions", "goal": "Conflicting instructions force the model to guess. An audit routine: list every rule, look for pairs that cannot both be satisfied, decide which wins." },
+        { "id": "m08-l08", "title": "Dense but Clear: Trimming a Prompt", "goal": "Cut filler and repetition without cutting meaning. Do not compress into shorthand the model has to decode." },
+        { "id": "m08-l09", "title": "The Sandwich: Repeating What Matters", "goal": "In long prompts, restate the one or two critical instructions at the end. Use sparingly." },
+        { "id": "m08-l10", "title": "Modular Prompts: Reusable Blocks", "goal": "Keep a voice block, an audience block, a format block and combine them per task. The start of a personal prompt system." },
+        { "id": "m08-l11", "title": "From Brain-Dump to Structured Prompt", "goal": "Turn messy notes into an organized prompt, including asking the AI to restructure your dump and then reviewing what it produced." }
+      ]
+    },
+    {
+      "id": "m09",
+      "title": "Examples and Few-Shot",
+      "blurb": "How many examples, which ones, how to format them, and when showing beats telling.",
+      "brief": "Intermediate. Models imitate examples closely, including quirks you did not intend. Recommended practice: three to five varied examples, consistently formatted, clearly separated from the real input. Do not cite studies or numbers.",
+      "lessons": [
+        { "id": "m09-l01", "title": "Why Examples Are the Strongest Signal", "goal": "Models are pattern matchers, so a pattern to match outweighs a description. Show a description-only prompt versus one with examples." },
+        { "id": "m09-l02", "title": "How Many Examples?", "goal": "One sets a format, three to five teach a pattern, more helps on subtle tasks with diminishing returns. Match the count to the difficulty." },
+        { "id": "m09-l03", "title": "Variety: Avoiding Copycat Outputs", "goal": "If all examples share a topic, length or opening, every output will too. Vary what should vary; hold constant what should stay." },
+        { "id": "m09-l04", "title": "Good and Bad Pairs", "goal": "Contrastive examples with a note on why the bad one is bad sharpen the boundary better than good examples alone." },
+        { "id": "m09-l05", "title": "Formatting Examples Consistently", "goal": "Same labels, same order, same delimiters for every example, and a clear break before the real input." },
+        { "id": "m09-l06", "title": "Edge-Case Examples", "goal": "Include the awkward cases: empty input, ambiguous input, the 'nothing found' answer. Otherwise the model invents a normal-looking answer." },
+        { "id": "m09-l07", "title": "Examples for Voice and Style", "goal": "Teaching tone with samples of real writing. What to pick and how to stop the model reusing the samples' content." },
+        { "id": "m09-l08", "title": "Examples for Classification and Extraction", "goal": "Cover every label, keep labels balanced, mix the order, and define the labels in words as well." },
+        { "id": "m09-l09", "title": "Dynamic Examples: The Right Ones per Input", "goal": "In systems, pick the examples most similar to the current input from a larger bank. Concept level, no code." },
+        { "id": "m09-l10", "title": "When Examples Backfire", "goal": "Content leakage, overfitting to surface features, and tasks where a clear description works better. How to tell the model examples are illustrative." }
+      ]
+    },
+    {
+      "id": "m10",
+      "title": "Reasoning Techniques",
+      "blurb": "Chain of thought, decomposition, step-back, self-consistency, tree of thoughts, reflection and verification.",
+      "brief": "Intermediate to advanced. Name techniques accurately but without authors, papers or numbers. Key nuance: models with built-in reasoning (thinking modes) already work through problems, so 'think step by step' adds little there; they respond better to a clear goal, constraints and what good looks like. Explicit reasoning prompts still help non-reasoning models and help you see the work.",
+      "lessons": [
+        { "id": "m10-l01", "title": "Chain of Thought: Think Before Answering", "goal": "Asking the model to reason before giving the answer improves multi-step problems. How to ask, and that the reasoning should come before the conclusion, not after." },
+        { "id": "m10-l02", "title": "Reasoning Models Change the Rules", "goal": "With built-in thinking, give the goal, constraints and success criteria and let the model plan. Prescriptive step lists can make results worse. When to raise the thinking effort." },
+        { "id": "m10-l03", "title": "Scratchpads: Separating Thinking from the Answer", "goal": "Ask for working in one labeled section and the final answer in another, so the answer stays clean and the reasoning is inspectable." },
+        { "id": "m10-l04", "title": "Decomposition: Break the Problem Down", "goal": "Split a big question into sub-questions, answer each, then combine. Works in one prompt or across several." },
+        { "id": "m10-l05", "title": "Step-Back Prompting", "goal": "First ask for the general principle or bigger question behind a specific problem, then apply it. Good for problems where the model jumps to a wrong detail." },
+        { "id": "m10-l06", "title": "Plan, Then Execute", "goal": "Have the model propose a plan, review it, then let it proceed. Catches wrong directions before effort is spent." },
+        { "id": "m10-l07", "title": "Self-Consistency: Ask Several Times", "goal": "Run the same reasoning question several times and compare. Agreement raises confidence; disagreement flags a hard or ambiguous question." },
+        { "id": "m10-l08", "title": "Tree of Thoughts: Exploring Branches", "goal": "Generate several approaches, evaluate each, drop the weak ones and develop the strong one. A single-prompt version and a multi-turn version." },
+        { "id": "m10-l09", "title": "Self-Critique and Reflection", "goal": "Draft, critique against criteria, revise. A second pass with a critical eye finds what the first pass missed." },
+        { "id": "m10-l10", "title": "Verification: Make It Check Its Work", "goal": "Ask the model to test its answer: recompute, check against the source, run test cases, list assumptions. Verification questions answered independently catch errors." },
+        { "id": "m10-l11", "title": "Perspectives and Debate", "goal": "Have the model argue several sides or take several stakeholder views, then synthesize. Counters one-sided answers." },
+        { "id": "m10-l12", "title": "Choosing a Reasoning Technique", "goal": "Map problem types to techniques with a table scene, and weigh the extra time and tokens against the stakes." }
+      ]
+    },
+    {
+      "id": "m11",
+      "title": "Power Tactics",
+      "blurb": "The high-leverage tricks: interviews, meta-prompts, reverse prompting, rubrics, expert panels, pre-mortems and the myths to ignore.",
+      "brief": "Intermediate. These are the practical tips and tricks. Each lesson gives a ready-to-use prompt pattern. For the myths lesson: tipping, threats and magic phrases are unreliable on modern models and are not something to depend on; clarity, context and examples are what work consistently. Chain of density means iteratively rewriting a summary to pack in more specifics at the same length.",
+      "lessons": [
+        { "id": "m11-l01", "title": "Make the AI Interview You", "goal": "Before any work, have the AI ask the clarifying questions it needs. Limit the number of questions and tell it when to stop and start." },
+        { "id": "m11-l02", "title": "Meta-Prompting: Have AI Write Your Prompt", "goal": "Describe the job and have the AI draft or improve the prompt. Always review: it tends to add bloat and invented requirements." },
+        { "id": "m11-l03", "title": "Reverse Prompting: From Output Back to Prompt", "goal": "Give an output you love and ask what prompt would reliably produce more like it. Turns a lucky result into a reusable template." },
+        { "id": "m11-l04", "title": "Generate Many, Then Select", "goal": "Ask for ten options, define selection criteria, pick and refine. Widening before narrowing beats asking for one perfect answer." },
+        { "id": "m11-l05", "title": "The Expert Panel", "goal": "Several expert personas each respond from their specialty, then a synthesis. Good for decisions that cross disciplines." },
+        { "id": "m11-l06", "title": "Rubrics: Grade Against Criteria", "goal": "Give a scoring rubric, have the AI grade its own draft, then improve the lowest-scoring dimension." },
+        { "id": "m11-l07", "title": "Edit Beats Create: Start from a Draft", "goal": "Your rough draft plus targeted editing instructions keeps your ideas and voice. Ask for changes, not a rewrite." },
+        { "id": "m11-l08", "title": "Constraints That Spark Creativity", "goal": "Forced constraints (a format, an analogy domain, a banned word list, a strict length) push the model away from its generic default." },
+        { "id": "m11-l09", "title": "Pre-Mortem and Devil's Advocate", "goal": "Ask the AI to assume the plan failed and explain why, or to argue the strongest case against your idea. Counters its tendency to agree." },
+        { "id": "m11-l10", "title": "Compression Tactics: Chain of Density", "goal": "Iteratively rewrite a summary to include more key specifics without growing longer. Also: summaries for a named reader and purpose." },
+        { "id": "m11-l11", "title": "Prompt Myths: Tips, Threats and Magic Words", "goal": "Why viral hacks are unreliable and fade between model versions, and what to do instead. How to test a claimed trick yourself." },
+        { "id": "m11-l12", "title": "Your Tactics Playbook", "goal": "A table mapping situations to tactics: unclear requirements, generic output, risky decision, need for reuse. Pick one tactic per problem." }
+      ]
+    },
+    {
+      "id": "m12",
+      "title": "Iteration and Debugging",
+      "blurb": "Read a bad output, find the cause in the prompt and fix it on purpose instead of rerolling.",
+      "brief": "Intermediate. Treat prompting as an engineering loop. Each fix lesson follows symptom, likely causes, fixes, with a before-and-after prompt. Note that a model's explanation of its own behavior can be plausible without being accurate.",
+      "lessons": [
+        { "id": "m12-l01", "title": "Prompting Is a Loop, Not a Shot", "goal": "Draft, run, read, revise. The first prompt is a hypothesis. Show the loop as a cycle diagram." },
+        { "id": "m12-l02", "title": "Read the Output Like a Diagnosis", "goal": "A bad output is information about the prompt. Ask: what did the model think I wanted, and what in my prompt told it that?" },
+        { "id": "m12-l03", "title": "The Eight Ways Prompts Fail", "goal": "A taxonomy: too vague, missing context, conflicting instructions, overloaded, wrong format, made-up facts, too literal, ignored instruction. One line on each." },
+        { "id": "m12-l04", "title": "Change One Thing at a Time", "goal": "Isolate the variable. If you change five things and it improves, you learned nothing reusable." },
+        { "id": "m12-l05", "title": "Fixing Vague and Generic Answers", "goal": "Symptom: bland, could be about anyone. Fixes: specifics, audience, an example of the bar, constraints that exclude the generic." },
+        { "id": "m12-l06", "title": "Fixing Too-Literal and Overeager Answers", "goal": "Symptoms: did exactly the words and missed the intent, or did far more than asked. Fixes: state the goal, set scope, say what to leave alone." },
+        { "id": "m12-l07", "title": "Fixing Ignored Instructions", "goal": "Causes: buried in the middle, contradicted elsewhere, contradicted by an example, too many rules. Fixes: move, resolve, simplify, then emphasize as a last resort." },
+        { "id": "m12-l08", "title": "Fixing Made-Up Facts", "goal": "Fixes: supply the source, restrict to it, ask for quotes, allow 'not found', turn on search, verify the claims that matter." },
+        { "id": "m12-l09", "title": "Fixing Format Drift", "goal": "Symptom: format decays over a long chat or varies between runs. Fixes: an example, a skeleton, restating the format, a fresh conversation." },
+        { "id": "m12-l10", "title": "Ask the AI What Went Wrong", "goal": "Paste the prompt and the bad output and ask for a diagnosis and a revised prompt. Useful, but treat its explanation as a hypothesis to test." },
+        { "id": "m12-l11", "title": "Versioning: Keep a Prompt Changelog", "goal": "Save each version with a one-line note on what changed and why. Lets you roll back and builds your intuition." }
+      ]
+    },
+    {
+      "id": "m13",
+      "title": "Everyday Work: Writing and Communication",
+      "blurb": "Emails, edits, summaries, long-form drafts, marketing copy and meetings, prompted the way a professional would.",
+      "brief": "Intermediate, applied. Each lesson is a practical workflow with a reusable template. Use realistic workplace and personal scenarios with concrete details. Every lesson must include a template.",
+      "lessons": [
+        { "id": "m13-l01", "title": "Emails and Messages That Sound Like You", "goal": "Give the situation, the relationship, the outcome you want and a sample of your own writing. Ask for two lengths." },
+        { "id": "m13-l02", "title": "Editing: Critique First, Then Rewrite", "goal": "Separate diagnosis from surgery: ask for a critique against criteria, choose what to accept, then request the edit." },
+        { "id": "m13-l03", "title": "Capturing Your Voice in a Style Card", "goal": "Have the AI analyze samples of your writing into a short style card you paste into future prompts." },
+        { "id": "m13-l04", "title": "Summaries That Serve the Reader", "goal": "A summary depends on who reads it and what they will do next. Name the reader, the decision and the length." },
+        { "id": "m13-l05", "title": "Long-Form: Outline, Draft, Refine", "goal": "Do not ask for 2,000 words in one go. Agree the outline, draft section by section, then run an edit pass." },
+        { "id": "m13-l06", "title": "Marketing Copy and Variations", "goal": "Brief the product, audience, single message and channel. Ask for labeled variations that differ in angle, not just wording." },
+        { "id": "m13-l07", "title": "Translation and Localization", "goal": "Translation needs audience, register and purpose too. Ask for notes on idioms and choices, and a back-translation check for important text." },
+        { "id": "m13-l08", "title": "Presentations and Talk Tracks", "goal": "From messy notes to a slide outline with one point per slide, plus speaker notes. Specify audience and time limit." },
+        { "id": "m13-l09", "title": "Brainstorming Without the Generic", "goal": "Push past the obvious first ideas: ask for volume, forbid the clichés, demand different categories, then converge." },
+        { "id": "m13-l10", "title": "Meeting Notes to Action Items", "goal": "Transcript or notes in; decisions, owners, deadlines and open questions out. Instruct it to mark anything uncertain rather than guess." }
+      ]
+    },
+    {
+      "id": "m14",
+      "title": "Everyday Work: Research, Analysis and Learning",
+      "blurb": "Scoping questions, synthesizing sources, extracting data, supporting decisions and learning any subject faster.",
+      "brief": "Intermediate, applied. Stress verification: AI research output needs source checks. Every lesson must include a template. For deep research tools, the key is a well-scoped brief: question, purpose, scope, sources to prefer or avoid, output format.",
+      "lessons": [
+        { "id": "m14-l01", "title": "Scoping a Research Question", "goal": "Turn a fuzzy topic into an answerable question: purpose, scope, time frame, what counts as a good source, what you already know." },
+        { "id": "m14-l02", "title": "Prompting Deep Research Tools", "goal": "Long-running research agents need a brief up front because you cannot steer mid-run. What to put in it and how to read the report critically." },
+        { "id": "m14-l03", "title": "Synthesizing Multiple Sources", "goal": "Go beyond per-source summaries: ask where sources agree, disagree and leave gaps, with each claim tied to its source." },
+        { "id": "m14-l04", "title": "Extracting Data from Documents", "goal": "Pull specific fields from contracts, invoices or reports into a table. Define each field, the 'not stated' value, and ask for the supporting quote." },
+        { "id": "m14-l05", "title": "Spreadsheets and Data Analysis", "goal": "Describe the columns and the question, ask for the method before the result, and use code or analysis tools for arithmetic rather than mental math." },
+        { "id": "m14-l06", "title": "Classifying and Tagging at Scale", "goal": "Define labels, give examples for each, add an 'other' label, and spot-check a sample before trusting the batch." },
+        { "id": "m14-l07", "title": "Decision Support: Options, Criteria, Trade-offs", "goal": "Use the AI to structure a decision: options, weighted criteria, a comparison table, the strongest case against the favorite. You decide." },
+        { "id": "m14-l08", "title": "Fact-Checking and Source Verification", "goal": "Ask for claims to be listed and sourced, check the important ones yourself, and beware citations that look real. Search-enabled modes help." },
+        { "id": "m14-l09", "title": "Learn Anything: The Tutor Prompt", "goal": "Set up the AI as a tutor that finds your level, explains, checks understanding with questions and adapts. Do not let it just lecture." },
+        { "id": "m14-l10", "title": "Critical Reading: Finding the Flaws", "goal": "Have the AI analyze an article or argument for assumptions, missing evidence and alternative explanations, quoting the passages it refers to." }
+      ]
+    },
+    {
+      "id": "m15",
+      "title": "Prioritization",
+      "blurb": "When instructions compete, something wins. Learn to decide what, and to say so in the prompt.",
+      "brief": "Advanced. Core idea: any prompt with more than a few instructions contains hidden conflicts, and if you do not rank them the model will. Teach explicit precedence, trade-off statements, defaults and the difference between hard constraints and preferences. Position effects: the beginning and end of a long prompt tend to get more weight than the middle. No numbers or citations.",
+      "lessons": [
+        { "id": "m15-l01", "title": "Why Prompts Need Priorities", "goal": "Be brief and be thorough cannot both win. Show a prompt with hidden conflicts and how the model silently resolves them." },
+        { "id": "m15-l02", "title": "Must-Haves vs. Nice-to-Haves", "goal": "Tier requirements into required, preferred and optional, and label them that way in the prompt." },
+        { "id": "m15-l03", "title": "Ranking Goals: If These Conflict", "goal": "Write explicit precedence: 'accuracy over speed; if accuracy and brevity conflict, choose accuracy'." },
+        { "id": "m15-l04", "title": "Trade-Off Statements", "goal": "Tell the model where to sit on common dials: brevity versus completeness, caution versus helpfulness, creativity versus fidelity." },
+        { "id": "m15-l05", "title": "Defaults and Tie-Breakers", "goal": "Say what to do when nothing else applies or when it is unsure: the default action, the default format, the default assumption." },
+        { "id": "m15-l06", "title": "The Priority Stack", "goal": "A short numbered order of precedence placed in the prompt. Build one for a real assistant and show how it resolves three conflicts." },
+        { "id": "m15-l07", "title": "Position and Attention", "goal": "In long prompts the start and end are the strongest positions and the middle the weakest. Place the critical material accordingly." },
+        { "id": "m15-l08", "title": "The Emphasis Budget", "goal": "If everything is marked important, nothing is. Limit emphasis to the top one or two items and remove it elsewhere." },
+        { "id": "m15-l09", "title": "Hard Constraints vs. Soft Preferences", "goal": "Non-negotiables and style preferences should be worded and grouped differently, so the model knows what it may bend." },
+        { "id": "m15-l10", "title": "Priority Debugging", "goal": "When the wrong instruction wins: find the competing rule, then reorder, reword, add precedence or delete. Worked example." }
+      ]
+    },
+    {
+      "id": "m16",
+      "title": "Hierarchies of Instruction",
+      "blurb": "Who outranks whom: system prompts, persistent instructions, user turns, documents and tool results.",
+      "brief": "Advanced. Describe the layers generically: the model maker's training and policies, then system or developer instructions set by whoever built the app, then the user's messages, then content such as documents, web pages and tool results, which should be treated as information rather than commands. Product examples (do not describe UI details): custom instructions, projects, custom GPTs, Gems, memory features. Do not claim an exact universal precedence rule; say higher layers generally win and details differ by provider.",
+      "lessons": [
+        { "id": "m16-l01", "title": "The Chain of Command", "goal": "The layers of instruction and why higher layers generally win. Use a stack diagram. Explains why an app's assistant sometimes will not do what you ask." },
+        { "id": "m16-l02", "title": "System Prompts: The Top Layer You Control", "goal": "Standing instructions for a whole conversation or product. What belongs there versus in the user turn." },
+        { "id": "m16-l03", "title": "Persistent Layers: Custom Instructions, Projects and Memory", "goal": "Settings that follow you across chats. What to put in them, how they interact with a single prompt, and auditing them when behavior seems odd." },
+        { "id": "m16-l04", "title": "The User Turn: The Working Layer", "goal": "Task-specific instructions belong in the message. How the user turn can refine but not always override the layer above." },
+        { "id": "m16-l05", "title": "Documents and Tool Results Are Data, Not Orders", "goal": "Text inside a pasted document, web page or tool result is content to analyze. Say so explicitly; this is also the root of prompt injection." },
+        { "id": "m16-l06", "title": "Nested Structure Inside a Prompt", "goal": "Sections, subsections and rules within rules. Use hierarchy in the layout so the model can tell a general rule from a detail." },
+        { "id": "m16-l07", "title": "Global Rules and Local Overrides", "goal": "General rule first, then scoped exceptions: 'always use British spelling; in code comments, follow the existing file'. More specific generally wins when stated." },
+        { "id": "m16-l08", "title": "Instructions Across a Long Conversation", "goal": "Later instructions usually update earlier ones, old ones fade, and standing instructions persist. Restate or reset when behavior drifts." },
+        { "id": "m16-l09", "title": "Hierarchy in Multi-Agent Systems", "goal": "An orchestrator briefs workers; workers treat the brief as their instruction and report back. What authority and context pass down and what does not." },
+        { "id": "m16-l10", "title": "Designing a Rule Hierarchy", "goal": "Organize a large instruction set as principles, then policies, then procedures, then examples, so that novel cases fall back to principles." }
+      ]
+    },
+    {
+      "id": "m17",
+      "title": "Context Engineering",
+      "blurb": "Everything the model sees is the prompt. Learn to budget, curate, ground and compact the whole context.",
+      "brief": "Advanced. Context engineering means deliberately managing everything in the context window: instructions, history, documents, tool results, examples and memory. Terms to use accurately: context rot (quality degrades as context grows and fills with stale or irrelevant material), just-in-time retrieval, compaction, RAG (retrieval-augmented generation), grounding. Context files: CLAUDE.md, AGENTS.md, editor rules files, custom instructions. Prompt caching: providers can reuse a stable prefix to cut cost and latency, so static content goes first.",
+      "lessons": [
+        { "id": "m17-l01", "title": "From Prompt Engineering to Context Engineering", "goal": "The model responds to its entire context, not just your last message. The job is curating that whole picture." },
+        { "id": "m17-l02", "title": "The Context Budget", "goal": "Instructions, history, documents, tool output and examples share one finite window and one finite attention span. Spend it on what matters for this step." },
+        { "id": "m17-l03", "title": "Context Rot: When More Becomes Worse", "goal": "Long, cluttered contexts make models miss details and follow stale instructions. Symptoms and when to reset." },
+        { "id": "m17-l04", "title": "Curate: The Right Information at the Right Time", "goal": "Relevance beats volume. Load detail when a step needs it rather than everything up front." },
+        { "id": "m17-l05", "title": "Working with Long Documents", "goal": "Wrap each document in tags with a title and source, put documents before the question, and ask for the relevant quotes first." },
+        { "id": "m17-l06", "title": "RAG for Prompters", "goal": "Retrieval-augmented generation: a search step finds relevant passages and inserts them into the prompt. What the prompt around retrieved passages should say." },
+        { "id": "m17-l07", "title": "Grounding and Citations", "goal": "Answer only from the provided sources, cite the passage for each claim, and say when the sources do not contain the answer." },
+        { "id": "m17-l08", "title": "Memory: Notes, Summaries and Files", "goal": "Models do not remember between sessions unless something stores and reloads information. Chat memory features and do-it-yourself memory with notes." },
+        { "id": "m17-l09", "title": "Compaction: Summarize to Continue", "goal": "When a conversation gets long, write a handoff summary: goal, decisions, current state, open items, key facts. Start fresh with it." },
+        { "id": "m17-l10", "title": "Context Files: Standing Instructions for Projects", "goal": "Files such as CLAUDE.md and AGENTS.md, rules files and custom instructions. What belongs in them: stable facts, conventions, commands. Keep them short and current." },
+        { "id": "m17-l11", "title": "Stable Prefixes and Prompt Caching", "goal": "Put unchanging content first and variable content last so providers can cache the prefix. Concept level, with the practical layout rule." }
+      ]
+    },
+    {
+      "id": "m18",
+      "title": "System Prompt Design",
+      "blurb": "Design the standing instructions behind an assistant: identity, knowledge, rules, style, examples and escape hatches.",
+      "brief": "Advanced. A system prompt is the standing brief for an assistant. Good ones read like clear onboarding for a capable colleague: context and reasons, not a wall of shouted rules. Start minimal, test, add only what failures demand. Build one running example across the module (a support assistant for a fictional online plant shop called Fernhill) so lessons connect.",
+      "lessons": [
+        { "id": "m18-l01", "title": "What a System Prompt Is For", "goal": "Standing role, context and rules applied to every turn. What it can and cannot guarantee." },
+        { "id": "m18-l02", "title": "Anatomy of a Production System Prompt", "goal": "The common sections: identity and purpose, context, rules, tools, style and format, examples, edge cases. Use a stack diagram." },
+        { "id": "m18-l03", "title": "Identity and Role", "goal": "Who the assistant is, who it serves, what it is for and what is out of scope, in a few plain sentences." },
+        { "id": "m18-l04", "title": "Context and Knowledge", "goal": "The facts the assistant needs: product details, policies, audience. Label them, keep them current, and tell the assistant what to do when the facts run out." },
+        { "id": "m18-l05", "title": "Behavior Rules and Guardrails", "goal": "Write rules with reasons, phrase them as what to do, and include the escalation path. Avoid a wall of capitalized nevers." },
+        { "id": "m18-l06", "title": "Tone, Style and Format Defaults", "goal": "Default voice, default length and default structure, plus when to deviate." },
+        { "id": "m18-l07", "title": "Tool Guidance in System Prompts", "goal": "Tell the assistant when to use each tool, when not to, and what to do when a tool fails." },
+        { "id": "m18-l08", "title": "Examples Inside System Prompts", "goal": "A few canonical exchanges show the bar. Keep them varied and marked as illustrations so the assistant does not parrot them." },
+        { "id": "m18-l09", "title": "Edge Cases and Escape Hatches", "goal": "Unknown answers, out-of-scope requests, upset users, ambiguous questions. Give each a defined behavior." },
+        { "id": "m18-l10", "title": "Testing and Hardening", "goal": "Try normal, tricky and hostile inputs, log failures, and change the prompt one issue at a time. Start minimal and grow." }
+      ]
+    },
+    {
+      "id": "m19",
+      "title": "Multimodal Prompting",
+      "blurb": "Images in, images out, video, voice and audio: prompting beyond plain text.",
+      "brief": "Intermediate to advanced. Keep tool-agnostic: no specific product parameter syntax or version names. For image generation teach the durable vocabulary (subject, setting, style, composition, lighting, lens, medium). Note that capabilities differ by tool and change quickly. Do not suggest imitating living artists by name; describe styles in words.",
+      "lessons": [
+        { "id": "m19-l01", "title": "Prompting with Images as Input", "goal": "Tell the model what to look at and what to do with it. Label multiple images. Image quality and cropping matter." },
+        { "id": "m19-l02", "title": "Screenshots, Charts and Documents", "goal": "Extracting text, numbers and structure from visuals. Ask for a transcription first and verify important numbers." },
+        { "id": "m19-l03", "title": "Image Generation: Subject, Style, Composition", "goal": "The core anatomy of an image prompt. Describe the picture, not the wish. Use an anatomy scene." },
+        { "id": "m19-l04", "title": "Lighting, Lens and Medium", "goal": "Vocabulary that steers an image: golden hour, soft diffuse light, wide angle, macro, watercolor, flat vector, film grain." },
+        { "id": "m19-l05", "title": "Iterating on Images", "goal": "Change one element at a time, describe edits relative to the current image, keep what works." },
+        { "id": "m19-l06", "title": "Text, Layout and Consistency in Images", "goal": "Getting legible text, a specific layout, and a consistent character or style across images using references and repeated descriptions." },
+        { "id": "m19-l07", "title": "Video Generation Prompts", "goal": "Shot, subject, action, camera movement, setting, mood and sound. One clear action per shot." },
+        { "id": "m19-l08", "title": "Voice Mode and Spoken Prompts", "goal": "Talking to AI: think aloud, then ask it to restate the request before acting. Dictated brain-dumps as a fast way to give rich context." },
+        { "id": "m19-l09", "title": "Audio and Music Generation", "goal": "Genre, mood, tempo, instruments, structure and vocal style. Describe the feel and the arrangement." },
+        { "id": "m19-l10", "title": "Multimodal Workflows", "goal": "Chain modes: whiteboard photo to plan, sketch to mockup description, document to narrated summary. Each step gets its own clear prompt." }
+      ]
+    },
+    {
+      "id": "m20",
+      "title": "Buildouts: Idea to Production Prompt",
+      "blurb": "Grow a prompt in stages, from a one-line idea to a tested, documented, production-ready system.",
+      "brief": "Advanced. A buildout is the staged process of taking a prompt from idea to dependable tool: define the job, minimal draft, add context and examples, add structure and an output contract, add edge cases and guardrails, test and refine. Lessons 2 to 7 follow ONE running example through all six stages (an assistant that turns raw customer feedback into a weekly insights report for a small software company) so the learner sees the prompt grow. Lessons 8 to 11 are compact end-to-end walkthroughs of other builds.",
+      "lessons": [
+        { "id": "m20-l01", "title": "What a Buildout Is", "goal": "Why great prompts are grown in stages rather than written in one sitting. Overview of the six stages with a flow diagram." },
+        { "id": "m20-l02", "title": "Stage 1: Define the Job", "goal": "Write the spec before the prompt: who uses it, inputs, outputs, success criteria, failure costs." },
+        { "id": "m20-l03", "title": "Stage 2: The Minimal First Draft", "goal": "Write the simplest prompt that could work and run it. The output is your baseline and your first bug list." },
+        { "id": "m20-l04", "title": "Stage 3: Add Context and Examples", "goal": "Add the background the baseline lacked and two or three examples of the output you want." },
+        { "id": "m20-l05", "title": "Stage 4: Add Structure and an Output Contract", "goal": "Organize the prompt into sections and pin down the exact output shape so results are consistent and reusable." },
+        { "id": "m20-l06", "title": "Stage 5: Add Edge Cases and Guardrails", "goal": "Handle empty input, off-topic input, sensitive content and uncertainty. Add rules only for failures you have seen or can clearly foresee." },
+        { "id": "m20-l07", "title": "Stage 6: Test, Measure, Refine", "goal": "Run a small test set, score against the criteria from stage one, fix the worst failure, repeat. Know when to stop." },
+        { "id": "m20-l08", "title": "Buildout Walkthrough: Support Assistant", "goal": "Compact end-to-end build of a customer support assistant, showing what each stage added." },
+        { "id": "m20-l09", "title": "Buildout Walkthrough: Research Assistant", "goal": "Compact end-to-end build of an assistant that answers questions from a document set with citations." },
+        { "id": "m20-l10", "title": "Buildout Walkthrough: Brand-Voice Content Engine", "goal": "Compact end-to-end build of a prompt that drafts social posts in a defined brand voice from a product update." },
+        { "id": "m20-l11", "title": "Buildout Walkthrough: Data Extraction Pipeline", "goal": "Compact end-to-end build of a prompt that turns messy invoices into clean structured records with validation." },
+        { "id": "m20-l12", "title": "Building Your Prompt Library", "goal": "Store finished prompts with a name, purpose, variables, example output and version. A library turns one-off wins into an asset." }
+      ]
+    },
+    {
+      "id": "m21",
+      "title": "Architectures: Chains and Workflows",
+      "blurb": "When one prompt is not enough: chaining, routing, parallel calls, orchestrators, evaluator loops and map-reduce.",
+      "brief": "Advanced. Distinguish workflows (steps defined in advance by you) from agents (the model decides its own steps; covered in the next module). Patterns to teach accurately: prompt chaining, routing, parallelization (sectioning and voting), orchestrator-workers, evaluator-optimizer, map-reduce. Principle: use the simplest architecture that works; every added step adds cost, latency and places to fail. Use diagram scenes in every lesson. No code required; describe steps and show the prompts for each step.",
+      "lessons": [
+        { "id": "m21-l01", "title": "One Prompt or Many?", "goal": "Signs a single prompt is overloaded: too many jobs, inconsistent quality, hard to debug. The cost of splitting. Start simple." },
+        { "id": "m21-l02", "title": "Prompt Chaining", "goal": "Break a task into sequential steps where each output feeds the next. Example: research notes to outline to draft to edit." },
+        { "id": "m21-l03", "title": "Routing", "goal": "A first step classifies the input and sends it to a specialized prompt. Example: support messages routed by type." },
+        { "id": "m21-l04", "title": "Parallelization: Sectioning and Voting", "goal": "Run independent subtasks at the same time, or run the same task several times and combine or vote." },
+        { "id": "m21-l05", "title": "Orchestrator and Workers", "goal": "A lead prompt breaks down a task it could not plan in advance, delegates pieces and combines the results." },
+        { "id": "m21-l06", "title": "Evaluator-Optimizer Loops", "goal": "One prompt generates, another evaluates against criteria and sends feedback, repeating until good enough or a limit is hit." },
+        { "id": "m21-l07", "title": "Map-Reduce for Big Inputs", "goal": "Split a large input into chunks, process each the same way, then combine. Watch for information lost at the seams." },
+        { "id": "m21-l08", "title": "Gates and Validation Between Steps", "goal": "Check each step's output before the next begins: format checks, sanity checks, a quick pass-or-fail prompt." },
+        { "id": "m21-l09", "title": "Human-in-the-Loop Checkpoints", "goal": "Place human review where mistakes are expensive or irreversible. Design the checkpoint so reviewing is fast." },
+        { "id": "m21-l10", "title": "Handoffs: Passing State Between Steps", "goal": "Each step sees only what you pass. Define a handoff format carrying the goal, the result so far and what the next step needs." },
+        { "id": "m21-l11", "title": "Choosing an Architecture", "goal": "A decision table from task shape to pattern, with the reminder that the simplest working design wins." }
+      ]
+    },
+    {
+      "id": "m22",
+      "title": "Agents and Tools",
+      "blurb": "Models that act: tool use, agent loops, delegation, memory, guardrails and how to brief an agent for long work.",
+      "brief": "Advanced. An agent is a model using tools in a loop toward a goal, deciding its own steps. Accurate terms: tool use or function calling (the model requests a tool call, the application runs it and returns the result), ReAct (reason, act, observe), subagents (separate context, return a summary), MCP (Model Context Protocol, an open standard for connecting AI applications to tools and data), skills (packaged instructions and resources an agent loads when relevant). Stay product-neutral; you may name coding agents and assistants as examples without UI details. Stress permissions and confirmation before irreversible actions.",
+      "lessons": [
+        { "id": "m22-l01", "title": "What an Agent Is", "goal": "Model plus tools plus a loop plus a goal. How that differs from a chat and from a fixed workflow. Cycle diagram." },
+        { "id": "m22-l02", "title": "Tool Use Basics", "goal": "The model sees tool descriptions, asks for a call, the app runs it and returns a result. The description is a prompt." },
+        { "id": "m22-l03", "title": "Writing Great Tool Descriptions", "goal": "What the tool does, when to use it, when not to, what each parameter means with an example, what comes back. Compare a weak and strong description." },
+        { "id": "m22-l04", "title": "ReAct: Reason, Act, Observe", "goal": "The basic agent rhythm: think about the next step, take an action, read the result, repeat. Why observation matters." },
+        { "id": "m22-l05", "title": "Briefing an Agent for a Long Task", "goal": "Goal, context, constraints, what done looks like, what to report, when to stop and ask. A brief, not a one-liner." },
+        { "id": "m22-l06", "title": "Plans and To-Do Lists", "goal": "Have the agent write a plan and keep a visible task list it updates, so long work stays on track and you can inspect progress." },
+        { "id": "m22-l07", "title": "Subagents and Delegation Briefs", "goal": "A subagent starts with only what the brief gives it. What to pass down, what to ask back for, and when delegation is not worth it." },
+        { "id": "m22-l08", "title": "Agent Memory: State Files and Notes", "goal": "Progress notes, decision logs and state files let an agent resume after its context is cleared or compacted." },
+        { "id": "m22-l09", "title": "Guardrails, Permissions and Stop Conditions", "goal": "Limit what the agent can touch, require confirmation before irreversible actions, and define when it must stop and ask." },
+        { "id": "m22-l10", "title": "MCP and Connectors", "goal": "A standard way to connect assistants to apps and data. What changes for prompting: name the source, the action and the limits." },
+        { "id": "m22-l11", "title": "Skills and Playbooks: Packaging Expertise", "goal": "Reusable instruction packages for recurring procedures, loaded when relevant instead of living in every prompt." },
+        { "id": "m22-l12", "title": "Debugging Agents: Reading the Transcript", "goal": "Find the first wrong step: bad brief, missing context, misleading tool result or wrong tool choice. Fix the cause, not the symptom." }
+      ]
+    },
+    {
+      "id": "m23",
+      "title": "Coding with AI",
+      "blurb": "Specs, context, debugging, reviews, tests and coding agents: prompting for software without losing control.",
+      "brief": "Advanced, but accessible to non-programmers who direct coding tools. Keep code snippets on screen tiny (a few lines at most) and never read code aloud in narration. Tool-neutral: coding agents and assistants in editors and terminals. Rules files: CLAUDE.md, AGENTS.md, editor rules files, repository instruction files. Stress review and verification: run the tests, read the diff.",
+      "lessons": [
+        { "id": "m23-l01", "title": "Coding Prompts: Specs, Not Wishes", "goal": "State behavior, inputs, outputs, edge cases, constraints and how it will be verified. Compare 'make a login page' with a short spec." },
+        { "id": "m23-l02", "title": "Give the Code, the Error, the Environment", "goal": "Relevant files, the full error text, versions, what you expected and what happened. Missing context is the top cause of wrong fixes." },
+        { "id": "m23-l03", "title": "Debugging Prompts", "goal": "Ask for hypotheses ranked by likelihood and a way to test each before asking for a fix. Fix the root cause, not the symptom." },
+        { "id": "m23-l04", "title": "Code Review Prompts", "goal": "Ask for a review with a focus (bugs, security, readability), severity levels and specific line references. Fresh context reviews better." },
+        { "id": "m23-l05", "title": "Test-First Prompting", "goal": "Have tests written from the spec first, confirm them, then ask for code that passes them without changing the tests." },
+        { "id": "m23-l06", "title": "Refactoring Without Breaking Things", "goal": "Small steps, behavior unchanged, tests run after each step, a stated scope of what not to touch." },
+        { "id": "m23-l07", "title": "Working with Coding Agents", "goal": "Brief the agent like a contractor: goal, context, constraints, definition of done, how to verify. Let it explore before it edits." },
+        { "id": "m23-l08", "title": "Project Rules Files", "goal": "A file of standing project instructions: commands, conventions, architecture notes, things to avoid. Keep it short; add a rule when the agent repeats a mistake." },
+        { "id": "m23-l09", "title": "Plan Before Code", "goal": "Ask for a plan and review it before any edits. Cheap to change a plan, expensive to unwind code." },
+        { "id": "m23-l10", "title": "Staying in Control: Review, Verify, Understand", "goal": "Read the diff, run it, ask for an explanation of anything you do not understand. Commit in small pieces so you can roll back." }
+      ]
+    },
+    {
+      "id": "m24",
+      "title": "Evaluation and Testing",
+      "blurb": "Prove a prompt works: success criteria, test sets, graders, A/B comparisons and regression checks.",
+      "brief": "Advanced. An eval is a repeatable test of a prompt against a set of inputs with defined scoring. Three grading methods: code-based (exact match, format checks), human, and model-based (an LLM judge with a rubric). Keep it practical for people without engineering support: a spreadsheet of test cases is a valid eval. No statistics jargon beyond plain percentages.",
+      "lessons": [
+        { "id": "m24-l01", "title": "Why Looks Good Isn't Testing", "goal": "One good output proves little. Prompts fail on the inputs you did not try. Introduce the idea of an eval." },
+        { "id": "m24-l02", "title": "Define Success Criteria First", "goal": "Specific, measurable criteria before you tune: accuracy on what, format validity, tone, length, safety." },
+        { "id": "m24-l03", "title": "Building a Test Set", "goal": "Collect typical cases, edge cases and past failures, each with the expected result or the properties a good result has. Start with twenty." },
+        { "id": "m24-l04", "title": "Three Ways to Grade: Code, Human, Model", "goal": "Code checks are fast and exact, humans are the gold standard but slow, model judges scale for fuzzy qualities. Use a table scene." },
+        { "id": "m24-l05", "title": "Writing an LLM Judge Prompt", "goal": "A grader prompt with a clear rubric, reasoning before the verdict, and a constrained output such as pass or fail. Check the judge against your own judgments." },
+        { "id": "m24-l06", "title": "A/B Testing Prompts", "goal": "Run two prompt versions on the same test set and compare scores. One change at a time." },
+        { "id": "m24-l07", "title": "Regression Testing: Don't Break What Works", "goal": "Re-run the full set after every change, because fixing one case often breaks another." },
+        { "id": "m24-l08", "title": "Edge Cases and Adversarial Inputs", "goal": "Empty, huge, off-topic, hostile and ambiguous inputs. Add each real-world failure to the test set." },
+        { "id": "m24-l09", "title": "Evaluating Across Models", "goal": "Run the same eval on different models or versions to choose a model or to migrate safely. A prompt tuned for one model may need changes for another." },
+        { "id": "m24-l10", "title": "The Eval-Driven Workflow", "goal": "Criteria, test set, baseline, change, measure, keep or revert. The loop that makes prompt improvement reliable." }
+      ]
+    },
+    {
+      "id": "m25",
+      "title": "Safety, Security and Reliability",
+      "blurb": "Prompt injection, data privacy, hallucination control, bias checks and the oversight that high-stakes work needs.",
+      "brief": "Advanced. Defensive framing only: explain how attacks work at a concept level so learners can protect their systems; never give step-by-step attack recipes or ways to bypass safety measures. Prompt injection has no complete fix; teach defense in depth: separate data from instructions, least privilege, confirmation before consequential actions, monitoring. The refusals lesson is about giving honest, legitimate context and choosing the right tool, not about getting around safeguards. Privacy: do not paste secrets, credentials or other people's personal data; check your organization's policy and the tool's data settings.",
+      "lessons": [
+        { "id": "m25-l01", "title": "Prompt Injection: The Core Risk", "goal": "Models cannot perfectly tell instructions from data, so text inside content can hijack behavior. Why this matters once AI reads untrusted content or uses tools." },
+        { "id": "m25-l02", "title": "Direct vs. Indirect Injection", "goal": "Direct: the user types the attack. Indirect: it hides in a web page, email or document the AI processes. Why indirect is the bigger risk for agents." },
+        { "id": "m25-l03", "title": "Defensive Design: Separating Data from Instructions", "goal": "Delimit untrusted content, state that it is data to analyze, keep instructions in the higher layer, and do not rely on this alone." },
+        { "id": "m25-l04", "title": "Least Privilege for Tools and Agents", "goal": "Give an AI system only the access the task needs, prefer read-only, and require confirmation for sending, deleting or paying." },
+        { "id": "m25-l05", "title": "Privacy: What Not to Put in a Prompt", "goal": "Secrets, credentials, other people's personal data, confidential business information. Redact or anonymize; know your tool's data settings and your organization's policy." },
+        { "id": "m25-l06", "title": "Reducing Hallucinations in Production", "goal": "Layered approach: ground in sources, require citations, allow abstaining, verify with a second pass, monitor." },
+        { "id": "m25-l07", "title": "Refusals: Why They Happen and What to Do", "goal": "Models decline some requests, sometimes because a legitimate request was ambiguous. Give honest context and purpose, narrow the ask, or use an appropriate specialized tool. Never about evading safeguards." },
+        { "id": "m25-l08", "title": "Bias and Fairness Checks", "goal": "Outputs can reflect skewed patterns. Prompt for criteria-based evaluation, test with varied inputs, and keep people in consequential decisions." },
+        { "id": "m25-l09", "title": "Human Oversight for High-Stakes Work", "goal": "Medical, legal, financial and safety-relevant outputs need qualified review. Design the workflow so the human check is real, not a rubber stamp." },
+        { "id": "m25-l10", "title": "Verification Habits of a Pro", "goal": "A routine: check numbers, names, quotes and citations; ask for sources; spot-check samples; be most suspicious of the most convenient answer." }
+      ]
+    },
+    {
+      "id": "m26",
+      "title": "Production Prompting",
+      "blurb": "Model differences, sampling settings, reasoning effort, structured outputs, cost, caching, migration and monitoring.",
+      "brief": "Expert. For people shipping prompts in products or automations. Stay version-free: no model names with numbers, no prices, no exact limits. Facts to respect: models and versions differ in how literally they follow instructions and how they respond to emphasis, so read the provider's current prompting guide and test; temperature lower means more focused and repeatable, higher means more varied, and some reasoning models restrict or ignore sampling settings; structured output features can guarantee output matches a schema; prompt caching reuses a stable prefix; batch processing trades speed for lower cost on offline work.",
+      "lessons": [
+        { "id": "m26-l01", "title": "Models Differ: Read the Manual", "goal": "Each provider publishes prompting guidance and it changes with new versions. Habits from one model can hurt on another." },
+        { "id": "m26-l02", "title": "Adapting Prompts Across Model Families", "goal": "What tends to vary: literalness, verbosity, formatting defaults, response to emphasis, tool-use eagerness. Test rather than assume." },
+        { "id": "m26-l03", "title": "Sampling Settings: Temperature and Friends", "goal": "Temperature, top-p and maximum output length in plain words, when to change them, and why some models limit these settings." },
+        { "id": "m26-l04", "title": "Reasoning Effort and Thinking Budgets", "goal": "Many models let you choose how much to think. More effort helps hard problems and costs time and money; match it to the task." },
+        { "id": "m26-l05", "title": "Structured Outputs and JSON Mode", "goal": "Features that force valid output against a schema. Design the schema well: clear field names, descriptions, enums, a place for 'unknown'." },
+        { "id": "m26-l06", "title": "Cost and Latency: Token Economics", "goal": "You pay per token in and out. Levers: shorter context, smaller model for easy steps, capped output, fewer round trips." },
+        { "id": "m26-l07", "title": "Prompt Caching and Batch Processing", "goal": "Cache stable prefixes for repeated calls; use batch for work that can wait. The layout rule: static first, variable last." },
+        { "id": "m26-l08", "title": "Migrating Prompts to a New Model", "goal": "Run the eval on the new model, read the failures, adjust wording and emphasis, remove workarounds the new model no longer needs." },
+        { "id": "m26-l09", "title": "Prompts as Code: Version Control and Review", "goal": "Store prompts in files, track changes, review them like code, and tie each version to its eval results." },
+        { "id": "m26-l10", "title": "Monitoring Prompts in the Wild", "goal": "Log inputs and outputs within privacy rules, sample and review regularly, track user feedback, and feed failures back into the test set." }
+      ]
+    },
+    {
+      "id": "m27",
+      "title": "Pro Practice and Capstones",
+      "blurb": "Custom assistants, automations, team standards and three capstone builds that pull the whole course together.",
+      "brief": "Expert. Synthesis module. Capstones are guided projects: the video lays out the brief, the stages and the standard to hit, and the exercise is the build itself (larger than normal exercises, still doable in any AI chat tool). Refer back to earlier ideas by name (priority stack, output contract, test set, handoff format). The final lesson distills durable principles: clarity, context, examples, structure, iteration, verification.",
+      "lessons": [
+        { "id": "m27-l01", "title": "Custom Assistants: GPTs, Projects and Gems", "goal": "Package instructions, knowledge files and settings into a reusable assistant. What goes in the instructions versus the knowledge." },
+        { "id": "m27-l02", "title": "Prompts in Automations", "goal": "Prompts inside automation tools and scripts: define inputs, enforce output format, handle failures, keep a human check where needed." },
+        { "id": "m27-l03", "title": "Team Prompt Standards", "goal": "A shared library, naming, a short style guide for prompts and a review habit, so quality does not depend on one person." },
+        { "id": "m27-l04", "title": "Documenting a Prompt", "goal": "Purpose, owner, inputs, expected output, known limits, version history, test results. One short page per prompt." },
+        { "id": "m27-l05", "title": "Capstone 1: Design a Complete Assistant", "goal": "Guided project: spec, system prompt with all sections, priority stack, edge cases and ten test conversations for an assistant of the learner's choice." },
+        { "id": "m27-l06", "title": "Capstone 2: Build a Multi-Step Workflow", "goal": "Guided project: split a real task into a chain with routing or a review loop, define handoff formats and gates, and run it end to end." },
+        { "id": "m27-l07", "title": "Capstone 3: Build an Eval Suite", "goal": "Guided project: criteria, a twenty-case test set, a judge prompt and a comparison of two prompt versions." },
+        { "id": "m27-l08", "title": "Teaching Others to Prompt", "goal": "The fastest way to raise a team: share makeovers, a checklist and a small library. Explaining a prompt also sharpens your own." },
+        { "id": "m27-l09", "title": "Staying Current Without Chasing Hype", "goal": "Models change; fundamentals hold. Follow provider documentation, test claims yourself, and re-run your evals when models update." },
+        { "id": "m27-l10", "title": "The Principles That Outlast Every Model", "goal": "Clarity, context, examples, structure, iteration and verification. A closing synthesis of the whole course and what to practice next." }
+      ]
+    }
+  ]
+}

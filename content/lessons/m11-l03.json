@@ -1,0 +1,175 @@
+{
+  "id": "m11-l03",
+  "title": "Reverse Prompting: From Output Back to Prompt",
+  "summary": "Hand the AI an output you love and get back a reusable prompt that produces more like it, then test that prompt on a new case.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Reverse Prompting: From Output Back to Prompt",
+      "sub": "Turn a lucky result into a prompt you can run again.",
+      "narration": "After forty minutes of back and forth, Tomas finally has it: an explanation of standard deviation that makes sense to him. He is a nursing student with a statistics exam in two weeks and six more concepts to go. He has no idea which of his twenty messages did the trick. The good output is sitting right there. The prompt that would produce it on demand does not exist yet."
+    },
+    {
+      "type": "diagram",
+      "heading": "Working backward",
+      "layout": "flow",
+      "nodes": [
+        {
+          "label": "Output you love",
+          "sub": "The result of a lucky or long chat"
+        },
+        {
+          "label": "Name what works",
+          "sub": "Structure, level, length, examples"
+        },
+        {
+          "label": "Draft a template",
+          "sub": "Features become instructions"
+        },
+        {
+          "label": "Test on a new case",
+          "sub": "Fresh chat, different topic"
+        }
+      ],
+      "caption": "The test in a fresh chat is what proves the template.",
+      "narration": "Reverse prompting writes that prompt. Instead of starting from a prompt and hoping for a good output, you start from a good output and work backward. A finished piece shows its own recipe: its length, its structure, its level, the kind of example it uses. Models are good at reading those features off a text and restating them as instructions."
+    },
+    {
+      "type": "prompt",
+      "heading": "The reverse prompt",
+      "label": "Prompt",
+      "text": "Below is the best explanation I have had, after a long and messy chat.\n\n<explanation>\n[the standard deviation explanation]\n</explanation>\n\nWhat I liked: it starts on a hospital ward, uses one small set of numbers all the way through, and leaves the formula to the end.\n\n1. List the features that make it work for a first-year nursing student.\n2. Write a reusable prompt that would produce an explanation with those features for any statistics concept. Mark the concept as a slot.\n3. Keep the qualities, not the content: the prompt must not mention standard deviation.",
+      "notes": [
+        "Says what he liked, in his own words",
+        "Features first, then the prompt",
+        "Qualities, not content"
+      ],
+      "narration": "Here is his request. The explanation sits between tags, so it is clearly material and not instruction. He says what he liked, because the model cannot know which features mattered to him. Then three asks: list the features, write a reusable prompt with a slot for the concept, and keep the qualities while leaving the content behind. That last line stops the template from being about standard deviation forever."
+    },
+    {
+      "type": "prompt",
+      "heading": "What comes back",
+      "label": "Model output",
+      "text": "Explain [CONCEPT] to a first-year nursing student who is not confident with math.\n\n- Open with a situation on a hospital ward where the concept matters.\n- Use one small set of numbers (5 to 8 values) and reuse it through the whole explanation.\n- Build the idea in plain words first. Show the formula only at the end, and tie each symbol to the example.\n- Finish with one question that checks understanding, with the answer below it.\n- Under 300 words. Define any term you introduce.",
+      "notes": [
+        "One slot: the concept",
+        "Each feature became an instruction"
+      ],
+      "narration": "And this comes back: a short template with one slot. Each feature of the original has become an instruction. Read it critically, though. This is the model's theory of why the explanation worked, and a theory can be wrong or incomplete. It cannot recover the real conversation. It can only propose a prompt that plausibly leads to the same kind of result."
+    },
+    {
+      "type": "steps",
+      "heading": "Prove it before you trust it",
+      "steps": [
+        {
+          "title": "Open a fresh chat",
+          "text": "No history, so the template has to do all the work on its own."
+        },
+        {
+          "title": "Run it on a new case",
+          "text": "Fill the slot with something different. Here: confidence intervals."
+        },
+        {
+          "title": "Compare with the original",
+          "text": "Same qualities? Note what is missing and what is overdone."
+        },
+        {
+          "title": "Adjust and rerun",
+          "text": "Add the missing instruction, or include the original as an example."
+        }
+      ],
+      "narration": "So test it. Open a fresh chat, because your old conversation is full of context the template will not have next time. Fill the slot with a different concept and run it. Put the new output next to the original and check for the same qualities. If something is missing, add an instruction. If the feel is still off, include the original as an example. Try two or three concepts before you trust it."
+    },
+    {
+      "type": "compare",
+      "heading": "Keep the qualities, drop the content",
+      "left": {
+        "label": "Tied to the original",
+        "text": "Explain standard deviation using the resting heart rates of the eight patients on Ward 4. Show that the mean is 72, then work out how far each patient is from it."
+      },
+      "right": {
+        "label": "Reusable",
+        "text": "Explain [CONCEPT] using one small set of numbers from a hospital ward. Reuse the same numbers at every step of the explanation."
+      },
+      "verdict": "A template describes the kind of answer, not the answer itself.",
+      "narration": "The most common failure is a template that copies when it should generalize. On the left, the prompt has absorbed the specifics: the ward, the heart rates, the mean. Run it and you get the explanation you already have. On the right, the same features are described one level up, as a kind of example. When you review a reverse prompt, lift any leftover content into a description or a slot."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where this pays off",
+      "items": [
+        "A report, reply or explanation format you will need again",
+        "A result that took many rounds of correction to reach",
+        "A style you can recognize but struggle to describe",
+        "Not worth it for a one-off answer you will never repeat"
+      ],
+      "narration": "Use this whenever a good result took effort to reach and you expect to need more like it. It is most useful when you can recognize what you like but cannot describe it. That is the gap the model fills. For a one-off answer, do not bother. Store the tested template where you will find it, with the original output saved beside it as the reference."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Start from an output you love and ask for the prompt behind it",
+        "Say what you liked, and ask for qualities, not content",
+        "The result is a theory: test it in a fresh chat on a new case",
+        "Adjust until new outputs share the qualities of the original"
+      ],
+      "narration": "Three things to keep. A good output contains its own recipe, and the model can write that recipe down as a prompt. Tell it what you liked, and ask for qualities, not content. Treat the template as a theory until a fresh chat on a new topic confirms it. For the exercise, find an output you were pleased with recently and turn it into something you can run on demand."
+    }
+  ],
+  "takeaways": [
+    "Reverse prompting starts from a result you love and asks for a prompt that would produce more like it.",
+    "Tell the model what you liked. It cannot know which features of the output mattered to you.",
+    "A good template captures qualities and slots, not the specific content of the original.",
+    "The model's recipe is a hypothesis. Test it in a fresh chat on a different case."
+  ],
+  "template": {
+    "title": "Reverse prompt",
+    "body": "Below is an output I want to be able to produce again.\n\n<output>\n[PASTE THE OUTPUT YOU LOVE]\n</output>\n\nWhat I like about it: [TWO OR THREE THINGS, IN YOUR OWN WORDS]\nWhat will change next time: [THE TOPIC, INPUT OR AUDIENCE THAT VARIES]\n\n1. List the features that make this output work: structure, length, level, tone, type of example.\n2. Write a reusable prompt that would reliably produce outputs with those features. Mark each part that changes as a slot in capitals inside square brackets.\n3. Describe qualities, not content: the prompt must not depend on the specific topic of this output.\n4. Tell me which features you are least sure about, so I can test them first."
+  },
+  "exercise": {
+    "task": "Find an AI output you were really pleased with: a reply, an explanation, a summary. Use the template to reverse it into a reusable prompt. Then open a fresh chat, fill the slots with a different topic and run it. Compare the new output with the original and adjust the prompt until the two share the qualities you care about.",
+    "checklist": [
+      "You told the model what you liked about the output, in your own words",
+      "The resulting prompt has at least one clearly marked slot",
+      "It contains no leftover details from the original topic",
+      "You tested it in a fresh chat on a different topic",
+      "You adjusted at least one instruction after comparing the outputs"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You reverse a great product update into a prompt. Running it gives you nearly the same update again, about the same feature. What went wrong?",
+      "options": [
+        "The prompt kept the original's content, not its qualities",
+        "The model remembered the earlier chat and simply repeated itself",
+        "Reverse prompting only works on explanations, never on updates",
+        "The prompt is too short to produce anything different"
+      ],
+      "answer": 0,
+      "why": "Leftover specifics make the template reproduce one output. Lift them into descriptions or slots so the prompt describes a kind of answer."
+    },
+    {
+      "q": "The model explains confidently why your favorite output works and hands you a prompt. How should you treat that prompt?",
+      "options": [
+        "As the exact prompt that originally created the output",
+        "As finished, since the model analyzed writing of its own kind",
+        "As a hypothesis to test in a fresh chat on a new topic",
+        "As unreliable, since models cannot analyze the features of a text"
+      ],
+      "answer": 2,
+      "why": "The model proposes a plausible recipe, not a recovered one. Only a test on a new case, without the old conversation, shows whether it holds."
+    },
+    {
+      "q": "Why add a line saying what you liked about the output before asking for the reverse prompt?",
+      "options": [
+        "It makes the request more polite, which improves the results",
+        "The model cannot tell which features of the output mattered to you",
+        "It gives the model more text to count toward the final length",
+        "Models cannot identify structure in a text unless they are told"
+      ],
+      "answer": 1,
+      "why": "An output has many features. Naming the ones you care about tells the model which to preserve and which were incidental."
+    }
+  ]
+}

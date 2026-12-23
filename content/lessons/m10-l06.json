@@ -1,0 +1,148 @@
+{
+  "id": "m10-l06",
+  "title": "Plan, Then Execute",
+  "summary": "Learn to have the model propose a plan, review and correct it, and only then let it do the work, so wrong directions are caught early.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Plan, Then Execute",
+      "sub": "A two-minute plan review saves a twenty-minute redo.",
+      "narration": "You upload two customer lists and ask your assistant to merge them into one clean file. A few minutes later you get a tidy spreadsheet. It also matched people by name, so two different customers called Maria Silva are now one person, and it quietly deleted everyone without an email address. The work was done well. It was the wrong work. You could have caught both decisions in thirty seconds, if you had seen the plan first."
+    },
+    {
+      "type": "diagram",
+      "heading": "Put a checkpoint before the work",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Ask for a plan", "sub": "No work yet" },
+        { "label": "Review", "sub": "Fix direction and assumptions" },
+        { "label": "Approve", "sub": "Say go, with your changes" },
+        { "label": "Execute", "sub": "The model does the work" }
+      ],
+      "caption": "The cheapest moment to change direction is before any work exists.",
+      "narration": "Plan, then execute puts a checkpoint between your request and the work. You ask for a plan and nothing else. You read it, correct it and approve it. Then the model carries it out. A plan is short, so reviewing it is quick, and it shows the decisions the model would otherwise make silently. Reasoning models do plan internally, but that plan stays inside the thinking. The point here is a plan you can read."
+    },
+    {
+      "type": "prompt",
+      "heading": "Asking for the plan only",
+      "label": "Prompt",
+      "text": "I've attached two files: till_customers.csv (about 1,800 rows) and newsletter.csv (about 2,300 rows). I need one clean customer list for our bike shop's new booking system.\n\nDo not change anything yet. First give me a plan:\n1. The steps you will take, in order.\n2. How you will decide that two rows are the same person.\n3. What you will do with conflicting or missing data.\n4. What you are assuming, and any questions for me.\n\nThen wait for my go-ahead.",
+      "notes": [
+        "An explicit stop before any work",
+        "Asks for the risky decisions by name",
+        "Invites assumptions and questions"
+      ],
+      "narration": "Here is the request for the spreadsheet merge. It says do not change anything yet, and it ends by telling the model to wait, so there is no doubt that this turn produces a plan only. It asks about the decisions most likely to go wrong: how duplicates are identified, and what happens to conflicts and gaps. And it asks for assumptions and questions, which is where misunderstandings show up."
+    },
+    {
+      "type": "chat",
+      "heading": "The review is where you earn the saving",
+      "turns": [
+        { "role": "ai", "text": "Plan: 1. Standardize names. 2. Match rows on full name. 3. Where records conflict, keep the newsletter version. 4. Remove rows with no email. Assumption: the newsletter data is more recent." },
+        { "role": "user", "text": "Two changes. Match on email first, then phone, never on name alone. Keep rows with no email and mark them 'needs email'. Also, the till file has the newer phone numbers. Restate the plan, then go ahead." },
+        { "role": "ai", "text": "Updated plan: match on email, then phone. Phone numbers from the till file win. Rows without email are kept and flagged. Starting now." }
+      ],
+      "narration": "The plan comes back, and two problems are visible at once: matching on name, and deleting rows without an email. The reply fixes both in a few lines, corrects one assumption, and gives the go-ahead. It also asks the model to restate the plan before starting. That restatement confirms your corrections landed, and it gives the model a clear reference to follow during the work."
+    },
+    {
+      "type": "bullets",
+      "heading": "What to check in a plan",
+      "items": [
+        "Does it solve the problem you actually have?",
+        "Which assumptions are wrong or unconfirmed?",
+        "What will be deleted, overwritten or left out?",
+        "Is a step missing, or is there one you never asked for?"
+      ],
+      "narration": "Check whether the plan aims at your real problem or a neighbouring one. Look for assumptions that are wrong or simply unconfirmed. Find anything destructive: what gets deleted, overwritten or left out. And scan the steps for gaps and for extra work you never asked for. You do not need to rewrite the plan. Name the changes and let the model revise it."
+    },
+    {
+      "type": "table",
+      "heading": "When a plan pays off",
+      "columns": ["Task", "Plan first?"],
+      "rows": [
+        ["Fix a typo, translate a sentence", "No. Just ask."],
+        ["A long document or analysis", "Yes. Review the approach first."],
+        ["Anything that edits or deletes data", "Yes. Review before it touches anything."],
+        ["A task you cannot fully specify", "Yes. The plan exposes the gaps."]
+      ],
+      "narration": "Is this worth doing every time? No. For a quick, cheap request, a plan is just delay: if the result is wrong, you ask again. The checkpoint earns its place when the work is long, when it changes or deletes something, or when you are not sure you described the task fully. A useful test: if a wrong result would cost you more than a couple of minutes, look at the plan first."
+    },
+    {
+      "type": "steps",
+      "heading": "Keeping the work on plan",
+      "steps": [
+        { "title": "Approve explicitly", "text": "Say go, and list your changes in the same message." },
+        { "title": "Execute in stages", "text": "For long work, take one stage at a time and check each result." },
+        { "title": "Ask about deviations", "text": "Have the model report any step where it left the plan, and why." }
+      ],
+      "narration": "For long tasks, have the model work through the plan one stage at a time, so you can check the first result before the rest depends on it. And ask it to tell you whenever it departs from the plan and why. Plans meet surprises: an unexpected column, a missing file. You want to hear about the detour when it happens, not discover it in the output."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Ask for a plan and an explicit stop before any work",
+        "Review direction, assumptions and anything destructive",
+        "Approve with your changes, then run long work in stages",
+        "Skip the plan when a redo is cheap"
+      ],
+      "narration": "Keep this sequence. Ask for the plan and tell the model to wait. Review it for direction, assumptions and anything that deletes or overwrites. Approve it with your changes, and run long work in stages. Skip the routine when a wrong answer costs you seconds. Your exercise: take a task that would be painful to redo, and get the plan on the table before a single step is taken."
+    }
+  ],
+  "takeaways": [
+    "A plan exposes the decisions a model would otherwise make silently, while they are still cheap to change.",
+    "Ask for the plan only, with assumptions and questions, and tell the model to wait for approval.",
+    "Review for wrong direction, bad assumptions and anything that deletes or overwrites.",
+    "Use it for long, destructive or loosely specified work. Skip it when a redo costs seconds."
+  ],
+  "template": {
+    "title": "Plan first, then wait",
+    "body": "Task: [WHAT YOU WANT DONE, AND WHAT IT IS FOR]\nMaterial: [FILES, DATA OR TEXT YOU ARE PROVIDING]\n\nDo not start the work yet. First give me a short plan:\n1. The steps you will take, in order.\n2. How you will handle [THE DECISION MOST LIKELY TO GO WRONG].\n3. Anything you will delete, overwrite or leave out.\n4. Your assumptions, and any questions for me.\n\nThen stop and wait for my go-ahead. After I approve, restate the final plan in a few lines, do the work, and tell me about any step where you had to depart from the plan."
+  },
+  "exercise": {
+    "task": "Choose a task that would be annoying to redo: restructuring a document, analysing a data file, planning an event, or the starter. Write a prompt that asks for a plan only, including assumptions and questions, and tells the model to wait. Review the plan, make at least one correction, then approve it and let the model proceed.",
+    "starter": "I have 140 survey responses in a spreadsheet with a mix of ratings and free-text comments. I need a two-page summary for our team meeting on Thursday.",
+    "checklist": [
+      "Your prompt explicitly tells the model not to start the work",
+      "The plan lists assumptions or questions, not only steps",
+      "You found at least one thing to correct or confirm",
+      "Your approval message states your changes",
+      "The final result reflects your corrections"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask for a plan to reorganize a shared folder of 600 files, and the model starts moving files in the same reply. What was most likely missing from your prompt?",
+      "options": [
+        "A request for the plan in table format",
+        "A clear instruction to stop and wait for approval",
+        "A longer description of the folder contents",
+        "A role such as expert file organizer"
+      ],
+      "answer": 1,
+      "why": "Without an explicit stop, a model may plan and execute in one go. Telling it not to start yet and to wait for your go-ahead creates the checkpoint."
+    },
+    {
+      "q": "A plan for cleaning a mailing list includes: remove all contacts with no activity in 12 months. You are not sure you want that. What is the best response?",
+      "options": [
+        "Change that step to tagging the contacts, then approve",
+        "Approve the plan as it is and check the result carefully afterward",
+        "Start over with a completely new prompt in a new chat",
+        "Ask the model whether it is confident in its plan"
+      ],
+      "answer": 0,
+      "why": "The review exists to catch destructive steps before they run. Correct the step in your approval message. Repairing it afterward costs far more."
+    },
+    {
+      "q": "For which request is plan, then execute least worth the extra turn?",
+      "options": [
+        "Merging two years of sales data into one report",
+        "Rewriting a 30-page employee handbook",
+        "Renaming columns across a set of spreadsheets",
+        "Suggesting a subject line for one email"
+      ],
+      "answer": 3,
+      "why": "A subject line is quick to regenerate, so a wrong result costs seconds. The others are long or change data, where a wrong direction is expensive."
+    }
+  ]
+}

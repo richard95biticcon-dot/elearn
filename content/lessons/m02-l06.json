@@ -1,0 +1,149 @@
+{
+  "id": "m02-l06",
+  "title": "Set Length, Tone and Audience",
+  "summary": "Learn to set three dials, length, tone and audience, with one sentence each, and see how every dial reshapes the same answer.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Set Length, Tone and Audience",
+      "sub": "Three dials. One sentence each. Very different answers.",
+      "narration": "A dental clinic with twelve staff is switching on two-step login next week. The office manager asks an AI to write the announcement. Back come four hundred words of security language that the front desk will never finish. Nothing in it is wrong. It is too long, too stiff and aimed at the wrong reader. Three separate problems, and each has its own dial."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three dials on every answer",
+      "layout": "hub",
+      "nodes": [
+        { "label": "The same facts", "sub": "Two-step login starts Monday" },
+        { "label": "Length", "sub": "How much the reader gets" },
+        { "label": "Tone", "sub": "How it sounds" },
+        { "label": "Audience", "sub": "Who it is written for" }
+      ],
+      "caption": "Leave a dial alone and the model sets it somewhere in the middle.",
+      "narration": "Picture every answer as having three dials. Length is how much there is. Tone is how it sounds. Audience is who it is pitched at. Leave a dial alone and the model sets it for you, usually somewhere safe in the middle: medium length, politely neutral, written for a general reader. When that is not what you need, one sentence per dial is enough to move it."
+    },
+    {
+      "type": "compare",
+      "heading": "Dial one: length",
+      "left": { "label": "No length set", "text": "Dear team, As part of our ongoing commitment to protecting patient information, we are introducing an additional layer of security across all clinic systems. Two-step login, sometimes called two-factor authentication, is a method in which... (five more paragraphs)" },
+      "right": { "label": "Length: three sentences", "text": "From Monday, logging in takes two steps: your password, then a six-digit code from your phone. Priya will set up your phone on Friday, which takes about five minutes. After that, expect a few extra seconds each time you log in." },
+      "verdict": "Give a count. \"Short\" means something different to everyone.",
+      "narration": "Start with length. Left unset, the announcement opens with a commitment to protecting patient information and keeps going. Ask for three sentences, and the same facts would fit on a sticky note. Give a count: sentences, bullets, paragraphs or words. Treat word counts as approximate, because models tend to land near a number, not exactly on it. Counts of sentences or bullets are usually easier for them to hit."
+    },
+    {
+      "type": "compare",
+      "heading": "Dial two: tone",
+      "left": { "label": "Tone: firm and brief", "text": "Two-step login starts Monday for all staff. Priya will set up your phone on Friday. It takes five minutes. If you are away on Friday, see her before then." },
+      "right": { "label": "Tone: warm and reassuring", "text": "Starting Monday, logging in gets one small extra step, and we will make it painless. Priya will sit down with each of you on Friday to set it up in about five minutes. Away that day? Just tell her and she will find another time." },
+      "verdict": "Same facts, different message. Choose the tone on purpose.",
+      "narration": "Next, tone. Both versions hold the same facts in about the same space. The left one sounds like a rule being issued. The right one sounds like a colleague who expects things to go smoothly, and nervous front-desk staff will take it better. A single word like professional is too loose to steer by. Use two adjectives or a comparison, such as: like a helpful colleague, not a policy memo."
+    },
+    {
+      "type": "compare",
+      "heading": "Dial three: audience",
+      "left": { "label": "Audience: front-desk staff", "text": "From Monday you will type your password, then a code from your phone. That is the whole change. It keeps patient records safe even if someone learns your password." },
+      "right": { "label": "Audience: the clinic owner", "text": "Two-step login goes live Monday for all 12 staff. It cuts the risk that a stolen or guessed password exposes patient records. Cost: no new software, and about an hour of Priya's time." },
+      "verdict": "A new reader changes what gets said, and how.",
+      "narration": "The third dial, audience, reaches deepest. The staff version says what will happen on Monday and why it is worth the bother. The owner's version covers risk and cost, and skips how to type in a code. Changing the reader changed which facts made the cut. A useful audience line names the reader and one thing about them: how much they know, or what worries them."
+    },
+    {
+      "type": "table",
+      "heading": "One sentence per dial",
+      "columns": ["Dial", "Too vague", "Clear"],
+      "rows": [
+        ["Length", "Keep it short", "Three sentences. Or: under 80 words."],
+        ["Tone", "Make it sound nice", "Warm and plain, like a helpful colleague"],
+        ["Audience", "For everyone", "Front-desk staff, not technical, short on time"]
+      ],
+      "narration": "Here are the three dials together, each with a vague setting and a clear one. The vague settings leave the model to choose a value, and it will choose the middle. The clear ones take a few seconds longer to write and leave little to interpret. One deliberate sentence per dial: that is all there is to it."
+    },
+    {
+      "type": "prompt",
+      "heading": "All three dials in one prompt",
+      "label": "Prompt",
+      "text": "Write an announcement for our dental clinic: two-step login starts Monday for all 12 staff. Priya sets up each person's phone on Friday, about five minutes each.\n\nLength: three sentences.\nTone: warm and plain, like a helpful colleague, not a policy memo.\nAudience: front-desk and nursing staff. Not technical, and worried it will slow them down.",
+      "notes": [
+        "Facts first, then one line per dial",
+        "The tone line gives a comparison to aim for"
+      ],
+      "narration": "Assembled, it looks like this. The first paragraph holds the task and the facts. Three labeled lines follow, one per dial. For a quick request, fold them into one sentence. Separate lines make it easy to change one dial and leave the rest alone, which is handy when the same news goes to the clinic owner tomorrow."
+    },
+    {
+      "type": "bullets",
+      "heading": "When to touch the dials",
+      "items": [
+        "Set the dials whose default would be wrong for this job",
+        "Quick factual question? The defaults are fine",
+        "Answer off? Turn one dial in a follow-up",
+        "One change at a time shows what each dial does"
+      ],
+      "narration": "You will not always need all three. For a quick factual question, the defaults are fine. Set the dials whose default would be wrong for the job. If an answer comes back off, turn one dial in a follow-up: half the length, a little warmer, or aimed at a newer reader. One change at a time shows you what each dial does."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Length: give a count, and treat word counts as approximate",
+        "Tone: two adjectives or a comparison",
+        "Audience: name the reader and one thing about them",
+        "Set only the dials whose default would be wrong"
+      ],
+      "narration": "So: every answer has a length, a tone and an audience, whether you choose them or not. Set each with one clear sentence: a count for length, two adjectives or a comparison for tone, and a named reader for audience. In the exercise you will write one announcement, then turn each dial separately and watch the answer change."
+    }
+  ],
+  "takeaways": [
+    "Every answer has a length, a tone and an audience. Unset, the model picks the middle.",
+    "Length: give a count. Sentences and bullets are easier for models to hit than exact words.",
+    "Tone: use two adjectives or a comparison. One word like professional is too loose.",
+    "Audience: name the reader and what they know or worry about. It changes the content too."
+  ],
+  "template": {
+    "title": "Three dials",
+    "body": "[YOUR TASK AND THE FACTS TO INCLUDE]\n\nLength: [A COUNT, SUCH AS 3 SENTENCES, 5 BULLETS OR ABOUT 150 WORDS]\nTone: [TWO ADJECTIVES OR A COMPARISON, SUCH AS WARM AND PLAIN, LIKE A HELPFUL COLLEAGUE]\nAudience: [WHO WILL READ IT, WHAT THEY ALREADY KNOW, WHAT THEY CARE ABOUT]"
+  },
+  "exercise": {
+    "task": "Pick a piece of news you need to share, or use the starter. Write a prompt with the facts plus three lines: length, tone and audience. Run it. Then change one dial at a time, running the prompt again after each change, and note what moved in the answer.",
+    "starter": "Our team meeting is moving from Monday at 9:00 to Tuesday at 14:00, starting next week, because the meeting room is being renovated.",
+    "checklist": [
+      "Your length line uses a count instead of a word like short",
+      "Your tone line uses two adjectives or a comparison",
+      "Your audience line says what the reader already knows or cares about",
+      "You changed one dial at a time and got a visibly different answer each time"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An AI's explanation of your company's expense rules is accurate, but the new interns find it full of terms they have never heard. Which dial should you turn?",
+      "options": [
+        "Length: ask for half as many words",
+        "Tone: ask for a friendlier, warmer voice",
+        "Audience: say it is for new interns",
+        "None: send the same prompt again"
+      ],
+      "answer": 2,
+      "why": "Unfamiliar terms mean the text is pitched at the wrong reader. Naming the audience and what they do not yet know changes the vocabulary and what gets explained."
+    },
+    {
+      "q": "Which length instruction leaves the least room for interpretation?",
+      "options": [
+        "Four bullets of one line each",
+        "Be brief but still complete",
+        "Do not let it run too long",
+        "Keep it short, I am busy"
+      ],
+      "answer": 0,
+      "why": "It gives a count the model can aim at and you can check. Brief, long and short mean different amounts to different people, so the model falls back on a middle value."
+    },
+    {
+      "q": "You wrote \"Tone: professional\" and the draft came back cold and stiff. What is the best change to the tone line?",
+      "options": [
+        "Tone: very professional, with real polish, please",
+        "Tone: friendly and direct, like a trusted colleague",
+        "Tone: good, and suitable for a workplace audience",
+        "Tone: professional, but make it sound much better this time"
+      ],
+      "answer": 1,
+      "why": "Two adjectives plus a comparison give the model something concrete to imitate. The other options repeat the loose word or add another one that could mean anything."
+    }
+  ]
+}

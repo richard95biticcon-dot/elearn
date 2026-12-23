@@ -1,0 +1,140 @@
+{
+  "id": "m02-l04",
+  "title": "Define Done",
+  "summary": "Learn to tell the AI what a finished, good answer looks like by turning fuzzy wishes such as \"make it good\" into a short list of checkable criteria.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Define Done",
+      "sub": "Describe what a good answer looks like before the AI starts.",
+      "narration": "You ask an AI for a study plan and you get one. It has days, topics and a cheerful reminder to take breaks. Is it good? You cannot really say, because you never decided what good meant. Neither did the model, so it produced something that looks like a study plan. One habit fixes both problems at the same time: say what done looks like before the work starts."
+    },
+    {
+      "type": "bigidea",
+      "text": "Without a definition of done, the model guesses and you have nothing to check its answer against.",
+      "sub": "A short list of success criteria fixes both problems.",
+      "narration": "A model writes until the response looks complete. Looking complete and meeting your needs are different things. When you list what a good answer must do, you give the model a target to aim at as it writes, and you give yourself a quick test for the result. Words like good, better and professional do neither job, because they mean something different to everyone who uses them."
+    },
+    {
+      "type": "compare",
+      "heading": "From a wish to a definition of done",
+      "left": { "label": "A wish", "text": "Make me a good study plan for my biology exam." },
+      "right": { "label": "Done, defined", "text": "Make me a study plan for my biology exam on 12 June.\n\nA good plan:\n- covers all six chapters, with double time on genetics, my weakest\n- fits in 45 minutes a day, weekdays only\n- gives each session one thing to produce, such as a page of notes or 10 solved questions\n- keeps the last three days for practice tests" },
+      "verdict": "Each line on the right can be checked with a yes or a no.",
+      "narration": "Compare the two prompts. The left one asks for good and hopes. The right one lists four things a good plan does. It covers every chapter, with extra time on the weakest one. It fits the time the student really has. Every session produces something. And the final days are kept for practice tests. Each line can be answered with a yes or a no once the plan arrives, and that is the mark of a useful criterion."
+    },
+    {
+      "type": "table",
+      "heading": "Turn fuzzy words into checks",
+      "columns": ["Fuzzy wish", "Checkable version"],
+      "rows": [
+        ["Keep it short", "Under 120 words"],
+        ["Make it professional", "Full sentences, no slang, no exclamation marks"],
+        ["Make it clear", "A new hire could follow it without asking a question"],
+        ["Make it persuasive", "Answers the two likely objections: price and setup time"],
+        ["Be thorough", "Covers all five items on my list, in the same order"]
+      ],
+      "narration": "Most fuzzy words can be traded for something you can verify. Short becomes a word limit. Professional becomes a few rules you can see on the page. Clear becomes a test: could a new hire follow this without asking a question? Notice that only some criteria are numbers. Others describe what the reader can do afterward, and those are often the most valuable. If you get stuck, ask how you would recognize a bad answer."
+    },
+    {
+      "type": "steps",
+      "heading": "Writing your criteria",
+      "steps": [
+        { "title": "Picture the finished thing", "text": "Imagine the answer you would accept without editing." },
+        { "title": "List what makes it acceptable", "text": "Three to five statements, most important first." },
+        { "title": "Make each one checkable", "text": "A yes or no question, a number, or a test a reader could pass." },
+        { "title": "Put the list in the prompt", "text": "Under a plain label such as: A good answer will." }
+      ],
+      "narration": "Here is the routine. Before you send, picture the answer you would accept without editing. Write down what makes it acceptable, in three to five statements. Rewrite any statement you could not check. Then put the list in the prompt under a plain label. Keep it short on purpose. A long list buries the criteria that matter most, and you want both the model and yourself to keep the whole list in view."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Done, inside a full prompt",
+      "parts": [
+        { "kind": "task", "text": "Write a description of my beginner guitar lessons for my website." },
+        { "kind": "context", "text": "I teach adults in their own homes. Most of my students tried to learn from videos first and gave up." },
+        { "kind": "check", "label": "Done means", "text": "A good description: says who the lessons are for in its first sentence; gives the price, 35 pounds for 45 minutes; answers the worry \"am I too old?\"; ends with an invitation to book a free first call. Under 90 words." },
+        { "kind": "check", "label": "Self-check", "text": "Before you answer, check your draft against each point and fix anything that misses." }
+      ],
+      "narration": "Here is the idea inside a complete prompt, written by a guitar teacher for her website. The task and the context come first. Then comes a block labeled done means, with four criteria and a word limit. The final line asks the model to compare its draft with the list before answering. That self-check often catches a miss, though it is no guarantee. Run through the list yourself when the answer arrives."
+    },
+    {
+      "type": "bullets",
+      "heading": "Honest limits",
+      "items": [
+        "Criteria aim the model. They do not guarantee a hit.",
+        "Grade the answer against your own list",
+        "If one criterion fails, name it in your follow-up",
+        "Skip all this for quick, low-stakes questions"
+      ],
+      "narration": "Some honest limits. Criteria raise your odds. They do not guarantee the result. The good news is that a miss becomes easy to name. You no longer have to say the answer is not quite right. You can say the second criterion failed and ask for that one fix. And for a quick, low-stakes question, skip all of this. Defining done earns its keep when the answer matters."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "\"Good\" is a wish. Criteria are a target.",
+        "Write three to five checkable criteria before you send",
+        "Use the same list to grade the answer",
+        "When something misses, name the criterion that failed"
+      ],
+      "narration": "So remember this. Good is a wish, and a short list of checkable criteria is a target. Write three to five before you send, put them in the prompt, and use the same list to grade what comes back. When something misses, name the criterion. In the exercise you will take a request you would normally make with a fuzzy word and define done for it first."
+    }
+  ],
+  "takeaways": [
+    "Words like good and professional give the model nothing to aim at and you nothing to check.",
+    "Before sending, write three to five criteria a finished answer must meet.",
+    "A useful criterion can be checked with a yes, a no, a number or a reader test.",
+    "Grade the answer against your list and name the failed criterion in your follow-up."
+  ],
+  "template": {
+    "title": "Done means",
+    "body": "[YOUR TASK AND CONTEXT]\n\nA good answer will:\n- [CRITERION 1, SOMETHING YOU CAN CHECK WITH A YES OR A NO]\n- [CRITERION 2, A NUMBER OR A LIMIT]\n- [CRITERION 3, WHAT THE READER CAN DO AFTERWARD]\n\nBefore you answer, check your draft against each point and fix anything that misses."
+  },
+  "exercise": {
+    "task": "Think of something you would normally ask for with a word like good, better or professional, or use the starter. Before prompting, write three to five criteria that describe a finished answer, each one checkable. Send the prompt with the criteria included, then grade the result against your list, one line at a time.",
+    "starter": "Write a good welcome message for new members of my running club.",
+    "checklist": [
+      "You wrote three to five criteria before sending the prompt",
+      "Each criterion can be checked with a yes, a no or a number",
+      "None of them relies on a fuzzy word such as good, engaging or professional",
+      "You graded the answer against every criterion",
+      "For any miss, your follow-up named the exact criterion that failed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are asking an AI to rewrite your shop's returns page. Which of these is a checkable success criterion?",
+      "options": [
+        "A customer can find the return deadline in ten seconds",
+        "The tone should feel right for our kind of brand",
+        "It should be engaging from the first line to the very last",
+        "The writing should be polished and of high quality"
+      ],
+      "answer": 0,
+      "why": "You can test it: hand the page to someone and time them. The other three depend on personal taste, so neither you nor the model can say when they are met."
+    },
+    {
+      "q": "You asked for a meeting agenda with three criteria: fits in 30 minutes, every item has an owner, decisions come first. The draft lists no owners. What is the best follow-up?",
+      "options": [
+        "This is not what I asked for, please redo it",
+        "Make the agenda more detailed and complete",
+        "Add an owner to every item and keep the rest",
+        "Start over and be more careful this time"
+      ],
+      "answer": 2,
+      "why": "Because done was defined, the miss is easy to name. Pointing at the one failed criterion gets that fixed without disturbing the parts that already pass."
+    },
+    {
+      "q": "How does a list of success criteria help before you have even read the answer?",
+      "options": [
+        "It makes the model produce its response faster",
+        "It gives the model a target to aim at as it writes",
+        "It guarantees that every criterion will be met",
+        "It lets the model skip over the context you gave"
+      ],
+      "answer": 1,
+      "why": "The criteria are part of the prompt, so they shape the draft as it is written. They improve the odds without guaranteeing anything, which is why you still check."
+    }
+  ]
+}

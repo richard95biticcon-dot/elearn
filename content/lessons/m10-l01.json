@@ -1,0 +1,146 @@
+{
+  "id": "m10-l01",
+  "title": "Chain of Thought: Think Before Answering",
+  "summary": "Learn why asking a model to reason before it answers improves multi-step problems, how to phrase the request, and why the answer must come last.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Chain of Thought: Think Before Answering",
+      "sub": "On multi-step problems, the order of the output changes the quality of the answer.",
+      "narration": "Ask a chat model a question with five steps of arithmetic and demand just the number, and you will sometimes get a number that is confidently wrong. Ask the same model to work through the problem first, and the answer is more likely to be right. The model did not change. You changed the order in which it writes. This technique is called chain of thought, and most of this module builds on it."
+    },
+    {
+      "type": "bigidea",
+      "text": "A chat model works things out as it writes. Let it write the working before the answer.",
+      "sub": "Steps first, conclusion last.",
+      "narration": "Here is why it works. A model produces its response one piece at a time, and each piece is predicted from everything before it, including its own earlier words. If the first thing it writes is the final answer, that answer had to come in a single leap. If it writes the intermediate steps first, each step becomes material for the next. By the conclusion, most of the work is already on the page."
+    },
+    {
+      "type": "prompt",
+      "heading": "A problem with five small steps",
+      "label": "Prompt",
+      "text": "An office orders 150 cupcakes for a party.\n- Cupcakes cost $30 a dozen, sold in whole dozens only.\n- Cupcake orders over $300 get 10% off the cupcakes.\n- Delivery is a flat $25.\n- A $100 deposit is already paid.\n\nWhat is the balance due?",
+      "notes": [
+        "Five steps, each depending on the one before",
+        "One easy trap: whole dozens only"
+      ],
+      "narration": "Take the order on screen. A bakery needs the balance due on an office party order. No step is hard, but there are five, and each depends on the one before: round up to whole dozens, price the cupcakes, apply the discount, add delivery, subtract the deposit. Problems shaped like this are where answer-first prompting breaks. One early slip, and everything after it is wrong."
+    },
+    {
+      "type": "compare",
+      "heading": "Answer first versus reasoning first",
+      "left": {
+        "label": "Just the number",
+        "text": "Prompt ends: Reply with only the amount.\n\nOutput: $262.50\n\nWhat went wrong: 12.5 dozen was priced as is. The whole-dozens rule was skipped."
+      },
+      "right": {
+        "label": "Work first, answer last",
+        "text": "Prompt ends: Work through it step by step, then give the balance on the last line.\n\nOutput:\n150 cupcakes = 12.5 dozen, so 13 dozen\n13 x $30 = $390\n10% off = $351\nPlus $25 delivery = $376\nMinus $100 deposit = $276\nBalance due: $276"
+      },
+      "verdict": "Same model, same facts. The order of the output changed the result.",
+      "narration": "Here are two endings for that prompt. On the left, the model is told to reply with only the amount. In this run it skips the rounding step and lands on a figure that looks precise and is wrong. On the right, it works through the steps and puts the balance last. The whole-dozens rule gets its own line, so it is hard to miss. And because every step is visible, you can check it."
+    },
+    {
+      "type": "bullets",
+      "heading": "Two ways to ask, one rule for both",
+      "items": [
+        "Open: Think this through step by step before you answer.",
+        "Guided: First work out X, then Y, then decide Z.",
+        "Both: End with one line that starts with Final answer."
+      ],
+      "narration": "There are two ways to ask. The light version is one sentence: think this through step by step before you answer. It is often enough. The guided version names the steps: first the quantity, then the cost, then the discount. Use it when you know the right method and want it followed. Either way, say where the final answer goes, so you can find it under the working."
+    },
+    {
+      "type": "compare",
+      "heading": "Order inside the output matters too",
+      "left": {
+        "label": "Verdict first",
+        "text": "Reply in this format:\n\nVerdict: approve or reject\nReasoning: why"
+      },
+      "right": {
+        "label": "Reasoning first",
+        "text": "Reply in this format:\n\nReasoning: the key facts and what they imply\nVerdict: approve or reject"
+      },
+      "verdict": "An explanation written after the answer can defend it. It cannot improve it.",
+      "narration": "The order matters inside a format as well. A common mistake is asking for the verdict first and the reasoning second. By the time the model writes the explanation, the verdict is already fixed, so the explanation can only defend it. Swap the two. The same goes for scores, labels and yes or no decisions: reasoning above, conclusion below. It is an easy thing to miss in templates and forms."
+    },
+    {
+      "type": "bullets",
+      "heading": "What it costs, and when to skip it",
+      "items": [
+        "Longer replies: more reading, more waiting, more tokens",
+        "Little gain on lookups, rewrites and one-step tasks",
+        "Reasoning models already think first: see the next lesson",
+        "Visible working can still be wrong. Read it."
+      ],
+      "narration": "Chain of thought is not free. The reply is longer and slower, and it uses more tokens. For a simple lookup, a rewrite or a one-step question, it adds length and little else. Models with built-in reasoning already think before they answer, so the phrase adds little there. The next lesson covers them. And visible working is not proof. A step can be wrong, and the write-up can be tidier than whatever really produced the answer."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Multi-step problem: ask for the working before the answer",
+        "One light sentence, or named steps when you know the method",
+        "In any format, reasoning goes above the conclusion",
+        "Skip it when the task is simple"
+      ],
+      "narration": "Keep these. On a multi-step problem, ask the model to work through it before it answers. Use one light sentence, or name the steps when you know the method. Put reasoning above the conclusion in every format, and mark where the final answer goes. Skip it all when the task is simple. Now open the exercise: you will run one problem both ways and compare what comes back."
+    }
+  ],
+  "takeaways": [
+    "A model writes one piece at a time, so working written first becomes input for the answer.",
+    "On multi-step problems, ask for step-by-step reasoning and put the final answer on the last line.",
+    "Reasoning placed after a verdict can only justify it. Put reasoning fields above conclusion fields.",
+    "It costs length and time, and adds little for simple tasks or models with built-in reasoning."
+  ],
+  "template": {
+    "title": "Reason first, answer last",
+    "body": "[PROBLEM OR QUESTION, WITH ALL THE FACTS AND NUMBERS]\n\nBefore you answer, work through this step by step:\n1. [FIRST THING TO WORK OUT]\n2. [NEXT THING TO WORK OUT]\n3. [WHAT TO CALCULATE OR DECIDE LAST]\n\nShow the working for each step. Then end with a single line that starts with \"Final answer:\" and contains only [THE NUMBER, CHOICE OR VERDICT YOU NEED].\n\n(If you do not know the right steps, delete the numbered list and keep the first sentence.)"
+  },
+  "exercise": {
+    "task": "Pick a problem with at least three steps that depend on each other, such as a quote, a schedule or a budget, or use the starter. Run it twice in fresh chats. First add: Reply with only the final answer. Then replace that line with a request to work through it step by step and put the final answer on the last line. Compare the two results and check the working yourself.",
+    "starter": "A team of 7 is booking a 3-night trip. The hotel costs $140 per room per night and each room sleeps 2. Groups booking 4 or more rooms get 15% off the room total. There is a one-time $60 booking fee, and a $200 deposit has been paid. What is still owed?",
+    "checklist": [
+      "Your second prompt asks for the working before the answer",
+      "The final answer sits on its own clearly marked last line",
+      "You followed each step of the working and checked the arithmetic",
+      "For the starter, the correct amount still owed is $1,288",
+      "You noted whether the answer-only run differed, and at which step"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You ask a chat model to score job applications from 1 to 10. Which output format gives the reasoning a chance to improve the score?",
+      "options": [
+        "Score first, then a justification of the score",
+        "Key evidence first, then the score on the last line",
+        "Score only, with no explanation at all",
+        "Score first, then the score repeated after the justification"
+      ],
+      "answer": 1,
+      "why": "The model writes in order. Evidence written before the score can shape it. A justification written afterward can only defend a score that is already fixed."
+    },
+    {
+      "q": "Which task is most likely to benefit from a chain of thought instruction on a standard chat model?",
+      "options": [
+        "Translating a short greeting from English into Spanish",
+        "Fixing the capitalization in a headline",
+        "Listing the days of the week in order",
+        "Working out a loan balance after two fees"
+      ],
+      "answer": 3,
+      "why": "Chain of thought helps where several steps depend on each other. The other tasks are single-step, so reasoning adds length without improving the result."
+    },
+    {
+      "q": "A model shows five tidy steps and then a final figure. How should you treat the visible working?",
+      "options": [
+        "As something to check, since any step may be wrong",
+        "As proof that the final figure is correct",
+        "As filler that is always safe to ignore",
+        "As an exact record of how the model computed it"
+      ],
+      "answer": 0,
+      "why": "Visible steps make errors easier to find, but they can contain mistakes and may not fully reflect how the answer was produced. Checking them is the point."
+    }
+  ]
+}

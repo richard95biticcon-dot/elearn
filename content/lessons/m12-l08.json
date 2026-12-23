@@ -1,0 +1,148 @@
+{
+  "id": "m12-l08",
+  "title": "Fixing Made-Up Facts",
+  "summary": "Reduce invented facts by supplying the source, restricting the answer to it, asking for quotes, allowing 'not found' and verifying what matters.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Fixing Made-Up Facts",
+      "sub": "Fluent, confident and wrong. Here is how to shrink the risk.",
+      "narration": "Renata's dishwasher starts leaking eleven months after she bought it. She asks an AI whether the warranty covers the water damage to her floor. The answer is clear and confident: yes, for two years. It sounds as if it was read straight from the booklet. But the model has never seen her booklet. It produced what a warranty answer usually looks like, and that is the failure this lesson repairs."
+    },
+    {
+      "type": "bullets",
+      "heading": "Symptom and likely causes",
+      "items": [
+        "Symptom: specific, confident detail you cannot trace to a source",
+        "Cause: the facts were not in the prompt",
+        "Cause: the prompt pushed for an answer and gave no exit",
+        "Cause: you asked for quotes, references, links or exact figures"
+      ],
+      "narration": "The symptom is specific, confident detail that you cannot trace to a source. Check three causes. The facts were not in the prompt, so the model drew on general patterns from its training, which may not match your case. The prompt demanded an answer and offered no way to say I do not know. Or you asked for the kinds of things models most often invent: exact figures, quotations, references and links."
+    },
+    {
+      "type": "diagram",
+      "heading": "Six layers of defense",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Supply the source", "sub": "Paste the document, so the facts are in the prompt" },
+        { "label": "Restrict the answer to it", "sub": "Answer only from the text provided" },
+        { "label": "Ask for quotes", "sub": "Each claim comes with the sentence that supports it" },
+        { "label": "Allow \"not found\"", "sub": "An honest exit when the text is silent" },
+        { "label": "No source? Turn on search", "sub": "Let the tool look it up, and ask for links" },
+        { "label": "Verify what matters", "sub": "Check the claims you will act on" }
+      ],
+      "caption": "No single layer is enough. Use several.",
+      "narration": "The fixes stack in layers. Supply the source, so the facts are in front of the model. Restrict the answer to that source. Ask for quotes, so each claim arrives with its evidence. Allow not found, so silence in the document does not get filled with a guess. If you have no document, use a tool with search and ask for links. And verify the claims you intend to act on."
+    },
+    {
+      "type": "compare",
+      "heading": "Before and after",
+      "left": { "label": "Before", "text": "Does the warranty on my Norvik D40 dishwasher cover water damage to my floor?" },
+      "right": { "label": "After", "text": "<warranty>\n[full warranty text]\n</warranty>\n\nUsing only the warranty text above: does it cover water damage to my floor caused by a leak?\n\nQuote the exact sentence that supports each point. If the warranty does not address something, write \"Not found in the warranty\" instead of guessing." },
+      "verdict": "The source goes in first. The question, the limits and the exit follow.",
+      "narration": "Look at the difference. The before prompt asks about a document the model does not have. The after prompt puts the full warranty text first, inside tags, with the question after it. Then come three short instructions: use only this text, quote the sentence behind each point, and write not found where the warranty is silent. Nothing in it tells the model to be accurate. It gives the model what it needs to be accurate."
+    },
+    {
+      "type": "prompt",
+      "heading": "What a grounded answer looks like",
+      "label": "Model output",
+      "text": "Floor damage: not covered.\nQuote: \"This warranty does not cover damage to surrounding property, including flooring and cabinetry.\" (Section 6)\n\nRepair of the leak itself: covered.\nQuote: \"Norvik will repair or replace defective parts free of charge for 24 months from purchase.\" (Section 2)\n\nCost of the technician's visit: Not found in the warranty.",
+      "notes": [
+        "Each claim has a quote you can search for",
+        "An honest gap instead of a guess"
+      ],
+      "narration": "Here is the kind of answer that prompt produces. The floor is not covered after all. Each claim comes with a quoted sentence and a section, and one question gets an honest not found. Checking now takes seconds: search the warranty for each quoted sentence and confirm it is really there. A model can misquote, or stitch two sentences into one, so a quote speeds up verification and does not replace it."
+    },
+    {
+      "type": "table",
+      "heading": "No document to paste?",
+      "columns": ["Situation", "What to do"],
+      "rows": [
+        ["Public, current facts", "Use a tool with search and ask for links"],
+        ["It gives links or references", "Open them. Confirm they exist and say what is claimed."],
+        ["Names, numbers, dates, quotes", "Treat as unverified until checked"],
+        ["Money, health or legal stakes", "Go to the original source or a professional"]
+      ],
+      "narration": "With no document to paste, use a tool that can search the web and ask it to link its sources. Then open the links. A reference can be real and still not say what the answer claims, and a model without search may produce references that do not exist at all. Treat names, numbers, dates and quotations as unverified until checked. When money, health or the law is involved, go to the original source."
+    },
+    {
+      "type": "bullets",
+      "heading": "What these fixes cannot do",
+      "items": [
+        "They reduce invention. They do not remove it.",
+        "A strict source-only rule can make answers overly cautious",
+        "If so, allow inferences and have them labeled",
+        "Verify in proportion to the stakes"
+      ],
+      "narration": "These layers reduce made-up facts. They do not eliminate them. A model can still misread a clause or blend in outside knowledge. There is a cost as well. A strict rule to use only the text can make the model decline things a reasonable reader would infer. If that happens, allow inferences and ask for each one to be labeled. Then match your checking to the stakes."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Put the source in the prompt, ahead of the question",
+        "Restrict to it, ask for quotes, allow \"not found\"",
+        "No source: use search and open the links",
+        "Verify the claims you will act on"
+      ],
+      "narration": "When facts matter, put the source in the prompt, ahead of the question. Restrict the answer to it, ask for supporting quotes, and give the model permission to say not found. With no source, use search and open the links yourself. Then verify whatever you plan to act on. In the exercise you will ask one question with and without a source, and compare how much of each answer you can check."
+    }
+  ],
+  "takeaways": [
+    "Made-up facts appear when the answer is not in the prompt and the model has no way to say so.",
+    "Supply the source first, restrict the answer to it, and ask for a supporting quote per claim.",
+    "Allow 'not found'. Without an exit, a gap in the source gets filled with a guess.",
+    "Quotes and links make checking fast, but they are not proof. Verify what you will act on."
+  ],
+  "template": {
+    "title": "Answer only from this source",
+    "body": "<source>\n[PASTE THE DOCUMENT OR TEXT]\n</source>\n\nUsing only the source above, answer this question: [YOUR QUESTION]\n\nRules:\n- For each point, quote the exact sentence from the source that supports it.\n- If the source does not address part of the question, write \"Not found in the source\" for that part. Do not fill the gap from general knowledge.\n- If you draw a conclusion the source does not state directly, label it \"Inference\"."
+  },
+  "exercise": {
+    "task": "Pick a document you have on hand, such as a lease, a policy or a product manual, and remove any personal details. First ask an AI a factual question about it without pasting it, and note what you cannot verify. Then open a fresh chat, paste the document first, and write a grounded prompt: source only, a quote per claim, and 'not found' allowed. Check every quote against the document.",
+    "starter": "What does my [DOCUMENT TYPE] say about [YOUR QUESTION]?",
+    "checklist": [
+      "The document sits above the question, inside clear tags or delimiters",
+      "Your prompt restricts the answer to the document",
+      "Your prompt gives the model a way to say 'not found'",
+      "Every quote in the output really appears in the document",
+      "You can name one claim in the first, ungrounded answer that was wrong or uncheckable"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You need to know what your company's travel policy says about train upgrades. Which approach gives the most checkable answer?",
+      "options": [
+        "Paste the policy and ask for an answer from it, with quotes",
+        "Ask the model what company travel policies normally allow",
+        "Ask the question twice in new chats and see whether the two answers agree",
+        "Tell the model to be accurate and not to make anything up"
+      ],
+      "answer": 0,
+      "why": "Only the pasted policy contains your company's actual rules. Restricting the answer to it and asking for quotes lets you confirm each point in seconds."
+    },
+    {
+      "q": "Your prompt says 'answer only from the contract'. The contract says nothing about late fees, yet the model states a late fee of five percent. Which missing instruction most likely explains this?",
+      "options": [
+        "A role, such as 'you are a contracts lawyer'",
+        "Permission to say the contract does not address it",
+        "A request to keep the answer under 100 words",
+        "A request to think step by step before answering"
+      ],
+      "answer": 1,
+      "why": "Without an explicit exit, a question the source cannot answer still pulls for an answer. Allowing 'not found' gives the model an honest alternative to guessing."
+    },
+    {
+      "q": "A model without search gives you five references for an essay, each with authors, a title and a year. What should you assume?",
+      "options": [
+        "They are real, because the details are so specific",
+        "They are real if the model confirms it when asked",
+        "They are unverified until you find each one yourself",
+        "They are fake, so the whole answer should be thrown away"
+      ],
+      "answer": 2,
+      "why": "Specific detail is not evidence. Models can produce references that look right and do not exist, and asking the model to confirm is not a check. Look each one up."
+    }
+  ]
+}

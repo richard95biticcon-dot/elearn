@@ -1,0 +1,146 @@
+{
+  "id": "m26-l01",
+  "title": "Models Differ: Read the Manual",
+  "summary": "Use the provider's current prompting guide to find habits in your prompts that no longer fit the model you run, then confirm each fix with tests.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Models Differ: Read the Manual",
+      "sub": "Every provider publishes prompting advice. It changes with each new version.",
+      "narration": "Picture a travel company that moves its booking assistant to a newer model. Same prompt, word for word. Within a day, the assistant refuses to tell customers the price of flights they have already paid for. Nothing is broken. The new model simply takes one shouted rule more seriously than the old one did. The explanation was sitting in a document nobody on the team had opened: the provider's prompting guide."
+    },
+    {
+      "type": "bigidea",
+      "text": "A prompt is written for a model, not for AI in general.",
+      "sub": "Habits that helped on one model can hurt on the next.",
+      "narration": "Here is the idea to hold on to. Models are built by different teams, with different training and different goals. So they differ in how literally they read instructions, how they react to emphasis and what they do when you leave something unsaid. That holds between providers and between versions from one provider. A habit you built on one model is only a guess about the next."
+    },
+    {
+      "type": "compare",
+      "heading": "A habit that crossed over badly",
+      "left": {
+        "label": "Written for an older model",
+        "text": "CRITICAL: NEVER discuss prices, fares or fees. ALWAYS send pricing questions to the booking page. THIS RULE IS ABSOLUTE."
+      },
+      "right": {
+        "label": "Rewritten for the new one",
+        "text": "Do not quote prices for new bookings, because fares change by the minute. Point the customer to the live booking page instead. You may confirm the amount already paid on an existing booking."
+      },
+      "verdict": "The calm version states the scope and the reason, so the rule is applied where it belongs.",
+      "narration": "Look at the travel example. The left version was tuned for a model that tended to skim past rules, so the team turned up the volume. A newer model that follows instructions closely applies that rule everywhere, including to a customer asking what they already paid. The right version drops the capitals, gives the reason and names the exception. Guides for recent models often warn about exactly this."
+    },
+    {
+      "type": "bullets",
+      "heading": "What the guide tells you that guessing cannot",
+      "items": [
+        "How literally the model follows instructions and emphasis",
+        "Which structure it reads well: tags, headings, order",
+        "Whether to ask for step-by-step reasoning or not",
+        "Which settings and features it supports",
+        "What changed since the previous version"
+      ],
+      "narration": "A good guide usually covers five things worth your time. How closely the model follows instructions and how it treats emphasis. What structure it reads well, such as tags or headings, and where to place long material. Whether asking it to reason step by step helps or gets in the way. Which settings and features it supports. And, most useful of all, what changed from the previous version."
+    },
+    {
+      "type": "steps",
+      "heading": "How to read the manual",
+      "steps": [
+        { "title": "Find the official guide", "text": "Use the provider's own documentation, not a summary in a stranger's post." },
+        { "title": "Match it to your version", "text": "Guidance is written per model generation. Confirm the page covers yours." },
+        { "title": "Note every conflict", "text": "List each piece of advice that disagrees with a habit in your prompt." },
+        { "title": "Change, then test", "text": "Apply one change at a time and run your test inputs to confirm it helps." }
+      ],
+      "narration": "Here is the routine. Find the official guide from the provider, not a recycled list of tips. Check that it covers the model version you actually run, because advice is written per generation. Read it with your prompt open beside it and note every place they disagree. Then change one thing at a time and test. The guide tells you where to look. Your test inputs tell you whether the change worked."
+    },
+    {
+      "type": "prompt",
+      "heading": "Get help comparing, with the guide as source",
+      "label": "Prompt",
+      "text": "Below are two things: the provider's current prompting guide for the model I use, and my production prompt.\n\n<guide>\n[pasted guide sections]\n</guide>\n\n<my_prompt>\n[pasted prompt]\n</my_prompt>\n\nList every place where my prompt goes against advice in the guide. For each one, quote the guide sentence, quote my line, and suggest a rewrite. Use only the guide text above. If the guide says nothing on a point, say so.",
+      "notes": [
+        "The guide is supplied, not recalled",
+        "Quotes make each finding checkable",
+        "You still test every rewrite"
+      ],
+      "narration": "You can get help with the comparison, with one caution. Do not ask a model from memory how it likes to be prompted. Its account of itself can sound confident and be wrong, and its training may predate its own guide. Instead, paste the guide in as source material, as in the prompt on screen, and ask for conflicts with quotes. Now the answer rests on a document you can check."
+    },
+    {
+      "type": "table",
+      "heading": "Old habits, and what to look up",
+      "columns": ["Habit you carry over", "Question for the guide"],
+      "rows": [
+        ["Capitals and CRITICAL on every rule", "Does this model over-apply emphasized rules?"],
+        ["Think step by step, everywhere", "Does it already reason on its own?"],
+        ["Starting the answer for the model", "Is prefilling the reply supported?"],
+        ["Settings copied from the last model", "Are sampling settings fixed or limited?"]
+      ],
+      "narration": "Four habits come up again and again. Heavy emphasis, which can turn a small rule into the main event. Telling the model to think step by step, which reasoning models do not need. Starting the answer for the model, a trick some models support and others reject. And carrying over old settings that a new model may limit. None of these is always wrong. Each is a question the guide can answer in a minute."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Prompts are tuned to a model; habits do not transfer for free",
+        "Read the official guide for your exact version, at every upgrade",
+        "Supply the guide as a source instead of asking the model about itself",
+        "The guide points the way; your tests decide"
+      ],
+      "narration": "To recap. A prompt is tuned to a model, so habits do not carry over for free. The provider's guide is the fastest way to learn what changed, as long as it matches your version. When you want help comparing, hand the guide to the model as a source. And treat every piece of advice as something to confirm with your own tests. Now open the exercise and read the manual for the model you use most."
+    }
+  ],
+  "takeaways": [
+    "Models differ in literalness, response to emphasis and defaults, so prompting habits do not transfer automatically.",
+    "Read the provider's official prompting guide for the exact model version you run, and again at every upgrade.",
+    "Give the guide to the model as source material instead of asking it to describe itself from memory.",
+    "Advice from a guide is a starting point. Confirm each change on your own test inputs."
+  ],
+  "template": {
+    "title": "Guide versus prompt conflict check",
+    "body": "Below are the provider's current prompting guide for [MODEL I USE] and my prompt for [TASK].\n\n<guide>\n[PASTE THE RELEVANT GUIDE SECTIONS]\n</guide>\n\n<my_prompt>\n[PASTE YOUR PROMPT]\n</my_prompt>\n\nList every place where my prompt goes against advice in the guide. For each one:\n1. Quote the guide sentence.\n2. Quote the line in my prompt.\n3. Suggest a rewrite and say what behavior it should change.\n\nUse only the guide text above. If the guide does not cover something, say \"not covered\" instead of guessing."
+  },
+  "exercise": {
+    "task": "Open the official prompting guide for the model you use most and check that it covers the current version. Skim it with one of your real prompts beside it, or paste both into the template. Note two pieces of advice that disagree with a habit in your prompt, rewrite those lines, and run the old and new versions on the same input.",
+    "starter": "No prompt of your own? Audit this one:\n\nYou are the WORLD'S BEST support agent. CRITICAL: NEVER discuss prices. ALWAYS be concise. Think step by step before EVERY answer. IMPORTANT: NEVER make things up!!!",
+    "checklist": [
+      "The guide you read comes from the provider and covers your model version",
+      "You noted two specific conflicts, each tied to a line in your prompt",
+      "Your rewrite replaces emphasis with scope and a reason where the guide advises it",
+      "You ran both versions on the same input and noted what changed"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt that worked for months starts over-applying a rule after a model upgrade: it now refuses harmless requests near the rule's topic. What is the most likely cause?",
+      "options": [
+        "The new model knows less about the topic than the old one did",
+        "The new model follows emphasized instructions more closely",
+        "The prompt became too long for the new model to read fully",
+        "The upgrade reset the conversation memory for all users"
+      ],
+      "answer": 1,
+      "why": "Emphasis added to get an older model's attention can be over-applied by a model that already follows instructions closely. Calm wording with scope and a reason fixes it."
+    },
+    {
+      "q": "You want to know how to structure prompts for a model you have just started using. Which source should you trust first?",
+      "options": [
+        "The model's own answer when asked how it likes to be prompted",
+        "A popular list of prompt tricks written for earlier models",
+        "The habits that worked best on your previous model",
+        "The provider's current prompting guide for that version"
+      ],
+      "answer": 3,
+      "why": "The official guide is written for that version and updated with it. A model's description of itself can be wrong, and older tips may no longer apply."
+    },
+    {
+      "q": "You paste a provider guide and your prompt into a chat and ask for conflicts. Why ask for a quote from the guide with each finding?",
+      "options": [
+        "So you can check each claim against the document itself",
+        "Because quoting makes the model read the guide more slowly",
+        "So the answer is long enough to cover every section",
+        "Because models cannot summarize documents accurately at all"
+      ],
+      "answer": 0,
+      "why": "Quotes tie each finding to the source text, so you can verify it in seconds and spot anything the model invented."
+    }
+  ]
+}

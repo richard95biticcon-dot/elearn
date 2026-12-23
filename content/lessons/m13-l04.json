@@ -1,0 +1,146 @@
+{
+  "id": "m13-l04",
+  "title": "Summaries That Serve the Reader",
+  "summary": "Write summary prompts that name the reader, the decision they face and the length, so the summary keeps what that person needs.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Summaries That Serve the Reader",
+      "sub": "One document has many correct summaries. Ask for the one somebody needs.",
+      "narration": "A thirty-two page building survey lands in your inbox. You sit on the residents' committee, and on Thursday forty neighbors will vote on what to do about the roof. You ask an AI to summarize the report. You get a tidy paragraph on each chapter, including the history of the building and the surveyor's method. All accurate. None of it helps anyone decide how to vote."
+    },
+    {
+      "type": "bigidea",
+      "text": "A summary is a decision about what to leave out.",
+      "sub": "Until the model knows who is reading and why, it leaves things out evenly.",
+      "narration": "Summarizing means choosing. Most of the document has to go, and something has to decide which parts. When you name no reader, the model tends to do the fair thing and shrink every section by roughly the same amount. You get the document in miniature. Tell it who will read the summary and what they will do with it, and it has a rule for selection: keep what bears on that action and drop the rest."
+    },
+    {
+      "type": "table",
+      "heading": "One report, three summaries",
+      "columns": ["Reader", "What they will do", "What they need"],
+      "rows": [
+        ["Residents", "Vote on Thursday", "Options, cost per flat, risk of waiting"],
+        ["Treasurer", "Plan next year's budget", "Total costs, timing, what the reserve covers"],
+        ["Roofing contractor", "Prepare a quote", "Defects, locations, measurements, access"]
+      ],
+      "narration": "Look at how one report splits for three readers. Residents need the options, the cost per flat and the risk of waiting. The treasurer needs totals and timing. The contractor needs the defects and where they are, and has no interest in the vote. Each of these is a correct summary, and they barely overlap. That is why a bare request to summarize is unfinished. It leaves the most important choice unmade."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Three things to name",
+      "parts": [
+        { "kind": "input", "text": "<report> (32-page roof survey pasted here) </report>" },
+        { "kind": "task", "text": "Summarize the report above" },
+        { "kind": "context", "label": "Reader", "text": "for the 40 flat owners in our building. Most have not read it and none are builders." },
+        { "kind": "goal", "label": "Decision", "text": "On Thursday they vote between replacing the roof now and a patch repair. They need to compare the two options." },
+        { "kind": "format", "label": "Length and shape", "text": "Maximum 200 words. Open with the choice in one sentence, then one short paragraph per option: cost per flat, how long it lasts, main risk." },
+        { "kind": "check", "label": "Stay in the source", "text": "Use only what is in the report. Give the page number for every figure. If the report does not answer something the owners need, say so." }
+      ],
+      "narration": "Here is the full prompt, labeled. The report sits at the top and the request comes after it, which is the reliable order for long material. Then three things are named: the reader and what they already know, the decision they face, and the length, with a shape that puts the choice first. The final part keeps the summary honest. Only the report, a page number for each figure, and a plain statement of anything left unanswered."
+    },
+    {
+      "type": "compare",
+      "heading": "What changes in the output",
+      "left": {
+        "label": "No reader named",
+        "text": "The report covers the building's history, the survey method, the roof membrane, drainage, parapets and recommendations. The surveyor found the membrane is near the end of its life and recommends remedial works. Several options are discussed, with costs set out in Appendix C."
+      },
+      "right": {
+        "label": "For Thursday's vote",
+        "text": "You are choosing between replacing the roof now and patching it. Replace: about 2,150 euros per flat, expected to last 25 years (p. 21). Patch: about 300 euros per flat, expected to last 2 to 3 years, with a risk of leaks into top-floor flats in the meantime (p. 23). The report does not say whether the quoted prices hold after June."
+      },
+      "verdict": "The left describes the document. The right equips the reader.",
+      "narration": "And the results, side by side. The left summary tells you what the report contains. To act on it, you would still have to open the appendix. The right one is written for the vote: both options, a cost per flat, how long each lasts, and the page where each figure lives. Notice its last sentence too. It admits a gap. A summary that says what the source does not cover is doing the reader a real service."
+    },
+    {
+      "type": "bullets",
+      "heading": "Choosing the length",
+      "items": [
+        "Decide from how the summary will be read",
+        "One line: a subject line or a chat message",
+        "About 150 words: read on a phone before a meeting",
+        "One page: for someone who must defend the decision later",
+        "Give a maximum as a number, not a word like brief"
+      ],
+      "narration": "On length. Choose it from how the summary will be read, and state it as a number. A committee skimming on their phones wants about a hundred and fifty words. Someone who must defend the decision later wants a page, with the reasoning intact. Words like brief mean different things to everyone, the model included. A stated maximum also forces a ranking. When space runs out, the point that matters least to that reader gets cut."
+    },
+    {
+      "type": "steps",
+      "heading": "Check before you forward it",
+      "steps": [
+        { "title": "Verify the numbers", "text": "Open the cited pages and confirm every figure the decision rests on." },
+        { "title": "Look for lost caveats", "text": "Ask which conditions or warnings in the source were left out." },
+        { "title": "Read it as the reader", "text": "Could they act on this without opening the original?" }
+      ],
+      "narration": "Before you pass a summary on, run three quick checks. Open the cited pages and confirm the figures that matter, because models can misread a table or blend two numbers. Ask what warnings or conditions were left out, since caveats are easy to lose when text is compressed. Then read it as the person receiving it. This takes five minutes, and your name is on the forward."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Name the reader and what they already know",
+        "Name the decision or action the summary feeds",
+        "Set a maximum length and put the key point first",
+        "Verify the figures against the cited pages"
+      ],
+      "narration": "So, the habit to build. Before you ask for any summary, finish this sentence: this is for someone who needs to decide something specific. Name that reader, name the decision, and set a length with the main point first. Then check the figures against the source. In the exercise you will summarize one document for two different readers and see how little the two versions share."
+    }
+  ],
+  "takeaways": [
+    "A summary is a choice about what to omit, and the reader determines that choice.",
+    "Name the reader, the decision they face and a maximum length in every summary prompt.",
+    "Ask for page or section references, and for what the source does not answer.",
+    "Check key figures and dropped caveats before you forward a summary."
+  ],
+  "template": {
+    "title": "Reader-first summary",
+    "body": "[PASTE THE DOCUMENT]\n\nSummarize the document above for [READER, AND WHAT THEY ALREADY KNOW].\nThey will use it to [DECISION OR ACTION] by [WHEN].\n\nMaximum [NUMBER] words. Start with the single most important point for that decision, then [SHAPE, SUCH AS ONE SHORT PARAGRAPH PER OPTION].\n\nUse only what is in the document. Give the page or section for every figure. If the document does not answer something this reader needs, say so in a final line that starts with Not covered."
+  },
+  "exercise": {
+    "task": "Choose a document of at least a few pages that you are allowed to share: a report, a long article, a policy. Ask for two summaries of it, each under 150 words, for two different readers facing two different decisions. Compare them. Then pick one and check every figure in it against the source.",
+    "starter": "Summarize the document above for [READER]. They will use it to [DECISION]. Maximum 150 words, most important point first. Use only what is in the document and give the section for every figure.",
+    "checklist": [
+      "Each prompt names a reader and what that reader already knows",
+      "Each prompt states the decision or action the summary feeds",
+      "Each prompt sets a maximum length as a number",
+      "The two summaries differ in content, not only in wording",
+      "You verified at least one figure against the original document"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You must summarize a 20-page vendor review for your director, who decides on Friday whether to renew the contract. Which addition to the prompt helps most?",
+      "options": [
+        "Write the summary in a polished executive tone",
+        "Make the summary as short as you possibly can",
+        "Cover every section of the review so that nothing gets missed",
+        "She decides on renewal Friday: give the case each way"
+      ],
+      "answer": 3,
+      "why": "Naming the reader and her decision gives the model a rule for what to keep. Tone, brevity and full coverage do not tell it which parts of twenty pages matter."
+    },
+    {
+      "q": "A summary says a project will cost 40,000, but you cannot find that number anywhere in the report. What should future summary prompts include?",
+      "options": [
+        "A stricter word limit, so there is less room for errors",
+        "A page or section reference for every figure",
+        "A request to write in a more cautious tone",
+        "An instruction to summarize chapter by chapter"
+      ],
+      "answer": 1,
+      "why": "A required reference ties each figure to a place you can check, and makes an unsupported number stand out. Length, tone and order do not address invented or blended figures."
+    },
+    {
+      "q": "Why does a summary request with no reader tend to return the document in miniature?",
+      "options": [
+        "The model must follow the order of the original text",
+        "The model reads only the headings of long documents",
+        "With no rule for selection, it shrinks every part about evenly",
+        "A short prompt always triggers a short, simple summary"
+      ],
+      "answer": 2,
+      "why": "Summarizing is selection. Without a reader or purpose, the model has no basis to favor one section, so it gives each roughly proportional space."
+    }
+  ]
+}

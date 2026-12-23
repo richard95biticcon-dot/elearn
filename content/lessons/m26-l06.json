@@ -1,0 +1,153 @@
+{
+  "id": "m26-l06",
+  "title": "Cost and Latency: Token Economics",
+  "summary": "Work out what a prompt costs at volume and use four levers to cut tokens and waiting time without losing quality.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Cost and Latency: Token Economics",
+      "sub": "You pay for every token in and out. Four levers bring the bill and the wait down.",
+      "narration": "Imagine a job board that uses AI to read every new posting and write a one-line summary with tags. In testing, each call cost almost nothing, so nobody looked closer. Then the feature goes live on twenty thousand postings a day, and the monthly bill gets a meeting of its own. Nothing is wrong with the prompt's quality. Nobody did the arithmetic. This lesson is that arithmetic, plus four levers that change it."
+    },
+    {
+      "type": "table",
+      "heading": "One call, counted",
+      "columns": ["Part of the call", "Tokens per call", "Per day, 20,000 calls"],
+      "rows": [
+        ["Instructions and 12 examples", "2,000 in", "40 million"],
+        ["The posting, as raw page text", "1,500 in", "30 million"],
+        ["Summary, tags and an explanation", "400 out", "8 million"]
+      ],
+      "narration": "Start by counting. Every call has input tokens, meaning everything you send, and output tokens, meaning everything the model writes. As a rule of thumb, a token is about three quarters of an English word. On screen is the job board's call. The instructions and examples are sent again with every single posting. Multiply by twenty thousand, and that fixed part alone is forty million tokens a day."
+    },
+    {
+      "type": "bullets",
+      "heading": "Facts that shape every decision",
+      "items": [
+        "Input and output tokens are priced separately",
+        "Output usually costs more per token than input",
+        "Output is written token by token, so length drives the wait",
+        "In a chat, the whole history is processed again each turn"
+      ],
+      "narration": "A few facts shape everything else. Input and output are priced separately, and output tokens usually cost more each, so check your provider's price list. Output also sets the pace. The model writes one token after another, so a longer answer simply takes longer. And in a conversation, the whole history is processed again on every turn, which means each message costs more as the chat grows."
+    },
+    {
+      "type": "diagram",
+      "heading": "Four levers",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Tokens times calls", "sub": "What you pay for and wait for" },
+        { "label": "Shorter context", "sub": "Send only what this call needs" },
+        { "label": "Smaller model for easy steps", "sub": "Keep the large one for hard steps" },
+        { "label": "Capped output", "sub": "Ask only for what you will use" },
+        { "label": "Fewer round trips", "sub": "Merge steps that always run together" }
+      ],
+      "caption": "Most levers improve cost and speed together.",
+      "narration": "There are four levers. Shorten the context, so each call carries only what it needs. Use a smaller model for the easy steps and save the large one for the hard ones. Cap and shape the output, so the model writes only what you will use. And cut round trips, so you make fewer calls for the same result. Most of them improve cost and speed together."
+    },
+    {
+      "type": "compare",
+      "heading": "The same call, before and after",
+      "left": {
+        "label": "Before",
+        "text": "Instructions with 12 examples.\nFull page text of the posting, menus and footer included.\nOutput: summary, tags, plus a paragraph explaining the choices.\nThen a second call to check the tags."
+      },
+      "right": {
+        "label": "After",
+        "text": "Instructions with 3 varied examples.\nOnly the title, company, location and description fields.\nOutput: one line and up to five tags, as JSON. No explanation.\nTag rules checked in the same call."
+      },
+      "verdict": "Same task. Fewer tokens in, fewer out, and one call instead of two.",
+      "narration": "Here is the job board's call, before and after. Twelve examples became three varied ones. The raw page, with its menus and footer, became four clean fields. The output lost a paragraph of explanation that no one read. And a separate checking call was folded into the first. None of these changes is clever. Each one removes tokens that were not earning their place."
+    },
+    {
+      "type": "diagram",
+      "heading": "Right-size the model per step",
+      "layout": "flow",
+      "nodes": [
+        { "label": "New posting" },
+        { "label": "Small model", "sub": "Summary and tags for every posting" },
+        { "label": "Check", "sub": "Tags valid? Marked as unsure?" },
+        { "label": "Large model", "sub": "Only postings that failed the check" }
+      ],
+      "caption": "Most items take the cheap path. Prove it on your test set before you ship.",
+      "narration": "The second lever deserves a closer look. Most postings are easy: a clear title and a standard description. A smaller model handles those quickly and cheaply. A few are odd, such as a posting in two languages or one page listing three roles. Route only those to the larger model. The condition is your test set. If the small model passes it on the easy cases, use it. If it does not, you have your answer."
+    },
+    {
+      "type": "steps",
+      "heading": "The safe order of work",
+      "steps": [
+        { "title": "Count first", "text": "Log tokens in, tokens out and time per call. Multiply by daily volume." },
+        { "title": "Cut the biggest block", "text": "Go after the largest number in your table, not the easiest edit." },
+        { "title": "Rerun your tests", "text": "A cheaper prompt that fails more often is not cheaper." },
+        { "title": "Stop at good enough", "text": "Past a point, savings shrink and the risk to quality grows." }
+      ],
+      "narration": "A word on order. Measure before you cut, then go after the biggest number first. After every cut, rerun your tests, because a cheaper prompt that fails more often costs more in the end. If people are waiting on the answer, streaming makes it feel faster by showing words as they arrive, though the total time is unchanged. And stop when it is good enough. Tuning the cost of a prompt that does not work yet is wasted effort."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Cost is tokens in plus tokens out, times volume",
+        "Output is usually the pricier and slower side",
+        "Four levers: context, model size, output, round trips",
+        "Measure, cut the biggest block, rerun the tests"
+      ],
+      "narration": "To recap. You pay per token, in and out, and volume turns small numbers into large ones. Output is usually the more expensive side and the one that sets the wait. Four levers help: shorter context, a smaller model for easy steps, capped output and fewer round trips. And every cut is checked against your tests. In the exercise, you will build a token budget for a prompt you actually run and pull one lever."
+    }
+  ],
+  "takeaways": [
+    "You pay per token in and out. Multiply a single call by daily volume before you ship.",
+    "Output tokens usually cost more than input and are generated one by one, so output length drives the wait.",
+    "Four levers: shorter context, a smaller model for easy steps, capped output and fewer round trips.",
+    "Measure first, cut the biggest block, and rerun your tests after every change."
+  ],
+  "template": {
+    "title": "Token budget and trim review",
+    "body": "Below is a prompt I run about [NUMBER] times per [DAY OR MONTH], followed by a typical input and a typical output.\n\n<prompt>\n[PASTE PROMPT]\n</prompt>\n\n<input>\n[PASTE TYPICAL INPUT]\n</input>\n\n<output>\n[PASTE TYPICAL OUTPUT]\n</output>\n\n1. Estimate the tokens in each part: instructions, examples, input, output.\n2. List what could be removed or shortened, largest saving first: redundant instructions, near-duplicate examples, input the task does not use, output nobody needs.\n3. For each suggestion, name the risk to quality and one test input that would reveal a problem.\n\nDo not rewrite the prompt yet. I will test each cut separately."
+  },
+  "exercise": {
+    "task": "Pick a prompt you run repeatedly, or imagine one of yours running 1,000 times a day. Build a small token budget: estimate tokens for the instructions, examples, input and output, at about three quarters of a word per token, then multiply by volume. Choose the largest block, apply one of the four levers to it, and run the old and new versions on two inputs to confirm the result still does the job.",
+    "checklist": [
+      "Your budget lists input and output tokens separately, per call and per day",
+      "You identified the single largest block of tokens",
+      "You applied one lever: shorter context, smaller model, capped output or fewer calls",
+      "You ran both versions on the same two inputs and compared quality",
+      "You can state the saving as a rough share of tokens per call"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A support bot feels slow. Each reply is about 600 words, and users mostly read the first two sentences. Which change most directly reduces the wait?",
+      "options": [
+        "Move the system prompt to the end of the message",
+        "Add more examples so the model decides faster",
+        "Ask for a two to three sentence answer, details on request",
+        "Raise the maximum output length so nothing is cut off"
+      ],
+      "answer": 2,
+      "why": "Output is generated token by token, so answer length drives response time. A shorter requested answer cuts both the wait and the output cost."
+    },
+    {
+      "q": "A pipeline sends every document to a large model to detect its language, then again to summarize it. Which change is the best first experiment?",
+      "options": [
+        "Test a smaller model on language detection only",
+        "Use the large model twice more to double-check both steps",
+        "Remove the language step and hope the summaries cope",
+        "Raise reasoning effort on the language detection step"
+      ],
+      "answer": 0,
+      "why": "Language detection is an easy step that a smaller, cheaper model may handle well. Your test set confirms it before you switch."
+    },
+    {
+      "q": "After trimming a prompt from 15 examples to 4, token use drops sharply. What must happen before the change ships?",
+      "options": [
+        "Nothing, since fewer tokens never lowers quality",
+        "Add emphasis to the remaining examples to compensate",
+        "Switch to a larger model to make up for the cut",
+        "Rerun the test set to confirm quality held"
+      ],
+      "answer": 3,
+      "why": "A cut only saves money if the prompt still works. Rerunning the same tests shows whether the removed examples were doing real work."
+    }
+  ]
+}

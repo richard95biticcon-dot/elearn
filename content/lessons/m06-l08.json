@@ -1,0 +1,132 @@
+{
+  "id": "m06-l08",
+  "title": "Conditional Commands: If, Then, Otherwise",
+  "summary": "Write if-then-otherwise instructions so one prompt handles inputs that vary, with checkable conditions and a default branch every time.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Conditional Commands: If, Then, Otherwise",
+      "sub": "Inputs vary. Decide in advance what happens in each case.",
+      "narration": "A prompt that works on one input is easy. Then real inputs arrive. A message in Portuguese. A message with no name on it. A message that is three words long and furious. If your prompt assumed every input would look like your test example, the model now improvises, and it may improvise differently each time. Conditions are how you decide in advance."
+    },
+    {
+      "type": "compare",
+      "heading": "One path versus branches",
+      "left": { "label": "One path", "text": "Summarize this tenant message in one sentence and label it urgent or routine." },
+      "right": { "label": "With conditions", "text": "If the message is not in English, translate it to English first. Otherwise use it as written.\nIf it mentions no heating, a gas smell, flooding or a door that will not lock, label it urgent. Otherwise label it routine.\nThen summarize it in one sentence." },
+      "verdict": "The right version says what to do when the input is not the easy case.",
+      "narration": "Ana manages forty apartments and uses a model to sort tenant messages. The left prompt assumes every message is in clear English and that the model shares her idea of urgent. The right prompt adds two conditions, each with an otherwise. Messages in another language get translated first. Urgent has a definition. And anything that matches neither condition still has a place to go: routine."
+    },
+    {
+      "type": "steps",
+      "heading": "Three parts of a conditional",
+      "steps": [
+        { "title": "If: a checkable condition", "text": "Something the model can see in the input: a word, a language, a gap." },
+        { "title": "Then: one clear action", "text": "What to do when the condition is true." },
+        { "title": "Otherwise: the default", "text": "What to do in every other case. Never leave this out." }
+      ],
+      "narration": "A conditional has three parts. First the condition, written as something the model can check in the input: a word, a language, a missing field. Second the action for when it is true. Third the default, introduced by otherwise. Keep each part short. If a condition needs a paragraph to explain, it is probably two conditions."
+    },
+    {
+      "type": "bigidea",
+      "text": "Every if needs an otherwise.",
+      "sub": "The default branch is where the unexpected inputs land.",
+      "narration": "The default is the part people leave out, and it matters most. A model does not stop when your instructions run out. Faced with an input that matches no condition, it will stretch the nearest rule to fit or invent a behavior. It may not choose the same way twice. An otherwise line turns that guess into a decision you made."
+    },
+    {
+      "type": "compare",
+      "heading": "Conditions the model can check",
+      "left": { "label": "Fuzzy", "text": "If the message seems serious, escalate it.\nIf the tenant is upset, be extra nice.\nIf needed, ask for more details." },
+      "right": { "label": "Checkable", "text": "If the message mentions water, gas, heating or locks, label it urgent.\nIf it contains no apartment number, write: unit unknown.\nIf it asks for a date or time, list that request under Scheduling." },
+      "verdict": "A good condition points at something visible in the input.",
+      "narration": "The quality of a conditional depends on its if. Seems serious, is upset, if needed: these hand the judgment back to the model without saying how to make it. The conditions on the right point at things visible in the text: particular topics, a missing apartment number, a request for a time. You cannot always make a condition fully mechanical. When judgment is required, add a short definition or an example of what counts."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ana's sorting prompt",
+      "label": "Prompt",
+      "text": "For the tenant message below, work through these checks in order:\n\n1. If it is not in English, translate it to English first. Otherwise use it as written.\n2. If it mentions no heating, a gas smell, flooding or a door that will not lock, label it \"urgent\". Otherwise label it \"routine\".\n3. If there is no apartment number, write \"Unit: unknown\". Otherwise write the number.\n\nThen give a one-sentence summary.\n\nMessage:\n[TENANT MESSAGE]",
+      "notes": [
+        "Every if has its otherwise",
+        "Numbered: the checks run in a fixed order",
+        "Missing data gets a stated value, not a guess"
+      ],
+      "narration": "Here is Ana's full prompt. Each numbered line is one conditional, and each carries its own otherwise. The order is deliberate: translation comes first, because the urgency check needs to read the message. Line three handles missing information with a stated value, unit unknown, so the model does not guess an apartment number. That pattern, if the data is missing write this, is one of the most useful conditionals there is."
+    },
+    {
+      "type": "chat",
+      "heading": "A hard input, handled",
+      "turns": [
+        { "role": "user", "text": "Message: Bom dia, não temos aquecimento desde ontem à noite. Podem enviar alguém hoje?" },
+        { "role": "ai", "text": "Translation: Good morning, we have had no heating since last night. Can you send someone today? Label: urgent. Unit: unknown. Summary: A tenant reports no heating since last night and asks for a visit today." }
+      ],
+      "narration": "And here it is on a hard input: a message in Portuguese with no apartment number. All three branches go the right way. Translated first. Labeled urgent because of the heating. Unit marked unknown instead of invented. One caution as you add branches. A prompt with fifteen nested conditions is hard for you and for the model to follow. At that point, split the job into separate steps or separate prompts."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Conditions let one prompt handle inputs that vary",
+        "Make the if something visible in the input",
+        "Always write the otherwise",
+        "For missing data, say what to write instead"
+      ],
+      "narration": "Keep four things. Conditions are how one prompt handles inputs that vary. Write each if as something visible in the input. Always include the otherwise, because that is where surprises land. And for missing data, say what to write in its place. In the exercise you will add branches to a one-path prompt and test it on awkward inputs."
+    }
+  ],
+  "takeaways": [
+    "Use if, then, otherwise to tell the model how to handle inputs that differ from your test case.",
+    "Write conditions that point at something visible in the input, or define what counts.",
+    "Always include the default branch. Without it the model improvises.",
+    "For missing information, name the value to write so the model does not invent one."
+  ],
+  "template": {
+    "title": "If, then, otherwise block",
+    "body": "For the [TYPE OF INPUT] below, work through these checks in order:\n\n1. If [CHECKABLE CONDITION 1], [ACTION]. Otherwise [DEFAULT ACTION].\n2. If [CHECKABLE CONDITION 2], [ACTION]. Otherwise [DEFAULT ACTION].\n3. If [REQUIRED DETAIL] is missing, write \"[VALUE TO USE WHEN MISSING]\". Otherwise [WHAT TO DO WITH IT].\n\nThen [MAIN TASK AND OUTPUT FORMAT].\n\nInput:\n[PASTE INPUT HERE]"
+  },
+  "exercise": {
+    "task": "The starter prompt assumes every review is in English, has a clear opinion and is safe to answer with a thank-you. Add at least three conditionals, each with an otherwise, to handle reviews in another language, reviews with nothing positive in them, and reviews that mention a safety problem. Test your prompt in any AI chat tool on three awkward reviews you make up.",
+    "starter": "Read this customer review and reply with a thank-you message that mentions what they liked.",
+    "checklist": [
+      "Your prompt has at least three conditions, each tied to something visible in the review",
+      "Every condition has an otherwise or a stated default",
+      "A review with nothing to praise gets a defined response, not invented praise",
+      "Each of your three awkward test reviews took the branch you intended"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt says: \"If the invoice is in euros, convert the total to dollars.\" An invoice in pounds arrives. What is the weakness in the prompt?",
+      "options": [
+        "The model will refuse to process any invoice at all",
+        "The model will always convert the pounds to euros first",
+        "The condition is too short to be understood correctly",
+        "No default is stated, so the model has to improvise"
+      ],
+      "answer": 3,
+      "why": "The prompt covers one case and is silent on the rest. An otherwise line, such as leaving other currencies unchanged and flagging them, removes the guess."
+    },
+    {
+      "q": "Which condition is easiest for a model to apply the same way every time?",
+      "options": [
+        "If the customer seems like they might be annoyed",
+        "If it feels appropriate given the overall situation",
+        "If the message contains an order number",
+        "If the email is one of the important ones"
+      ],
+      "answer": 2,
+      "why": "An order number is visible in the input, so the check is the same every time. The other conditions depend on judgment the prompt never defines."
+    },
+    {
+      "q": "Your extraction prompt returns invented phone numbers when a form has none. Which line fixes this most directly?",
+      "options": [
+        "Be very careful and accurate with all phone numbers.",
+        "If no phone number is present, write: not provided.",
+        "Phone numbers are critical, so never get them wrong.",
+        "Double-check every field before you give an answer."
+      ],
+      "answer": 1,
+      "why": "A conditional with a stated value for the missing case gives the model a correct thing to write, so it has no gap to fill."
+    }
+  ]
+}

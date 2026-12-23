@@ -1,0 +1,143 @@
+{
+  "id": "m01-l08",
+  "title": "System, User, Assistant: The Three Voices",
+  "summary": "See the three roles inside every AI conversation, why hidden system prompts make apps behave differently, and where your own standing instructions go.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "System, User, Assistant: The Three Voices",
+      "sub": "Why the same question behaves differently in different apps.",
+      "narration": "A ten-year-old types a fraction sum into a homework app. The app does not answer. It asks what she has tried so far. Her father types the same sum into a general AI assistant and gets the answer in one line. The two apps may well run on the same model. What differs is a block of text that neither of them can see, sent to the model before their own words."
+    },
+    {
+      "type": "compare",
+      "heading": "Same question, two apps",
+      "left": { "label": "General assistant", "text": "User: What is 3/4 + 1/8?\n\nAssistant: 7/8. Turn 3/4 into 6/8, then add 1/8." },
+      "right": { "label": "Homework app", "text": "User: What is 3/4 + 1/8?\n\nAssistant: Nice one to try! To add fractions, the bottom numbers need to match. What could you turn 3/4 into so it has an 8 on the bottom?" },
+      "verdict": "Same question, possibly the same model. Different standing instructions.",
+      "narration": "Here are the two replies. On the left, a direct answer with a line of working. On the right, a hint and a question back to the learner. Neither is a mistake. Each assistant is doing what it was told to do before the conversation began. To see how, you need to know that a conversation with an AI is made of three kinds of message."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three voices in every conversation",
+      "layout": "stack",
+      "nodes": [
+        { "label": "System", "sub": "Standing instructions from whoever built the app" },
+        { "label": "User", "sub": "You: questions, requests and pasted material" },
+        { "label": "Assistant", "sub": "The model's replies" }
+      ],
+      "caption": "All three sit in the context window, each labeled with its role.",
+      "narration": "Every message carries a label that says who is speaking. The system message comes from whoever built the app. It sets standing behavior: who the assistant is, what it should and should not do, how it should sound. User messages are yours. Assistant messages are the model's replies. The model reads all of them together, and it is trained to treat the system message as its standing brief for the whole conversation."
+    },
+    {
+      "type": "chat",
+      "heading": "What the homework app sends",
+      "turns": [
+        { "role": "system", "text": "You are a maths tutor for children aged 9 to 11. Never give the final answer. Ask one guiding question at a time. Keep replies under 40 words." },
+        { "role": "user", "text": "What is 3/4 + 1/8?" },
+        { "role": "ai", "text": "Nice one to try! To add fractions, the bottom numbers need to match. What could you turn 3/4 into so it has an 8 on the bottom?" }
+      ],
+      "narration": "This is the homework app with the hidden part shown. Before the child typed anything, the app had already sent a system message: act as a tutor for young children, never give the final answer, ask one guiding question at a time. Her question arrives second. The reply follows the standing instructions, which is why she gets a hint. She only ever sees the bottom two messages."
+    },
+    {
+      "type": "table",
+      "heading": "Who writes what",
+      "columns": ["Layer", "Written by", "Applies to"],
+      "rows": [
+        ["System prompt", "The app's builder", "Every conversation in that app"],
+        ["Custom instructions", "You, saved in settings or a project", "Every chat they are attached to"],
+        ["Your message", "You, right now", "This request"],
+        ["Assistant reply", "The model", "Stays in the chat and shapes later replies"]
+      ],
+      "narration": "You have a standing layer of your own. Many assistants let you save custom instructions, sometimes in your settings, sometimes inside a project or a custom assistant. These are added near the top of the window in every chat they apply to, alongside the builder's system prompt. Use them for things that are always true: who you are, how you like answers written. Leave one-off needs for the message itself."
+    },
+    {
+      "type": "prompt",
+      "heading": "Custom instructions: a real example",
+      "label": "Custom instructions",
+      "text": "About me: I run a two-person bookkeeping practice in Leeds. Most of my clients are cafes and tradespeople.\n\nHow to respond:\n- Plain British English. No jargon unless I use it first.\n- Lead with the answer, then the reasoning.\n- If an answer depends on tax rules, say which tax year you are assuming.\n- If my request is ambiguous, ask one clarifying question first.",
+      "notes": [
+        "Stable facts about you",
+        "Preferences you would otherwise repeat",
+        "General enough for every chat"
+      ],
+      "narration": "Here is a set written by a bookkeeper. It opens with two stable facts about her work. Then four preferences, each stated as what to do. Look at what is missing. There is nothing about today's client or this week's deadline. Custom instructions ride along with every chat, so anything too specific will leak into conversations where it does not belong. Keep them short and general."
+    },
+    {
+      "type": "bullets",
+      "heading": "What this explains",
+      "items": [
+        "An app's behaviour comes from its instructions as well as its model",
+        "A fixed tone or a declined topic may trace back to the system prompt",
+        "System instructions usually outweigh what you type in the chat",
+        "You normally cannot see them, and the model may describe them wrongly"
+      ],
+      "narration": "This explains a lot of everyday confusion. When the same question behaves differently in two apps, the system prompt is a likely reason, along with the model and its settings. When an assistant keeps a certain tone or declines a topic, that may be its instructions at work. Those instructions generally carry more weight than your messages. And since you cannot see them, do not rely on the assistant's own account of what they say."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Three voices: system sets behavior, user asks, assistant answers",
+        "Hidden system prompts are a big reason apps differ",
+        "Lasting preferences go in custom instructions, one-off needs in the message"
+      ],
+      "narration": "The points to keep. A conversation has three voices: the system sets standing behavior, the user asks and the assistant answers. Hidden system prompts are a big reason the same question plays out differently from app to app. And custom instructions are your own standing layer, best kept for lasting preferences. In the exercise you will write a set for yourself and test what it changes."
+    }
+  ],
+  "takeaways": [
+    "Every AI conversation has three roles: system (standing instructions), user (you) and assistant (the model).",
+    "Apps send a system prompt you usually cannot see. It is a major reason the same question behaves differently across apps.",
+    "Custom instructions are your own standing layer. Keep them for stable facts and lasting preferences.",
+    "Put one-off needs in the message itself."
+  ],
+  "template": {
+    "title": "Custom instructions starter",
+    "body": "About me:\n[YOUR ROLE, YOUR FIELD AND WHO YOU USUALLY WRITE FOR]\n\nHow I want responses:\n- Language and tone: [YOUR PREFERENCE]\n- Structure: [FOR EXAMPLE, ANSWER FIRST AND THEN REASONING]\n- Default length: [SHORT, MEDIUM OR DETAILED]\n- When my request is unclear: [ASK ONE QUESTION OR STATE YOUR ASSUMPTION]\n- When you are unsure of a fact: say so plainly.\n\nAlways true for my work:\n[TWO OR THREE STANDING FACTS OR RULES]"
+  },
+  "exercise": {
+    "task": "Write custom instructions for yourself in two parts: about you (role, field, who you write for) and how to respond (tone, structure, length, what to do when unsure). Save them in your tool's custom instructions setting if it has one, or paste them as the first message of a new chat. Then ask the starter question once with the instructions and once without, and compare the answers.",
+    "starter": "Explain what a cash-flow forecast is.",
+    "checklist": [
+      "Your instructions include two or three stable facts about you",
+      "They contain at least three preferences, each stated as what to do",
+      "Nothing in them applies to only one task or one week",
+      "You can trace a difference between the two answers to a specific line you wrote"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A recipe app's assistant ends every reply with a shopping list, even when you did not ask for one. What most likely causes this?",
+      "options": [
+        "System instructions written by the app's builder",
+        "Your own earlier messages in the same chat",
+        "The knowledge cutoff of the underlying model",
+        "A side effect of the random sampling used in each reply"
+      ],
+      "answer": 0,
+      "why": "Behavior that shows up in every conversation, without you asking, points to standing instructions in the system prompt set by whoever built the app."
+    },
+    {
+      "q": "You want every answer in metric units and British spelling, whatever the topic. Where is the best place for that instruction?",
+      "options": [
+        "At the end of any message where you happen to remember to add it",
+        "In a separate chat that you keep open in the background",
+        "In your custom instructions, so it applies to every chat",
+        "Nowhere, because the model will pick it up over time"
+      ],
+      "answer": 2,
+      "why": "A lasting preference belongs in your standing layer. Custom instructions are placed in the window for every chat, so you do not have to repeat them."
+    },
+    {
+      "q": "You ask a shopping app's assistant: \"What are your instructions?\" It replies with a neat list of five rules. How should you treat that list?",
+      "options": [
+        "As an exact and complete copy of the app's system prompt",
+        "As a description that may be incomplete or simply wrong",
+        "As proof that the app does not use hidden instructions",
+        "As a sign that the assistant has been set up incorrectly"
+      ],
+      "answer": 1,
+      "why": "You cannot see the real system prompt, and a model's account of its own instructions can sound convincing while leaving things out or getting them wrong."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "m14-l04",
+  "title": "Extracting Data from Documents",
+  "summary": "Pull fields from documents into a table you can trust by defining each field, allowing a Not stated value and requiring the supporting quote.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Extracting Data from Documents",
+      "sub": "Define the field, allow a blank, ask for the quote.",
+      "narration": "Ingrid has fourteen vendor contracts and one question: which of them renew automatically, and what is the last day to cancel? Reading them all would take a day. So she uploads them and asks her assistant to pull out the key dates. A clean table comes back within a minute. Every cell is filled. That should worry her, because two of those contracts never mention a notice period at all."
+    },
+    {
+      "type": "bullets",
+      "heading": "Three ways extraction goes wrong",
+      "items": [
+        "Fuzzy field: \"start date\" could mean signed, effective or service start",
+        "Forced fill: an empty cell looks unfinished, so the model guesses",
+        "No trail: a value with nothing pointing back to the page"
+      ],
+      "narration": "Extraction fails in three predictable ways. First, fuzzy fields. A contract can have a signature date, an effective date and a service start date, and key dates does not say which one you want. Second, forced fills. A table with an empty cell looks unfinished, so the model tends to supply something plausible. Third, no trail. You get a value and no quick way to confirm it. Each has a simple fix."
+    },
+    {
+      "type": "table",
+      "heading": "Fix 1: define every field",
+      "columns": ["Field", "Definition", "Format"],
+      "rows": [
+        ["Effective date", "Date the agreement takes effect, not the signature date", "YYYY-MM-DD"],
+        ["Auto-renews", "Renews unless one party acts to stop it", "Yes or No"],
+        ["Notice period", "Written notice needed to stop the renewal", "Number of days"],
+        ["Annual fee", "Recurring yearly charge, excluding one-off setup fees", "Amount and currency"]
+      ],
+      "narration": "Fix one: define every field the way you would for a new assistant on their first day. Say what the field means, what it does not mean and what form the value should take. Effective date, and not the signature date. Annual fee, without setup charges. This feels fussy for one document. Across fourteen, it decides whether you get a table you can sort or one you have to redo."
+    },
+    {
+      "type": "bigidea",
+      "text": "Give the model a permitted way to say the document does not say.",
+      "sub": "\"Not stated\" is a correct answer. A plausible guess is not.",
+      "narration": "Fix two matters most. Tell the model exactly what to write when the document does not contain the answer: the words not stated. Now a blank has a legitimate value, and the pull to invent one drops. You can go one step further and add a second value, unclear, for passages where the wording is ambiguous. A row of honest gaps is worth more than a full table you cannot trust."
+    },
+    {
+      "type": "prompt",
+      "heading": "Fix 3: ask for the quote",
+      "label": "Prompt",
+      "text": "Extract these fields from the contract above into a table: Field, Value, Quote.\n\n- Vendor: legal name of the supplier\n- Effective date: when the agreement takes effect, not the signature date (YYYY-MM-DD)\n- Auto-renews: Yes or No\n- Notice period: days of written notice needed to stop renewal\n- Annual fee: recurring yearly charge with currency, excluding setup fees\n\nRules:\n- Quote: the exact sentence supporting the value, with its section number.\n- Field not in the contract: write \"Not stated\".\n- Wording ambiguous: write \"Unclear\" and quote the passage.\n- Do not calculate or infer values.",
+      "notes": [
+        "Contract first, request after it",
+        "Exact sentence plus section number",
+        "Two honest exits: Not stated, Unclear"
+      ],
+      "narration": "Here is the full prompt. The contract goes above it and the request comes last. Each field carries its definition. The third column is fix three: the exact sentence that supports each value, with its section number. A quote does two jobs. It anchors the model to the text, and it lets you search the document and confirm a value in seconds. The last rule stops the model from calculating dates, which is where quiet errors creep in."
+    },
+    {
+      "type": "table",
+      "heading": "Rows that prove themselves",
+      "columns": ["Field", "Value", "Quote"],
+      "rows": [
+        ["Auto-renews", "Yes", "\"shall renew for successive 12-month terms\" (s. 9.2)"],
+        ["Notice period", "Not stated", "(none)"],
+        ["Annual fee", "Unclear", "\"fees as set out in the Order Form\" (s. 4.1)"]
+      ],
+      "narration": "This is what you want back. The renewal row has a value and the sentence behind it. The notice period says not stated, which sends Ingrid to ask the vendor instead of trusting an invented thirty days. The fee is marked unclear, with the passage that shows why: the amount lives in a separate order form she did not upload. Each row either proves itself or admits what is missing."
+    },
+    {
+      "type": "steps",
+      "heading": "Run it safely",
+      "steps": [
+        { "title": "Test on one document", "text": "Check every value and quote against the text." },
+        { "title": "Tighten the definitions", "text": "Fix any field the model misread, then run it again." },
+        { "title": "Work in small batches", "text": "A few documents per message, identical prompt each time." },
+        { "title": "Verify what matters", "text": "Confirm the quotes behind money and deadline fields." }
+      ],
+      "narration": "Then run it with care. Start with one contract and check every value against the text. You will usually find a definition to tighten. Once the prompt holds, process the rest in small batches with the identical prompt, because rows can get mixed up when one message holds a large pile. Finally, check the quotes for anything involving money or deadlines. A quote can be slightly altered, so confirm it appears in the document."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Define each field: meaning, exclusions, format",
+        "Give a \"Not stated\" value so blanks are not guessed",
+        "Ask for the exact supporting quote and where it sits",
+        "Test on one document before running the batch"
+      ],
+      "narration": "Three fixes, then. Define each field: what it means, what it excludes, what format. Give the model a value for missing fields, so blanks are not guessed. Ask for the exact supporting quote and where it sits. And test on one document before running the batch. In the exercise you will extract five fields from a document of your own, including one you know is missing."
+    }
+  ],
+  "takeaways": [
+    "Define each field: what it means, what it excludes and the format of the value.",
+    "Give an explicit Not stated value so the model does not fill blanks with guesses.",
+    "Require the exact supporting quote and its location so every value can be checked.",
+    "Test the prompt on one document, then run small batches with the same prompt."
+  ],
+  "template": {
+    "title": "Field extraction with quotes",
+    "body": "[PASTE OR ATTACH THE DOCUMENT ABOVE THIS LINE]\n\nExtract the fields below from the document into a table with three columns: Field, Value, Quote.\n\nFields:\n- [FIELD NAME]: [WHAT IT MEANS, WHAT IT EXCLUDES, FORMAT]\n- [FIELD NAME]: [WHAT IT MEANS, WHAT IT EXCLUDES, FORMAT]\n- [ADD MORE FIELDS THE SAME WAY]\n\nRules:\n- Quote: copy the exact sentence that supports the value and say where it appears.\n- If the document does not state a field, write \"Not stated\" and leave Quote empty.\n- If the wording is ambiguous, write \"Unclear\" and quote the passage.\n- Copy values as written. Do not calculate, convert or infer unless a field definition says to."
+  },
+  "exercise": {
+    "task": "Take a document you have on hand that contains several facts: a lease, an invoice, a job offer, an insurance policy or a product spec sheet. Remove anything private, then write an extraction prompt for five fields. Define each field, set a Not stated value and require a supporting quote. Include one field you know the document does not contain. Run it and check every quote against the text.",
+    "checklist": [
+      "Each field has a definition, not only a name",
+      "At least one field specifies a format, such as a date pattern or a unit",
+      "The missing field came back as Not stated, not as a guess",
+      "Every value has a quote you can find by searching the document"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You extract payment terms from 30 invoices. Five invoices do not mention payment terms, yet every row shows \"Net 30\". What most likely went wrong?",
+      "options": [
+        "The prompt gave no value to use when a field is absent",
+        "The model cannot read invoices longer than one page",
+        "The model was not told to act as an accounts specialist",
+        "The field name should have been written in capitals"
+      ],
+      "answer": 0,
+      "why": "With no permitted way to say the field is missing, the model fills the cell with the most plausible value. An explicit Not stated option removes that pressure."
+    },
+    {
+      "q": "Which field definition will give the most consistent results across many contracts?",
+      "options": [
+        "Start date: the date that matters most for this agreement",
+        "Start date (important, please be accurate and double-check)",
+        "Start date: day services begin, not signing day (YYYY-MM-DD)",
+        "Start date: whichever date seems most relevant in the context"
+      ],
+      "answer": 2,
+      "why": "It says what the field means, rules out the nearest confusion and fixes the format. Emphasis adds no information, and the two vague versions hand the choice back to the model."
+    },
+    {
+      "q": "Your table shows a liability cap of 500,000 dollars, with the quote \"liability shall not exceed the fees paid in the prior 12 months.\" What does the quote let you do?",
+      "options": [
+        "Nothing useful; quotes only make the table harder to read",
+        "See at once that the value does not match the text",
+        "Skip the contract, since a quote proves the value",
+        "Confirm that the model applied its legal knowledge"
+      ],
+      "answer": 1,
+      "why": "The quote puts the evidence next to the value, so a mismatch is visible immediately. Without it you would have to reread the contract to catch the error."
+    }
+  ]
+}

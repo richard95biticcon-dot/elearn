@@ -1,0 +1,148 @@
+{
+  "id": "m26-l07",
+  "title": "Prompt Caching and Batch Processing",
+  "summary": "Lay out prompts so a stable prefix can be cached, and move work nobody is waiting on into batch jobs.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Prompt Caching and Batch Processing",
+      "sub": "Two savings for repeated work: reuse the prefix, and let offline jobs wait.",
+      "narration": "Picture an online writing school that sends every student essay to a model along with the same long package: the instructions, a detailed rubric and six graded sample essays. That package is thousands of tokens, identical on every call, and the school pays to process it eight thousand times a week. Most of that money buys the model reading the same pages again. Two platform features target exactly this waste: prompt caching and batch processing."
+    },
+    {
+      "type": "bigidea",
+      "text": "Static first, variable last.",
+      "sub": "A cache reuses the start of your prompt, up to the first thing that changed.",
+      "narration": "Prompt caching works on prefixes. When a new request starts with exactly the same content as a recent one, the platform can reuse the work it already did on that opening stretch. You are charged less for those tokens and often get a faster reply. The match runs from the very first token and stops at the first difference. That one mechanic gives you the layout rule on screen."
+    },
+    {
+      "type": "diagram",
+      "heading": "A cache-friendly layout",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Tools and instructions", "sub": "Change only when you ship a new version" },
+        { "label": "Reference material", "sub": "The rubric, the handbook, the policy" },
+        { "label": "Examples", "sub": "The graded sample essays, always in the same order" },
+        { "label": "Conversation so far", "sub": "Grows, but earlier turns stay identical" },
+        { "label": "This request", "sub": "The new essay or the newest message" }
+      ],
+      "caption": "Most stable at the top, most changeable at the bottom.",
+      "narration": "Here is the school's layout. At the top, the things that change only when you release a new version: tool definitions and instructions. Then the rubric. Then the sample essays. Then any conversation so far, which grows but keeps its earlier turns intact. At the very bottom, the one new thing: this student's essay. While the cache is warm, only that last layer is processed from scratch."
+    },
+    {
+      "type": "compare",
+      "heading": "One line can break the cache",
+      "left": {
+        "label": "Cache broken every call",
+        "text": "Today is Tuesday 14 May, 09:42.\nStudent: Maya Okafor, Level 2.\n\nYou are a writing tutor. Grade against the rubric below.\n[rubric]\n[six sample essays]\n\nEssay: ..."
+      },
+      "right": {
+        "label": "Cache intact",
+        "text": "You are a writing tutor. Grade against the rubric below.\n[rubric]\n[six sample essays]\n\nStudent: Maya Okafor, Level 2.\nDate: Tuesday 14 May.\nEssay: ..."
+      },
+      "verdict": "Same content. Moving two changing lines to the end lets the long prefix match.",
+      "narration": "The classic mistake is on the left. A timestamp and the student's name sit at the top. They differ on every call, so the match fails at the first line and the whole rubric is processed again at full price. On the right, the same two lines sit just above the essay. Watch for the quiet offenders: dates, user names, request numbers, and examples shuffled into a new order each time."
+    },
+    {
+      "type": "bullets",
+      "heading": "Caching fine print, which varies by provider",
+      "items": [
+        "Some platforms cache automatically; others need a marker",
+        "Caches expire after a period without use",
+        "Very short prompts may be too small to cache",
+        "Writing to the cache can cost a little extra",
+        "Usage data in each response shows what was read from cache"
+      ],
+      "narration": "Some fine print, all of which varies by provider. Some platforms cache automatically, others ask you to mark where the reusable prefix ends. Caches expire after a period without use, so caching pays when calls arrive close together. Very short prompts may not qualify. On some platforms the first write costs a little extra, repaid by later reads. And do not assume it works. The usage numbers returned with each response show how many tokens came from cache."
+    },
+    {
+      "type": "table",
+      "heading": "Batch: work that can wait",
+      "columns": ["Send to batch", "Keep live"],
+      "rows": [
+        ["Overnight feedback on submitted essays", "A student chatting with the tutor"],
+        ["Re-tagging last year's archive", "Anything a person is waiting on"],
+        ["Running your eval suite", "Steps whose result is needed right away"]
+      ],
+      "narration": "The second feature is batch processing. Instead of sending requests one at a time and waiting for each answer, you submit a large set as one job and collect the results later. In exchange for giving up speed, providers charge less. The test is simple: is anyone waiting? Overnight essay feedback, an archive to re-tag and an eval run can all wait. A student in a live chat cannot."
+    },
+    {
+      "type": "steps",
+      "heading": "Running a batch safely",
+      "steps": [
+        { "title": "Test a small sample live", "text": "Run 20 requests the normal way and read every output." },
+        { "title": "Give each request an ID", "text": "Results may come back in a different order from the one you sent." },
+        { "title": "Submit and wait", "text": "Completion comes within a window set by the provider, not within seconds." },
+        { "title": "Handle the failures", "text": "Some requests can fail or expire. Collect them and resubmit." }
+      ],
+      "narration": "Batch has one sharp edge: a mistake in the prompt is multiplied by the size of the job. So test twenty requests the ordinary way first and read every output. Give each request its own identifier, because results may not return in the order you sent them. Expect a completion window that is often measured in hours, not seconds. And plan for a few failures to collect and resend."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Caching reuses an identical prefix: static first, variable last",
+        "Keep dates, names and IDs out of the top of the prompt",
+        "Confirm cache reads from the usage data",
+        "Batch what nobody is waiting for, after a small live test"
+      ],
+      "narration": "Caching reuses an identical opening, so put stable content first and changing content last, and keep dates and names away from the top. Confirm it works from the usage numbers. Batch processing trades speed for a lower price and fits any job where nobody is waiting. Test small before you submit big. In the exercise, you will rearrange a real prompt for caching and sort your own tasks into live and batch."
+    }
+  ],
+  "takeaways": [
+    "Caching reuses an identical prompt prefix, so place stable content first and variable content last.",
+    "A date, name or ID near the top changes the prefix and forces everything after it to be reprocessed.",
+    "Cache rules vary by provider. Confirm cache reads from the usage data in each response.",
+    "Use batch for work nobody is waiting on, and test a small sample live before a large job."
+  ],
+  "template": {
+    "title": "Cache-friendly prompt layout",
+    "body": "Role and instructions for [TASK].\n\n<reference>\n[RUBRIC, POLICY OR HANDBOOK, SAME TEXT ON EVERY CALL]\n</reference>\n\n<examples>\n[EXAMPLES, ALWAYS IN THE SAME ORDER]\n</examples>\n\n(Cache point. Everything above is identical on every call. Everything that changes goes below. Remove this note before use.)\n\nDate: [DATE]\nUser: [NAME OR ID]\n\n<input>\n[THE NEW ITEM TO PROCESS]\n</input>\n\n[ONE-LINE REMINDER OF THE TASK AND THE OUTPUT FORMAT]"
+  },
+  "exercise": {
+    "task": "Take a prompt you reuse with different inputs, or the starter. Mark every part as stable or variable, then rearrange it so all stable content comes first, in a fixed order, and everything that changes sits at the end. Check the top section for hidden variables such as dates, names or shuffled examples. Then list five AI tasks from your work and sort them: must be live, or can wait for a batch.",
+    "starter": "Today is [DATE]. You are helping [CUSTOMER NAME]. You are a support assistant for a bike shop. Here is our returns policy: [POLICY]. Here are example replies: [EXAMPLES]. Answer this message: [MESSAGE].",
+    "checklist": [
+      "Every part of your prompt is marked stable or variable",
+      "All stable content sits above all variable content",
+      "No date, name, ID or random ordering remains in the stable section",
+      "The rearranged prompt still gives a correct answer on a real input",
+      "You sorted five tasks into live or batch, with a reason for each"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt begins with the current time, followed by a long policy document and then the user's question. Cache reads stay at zero. What is the fix?",
+      "options": [
+        "Shorten the policy document so it fits in the cache",
+        "Send each request twice so the second one hits the cache",
+        "Lower the temperature so the prefix becomes repeatable",
+        "Move the time below the policy, next to the question"
+      ],
+      "answer": 3,
+      "why": "Caching matches from the first token until the first difference. A changing timestamp at the top breaks the match before the stable policy text is reached."
+    },
+    {
+      "q": "Which job is the best fit for batch processing?",
+      "options": [
+        "Answering a customer in a live chat window",
+        "Summarizing 30,000 archived reviews for next week's report",
+        "Autocompleting text while a user is typing",
+        "A voice assistant replying during a phone call"
+      ],
+      "answer": 1,
+      "why": "Nobody is waiting on the archive summaries, so the job can trade speed for a lower price. The other three need a reply within seconds."
+    },
+    {
+      "q": "You are about to submit 50,000 requests as a batch, using a brand-new prompt. What should you do first?",
+      "options": [
+        "Run a small sample the normal way and read every output",
+        "Submit the full job, then fix problems in a second batch",
+        "Raise the temperature so errors are spread out evenly",
+        "Split the prompt into two calls to make each one cheaper"
+      ],
+      "answer": 0,
+      "why": "A batch multiplies any prompt mistake by the size of the job. A small live sample exposes problems while they are still cheap to fix."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "m04-l09",
+  "title": "Prefill and Completion-Style Prompts",
+  "summary": "Shape a reply by starting it for the model or framing the task as a document to continue, and know what to do where prefill is unavailable.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Prefill and Completion-Style Prompts",
+      "sub": "Start the answer yourself, and the model continues it.",
+      "narration": "A developer asks a model to sort incoming bug reports and return JSON for the issue tracker. The data is right. But every reply opens with a friendly sentence, here is the JSON you asked for, and that one sentence breaks the script that reads it. Asking nicely helps most of the time. There is a more forceful option: write the first characters of the answer yourself."
+    },
+    {
+      "type": "prompt",
+      "heading": "Prefill: the reply is already started",
+      "label": "API conversation",
+      "text": "USER MESSAGE\nClassify this bug report. Return JSON with the keys area, severity and summary.\n<report>\nApp freezes when I rotate my phone on the checkout screen. Lost my basket twice.\n</report>\n\nASSISTANT MESSAGE, WRITTEN BY YOU\n{\"area\":\n\nTHE MODEL CONTINUES\n\"checkout\", \"severity\": \"high\", \"summary\": \"App freezes on rotation at checkout, basket lost\"}",
+      "notes": [
+        "You supply the first characters of the reply",
+        "The model can only continue from there",
+        "No room for an introduction"
+      ],
+      "narration": "This is prefill. Through an API, a conversation is a list of messages, and you can write more than the user's side. On screen, the developer sends the request, then adds the opening of the assistant's reply: an open brace and the first key. The model treats that as its own words so far and carries on from there. A chatty introduction is now impossible, because the answer has already begun."
+    },
+    {
+      "type": "bigidea",
+      "text": "The strongest hint about what comes next is what is already written.",
+      "sub": "Models continue text. Start it, and you set the direction.",
+      "narration": "Why is this so effective? A model produces text by continuing what is in front of it. Instructions influence that continuation. The actual start of the answer constrains it far more directly. After an open brace and a key, the natural next thing is a value, then the rest of the object. You are no longer describing the format. You are standing in it."
+    },
+    {
+      "type": "prompt",
+      "heading": "Completion-style: a document to continue",
+      "label": "Prompt",
+      "text": "Release notes\n\nFixed: App no longer freezes when the phone is rotated on the checkout screen.\nFixed: Search results now load correctly on slow connections.\nFixed: Notification badge clears after messages are read.\n\nRaw ticket: login button does nothing if the password field has a trailing space\nFixed:",
+      "notes": [
+        "No instruction anywhere",
+        "The pattern implies the task",
+        "Stops where the answer should begin"
+      ],
+      "narration": "The same idea works without special access. You write the beginning of a document and stop where you want the model to take over. On screen is a page of release notes: three finished entries, a raw ticket, then the word fixed with nothing after it. No instruction appears anywhere. The pattern says what comes next. In a chat tool this is a nudge more than a guarantee, since the model may still reply conversationally."
+    },
+    {
+      "type": "table",
+      "heading": "Where prefill works, and where it does not",
+      "columns": ["Where", "Prefill available?"],
+      "rows": [
+        ["Chat apps", "Usually not: you cannot type the assistant's turn"],
+        ["Some model APIs", "Yes: add a partial assistant message last"],
+        ["Some newer models and APIs", "No: the prefill is rejected or not continued"],
+        ["Ending your own message with the opener", "Works anywhere, as a nudge only"]
+      ],
+      "narration": "Now the catch. Prefill depends entirely on the platform. Most chat apps give you no way to write the assistant's turn. Some APIs support it. Some newer models and APIs do not: they reject a prefilled turn, or do not continue from it. So check the documentation for the model you use before you build on it. Ending your own message with the opening of the answer works anywhere, though only as a nudge."
+    },
+    {
+      "type": "bullets",
+      "heading": "No prefill? Three alternatives",
+      "items": [
+        "Say exactly how the reply must begin and end",
+        "End your own message with the first word or label of the output",
+        "Use your platform's structured output feature if it has one",
+        "Check the result before a program relies on it"
+      ],
+      "narration": "If prefill is not available, you have good alternatives. First, an explicit instruction: return only the object, begin with the opening brace, nothing before or after. Modern models follow that closely. Second, the completion-style ending you just saw. Third, and strongest when a program depends on the result, a structured output feature, where the platform holds the reply to a shape you define. Whichever you choose, check the output before code relies on it."
+    },
+    {
+      "type": "compare",
+      "heading": "A prefill commits the model",
+      "left": {
+        "label": "Prefilled conclusion",
+        "text": "Assistant turn starts with:\nThe root cause is\n\nThe model must now name a cause, even if the report does not contain enough to know."
+      },
+      "right": {
+        "label": "Prefilled format",
+        "text": "Assistant turn starts with:\n{\"area\":\n\nThe instructions also allow \"severity\": \"unknown\" when the report is unclear."
+      },
+      "verdict": "Prefill the format, not the conclusion.",
+      "narration": "One warning, because prefill is blunt. Whatever you start, the model will finish. Begin the reply with the words the root cause is, and it will name a root cause, even when the report does not contain enough to know. You have removed its chance to say so. Use prefill to fix the format: an opening brace, a heading, a label. Leave the substance open, and give the model an allowed way to express doubt."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Prefill: you write the start, the model continues",
+        "Completion-style: a document that stops where the answer begins",
+        "Support for prefill varies, so check before you rely on it",
+        "Fallbacks: an exact format instruction, or structured outputs"
+      ],
+      "narration": "To recap. Prefill means writing the start of the reply so the model continues it. Completion-style means framing your prompt as a document that stops where the answer should begin. Both work because models continue text. Support for prefill varies, so know your fallbacks: a precise format instruction, or structured outputs. In the exercise you will try the completion-style ending, which works in any chat tool."
+    }
+  ],
+  "takeaways": [
+    "Prefill: you supply the first words of the reply and the model continues from them.",
+    "Completion-style prompts frame the task as a document that stops where the answer begins.",
+    "Many chat apps and some newer APIs do not support prefill. Check your model's documentation.",
+    "Fallbacks: say exactly how the reply must start, or use structured outputs. Prefill format, not conclusions."
+  ],
+  "template": {
+    "title": "Format lock without prefill",
+    "body": "[ONE-LINE INSTRUCTION SAYING WHAT TO PRODUCE]\n\n<input>\n[THE TEXT OR DATA TO WORK ON]\n</input>\n\nReply with only the [OUTPUT TYPE], with no introduction and no closing comment. Begin your reply with exactly: [FIRST WORDS OR CHARACTERS OF THE OUTPUT]\n\n[OUTPUT LABEL]:"
+  },
+  "exercise": {
+    "task": "In any chat tool, pick a task where you often get an unwanted introduction, such as a subject line, a JSON object or a one-line summary. First send a plain request and note how the reply starts. Then rewrite the prompt two ways: one with an explicit instruction on how the reply must begin, and one completion-style, with two finished examples and an open label at the end. Compare how each reply starts.",
+    "checklist": [
+      "You noted exactly how the reply to the plain request began",
+      "The explicit version states the first words or characters of the reply",
+      "The completion-style version ends on an open label with nothing after it",
+      "Neither version forces a conclusion the model might not be able to support"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You build on an API and add a partial assistant message to force JSON. After you switch to a newer model, the request is rejected. What is the most appropriate response?",
+      "options": [
+        "Send the same request repeatedly until it is accepted",
+        "Paste the partial reply at the top of the user message",
+        "Use an explicit format instruction or structured outputs",
+        "Conclude that the newer model cannot produce JSON"
+      ],
+      "answer": 2,
+      "why": "Prefill support varies by model and API. Where it is unavailable, a precise format instruction or a structured output feature achieves the same goal."
+    },
+    {
+      "q": "Why does starting the reply with an opening brace push the model so strongly toward JSON?",
+      "options": [
+        "A brace switches the model into a special data mode",
+        "The model is penalized for writing prose after a brace",
+        "The brace hides the earlier instructions from the model",
+        "The model continues text, and JSON is what naturally follows"
+      ],
+      "answer": 3,
+      "why": "A model generates by continuing what is already written. With an object already open, completing that object is by far the most natural continuation."
+    },
+    {
+      "q": "A prefill begins the reply with 'The contract is invalid because'. What is the main problem?",
+      "options": [
+        "It commits the model to a conclusion before anything is assessed",
+        "It is too short to count as a prefill at all",
+        "It will make the reply come back as a JSON object",
+        "It prevents the model from reading the contract"
+      ],
+      "answer": 0,
+      "why": "The model will complete whatever you start, so a prefilled conclusion gets justified instead of tested. Prefill the format and leave the substance open."
+    }
+  ]
+}

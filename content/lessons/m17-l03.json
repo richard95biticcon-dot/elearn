@@ -1,0 +1,142 @@
+{
+  "id": "m17-l03",
+  "title": "Context Rot: When More Becomes Worse",
+  "summary": "Recognize the symptoms of a degraded context, understand why long cluttered conversations slip, and know when to repair and when to reset.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Context Rot: When More Becomes Worse",
+      "sub": "Long, cluttered contexts make capable models sloppy.",
+      "narration": "A novelist is two hours into one chat, drafting a mystery chapter by chapter. Early on, the detective was called Mara. Around message thirty she was renamed Ines. At message ninety, Mara walks back into chapter six, narrated in the present tense the author dropped an hour ago. The model did not get worse over those two hours. Its context did. That decay has a name: context rot."
+    },
+    {
+      "type": "bigidea",
+      "text": "Context rot: answer quality drops as the context grows and fills with stale or irrelevant material.",
+      "sub": "It can start long before the window is full.",
+      "narration": "Context rot is the drop in answer quality as a context grows longer and fills with stale or irrelevant material. Two things drive it. Length: the more text there is, the less attention any single detail receives. And clutter: old drafts, replaced instructions and abandoned ideas are still in the history, read again on every turn. It can begin long before the window is full. How early depends on the model and the task."
+    },
+    {
+      "type": "bullets",
+      "heading": "What piles up in a long chat",
+      "items": [
+        "Replaced rules: the old instruction and the new one both remain",
+        "Old versions: five drafts of a scene, one of them current",
+        "Corrected mistakes: the wrong answer is still in the history",
+        "Tangents: side topics that stopped mattering an hour ago"
+      ],
+      "narration": "Think about what a long working chat accumulates. Rules you later replaced. Five drafts of one scene, of which one is current. Wrong answers you corrected. Tangents. A correction adds a new message, but it deletes nothing, and the model has no built-in marker for which version is live. There is a second pull as well. The model imitates its own earlier output, so chapters written in present tense keep tugging new chapters toward present tense."
+    },
+    {
+      "type": "table",
+      "heading": "Five symptoms of context rot",
+      "columns": ["Symptom", "What you see"],
+      "rows": [
+        ["Forgotten details", "An early name, number or constraint goes missing"],
+        ["Stale instructions", "A rule you replaced comes back into force"],
+        ["Version mix-ups", "It edits or quotes a draft you discarded"],
+        ["Repetition", "Same phrases, or ideas you already turned down"],
+        ["Contradictions", "New output conflicts with what it said before"]
+      ],
+      "narration": "These are the symptoms. A name, number or constraint from early in the chat goes missing. A rule you replaced comes back into force. The model edits or quotes a draft you threw away. It repeats itself, or offers an idea you already turned down. Or it contradicts something it said earlier. One of these in a short chat is a slip. Several in a long chat is rot."
+    },
+    {
+      "type": "chat",
+      "heading": "A correction that will not last",
+      "turns": [
+        { "role": "user", "text": "Continue chapter six. Ines confronts the harbor master." },
+        { "role": "ai", "text": "Mara steps onto the dock and studies the harbor master. She says nothing, and waits." },
+        { "role": "user", "text": "Her name is Ines now. And past tense, as we agreed." },
+        { "role": "ai", "text": "Apologies. Ines stepped onto the dock and studied the harbor master. She said nothing, and waited." },
+        { "role": "user", "text": "Good. Next scene: the night ferry." }
+      ],
+      "narration": "Here it is happening. The author asks for the next scene, and the old name and the old tense come back. She corrects it, and the fix works. But look at what the exchange left behind. The faulty passage is still in the history, one more example of the old name and the old tense. Nothing was removed. A few scenes later, Mara may well return. Correcting inside a cluttered context treats the symptom and leaves the cause in place."
+    },
+    {
+      "type": "steps",
+      "heading": "Correct, restate, reset",
+      "steps": [
+        { "title": "Correct once", "text": "One slip in a short chat needs one clear correction." },
+        { "title": "Restate the current state", "text": "Same slip again? Post one message with the rules and facts that apply now." },
+        { "title": "Reset", "text": "Several symptoms, a long history or a new task? Start fresh with only what is current." }
+      ],
+      "narration": "So escalate in stages. One slip in a short chat deserves one clear correction. If the same slip returns, stop correcting piecemeal and restate the current state in a single message. If several symptoms show up in a long history, or the task has changed, start a fresh chat and bring only what is current. That can feel like throwing work away, but the decisions can travel with you. A later lesson covers that handoff."
+    },
+    {
+      "type": "prompt",
+      "heading": "The restate message",
+      "label": "Prompt",
+      "text": "Current state of the novel. This replaces anything earlier in our chat.\n\nCharacters: Ines Calder, detective. Tobias Wren, harbor master. The detective is always Ines; the name Mara is retired.\nStyle: past tense, third person, close on Ines.\nStory so far: the ledger was found in chapter four. The ferry fire has not happened yet.\nIgnore: every draft of chapter six before this message.\n\nConfirm in one line, then continue chapter six.",
+      "notes": [
+        "States what is current, in one place",
+        "Names the old material to ignore",
+        "A patch. If slips continue, reset."
+      ],
+      "narration": "This is the middle option, the restate message. It gathers what is true now into one place: the characters, the style, the story so far. It says plainly that it replaces what came before, and it names the drafts to ignore. Because it is the newest thing in the context, it carries weight. It is still a patch. The old material is there underneath. If slips continue after a restate, reset."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Long, cluttered contexts make models miss details and obey stale rules",
+        "Corrections add messages. They delete nothing",
+        "Correct once, restate if it returns, reset when symptoms pile up"
+      ],
+      "narration": "Remember this. Long, cluttered contexts make capable models miss details and follow instructions you have already replaced. Watch for forgotten details, stale rules, version mix-ups, repetition and contradictions. Correct once, restate if the slip returns, and reset when the symptoms pile up. In the exercise, you will inspect your longest conversation for these symptoms and write a restate message for it."
+    }
+  ],
+  "takeaways": [
+    "Context rot is the decline in quality as a context grows and fills with stale or irrelevant material.",
+    "Symptoms: forgotten details, stale instructions, version mix-ups, repetition and contradictions.",
+    "A correction adds text without removing the old version, so both stay in play.",
+    "Escalate: correct once, restate the current state, then reset with only what is current."
+  ],
+  "template": {
+    "title": "Current-state restatement",
+    "body": "Current state of [PROJECT]. This replaces anything earlier in our conversation.\n\nGoal right now: [WHAT WE ARE PRODUCING]\nRules in force: [THE INSTRUCTIONS THAT APPLY NOW]\nFacts and names to use: [CURRENT NAMES, NUMBERS, DECISIONS]\nIgnore: [OLD DRAFTS, REPLACED RULES, ABANDONED IDEAS]\n\nConfirm in one line that you will work from this state, then continue with [NEXT STEP]."
+  },
+  "exercise": {
+    "task": "Open your longest recent AI conversation. Scan the last ten replies for the five symptoms: forgotten details, stale instructions, version mix-ups, repetition and contradictions. Then write a restate message that lists the current goal, the rules in force, the facts to use and what to ignore. Send it, ask for the next piece of work, and judge whether the repair was enough or a reset is due.",
+    "checklist": [
+      "You named at least one symptom, or confirmed that the chat is still clean",
+      "Your restate message says it replaces earlier instructions",
+      "It names specific old material to ignore",
+      "It is under 150 words",
+      "You decided between repair and reset, and can say why"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Forty turns into planning an event, the assistant suggests a venue you rejected in turn eight and forgets the budget cap from turn three. The window is not full. What is the best explanation?",
+      "options": [
+        "The model was swapped for a weaker one mid-conversation",
+        "The budget cap was phrased as a request, not a command",
+        "The assistant deprioritizes anything older than ten turns by design",
+        "The long, cluttered history is competing with the details that matter"
+      ],
+      "answer": 3,
+      "why": "Rejected ideas and old turns stay in the context and compete for attention. Quality can degrade well before the window is full."
+    },
+    {
+      "q": "In a long chat you have corrected a renamed product twice. The model also repeats rejected ideas and has contradicted an earlier answer. What is the best next move?",
+      "options": [
+        "Correct it a third time, with stronger wording",
+        "Start a fresh chat and bring over only the current state",
+        "Paste the whole conversation back in so it can re-read it",
+        "Ask the model to promise it will remember the new name"
+      ],
+      "answer": 1,
+      "why": "Several symptoms in a long history mean the context itself is the problem. More corrections add clutter; a clean start with current facts removes it."
+    },
+    {
+      "q": "Why can a correction made inside a long conversation fail to stick?",
+      "options": [
+        "Models are built to resist corrections after a set number of turns in a chat",
+        "A correction applies to the next reply only, and then it quietly expires",
+        "The old version is still in the history, so both versions stay in play",
+        "The model has to see a correction in every single message to register it"
+      ],
+      "answer": 2,
+      "why": "A correction adds a message. It does not delete anything. The outdated text is still read on every turn and can resurface."
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "m17-l04",
+  "title": "Curate: The Right Information at the Right Time",
+  "summary": "Load context in stages: give the model an index of what exists, then supply each piece of detail at the step that needs it.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Curate: The Right Information at the Right Time",
+      "sub": "Relevance beats volume, and timing is part of relevance.",
+      "narration": "A grant writer has six files for one application: the funder's guidelines, a thirty-page program report, a budget, board biographies, testimonials and last year's rejected attempt. Her instinct is to upload all six and ask for the application. The draft that comes back borrows phrases from the rejected version and barely mentions the budget. A better approach exists, and it is mostly about timing."
+    },
+    {
+      "type": "compare",
+      "heading": "Two ways to load the same material",
+      "left": {
+        "label": "Everything up front",
+        "text": "(all six files uploaded)\n\nWrite the full grant application."
+      },
+      "right": {
+        "label": "Staged",
+        "text": "Step 1: guidelines only. List what the funder requires.\nStep 2: requirements + program report. Draft need and impact.\nStep 3: requirements + budget. Draft the budget narrative.\nStep 4: full draft + guidelines. Check every requirement is met."
+      },
+      "verdict": "Each step sees what it needs and little else.",
+      "narration": "On the left, everything arrives at once and one request covers the whole job. On the right, the work is staged. The first step sees only the guidelines and pulls out the requirements. Later steps get the requirements plus the one source they need. No step has to ignore four files in order to use one. Relevance beats volume, and relevance changes from step to step."
+    },
+    {
+      "type": "bigidea",
+      "text": "Load detail when a step needs it, not before.",
+      "sub": "Until then, a one-line pointer is enough.",
+      "narration": "This approach is called just-in-time retrieval. Well-designed agents rely on it. Instead of holding every file in context, an agent keeps light references, such as file names, and opens a file at the moment a step calls for it. People work the same way. You do not memorize the filing cabinet. You know what is in each drawer. In a chat without tools, you are the retrieval step, and you decide what gets opened when."
+    },
+    {
+      "type": "prompt",
+      "heading": "Start with an index, not the files",
+      "label": "Prompt",
+      "text": "I am writing a grant application to the Alder Foundation for Riverbend Literacy Project. Deadline: May 2.\n\nMaterial I have, not pasted yet:\nA. Funder guidelines, 12 pages\nB. Program report for last year, 30 pages\nC. Budget spreadsheet\nD. Board biographies\nE. Nine participant testimonials\nF. Last year's application, which was rejected\n\nWe will work in steps. Before each step, tell me which items you need and which parts. If something is missing, ask.\n\nStep 1: list what the funder requires. What do you need?",
+      "notes": [
+        "One line per source: what it is, how long",
+        "The rejected draft is labeled as rejected",
+        "The model asks for what each step needs"
+      ],
+      "narration": "It starts with an index instead of the files. The prompt on screen describes each source in one line: what it is and how long. That costs a few dozen words, and now the model knows what exists and can ask for the right piece. Notice the last item. The rejected application is labeled as rejected, so it is not mistaken for a good example. The prompt ends by naming step one and asking what the model needs."
+    },
+    {
+      "type": "diagram",
+      "heading": "The loop for every step",
+      "layout": "cycle",
+      "nodes": [
+        { "label": "Name the step", "sub": "One output at a time" },
+        { "label": "Load what it needs", "sub": "The relevant source, or part of it" },
+        { "label": "Produce the output", "sub": "Extract, draft or check" },
+        { "label": "Keep the result", "sub": "Carry it forward, let the raw source go" }
+      ],
+      "caption": "The index stays in view. Raw material comes and goes.",
+      "narration": "Each step then runs the same small loop. Name the step. Load what it needs. Produce the output. Keep the result and let the raw material go. After step one, what you carry forward is a short list of requirements, not twelve pages of guidelines. One practical note: in a single chat, anything you paste stays in the history. For large material, run each stage in its own chat and carry the result across."
+    },
+    {
+      "type": "table",
+      "heading": "What to load, and when",
+      "columns": ["Load it", "When", "Grant example"],
+      "rows": [
+        ["Up front", "Every step needs it", "Goal, deadline, requirements list"],
+        ["On demand", "One step needs it", "Budget, for the budget narrative"],
+        ["As a pointer", "It might be needed", "Board biographies: listed, not pasted"],
+        ["Not at all", "It would mislead", "Rejected draft, unless studying why it failed"]
+      ],
+      "narration": "A simple sort helps. Some things belong up front because every step needs them: the goal, the deadline, the requirements. Some load on demand for a single step, as the budget does. Some stay as pointers: the model knows the board biographies exist and can ask. And a few should stay out unless you have a specific use for them, because they would mislead more than they help."
+    },
+    {
+      "type": "bullets",
+      "heading": "When staging is not worth it",
+      "items": [
+        "Costs more turns and more of your attention",
+        "You may hold back something the model needed",
+        "Missing facts get guessed, so tell it to ask",
+        "Small material, single request: paste it all"
+      ],
+      "narration": "Staging has a price. It takes more turns and more of your attention, and you can hold back something the model needed. When a fact is missing, a model tends to fill the gap with a plausible guess, which is why the index matters and why you tell it to ask. And if the whole job is two pages of material and one request, skip all this and paste it in."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Pick context for the current step, not for completeness",
+        "Start with an index so the model knows what exists",
+        "Load detail on demand and carry results forward",
+        "Small job? Paste and go"
+      ],
+      "narration": "The points to keep. Choose context for relevance to the current step, not for completeness. Start with an index so the model knows what exists. Load detail when a step needs it, and carry forward results instead of raw sources. For small jobs, paste and go. In the exercise, you will build an index for a real task of your own and run its first two steps this way."
+    }
+  ],
+  "takeaways": [
+    "Relevance beats volume, and what is relevant changes from one step to the next.",
+    "Just-in-time retrieval: keep light pointers in context and load the detail when a step needs it.",
+    "An index of sources lets the model ask for the right piece instead of guessing.",
+    "Carry results forward, not raw sources. For small tasks, skip staging and paste everything."
+  ],
+  "template": {
+    "title": "Index-first staging prompt",
+    "body": "I am working on [PROJECT AND GOAL].\n\nMaterial I have, not pasted yet:\nA. [SOURCE, WHAT IT CONTAINS, LENGTH]\nB. [SOURCE, WHAT IT CONTAINS, LENGTH]\nC. [SOURCE, WHAT IT CONTAINS, LENGTH]\n\nWe will work in steps. Before each step, tell me which items you need and which parts of them. If you need something that is not on the list, ask instead of guessing.\n\nStep 1: [FIRST STEP]. What do you need?"
+  },
+  "exercise": {
+    "task": "Choose a real task that draws on at least three sources, such as notes, a report and an email thread. Write an index with one line per source: what it is, what it contains and how long it is. Break the task into three or four steps and note which sources each step needs. Send the index-first prompt, run step one with only the material it calls for, then carry the result into step two.",
+    "checklist": [
+      "Your index describes each source in one line without pasting it",
+      "Each step names the specific sources or parts it needs",
+      "At least one source is held back for a later step or left as a pointer",
+      "The prompt tells the model to ask for missing material instead of guessing",
+      "Step two starts from the result of step one, not from all the raw files"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You are building a market report from eight long PDFs. Step one is choosing the report's five section headings. What should the model see for this step?",
+      "options": [
+        "A one-line description of each PDF, plus the report's purpose",
+        "All eight PDFs in full, so that the headings reflect every detail",
+        "Only the instruction, since headings do not depend on sources",
+        "The two longest PDFs, since they hold the most information"
+      ],
+      "answer": 0,
+      "why": "Choosing headings requires knowing what material exists, not its full text. An index gives that at a tiny cost, and the detail loads when each section is drafted."
+    },
+    {
+      "q": "An agent has access to a folder of 200 files. Which design follows just-in-time retrieval?",
+      "options": [
+        "Load all 200 files into the context at the start of the task",
+        "Load the 20 largest files, since they are most likely to matter",
+        "Give it the file list and a tool to open files as each step requires",
+        "Give it no file information until it fails, then add everything"
+      ],
+      "answer": 2,
+      "why": "Light references plus a way to fetch detail keep the context small and current. The agent reads what a step needs at the moment it needs it."
+    },
+    {
+      "q": "You stage a task and hold back the pricing sheet. In step three the draft contains prices that look plausible but are invented. What would best have prevented this?",
+      "options": [
+        "Using a much stricter tone in the instruction that opens step three",
+        "Listing the pricing sheet in the index and telling the model to ask",
+        "Pasting every one of the files again at the start of every single step",
+        "Asking for a shorter draft, so that there is less room for any errors"
+      ],
+      "answer": 1,
+      "why": "When the model knows a source exists and is told to request it, it can ask instead of filling the gap with a guess."
+    }
+  ]
+}

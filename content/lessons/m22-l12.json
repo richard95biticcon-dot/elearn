@@ -1,0 +1,146 @@
+{
+  "id": "m22-l12",
+  "title": "Debugging Agents: Reading the Transcript",
+  "summary": "Read an agent transcript backwards from the failure to the first wrong step, name its cause, and fix that instead of patching the symptom.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Debugging Agents: Reading the Transcript",
+      "sub": "Find the first wrong step. Fix what caused it.",
+      "narration": "An agent schedules five interviews. Every one lands an hour off, and two candidates are waiting in an empty video call. The tempting fix is a new rule in capitals: always double-check times. It feels responsible. It also leaves the real cause in place, ready to bite in a new way next week. The cause is sitting in the transcript, and reading it is a skill you can learn."
+    },
+    {
+      "type": "bigidea",
+      "text": "The failure you notice is rarely the step where things went wrong.",
+      "sub": "Walk back to the first wrong step. Everything after it is fallout.",
+      "narration": "An agent run is a chain, and each step builds on the ones before. So an error made at step four can surface at step twenty, looking like a different problem entirely. Debugging means walking back from the visible failure to the first step where the run left the rails. Steps after that point were often perfectly reasonable, given the bad input they inherited. Fixing those is wasted effort."
+    },
+    {
+      "type": "steps",
+      "heading": "How to read a transcript",
+      "steps": [
+        { "title": "Start at the failure", "text": "State exactly what is wrong in the final result." },
+        { "title": "Walk backwards", "text": "At each step ask: was this reasonable, given what it had seen?" },
+        { "title": "Find the first wrong step", "text": "The earliest point where a fact or a choice went bad." },
+        { "title": "Name the cause", "text": "Brief, context, tool result or tool choice." },
+        { "title": "Fix the cause and rerun", "text": "Then confirm that the first wrong step now goes right." }
+      ],
+      "narration": "The method has five moves. Start at the failure and state exactly what is wrong. Walk backwards through the transcript. At each step ask one question: was this reasonable, given what the agent had seen so far? Keep going until you reach the earliest step where the answer is no, or where a bad fact first appears. Name the cause, fix it, and rerun to confirm that step now goes right."
+    },
+    {
+      "type": "chat",
+      "heading": "The first wrong step",
+      "turns": [
+        { "role": "user", "text": "Schedule 45-minute interviews with these five candidates next week, in Lena's free slots." },
+        { "role": "ai", "text": "Checking Lena's calendar for free slots next week." },
+        { "role": "tool", "text": "Free: Mon 13:00-15:00, Tue 09:00-11:00, Wed 14:00-16:00" },
+        { "role": "ai", "text": "Lena is free on Monday from 1 pm. Booking the first interview for Monday at 1 pm." }
+      ],
+      "narration": "Here is the scheduling run, near its start. The agent picks the right tool, and the calendar returns free slots. Now look closely at that result: times with no time zone. The calendar system reported them in universal time, and Lena works one hour ahead of that. The agent read the first slot as one o'clock her time, a fair reading of an unlabeled number. Every later booking inherited the error."
+    },
+    {
+      "type": "table",
+      "heading": "Four causes, four fixes",
+      "columns": ["Cause", "Sign in the transcript", "Fix"],
+      "rows": [
+        ["Bad brief", "It did what you said, not what you meant", "Rewrite the instruction"],
+        ["Missing context", "It guessed a fact it was never given", "Supply the fact, or a way to find it"],
+        ["Misleading tool result", "A result that was wrong, vague or unlabeled", "Fix the output, or explain how to read it"],
+        ["Wrong tool choice", "Right goal, wrong tool or wrong inputs", "Sharpen the tool descriptions"]
+      ],
+      "narration": "Nearly every first wrong step falls into one of four groups. A bad brief: the agent did what you wrote, and what you wrote was off. Missing context: it had to guess something you knew. A misleading tool result: the tool returned something wrong, vague or unlabeled. Or a wrong tool choice. Our case is the third, with a share of the second. The result had no time zone, and the brief never mentioned one."
+    },
+    {
+      "type": "compare",
+      "heading": "Patch the symptom, or fix the cause?",
+      "left": {
+        "label": "Symptom patch",
+        "text": "ALWAYS double-check all times before booking. Never make time zone mistakes."
+      },
+      "right": {
+        "label": "Cause fix",
+        "text": "Tool result now reads:\nFree (UTC): Mon 13:00-15:00\n\nBrief now says:\nLena works in Central European Time. Each candidate's time zone is in the sheet. State both local times in every invite."
+      },
+      "verdict": "The patch asks for care. The fix removes the ambiguity that caused the error.",
+      "narration": "Two responses. The patch on the left demands care without supplying information. The agent was not careless. It lacked a fact, and no amount of double-checking produces a fact that is absent. The fix on the right labels the tool output and puts the time zones in the brief. If you cannot change the tool, explain in the brief how to read its output. Then rerun and look at that step again."
+    },
+    {
+      "type": "bullets",
+      "heading": "Habits that make this faster",
+      "items": [
+        "Read the raw tool results, not only the agent's commentary",
+        "Treat the agent's own explanation as a lead to verify",
+        "Change one thing, then rerun the same task",
+        "The same step failing across runs points to your setup"
+      ],
+      "narration": "A few habits speed this up. Read the raw tool results: the agent's commentary tells you what it believed, and the results tell you what was true. You can ask the agent what went wrong, and it will often point somewhere useful, but treat its account as a lead to check against the transcript. Change one thing at a time. And when the same step fails on several runs, look at your setup, not at bad luck."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Walk back from the failure to the first wrong step",
+        "Name the cause: brief, context, tool result or tool choice",
+        "Fix the cause. A rule that says \"be careful\" adds no information",
+        "Rerun and check that the step now goes right"
+      ],
+      "narration": "One method to take away. Walk back from the failure to the first wrong step. Name its cause: brief, context, tool result or tool choice. Fix that cause, and resist the rule that only says be careful. Then rerun and check the step. In the exercise, you will diagnose a transcript, your own or the short one provided, and compare your reading with an AI's."
+    }
+  ],
+  "takeaways": [
+    "In an agent run, the visible failure usually sits several steps after the step that caused it.",
+    "Walk backwards asking whether each step was reasonable given what the agent had seen, until one was not.",
+    "First wrong steps have four common causes: bad brief, missing context, misleading tool result, wrong tool choice.",
+    "Fix the cause with information or a clearer tool, not with a rule that only tells the agent to be careful."
+  ],
+  "template": {
+    "title": "Transcript diagnosis",
+    "body": "<transcript>\n[PASTE THE AGENT TRANSCRIPT, INCLUDING TOOL CALLS AND RESULTS]\n</transcript>\n\nThe transcript above is from an agent run that went wrong.\nWhat went wrong: [DESCRIBE THE FAILURE]\nWhat I expected: [EXPECTED RESULT]\n\nWalk backwards from the failure and find the first step where a fact or a choice went wrong. Quote that step.\n\nClassify the cause as one of: bad brief, missing context, misleading tool result, wrong tool choice.\n\nPropose one change that fixes the cause, not a rule that only says to be careful. Tell me what I should see at that step on a rerun if the fix worked.\n\nIf the transcript does not contain enough to tell, say what is missing."
+  },
+  "exercise": {
+    "task": "Take a recent agent or tool-using chat that went wrong, or use the starter transcript. Copy the transcript, including tool calls and results if your tool shows them. First find the first wrong step yourself and name its cause. Then run the diagnosis template and compare its answer with yours, checking its claim against the transcript. Finish by writing the one change you would make and what you would look for on a rerun.",
+    "starter": "No transcript handy? Diagnose this one.\n\nUser: Email the Q2 report to the finance team.\nAgent: Searching files for \"Q2 report\".\nTool: 2 results: Q2_report_draft.docx, Q2_report.docx\nAgent: Attaching Q2_report_draft.docx and sending.\nTool: Email sent to finance-team.\nAgent: Done. The Q2 report has been sent.\n\nFailure: finance received the draft, not the final report.",
+    "checklist": [
+      "You stated the failure in one specific sentence",
+      "You identified the first wrong step, not just the last one",
+      "You named the cause as brief, context, tool result or tool choice",
+      "Your fix changes the cause instead of adding a \"be careful\" rule",
+      "You know what to look for at that step on a rerun"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An agent's report cites last year's prices. In the transcript, a file search returned \"prices.xlsx\" and \"prices_new.xlsx\" with no dates, and the agent opened the first. What is the best fix?",
+      "options": [
+        "Show file dates in search results, or name the file in the brief",
+        "Add \"ALWAYS use the most recent information\" to the brief",
+        "Tell the agent to proofread its report before finishing",
+        "Replace the agent with a more capable model"
+      ],
+      "answer": 0,
+      "why": "The first wrong step was choosing between two files with nothing to tell them apart. Supplying the missing fact fixes the cause; a general rule cannot."
+    },
+    {
+      "q": "At step 6 an agent chose a sensible action based on a wrong figure it read at step 3. Where should your fix aim?",
+      "options": [
+        "Step 6, since that is where the bad action happened",
+        "Step 3, the first point where something went wrong",
+        "The final report, where the error became visible",
+        "Every step, by adding a verification rule to each"
+      ],
+      "answer": 1,
+      "why": "Step 6 was reasonable given what the agent believed. The bad fact entered at step 3, so that is where the cause is and where the fix belongs."
+    },
+    {
+      "q": "You ask an agent why it booked the wrong room, and it says, \"I misread the capacity field.\" How should you treat that explanation?",
+      "options": [
+        "As the confirmed cause, since the agent was there",
+        "As worthless, since models cannot explain anything",
+        "As a lead to check against the tool result it saw",
+        "As a reason to add a rule about capacity fields"
+      ],
+      "answer": 2,
+      "why": "A model's account of its own behaviour can sound right and be wrong. It is a useful hypothesis, and the transcript is what confirms or refutes it."
+    }
+  ]
+}

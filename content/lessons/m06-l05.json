@@ -1,0 +1,137 @@
+{
+  "id": "m06-l05",
+  "title": "Degrees of Force: Must, Should, May",
+  "summary": "Use must, should and may deliberately and consistently so the model can tell a requirement from a preference and an option.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Degrees of Force: Must, Should, May",
+      "sub": "Make requirements and preferences sound different.",
+      "narration": "Read three instructions the way a model would. The post should include the salary range. The post should be friendly. The post should mention the team barbecue. One of those is firm company policy, one is a tone preference and one is a nice extra. They are all wearing the same word. When space runs short, the model has no way to know which one to drop."
+    },
+    {
+      "type": "bigidea",
+      "text": "If every instruction uses the same word, the model cannot tell a requirement from a wish.",
+      "sub": "Modal verbs are how you mark the difference.",
+      "narration": "Models read wording closely. A prompt where everything is a should, or everything is a must, is a flat list. Nothing in the language says which items are binding. So when two instructions pull against each other, or a length limit forces a cut, the model makes its own call about what gives way. Modal verbs, used on purpose, let you make that call in advance."
+    },
+    {
+      "type": "table",
+      "heading": "Three levels of force",
+      "columns": ["Word", "Means", "If it cannot be met"],
+      "rows": [
+        ["Must, must not", "Required. No exceptions.", "Stop and say so"],
+        ["Should, should not", "Strong default. Follow unless there is a good reason.", "Deviate, and say why"],
+        ["May, can", "Allowed. The model's choice.", "Nothing to report"]
+      ],
+      "narration": "Here is a three-level scale. Must means required, with no exceptions. Should means a strong default that can give way when there is a good reason. May means permitted, the model's choice. People who write technical standards have long used these words with fixed meanings, so a reader can tell an obligation from a recommendation. The third column matters too: decide what happens when a level cannot be met."
+    },
+    {
+      "type": "compare",
+      "heading": "A job post brief, flat versus graded",
+      "left": { "label": "Everything is should", "text": "Write a job post for a warehouse shift supervisor.\nIt should include the salary range.\nIt should be under 250 words.\nIt should sound friendly.\nIt should mention the forklift licence.\nIt should mention the team barbecue." },
+      "right": { "label": "Graded", "text": "Write a job post for a warehouse shift supervisor.\nIt must state the salary range (38,000 to 42,000) and that a forklift licence is required.\nIt should stay under 250 words and sound friendly.\nIt may mention the monthly team barbecue if there is room." },
+      "verdict": "Now the length limit knows what it is allowed to squeeze out.",
+      "narration": "Dana is hiring a shift supervisor. Her first brief says should five times. Her second sorts the same five items into levels. Salary and licence are musts. Length and tone are shoulds. The barbecue is a may. If the post runs long, the model now knows the order in which to give things up, and the salary range is not on that list."
+    },
+    {
+      "type": "bullets",
+      "heading": "Using the scale well",
+      "items": [
+        "Define the three words once, at the top of a long prompt",
+        "Same word, same force, everywhere in the prompt",
+        "Keep musts few and checkable",
+        "Hunt for casual shoulds that are really musts"
+      ],
+      "narration": "Four habits make the scale work. In a long prompt, define the three words once at the top. Then be consistent: if must means required in line two, it cannot mean ideally in line twenty. Keep the musts few, because ten musts is a flat list again. And reread your shoulds. In everyday speech people say should when they mean must. A reader that takes wording literally may choose the softer meaning."
+    },
+    {
+      "type": "prompt",
+      "heading": "Declaring the scale up front",
+      "label": "Prompt",
+      "text": "How to read this brief:\n- must = required. If you cannot meet one, stop and tell me.\n- should = strong preference. Deviate only with a reason, and say so.\n- may = optional. Your call.\n\nThe post must state the salary range and the licence requirement.\nIt must not promise overtime.\nIt should stay under 250 words.\nIt should open with what the job involves day to day.\nIt may mention the team barbecue.",
+      "notes": [
+        "Three definitions, stated once",
+        "Each level says what to do on failure",
+        "Lowercase is enough: no shouting needed"
+      ],
+      "narration": "For anything you will reuse, declare the scale. The prompt on screen opens with three short definitions, including what to do when a level cannot be met. After that, every instruction carries exactly one of the three words. You do not need capital letters for this. Plain lowercase words, defined once and used the same way each time, do the job."
+    },
+    {
+      "type": "chat",
+      "heading": "What the grading buys you",
+      "turns": [
+        { "role": "user", "text": "Role details: shift supervisor, nights, Leeds depot, forklift licence required. Write the post using the brief above." },
+        { "role": "ai", "text": "I have to stop before writing. The brief says the post must state the salary range, and none was provided. One more note: you gave no daily duties, so I plan to open with the shift pattern. Is that acceptable?" },
+        { "role": "user", "text": "38,000 to 42,000. Opening with the shift pattern is fine." },
+        { "role": "ai", "text": "Thanks. Here is the post, with the salary range and the licence requirement in the first paragraph..." }
+      ],
+      "narration": "Here is the payoff. Dana forgot to supply the salary range. Because that item was a must with a stated failure action, the model stops and asks. It also flags that it will bend a should, and says why. With a flat list, the model may quietly skip the salary or fill in a made-up one. Force words are signals, and no model follows them perfectly. They do make the right behavior the stated one."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Must is required, should is a strong default, may is optional",
+        "Use each word on purpose, the same way throughout",
+        "Few musts, each with a stated failure action"
+      ],
+      "narration": "To keep: must for requirements, should for strong defaults, may for options. Use each word on purpose and the same way throughout the prompt. Keep musts few, and say what to do when one cannot be met. In the exercise you will take a brief where everything sounds equally important and sort it into the three levels."
+    }
+  ],
+  "takeaways": [
+    "Modal verbs signal force: must is required, should is a strong default, may is optional.",
+    "A prompt where every line says should gives the model no way to tell requirements from wishes.",
+    "Define the words once in a long prompt and use them the same way throughout.",
+    "Keep musts few, and say what the model should do when one cannot be met."
+  ],
+  "template": {
+    "title": "Must, should, may brief",
+    "body": "[TASK]\n\nHow to read this brief:\n- must = required. If you cannot meet one, stop and tell me which and why.\n- should = strong preference. Deviate only with a good reason, and tell me.\n- may = optional. Use your judgment.\n\nThe result must [REQUIREMENT 1].\nIt must [REQUIREMENT 2].\nIt must not [HARD BOUNDARY].\nIt should [PREFERENCE 1].\nIt should [PREFERENCE 2].\nIt may [OPTIONAL EXTRA]."
+  },
+  "exercise": {
+    "task": "Rewrite the starter brief so each instruction carries the right level of force. Decide which items are requirements, which are strong preferences and which are optional. Add one line saying what the model should do if a must cannot be met. Then test it in any AI chat tool with a tight length limit, such as 50 words, and see what gets dropped.",
+    "starter": "Write an invitation to our street's summer party. It should have the date (Saturday 12 July, 3 pm) and it should say bring a dish to share. It should be cheerful. It should fit on half a page. It should mention the bouncy castle and it should say who to contact about allergies (Noor at number 14).",
+    "checklist": [
+      "Every instruction uses must, should or may, and you can say why you chose it",
+      "No more than three items are marked must",
+      "Your prompt says what to do if a must cannot be met",
+      "Under the tight limit, every must survived and a may was dropped first"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A product description prompt says: \"You should include the safety warning. You should use a warm tone. You should add a fun fact.\" The warning is legally required. What is the best change?",
+      "options": [
+        "Move the safety warning line to the end of the prompt",
+        "Change the first line to must, and the fun fact line to may",
+        "Change all three lines to must so that nothing at all is skipped",
+        "Delete the tone and fun fact lines to keep things simple"
+      ],
+      "answer": 1,
+      "why": "Grading the three lines tells the model what is binding and what can give way. Making everything a must just recreates a flat list."
+    },
+    {
+      "q": "Why keep the number of musts in a prompt small?",
+      "options": [
+        "If everything is a must, the word stops marking the true requirements",
+        "Models can only keep track of about three instructions in any single prompt",
+        "Each additional must makes the model's reply noticeably slower to produce",
+        "A prompt that contains many musts is rejected by most models as an error"
+      ],
+      "answer": 0,
+      "why": "The scale only carries information if the levels are used differently. Ten musts is a flat list again."
+    },
+    {
+      "q": "Your prompt defines must as required. Later it says \"the summary must ideally be short\". What is the problem?",
+      "options": [
+        "The word summary should have been defined as well",
+        "Must should always be written in capital letters",
+        "Short is not a number, so the model will ignore it",
+        "The same word now carries two different levels of force"
+      ],
+      "answer": 3,
+      "why": "Must ideally mixes a requirement with a preference. Consistency is what lets the model rely on the scale, so this line should use should."
+    }
+  ]
+}

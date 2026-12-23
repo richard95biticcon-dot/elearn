@@ -1,0 +1,140 @@
+{
+  "id": "m08-l10",
+  "title": "Modular Prompts: Reusable Blocks",
+  "summary": "Build a small set of reusable blocks for voice, audience and format, and combine them with a fresh task instead of rewriting every prompt.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Modular Prompts: Reusable Blocks",
+      "sub": "Write your voice, audience and format once. Combine them per task.",
+      "narration": "If you use AI for work every week, you have typed the same paragraphs dozens of times. Who your clients are. How you like to sound. The layout you always want. Each time you retype them from memory they come out a little different, and so does the result. There is a better way to work. Write each of those pieces once, carefully, and keep them as blocks you can snap together."
+    },
+    {
+      "type": "diagram",
+      "heading": "Blocks plus a task make a prompt",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Voice block", "sub": "How you sound" },
+        { "label": "Audience block", "sub": "Who is reading" },
+        { "label": "Format block", "sub": "The shape of the output" },
+        { "label": "Fresh task", "sub": "The only part written new" },
+        { "label": "Full prompt", "sub": "Assembled in a minute" }
+      ],
+      "caption": "The stable pieces are reused. Only the task changes.",
+      "narration": "The idea is simple. Most of a good prompt is stable from one task to the next. Your voice does not change between Monday and Thursday. Your audiences are a short list, and so are your formats. Only the task itself is new each time. So you keep the stable parts as named blocks, pick the ones this job needs, add a fresh task, and send. Your most careful writing gets reused instead of retyped."
+    },
+    {
+      "type": "prompt",
+      "heading": "A small library of blocks",
+      "label": "Saved blocks",
+      "text": "<voice>\nPlain and direct. Short sentences. Explain any finance term in the same sentence. Dry humor is fine. No exclamation marks.\n</voice>\n\n<audience_cafe_owners>\nOwners of small cafes and food trucks. Short on time, wary of jargon. They want to know what to do this week.\n</audience_cafe_owners>\n\n<format_email>\nSubject line under 8 words. Three short paragraphs. One clear action in the last line.\n</format_email>",
+      "notes": [
+        "Each block has a name and one job",
+        "Each stands alone: no block refers to another",
+        "Audience and format blocks come in several versions"
+      ],
+      "narration": "Here are three blocks from the library of a freelance bookkeeper. A voice block describes how she writes. An audience block covers one of her client groups, cafe owners. A format block covers emails. She keeps other audience blocks and other format blocks alongside these. Notice two design choices. Every block has a name and does a single job. And every block stands on its own, so nothing breaks when the others are swapped."
+    },
+    {
+      "type": "table",
+      "heading": "Mix and match",
+      "columns": ["Job", "Voice", "Audience", "Format"],
+      "rows": [
+        ["Deadline reminder", "voice", "cafe owners", "email"],
+        ["Weekly tip", "voice", "cafe owners", "social post"],
+        ["Referral pitch", "voice", "accountants", "email"],
+        ["Workshop handout", "voice", "new freelancers", "one-page handout"]
+      ],
+      "narration": "Now watch the blocks combine. A deadline reminder uses her voice, the cafe owner audience and the email format. A weekly tip keeps the same voice and audience and swaps the format block. A pitch to accountants who might refer clients swaps the audience and keeps the rest. Four jobs, one voice block and a handful of others. When she improves the voice block, every later prompt improves with it. The reverse holds too. An outdated block weakens every prompt that uses it, so review your blocks now and then."
+    },
+    {
+      "type": "anatomy",
+      "heading": "One assembled prompt",
+      "parts": [
+        { "kind": "tone", "label": "Voice block", "text": "<voice>\nPlain and direct. Short sentences. Explain any finance term in the same sentence. No exclamation marks.\n</voice>" },
+        { "kind": "context", "label": "Audience block", "text": "<audience>\nOwners of small cafes and food trucks. Short on time, wary of jargon.\n</audience>" },
+        { "kind": "format", "label": "Format block", "text": "<format>\nSubject line under 8 words. Three short paragraphs. One clear action in the last line.\n</format>" },
+        { "kind": "task", "label": "Fresh task", "text": "Write an email reminding clients that the quarterly filing is due on 31 October and I need their September receipts by the 20th. Use the style in voice, write for the readers in audience, and follow format." }
+      ],
+      "narration": "Assembled, it looks like this. Three blocks pasted in, then a few fresh lines for the task. The task does two things. It states the job with its specifics, the deadline and what clients must send. And it points to each block by name, saying how to use it. That second part matters. Blocks dropped into a prompt with no reference to them are just text lying around."
+    },
+    {
+      "type": "steps",
+      "heading": "Building and keeping blocks",
+      "steps": [
+        { "title": "Harvest", "text": "Lift the voice, audience and format parts out of a prompt that worked." },
+        { "title": "Make each block stand alone", "text": "Remove anything tied to one task or to another block." },
+        { "title": "Name and store", "text": "A notes file is enough. Put a clear name on each block." },
+        { "title": "Assemble per task", "text": "Pick only the blocks this job needs, then write the task." },
+        { "title": "Check the join", "text": "Read the whole prompt once for rules that clash across blocks." }
+      ],
+      "narration": "To build your own, start from a prompt that already worked and lift out the stable parts. Strip each block of anything tied to one task. Name it and store it somewhere you can paste from quickly. A plain notes file is enough. Then two cautions. Use only the blocks a job needs, since extra blocks bring rules that may not apply. And reread the assembled prompt once. A format block that says three paragraphs can collide with a task that asks for a list."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Save the stable parts as named, self-contained blocks",
+        "Voice, audience and format are the first three to build",
+        "Per task: pick blocks, write the task, point to each block",
+        "Reread the assembled prompt for clashes between blocks"
+      ],
+      "narration": "The points to keep. Store the stable parts of your prompts as named blocks that each stand alone. Start with voice, audience and format. For each job, pick the blocks you need, write a fresh task, and point to each block by name. Reread the assembled prompt for clashes. This is the beginning of a personal prompt system. The exercise has you build your first three blocks and use them twice."
+    }
+  ],
+  "takeaways": [
+    "Most of a good prompt is stable across tasks. Save those parts as reusable blocks.",
+    "Start with three blocks: voice, audience and format. Give each a name and one job.",
+    "Blocks must stand alone so that any combination works. The task points to each block by name.",
+    "Use only the blocks a job needs, and reread the assembled prompt for clashes."
+  ],
+  "template": {
+    "title": "Three blocks and a task",
+    "body": "<voice>\n[HOW YOU WRITE: SENTENCE LENGTH, WORD CHOICE, HUMOR, THINGS YOU NEVER SAY]\n</voice>\n\n<audience>\n[WHO READS THIS: THEIR ROLE, WHAT THEY KNOW, WHAT THEY WANT]\n</audience>\n\n<format>\n[SHAPE OF THE OUTPUT: LENGTH, SECTIONS, HOW IT ENDS]\n</format>\n\nTask: [WHAT TO WRITE, WITH THE SPECIFICS FOR THIS JOB]\nWrite in the style described in voice, for the readers described in audience, following format."
+  },
+  "exercise": {
+    "task": "Build your first block library. Write three blocks for your own work: a voice block describing how you write, an audience block for the people you write to most, and a format block for your most common output. Then use them twice in any AI chat tool: once as they are with a fresh task, and once with a second format block swapped in. Save the blocks somewhere you can paste from.",
+    "checklist": [
+      "Each block has a clear name and covers one job only",
+      "No block mentions a specific task or refers to another block",
+      "Your task lines point to each block by name",
+      "Swapping the format block changed the shape of the output but not the voice",
+      "The blocks are saved where you can reach them in seconds"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which block is written well for reuse?",
+      "options": [
+        "A voice block ending: and remember this is for the March newsletter",
+        "An audience block describing who the readers are and what they need",
+        "A format block that says: use the tone from the voice block above",
+        "One large block holding voice, audience, format and last week's task"
+      ],
+      "answer": 1,
+      "why": "It does one job and stands alone. The others are tied to a single task, depend on another block, or mix several jobs together."
+    },
+    {
+      "q": "You paste your voice, audience and format blocks and add one line: \"Write a post about our new opening hours.\" What would make this assembled prompt more dependable?",
+      "options": [
+        "A sentence naming each block and saying how to use it",
+        "Writing the three block names in capital letters",
+        "Pasting each of the three blocks a second time at the very end",
+        "Removing the names so the blocks read as one text"
+      ],
+      "answer": 0,
+      "why": "Naming the blocks in the task tells the model what each one is for, so it does not have to infer how three pasted texts relate to the job."
+    },
+    {
+      "q": "Your email format block says \"three short paragraphs\". Today's task says \"list the five steps as bullets\". What should you do before sending?",
+      "options": [
+        "Send it as it is and see which of the two rules the model prefers",
+        "Delete the task and rewrite the format block from scratch",
+        "Add the word important in front of the bullet instruction",
+        "Resolve the clash, for example with a different format block"
+      ],
+      "answer": 3,
+      "why": "Combining blocks can create a contradiction between a block and the task. Decide which wins, or pick a block that fits the job."
+    }
+  ]
+}

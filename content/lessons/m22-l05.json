@@ -1,0 +1,153 @@
+{
+  "id": "m22-l05",
+  "title": "Briefing an Agent for a Long Task",
+  "summary": "Write a six-part brief that lets an agent work alone for a long stretch: goal, context, constraints, done, report and when to stop and ask.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Briefing an Agent for a Long Task",
+      "sub": "A brief, not a one-liner.",
+      "narration": "You hand a capable contractor a note that says, sort out the registrations, and leave for the afternoon. When you come back, something has been sorted. Whether it is what you needed is another matter. An agent on a long task is that contractor. It will work through many steps without you, so everything it needs has to be in the note before you walk away."
+    },
+    {
+      "type": "compare",
+      "heading": "One-liner or brief?",
+      "left": {
+        "label": "One-liner",
+        "text": "Reconcile the conference registrations with the payments."
+      },
+      "right": {
+        "label": "Brief (opening lines)",
+        "text": "Goal: a clean attendee list for badge printing on Friday. Match each row in registrations.xlsx to a payment in payments_export.csv, about 300 rows. Flag anything unpaid, paid twice or unmatched. Work on copies and do not edit the originals."
+      },
+      "verdict": "In a chat you fix gaps as you go. An agent fills them alone, many steps in a row.",
+      "narration": "In a chat, a thin request is cheap. You see the first reply and correct course. An agent does not pause for that. It makes each unstated decision itself, then builds the next step on top of it. Does reconcile mean edit the files, or report the mismatches? Which file is the truth? The one-liner leaves all of that open. The brief on the right has started closing the gaps."
+    },
+    {
+      "type": "anatomy",
+      "heading": "The six parts of an agent brief",
+      "parts": [
+        { "kind": "goal", "text": "We need a clean attendee list for badge printing on Friday. Match every registration to a payment." },
+        { "kind": "context", "text": "Files: registrations.xlsx (about 300 rows) and payments_export.csv. Names are often spelled differently. The booking reference is the reliable key." },
+        { "kind": "constraints", "text": "Work on copies. Do not edit the original files, and do not email anyone." },
+        { "kind": "check", "label": "Done means", "text": "Every row is marked matched, unpaid, paid twice or unmatched, and the four counts add up to the total." },
+        { "kind": "format", "label": "Report back", "text": "Give the counts, the problem rows with reasons, and every assumption you made." },
+        { "kind": "priority", "label": "Stop and ask if", "text": "More than 20 rows have no booking reference, or the two files look like different events." }
+      ],
+      "narration": "A full brief has six parts. The goal, with its reason: badge printing tells the agent that names must be exact. Context it could not cheaply discover, such as which field to trust. Constraints: what it must not touch. Done: a finish line it can check for itself. The report you want back. And the conditions for stopping to ask, where pressing on would waste the run or do damage."
+    },
+    {
+      "type": "bullets",
+      "heading": "What long tasks add",
+      "items": [
+        "Decisions pile up: an early guess shapes every later step",
+        "You are not there to answer questions mid-run",
+        "The agent cannot see what is in your head or your inbox",
+        "Without a finish line it stops too early or never"
+      ],
+      "narration": "Why so much, when a short prompt does fine in a chat? Because long work changes the economics. Decisions pile up, and an early guess shapes every later step. You are not there to answer questions. The agent cannot see what is in your head or your inbox. And without a finish line it tends to stop too early or keep polishing forever."
+    },
+    {
+      "type": "prompt",
+      "heading": "The stop-and-ask clause",
+      "label": "Brief excerpt",
+      "text": "Decide these yourself and note them in the report:\n- spelling differences in names\n- which of two near-identical rows to keep\n\nStop and ask me before continuing if:\n- more than 20 rows have no booking reference\n- the two files seem to cover different events\n- you would need to change an original file\n\nIf one row has you stuck, mark it unmatched and keep going. Do not stop the whole job for a single row.",
+      "notes": [
+        "Small calls: decide and record",
+        "Big calls: stop and ask",
+        "Says what to do when stuck"
+      ],
+      "narration": "This is the part people leave out, and it cuts both ways. Without it, some agents stop at every small doubt, and others plough straight through a problem that should have ended the run. So sort the decisions in advance. Small, reversible calls: make them and write them down. Big ones: stop and ask. And say what to do when one item is stuck, so a single bad row does not halt three hundred."
+    },
+    {
+      "type": "table",
+      "heading": "What to ask for in the final report",
+      "columns": ["Ask for", "So you can"],
+      "rows": [
+        ["What was done, with counts", "Check it against the size of the job"],
+        ["What was not done, and why", "See the gaps instead of discovering them later"],
+        ["Assumptions and judgment calls", "Overrule the ones you disagree with"],
+        ["How it checked the result", "Decide how much to spot-check yourself"]
+      ],
+      "narration": "The report is how you review an hour of work in two minutes, so specify it. Ask for counts, because numbers that do not add up are the fastest warning sign. Ask what was left undone, and why. Ask for assumptions, and for how the agent checked its own work. Then check a sample yourself. A report is a claim about the work, and a confident one can still be wrong."
+    },
+    {
+      "type": "steps",
+      "heading": "Before you walk away",
+      "steps": [
+        { "title": "Write the six parts", "text": "Goal, context, constraints, done, report, stop and ask." },
+        { "title": "Ask for questions first", "text": "Have the agent list anything unclear before it starts." },
+        { "title": "Read its restatement", "text": "If its summary of the job is off, fix the brief now." },
+        { "title": "Then let it run", "text": "Come back at the report, or when it stops to ask." }
+      ],
+      "narration": "One habit before you leave it running. Ask the agent to restate the job and list its questions first. A wrong restatement costs you thirty seconds now instead of an afternoon later. And scale the effort to the task. A five minute job needs two sentences. A brief earns its length when the agent will work for a long stretch, touch real files, or make calls you would want a say in."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A long task needs a brief: the agent fills every gap alone",
+        "Six parts: goal, context, constraints, done, report, stop and ask",
+        "Small decisions it makes and records. Big ones it brings to you",
+        "Have it restate the job before it starts"
+      ],
+      "narration": "So. A long task needs a brief, because the agent fills every gap alone. Six parts: goal, context, constraints, done, report, and when to stop and ask. Sort the decisions into ones it makes and records, and ones it brings to you. Have it restate the job before it starts. Now write one: the exercise gives you a one-liner to turn into a real brief."
+    }
+  ],
+  "takeaways": [
+    "An agent on a long task makes every unstated decision itself, so the brief must close the gaps in advance.",
+    "A full brief has six parts: goal, context, constraints, what done means, what to report, when to stop and ask.",
+    "Sort decisions ahead of time: small reversible ones it makes and records, big ones it brings to you.",
+    "Ask for a restatement before it starts and a report with counts, gaps and assumptions at the end."
+  ],
+  "template": {
+    "title": "Agent brief",
+    "body": "GOAL\n[WHAT YOU WANT ACHIEVED, AND WHY IT MATTERS]\n\nCONTEXT\n[FILES, SOURCES AND BACKGROUND THE AGENT CANNOT WORK OUT ALONE]\n\nCONSTRAINTS\n[WHAT IT MAY TOUCH, WHAT IT MUST NOT, LIMITS ON TIME OR SCOPE]\n\nDONE MEANS\n[A FINISH LINE THE AGENT CAN CHECK ITSELF]\n\nREPORT BACK\nWhat you did, with counts. What you did not do, and why. Assumptions you made. How you checked the result. [ANY SPECIFIC FORMAT]\n\nSTOP AND ASK IF\n[CONDITIONS WHERE CONTINUING WOULD BE RISKY OR WASTEFUL]\nFor smaller doubts, decide, note it in the report and keep going.\n\nBefore starting, restate the job in three sentences and list any questions."
+  },
+  "exercise": {
+    "task": "Think of a job you would hand to an agent or a capable assistant for an hour: tidying a folder, comparing options, cleaning a spreadsheet. Write the full six-part brief with the template, or expand the starter. Then paste it into any AI chat and ask it to act as the agent: restate the job, list every question it would need answered, and name the decision it is most likely to get wrong. Revise the brief until the question list is short.",
+    "starter": "One-liner to expand into a brief: Go through our shared drive and clean up the client folders.",
+    "checklist": [
+      "The goal includes the reason the work matters",
+      "Done is something the agent could check without you",
+      "Constraints name what must not be changed, sent or deleted",
+      "There are at least two stop-and-ask conditions",
+      "After your revision, the AI's list of questions got shorter"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You brief an agent: \"Clean up the customer spreadsheet.\" It deletes 40 rows it judged to be duplicates. Which addition to the brief would most directly have prevented this?",
+      "options": [
+        "A role, such as \"you are a data expert\"",
+        "A request to work as quickly as possible",
+        "A constraint: flag duplicates, do not delete rows",
+        "A longer account of the company and its customer history"
+      ],
+      "answer": 2,
+      "why": "The agent had to decide for itself what cleaning up allowed. A constraint that names what it must not do closes that gap; a role or more background does not."
+    },
+    {
+      "q": "Which statement of done gives an agent a finish line it can check on its own?",
+      "options": [
+        "The research should be thorough, complete and well organised",
+        "Stop when you feel you have enough material",
+        "Do a really good job on all of the suppliers",
+        "All 12 suppliers have a price, a lead time and a source"
+      ],
+      "answer": 3,
+      "why": "It is countable and verifiable: the agent can look at its own output and see whether all 12 rows are filled. The others depend on a feeling."
+    },
+    {
+      "q": "An agent halts a 200-file job at file 3 to ask whether a typo in a file name matters. What should you add to the brief?",
+      "options": [
+        "For small doubts: decide, note it in the report, keep going",
+        "Never stop to ask me anything, whatever happens",
+        "IMPORTANT: file names are critical, so be careful",
+        "Please think harder about each file before you act"
+      ],
+      "answer": 0,
+      "why": "Sorting decisions in advance tells the agent which calls are its own to make. A blanket ban on asking would also silence the questions you do want."
+    }
+  ]
+}

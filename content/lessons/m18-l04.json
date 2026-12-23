@@ -1,0 +1,145 @@
+{
+  "id": "m18-l04",
+  "title": "Context and Knowledge",
+  "summary": "Give an assistant the facts it needs, label and date them, and define what it does when a question goes beyond them.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Context and Knowledge",
+      "sub": "The model knows plants. It does not know your shop.",
+      "narration": "A customer asks Fernhill's assistant whether the shop offers gift wrapping. The assistant replies warmly that yes, it is available at checkout for a small fee. It sounds right. Plenty of shops work that way. Fernhill does not offer gift wrapping at all. The model knows a great deal about plant shops in general and nothing about this one, so it filled the gap with a plausible guess."
+    },
+    {
+      "type": "bullets",
+      "heading": "Three kinds of facts an assistant needs",
+      "items": [
+        "The business: what you sell, where you deliver, how to reach you",
+        "The policies: returns, guarantees, prices, deadlines",
+        "The audience: who is asking and what they already know"
+      ],
+      "narration": "So you supply the facts. Facts about the business: what it sells, where it delivers, how to reach a person. Policies: the returns window, the guarantee, the delivery charge. And facts about the audience, because knowing that most customers are beginners changes how every answer is pitched. To collect them, list the questions customers ask most and write down what a new employee would need to know to answer each one."
+    },
+    {
+      "type": "prompt",
+      "heading": "Fernhill's facts section",
+      "label": "System prompt",
+      "text": "# Shop facts (last reviewed 3 March)\nDelivery area: mainland Great Britain only.\nDelivery time: 2 to 4 working days.\nDelivery cost: £4.95, free on orders over £50.\nGuarantee: if a plant arrives damaged or dies within 30 days of delivery, we replace or refund it. We need a photo and the order number.\nReturns: unused pots and accessories within 30 days. Plants cannot be returned.\nTeam: help@fernhill.example, Monday to Friday, 9am to 5pm. Replies within one working day.\nCustomers: mostly beginners. Many are buying gifts.",
+      "notes": [
+        "A heading that rules can refer to by name",
+        "One fact per line, each with a label",
+        "A review date shows how fresh it is"
+      ],
+      "narration": "Here is Fernhill's facts section. Look at the shape before the content. It has a heading, so rules elsewhere can refer to it by name. Each fact sits on its own line with a label in front, which makes it easy to find and easy to update. There is a review date at the top. And the content is deliberately plain: short statements a new employee could read in a minute."
+    },
+    {
+      "type": "table",
+      "heading": "Where should a fact live?",
+      "columns": ["Fact", "How often it changes", "Where it lives"],
+      "rows": [
+        ["Returns policy", "Rarely", "In the system prompt"],
+        ["Delivery prices", "Now and then", "In the prompt, with a review date"],
+        ["Stock levels", "Hourly", "A tool the assistant calls"],
+        ["Order status", "Constantly", "A tool the assistant calls"],
+        ["Care guides for 300 plants", "Rarely, but too big", "A knowledge base it can search"]
+      ],
+      "narration": "Not every fact belongs in the prompt. Sort them by how often they change. Stable facts, such as the returns policy, go straight in. Facts that change daily, such as stock or the status of an order, should never be typed into a prompt. The assistant looks those up with a tool. And a large library, such as hundreds of care guides, belongs in a knowledge base that is searched when needed."
+    },
+    {
+      "type": "bigidea",
+      "text": "A stale fact is worse than a missing one.",
+      "sub": "The assistant will state last year's price with complete confidence.",
+      "narration": "When a fact is missing, a well-briefed assistant can say it does not know. When a fact is out of date, the assistant cannot tell. It will quote last spring's delivery charge to every customer, politely and confidently, until someone complains. So treat the facts section like a price list in a shop window. Somebody owns it, it carries a date, and when the policy changes, the prompt changes the same day."
+    },
+    {
+      "type": "compare",
+      "heading": "When the facts run out",
+      "left": {
+        "label": "No instruction",
+        "text": "Customer: Do you offer gift wrapping?\n\nAssistant: Yes! You can add gift wrapping at checkout for a small fee, and we'll include a handwritten note."
+      },
+      "right": {
+        "label": "With a run-out rule",
+        "text": "Customer: Do you offer gift wrapping?\n\nAssistant: I don't have any information about gift wrapping, so I can't promise it. I can pass the question to our team, who reply within one working day. Would you like me to?"
+      },
+      "verdict": "The rule: if it is not in Shop facts, say so and offer the team. Do not guess.",
+      "narration": "Now the most important line in this section: what to do when the facts run out. Without it you get the reply on the left: an invented service. Models can state false things fluently, and a helpful-sounding guess is their natural move. On the right, the assistant has been told that anything about Fernhill missing from the shop facts is unknown. So it says so, and offers a route to someone who knows."
+    },
+    {
+      "type": "prompt",
+      "heading": "Drawing the line",
+      "label": "System prompt",
+      "text": "# How to use these facts\nFor anything about Fernhill itself (prices, delivery, policies, services, stock), use only Shop facts and tool results. If the answer is not there, say you do not have that information and offer to pass the question to the team. Do not fill gaps with what shops usually do.\n\nFor general plant care (watering, light, repotting), you may use your own knowledge. Say that it is general guidance, since every home is different.",
+      "notes": [
+        "Shop questions: supplied facts only",
+        "Plant care: general knowledge is allowed"
+      ],
+      "narration": "Here is how Fernhill words it. It draws a line between two kinds of question. For anything about the shop itself, the assistant may use only the supplied facts and what its tools return. For general plant care, it may use what the model already knows, and it says this is general guidance. Decide where that line sits for your own assistant. Otherwise the model draws it wherever it likes."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Supply business facts, policies and audience",
+        "Label facts, date them and give them an owner",
+        "Fast-changing facts belong in tools, not the prompt",
+        "Say what to do when the facts run out"
+      ],
+      "narration": "To recap. The model knows the world in general and your organization not at all, so give it the business facts, the policies and a picture of the audience. Label them, date them, and keep fast-changing data in tools. Then say exactly what to do when a question goes beyond what you supplied. In the exercise you will build a facts section and test it with a question it cannot answer."
+    }
+  ],
+  "takeaways": [
+    "The model knows your field in general and your organization not at all. Supply the facts.",
+    "Put each fact on a labeled line under a heading, with a review date and an owner.",
+    "Stable facts go in the prompt. Fast-changing data comes from tools; large libraries from search.",
+    "Tell the assistant what to do when the facts run out, or it will guess plausibly."
+  ],
+  "template": {
+    "title": "Facts section with a run-out rule",
+    "body": "# Facts about [ORGANIZATION] (last reviewed [DATE], owner [NAME])\n[LABEL]: [FACT]\n[LABEL]: [FACT]\n[LABEL]: [FACT]\nWho you are talking to: [AUDIENCE AND WHAT THEY TYPICALLY KNOW]\n\n# How to use these facts\nFor anything about [ORGANIZATION] itself, such as [PRICES, POLICIES, SERVICES], use only the facts above and tool results. If the answer is not there, say you do not have that information and [WHERE TO SEND THE PERSON]. Do not guess from what similar organizations usually do.\nFor [TOPICS WHERE GENERAL KNOWLEDGE IS FINE], you may use general knowledge. Say that it is general guidance."
+  },
+  "exercise": {
+    "task": "Choose an organization you know well: your employer, a club, a local cafe. Write a facts section for its assistant with six to ten labeled facts and a review date, plus a run-out rule. Send it as standing instructions at the start of a new chat. Ask one question the facts answer, then one they do not, such as whether there is parking. Check that the assistant admits the gap and does not invent an answer.",
+    "checklist": [
+      "Each fact is on its own line with a short label",
+      "The section has a heading and a review date",
+      "No fast-changing data such as stock or live prices is typed in",
+      "The run-out rule says what to tell the person and where to send them",
+      "The unanswerable question got an honest admission, not a guess"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A hotel's assistant prompt includes tonight's room availability, typed in by the manager each morning. What is the better design?",
+      "options": [
+        "Type the availability in twice a day instead",
+        "Put availability at the very top of the prompt",
+        "Tell the assistant availability may be wrong",
+        "Have the assistant check availability with a tool"
+      ],
+      "answer": 3,
+      "why": "Availability changes through the day, so any typed-in value goes stale. Fast-changing data should be looked up live, and the prompt should hold only stable facts."
+    },
+    {
+      "q": "A bakery's assistant is asked whether the cakes are nut-free. The facts section does not mention allergens. Which instruction leads to the safest reply?",
+      "options": [
+        "Answer every question confidently so that customers learn to trust you",
+        "If a fact about the bakery is not listed, say so and give our number",
+        "Use your general knowledge of how bakeries usually work",
+        "Avoid talking about ingredients under any circumstances"
+      ],
+      "answer": 1,
+      "why": "An explicit run-out rule gives the assistant an honest move. Without it, the model tends to produce a plausible guess, which is dangerous for an allergy question."
+    },
+    {
+      "q": "Why put a review date and an owner on the facts section?",
+      "options": [
+        "The model follows dated instructions more strictly than undated ones",
+        "Dates make the prompt shorter and cheaper to run",
+        "The assistant cannot tell when a fact has gone stale",
+        "A model will not accept a prompt without an owner"
+      ],
+      "answer": 2,
+      "why": "The assistant repeats whatever the prompt says with equal confidence. Only a human process, with a date and a responsible person, catches facts that are out of date."
+    }
+  ]
+}

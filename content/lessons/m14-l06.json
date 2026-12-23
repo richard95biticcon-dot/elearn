@@ -1,0 +1,142 @@
+{
+  "id": "m14-l06",
+  "title": "Classifying and Tagging at Scale",
+  "summary": "Sort hundreds of items into categories reliably with defined labels, an example for each, an Other label and a spot-check before you trust the batch.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Classifying and Tagging at Scale",
+      "sub": "Clear labels, an honest \"Other\", and a sample you check yourself.",
+      "narration": "Asha manages a public library, and this year's survey brought in fourteen hundred written comments. Nobody has time to read them all, so she asks her assistant to sort them into themes. It does, quickly. Then she reads twenty at random. A complaint about slow wifi is filed under building. So is a compliment for the children's librarian. The sorting was fast, and she has no idea how much of it to believe."
+    },
+    {
+      "type": "bullets",
+      "heading": "Why bare label names fail",
+      "items": [
+        "A label name means one thing to you and several to the model",
+        "With no \"Other\", every item is forced into the nearest label",
+        "At scale, mistakes stay invisible unless you look for them"
+      ],
+      "narration": "Three things went wrong. The label names were hers, and the model had to guess where the edges were. Is wifi part of the building or a digital service? Second, there was nowhere to put a comment that fit no theme, so each one was pushed into the nearest box. Third, across fourteen hundred rows, errors do not announce themselves. You only find them by looking on purpose, with a sample."
+    },
+    {
+      "type": "table",
+      "heading": "A label needs a definition and an edge",
+      "columns": ["Label", "Covers", "Does not cover"],
+      "rows": [
+        ["Hours", "When branches are open or closed", "Times of events"],
+        ["Digital", "Wifi, e-books, website, app, public computers", "The printed collection"],
+        ["Building", "Seating, noise, toilets, heating, access", "Wifi and computers"],
+        ["Staff", "Helpfulness, knowledge and attitude of staff", "How many staff are on duty"],
+        ["Other", "Anything that fits no label above", "Comments a label clearly fits"]
+      ],
+      "narration": "Start with definitions. For each label, write what it covers and, just as useful, what it does not. That third column is where you settle the border disputes in advance: wifi goes to digital services, and event times do not count as opening hours. Keep the list short enough that you could apply it yourself without looking anything up. If you cannot tell two labels apart, the model cannot either."
+    },
+    {
+      "type": "prompt",
+      "heading": "Examples for every label",
+      "label": "Prompt",
+      "text": "Labels: Hours, Collection, Digital, Building, Staff, Other.\n(Definitions from the table go here.)\n\nExamples:\n\"Closed every time I finish work\" -> Hours\n\"Never enough copies of new novels\" -> Collection\n\"Wifi drops in the study room\" -> Digital\n\"Too cold to sit and read in winter\" -> Building\n\"Maria at the desk found me three books\" -> Staff\n\"Parking nearby costs too much\" -> Other\n\"Love this place!\" -> Other\n\nRules:\n- Exactly one label per comment. If two fit, choose the main point.\n- Use Other when no label clearly fits. Do not stretch a label.\n- Output one line per comment: ID, label.",
+      "notes": [
+        "At least one example per label",
+        "Other gets examples too, including vague praise",
+        "A tie-break rule and a fixed output line"
+      ],
+      "narration": "Next, examples. The model imitates them closely, so give at least one per label and make them sound like the real comments: short and informal. Include examples for the other label as well, such as the vague praise near the bottom. Without them, the model may treat that label as a last resort and avoid it. Add a tie-break rule for comments that touch two themes. And fix the output shape, so the results paste straight back into the spreadsheet."
+    },
+    {
+      "type": "bigidea",
+      "text": "\"Other\" is a pressure valve. Without it, every label slowly fills with things that do not belong.",
+      "sub": "A large Other pile is information: a label is probably missing.",
+      "narration": "The other label deserves a moment. Without it, the model must force every item somewhere, and your counts fill up with things that do not belong. With it, the misfits collect in one place where you can read them. If that pile grows large, read it. You will often find a theme you did not anticipate, such as parking. Add that label and run again."
+    },
+    {
+      "type": "steps",
+      "heading": "Spot-check before you trust the batch",
+      "steps": [
+        { "title": "Run a pilot", "text": "Tag the first 50 items only." },
+        { "title": "Read every result", "text": "Mark each label you would have chosen differently." },
+        { "title": "Find the pattern", "text": "Disagreements usually cluster on one or two borders." },
+        { "title": "Fix and rerun", "text": "Sharpen that definition or add an example, then test again." },
+        { "title": "Then scale", "text": "Run the rest in batches with the identical prompt." }
+      ],
+      "narration": "Now the step that makes the result trustworthy. Before running fourteen hundred comments, run fifty. Read every one and mark where you disagree with the label. Disagreements usually cluster on one or two borders, which shows you which definition to sharpen or where to add an example. Rerun the pilot until you are satisfied. Then process the rest in batches with the identical prompt, so comment nine hundred is judged by the same rules as comment nine."
+    },
+    {
+      "type": "bullets",
+      "heading": "After the batch",
+      "items": [
+        "Pull a random sample from the finished results and check it",
+        "Report in round terms: \"about a third mention hours\"",
+        "Keep the prompt with the data so the run can be repeated"
+      ],
+      "narration": "When the batch is done, check once more. Pull a random sample from across the finished results, perhaps thirty rows, and count how many labels you would change. One or two, and the totals are good enough for spotting themes. Many, and you go back to the definitions. Either way, describe the results honestly. About a third of comments mention hours is a fair claim. A figure with a decimal point is not."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Define every label, including what it does not cover",
+        "Give examples for each label, and for Other",
+        "Pilot on a small set and read every result",
+        "Sample the finished batch before you quote numbers"
+      ],
+      "narration": "To recap. Define every label, including what it does not cover. Give examples for each one, including the other label. Pilot on a small set and read every result before you scale. Then sample the finished batch before you quote any numbers. In the exercise you will tag thirty items of your own and count your disagreements."
+    }
+  ],
+  "takeaways": [
+    "Label names are not definitions. Say what each label covers and what it does not.",
+    "Give at least one realistic example per label, including the Other label.",
+    "Other catches the misfits. A large Other pile usually means a label is missing.",
+    "Pilot on a small set, read every result, then sample the finished batch before reporting numbers."
+  ],
+  "template": {
+    "title": "Tagging with definitions and Other",
+    "body": "Assign each item below exactly one label.\n\nLabels:\n- [LABEL 1]: covers [WHAT IT INCLUDES]. Does not cover [NEAREST CONFUSION].\n- [LABEL 2]: covers [WHAT IT INCLUDES]. Does not cover [NEAREST CONFUSION].\n- [ADD MORE LABELS THE SAME WAY]\n- Other: fits none of the labels above. Use it instead of stretching a label.\n\nExamples:\n\"[REAL ITEM]\" -> [LABEL 1]\n\"[REAL ITEM]\" -> [LABEL 2]\n\"[REAL ITEM THAT FITS NOTHING]\" -> Other\n\nRules:\n- If two labels fit, choose [TIE-BREAK RULE].\n- Output one line per item: ID, label. No explanations.\n\nItems:\n[PASTE ITEMS, EACH WITH AN ID]"
+  },
+  "exercise": {
+    "task": "Gather 30 short items you could sort: emails in your inbox, customer comments, expense descriptions or notes from a project. Number them. Write a tagging prompt with four to six labels, a definition for each, one example per label and an Other label. Run it, read all 30 results and count how many labels you disagree with. Then sharpen one definition or add one example and run it again.",
+    "checklist": [
+      "Each label has a definition, and at least one says what it does not cover",
+      "There is an example for every label, including Other",
+      "The output came back as one ID and one label per item",
+      "You read every result and counted your disagreements",
+      "You changed one definition or example and compared the second run"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You tag 2,000 support tickets with five labels and no Other option. Later you find that many tickets tagged Billing are really about a login bug. What is the likeliest cause?",
+      "options": [
+        "The model was not told to act as a support expert",
+        "Tickets that fit no label went into the nearest one",
+        "Two thousand tickets is more than tagging can handle",
+        "The labels were listed in the wrong order in the prompt"
+      ],
+      "answer": 1,
+      "why": "With no Other label and no label for login problems, the model has to put those tickets somewhere. They land in whichever label seems closest."
+    },
+    {
+      "q": "Before running a tagging prompt on 5,000 product reviews, what is the most valuable step?",
+      "options": [
+        "Tag about 50 first and check each label yourself",
+        "Ask the model to rate its confidence in the label scheme",
+        "Add an instruction at the top to be extremely accurate",
+        "Double the number of labels so every review fits one exactly"
+      ],
+      "answer": 0,
+      "why": "A pilot you read yourself shows where the definitions are unclear while it is still cheap to fix. Errors spread across 5,000 rows are much harder to find."
+    },
+    {
+      "q": "After a batch run, more than a quarter of the items are tagged Other. What does that most likely tell you?",
+      "options": [
+        "The model is being lazy and needs firmer wording",
+        "The Other label should be removed from the scheme",
+        "The batch was too large and should be rerun unchanged",
+        "The scheme is missing a label; read the Other pile"
+      ],
+      "answer": 3,
+      "why": "Other collects what the scheme does not cover. When it is large, reading it usually reveals a theme that deserves a label of its own."
+    }
+  ]
+}

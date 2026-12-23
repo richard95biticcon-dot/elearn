@@ -1,0 +1,144 @@
+{
+  "id": "m20-l05",
+  "title": "Stage 4: Add Structure and an Output Contract",
+  "summary": "Organize a growing prompt into named sections and write an output contract that fixes the exact shape of the result on every run.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Stage 4: Add Structure and an Output Contract",
+      "sub": "Sections for the prompt. A fixed shape for the result.",
+      "narration": "Version two of Dana's prompt writes good theme entries. But run it three weeks in a row and you get three different reports. One opens with a summary paragraph. One has seven themes. One ends in a table. Dana cannot compare this week with last week. Meanwhile the prompt itself has become a pile of paragraphs that is getting hard to edit. Stage four fixes both problems."
+    },
+    {
+      "type": "diagram",
+      "heading": "One section per job",
+      "layout": "stack",
+      "nodes": [
+        { "label": "Purpose", "sub": "What this prompt produces, in one sentence" },
+        { "label": "Background", "sub": "Product, readers, what a theme is" },
+        { "label": "How to work", "sub": "The steps, in order" },
+        { "label": "Examples", "sub": "Two varied theme entries" },
+        { "label": "Output contract", "sub": "Exact headings, fields and limits" },
+        { "label": "Weekly message", "sub": "Feedback in tags, then a one-line request" }
+      ],
+      "caption": "Standing instructions on top. The material that changes each week arrives last.",
+      "narration": "First, structure. Dana sorts the prompt into sections, each with one job and a plain name: purpose, background, how to work, examples, output contract. These are her standing instructions, saved once. The part that changes every week, the feedback, arrives in a separate message, fenced in tags and followed by a one-line request. When a bug appears, she knows which section to open, and an edit in one place is less likely to disturb another."
+    },
+    {
+      "type": "prompt",
+      "heading": "Version 3: the skeleton",
+      "label": "Prompt v3",
+      "text": "# Purpose\nTurn one week of Joblark customer feedback into a short insights report.\n\n# Background\n[stage 3: product, readers, what a theme is]\n\n# How to work\n1. Read every item inside the feedback tags.\n2. Group items into themes. Label each by type and area.\n3. Rank themes by number of mentions.\n4. Pick one word-for-word quote per theme.\n\n# Examples\n[stage 3: two theme entries, in example tags]\n\n# Output contract (next slide)",
+      "notes": [
+        "Plain headings mark the sections; tags work too",
+        "Steps are numbered because order matters",
+        "Stage 3 content moves in unchanged"
+      ],
+      "narration": "Here is the skeleton of version three. The context and examples from stage three move in unchanged, under their own headings. The new part is how to work: four numbered steps, numbered because order matters. Dana marks sections with simple headings. Tags would work as well. What matters is that each section is clearly fenced and consistently named. One section is still empty here, and it is the important one."
+    },
+    {
+      "type": "prompt",
+      "heading": "The output contract",
+      "label": "Output contract",
+      "text": "# Output contract\nUse exactly these headings, in this order:\n\nJoblark feedback: week of [date]\nItems read: [total], with a count per source\n\nTop themes\nUp to 5, most mentions first. For each:\nTheme name\nType | Area | Mentions\nOne-sentence summary\nOne quote, word for word, with source and date\nNext step: one action the team could start Monday\n\nType: Bug, Request, Confusion or Praise. Area: Calendar, Mobile app, Reminders, Quotes, Billing or Other.\nUnder 400 words. No introduction, no closing remarks.",
+      "notes": [
+        "Exact headings make weeks comparable",
+        "Fixed labels keep bugs and requests apart",
+        "Limits cover criterion 3 of the spec"
+      ],
+      "narration": "This is the output contract. It names the exact headings and their order. It lists the fields inside each theme entry. It fixes the vocabulary: a theme is a bug, a request, a confusion or praise, and nothing else. And it sets limits: up to five themes, under four hundred words, no introduction. Each line maps to the spec. Fixed headings make weeks comparable. Fixed labels keep bugs and requests apart."
+    },
+    {
+      "type": "compare",
+      "heading": "A format wish versus a contract",
+      "left": { "label": "Format wish", "text": "Format it as a clear, well-organized report with the key themes and supporting details." },
+      "right": { "label": "Output contract", "text": "Use exactly these headings, in this order.\nUp to 5 themes, most mentions first.\nEach theme: name, type, area, mentions, one-sentence summary, one quote, next step.\nType is one of: Bug, Request, Confusion, Praise.\nUnder 400 words. No introduction." },
+      "verdict": "The left side lets the model pick a shape on every run. The right side decides it once.",
+      "narration": "Compare the contract with what most people write. Clear and well organized is a wish. The model will honor it in a different way each time, because many layouts are clear and well organized. A contract removes the choice. It also serves whatever comes after the model. Dana pastes the report into the team wiki, and later she may want a script to pull out the counts. Both depend on the shape holding still."
+    },
+    {
+      "type": "bullets",
+      "heading": "A contract has costs",
+      "items": [
+        "A rigid form gets filled in, even when nothing fits",
+        "Say up to 5, not exactly 5, to avoid padding",
+        "Once others rely on the shape, change it deliberately",
+        "Loose tasks such as brainstorming rarely need one"
+      ],
+      "narration": "A contract has a cost. Models follow instructions closely, so a rigid form tends to get filled in, even when the material does not fit. Ask for exactly five themes in a week that has two, and you may get three weak ones. That is why Dana's contract says up to five. It is also why the next stage exists: every slot raises the question of what happens when there is nothing to put in it."
+    },
+    {
+      "type": "bigidea",
+      "text": "Structure makes a prompt easy to change. A contract makes its output safe to depend on.",
+      "sub": "Same kind of input, same shape of output, every run.",
+      "narration": "So stage four makes two things dependable. Sections make the prompt maintainable: you or a colleague can change one part without rereading the whole. The contract makes the output dependable: the same shape on every run, so people and tools downstream can rely on it. Dana runs her test week three more times and gets three reports with the same headings."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Give each section of the prompt one job and a plain name",
+        "Keep standing instructions apart from the changing input",
+        "Write the output as a contract: headings, fields, labels, limits",
+        "Allow for empty slots so the form is not padded"
+      ],
+      "narration": "To recap. Sort the prompt into named sections with one job each, and keep standing instructions apart from the input that changes. Write the output as a contract: exact headings, the fields in each part, a fixed set of labels, and limits. Leave room for slots that may be empty. In the exercise you will restructure your own prompt and write its contract."
+    }
+  ],
+  "takeaways": [
+    "Sort a growing prompt into named sections, one job each, so it stays easy to change.",
+    "Keep standing instructions separate from the input that changes on each run.",
+    "An output contract fixes headings, fields, label vocabulary and limits.",
+    "Rigid forms get filled in. Write 'up to' and plan for slots that may be empty."
+  ],
+  "template": {
+    "title": "Sectioned prompt with output contract",
+    "body": "# Purpose\n[WHAT THIS PROMPT PRODUCES, IN ONE SENTENCE]\n\n# Background\n[CONTEXT FROM STAGE 3]\n\n# How to work\n1. [FIRST STEP]\n2. [SECOND STEP]\n3. [THIRD STEP]\n\n# Examples\n<example>\n[EXAMPLE OUTPUT]\n</example>\n\n# Output contract\nUse exactly these headings, in this order:\n[HEADING 1]\n[HEADING 2]\nFor each [ITEM], give: [FIELD], [FIELD], [FIELD].\n[LABEL NAME] is one of: [ALLOWED VALUES].\nLimits: up to [NUMBER] items, under [NUMBER] words.\nNo introduction and no closing remarks.\n\nThe input arrives in the next message inside <input> tags."
+  },
+  "exercise": {
+    "task": "Restructure the prompt you have been building, or start from the weak format line below. Sort the content into named sections with one job each. Then write an output contract: exact headings in order, the fields inside each part, any fixed labels, and limits. Run it three times on the same input and check whether the three outputs now share one shape.",
+    "starter": "Give me a clear, well-organized summary of the meeting with the key points and next steps.",
+    "checklist": [
+      "Every section of your prompt has one job and a plain heading",
+      "The changing input is fenced off from the standing instructions",
+      "The contract names exact headings and their order",
+      "Any label has a fixed list of allowed values",
+      "Three runs on the same input produce the same headings"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A weekly status prompt says 'Format the update clearly.' Each week the layout differs, and a colleague's script that reads the update keeps breaking. What is the best fix?",
+      "options": [
+        "Add the word 'consistently' to the format sentence",
+        "Ask the model to be more careful with its formatting",
+        "Specify exact headings, their order and the fields under each",
+        "Run the prompt twice and keep the tidier of the two results"
+      ],
+      "answer": 2,
+      "why": "The script needs a shape that holds still. Only an explicit contract removes the model's freedom to choose a new layout on each run."
+    },
+    {
+      "q": "Your contract says 'List exactly 5 risks.' On a small project the model returns two real risks and three far-fetched ones. Which change addresses the cause?",
+      "options": [
+        "Change it to 'up to 5 risks' and say that fewer is fine",
+        "Add 'NEVER invent risks' in capital letters",
+        "Raise the number to 10 so real risks are not missed",
+        "Remove the risk section from the contract entirely"
+      ],
+      "answer": 0,
+      "why": "A rigid slot gets filled. Allowing fewer removes the pressure to pad, which is what produced the far-fetched risks."
+    },
+    {
+      "q": "Why keep standing instructions in their own sections, separate from the input that changes on every run?",
+      "options": [
+        "Models read only the first section of a prompt with any care",
+        "You can change one part safely, and the model can tell rules from material",
+        "Separate sections reduce the number of tokens the model uses",
+        "Chat tools reject prompts that mix instructions with data"
+      ],
+      "answer": 1,
+      "why": "Clear separation makes the prompt easier to maintain and debug, and helps the model distinguish what to follow from what to work on."
+    }
+  ]
+}

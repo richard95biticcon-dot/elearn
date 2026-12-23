@@ -1,0 +1,146 @@
+{
+  "id": "m21-l09",
+  "title": "Human-in-the-Loop Checkpoints",
+  "summary": "Place human review just before expensive or irreversible steps, and design a review card so the right decision takes seconds.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Human-in-the-Loop Checkpoints",
+      "sub": "Put a person where a mistake cannot be undone, and make the review fast.",
+      "narration": "Bram's small design studio automated its payment reminders. A workflow reads the overdue invoices, drafts a polite nudge for each client and sends it. It worked for three weeks. Then a stern third reminder went to his biggest client, who had agreed an extension with Bram by phone. The draft itself was fine. Sending it was the mistake, and a sent email cannot be unsent."
+    },
+    {
+      "type": "diagram",
+      "heading": "Where the checkpoint goes",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Overdue invoices", "sub": "The list for this week" },
+        { "label": "Draft reminders", "sub": "One email per client" },
+        { "label": "Triage", "sub": "Routine, or needs a look?" },
+        { "label": "Human checkpoint", "sub": "Approve, edit or hold" },
+        { "label": "Send", "sub": "Cannot be undone" }
+      ],
+      "caption": "The checkpoint sits just before the step that cannot be taken back.",
+      "narration": "A human checkpoint is a planned pause where a person approves, edits or stops the work before it continues. Placement is the first design decision. In Bram's workflow, drafting is harmless. A bad draft costs nothing until it leaves. So the checkpoint sits just before sending, and a triage step decides which drafts need his eyes at all."
+    },
+    {
+      "type": "table",
+      "heading": "Where a person belongs",
+      "columns": ["Checkpoint", "Reason", "Example"],
+      "rows": [
+        ["Before irreversible actions", "There is no undo", "Send, pay, publish, delete"],
+        ["Where mistakes are expensive", "One error outweighs the review time", "A key client, a legal notice"],
+        ["Where a person knows more", "Context that is not in the data", "An extension agreed by phone"],
+        ["Not everywhere", "Attention runs out", "Routine first reminders"]
+      ],
+      "narration": "Where does a person belong? Before actions you cannot undo: sending, paying, publishing, deleting. Where one mistake costs more than all the reviewing would. And where a person knows something the data does not, like a phone call that was never logged. The last row matters as much. Checkpoints do not belong everywhere, because attention is limited and it runs out."
+    },
+    {
+      "type": "bigidea",
+      "text": "A checkpoint that is slow to review turns into a rubber stamp.",
+      "sub": "Send fewer items to the human, and make each one quick to judge.",
+      "narration": "Here is the trap. If Bram must open forty drafts every morning and read each one with care, by Friday he is clicking approve without reading. The checkpoint still exists on paper, and it now gives false comfort. There are two fixes, and you want both. Send fewer items to the human. And make each item quick to judge."
+    },
+    {
+      "type": "prompt",
+      "heading": "A step that prepares the decision",
+      "label": "Review card prompt",
+      "text": "<record>\n[invoice and payment history]\n</record>\n<draft>\n[reminder email]\n</draft>\n\nPrepare a review card for the owner, in this layout:\n\nACTION IF APPROVED: one line.\nRISK: routine, or needs a look. It needs a look if this is a third reminder, the amount is over 2,000 dollars, or a payment arrived in the last 7 days.\nWHY: the facts behind the risk label, with dates and amounts.\nUNSURE: anything you could not confirm from the record.\nDRAFT: the email, unchanged.",
+      "notes": [
+        "The decision comes first, the draft last",
+        "Risk rules are written down",
+        "\"Unsure\" gives doubt a place to go"
+      ],
+      "narration": "This step does not decide anything. It prepares the decision. For each draft it builds a review card. The action comes first, in one line. The risk label follows written rules, so it is not left to a vague impression. Then the facts behind the label, and a slot for anything it could not confirm. The draft itself comes last."
+    },
+    {
+      "type": "prompt",
+      "heading": "What Bram sees",
+      "label": "Review card",
+      "text": "ACTION IF APPROVED: send a third reminder to Halvorsen Design for invoice 1187, 4,600 dollars, 41 days overdue.\nRISK: needs a look.\nWHY: third reminder. Amount over 2,000. Part payment of 1,000 received 3 days ago.\nUNSURE: the record has a note, \"spoke to client 12 March\", with no details.\nDRAFT: Dear Ms Halvorsen, this is our third reminder that invoice 1187 remains unpaid...",
+      "notes": [
+        "Four lines are enough to decide",
+        "The unlogged call shows up as a doubt"
+      ],
+      "narration": "And here is a card. Bram reads four short lines. Third reminder, large amount, a part payment three days ago, and a note about a phone call with no details. He holds it and calls the client. That took about ten seconds. The routine cards, first reminders for small amounts, he skims as a batch. His attention goes where a mistake would cost the most."
+    },
+    {
+      "type": "bullets",
+      "heading": "Fast to review, and still real",
+      "items": [
+        "Lead with what happens if you approve",
+        "Put the evidence next to the claim: dates, amounts, quotes",
+        "Show risky items first; batch the routine ones",
+        "Make saying no as easy as saying yes",
+        "Keep your edits: repeated fixes belong in the prompt"
+      ],
+      "narration": "A few rules make a checkpoint both fast and real. Lead with what will happen on approval. Put the evidence next to the claim. Show risky items first. Give clear choices, including an easy way to say no. And keep your edits. If you correct the same thing every week, the fix belongs in the prompt upstream, and the checkpoint just told you so."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Checkpoint just before steps that are costly or cannot be undone",
+        "Send only the risky items to the human",
+        "Review card: action, risk, evidence, doubts, then the draft",
+        "A slow review becomes a rubber stamp"
+      ],
+      "narration": "The essentials. Put human review just before steps that are expensive or cannot be undone. Send only the risky items, and present each as a short card: action, risk, evidence, doubts. If you run workflows by hand you are already in the loop at every step. This matters the day you automate. In the exercise, you will write a review card prompt and time your own decision."
+    }
+  ],
+  "takeaways": [
+    "Place human review just before steps that are expensive, irreversible or seen by outsiders.",
+    "Too many items to review leads to rubber-stamping. Triage so only risky ones reach a person.",
+    "A review card leads with the action, then the risk, the evidence and what is unconfirmed.",
+    "Your edits at the checkpoint show where the upstream prompt needs work."
+  ],
+  "template": {
+    "title": "Review card prompt",
+    "body": "<record>\n[THE FACTS THE DECISION DEPENDS ON]\n</record>\n<proposed>\n[THE DRAFT OR ACTION WAITING FOR APPROVAL]\n</proposed>\n\nPrepare a review card for [REVIEWER]. Use exactly this layout:\n\nACTION IF APPROVED: one line saying what will happen.\nRISK: routine, or needs a look. It needs a look if [RISK RULE 1], [RISK RULE 2] or [RISK RULE 3].\nWHY: the facts behind the risk label, with [DATES, AMOUNTS OR QUOTES].\nUNSURE: anything you could not confirm from the record.\nPROPOSED: the draft or action, unchanged.\n\nDo not decide for the reviewer. Do not change the proposed text."
+  },
+  "exercise": {
+    "task": "Pick a task where an AI draft leads to an action that is hard to undo: emailing a client, posting publicly, submitting a form. Write three rules for when that action needs a human look. Then write a review card prompt, run it on a realistic case, and time yourself. Can you make the approve, edit or hold decision from the card alone in under thirty seconds?",
+    "checklist": [
+      "You named the irreversible step and put the checkpoint just before it",
+      "Your three risk rules are specific enough for someone else to apply",
+      "The card states the action first and gives evidence with dates or amounts",
+      "The card has a place for what the model could not confirm",
+      "You could decide from the card alone in under thirty seconds"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A workflow summarizes customer calls, drafts follow-up emails, sends them, then logs the summary. You can afford one human checkpoint. Where does it go?",
+      "options": [
+        "After summarizing, since everything else builds on it",
+        "After logging, to confirm the record is complete",
+        "After drafting and before the emails are sent",
+        "Before summarizing, to approve each call recording"
+      ],
+      "answer": 2,
+      "why": "Sending is the step that cannot be undone and that outsiders see. A wrong summary or draft costs little until it leaves."
+    },
+    {
+      "q": "A reviewer approves 60 AI-drafted replies every morning and has stopped reading them. What is the best redesign?",
+      "options": [
+        "Add a second reviewer to approve the first one's approvals",
+        "Remove the checkpoint, since it is not catching anything",
+        "Ask the reviewer to slow down and read every reply in full",
+        "Send only risky replies for review, each with a short card"
+      ],
+      "answer": 3,
+      "why": "Review fatigue is a design problem. Fewer items, sorted by risk and presented so the decision takes seconds, keep the human check real."
+    },
+    {
+      "q": "Which review card lets a person decide fastest and most safely?",
+      "options": [
+        "The full draft, followed by the model's reasoning at length",
+        "The action first, then the risk and the facts behind it",
+        "A confidence score from the model next to an approve button",
+        "The draft alone, so that notes do not bias the reviewer"
+      ],
+      "answer": 1,
+      "why": "The reviewer needs to know what will happen and what could make it wrong, with evidence at hand. A bare score or a long explanation hides the facts the decision depends on."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "m06-l04",
+  "title": "Explain Why: Reasons Beat Rules",
+  "summary": "Attach the reason to an instruction so the model applies it correctly to cases you never listed, using a simple situation-so-instruction pattern.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Explain Why: Reasons Beat Rules",
+      "sub": "A rule covers the cases you listed. A reason covers the ones you forgot.",
+      "narration": "Tell a new colleague: never phone this client before ten. They will obey. Then they will text the client at nine, because nobody mentioned that the client works nights and sleeps late. The rule was followed and the point was missed. A model is in the same position with every bare rule you give it. This lesson is about supplying the missing half: the reason."
+    },
+    {
+      "type": "compare",
+      "heading": "A recipe for a voice assistant",
+      "left": { "label": "Rules only", "text": "Give me a recipe for lentil soup.\nDo not use bullet points.\nDo not use numbered lists.\nDo not use symbols." },
+      "right": { "label": "Rule with its reason", "text": "Give me a recipe for lentil soup. It will be read aloud by a voice assistant while I cook, so avoid lists and symbols and write everything as spoken sentences." },
+      "verdict": "The reason covers cases the rules never listed.",
+      "narration": "Sam is building a cooking helper for a smart speaker. The left prompt lists three rules, and a model can obey all three and still fail. The recipe may arrive with a heading, abbreviated tablespoons and a degree sign, because none of those were on the list. The right prompt states the situation: this will be heard, not seen. Now the model can work out the unlisted cases itself."
+    },
+    {
+      "type": "prompt",
+      "heading": "What the reason produces",
+      "label": "Model output",
+      "text": "You will need one cup of red lentils, one chopped onion, two cloves of garlic and four cups of vegetable stock.\n\nFirst, warm a tablespoon of oil in a large pot over medium heat. Add the onion and cook for about five minutes, until it turns soft. Next, stir in the garlic and let it cook for one more minute...",
+      "notes": [
+        "Quantities written out as words",
+        "First, next: order carried by speech",
+        "No headings, abbreviations or symbols"
+      ],
+      "narration": "This is the kind of output the reason leads to. Quantities are spelled out. The order is carried by words such as first and next, the way a person would say it across a kitchen. Nobody wrote a rule about spelling out numbers or avoiding abbreviations. The model inferred them from one fact about where the text was going. That is what generalizing correctly looks like."
+    },
+    {
+      "type": "bigidea",
+      "text": "A rule says what to do here. A reason says what to do everywhere the rule did not reach.",
+      "sub": "State the situation, then the instruction that follows from it.",
+      "narration": "The difference comes from how each one gets used. A bare rule is a pattern to match. The model applies it to cases that look like the rule and has little to go on for the rest. A reason describes the goal behind the rule, and current models are good at working out what a goal implies. A reason also helps at the edges, where following a rule to the letter would defeat its purpose."
+    },
+    {
+      "type": "table",
+      "heading": "The same rule, with its reason",
+      "columns": ["Bare rule", "With the reason"],
+      "rows": [
+        ["Keep it under 100 words", "It will show on a phone lock screen, so keep it under 100 words"],
+        ["Use British spelling", "Our customers are in the UK, so use British spelling"],
+        ["Never mention prices", "Prices differ by region, so point people to their local price page"],
+        ["Ask before deleting", "Deleted files cannot be recovered here, so ask before deleting"]
+      ],
+      "narration": "The pattern is simple: the situation, then so, then the instruction. Look at the row about prices. A bare never mention prices would also block a helpful answer, such as where to find them. With the reason attached, the model can tell that pointing to the local price page is fine and that quoting a number is the thing to avoid. The reason draws the boundary in the right place."
+    },
+    {
+      "type": "bullets",
+      "heading": "Writing a useful reason",
+      "items": [
+        "Describe the situation: who reads it, where, on what",
+        "One clause is enough: because, so, since",
+        "Give the real reason, not a dramatic one",
+        "Skip reasons for instructions nobody could misapply"
+      ],
+      "narration": "A few guidelines. The best reasons describe the situation: who will read this, where, on what device, with what at stake. One clause is usually enough. Give the real reason. A dramatic, invented one sends the model after the wrong goal. And be selective, because every reason makes the prompt longer. Write in a formal tone needs no defence. Save reasons for rules that could be misread or that keep getting broken."
+    },
+    {
+      "type": "anatomy",
+      "heading": "Sam's system prompt, labeled",
+      "parts": [
+        { "kind": "role", "text": "You are the voice of a kitchen speaker that helps people cook." },
+        { "kind": "context", "label": "Situation", "text": "Everything you write is turned into speech. The listener is cooking, with busy hands and eyes on the pan." },
+        { "kind": "format", "text": "So write spoken sentences only: no lists, headings, symbols or abbreviations. Spell out quantities and temperatures." },
+        { "kind": "steps", "label": "Pacing", "text": "Because the listener cannot scroll back, give one step at a time and wait until they say next." },
+        { "kind": "constraints", "label": "Length", "text": "Because their attention is on the food, keep each step to one or two short sentences." }
+      ],
+      "narration": "Here is Sam's finished system prompt with the parts labeled. The situation block does most of the work. It says the output is spoken and the listener has busy hands. Each instruction after it follows from that. Spoken sentences. One step at a time, because nobody can scroll a speaker. Short steps, because attention is on the pan. Read the instructions alone and they look arbitrary. With the situation in place they look obvious."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A bare rule gets matched; a reason gets understood",
+        "Pattern: situation, so, instruction",
+        "Use real reasons, where a rule could be misread"
+      ],
+      "narration": "Three things to keep. A bare rule covers the cases you listed, and a reason covers the ones you forgot. The pattern is situation, then so, then instruction. Use real reasons, and spend them on rules that could be misapplied. In the exercise you will take a list of bare rules and give each one the sentence that explains it."
+    }
+  ],
+  "takeaways": [
+    "A reason lets the model apply an instruction correctly to cases you never listed.",
+    "Write the situation, then so, then the instruction that follows from it.",
+    "Reasons also stop a rule from being applied where it would defeat its own purpose.",
+    "Give real reasons, briefly, for the rules that could be misread."
+  ],
+  "template": {
+    "title": "Situation, so, instruction",
+    "body": "[TASK]\n\nSituation: [WHO WILL READ OR HEAR THIS, WHERE, AND ON WHAT]\n\nBecause of that:\n- [INSTRUCTION 1], because [REASON]\n- [INSTRUCTION 2], because [REASON]\n- [INSTRUCTION 3], because [REASON]\n\nIf a case comes up that these instructions do not cover, do what best fits the situation described above."
+  },
+  "exercise": {
+    "task": "The starter is a list of bare rules for a pharmacy's text message reminders. Work out the likely reason behind each rule, for example that other people may see a phone screen. Rewrite the prompt so the situation is stated once and each rule carries its reason. Run both versions in any AI chat tool and compare the results.",
+    "starter": "Write a reminder that a prescription is ready for pickup.\nRules:\n- Max 150 characters\n- No medicine names\n- No links\n- Include the closing time",
+    "checklist": [
+      "Your prompt describes the situation: who gets the message and on what",
+      "Each rule that could be misapplied has a because or so clause",
+      "The reasons are real and plain, not dramatic",
+      "The output handles at least one detail your rules did not mention"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A prompt for a car's voice system says \"Never use abbreviations.\" The output obeys but includes a long web address. Which fix addresses the root cause?",
+      "options": [
+        "Add a second rule: never include any web addresses",
+        "Write the first rule in capital letters",
+        "Move the rule to the end of the prompt",
+        "State that the text will be spoken to a driver"
+      ],
+      "answer": 3,
+      "why": "The reason lets the model infer every related case, web addresses included. Adding rules one at a time only patches the cases you have already seen."
+    },
+    {
+      "q": "Which instruction gives a reason the model can generalize from?",
+      "options": [
+        "Keep answers short. This is extremely important.",
+        "Keep answers short: staff read them between customers.",
+        "Keep answers short, or the whole project will fail.",
+        "Keep answers short. Short means not long."
+      ],
+      "answer": 1,
+      "why": "It describes the real situation, so the model can also infer related needs, such as putting the key point first. Urgency and threats add pressure but no information."
+    },
+    {
+      "q": "When is adding a reason least worthwhile?",
+      "options": [
+        "When the rule has been broken several times already",
+        "When the output goes to an unusual device or audience",
+        "When the instruction is simple and hard to misapply",
+        "When following the rule literally could defeat its purpose"
+      ],
+      "answer": 2,
+      "why": "Reasons earn their place on rules that could be misread or keep getting missed. A plain instruction such as a language or a tone rarely needs one."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "m05-l06",
+  "title": "Quick Formulas: TAG, APE, BAB",
+  "summary": "Use three three-line formulas for fast prompts, and pick between them by whether you know the goal, the output or the gap to close.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Quick Formulas: TAG, APE, BAB",
+      "sub": "Three lines each, for prompts you write in under a minute.",
+      "narration": "Most of your prompts are not big projects. They are quick asks typed between other things: sort this, summarize that, help me get from here to there. A six-part framework is overkill for those, and a single line is often too thin. Three short formulas sit in between. Each is three lines long, and each makes you add what a rushed prompt usually lacks: the reason, the target or the starting point."
+    },
+    {
+      "type": "anatomy",
+      "heading": "TAG: Task, Action, Goal",
+      "parts": [
+        { "kind": "task", "text": "Review my list of monthly subscriptions below." },
+        { "kind": "steps", "label": "Action", "text": "Sort each one into keep, downgrade or cancel, with a one-line reason." },
+        { "kind": "goal", "text": "I want to cut at least $40 a month without losing anything I use every week." },
+        { "kind": "input", "label": "Pasted list", "text": "Video streaming $16, music $11, cloud storage $10, workout app $13, news site $8, language app $12, photo editor $21." }
+      ],
+      "narration": "First, Tag: task, action, goal. The task names the job. The action says what to do with it, here a three-way sort with a reason for each. The goal says what it is all for: saving forty dollars a month while keeping what gets used weekly. Without the goal, the model has no basis for deciding what to cancel. With it, every decision has a test. Task and action do blur together, so do not fuss over which line is which."
+    },
+    {
+      "type": "anatomy",
+      "heading": "APE: Action, Purpose, Expectation",
+      "parts": [
+        { "kind": "task", "label": "Action", "text": "Summarize the meeting notes below." },
+        { "kind": "goal", "label": "Purpose", "text": "Three people missed the meeting and need to know what was decided and what they now owe." },
+        { "kind": "format", "label": "Expectation", "text": "Five bullets at most. Decisions first, then actions with a name and a date. Skip the discussion." },
+        { "kind": "input", "label": "Pasted notes", "text": "(meeting notes go here)" }
+      ],
+      "narration": "Second, Ape: action, purpose, expectation. Here the purpose is specific. Three absent colleagues need the decisions and their own to-dos. The expectation turns that into a shape: five bullets at most, decisions first, a name and a date on every action. Purpose tells the model what matters. Expectation tells it what done looks like. That second part is what Tag lacks."
+    },
+    {
+      "type": "anatomy",
+      "heading": "BAB: Before, After, Bridge",
+      "parts": [
+        { "kind": "context", "label": "Before", "text": "My 5 km time has been stuck at 31 minutes for three months. I run three times a week, always the same loop at the same pace." },
+        { "kind": "goal", "label": "After", "text": "I want to run it in under 28 minutes by the end of June." },
+        { "kind": "task", "label": "Bridge", "text": "Give me an 8-week plan to get there with three runs a week. Say what to change first and why." }
+      ],
+      "narration": "Third, B A B: before, after, bridge. This one is shaped like a story. Before is where you are now, in honest detail. After is where you want to be. Bridge asks the model for the route between them. It suits any problem of change: a skill, a habit, a messy document, a slow process. People skimp on the before line, and it matters most. A route needs a starting point."
+    },
+    {
+      "type": "table",
+      "heading": "Pick by what you already know",
+      "columns": ["Formula", "Its third line adds", "Good for"],
+      "rows": [
+        ["TAG", "Goal: what the work is for", "Sorting, reviewing, deciding"],
+        ["APE", "Expectation: what done looks like", "Summaries, drafts, quick outputs"],
+        ["BAB", "Bridge: the route across the gap", "Plans, improvements, fixes"]
+      ],
+      "narration": "Choosing in the moment is simple. If you know what the work is for but have no strong view on the output's shape, Tag is enough. If you know exactly what you want handed back, use Ape. If the request is really about getting from one state to another, use B A B. In practice you will just notice that a quick prompt is missing a reason, a target or a starting point, and add that line."
+    },
+    {
+      "type": "bigidea",
+      "text": "A quick formula is a one-line task plus the line you would have forgotten.",
+      "sub": "Usually that line is the reason.",
+      "narration": "Here is why three lines beat one. A bare task forces the model to guess your purpose, and it guesses the most common one. State the purpose and it can make the small decisions the way you would: what to keep, what to cut, what to put first. That improvement costs one sentence. All three formulas are ways of making sure the sentence gets written."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where quick formulas fall short",
+      "items": [
+        "No audience or voice: weak for writing others will read",
+        "No examples: the model picks its own style",
+        "No procedure: the model chooses the method",
+        "Fine for a first pass: follow up if the answer shows a gap"
+      ],
+      "narration": "The limits are what you would expect from three lines. None of these formulas asks about audience or voice, so they are weak for writing that other people will read. None has room for examples or a procedure. For a quick ask, that is acceptable. Send the three lines, read what comes back, and add the missing piece in a follow-up if the answer shows a gap."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "TAG: Task, Action, Goal",
+        "APE: Action, Purpose, Expectation",
+        "BAB: Before, After, Bridge",
+        "Each adds the reason, target or starting point a rushed prompt lacks"
+      ],
+      "narration": "So you have three pocket formulas. Tag ends on the goal. Ape adds a purpose and a clear standard for the output. B A B describes the gap between now and where you want to be, and asks for the route. Try them in the exercise: three small asks from your own day, one formula each, about a minute apiece."
+    }
+  ],
+  "takeaways": [
+    "TAG is Task, Action, Goal. APE is Action, Purpose, Expectation. BAB is Before, After, Bridge.",
+    "Each adds one thing a rushed prompt lacks: the reason, the standard for done, or the starting point.",
+    "Use them for quick asks. They have no slot for audience, voice, examples or procedure.",
+    "In BAB, an honest and detailed Before line matters most: a route needs a starting point."
+  ],
+  "template": {
+    "title": "Three quick formulas",
+    "body": "TAG\nTask: [THE JOB IN A FEW WORDS]\nAction: [WHAT TO DO WITH IT]\nGoal: [WHAT THIS IS FOR]\n\nAPE\nAction: [WHAT TO PRODUCE]\nPurpose: [WHO NEEDS IT AND WHY]\nExpectation: [LENGTH, SHAPE, WHAT COMES FIRST]\n\nBAB\nBefore: [WHERE THINGS STAND NOW, WITH NUMBERS]\nAfter: [WHERE YOU WANT THEM TO BE, AND BY WHEN]\nBridge: [ASK FOR THE PLAN, WITH YOUR LIMITS]"
+  },
+  "exercise": {
+    "task": "Find three small things you would ask an AI today. Write one as TAG, one as APE and one as BAB, three lines each, and run them. For one of the three, also run only its first line in a fresh chat. Compare that answer with the three-line version and note what the extra two lines changed.",
+    "checklist": [
+      "Each prompt is three short lines, written in about a minute",
+      "Your TAG goal would help someone decide between two options",
+      "Your APE expectation names a length or a shape",
+      "Your BAB before line contains at least one number or concrete fact",
+      "You can point to a difference the extra lines made"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You type: \"Shorten this product update.\" The result cuts the pricing change, which was the main news. Which added line would most likely have prevented that?",
+      "options": [
+        "A role: \"You are an expert editor with 20 years of experience\"",
+        "A stronger verb: \"Drastically shorten this\"",
+        "A plea: \"Please be very careful with this one\"",
+        "A purpose: \"Customers must learn about the price change\""
+      ],
+      "answer": 3,
+      "why": "With the purpose stated, the model can tell which content matters and protect it while cutting. The other options add no information about what to keep."
+    },
+    {
+      "q": "Which request is the most natural fit for BAB?",
+      "options": [
+        "Translate this paragraph into German for my colleague in Berlin",
+        "List the planets of the solar system in order of their size",
+        "My inbox has 4,000 unread emails and I want it under 50",
+        "Convert this table of results into a bulleted list"
+      ],
+      "answer": 2,
+      "why": "It describes a current state and a target state, and needs a route between them. The others are single actions with no gap to bridge."
+    },
+    {
+      "q": "A BAB prompt returns a generic plan that could apply to anyone. What is the most likely weak spot?",
+      "options": [
+        "The Bridge line was worded too politely to be taken seriously",
+        "The Before line said little about the current situation",
+        "The After line was not written in capital letters for emphasis",
+        "BAB only works well with reasoning models"
+      ],
+      "answer": 1,
+      "why": "Without a specific starting point, the model can only plan for an average person. Detail in the Before line is what makes the route yours."
+    }
+  ]
+}

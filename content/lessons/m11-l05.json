@@ -1,0 +1,145 @@
+{
+  "id": "m11-l05",
+  "title": "The Expert Panel",
+  "summary": "Split a cross-discipline decision into focused specialist views, then get a synthesis that keeps the agreements, conflicts and open facts visible.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Expert Panel",
+      "sub": "Three specialists, one decision, and a synthesis you can act on.",
+      "narration": "Lena and Marco sell candles online, just the two of them. They are thinking about a monthly subscription box. They ask their assistant whether it is a good idea and get a tidy answer: it could bring steady revenue, but consider your costs, logistics and marketing. All true, and no help at all. Their question crosses three specialties, and the answer blended them into one cautious paragraph. A panel pulls them apart."
+    },
+    {
+      "type": "diagram",
+      "heading": "One decision, several lenses",
+      "layout": "flow",
+      "nodes": [
+        { "label": "Decision and facts", "sub": "What you are deciding, with real numbers" },
+        { "label": "Finance lens", "sub": "Margin, cash flow, break-even" },
+        { "label": "Operations lens", "sub": "Stock, packing hours, shipping" },
+        { "label": "Retention lens", "sub": "Sign-ups, cancellations, loyalty" },
+        { "label": "Synthesis", "sub": "Agreements, conflicts, open facts" }
+      ],
+      "caption": "Each lens gets its full say before anything is blended.",
+      "narration": "The reasoning goes like this. Asked a broad question, a model tends to write one balanced answer that touches every angle lightly. Assign a specialty and its attention narrows: the finance voice stays on margins and cash, the operations voice on packing and stock. You get depth on each angle in turn. Be clear about what this is, though. A persona shapes focus. It does not add knowledge. These are three lenses on one model, not three consultants."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A panel prompt, labeled",
+      "parts": [
+        { "kind": "context", "label": "Facts", "text": "We are a two-person online candle shop: about 300 orders a month, average order 34 euros. We are considering a monthly subscription box at 29 euros." },
+        { "kind": "role", "label": "Panel", "text": "Answer as three specialists, one at a time: a small-business finance lead, a fulfilment operations manager and a subscription retention marketer." },
+        { "kind": "format", "label": "Each expert gives", "text": "For each: the biggest concern, the first number they would want to see, and a one-sentence recommendation. Stay inside your specialty." },
+        { "kind": "task", "label": "Synthesis", "text": "Then synthesize: where they agree, where they conflict, and the two facts we should find out before deciding." },
+        { "kind": "constraints", "label": "Guards", "text": "Do not smooth over conflicts. If a point depends on a number we have not given, say so instead of assuming one." }
+      ],
+      "narration": "Look at the parts. First the facts of the business, because a panel without facts can only speak in generalities. Then three specialists, each named by what they do, with no grand titles. Then a fixed shape for every answer, so the views are easy to compare. Then the synthesis. And last, two guards: keep the conflicts visible, and do not invent numbers to fill a gap."
+    },
+    {
+      "type": "prompt",
+      "heading": "What the panel returns",
+      "label": "Model output, shortened",
+      "text": "FINANCE\nConcern: a 29 euro box may earn less than a 34 euro average order.\nFirst number: full cost per box, shipping included.\nAdvice: price it so a box earns at least what an order does.\n\nOPERATIONS\nConcern: a fixed packing peak every month for two people.\nFirst number: hours needed to pack 50 boxes.\nAdvice: cap the first run at 50 subscribers.\n\nRETENTION\nConcern: subscribers may leave once the novelty fades.\nFirst number: share of current buyers who reorder.\nAdvice: let people skip a month from day one.\n\nCONFLICT: easy skipping versus predictable revenue.",
+      "notes": [
+        "Same shape, easy to read across",
+        "Each view asks for a number you can look up",
+        "The conflict stays visible"
+      ],
+      "narration": "Here is a shortened result. Three views in the same shape, so you can read across them. Each names a number worth looking up, which turns a vague worry into homework. And the synthesis surfaces a real tension: retention wants subscribers to skip months easily, while finance wants predictable revenue. That conflict is the most valuable line on screen. A single blended answer would have hidden it."
+    },
+    {
+      "type": "bullets",
+      "heading": "Casting the panel",
+      "items": [
+        "Pick three or four specialties the decision really crosses",
+        "Describe what each one cares about, not how eminent they are",
+        "Include one voice likely to disagree with your current plan",
+        "Give every expert the same facts and the same answer shape"
+      ],
+      "narration": "A few rules for casting. Choose specialties the decision really crosses. Three is usually enough, and with many more each answer tends to get thinner. Describe each expert by their concerns, since detail about the job steers the model more than an impressive title. Include at least one voice whose priorities cut against your current plan. And keep the field level: the same facts and the same answer shape for everyone."
+    },
+    {
+      "type": "chat",
+      "heading": "Follow up with one expert at a time",
+      "turns": [
+        { "role": "user", "text": "Operations: we timed it. Each of us packs about 12 boxes an hour. Redo your view with that number." },
+        { "role": "ai", "text": "At 12 boxes an hour each, 50 boxes is about two hours of packing for the two of you together. Packing time is no longer the limit. Storage is: where will 50 boxes of stock sit before shipping day?" },
+        { "role": "user", "text": "Finance and Retention: respond to each other on skip-a-month." },
+        { "role": "ai", "text": "Finance: allow skipping, but ask for notice by the 20th so stock orders stay accurate. Retention: agreed, as long as skipping remains easy to do." }
+      ],
+      "narration": "The panel is a starting point for a conversation. Once you have looked up a number, hand it to the expert who asked for it and have that view redone. Here the packing estimate changes the operations advice and reveals the next constraint. You can also ask two experts to respond to each other where they conflict. Each follow-up keeps one lens in focus."
+    },
+    {
+      "type": "bigidea",
+      "text": "A panel gives you a wider checklist, not a second opinion.",
+      "sub": "It is one model wearing several hats. Shared blind spots stay shared.",
+      "narration": "Now the limits. Every expert on your panel is the same model, with the same training and the same gaps. When all three agree, that is not three independent confirmations. A confident legal or tax voice can still be wrong. So use the panel to find the angles, the questions and the conflicts. Then take the facts that matter to a source you trust or a real specialist. For a simple question inside one field, skip the panel."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A panel gives each specialty a focused turn before the synthesis",
+        "Supply your facts, a fixed answer shape and a ban on smoothing",
+        "Follow up with one expert when you have a new number",
+        "Agreement among personas is not independent confirmation"
+      ],
+      "narration": "So: a panel separates a cross-discipline decision into focused views, then brings them back together with the conflicts intact. Cast it by concerns, feed it your facts, and treat the result as a checklist of angles. It is not a second opinion. For the exercise, take a real decision of your own and convene three specialists."
+    }
+  ],
+  "takeaways": [
+    "A broad question gets one blended answer. A panel gives each specialty a focused turn.",
+    "Supply your facts, name specialists by their concerns, and fix the shape of each answer.",
+    "Ask the synthesis for agreements, conflicts and the facts to find out. Forbid smoothing over.",
+    "The panel is one model: use it to find angles and questions, then verify what matters."
+  ],
+  "template": {
+    "title": "Expert panel",
+    "body": "Decision: [THE DECISION IN ONE SENTENCE]\nFacts: [KEY NUMBERS AND CONSTRAINTS OF YOUR SITUATION]\n\nAnswer as a panel of specialists, one at a time: [SPECIALTY 1], [SPECIALTY 2], [SPECIALTY 3]. Each stays inside their specialty.\n\nEach specialist gives:\n- Biggest concern\n- The first number or fact they would want to see\n- A one-sentence recommendation\n\nThen write a synthesis:\n- Where the specialists agree\n- Where they conflict, and why\n- The [NUMBER] facts I should find out before deciding\n\nDo not smooth over conflicts. If a point depends on information I have not given, say so instead of assuming it."
+  },
+  "exercise": {
+    "task": "Take a real decision that crosses at least two fields: a purchase, a job move, a change at work or in a side business. Write a panel prompt with your key facts, three specialists described by what they care about, a fixed answer shape and a synthesis that keeps conflicts visible. Then look up one fact an expert asked for and have that expert redo their view.",
+    "checklist": [
+      "Your prompt states the facts of your situation, with at least two numbers",
+      "Each specialist is described by specialty or concerns, not a grand title",
+      "All specialists answer in the same shape",
+      "The synthesis lists at least one conflict between views",
+      "You identified one claim to verify outside the chat"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "All three experts on your AI panel agree that your plan is sound. How much weight should that agreement carry?",
+      "options": [
+        "A lot: three separate specialists reached the same view",
+        "None: panel prompts are designed to produce agreement",
+        "Some: it is one model, so check the key facts yourself",
+        "A lot, provided each expert had a senior job title"
+      ],
+      "answer": 2,
+      "why": "The panelists share one model's knowledge and blind spots, so agreement is not independent confirmation. Verify the facts the decision rests on."
+    },
+    {
+      "q": "Which question is the best fit for an expert panel prompt?",
+      "options": [
+        "Which of two synonyms reads better in a headline",
+        "How to convert a recipe from cups to grams",
+        "How many working days are left in this quarter",
+        "Whether a cafe should start opening on Sundays"
+      ],
+      "answer": 3,
+      "why": "Sunday opening touches staffing, finances and customer demand at once. The other questions sit inside one field or have a single answer."
+    },
+    {
+      "q": "Your panel's synthesis says \"all experts broadly agree, with some nuances\". What should you change in the prompt?",
+      "options": [
+        "Require it to list where the experts conflict and why",
+        "Add two more experts so that more nuances come to the surface",
+        "Give each expert a more impressive and specific job title",
+        "Ask for a longer synthesis with more detail in it"
+      ],
+      "answer": 0,
+      "why": "Models tend to blend views into a smooth summary. An explicit instruction to name conflicts keeps the most decision-relevant information visible."
+    }
+  ]
+}

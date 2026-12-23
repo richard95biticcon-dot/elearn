@@ -1,0 +1,142 @@
+{
+  "id": "m02-l08",
+  "title": "The Follow-Up: Steering a Conversation",
+  "summary": "Learn to steer a draft with editor-style feedback: say what to keep, what to change and what is missing, instead of \"make it better\".",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "The Follow-Up: Steering a Conversation",
+      "sub": "The first answer is a draft. Your feedback does the steering.",
+      "narration": "You will rarely get exactly what you want in one shot. Professional writers do not either, which is why they have editors. The first answer is a draft, and what you say next decides whether the second is better or merely different. Most people type something like make it better, and get the same draft back in a new outfit. There is a more useful way to respond, borrowed from how editors work."
+    },
+    {
+      "type": "chat",
+      "heading": "The usual follow-up",
+      "turns": [
+        { "role": "user", "text": "Write a short post inviting neighbours to volunteer at our community garden." },
+        { "role": "ai", "text": "Calling all green thumbs! Have you ever dreamed of growing your own tomatoes? Our wonderful community garden is looking for amazing volunteers just like you! No experience needed! ... (150 more words)" },
+        { "role": "user", "text": "Make it better." }
+      ],
+      "narration": "Here is the usual pattern. Someone asks for a post inviting neighbours to volunteer at a community garden. The draft is too long and far too excited. The reply is three words: make it better. Now the model has to guess what better means. Shorter? Funnier? More formal? It will pick a direction by itself, and it may well throw out the one line the writer liked."
+    },
+    {
+      "type": "steps",
+      "heading": "Feedback like an editor",
+      "steps": [
+        { "title": "Keep", "text": "Name what works, so it survives the rewrite." },
+        { "title": "Change", "text": "Say what should be different, and in which direction." },
+        { "title": "Missing", "text": "Add the facts or points the draft left out." }
+      ],
+      "narration": "An editor answers a draft with three kinds of note. Keep: name what is working, because a model asked to revise may rewrite everything, including the line you liked best. Change: say what should be different and in which direction, such as shorter, plainer or less formal. Missing: supply what the draft lacks, usually a fact only you have. The model rereads the whole conversation on each turn, so your notes build on the draft that is already there."
+    },
+    {
+      "type": "prompt",
+      "heading": "The editor's follow-up",
+      "label": "Follow-up",
+      "text": "Keep: the tomato question and the line \"no experience needed\".\n\nChange: cut it to half the length and drop the exclamation marks. Friendly, but calmer.\n\nMissing: we meet Saturdays 9 to 12, tools are provided, and people join by replying to the post.\n\nGive me the full revised post.",
+      "notes": [
+        "Keep protects what works",
+        "Change gives a direction and an amount",
+        "Missing adds facts only you have"
+      ],
+      "narration": "Here are those notes as a real follow-up to the garden post. The keep line protects two specific things, one of them quoted word for word. The change line gives a direction and an amount: half the length, no exclamation marks, calmer. The missing line adds three facts the first prompt never mentioned. The last line asks for the full revised post, so the answer is ready to use. It took perhaps thirty seconds to write."
+    },
+    {
+      "type": "compare",
+      "heading": "Two second drafts",
+      "left": { "label": "After \"make it better\"", "text": "Attention, garden lovers! Are you ready to dig in and make a difference? Our fantastic community garden is searching for enthusiastic volunteers to join our growing family! ... (140 more words)" },
+      "right": { "label": "After keep, change, missing", "text": "Ever dreamed of growing your own tomatoes? The community garden needs a few more hands. No experience needed, and tools are provided. We meet Saturdays, 9 to 12. Reply to this post to join." },
+      "verdict": "Vague feedback gets a different draft. Specific feedback gets a better one.",
+      "narration": "And the results. After make it better, the second draft is as long and as breathless as the first, with new words. After the editor's notes, it is five short sentences. The tomato question survived, the exclamation marks are gone, and the day, the time and the way to join are all there. Vague feedback produced a different draft. Specific feedback produced a better one."
+    },
+    {
+      "type": "bullets",
+      "heading": "Sharper follow-ups",
+      "items": [
+        "Quote the exact words you mean",
+        "Give a direction and an amount: half as long, a little more formal",
+        "Keep each round to a few changes",
+        "Say whether you want the full version or only the changed part"
+      ],
+      "narration": "Some refinements. Quote the exact words you mean, so the model does not have to work out which part you are pointing at. Give a direction and an amount, such as half as long or a little more formal. Keep each round to a few changes. That makes it easy to see whether they were applied. And say whether you want the whole thing again or only the part that changed."
+    },
+    {
+      "type": "table",
+      "heading": "Follow up, rewrite or restart?",
+      "columns": ["Situation", "Best move"],
+      "rows": [
+        ["The draft is close and needs adjusting", "Follow up: keep, change, missing"],
+        ["The draft misread the whole task", "Fix your first prompt and run it again"],
+        ["You are making the same correction a third time", "Start a fresh chat"]
+      ],
+      "narration": "A follow-up is the right tool when the draft is close. When the draft has misread the whole task, piling on corrections is slow. Go back and fix your first prompt, since the misunderstanding started there. Many chat tools let you edit an earlier message and run it again. And if you find yourself making the same correction a third time, the conversation itself has become the problem. That is the subject of the next lesson."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "The first answer is a draft, so expect to steer",
+        "Reply with keep, change and missing",
+        "Quote the part you mean. Give a direction and an amount.",
+        "Whole task misread? Fix the first prompt instead"
+      ],
+      "narration": "Three things to hold on to. Treat the first answer as a draft. Respond like an editor, with what to keep, what to change and what is missing. And be as specific in your follow-ups as you are in your prompts. Now try it in the exercise: get a first draft of something real and steer it through two rounds of notes."
+    }
+  ],
+  "takeaways": [
+    "Treat the first answer as a draft. What you say next decides if the second is better.",
+    "Give feedback in three parts: what to keep, what to change and what is missing.",
+    "Quote the words you mean and give a direction and an amount, not just \"better\".",
+    "If the draft misread the whole task, fix the original prompt instead of patching."
+  ],
+  "template": {
+    "title": "Keep, change, missing",
+    "body": "Keep: [WHAT IS WORKING, QUOTED OR NAMED]\n\nChange: [WHAT TO DO DIFFERENTLY, WITH A DIRECTION AND AN AMOUNT]\n\nMissing: [FACTS OR POINTS TO ADD]\n\nGive me the full revised version and leave everything else as it is."
+  },
+  "exercise": {
+    "task": "Ask an AI for a short draft of something real, such as a bio, an invitation or a product blurb, or use the starter. Do not accept or reject the first draft. Reply with three labeled lines: keep, change and missing. Do one more round the same way, then compare the third draft with the first.",
+    "starter": "Write a short bio for me to use on a professional networking site. I am a [YOUR JOB] with [NUMBER] years of experience.",
+    "checklist": [
+      "Your keep line names or quotes a specific part of the draft",
+      "Your change line gives a direction and an amount",
+      "Your missing line adds at least one fact the AI could not have known",
+      "The parts you asked to keep survived the rewrite",
+      "The third draft needs less editing than the first"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "A draft cover letter has a strong first paragraph and a rambling middle. Which follow-up is most likely to improve it?",
+      "options": [
+        "This needs work. Please improve the letter overall.",
+        "Rewrite the whole letter from scratch, with more energy.",
+        "Make it more professional and polished throughout.",
+        "Keep paragraph one. Cut the middle to three sentences."
+      ],
+      "answer": 3,
+      "why": "It protects the part that works and gives a direction and an amount for the part that does not. The other three leave the model guessing and put the good paragraph at risk."
+    },
+    {
+      "q": "Why is it worth including a \"keep\" line in your feedback?",
+      "options": [
+        "It makes the model respond more quickly",
+        "Models ignore feedback that is only critical",
+        "A revision may otherwise rewrite parts you liked",
+        "It shortens the conversation the model has to reread"
+      ],
+      "answer": 2,
+      "why": "Asked to revise, a model often changes more than you intended. Naming what works tells it which parts to leave alone."
+    },
+    {
+      "q": "You ask for \"a summary of last quarter's results\" and get a long forecast for next year instead. The whole task was misread. What is the best next move?",
+      "options": [
+        "Rewrite the original prompt to make the task clear",
+        "Send keep, change and missing notes about the forecast",
+        "Ask for the forecast to be cut to half its length",
+        "Reply that the answer is wrong and ask it to try again"
+      ],
+      "answer": 0,
+      "why": "Keep, change and missing works when a draft is close. When the task itself was misunderstood, the problem is in the first prompt, so fix it there."
+    }
+  ]
+}

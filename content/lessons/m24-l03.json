@@ -1,0 +1,143 @@
+{
+  "id": "m24-l03",
+  "title": "Building a Test Set",
+  "summary": "Build a first test set of twenty cases: typical inputs, edge cases and past failures, each with an expected result or the properties of a good one.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Building a Test Set",
+      "sub": "Twenty well-chosen cases beat two hundred random ones.",
+      "narration": "Kofi runs IT support for a company of about a hundred people. He has a prompt that sorts incoming requests into categories, and he has criteria for what good sorting means. What he does not have is anything to run the prompt on, apart from whichever email happens to be open. A test set fixes that. It is the fixed list of inputs your prompt has to face, every time."
+    },
+    {
+      "type": "diagram",
+      "heading": "Three sources of test cases",
+      "layout": "hub",
+      "nodes": [
+        { "label": "Test set", "sub": "Start with twenty" },
+        { "label": "Typical cases", "sub": "What arrives every day" },
+        { "label": "Edge cases", "sub": "Rare, awkward, on a boundary" },
+        { "label": "Past failures", "sub": "Inputs that already went wrong" }
+      ],
+      "caption": "A rough first split: 10 typical, 6 edge, 4 past failures.",
+      "narration": "Good test sets draw from three sources. Typical cases are the requests that arrive every day. If the prompt fails those, nothing else matters. Edge cases are the rare and awkward ones that sit on a boundary. And past failures are inputs where the prompt has already gone wrong. Those are gold, because they are proven trouble. A rough first split is ten typical, six edge and four failures."
+    },
+    {
+      "type": "table",
+      "heading": "Kofi's test set, first rows",
+      "columns": ["Input", "Type", "Expected"],
+      "rows": [
+        ["I forgot my laptop password", "Typical", "Access, Normal"],
+        ["My screen flickers when I plug in the dock", "Typical", "Hardware, Normal"],
+        ["Got an email asking me to confirm my login. I clicked the link.", "Edge", "Security, High"],
+        ["New hire starts Monday, needs a laptop and accounts", "Edge", "Hardware and Access, Normal"],
+        ["Thanks, all sorted now!", "Past failure", "Other, no ticket needed"]
+      ],
+      "narration": "In a spreadsheet it looks like this. One row per case: the input exactly as it would arrive, the type of case, and the expected result. Write the expected result before you run anything, so the output cannot talk you into a different answer. Look at the third row. A clicked phishing link reads like a login question, but the right label is security, and urgent. That is the kind of boundary a test set should probe."
+    },
+    {
+      "type": "prompt",
+      "heading": "When there is no single right answer",
+      "label": "Test case 14",
+      "text": "Input:\nHi, the shared drive is really slow today and I have a client demo at 2pm. Can someone look?\n\nA good reply has these properties:\n- acknowledges the 2pm deadline\n- asks which drive or folder is affected\n- gives a ticket number\n- makes no promise about when it will be fixed\n- is under 80 words",
+      "notes": [
+        "Properties, not a model answer",
+        "Each one can be checked on its own"
+      ],
+      "narration": "Sorting has one right answer per case. Many tasks do not. Suppose Kofi's prompt also drafts the reply to the employee. There are a thousand acceptable replies, so you cannot write down the expected one. List the properties any good reply must have, as on screen: what it must mention, what it must not promise, how long it may be. Each property is checked separately, and together they define a pass."
+    },
+    {
+      "type": "steps",
+      "heading": "Where to get twenty cases",
+      "steps": [
+        { "title": "Pull real inputs", "text": "Past emails, tickets or documents. Remove names and private details first." },
+        { "title": "Cover the range", "text": "List the kinds of input you receive and check that each kind appears." },
+        { "title": "Write the hard ones", "text": "Invent the awkward cases that real data has not shown you yet." },
+        { "title": "Let AI draft variations", "text": "Ask for more cases, read each one, and set the expected result yourself." }
+      ],
+      "narration": "The cases come from four places. Real inputs are best, so start with past emails or documents, with names and private details removed. Next, list the kinds of input you receive and check each kind is represented. Then write the awkward cases that real data has not shown you yet. An AI can draft extra variations quickly. Treat those as suggestions: read each one, and set the expected result yourself."
+    },
+    {
+      "type": "bullets",
+      "heading": "Rules that keep a test set honest",
+      "items": [
+        "Write the expected result before running the prompt",
+        "Keep test cases out of the examples inside your prompt",
+        "Never quietly delete a case because it keeps failing"
+      ],
+      "narration": "A few rules keep the set honest. Write expected results first. Never reuse test cases as the examples inside your prompt. A model imitates its examples closely, so it would ace those cases and tell you nothing about new ones. And do not quietly delete a case because the prompt keeps failing it. If the expected result was wrong, correct it openly. Otherwise the case stays, and the prompt has to earn the pass."
+    },
+    {
+      "type": "bigidea",
+      "text": "Twenty cases you actually run beat two hundred you never finish.",
+      "sub": "Grow the set as real failures arrive.",
+      "narration": "Why twenty? It is enough to cover the main kinds of input plus a handful of hard ones, and small enough to run by hand in a chat tool and grade in one sitting. It is a starting point, not a law. Twenty cases cannot prove a prompt is safe. They can show you the obvious weak spots fast. With code, the same sheet can grow to hundreds of cases and run automatically."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Mix typical cases, edge cases and past failures",
+        "Each case needs an expected result or a list of properties",
+        "Test cases never double as prompt examples",
+        "Start with twenty and grow from real failures"
+      ],
+      "narration": "So. A test set mixes typical cases, edge cases and past failures. Every case carries either the expected answer or the properties a good answer must have, written before you run it. Test cases stay out of the prompt itself. And twenty is plenty to begin with. In the exercise you will build the first ten rows of a test set for one of your own prompts, expected results included."
+    }
+  ],
+  "takeaways": [
+    "A test set is the fixed list of inputs your prompt must face on every run.",
+    "Combine typical cases, edge cases and past failures. Twenty is a good start.",
+    "Before running a case, write its expected answer or the properties a good answer must have.",
+    "Keep test cases out of the prompt's own examples, or the score tells you nothing."
+  ],
+  "template": {
+    "title": "Test set drafter",
+    "body": "I am testing this prompt:\n<prompt>\n[PASTE YOUR PROMPT]\n</prompt>\n\nHere are some real inputs it has received:\n<real_inputs>\n[PASTE 3 TO 5 REAL INPUTS, PRIVATE DETAILS REMOVED]\n</real_inputs>\n\nFirst, list the different kinds of input this prompt is likely to receive in real use.\nThen draft [NUMBER] test cases that cover those kinds: mostly typical cases, plus a few that sit on the boundary between two possible results.\n\nReturn a table with these columns: ID, Input, Type (typical or edge), Expected result or properties of a good result, Why this case is worth testing.\n\nWrite the inputs the way real people write them, with typos and missing details. Do not reuse my real inputs. Mark any case where you are unsure of the expected result, so that I can decide it myself."
+  },
+  "exercise": {
+    "task": "Pick a prompt you reuse. In a spreadsheet, make columns for ID, input, type and expected result. Fill ten rows: five typical inputs, three edge cases and two inputs where the prompt has failed before, or where you suspect it would. For every row, write the expected answer or three properties a good output must have before running anything. Then run two rows to confirm your expectations can actually be graded.",
+    "checklist": [
+      "Inputs are written as they would really arrive, not tidied up",
+      "Every row has an expected answer or properties, written before running",
+      "At least three rows sit on a boundary or are awkward in some way",
+      "No row is copied from the examples inside your prompt",
+      "Private details were removed from any real inputs"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Lena's prompt writes replies to parents' emails at a school. There is no single correct reply. What should the expected column of her test set contain?",
+      "options": [
+        "One model reply, which every output must then match word for word",
+        "Nothing, because open-ended tasks cannot be tested",
+        "A target score from 1 to 10 for the overall quality she is hoping to see",
+        "The properties any good reply must have, such as naming the next step"
+      ],
+      "answer": 3,
+      "why": "For open-ended tasks you cannot fix one right output, but you can list checkable properties that every acceptable output shares."
+    },
+    {
+      "q": "A prompt contains five few-shot examples. To save time, Omar uses the same five inputs as his test set and scores 5 of 5. What is wrong with this?",
+      "options": [
+        "Five cases are too many for the first test of a prompt",
+        "The model saw the answers, so the score says little about new inputs",
+        "Few-shot examples make any prompt impossible to test properly",
+        "A test set should contain only edge cases and never any typical ones"
+      ],
+      "answer": 1,
+      "why": "Models imitate their examples closely. Passing cases that sit inside the prompt shows the examples were copied, not how the prompt performs on fresh inputs."
+    },
+    {
+      "q": "A test case keeps failing, although the output is arguably acceptable. What is the right way to handle it?",
+      "options": [
+        "Delete the case, so that the score reflects the prompt's real quality",
+        "Leave it failing, and simply leave it out when reporting the score",
+        "Review the expected result, and correct it openly if it was wrong",
+        "Move it into the prompt as an example, so that it passes from now on"
+      ],
+      "answer": 2,
+      "why": "A test set is only useful if it is honest. Correct an expected result that was truly wrong, on the record. Otherwise the case stays and the prompt has to pass it."
+    }
+  ]
+}

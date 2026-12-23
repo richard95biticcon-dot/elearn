@@ -1,0 +1,130 @@
+{
+  "id": "m19-l07",
+  "title": "Video Generation Prompts",
+  "summary": "Write video prompts as single shots: subject, one clear action, camera movement, setting, mood and sound, and build longer pieces from a shot list.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Video Generation Prompts",
+      "sub": "Think like a director: one shot, one clear action.",
+      "narration": "Lena rents kayaks on a mountain lake and wants a short clip for her booking page. She describes a whole morning: a woman carries a kayak to the water, paddles out, spots a heron, takes a photo and waves to a friend on shore. The clip she gets lasts a few seconds. The woman is carrying the kayak and paddling it at once, and the heron has become a second boat. She asked for a film. Video tools make shots."
+    },
+    {
+      "type": "bigidea",
+      "text": "One shot, one clear action.",
+      "sub": "A generated clip is short. Give it one thing to show.",
+      "narration": "Generated clips are short, usually seconds, not minutes. When a prompt packs five events into that space, the model blends them, drops some or rushes all of them. Films are built from shots, and each shot shows one thing happening. So write one shot per prompt: a single subject doing a single action, seen by a camera making a single move. A longer story is assembled from several clips afterward."
+    },
+    {
+      "type": "anatomy",
+      "heading": "A shot prompt, labeled",
+      "parts": [
+        { "kind": "format", "label": "Shot", "text": "Wide shot, early morning." },
+        { "kind": "task", "label": "Subject and action", "text": "A woman in a red kayak and a yellow life vest paddles slowly and steadily across a glassy mountain lake, moving left to right." },
+        { "kind": "steps", "label": "Camera", "text": "The camera glides low over the water beside her at the same speed, a smooth tracking shot." },
+        { "kind": "context", "label": "Setting", "text": "Pine forest on the far shore, thin mist on the water, snow on distant peaks." },
+        { "kind": "tone", "label": "Mood", "text": "Calm and unhurried. Soft golden light, natural colors." },
+        { "kind": "constraints", "label": "Sound", "text": "Paddle dipping into water, distant birdsong. No music, no speech." }
+      ],
+      "narration": "Here is Lena's first shot, labeled. It opens with the shot size. Then the subject, with details that will matter later, and one action that has a direction and a pace. The camera gets its own sentence: what it does while she paddles. Setting and mood follow. Sound comes last. Some video tools generate audio and others produce silent clips, so check yours. If it does make sound, say what we hear, or it will guess."
+    },
+    {
+      "type": "table",
+      "heading": "Camera words worth knowing",
+      "columns": ["Term", "What the viewer sees"],
+      "rows": [
+        ["Static shot", "The camera stays still. All motion is in the scene"],
+        ["Pan or tilt", "The camera turns sideways, or up and down, from one spot"],
+        ["Push in, pull back", "The camera moves toward or away from the subject"],
+        ["Tracking shot", "The camera travels alongside a moving subject"],
+        ["Handheld", "A slight natural shake, with a documentary feel"]
+      ],
+      "narration": "Camera movement is what separates a video prompt from an image prompt. The subject moves, the camera moves, or both, and you should say which. A static shot is underrated: it lets the action carry the clip and gives the model less to get wrong. A slow push in builds attention on a face or a product. A tracking shot keeps pace with someone in motion. Pick one move per shot and give it a speed, because motion without a pace is left to chance."
+    },
+    {
+      "type": "compare",
+      "heading": "One long prompt versus a shot list",
+      "left": { "label": "Everything at once", "text": "At sunrise a woman carries a kayak to the lake, paddles out, sees a heron, takes a photo and waves to a friend on the shore." },
+      "right": { "label": "Three shots, three prompts", "text": "Shot 1: Medium shot. She slides the red kayak off a pebble beach into the water.\nShot 2: Wide tracking shot. She paddles across the glassy lake.\nShot 3: Close-up. She rests the paddle on her lap, looks up and smiles." },
+      "verdict": "Each shot is generated on its own, then the clips are joined in an editor.",
+      "narration": "For a sequence, write a shot list, then turn each line into its own full prompt. Repeat the subject's description word for word in every shot: the red kayak, the yellow life vest, the same morning light. Each clip is generated separately, and the model does not remember the last one. Continuity between clips is the hard part of generated video. Some tools can start a clip from an image, which helps hold the look. If yours can, use a frame from the previous shot."
+    },
+    {
+      "type": "bullets",
+      "heading": "What to expect, honestly",
+      "items": [
+        "Generate several takes of each shot and keep the best",
+        "Hands, lettering and fast, intricate motion often glitch",
+        "Simple, readable actions come out cleaner than complicated ones",
+        "Clip length, sound and controls differ by tool and change quickly"
+      ],
+      "narration": "Set your expectations. Video is harder to control than a still image, and the same prompt gives a different take every time. Plan for several takes per shot, as a film crew would. Watch for glitches where things touch or move quickly: hands, splashing water, objects passing behind each other. Simple, readable actions survive best. And test a feature on a small clip before you plan a whole project around it, because tools differ and change fast."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "One shot per prompt, with one clear action",
+        "Cover shot, subject, action, camera, setting, mood and sound",
+        "Build sequences from a shot list, repeating the subject details",
+        "Generate several takes and choose"
+      ],
+      "narration": "To recap. Write one shot per prompt, with one clear action. Cover the shot size, the subject, the action, the camera, the setting, the mood and the sound. Build longer pieces from a shot list, repeating the subject's details in every prompt. And generate several takes. In the exercise you will break a ten second story into three shots and write a full prompt for each."
+    }
+  ],
+  "takeaways": [
+    "Generated clips are short. Give each prompt one shot with one clear action.",
+    "A shot prompt covers shot size, subject, action, camera movement, setting, mood and sound.",
+    "Name one camera move per shot and give motion a pace and a direction.",
+    "Build sequences from a shot list, repeat subject details word for word, and generate several takes."
+  ],
+  "template": {
+    "title": "Single-shot video prompt",
+    "body": "Shot: [WIDE, MEDIUM OR CLOSE-UP], [TIME OF DAY].\nSubject: [WHO OR WHAT, WITH THE VISIBLE DETAILS YOU WILL REPEAT IN EVERY SHOT].\nAction: [ONE ACTION, WITH A DIRECTION AND A PACE].\nCamera: [STATIC, PAN, TILT, PUSH IN, PULL BACK, TRACKING OR HANDHELD], [SPEED].\nSetting: [PLACE AND WHAT IS VISIBLE IN THE BACKGROUND].\nMood: [FEELING, LIGHT AND COLOR].\nSound: [WHAT WE HEAR: AMBIENT SOUND, SPEECH IN QUOTES, MUSIC, OR NONE]."
+  },
+  "exercise": {
+    "task": "Think of a ten-second story from your own life or work: making coffee, opening the shop, a dog fetching a ball. Break it into three shots with one action each. Write a full prompt for each shot covering shot size, subject, action, camera, setting, mood and sound, and repeat the subject description word for word. With a video tool, generate shot one twice and compare the takes. Without one, ask a chat assistant to flag any shot that contains more than one action.",
+    "checklist": [
+      "Each shot contains exactly one action",
+      "Each shot names one camera movement, or says the camera is static",
+      "The subject description is identical in all three prompts",
+      "Every prompt says what we hear, or that there is no sound",
+      "Each action has a pace or a direction"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "Which prompt is best suited to a single generated video clip?",
+      "options": [
+        "A chef shops at a market, cooks a meal, serves guests and takes a bow",
+        "An epic, cinematic, award-winning cooking video with amazing energy",
+        "A cooking montage showing every step of a recipe from start to finish",
+        "Close-up, static camera: a chef's hands slice a lemon on a wooden board"
+      ],
+      "answer": 3,
+      "why": "It describes one shot with one action and a stated camera. The others pack in many events or describe quality without describing what is seen."
+    },
+    {
+      "q": "Your three clips show the same hiker, but her jacket is green, then blue, then orange. What is the most likely cause?",
+      "options": [
+        "The camera movement was different in each of the three shots",
+        "The clips were generated in a different order from the story",
+        "Her description differed between prompts, or was missing",
+        "The mood words in the prompts conflicted with the setting"
+      ],
+      "answer": 2,
+      "why": "Each clip is generated on its own and the model does not remember earlier ones. Repeating the subject's details word for word is what holds them steady."
+    },
+    {
+      "q": "You want the viewer's attention to build gradually on a product sitting on a table. Which camera instruction fits?",
+      "options": [
+        "Fast handheld tracking shot around the room",
+        "Slow push in toward the product",
+        "Quick pan from the window to the door",
+        "Rapid pull back to a wide shot of the building"
+      ],
+      "answer": 1,
+      "why": "A slow push in moves the camera steadily toward the subject, which concentrates attention on it. The other moves lead the eye away or add distraction."
+    }
+  ]
+}

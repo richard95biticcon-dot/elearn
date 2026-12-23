@@ -1,0 +1,145 @@
+{
+  "id": "m25-l10",
+  "title": "Verification Habits of a Pro",
+  "summary": "Adopt a short verification routine for AI output: check the exact claims, open the sources, sample bulk work and distrust convenient answers.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Verification Habits of a Pro",
+      "sub": "Trust the draft after you have checked the parts that can be wrong.",
+      "narration": "An analyst asks her assistant for a one page briefing on a competitor. It comes back crisp and organized, with a revenue figure, a quote from the chief executive and three sources. She forwards it to her director. Two days later the director asks where the quote came from. Nobody ever said it. The briefing was mostly right, which is what made the one invented line so easy to miss."
+    },
+    {
+      "type": "bullets",
+      "heading": "Four things to check every time",
+      "items": [
+        "Numbers: figures, dates, percentages, calculations",
+        "Names: people, companies, products, titles, places",
+        "Quotes: did this person say these exact words?",
+        "Citations: does the source exist, and does it say that?"
+      ],
+      "narration": "Start by knowing where to look. Four kinds of content deserve a check every time: numbers, names, quotes and citations. They share two features. They are exact, so close is still wrong. And a made-up one reads just like a real one. General explanations and structure are usually sound. The precise, checkable details are where errors hide, and they are the ones your reader will repeat."
+    },
+    {
+      "type": "prompt",
+      "heading": "Ask the AI to list what needs checking",
+      "label": "Prompt",
+      "text": "List every factual claim in the briefing above that an editor would verify: numbers, names, dates, quotes and citations.\n\nFor each one, give:\n- the claim\n- where it came from: my material, a source you can name, or your general knowledge\n- how I could check it\n\nMark any claim you cannot trace to a source as UNSOURCED. Do not reassure me.",
+      "notes": [
+        "It builds your checklist. It does not do the checking",
+        "UNSOURCED items go to the top of your list"
+      ],
+      "narration": "You can have the model do the preparation. The prompt on screen asks for every checkable claim in the briefing, where each came from and how to check it, with anything untraceable marked as unsourced. That gives you a checklist in seconds. Be clear about what it is. The model is organizing your verification, not performing it, and its account of where a claim came from can itself be wrong. The checking happens when you open the source and read."
+    },
+    {
+      "type": "compare",
+      "heading": "Asking again is not checking",
+      "left": {
+        "label": "Weak",
+        "text": "\"Are you sure that quote is real?\"\n\nThe model may apologize and change a correct answer, or confidently repeat a wrong one. Either way you have learned nothing new."
+      },
+      "right": {
+        "label": "Strong",
+        "text": "Open the cited source and search for the quote.\nRedo the calculation in a spreadsheet.\nLook up the name on the organization's own site.\nFor key facts, find a second, independent source."
+      },
+      "verdict": "Verify outside the conversation, against something the model did not write.",
+      "narration": "A common mistake is to verify by asking again. Are you sure? The model may back down from a correct answer because you sounded doubtful, or defend a wrong one with more detail. Neither tells you anything. Real verification leaves the conversation. Open the source and find the sentence. Redo the sum yourself. A source list is not proof either. A link can lead nowhere, or to a real page that says something different."
+    },
+    {
+      "type": "table",
+      "heading": "Match the effort to the stakes",
+      "columns": ["Output", "If it is wrong", "How much to check"],
+      "rows": [
+        ["Brainstorm for yourself", "You drop a bad idea", "A quick read"],
+        ["Internal summary", "Colleagues work from it", "Key numbers and names"],
+        ["Client or public document", "It carries your name", "Every claim, at the source"],
+        ["200 classified rows", "Errors spread quietly", "A random sample, plus odd cases"]
+      ],
+      "narration": "You cannot check everything to the same depth, and you should not try. Scale the effort to what happens if the output is wrong. A private brainstorm needs a glance. Anything that carries your name outside the building gets every claim checked at the source. For bulk work, such as two hundred rows the AI classified, check a random sample plus the cases that look unusual. If the sample is not clean, widen the check before you trust the rest."
+    },
+    {
+      "type": "bigidea",
+      "text": "Be most suspicious of the answer you were hoping for.",
+      "sub": "Convenient results get the least scrutiny and deserve the most.",
+      "narration": "One more habit, and it is the hardest. Be most suspicious of the answer you wanted. When a result confirms your plan or supplies the perfect statistic for your slide, you are least likely to check it. Models also tend to lean toward agreeing with the person asking. So when an answer feels like a gift, slow down. Ask for the strongest case against it, and check that one fact before you build on it."
+    },
+    {
+      "type": "steps",
+      "heading": "The routine",
+      "steps": [
+        { "title": "Extract the claims", "text": "List the numbers, names, quotes and citations." },
+        { "title": "Trace each to a source", "text": "Open it and find the sentence. No source means not verified." },
+        { "title": "Sample the bulk", "text": "For large outputs, check a random sample and the odd cases." },
+        { "title": "Challenge the convenient", "text": "Give extra scrutiny to whatever you were hoping to hear." },
+        { "title": "Fix and note", "text": "Correct errors and record what you checked for the next reader." }
+      ],
+      "narration": "Put together, the routine has five steps. Extract the checkable claims. Trace each one to a source you have opened. Sample large outputs. Give extra scrutiny to the convenient answer. Then fix what you found and note what you checked, so the next reader knows which parts are solid. With practice this takes minutes."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "Always check numbers, names, quotes and citations",
+        "Verify outside the chat: open sources, redo the math",
+        "Scale effort to the stakes and sample bulk work",
+        "Distrust the answer you were hoping for"
+      ],
+      "narration": "To recap, and to close this module. Check numbers, names, quotes and citations every time. Verify outside the conversation, against sources you open yourself. Scale your effort to the stakes, and sample bulk work. Be hardest on the answer you hoped for. Your name goes on the work, so the last check is yours. In the exercise you will run the full routine on a real AI answer."
+    }
+  ],
+  "takeaways": [
+    "Check numbers, names, quotes and citations every time. They are exact and easy to get plausibly wrong.",
+    "Asking the model again is not verification. Open the source, find the sentence, redo the math.",
+    "Scale checking to the stakes, and spot-check a random sample of bulk work.",
+    "Be most suspicious of the most convenient answer."
+  ],
+  "template": {
+    "title": "Claim list for verification",
+    "body": "List every factual claim in the text below that a careful editor would verify before publishing: numbers, dates, names, titles, quotes and citations.\n\nFor each claim give:\n1. The claim, quoted from the text\n2. Where it came from: material I gave you, a source you can name, or your general knowledge\n3. How I can check it: what to open or look up\n\nMark any claim you cannot trace to a specific source as UNSOURCED and list those first. Do not tell me the text is accurate. Your list is my checklist; I will do the checking.\n\n<text>\n[PASTE THE AI OUTPUT OR DRAFT]\n</text>"
+  },
+  "exercise": {
+    "task": "Take a recent AI answer containing facts you relied on or planned to share, or ask your assistant for a 200-word briefing on a company or topic you know well. Run the claim list template on it. Then verify the three most important claims outside the conversation: open the source, find the sentence, redo any calculation. Note what held up, what did not and what had no source at all.",
+    "checklist": [
+      "Your claim list separates numbers, names, quotes and citations from general statements",
+      "You verified at least three claims against a source you opened yourself",
+      "You did not count the model's reassurance or a second asking as verification",
+      "You picked out the most convenient claim and checked it hardest",
+      "You know which parts of the answer are verified and which are not"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "An AI-written report includes: \"As the CEO said, we will double capacity by next year.\" A link to a news article follows. What counts as verifying the quote?",
+      "options": [
+        "Asking the model to confirm that the quote is accurate",
+        "Opening the article and finding those words from the CEO",
+        "Checking that the link opens a real news website",
+        "Regenerating the report and seeing the same quote again"
+      ],
+      "answer": 1,
+      "why": "A quote is verified only when you find the exact words in the source. A working link, a repeated output or the model's reassurance does not show that the source says it."
+    },
+    {
+      "q": "An assistant tagged 500 customer comments by topic. You have 15 minutes to check its work. What is the most sensible approach?",
+      "options": [
+        "Review a random sample plus the comments with unusual tags",
+        "Read the first 20 rows, since errors show up early",
+        "Ask the assistant how accurate its tagging was",
+        "Trust it, because classification is a simple task"
+      ],
+      "answer": 0,
+      "why": "A random sample estimates overall quality, and odd cases are where errors cluster. The first rows are not representative, and a model's self-assessment is not a measurement."
+    },
+    {
+      "q": "You ask an AI whether your pricing plan is sound. It agrees enthusiastically and supplies a statistic that supports you perfectly. What should you do?",
+      "options": [
+        "Use the statistic, since it matches what you already believed",
+        "Ask the same question again to see if it still agrees",
+        "Add the statistic to your slides and cite the AI as the source",
+        "Check the statistic at its source and ask for the case against the plan"
+      ],
+      "answer": 3,
+      "why": "Convenient answers get the least scrutiny, and models lean toward agreement. Verifying the supporting fact and requesting counterarguments tests the answer instead of enjoying it."
+    }
+  ]
+}

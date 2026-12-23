@@ -1,0 +1,144 @@
+{
+  "id": "m10-l07",
+  "title": "Self-Consistency: Ask Several Times",
+  "summary": "Learn to run the same reasoning question several times and compare: agreement raises confidence, disagreement flags a hard or ambiguous question.",
+  "scenes": [
+    {
+      "type": "title",
+      "heading": "Self-Consistency: Ask Several Times",
+      "sub": "One answer is a sample. Several answers are evidence.",
+      "narration": "Your gym contract says you can cancel within ninety days of the start date, which was the eighteenth of November. You ask your assistant for the last day to cancel, and it says the sixteenth of February. It sounds sure. But you learned earlier in this course that the same prompt can give different answers on different runs. So is the sixteenth the answer, or just one of the answers this model might have given?"
+    },
+    {
+      "type": "bigidea",
+      "text": "Ask the same question several times. Trust agreement more, and investigate disagreement.",
+      "sub": "The technique is called self-consistency.",
+      "narration": "Self-consistency turns that variation into a tool. You run the same reasoning question several times, each in a fresh chat, and compare the final answers. Each run takes a slightly different path through the problem. If different paths keep arriving at the same place, a slip in any single run is an unlikely explanation. If they scatter, you have learned something just as useful: this question is hard, or it is unclear."
+    },
+    {
+      "type": "steps",
+      "heading": "How to run it by hand",
+      "steps": [
+        { "title": "Write one clear prompt", "text": "Ask for the reasoning first and a marked final answer on the last line." },
+        { "title": "Run it 3 to 5 times", "text": "Use a new chat each time, so earlier answers cannot influence later ones." },
+        { "title": "Compare final answers", "text": "Ignore the wording. Look only at the conclusions." },
+        { "title": "Read the outliers", "text": "The working shows why a run landed somewhere else." }
+      ],
+      "narration": "Doing this by hand takes a few minutes. Write one prompt that asks for the reasoning and then a clearly marked final answer. Run it three to five times, with a new chat for each run. Inside one conversation the model sees its earlier answer and tends to stick with it. Then compare only the final answers. When one run disagrees, read its working. That is usually where the interesting part is."
+    },
+    {
+      "type": "prompt",
+      "heading": "A prompt built for comparing runs",
+      "label": "Prompt",
+      "text": "My gym contract says: \"The member may cancel without charge within 90 days of the start date.\" My start date was 18 November.\n\nWhat is the last day I can cancel without charge?\n\nWork through the count month by month. Then give the date on a final line that starts with \"Last day:\".",
+      "notes": [
+        "Quotes the exact contract wording",
+        "Visible count, so outliers can be diagnosed",
+        "Marked final line, so runs are easy to compare"
+      ],
+      "narration": "This is the prompt for the gym question. It quotes the contract wording exactly, asks for the count month by month, and ends with a marked final line. Both features serve the comparison. The marked line lets you scan five answers in seconds. The visible count means that when two runs disagree, you can see where their paths split, instead of staring at two dates and wondering."
+    },
+    {
+      "type": "table",
+      "heading": "Five runs of the same prompt",
+      "columns": ["Run", "How it counted", "Last day"],
+      "rows": [
+        ["1", "90 days after 18 November", "16 February"],
+        ["2", "90 days after 18 November", "16 February"],
+        ["3", "18 November counted as day 1", "15 February"],
+        ["4", "90 days after 18 November", "16 February"],
+        ["5", "18 November counted as day 1", "15 February"]
+      ],
+      "narration": "Here is what five runs might look like. Three say the sixteenth of February and two say the fifteenth. There is a majority, but look at the middle column before you accept it. Nobody miscounted. The runs disagree about whether the start date itself counts as day one. That is not a model error. The contract wording can be read both ways, and the split in the answers is what revealed it."
+    },
+    {
+      "type": "bullets",
+      "heading": "Reading the pattern",
+      "items": [
+        "All agree: more confidence, though a model can be wrong the same way each time",
+        "Clear majority: a likely answer. Read the minority's reasoning anyway.",
+        "Split: the question is hard or ambiguous. Fix the question first.",
+        "High stakes: confirm with a source outside the model"
+      ],
+      "narration": "Full agreement raises your confidence, with one caution: a model can be wrong the same way every time, so agreement is evidence and not proof. A clear majority gives you a likely answer, and the minority's reasoning still deserves a look. A split means the question needs work before any answer can be trusted. Here, the sensible move is to ask the gym how they count, or simply cancel by the earlier date."
+    },
+    {
+      "type": "bullets",
+      "heading": "Where it fits, and what it costs",
+      "items": [
+        "Best for answers you can line up: numbers, dates, labels, yes or no",
+        "Open-ended writing has no majority to count",
+        "Five runs cost five times the tokens, plus your time to compare",
+        "Three attempts in one reply is cheaper, but they can copy each other"
+      ],
+      "narration": "This technique suits questions with a definite answer you can line up: a number, a date, a category, a yes or no. For open-ended writing there is nothing to count. The cost is plain: five runs use five times the tokens, plus your time. A cheaper shortcut is asking for three separate attempts in one reply, but later attempts can see the earlier ones and lean toward them."
+    },
+    {
+      "type": "recap",
+      "heading": "Remember",
+      "items": [
+        "A single answer is one sample",
+        "Run the same prompt 3 to 5 times in fresh chats and compare conclusions",
+        "Agreement adds confidence. It is not proof.",
+        "Disagreement: read the reasoning, then fix the question"
+      ],
+      "narration": "The short version. A single answer is one sample from a range of possible answers. For a reasoning question that matters, run it several times in fresh chats and compare the conclusions. Agreement raises confidence without proving anything. Disagreement tells you to read the reasoning and probably sharpen the question. In the exercise, you will run one question five times and see which of these you get."
+    }
+  ],
+  "takeaways": [
+    "One answer is a single sample. Several independent runs show how stable that answer is.",
+    "Use a fresh chat for every run, and a marked final line so conclusions are easy to compare.",
+    "Agreement raises confidence but is not proof: a model can make the same mistake every time.",
+    "Disagreement signals a hard or ambiguous question. Read the working, then sharpen the question."
+  ],
+  "template": {
+    "title": "Self-consistency run",
+    "body": "[QUESTION WITH ONE DEFINITE ANSWER, INCLUDING THE EXACT WORDING OR NUMBERS IT DEPENDS ON]\n\nWork through this step by step. If any part of the question can be read in more than one way, say which reading you chose.\n\nEnd with one line in exactly this form:\nFinal answer: [THE FORM OF THE ANSWER, SUCH AS A NUMBER, A DATE, A LABEL OR YES/NO]\n\n(Run this unchanged in 3 to 5 fresh chats. Compare the final lines. If they differ, read the working of the runs that disagree before trusting any of them.)"
+  },
+  "exercise": {
+    "task": "Pick a question with one checkable answer that takes a few steps of reasoning: a date calculation, a cost estimate, a logic puzzle, or the starter. Write a prompt that asks for the working and a marked final line. Run it in five fresh chats, write down the five final answers, and read the working of any run that disagrees.",
+    "starter": "A project starts on Monday 3 March. It needs 45 working days, Monday to Friday, and the team takes no holidays. On what date does the project finish? Work it through week by week, then give the date on a final line starting with \"Finish date:\".",
+    "checklist": [
+      "Your prompt asks for working and a clearly marked final line",
+      "Each of the five runs was in a new chat",
+      "You compared the final answers before reading any explanations",
+      "You can explain why any disagreeing run landed elsewhere",
+      "You decided what to do next: trust, verify elsewhere or rewrite the question"
+    ]
+  },
+  "quiz": [
+    {
+      "q": "You run a filing-deadline question in five fresh chats. Three runs say 30 April and two say 1 May. What is the best next step?",
+      "options": [
+        "Accept 30 April, since the majority answer is always the right one",
+        "Run it five more times inside the same chat",
+        "Take the answer from the longest response",
+        "Read the reasoning to see where the runs split"
+      ],
+      "answer": 3,
+      "why": "A split often points to an ambiguity or a hard step. The working shows where the runs diverge, which tells you whether to fix the question or verify elsewhere."
+    },
+    {
+      "q": "Why should each run be in a fresh chat instead of the same conversation?",
+      "options": [
+        "Fresh chats use a stronger version of the model",
+        "The model refuses to answer a question twice",
+        "In one chat, earlier answers influence later ones",
+        "Fresh chats always cost fewer tokens overall"
+      ],
+      "answer": 2,
+      "why": "The value comes from independent attempts. If the model can see its previous answer, it tends to repeat it, so agreement no longer tells you much."
+    },
+    {
+      "q": "All five runs agree on the same figure for a pension calculation. What can you conclude?",
+      "options": [
+        "The figure is certainly correct and needs no further checking",
+        "The figure is more likely right, but not proven",
+        "The question was too easy to need checking",
+        "The model has memorized this exact question"
+      ],
+      "answer": 1,
+      "why": "Agreement across independent runs raises confidence, but a model can make the same mistake every time. For high stakes, confirm with an outside source."
+    }
+  ]
+}
