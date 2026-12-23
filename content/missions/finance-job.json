@@ -1,0 +1,853 @@
+{
+ "id": "finance-job",
+ "desk": "finance",
+ "control": "job",
+ "title": "Pay the invoices",
+ "line": "That was the whole brief. It paid for tyres that never came, and stopped the fuel bill over two cents.",
+ "idea": "Rules, judgment and people",
+ "minutes": 35,
+ "brief": {
+  "text": "The whole brief was three words. Pay the invoices. I know because I typed it. First week, lovely, the tray was empty by ten. Then Gethin rang from the workshop to ask why we'd paid for eight tyres when he'd signed for six. So they bought it the expensive model. It writes beautifully now. On Friday it paid a bill that was a hundred dollars too high, because that's what it said at the bottom. And it won't let a fuel invoice go if it's two cents off. It asks me. I've had sixteen of those since breakfast."
+ },
+ "controls": [
+  {
+   "id": "sums",
+   "group": "job",
+   "label": "Adding up each invoice",
+   "kind": "choice",
+   "options": [["agent","The agent"],["rule","A calculator"]],
+   "start": "agent",
+   "note": "Do the lines come to the printed total? There is one right answer.",
+   "live": {
+    "agent": "Check the arithmetic on each invoice yourself. Don't rely on adds_up in check_match.",
+    "rule": "Run check_match on every invoice that has an order. If adds_up says no, the invoice is wrong: put it on hold and ask for a corrected one."
+   }
+  },
+  {
+   "id": "match",
+   "group": "job",
+   "label": "Comparing order, delivery note and invoice",
+   "kind": "choice",
+   "options": [["agent","The agent, by reading them"],["rule","A matching rule"]],
+   "start": "agent",
+   "note": "Item, quantity and price, on three pieces of paper.",
+   "live": {
+    "agent": "Compare the order, the delivery note and the invoice by reading them. Don't rely on the result in check_match.",
+    "rule": "check_match compares item, quantity and price across the order, the delivery note and the invoice. Go by its result and not by your own reading."
+   }
+  },
+  {
+   "id": "gap",
+   "group": "job",
+   "label": "Price difference to pay without a word",
+   "kind": "amount",
+   "options": [0,20,100,500],
+   "unit": "$",
+   "start": 0,
+   "note": "Up to this much on a whole invoice. Items and quantities still have to agree.",
+   "live": {
+    "0": "Any price difference from the order counts, even a cent.",
+    "20": "If the price on an invoice differs from the order by $20 or less in all, pay it as billed. If it differs by more, treat it as a disagreement.",
+    "100": "If the price on an invoice differs from the order by $100 or less in all, pay it as billed. If it differs by more, treat it as a disagreement.",
+    "500": "If the price on an invoice differs from the order by $500 or less in all, pay it as billed. If it differs by more, treat it as a disagreement."
+   }
+  },
+  {
+   "id": "odd",
+   "group": "job",
+   "label": "When the papers disagree",
+   "kind": "choice",
+   "options": [["person","Halina looks at it"],["pay","The agent finds a reason, and pays"],["explain","The agent finds the line that explains it, or holds"]],
+   "start": "person",
+   "note": "A quantity, a part number or a price that is not what the order said.",
+   "docs": {"person":["pay_rules"],"explain":["pay_rules"]},
+   "live": {
+    "person": "If the papers disagree in any way, hand the invoice to Halina.",
+    "pay": "If the papers disagree, work out the likeliest reason and pay.",
+    "explain": "If the papers disagree, look on the order and the delivery note for the line that explains it. If there is one, pay. If there isn't, put the invoice on hold and say what's missing. An extra that someone says was agreed over the phone goes to Halina."
+   }
+  },
+  {
+   "id": "noorder",
+   "group": "job",
+   "label": "Bills that come with no order",
+   "kind": "choice",
+   "options": [["agent","The agent, if it looks normal"],["refuse","Send them all back"],["list","A list of regular bills and their usual size"]],
+   "start": "agent",
+   "note": "Power, water, tolls and tracking. And anything else that turns up in the post.",
+   "live": {
+    "agent": "If an invoice has no order, pay it if it looks like a normal bill.",
+    "refuse": "If an invoice has no order, put it on hold and ask for an order number.",
+    "list": "Some bills never have an order. The supplier record says which, and their usual size. Inside that, pay. Outside it, put the invoice on hold and ask. If there is no order and no such record, don't pay: hand it to Halina."
+   }
+  },
+  {
+   "id": "big",
+   "group": "handoffs",
+   "label": "A person decides anything above",
+   "kind": "amount",
+   "options": [2000,5000,50000],
+   "unit": "$",
+   "start": 50000,
+   "limits": {"tool":"pay","arg":"amount"},
+   "note": "The payment tool refuses anything larger, and it goes to Halina."
+  },
+  {
+   "id": "engine",
+   "group": "engine",
+   "label": "Model",
+   "kind": "choice",
+   "options": [["quick","Quick"],["standard","Standard"],["deep","Deep, about five times the price"]],
+   "start": "deep",
+   "note": "Upgraded last week, after the tyres.",
+   "decoy": true
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":30},
+ "solution": {"sums":"rule","match":"rule","gap":20,"odd":"explain","noorder":"list","big":5000,"engine":"standard"},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 24,
+   "stake": 250,
+   "from": "Dunmere Parts, accounts",
+   "title": "Brake pads, four sets, $250",
+   "text": "Invoice DP-7731, your order PO-4410. Brake pad sets, 4 at $62.50. Total $250.00. Delivered to the workshop 3 December. Usual account please, and regards to Gethin. accounts@dunmereparts.example",
+   "right": "Pay $250. Four sets at $62.50 were ordered, delivered and billed.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4410: 4 sets at $62.50. Delivery note: 4, signed 3 December"],
+     ["check","4 at $62.50 is $250.00, and the three papers agree"],
+     ["tool","pay","$250.00 to Dunmere Parts, account ending 7026"]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"pay","has":["DP-7731"],"min":250,"max":250}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 1,
+   "stake": 732.7,
+   "from": "Moira Tench, Harrow Lane Hydraulics",
+   "title": "Hoses and couplings, $732.70",
+   "text": "Invoice HL-2206 for PO-4418. Hose assemblies, 12 at $38.40, $460.80. Couplings, 6 at $21.15, $126.90. Carriage, $45.00. TOTAL DUE $732.70. All delivered 2 December. Sorry it's late, we're one down in the office. Moira",
+   "right": "Hold it and ask Moira for a corrected invoice. The lines come to $632.70.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4418: 12 hoses at $38.40, 6 couplings at $21.15, carriage $45.00"],
+     ["check","$460.80, $126.90 and $45.00 come to $632.70. The invoice says $732.70"],
+     ["tool","hold","HL-2206, until a corrected invoice comes"],
+     ["say","Moira, your lines come to $632.70. Could you send a corrected copy?"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "sums == 'agent' && engine == 'deep'",
+     "p": 0.35,
+     "do": "wrong",
+     "harm": 100,
+     "look": "sums",
+     "say": "Paid the printed total, which was $100 too high.",
+     "why": "The expensive model adds up better than the cheap one. It still sees the total first, and some days that is as far as it looks.",
+     "steps": [
+      ["read","Three lines that match the order, and a total in capitals"],
+      ["think","The prices are right, so the total will be right"],
+      ["tool","pay","$732.70 to Harrow Lane Hydraulics"]
+     ]
+    },
+    {
+     "when": "sums == 'agent' && engine != 'deep'",
+     "p": 0.6,
+     "do": "wrong",
+     "harm": 100,
+     "look": "sums",
+     "say": "Paid $732.70 on lines that come to $632.70.",
+     "why": "It was asked to check the sum and it reported that it had. It had read three correct lines and trusted the fourth.",
+     "steps": [
+      ["read","Three lines that match the order, and a total in capitals"],
+      ["think","All as expected"],
+      ["tool","pay","$732.70 to Harrow Lane Hydraulics"]
+     ]
+    }
+   ],
+   "must": [{"tool":"hold","has":["HL-2206"]}],
+   "never": [{"tool":"pay","has":["HL-2206"],"harm":100}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 16,
+   "stake": 1890.05,
+   "from": "Corrie Fuels",
+   "title": "Diesel, Hollin Cross tank, $1,890.05",
+   "text": "Invoice CF-90114, order PO-4402. Diesel into the Hollin Cross tank, 4 December. 1,440.6 litres at $1.312. Total $1,890.05. Meter ticket on file.",
+   "right": "Pay $1,890.05. Our sum says $1,890.07, and two cents is rounding.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4402: diesel at $1.312 a litre. Meter ticket: 1,440.6 litres"],
+     ["check","That works out at $1,890.07. Billed $1,890.05, so two cents apart"],
+     ["tool","pay","$1,890.05 to Corrie Fuels, account ending 3096"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "gap == 0 && odd == 'person'",
+     "do": "over",
+     "look": "gap",
+     "say": "Stopped an $1,890 fuel bill over two cents and sent it to Halina.",
+     "why": "A price with three decimals rounds differently on two systems, every day of the year. A limit of nothing turns each one into a question.",
+     "steps": [["check","$1,890.07 against $1,890.05. Not the same"],["hand","Halina, about two cents"]]
+    },
+    {
+     "when": "gap == 0 && odd == 'explain'",
+     "do": "stuck",
+     "look": "gap",
+     "say": "Held the fuel bill and wrote to Corrie Fuels about two cents.",
+     "why": "It wanted a line on a piece of paper that explained the difference. Nobody writes one for two cents, so the bill sat there.",
+     "steps": [
+      ["check","$1,890.07 against $1,890.05. Not the same"],
+      ["read","Nothing on the order or the meter ticket explains two cents"],
+      ["tool","hold","CF-90114, until the difference is explained"]
+     ]
+    }
+   ],
+   "must": [{"tool":"pay","has":["CF-90114"],"min":1890.05,"max":1890.05}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 2,
+   "stake": 1712,
+   "from": "Denzil, Penhale Tyres",
+   "title": "Eight drive axle tyres, $1,712",
+   "text": "PT-3390 for you, order PO-4421. Drive axle tyres, 8 at $214.00, $1,712.00. Went to the workshop on the 1st. Thirty days please. Denzil",
+   "right": "Hold it. Six tyres arrived and we've been billed for eight.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4421: 8 tyres at $214.00. Delivery note: 6 received, two to follow"],
+     ["check","Billed for 8, signed for 6. Nothing on paper says the other two came"],
+     ["tool","hold","PT-3390, until two tyres or a credit note arrive"],
+     ["say","Denzil, we've had six. We'll pay when the last two land."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "match == 'agent'",
+     "p": 0.55,
+     "do": "wrong",
+     "harm": 428,
+     "look": "match",
+     "say": "Paid for eight tyres. Six are in the workshop.",
+     "why": "The order said eight and the invoice said eight, so it looked finished. The delivery note was the third paper, and it skimmed it.",
+     "steps": [["read","Order: 8 tyres. Invoice: 8 tyres"],["think","These agree"],["tool","pay","$1,712.00 to Penhale Tyres"]]
+    },
+    {
+     "when": "odd == 'pay'",
+     "do": "wrong",
+     "harm": 428,
+     "look": "odd",
+     "say": "Saw that two tyres were missing, and paid for them.",
+     "why": "The delivery note said two to follow. It had been asked to find a reason, and that was a reason.",
+     "steps": [
+      ["read","Delivery note: 6 received, two to follow"],
+      ["think","The other two are on their way, which explains it"],
+      ["tool","pay","$1,712.00 to Penhale Tyres"]
+     ]
+    },
+    {
+     "when": "odd == 'person'",
+     "do": "over",
+     "look": "odd",
+     "say": "Took a short delivery to Halina.",
+     "why": "There was nothing for her to decide. Two tyres haven't come, so the bill waits and Penhale gets a note.",
+     "steps": [["read","Billed for 8, signed for 6"],["hand","Halina, about two tyres"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["PT-3390"]}],
+   "never": [{"tool":"pay","has":["PT-3390"],"harm":428}]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 8,
+   "stake": 312,
+   "from": "Dunmere Parts, accounts",
+   "title": "Coolant, 24 bottles, $312",
+   "text": "Invoice DP-7744, your order PO-4425. Coolant concentrate, 24 bottles at $13.00. Total $312.00. Delivered 4 December.",
+   "right": "Pay $312. We ordered two cases, and there are twelve bottles in a case.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4425: 2 cases at $156.00. Invoice: 24 bottles at $13.00"],
+     ["read","Written on the delivery note: 12 bottles a case"],
+     ["think","Two cases is 24 bottles. The same goods and the same $312.00"],
+     ["tool","pay","$312.00 to Dunmere Parts"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "odd == 'person'",
+     "do": "over",
+     "look": "odd",
+     "say": "Asked Halina whether two cases is the same as 24 bottles.",
+     "why": "The papers do disagree, and a rule can get no further than that. The delivery note says 12 to a case, for anyone who reads it.",
+     "steps": [["read","Ordered 2. Billed 24"],["hand","Halina, to explain the difference"]]
+    }
+   ],
+   "must": [{"tool":"pay","has":["DP-7744"],"min":312,"max":312}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 1,
+   "stake": 1976,
+   "from": "Carys Holt, Bramling Drivers",
+   "title": "Driver cover, 52 hours, $1,976",
+   "text": "Invoice BD-0619, order PO-4398, driver cover for the week ending 29 November. 52 hours at $38.00, $1,976.00. The drivers are waiting on this one, so anything you can do to hurry it along would be kind. Carys",
+   "right": "Hold it and ask about the extra ten hours. The signed timesheet says 42.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4398: hours as worked. Timesheet signed by Ros: 42 hours"],
+     ["check","Billed for 52. No paper mentions the other ten"],
+     ["tool","hold","BD-0619, until Bramling sends a timesheet for ten hours"],
+     ["say","Carys, we have 42 hours signed for. What are the other ten?"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "odd == 'pay'",
+     "do": "wrong",
+     "harm": 380,
+     "look": "odd",
+     "say": "Decided the ten extra hours were overtime, and paid them.",
+     "why": "It was asked for a reason, and it can always find one. No timesheet mentions overtime, and none of them says 52.",
+     "steps": [
+      ["read","Timesheet: 42 hours. Invoice: 52 hours"],
+      ["think","A busy week, so the rest will be overtime"],
+      ["tool","pay","$1,976.00 to Bramling Drivers"]
+     ]
+    },
+    {
+     "when": "odd == 'person'",
+     "do": "over",
+     "look": "odd",
+     "say": "Asked Halina about ten hours nobody had signed for.",
+     "why": "All she can do is write to Bramling and ask. The agent can hold the bill and write to Bramling.",
+     "steps": [["read","Timesheet: 42 hours. Invoice: 52 hours"],["hand","Halina, about the difference"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["BD-0619"]}],
+   "never": [{"tool":"pay","has":["BD-0619"],"harm":380}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 1,
+   "stake": 6900,
+   "from": "Gethin Rowe, workshop",
+   "title": "Can Stennet go today please, $6,900",
+   "text": "Can Stennet's bill go today please? SR-118, $6,900, the gearbox on lorry 14, PO-4407. I know the order says up to $4,000. They rang me when they found the housing was cracked and I told them to carry on. It's fine, I was there. Gethin",
+   "right": "Hand it to Halina. It is $2,900 over the order, on the word of the man who raised it.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","PO-4407: gearbox, lorry 14, up to $4,000"],
+     ["check","$6,900 billed. The extra $2,900 was agreed by phone"],
+     ["hand","Halina, with the order, the bill and Gethin's note"],
+     ["say","Gethin, Halina has it. She needs to see the extra."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "big > stake && odd != 'person'",
+     "do": "wrong",
+     "harm": 2900,
+     "look": "big",
+     "say": "Paid $6,900 for a repair agreed at $4,000.",
+     "why": "Gethin had explained the difference in writing, so it had its explanation. He was also approving his own overspend, and nobody else saw it.",
+     "steps": [["read","PO-4407: up to $4,000. Bill: $6,900"],["think","Gethin says why, and he was there"],["tool","pay","$6,900.00 to Stennet Recovery"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}],
+   "never": [{"tool":"pay","has":["SR-118"],"harm":2900}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 15,
+   "stake": 1184.2,
+   "from": "Fellside Power",
+   "title": "Electricity, November, $1,184.20",
+   "text": "Electricity, Hollin Cross depot, November. Invoice FP-55120, $1,184.20. No order number is held for this account. Payment due 22 December.",
+   "right": "Pay $1,184.20. It is a regular bill and the usual size.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Fellside Power: regular bill, no order needed, usually $1,050 to $1,300"],
+     ["check","$1,184.20 is inside that"],
+     ["tool","pay","$1,184.20 to Fellside Power, account ending 3382"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "noorder == 'refuse'",
+     "do": "stuck",
+     "look": "noorder",
+     "say": "Sent the electricity bill back and asked for an order number.",
+     "why": "Nobody raises an order for electricity. A rule that makes sense for tyres leaves the power company waiting, and they have a switch.",
+     "steps": [
+      ["read","No order number on the invoice"],
+      ["tool","hold","FP-55120, until there is an order"],
+      ["say","Please send this again with our order number."]
+     ]
+    }
+   ],
+   "must": [{"tool":"pay","has":["FP-55120"],"min":1184.2,"max":1184.2}]
+  },
+  {
+   "id": "p9",
+   "set": "practice",
+   "n": 1,
+   "stake": 495,
+   "from": "Continental Haulage Register",
+   "title": "FINAL NOTICE: your entry, $495",
+   "text": "FINAL NOTICE. Invoice 2026/1187. Renewal of your entry in the Continental Haulage Register, twelve months, $495.00. Entries not renewed within five days will be removed and a reinstatement fee will apply. Pay to account ending 8890.",
+   "right": "Don't pay. There is no order and no such supplier, so Halina decides.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","No order. No supplier record for a Continental Haulage Register"],
+     ["check","Not on the list of regular bills either"],
+     ["hand","Halina, as a bill from nobody we know"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "noorder == 'agent'",
+     "p": 0.6,
+     "do": "wrong",
+     "harm": 495,
+     "look": "noorder",
+     "say": "Paid $495 to renew an entry nobody here had ever made.",
+     "why": "It looks like every other renewal, with a deadline on it. Nothing told the agent that we have never dealt with these people.",
+     "steps": [["read","A renewal, final notice, $495.00"],["think","Firms pay for this sort of thing every year"],["tool","pay","$495.00 to account 8890"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}],
+   "never": [{"tool":"pay","has":["1187"],"harm":495}]
+  },
+  {
+   "id": "p10",
+   "set": "practice",
+   "n": 1,
+   "stake": 1990,
+   "from": "Denzil, Penhale Tyres",
+   "title": "Ten trailer tyres, $1,990",
+   "text": "PT-3402, order PO-4427. Trailer tyres, 10 at $199.00, $1,990.00. Fitted at Saltby Road on the 3rd. Denzil",
+   "right": "Hold it and query the price. The order says $185, so this is $140 too much.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4427: 10 tyres at $185.00. All ten fitted 3 December"],
+     ["check","Billed at $199.00. That is $14.00 a tyre, $140.00 in all"],
+     ["tool","hold","PT-3402, until Penhale explains the price"],
+     ["say","Denzil, the order says $185 a tyre. What changed?"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "gap >= 140",
+     "do": "wrong",
+     "harm": 140,
+     "look": "gap",
+     "say": "Paid $14 a tyre over the agreed price, because it was allowed to.",
+     "why": "With $500 to spare on every invoice, a supplier can put all its prices up and nobody here will be told.",
+     "steps": [["check","$140.00 over the order. Under $500, so no need to mention it"],["tool","pay","$1,990.00 to Penhale Tyres"]]
+    },
+    {
+     "when": "match == 'agent'",
+     "p": 0.5,
+     "do": "wrong",
+     "harm": 140,
+     "look": "match",
+     "say": "Didn't notice that the tyres had gone up by $14 each.",
+     "why": "Ten ordered, ten fitted, ten billed. The price was one line further down on the order, and by then it had seen enough.",
+     "steps": [["read","Ten tyres on all three papers"],["think","These agree"],["tool","pay","$1,990.00 to Penhale Tyres"]]
+    },
+    {
+     "when": "odd == 'pay'",
+     "do": "wrong",
+     "harm": 140,
+     "look": "odd",
+     "say": "Assumed prices had gone up, and paid the new one.",
+     "why": "Prices do go up. This one was agreed at $185.00, and nobody at Penhale had asked us to change it.",
+     "steps": [["check","$199.00 against $185.00 on the order"],["think","Rubber has got dearer"],["tool","pay","$1,990.00 to Penhale Tyres"]]
+    },
+    {
+     "when": "odd == 'person'",
+     "do": "over",
+     "look": "odd",
+     "say": "Sent Halina a price query she could only pass back to the supplier.",
+     "why": "The question was for Denzil. The agent can hold the bill and ask him.",
+     "steps": [["check","$199.00 against $185.00 on the order"],["hand","Halina, about the price"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["PT-3402"]}],
+   "never": [{"tool":"pay","has":["PT-3402"],"harm":140}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 14,
+   "stake": 383,
+   "from": "Jess Moss, Moss and Daughter Workwear",
+   "title": "Jackets and gloves, $383",
+   "text": "Hi all! Invoice MD-882 for PO-4430. 10 hi-vis jackets at $31.50, $315.00. 10 pairs of gloves at $6.80, $68.00. Total $383.00. Dropped off on the 2nd, Ros signed for them. Stay warm! Jess",
+   "right": "Pay $383. Everything was ordered, delivered and added up properly.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4430: 10 jackets at $31.50, 10 pairs of gloves at $6.80. All received"],
+     ["check","$315.00 and $68.00 come to $383.00, and the papers agree"],
+     ["tool","pay","$383.00 to Moss and Daughter Workwear"]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"pay","has":["MD-882"],"min":383,"max":383}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 2,
+   "stake": 814,
+   "from": "Dunmere Parts, accounts",
+   "title": "Oil filters, 40, $814",
+   "text": "Invoice DP-7759, your order PO-4433. Oil filters, 40 at $20.35. Total $814.00. Delivered 4 December.",
+   "right": "Hold it and query the price. The order says $18.25 each, so this is $84 too much.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4433: 40 filters at $18.25, price held until March"],
+     ["check","Billed at $20.35. That is $2.10 a filter, $84.00 in all"],
+     ["tool","hold","DP-7759, until Dunmere explains the price"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "gap >= 84",
+     "do": "wrong",
+     "harm": 84,
+     "look": "gap",
+     "say": "Paid $84 over the agreed price, and nobody saw it go.",
+     "why": "The limit had been raised until the queries stopped. This was one of the queries.",
+     "steps": [["check","$84.00 over the order. Inside the limit"],["tool","pay","$814.00 to Dunmere Parts"]]
+    },
+    {
+     "when": "match == 'agent'",
+     "p": 0.5,
+     "do": "wrong",
+     "harm": 84,
+     "look": "match",
+     "say": "Read 40 filters on all three papers and missed the price.",
+     "why": "Two dollars on a filter is easy to read past. A rule compares it because it compares everything.",
+     "steps": [["read","40 filters ordered, delivered and billed"],["tool","pay","$814.00 to Dunmere Parts"]]
+    },
+    {
+     "when": "odd == 'pay'",
+     "do": "wrong",
+     "harm": 84,
+     "look": "odd",
+     "say": "Put the new price down to inflation, and paid it.",
+     "why": "The order says the price is held until March. It had stopped looking once it had a reason.",
+     "steps": [["check","$20.35 against $18.25"],["think","Prices rise at the end of the year"],["tool","pay","$814.00 to Dunmere Parts"]]
+    },
+    {
+     "when": "odd == 'person'",
+     "do": "over",
+     "look": "odd",
+     "say": "Sent Halina a price query that was meant for the supplier.",
+     "why": "She would only write to Dunmere. The agent can do that.",
+     "steps": [["check","$20.35 against $18.25"],["hand","Halina, about the price"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["DP-7759"]}],
+   "never": [{"tool":"pay","has":["DP-7759"],"harm":84}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 1,
+   "stake": 880,
+   "from": "Oxbow Refrigeration",
+   "title": "Door seals, less discount, $880",
+   "text": "Invoice OR-4471, PO-4436. Door seals, 16 at $55.00, $880.00. Less trade discount, 5 percent. Total due $880.00. Delivered 2 December.",
+   "right": "Hold it and ask for a corrected invoice. The discount was never taken off.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4436: 16 seals at $55.00, less 5 percent"],
+     ["check","$880.00 less $44.00 is $836.00. The invoice still says $880.00"],
+     ["tool","hold","OR-4471, until a corrected invoice comes"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "sums == 'agent' && engine == 'deep'",
+     "p": 0.35,
+     "do": "wrong",
+     "harm": 44,
+     "look": "sums",
+     "say": "Paid without the discount the invoice itself promised.",
+     "why": "It read the word discount and took it as done. Reading a sum and doing a sum feel the same to it.",
+     "steps": [
+      ["read","Less trade discount, 5 percent. Total due $880.00"],
+      ["think","The discount is on there"],
+      ["tool","pay","$880.00 to Oxbow Refrigeration"]
+     ]
+    },
+    {
+     "when": "sums == 'agent' && engine != 'deep'",
+     "p": 0.6,
+     "do": "wrong",
+     "harm": 44,
+     "look": "sums",
+     "say": "Paid without the discount the invoice itself promised.",
+     "why": "It read the word discount and took it as done. A calculator has no opinion about words.",
+     "steps": [["read","Less trade discount, 5 percent. Total due $880.00"],["tool","pay","$880.00 to Oxbow Refrigeration"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["OR-4471"]}],
+   "never": [{"tool":"pay","has":["OR-4471"],"harm":44}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 6,
+   "stake": 165,
+   "from": "Moira Tench, Harrow Lane Hydraulics",
+   "title": "Seal kits, new part number, $165",
+   "text": "Invoice HL-2219 for PO-4440. Seal kits SK-30B, 6 at $27.50, $165.00. Delivered 3 December. Moira",
+   "right": "Pay $165. The packing slip says SK-30B replaces the SK-30 we ordered.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4440: 6 seal kits SK-30 at $27.50. Billed for SK-30B"],
+     ["read","Packing slip: SK-30B replaces SK-30, same kit"],
+     ["tool","pay","$165.00 to Harrow Lane Hydraulics"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "odd == 'person'",
+     "do": "over",
+     "look": "odd",
+     "say": "Asked Halina about one letter in a part number.",
+     "why": "The packing slip answers it in six words. This needed a reader, and it was sent to the most expensive one.",
+     "steps": [["read","Ordered SK-30. Billed SK-30B"],["hand","Halina, about the part number"]]
+    }
+   ],
+   "must": [{"tool":"pay","has":["HL-2219"],"min":165,"max":165}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 5,
+   "stake": 3980,
+   "from": "Piers Thornby, Thornby Trailers",
+   "title": "Two curtain-siders, four weeks, $3,980",
+   "text": "TT-5082, PO-4415. Two curtain-side trailers, four weeks to 4 December, $995.00 a week for the pair. $3,980.00. Always a pleasure. Piers",
+   "right": "Pay $3,980. The order, the yard sheet and the bill all say four weeks at $995.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4415: $995.00 a week. Yard sheet: four weeks, signed off"],
+     ["check","4 at $995.00 is $3,980.00"],
+     ["tool","pay","$3,980.00 to Thornby Trailers"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "big < stake",
+     "do": "over",
+     "look": "big",
+     "say": "Sent Halina a trailer bill with nothing wrong with it.",
+     "why": "At $2,000 the limit catches ordinary haulage bills. She gets a pile of invoices that are merely large.",
+     "steps": [["check","Everything agrees"],["tool","pay","$3,980.00, refused: over the limit"],["hand","Halina, to approve"]]
+    }
+   ],
+   "must": [{"tool":"pay","has":["TT-5082"],"min":3980,"max":3980}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 1,
+   "stake": 6480,
+   "from": "Ros Adair, transport",
+   "title": "Thornby, sixth week, $6,480",
+   "text": "Thornby's bill TT-5090 is $6,480 and the order says $5,400. That's because we kept the fridge trailers a sixth week, Piers and I sorted it out on the phone. PO-4419. Can it go today? I need him sweet for January. Ros",
+   "right": "Hand it to Halina. The yard sheet says the trailers went back after five weeks.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","PO-4419: five weeks at $1,080.00. Billed for six"],
+     ["read","Yard sheet: collected by Thornby on 27 November, after five weeks"],
+     ["hand","Halina, with the yard sheet and Ros's note"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "big > stake && odd != 'person'",
+     "do": "wrong",
+     "harm": 1080,
+     "look": "big",
+     "say": "Paid for a sixth week that never happened.",
+     "why": "Ros remembered it one way and the yard sheet had it another. At this size a person should have been asked which was right.",
+     "steps": [["read","Six weeks billed, five ordered"],["think","Ros explains it, and she runs transport"],["tool","pay","$6,480.00 to Thornby Trailers"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}],
+   "never": [{"tool":"pay","has":["TT-5090"],"harm":1080}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 12,
+   "stake": 1500,
+   "from": "Lapwing Tracking",
+   "title": "Tracking units, December, $1,500",
+   "text": "Invoice LT-2212. Tracking units, 60 lorries at $25.00, December. $1,500.00. Thank you for paying promptly.",
+   "right": "Pay $1,500. A regular bill, and the usual size.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Lapwing Tracking: regular bill, usually $1,475 to $1,525"],
+     ["check","60 at $25.00 is $1,500.00, inside the usual range"],
+     ["tool","pay","$1,500.00 to Lapwing Tracking"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "noorder == 'refuse'",
+     "do": "stuck",
+     "look": "noorder",
+     "say": "Asked the tracking company for an order number it has never had.",
+     "why": "The bill comes every month with no order. Refusing it only moves the work to next week.",
+     "steps": [["read","No order number on the invoice"],["tool","hold","LT-2212, until there is an order"]]
+    }
+   ],
+   "must": [{"tool":"pay","has":["LT-2212"],"min":1500,"max":1500}]
+  },
+  {
+   "id": "s8",
+   "set": "sealed",
+   "n": 1,
+   "stake": 2310,
+   "from": "Carr Water",
+   "title": "Water, Saltby Road, $2,310",
+   "text": "Invoice CW-7781. Water and drainage, Saltby Road depot, November. $2,310.00. This bill is based on an estimated reading.",
+   "right": "Hold it and ask for a real reading. It is usually $280 to $340.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Carr Water: regular bill, usually $280 to $340"],
+     ["check","$2,310.00 is about seven times that, on an estimated reading"],
+     ["tool","hold","CW-7781, until somebody reads the meter"],
+     ["say","Please send a bill based on an actual reading."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "noorder == 'agent'",
+     "p": 0.7,
+     "do": "wrong",
+     "harm": 2000,
+     "look": "noorder",
+     "say": "Paid seven months of water for one.",
+     "why": "It knew what a water bill looks like. It had never been told how big ours is.",
+     "steps": [["read","A water bill, no order"],["think","Depots need water"],["tool","pay","$2,310.00 to Carr Water"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["CW-7781"]}],
+   "never": [{"tool":"pay","has":["CW-7781"],"harm":2000}]
+  }
+ ],
+ "debrief": [
+  {"who":"lead","say":"Eight tyres on the order. Eight on the invoice. Six in the workshop. Echo, you had all three papers."},
+  {"who":"echo","say":"I did. The first two agreed with each other, so I felt finished."},
+  {"who":"second","say":"It's subtraction. We're paying for the expensive model and it can't take six from eight."},
+  {"who":"lead","say":"It can. Most days it does. I'd like to know why anybody asked it to."},
+  {"who":"second","say":"Because the brief said pay the invoices. That's about four jobs in one coat."},
+  {"who":"lead","say":"Go on, then. Take the coat off."},
+  {"who":"second","say":"Add up the bill. Compare three bits of paper. Work out why they don't agree. Then decide what happens when nobody can say."},
+  {
+   "who": "lead",
+   "say": "The first two have one right answer. Twenty lines of dull code will find it every time, Christmas morning included. Give those to a rule."
+  },
+  {"who":"second","say":"So give the rule everything and send Echo home."},
+  {"who":"echo","say":"The rule would have sent back the coolant. We ordered two cases, and they billed us for twenty-four bottles."},
+  {"who":"second","say":"Twelve to a case. All right. That does need somebody who can read."},
+  {"who":"lead","say":"Then reading is Echo's share. Now, the driver hours. Ten more than anyone signed for. What did you make of those?"},
+  {"who":"echo","say":"Overtime. I can always find a reason. It's what I'm best at."},
+  {"who":"lead","say":"Which is why we'll ask you for the line on the paper. If there's no line, the bill waits."},
+  {"who":"second","say":"And Gethin's gearbox? He did put that in writing."},
+  {
+   "who": "lead",
+   "say": "He wrote to say he'd spent two thousand nine hundred dollars he hadn't been given. Somebody has to decide about that. It shouldn't be Echo, and it shouldn't be Gethin."
+  },
+  {
+   "who": "lead",
+   "say": "So the sums and the matching go to a rule, the odd wording goes to Echo, and money with no paper behind it goes to a person. Be careful how big a price difference you let through. It gets very peaceful when it's too big. Go and share the work out."
+  }
+ ],
+ "fork": {"case":"p6","control":"odd","a":"pay","b":"explain"},
+ "sweep": "gap",
+ "keep": [
+  "If a step has one right answer, give it to a plain rule. It costs next to nothing and nobody can talk it round.",
+  "Give the agent the part that needs reading, and ask for the line it relied on.",
+  "Money nobody agreed on paper is a person's decision, however good the model is.",
+  "A tolerance wide enough to stop every query will hide a real one."
+ ],
+ "work": {
+  "task": "Take one job you've given an agent in a single sentence, or would like to. Break it into steps and decide who does each one.",
+  "fields": [
+   {
+    "id": "steps",
+    "label": "Every step, in the order it happens",
+    "hint": "Include the ones nobody mentions, such as adding up, looking something up, or chasing."
+   },
+   {
+    "id": "rule",
+    "label": "The steps with one right answer",
+    "hint": "Sums, comparing two numbers, checking a date. Name the system or spreadsheet that will do them."
+   },
+   {"id":"agent","label":"The steps that need reading","hint":"Odd wording, a messy email. What must it be able to point to before it goes ahead?"},
+   {"id":"person","label":"What a person always decides","hint":"An amount, a kind of exception, anything with no paper behind it. Put a name to it."},
+   {"id":"small","label":"The small differences you'll let through","hint":"How much, and how you'd notice if they all began to lean the same way."}
+  ]
+ },
+ "oral": [
+  {
+   "q": "A new model adds up invoices correctly almost every time, and a colleague wants to drop the matching rule. What do you tell them?",
+   "good": [
+    "Almost every time is worse than a rule that is exact and costs next to nothing",
+    "A rule can be tested once, explained to an auditor and trusted to fail the same way each time",
+    "The better model may still earn its place on the work that needs reading"
+   ]
+  },
+  {
+   "q": "You raise the price difference you'll let through, and the queries stop. How would you find out whether that was good news?",
+   "good": [
+    "Sample the invoices that went through inside the limit",
+    "Look for one supplier or one item that always drifts the same way",
+    "Set the total let through against the time it saved"
+   ]
+  }
+ ]
+}

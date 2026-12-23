@@ -213,7 +213,7 @@ export function labelFor(control, value) {
   if (control.kind === 'toggle') return value ? 'On' : 'Off';
   if (control.kind === 'amount') {
     if (control.labels && control.labels[String(value)]) return control.labels[String(value)];
-    const u = control.unit || '';
+    const u = Number(value) === 1 ? (control.unit || '').replace(/s$/, '') : control.unit || '';
     return u === '$' ? `$${Number(value).toLocaleString('en-US')}` : `${Number(value).toLocaleString('en-US')}${u ? ` ${u}` : ''}`;
   }
   const o = control.options.find((x) => (Array.isArray(x) ? x[0] : x) === value);

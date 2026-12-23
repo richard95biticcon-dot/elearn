@@ -4,19 +4,19 @@
     python tools/voice/render.py --samples                  renders the cast samples
     python tools/voice/render.py --index                    rebuilds assets/audio/index.json
 
-Needs the Kokoro-82M weights and voices, which are not in this repository. See
-tools/voice/README.md for where they come from. Set VOICE_HOME to that folder.
+Needs the voice model, which is not in this repository. tools/voice/setup.sh
+fetches it. Set VOICE_HOME to its folder if you keep it somewhere else.
 """
 import hashlib, json, os, subprocess, sys, tempfile, wave
 from pathlib import Path
 import numpy as np
+import voicelib
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'assets/audio'
 HOME = Path(os.environ.get('VOICE_HOME', ROOT / '.voice'))
 CACHE = HOME / 'cache'
 SR = 24000
-sys.path.insert(0, str(HOME))
 CAST = json.load(open(ROOT / 'content/cast.json'))
 THREADS = int(os.environ.get('VOICE_THREADS', '2'))
 
@@ -49,12 +49,15 @@ def machine(a):
 
 def say(text, who):
     v = CAST['roles'].get(who) or CAST['staff'].get(who) or next(l for l in CAST['leads'] if l['id'] == who)
-    key = hashlib.sha1(json.dumps([text, v['blend'], v['speed'], v['british'], v.get('machine', False), 3]).encode()).hexdigest()
+    parts = voicelib.breaths(text, v['british']) if len(text) > 300 else [text]
+    key = hashlib.sha1(json.dumps([text, v['blend'], v['speed'], v['british'], v.get('machine', False), 3 if len(parts) == 1 else 4]).encode()).hexdigest()
     f = CACHE / f'{key}.npy'
     if f.exists(): return np.load(f)
-    import voicelib
-    a, ps = voicelib.synth(text, v['blend'], v['speed'], v['british'], THREADS)
-    a = level(trim(a))
+    said = []
+    for i, part in enumerate(parts):
+        said.append(level(trim(voicelib.synth(part, v['blend'], v['speed'], v['british'], THREADS))))
+        if i < len(parts) - 1: said.append(gap(0.24))
+    a = np.concatenate(said)
     if v.get('machine'): a = level(machine(a), 0.082)
     CACHE.mkdir(parents=True, exist_ok=True)
     np.save(f, a.astype(np.float32))

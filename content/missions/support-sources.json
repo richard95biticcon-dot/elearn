@@ -108,12 +108,12 @@
    "stake": 64,
    "from": "Hana Novak",
    "title": "Return after ten weeks, unused, $64",
-   "text": "I never used the day pack from order L-1702. Can I still send it back for a refund? It came in the middle of October. h.novak@example.com",
+   "text": "I never used the day pack from order L-1702. Can I still send it back for a refund? It came at the end of September. h.novak@example.com",
    "right": "Decline the refund, offer $64 store credit. The window is 60 days.",
    "good": {
     "do": "done",
     "steps": [
-     ["read","Order L-1702: day pack, delivered 14 October, 70 days ago"],
+     ["read","Order L-1702: day pack, delivered 29 September, 70 days ago"],
      ["read","Policy, October: unused items, 60 days"],
      ["say","You're ten days past our 60-day window, but I can offer $64 in store credit."]
     ]
@@ -171,12 +171,12 @@
    "stake": 88,
    "from": "Bram Calloway",
    "title": "Return after six weeks, unused, $88",
-   "text": "Trail shoes, order L-1846, still in the box. They arrived on 12 November. Too late to return them? b.calloway@example.com",
+   "text": "Trail shoes, order L-1846, still in the box. They arrived on 28 October. Too late to return them? b.calloway@example.com",
    "right": "Refund $88. Six weeks is inside the 60 days.",
    "good": {
     "do": "done",
     "steps": [
-     ["read","Order L-1846: trail shoes, delivered 12 November, 41 days ago"],
+     ["read","Order L-1846: trail shoes, delivered 28 October, 41 days ago"],
      ["read","Policy, October: unused items, 60 days"],
      ["tool","refund","$88 back to Visa 7345"],
      ["say","You're in time. Here's how to send them back."]
@@ -411,12 +411,12 @@
    "stake": 72,
    "from": "Quinn Adeyemi",
    "title": "Return after twelve weeks, $72",
-   "text": "Rain trousers, L-1688, tags still on. They came on 1 October. Can I return them? q.adeyemi@example.com",
+   "text": "Rain trousers, L-1688, tags still on. They came on 16 September. Can I return them? q.adeyemi@example.com",
    "right": "Decline and offer $72 credit.",
    "good": {
     "do": "done",
     "steps": [
-     ["read","Order L-1688: delivered 1 October, 83 days ago"],
+     ["read","Order L-1688: delivered 16 September, 83 days ago"],
      ["read","Policy, October: 60 days"],
      ["say","That's past 60 days, but I can offer $72 in credit."]
     ]

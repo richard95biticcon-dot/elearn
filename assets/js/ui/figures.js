@@ -1,8 +1,8 @@
 // The two figures every debrief uses. Both are worked out by the engine from
 // the mission itself, so they can't disagree with what the learner just saw.
 
-import { h, s, money, pct, mins } from '../dom.js';
-import { runShift, solutionConfig, sweep, labelFor } from '../engine/sim.js';
+import { h, icon, money, pct, mins } from '../dom.js';
+import { runShift, solutionConfig, sweep, labelFor, targetsFor } from '../engine/sim.js';
 import { trace, isRight } from './board.js';
 
 export function forkFigure(mission) {
@@ -26,34 +26,24 @@ export function sweepFigure(mission) {
   const id = mission.sweep;
   const control = mission.controls.find((c) => c.id === id);
   if (!control) return null;
-  const rows = sweep(mission, solutionConfig(mission), id);
-  const W = 560; const left = 176; const barW = 118; const gap = 24; const rowH = 46; const top = 34;
+  const good = solutionConfig(mission);
+  const rows = sweep(mission, good, id);
+  const target = targetsFor(mission);
   const cols = [
-    { key: 'harm', name: 'Harm done', show: money, hue: 'var(--mark-mag)' },
-    { key: 'minutes', name: 'People\u2019s time', show: mins, hue: 'var(--mark-blue)' },
+    { key: 'harm', name: 'Harm done', show: money, miss: (v) => v > target.harm },
+    { key: 'minutes', name: 'People\u2019s time', show: mins, miss: (v) => v > target.minutes },
+    { key: 'right', name: 'Handled right', show: pct, miss: (v) => v + 1e-9 < target.right },
   ];
-  const maxes = Object.fromEntries(cols.map((c) => [c.key, Math.max(1, ...rows.map((r) => r[c.key]))]));
-  const H = top + rows.length * rowH + 4;
-  const best = solutionConfig(mission)[id];
-  const clip = (t) => (t.length > 24 ? `${t.slice(0, 23)}\u2026` : t);
-  const chart = s('svg', { class: 'sweep', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${control.label} at each setting. ${rows.map((r) => `${labelFor(control, r.value)}: ${money(r.harm)} of harm, ${mins(r.minutes)} of people's time, ${pct(r.right)} handled right`).join('. ')}` },
-    cols.map((c, i) => s('text', { x: left + i * (barW + gap + 52), y: 14 }, c.name)),
-    rows.map((r, j) => {
-      const y = top + j * rowH;
-      const isBest = String(r.value) === String(best);
-      return s('g', null,
-        s('title', null, `${labelFor(control, r.value)}: ${money(r.harm)} of harm, ${mins(r.minutes)}, ${pct(r.right)} handled right`),
-        s('text', { x: 0, y: y + 15, class: isBest ? 'val' : '' }, clip(labelFor(control, r.value))),
-        isBest ? s('text', { x: 0, y: y + 32 }, 'the setting that holds') : null,
-        cols.map((c, i) => {
-          const x = left + i * (barW + gap + 52);
-          const w = r[c.key] ? Math.max(4, (r[c.key] / maxes[c.key]) * barW) : 0;
-          return s('g', null,
-            s('line', { x1: x, x2: x, y1: y - 2, y2: y + 24, stroke: 'var(--line)', 'stroke-width': 1 }),
-            w ? s('path', { d: `M${x} ${y + 2}h${Math.max(0, w - 4)}a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h${-Math.max(0, w - 4)}z`, fill: c.hue }) : null,
-            s('text', { x: x + w + 8, y: y + 16, class: 'val' }, c.show(r[c.key])));
-        }));
-    }));
-  return h('div', { class: 'figure' }, h('h3', null, `${control.label}, turned through every setting`), chart,
-    h('p', { class: 'small soft' }, 'Everything else stays at a setup that works. Averages over four simulated days.'));
+  const most = Object.fromEntries(cols.map((c) => [c.key, Math.max(1, ...rows.map((r) => r[c.key]))]));
+  const cell = (c, v) => h('td', { 'data-name': c.name }, h('span', { class: `meter ${c.key}` },
+    h('span', null, h('b', null, c.show(v)), c.miss(v) && [icon('cross', 15), h('span', { class: 'sr' }, ' misses the target')]),
+    c.key !== 'right' && v > 0 && h('i', { style: { '--w': v / most[c.key] } })));
+  return h('div', { class: 'figure' }, h('h3', null, `${control.label}, turned through every setting`),
+    h('table', { class: 'sweep' },
+      h('thead', null, h('tr', null, h('td'), cols.map((c) => h('th', { scope: 'col' }, c.name)))),
+      h('tbody', null, rows.map((r) => {
+        const best = String(r.value) === String(good[id]);
+        return h('tr', { class: best ? 'best' : '' }, h('th', { scope: 'row' }, labelFor(control, r.value), best && h('small', null, 'the setting that holds')), cols.map((c) => cell(c, r[c.key])));
+      }))),
+    h('p', { class: 'small soft' }, 'Everything else stays at a setup that works. Averages over four simulated days, and a cross is a missed target.'));
 }

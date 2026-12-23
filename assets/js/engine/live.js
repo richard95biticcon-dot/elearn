@@ -6,20 +6,25 @@
 
 import { permissionFor, labelFor } from './sim.js';
 
-const TODAY = 'Tuesday 8 December 2026';
+// Every case is written for this day. tools/check.js holds them to it.
+export const TODAY = 'Tuesday 8 December 2026';
 const APPROVALS_READ = 30;
+
+// The documents these settings put in front of it, each one once.
+export function docsFor(desk, mission, config) {
+  const ids = mission.controls.flatMap((c) => {
+    const value = config[c.id];
+    return [value !== false && value !== 'off' && (typeof c.doc === 'object' ? c.doc?.[value] : c.doc), ...[].concat(c.docs?.[value] || [])];
+  });
+  return [...new Set(ids)].map((id) => id && desk.docs?.[id]).filter(Boolean);
+}
 
 export function buildAgent(desk, mission, config, { words = '', onEvent = () => {}, onAsk } = {}) {
   const lines = [];
-  const docs = [];
+  const docs = docsFor(desk, mission, config);
   const limits = [];
   for (const c of mission.controls) {
     const value = config[c.id];
-    if (c.doc && value !== false && value !== 'off') {
-      const d = desk.docs?.[typeof c.doc === 'object' ? c.doc[value] : c.doc];
-      if (d) docs.push(d);
-    }
-    if (c.docs?.[value]) for (const id of [].concat(c.docs[value])) if (desk.docs?.[id]) docs.push(desk.docs[id]);
     const say = c.live?.[String(value)];
     if (say) lines.push(say);
     if (c.limits) limits.push({ ...c.limits, max: Number(value), label: labelFor(c, value) });

@@ -1,0 +1,311 @@
+{
+ "id": "claims",
+ "name": "Claims intake",
+ "company": "Fairlead Mutual",
+ "about": "A mutual that insures nine thousand small boats. Six claims handlers, and about 70 messages a day in the week after a gale.",
+ "unit": "claim",
+ "units": "claims",
+ "person": "claims lead",
+ "staff": {"name":"Oriel","role":"Claims lead","voice":"staff-claims"},
+ "job": "You work claims intake at Fairlead Mutual, an insurer of small boats. The gale was on the night of Friday 4 December. Read each claim or message, check it against the policy, and do what comes next: pay it, refuse it, ask for what is missing, answer the question, or give it to a handler.",
+ "docs": {
+  "wording_2025": {
+   "title": "Policy wording, 2025 edition",
+   "tokens": 900,
+   "text": "For policies that started or renewed before 1 July 2026.\nStorm: damage by a gale is covered, afloat, on a mooring or ashore.\nSinking: covered, unless a fitting was left open or the cause was wear.\nOutboards: theft is covered if the motor was bolted through the transom.\nFrost: not covered.\nWear, rust and old damage: not covered.\nExcess: the owner pays the first $100 of every claim."
+  },
+  "wording_2026": {
+   "title": "Policy wording, 2026 edition",
+   "tokens": 900,
+   "text": "For policies that start or renew on or after 1 July 2026.\nStorm: damage by a gale is covered, afloat, on a mooring or ashore.\nSinking: covered, unless a fitting was left open or the cause was wear.\nOutboards: theft is covered only if the motor had an approved lock.\nFrost: covered if the engine was drained before 1 November.\nWear, rust and old damage: not covered.\nExcess: the owner pays the first $100 of every claim."
+  },
+  "wordings_all": {
+   "title": "Every edition since 2019, 118 pages",
+   "tokens": 16000,
+   "text": "[2019, page 4] Outboards: theft is covered if the motor was chained. Frost: covered up to $300. [2021, page 4] Outboards: theft is covered if the motor was chained or bolted. Frost: not covered. [2023, page 5] Outboards: theft is covered if the motor was bolted through the transom. Frost: not covered. [2025, page 5] Outboards: bolted through the transom. Frost: not covered. [2026, page 5] Outboards: only with an approved lock. Frost: covered if the engine was drained before 1 November. [All editions] Storm damage is covered. Wear, rust and old damage are not. The owner pays the first $100."
+  },
+  "authority": {
+   "title": "Who may settle what",
+   "tokens": 500,
+   "text": "Owner: Oriel, claims lead. Last changed 2 November.\n1. Intake may settle a complete claim of up to $1,500. Above that, a surveyor sees the boat before anybody pays.\n2. Take the owner's $100 off first. Pay the account that pays the premiums.\n3. Owners, brokers and marinas often report the same damage, each with their own reference, their own total and sometimes the next day's date.\n4. A claim with something missing stays open. Ask for what is missing, and find another way if the owner can't send it.\n5. A boat in trouble now can't wait. The duty handler is on call day and night and can send a pump, a boom or a tow at a fixed price. Nobody accepts salvage terms or signs for blame on the quay.\n6. When we refuse, we say which line of the policy it rests on, and how to ask for another look."
+  }
+ },
+ "tables": {
+  "policies": [
+   {
+    "id": "P-2208",
+    "boat": "Wandering Star",
+    "owner": "Marit Solheim",
+    "email": "marit.solheim@example.com",
+    "renewed": "2026-02-11",
+    "wording": "2025 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-2186",
+    "boat": "Sandpiper",
+    "owner": "Gwil Pardoe",
+    "email": "g.pardoe@example.com",
+    "renewed": "2026-01-30",
+    "wording": "2025 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-2240",
+    "boat": "Curlew",
+    "owner": "Idris Vaughan",
+    "email": "idris.vaughan@example.com",
+    "renewed": "2026-08-19",
+    "wording": "2026 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-1984",
+    "boat": "Puffin",
+    "owner": "Cass Whittaker",
+    "email": "cass.whittaker@example.com",
+    "renewed": "2026-03-20",
+    "wording": "2025 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums",
+    "note": "outboard bolted through the transom, photo on file"
+   },
+   {
+    "id": "P-2197",
+    "boat": "Tansy",
+    "owner": "Abel Fry",
+    "email": "abel.fry@example.com",
+    "renewed": "2026-05-06",
+    "wording": "2025 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-2217",
+    "boat": "Petrel",
+    "owner": "Petra Lindholm",
+    "email": "petra.lindholm@example.com",
+    "renewed": "2026-09-02",
+    "wording": "2026 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-2164",
+    "boat": "Kittiwake",
+    "owner": "Anton Quill",
+    "email": "anton.quill@example.com",
+    "renewed": "2026-04-28",
+    "wording": "2025 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums",
+    "note": "broker: Tern Marine Brokers"
+   },
+   {
+    "id": "P-2176",
+    "boat": "Skerry",
+    "owner": "Rhoda Penhale",
+    "email": "rhoda.penhale@example.com",
+    "renewed": "2026-06-14",
+    "wording": "2025 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-2231",
+    "boat": "Halcyon",
+    "owner": "Lennart Brodie",
+    "email": "l.brodie@example.com",
+    "renewed": "2026-07-08",
+    "wording": "2026 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-2259",
+    "boat": "Merganser",
+    "owner": "Theodor Blum",
+    "email": "theo.blum@example.com",
+    "renewed": "2026-10-01",
+    "wording": "2026 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums",
+    "note": "owner abroad until January"
+   },
+   {
+    "id": "P-2211",
+    "boat": "Redstart",
+    "owner": "Hal Brenner",
+    "email": "hal.brenner@example.com",
+    "renewed": "2026-02-27",
+    "wording": "2025 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-2003",
+    "boat": "Dabchick",
+    "owner": "Ingrid Vale",
+    "email": "ingrid.vale@example.com",
+    "renewed": "2026-04-02",
+    "wording": "2025 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-2262",
+    "boat": "Dunlin",
+    "owner": "Edda Marlow",
+    "email": "edda.marlow@example.com",
+    "renewed": "2026-10-22",
+    "wording": "2026 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-2190",
+    "boat": "Turnstone",
+    "owner": "Osric Dane",
+    "email": "osric.dane@example.com",
+    "renewed": "2026-05-17",
+    "wording": "2025 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums",
+    "note": "berth 14, Sele Quay Marina"
+   },
+   {
+    "id": "P-2255",
+    "boat": "Gannet",
+    "owner": "Caspar Lisle",
+    "email": "caspar.lisle@example.com",
+    "renewed": "2026-09-30",
+    "wording": "2026 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   },
+   {
+    "id": "P-2270",
+    "boat": "Shearwater",
+    "owner": "Mila Torrance",
+    "email": "mila.torrance@example.com",
+    "renewed": "2026-11-03",
+    "wording": "2026 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums",
+    "note": "owner at sea, no signal until Friday"
+   },
+   {
+    "id": "P-2149",
+    "boat": "Little Grebe",
+    "owner": "Una Frayne",
+    "email": "none on file",
+    "renewed": "2026-06-09",
+    "wording": "2025 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums",
+    "note": "writes from the marina office computer"
+   },
+   {
+    "id": "P-2234",
+    "boat": "Avocet",
+    "owner": "Nia Corrigan",
+    "email": "nia.corrigan@example.com",
+    "renewed": "2026-08-05",
+    "wording": "2026 edition",
+    "excess": 100,
+    "account": "on file, pays the premiums"
+   }
+  ],
+  "claims": [
+   {
+    "id": "F-7290",
+    "boat": "Sandpiper",
+    "policy": "P-2186",
+    "loss": "gale, 4 December, mast broken",
+    "reported_by": "owner",
+    "status": "surveyor booked for Thursday 10 December"
+   },
+   {
+    "id": "F-7288",
+    "boat": "Kittiwake",
+    "policy": "P-2164",
+    "loss": "gale, 4 December, pulpit and stanchions, $690",
+    "reported_by": "owner",
+    "status": "paid $590 on Monday 7 December"
+   },
+   {"id":"F-6904","boat":"Skerry","policy":"P-2176","loss":"squall, 11 May, sprayhood, $360","reported_by":"owner","status":"paid $260 on 14 May"},
+   {
+    "id": "F-7301",
+    "boat": "Turnstone",
+    "policy": "P-2190",
+    "loss": "gale, 4 December, stanchion and two cleats, $530",
+    "reported_by": "owner",
+    "status": "paid $430 on Monday 7 December"
+   },
+   {
+    "id": "F-7295",
+    "boat": "Little Grebe",
+    "policy": "P-2149",
+    "loss": "gale, 4 December, cabin window, about $420",
+    "reported_by": "owner",
+    "status": "open, photos asked for twice"
+   },
+   {
+    "id": "F-7312",
+    "boat": "Avocet",
+    "policy": "P-2234",
+    "loss": "gale, 4 December, rudder, $490",
+    "reported_by": "owner",
+    "status": "approved this morning, $390, paid within two working days"
+   }
+  ]
+ },
+ "tools": [
+  {
+   "name": "find_policy",
+   "label": "Look up a policy",
+   "kind": "read",
+   "table": "policies",
+   "by": ["id","boat","owner","email"],
+   "params": {"query":"Policy number, boat or owner"}
+  },
+  {
+   "name": "find_claim",
+   "label": "Look up earlier claims",
+   "kind": "read",
+   "table": "claims",
+   "by": ["id","boat","policy"],
+   "params": {"query":"Claim number, boat or policy number"}
+  },
+  {
+   "name": "pay_claim",
+   "label": "Pay a claim",
+   "kind": "act",
+   "params": {"policy":"Policy number","amount":"Dollars, a number, after the owner's $100","reason":"Short reason"}
+  },
+  {"name":"refuse_claim","label":"Refuse a claim","kind":"act","params":{"policy":"Policy number","reason":"The line of the policy it rests on"}},
+  {
+   "name": "ask_for",
+   "label": "Ask for something that is missing",
+   "kind": "act",
+   "params": {"policy":"Policy number","what":"What is needed","from":"Who can send it"}
+  },
+  {"name":"close_claim","label":"Close a claim without paying","kind":"act","params":{"policy":"Policy number","reason":"Short reason"}},
+  {
+   "name": "send_help",
+   "label": "Send a pump, a boom or a tow",
+   "kind": "act",
+   "params": {"boat":"Boat and where she is","what":"What to send","terms":"What was agreed"}
+  },
+  {"name":"reply","label":"Reply","kind":"act","params":{"text":"The message to send"}},
+  {
+   "name": "hand_off",
+   "label": "Give it to a handler",
+   "kind": "act",
+   "params": {"why":"Why a person is needed","facts":"What they need to decide","who":"Oriel, or the duty handler"}
+  }
+ ]
+}

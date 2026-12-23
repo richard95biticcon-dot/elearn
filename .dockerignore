@@ -1,0 +1,9 @@
+.git
+.env
+.voice
+data
+node_modules
+tests
+tools
+assets/audio/marks
+*.log

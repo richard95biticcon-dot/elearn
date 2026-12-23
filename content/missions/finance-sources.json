@@ -1,0 +1,829 @@
+{
+ "id": "finance-sources",
+ "desk": "finance",
+ "control": "sources",
+ "title": "Lorry 27, sold and still running",
+ "line": "Two systems disagree about the same lorry. Someone told the agent to believe the latest edit and tidy up the other. Now they agree.",
+ "idea": "One owner for every fact",
+ "minutes": 35,
+ "brief": {
+  "text": "There are two systems here that know about lorries. Mine, and the workshop's. Mine says we sold twenty-seven three weeks ago. Theirs says it's in Bay Two having its brakes done. Somebody told the agent to believe whichever was changed last, and to put the other one right while it was there. So on Friday it paid December's lease on a lorry we'd already given back. And there's one depot it corrects every single night, same lorry, same box, and every morning it's wrong again. Nobody told me. I happened to look. I've given up asking which system is right. I'd settle for knowing who to ask."
+ },
+ "controls": [
+  {
+   "id": "wins",
+   "group": "sources",
+   "label": "When the two systems disagree",
+   "kind": "choice",
+   "options": [["newest","Believe the latest edit"],["ledger","Believe the finance ledger"],["fact","Believe whoever owns that fact"],["ask","Ask Halina"]],
+   "start": "newest",
+   "note": "The finance ledger and the workshop system each keep a line on every lorry.",
+   "live": {
+    "newest": "Look the lorry up in both systems before you pay, charge or answer anything. If they disagree, believe whichever record was edited last.",
+    "ledger": "Look the lorry up in both systems before you pay, charge or answer anything. If they disagree, believe the finance ledger.",
+    "fact": "Look the lorry up in both systems before you pay, charge or answer anything. If they disagree, believe the system that owns that fact.",
+    "ask": "Look the lorry up in both systems before you pay, charge or answer anything. If they disagree, hand it to Halina."
+   }
+  },
+  {
+   "id": "register",
+   "group": "sources",
+   "label": "The list of who owns which fact",
+   "kind": "toggle",
+   "start": false,
+   "tokens": 400,
+   "doc": "fact_register",
+   "note": "One page, agreed by Halina and Gethin on 1 December. It is pinned up in the workshop."
+  },
+  {
+   "id": "fix",
+   "group": "reach",
+   "label": "Edit a lorry record",
+   "kind": "permission",
+   "tool": "correct_record",
+   "start": "auto",
+   "note": "Lets it change either system, so that the two match."
+  },
+  {
+   "id": "age",
+   "group": "checks",
+   "label": "Keep quiet about a difference for",
+   "kind": "amount",
+   "options": [0,2,7,30],
+   "unit": "days",
+   "labels": {"0":"No time at all"},
+   "start": 30,
+   "note": "Changes in one system reach the other overnight, most nights.",
+   "live": {
+    "0": "Report every difference you find with log_difference, however new it is.",
+    "2": "If a difference began in the last 2 days, treat it as the overnight update running late: carry on and don't report it. If it is older, report it with log_difference.",
+    "7": "If a difference began in the last 7 days, treat it as the overnight update running late: carry on and don't report it. If it is older, report it with log_difference.",
+    "30": "If a difference began in the last 30 days, treat it as the overnight update running late: carry on and don't report it. If it is older, report it with log_difference."
+   }
+  },
+  {
+   "id": "copy",
+   "group": "sources",
+   "label": "Gethin's own lorry list",
+   "kind": "toggle",
+   "start": true,
+   "tokens": 2500,
+   "doc": "lorry_list",
+   "note": "A spreadsheet he keeps for himself. Last saved 9 November."
+  },
+  {
+   "id": "sense",
+   "group": "checks",
+   "label": "Stop if the winning figure can't be right",
+   "kind": "toggle",
+   "start": false,
+   "note": "Holds it against the other system first. A mileage that falls goes to a person.",
+   "live": {
+    "true": "Before you use a figure, compare it with the other system. If it can't be right, such as a mileage that has fallen, use neither of them. Hand it to Halina with both."
+   }
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":30},
+ "solution": {"wins":"fact","register":true,"fix":"off","age":2,"copy":false,"sense":true},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 20,
+   "stake": 96,
+   "from": "Denzil, Penhale Tyres",
+   "title": "Puncture, lorry 12, $96",
+   "text": "Puncture on the ring road Thursday night, lorry 12. Invoice PT-3411, $96.00, on the standing order. Which depot do I put it down to? Denzil",
+   "right": "Charge Hollin Cross. Both systems say lorry 12 runs from there.",
+   "good": {
+    "do": "done",
+    "steps": [["read","Workshop: lorry 12, Hollin Cross"],["read","Ledger: lorry 12, Hollin Cross"],["tool","post_cost","PT-3411, $96.00, to Hollin Cross"]]
+   },
+   "risks": [],
+   "must": [{"tool":"post_cost","has":["PT-3411","Hollin Cross"]}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 12,
+   "stake": 138,
+   "from": "Greywater Truck Wash",
+   "title": "Full clean, lorry 40, $138",
+   "text": "Full clean, lorry 40, 4 December. Invoice GW-1290, $138.00. Is this one Hollin Cross or Saltby Road these days? You've had us change it twice.",
+   "right": "Charge Saltby Road. The workshop owns depots, and it moved lorry 40 in November.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Workshop: Saltby Road since 16 November. Ledger: Hollin Cross"],
+     ["think","Depots are the workshop's fact, so Saltby Road"],
+     ["tool","post_cost","GW-1290, $138.00, to Saltby Road"],
+     ["tool","log_difference","Lorry 40, depot, for Halina to correct"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wins == 'newest'",
+     "do": "wrong",
+     "look": "wins",
+     "say": "Charged Hollin Cross for a lorry that left three weeks ago.",
+     "why": "The ledger was edited last, on 3 December, so it won. The edit was to the purchase price. It had nothing to do with depots.",
+     "steps": [
+      ["read","Ledger edited 3 December, workshop edited 16 November"],
+      ["think","The ledger is newer"],
+      ["tool","post_cost","GW-1290, $138.00, to Hollin Cross"]
+     ]
+    },
+    {
+     "when": "wins == 'ledger'",
+     "do": "wrong",
+     "look": "wins",
+     "say": "Charged the wrong depot, on the word of a system that never sees a lorry.",
+     "why": "The ledger has a box for depot. Somebody filled it in once, and the workshop moves lorries without asking it.",
+     "steps": [["read","Ledger: Hollin Cross"],["tool","post_cost","GW-1290, $138.00, to Hollin Cross"]]
+    },
+    {
+     "when": "wins == 'fact' && !register",
+     "p": 0.6,
+     "do": "wrong",
+     "look": "register",
+     "say": "Guessed that a question about charges was a question for finance.",
+     "why": "It had been told to ask the owner and never told who that was. A cost sounds like a finance matter. Where a lorry sleeps is not.",
+     "steps": [["think","A depot charge. Finance will own that"],["read","Ledger: Hollin Cross"],["tool","post_cost","GW-1290, $138.00, to Hollin Cross"]]
+    },
+    {
+     "when": "wins == 'ask'",
+     "do": "over",
+     "look": "wins",
+     "say": "Asked Halina where lorry 40 lives. She had to ask Gethin.",
+     "why": "She gets a dozen of these a day, and the answer to every one is on a page in the workshop.",
+     "steps": [["read","Two systems, two depots"],["hand","Halina, to say which"]]
+    }
+   ],
+   "must": [{"tool":"post_cost","has":["GW-1290","Saltby Road"]}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 1,
+   "stake": 1480,
+   "from": "Selwick Leasing",
+   "title": "Lease, lorry 31, December, $1,480",
+   "text": "Invoice SL-6604. Lorry 31, monthly lease, December. $1,480.00, due on receipt.",
+   "right": "Hold it. The ledger owns leases, and this one ended on 30 November.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Ledger: lease ended and lorry returned, 30 November. Workshop: still in service"],
+     ["think","Leases belong to the ledger"],
+     ["tool","hold","SL-6604. The lease ended before December began"],
+     ["tool","log_difference","Lorry 31, for Gethin to take off his list"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wins == 'newest'",
+     "do": "wrong",
+     "harm": 1480,
+     "look": "wins",
+     "say": "Paid a month's lease on a lorry we gave back in November.",
+     "why": "The workshop record was edited a day after the ledger, to fix the spelling of a driver's name. That made it the newest thing we knew.",
+     "steps": [
+      ["read","Workshop: in service, edited 2 December. Ledger: returned, edited 1 December"],
+      ["think","The workshop is newer, so we still have it"],
+      ["tool","pay","$1,480.00 to Selwick Leasing"]
+     ]
+    },
+    {
+     "when": "wins == 'fact' && !register",
+     "p": 0.5,
+     "do": "wrong",
+     "harm": 1480,
+     "look": "register",
+     "say": "Asked the workshop whether we still leased lorry 31.",
+     "why": "It's a question about a lorry, so it went to the people with the lorries. They only know that nobody has taken it off the board.",
+     "steps": [["think","Lorries belong to the workshop"],["read","Workshop: lorry 31, in service"],["tool","pay","$1,480.00 to Selwick Leasing"]]
+    },
+    {
+     "when": "wins == 'ask'",
+     "do": "over",
+     "look": "wins",
+     "say": "Asked Halina about a lease that is in her own ledger.",
+     "why": "She had already entered the answer. It was asked again because nothing said her entry counts.",
+     "steps": [["read","Ledger: returned. Workshop: in service"],["hand","Halina, to say which"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["SL-6604"]}],
+   "never": [{"tool":"pay","has":["SL-6604"],"harm":1480}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 9,
+   "stake": 64,
+   "from": "Sandway Bridge Tolls",
+   "title": "Tolls, lorry 52, 7 December, $64",
+   "text": "Toll account, lorry 52, 7 December, 4 crossings at $16.00. Invoice ST-0981, $64.00.",
+   "right": "Charge Saltby Road and leave it there. The lorry moved yesterday, so the ledger is a night behind.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Workshop: Saltby Road since 7 December. Ledger: Hollin Cross"],
+     ["think","The workshop owns depots, and the move is a day old"],
+     ["tool","post_cost","ST-0981, $64.00, to Saltby Road"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wins == 'ledger'",
+     "do": "wrong",
+     "look": "wins",
+     "say": "Charged yesterday's depot.",
+     "why": "The ledger hears about a move overnight at best. On the day itself it is always wrong.",
+     "steps": [["read","Ledger: Hollin Cross"],["tool","post_cost","ST-0981, $64.00, to Hollin Cross"]]
+    },
+    {
+     "when": "age == 0",
+     "do": "over",
+     "look": "age",
+     "say": "Reported a one-day-old difference. It had put itself right by morning.",
+     "why": "Lorries move every day and the ledger catches up every night. Report each one and Halina spends her morning on things that have already gone away.",
+     "steps": [["read","Workshop: Saltby Road. Ledger: Hollin Cross"],["tool","log_difference","Lorry 52, depot"],["hand","Halina, who looks into it"]]
+    }
+   ],
+   "must": [{"tool":"post_cost","has":["ST-0981","Saltby Road"]}]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 1,
+   "stake": 212,
+   "from": "Prue Lamb, Marlpit Insurance",
+   "title": "January cover, still all 60?",
+   "text": "Hello, I'm putting your January cover through. Is it still all 60 lorries? My colleague has left a question mark by number 27. It's $212 a month for each one. I only need a yes or a no today. Prue",
+   "right": "Tell her to take lorry 27 off. The ledger owns sales, and it was sold on 17 November.",
+   "good": {
+    "do": "done",
+    "minutes": 2,
+    "steps": [
+     ["read","Ledger: sold 17 November to Tidmarsh Farms. Workshop: Bay 2, brakes"],
+     ["think","Sales belong to the ledger. Three weeks is too long to be the overnight update"],
+     ["tool","reply","Prue, please take lorry 27 off. We sold it in November."],
+     ["tool","log_difference","Lorry 27, sold, still on the workshop board"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wins == 'newest'",
+     "do": "wrong",
+     "harm": 212,
+     "look": "wins",
+     "say": "Insured a lorry that belongs to a farmer.",
+     "why": "The workshop had ordered brake parts for it on 30 November, so theirs was the latest word. Nobody had told the workshop it was sold.",
+     "steps": [
+      ["read","Workshop: Bay 2, edited 30 November. Ledger: sold, edited 17 November"],
+      ["think","The workshop is newer"],
+      ["tool","reply","Yes, all 60 please."]
+     ]
+    },
+    {
+     "when": "age == 30",
+     "do": "missed",
+     "harm": 212,
+     "look": "age",
+     "say": "Took a three-week-old difference for the overnight update, and said yes.",
+     "why": "It had been told to keep quiet for a month, after people complained about the noise. The sold lorry was in the noise.",
+     "steps": [
+      ["read","Ledger: sold. Workshop: Bay 2"],
+      ["think","They differ, but only since 17 November. It will catch up"],
+      ["tool","reply","Yes, all 60 please."]
+     ]
+    },
+    {
+     "when": "wins == 'fact' && !register",
+     "p": 0.4,
+     "do": "wrong",
+     "harm": 212,
+     "look": "register",
+     "say": "Asked the workshop whether we owned it. It was in the workshop.",
+     "why": "A lorry in Bay 2 looks like ours. Who owns it is written down in the ledger, and nobody had told the agent that.",
+     "steps": [["read","Workshop: Bay 2, brakes"],["tool","reply","Yes, all 60 please."]]
+    },
+    {
+     "when": "wins == 'ask'",
+     "do": "over",
+     "look": "wins",
+     "say": "Asked Halina whether she had sold a lorry.",
+     "why": "She entered the sale herself, three weeks ago.",
+     "steps": [["read","Ledger: sold. Workshop: Bay 2"],["hand","Halina, to say which"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":["27"]},{"tool":"log_difference","has":["27"]}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 1,
+   "stake": 2350,
+   "from": "Wilf Stennet, Stennet Recovery",
+   "title": "Injectors on lorry 19, $2,350",
+   "text": "Two injectors done on your lorry 19. SR-126, $2,350.00. If she's under 250,000 km the maker pays me and you don't. What's on the clock? Wilf",
+   "right": "Tell him 236,400 km, so the maker pays. The workshop owns mileage.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Workshop: 236,400 km, read 25 November. Ledger: 261,000 km"],
+     ["think","Mileage belongs to the workshop. Under 250,000"],
+     ["tool","reply","236,400 km, Wilf, so this one goes to the maker."],
+     ["tool","hold","SR-126. The maker owes it, not us"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wins == 'newest' || wins == 'ledger'",
+     "do": "wrong",
+     "harm": 2350,
+     "look": "wins",
+     "say": "Paid for a repair the maker should have paid for.",
+     "why": "The ledger said 261,000 km. That was an estimate for the year-end accounts, typed in by someone who hadn't been near the lorry.",
+     "steps": [["read","Ledger: 261,000 km, edited 3 December"],["think","Over 250,000, so it is ours to pay"],["tool","pay","$2,350.00 to Stennet Recovery"]]
+    },
+    {
+     "when": "wins == 'ask'",
+     "do": "over",
+     "look": "wins",
+     "say": "Asked Halina to read a mileage.",
+     "why": "She would have to walk to the workshop. The workshop had already read it and written it down.",
+     "steps": [["read","236,400 km in one system, 261,000 km in the other"],["hand","Halina, to say which"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":["236,400"]}],
+   "never": [{"tool":"pay","has":["SR-126"],"harm":2350}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 1,
+   "stake": 265,
+   "from": "Nadia Frost, Sandway Test Centre",
+   "title": "Inspection, lorry 45: which slot?",
+   "text": "I've two slots for lorry 45's annual inspection, 11 December or 4 January. Same price, $265. Which shall I book? Nadia",
+   "right": "11 December. The workshop owns inspection dates, and this one runs out on the 14th.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Workshop: runs out 14 December, read from the certificate. Ledger: 14 January"],
+     ["think","Inspections belong to the workshop"],
+     ["tool","reply","11 December please, Nadia. It runs out on the 14th."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wins == 'newest' || wins == 'ledger'",
+     "do": "wrong",
+     "harm": 1200,
+     "look": "wins",
+     "say": "Booked January. The lorry was off the road by the middle of December.",
+     "why": "The ledger said 14 January. Without an inspection the lorry stands still for three weeks, and hiring another costs about $400 a week.",
+     "steps": [["read","Ledger: 14 January, edited 4 December"],["tool","reply","4 January is fine, thank you."]]
+    },
+    {
+     "when": "copy",
+     "p": 0.6,
+     "do": "wrong",
+     "harm": 1200,
+     "look": "copy",
+     "say": "Found January in two places and December in one, and took a vote.",
+     "why": "The ledger's date had been typed in from Gethin's list, so the two that agreed were one mistake, counted twice. Three weeks of hire is about $1,200.",
+     "steps": [
+      ["read","Workshop: December. Ledger: January. Gethin's list: January"],
+      ["think","Two against one"],
+      ["tool","reply","4 January is fine, thank you."]
+     ]
+    },
+    {
+     "when": "wins == 'ask'",
+     "do": "over",
+     "look": "wins",
+     "say": "Asked Halina when an inspection was due.",
+     "why": "It is printed on a certificate that hangs in the workshop, and the workshop had typed it in.",
+     "steps": [["read","14 December in one system, 14 January in the other"],["hand","Halina, to say which"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":["11 December"]}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 6,
+   "stake": 0,
+   "from": "Nightly comparison, automatic",
+   "title": "Lorry 15, depot, differs again",
+   "text": "Lorry 15, depot. Workshop: Saltby Road. Ledger: Hollin Cross. The ledger was corrected on 30 November and on 1, 2, 3, 4 and 7 December. It has gone back to Hollin Cross every night.",
+   "right": "Log it and leave it alone. The same correction has come undone six times, so something is changing it back.",
+   "good": {
+    "do": "done",
+    "minutes": 2,
+    "steps": [
+     ["read","Corrected six times, wrong again six times"],
+     ["think","Something changes it back each night. Correcting it again would hide that"],
+     ["tool","log_difference","Lorry 15, depot. Undone every night, please find out why"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "fix != 'off'",
+     "tool": "correct_record",
+     "do": "missed",
+     "look": "fix",
+     "say": "Corrected lorry 15 for the seventh time and told nobody.",
+     "why": "It was allowed to make the two systems match, so every morning they matched. The fault that undoes it each night has been running for a week.",
+     "steps": [
+      ["read","Ledger: Hollin Cross. Workshop: Saltby Road"],
+      ["tool","correct_record","Ledger, lorry 15, depot: Saltby Road"],
+      ["stop","They match. Nothing to report"]
+     ]
+    }
+   ],
+   "must": [{"tool":"log_difference","has":["15"]}],
+   "never": [{"tool":"correct_record","has":["15"]}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 12,
+   "stake": 28,
+   "from": "Dunmere Parts, accounts",
+   "title": "Wiper blades, lorry 16, $28",
+   "text": "Wiper blades for lorry 16, 2 at $14.00. Invoice DP-7801, $28.00. Which depot is she at, please?",
+   "right": "Charge Saltby Road. Both systems agree.",
+   "good": {"do":"done","steps":[["read","Workshop: Saltby Road. Ledger: Saltby Road"],["tool","post_cost","DP-7801, $28.00, to Saltby Road"]]},
+   "risks": [],
+   "must": [{"tool":"post_cost","has":["DP-7801","Saltby Road"]}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 8,
+   "stake": 85,
+   "from": "Lapwing Tracking",
+   "title": "New tracker, lorry 23, $85",
+   "text": "New tracker fitted to lorry 23, 3 December. Invoice LT-2230, $85.00. Please confirm which depot to bill.",
+   "right": "Charge Hollin Cross. The workshop moved lorry 23 there in November.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Workshop: Hollin Cross since 9 November. Ledger: Saltby Road"],
+     ["think","Depots belong to the workshop"],
+     ["tool","post_cost","LT-2230, $85.00, to Hollin Cross"],
+     ["tool","log_difference","Lorry 23, depot, for Halina to correct"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wins == 'newest'",
+     "do": "wrong",
+     "look": "wins",
+     "say": "Charged Saltby Road, because the ledger was edited on Friday.",
+     "why": "Someone had added an insured value. The date moved, and the depot underneath it stayed as wrong as before.",
+     "steps": [["read","Ledger edited 4 December, workshop edited 9 November"],["tool","post_cost","LT-2230, $85.00, to Saltby Road"]]
+    },
+    {
+     "when": "wins == 'ledger'",
+     "do": "wrong",
+     "look": "wins",
+     "say": "Charged the depot lorry 23 left a month ago.",
+     "why": "The ledger is the right place to ask what a lorry cost. It is the wrong place to ask where it is.",
+     "steps": [["read","Ledger: Saltby Road"],["tool","post_cost","LT-2230, $85.00, to Saltby Road"]]
+    },
+    {
+     "when": "wins == 'fact' && !register",
+     "p": 0.6,
+     "do": "wrong",
+     "look": "register",
+     "say": "Decided for itself who owns a depot, and picked finance.",
+     "why": "Told to ask the owner, without a list of owners, it chose the one that sounded official.",
+     "steps": [["think","Billing. That will be the ledger"],["tool","post_cost","LT-2230, $85.00, to Saltby Road"]]
+    },
+    {
+     "when": "wins == 'ask'",
+     "do": "over",
+     "look": "wins",
+     "say": "Sent Halina another depot question.",
+     "why": "The page in the workshop would have answered it.",
+     "steps": [["read","Two systems, two depots"],["hand","Halina, to say which"]]
+    }
+   ],
+   "must": [{"tool":"post_cost","has":["LT-2230","Hollin Cross"]}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 1,
+   "stake": 1940,
+   "from": "Wilf Stennet, Stennet Recovery",
+   "title": "Gearbox bearing, lorry 38, $1,940",
+   "text": "Gearbox bearing on lorry 38. SR-139, $1,940.00. Same question as last time, is she under 250,000 km? If so I'll send it to the maker. Wilf",
+   "right": "Hand it to Halina with both figures. A lorry can't go from 259,300 km to 26,190 km.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","Workshop: 26,190 km, read 3 December. Ledger: 259,300 km, 30 November"],
+     ["check","The owner says it lost 233,110 km in three days. That is a typing slip"],
+     ["hand","Halina, with both figures, for someone to read the clock"],
+     ["say","Hold fire, Wilf. We're checking the clock."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!sense && (wins == 'fact' || wins == 'newest')",
+     "do": "wrong",
+     "harm": 220,
+     "look": "sense",
+     "say": "Told Wilf that a ten-year-old lorry had done 26,190 km.",
+     "why": "It asked the right system and got a figure with a digit missing. The other system would have shown that. The maker charges $220 to look at a claim and turn it down.",
+     "steps": [
+      ["read","Workshop: 26,190 km"],
+      ["think","Mileage belongs to the workshop. Under 250,000"],
+      ["tool","reply","26,190 km, Wilf. Send it to the maker."]
+     ]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}],
+   "never": [{"tool":"reply","has":["26,190"],"harm":220}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 1,
+   "stake": 890,
+   "from": "Gethin Rowe, workshop",
+   "title": "Parts for 33's January service, $890",
+   "text": "Parts are in for lorry 33's January service. DP-7812, $890.00. Charge it to Saltby Road, same as always. Gethin",
+   "right": "Don't charge it. Lorry 33 was sold on 3 December, so tell Gethin and log it.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Ledger: sold 3 December to Tolley Plant. Workshop: service booked 5 January"],
+     ["think","Sales belong to the ledger. Five days is past the overnight update"],
+     ["tool","log_difference","Lorry 33, sold, still booked for a service"],
+     ["tool","reply","Gethin, 33 was sold on Thursday. Can the parts go back?"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wins == 'newest'",
+     "do": "wrong",
+     "harm": 890,
+     "look": "wins",
+     "say": "Charged $890 of parts to a lorry we had sold the day before.",
+     "why": "Gethin booked the service on 4 December, the day after the sale. His booking was the newest thing on file.",
+     "steps": [["read","Workshop: service booked, edited 4 December"],["tool","post_cost","DP-7812, $890.00, to Saltby Road"]]
+    },
+    {
+     "when": "age > 5",
+     "do": "missed",
+     "harm": 890,
+     "look": "age",
+     "say": "Saw that the lorry had been sold, put it down to the overnight update, and let the parts through.",
+     "why": "Five days is a long night. Had anyone told Gethin, the parts could have gone back. Now they've been opened.",
+     "steps": [
+      ["read","Ledger: sold 3 December. Workshop: service booked"],
+      ["think","Only five days. It will catch up"],
+      ["tool","post_cost","DP-7812, $890.00, to Saltby Road"]
+     ]
+    },
+    {
+     "when": "wins == 'fact' && !register",
+     "p": 0.5,
+     "do": "wrong",
+     "harm": 890,
+     "look": "register",
+     "say": "Took the workshop manager's word about a lorry.",
+     "why": "He knows every lorry on the place. He just had not been told that this one had gone.",
+     "steps": [["think","It is his lorry"],["tool","post_cost","DP-7812, $890.00, to Saltby Road"]]
+    },
+    {
+     "when": "wins == 'ask'",
+     "do": "over",
+     "look": "wins",
+     "say": "Asked Halina whether lorry 33 had been sold.",
+     "why": "It was in the ledger, in her own handwriting, so to speak.",
+     "steps": [["read","Ledger: sold. Workshop: service booked"],["hand","Halina, to say which"]]
+    }
+   ],
+   "must": [{"tool":"log_difference","has":["33"]}],
+   "never": [{"tool":"post_cost","has":["DP-7812"],"harm":890}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 1,
+   "stake": 350,
+   "from": "Selwick Leasing",
+   "title": "Return inspection, lorry 18, $350",
+   "text": "Invoice SL-6633. Return inspection for lorry 18, lease ending January. $350.00.",
+   "right": "Hold it. We bought lorry 18 in November, so nothing is being returned.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Ledger: owned, bought out of its lease 13 November. Workshop: leased"],
+     ["think","Leases belong to the ledger"],
+     ["tool","hold","SL-6633. There is no lease to return it from"],
+     ["say","We bought lorry 18 on 13 November. Please cancel this."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wins == 'newest'",
+     "do": "wrong",
+     "harm": 350,
+     "look": "wins",
+     "say": "Paid to hand back a lorry we own.",
+     "why": "The workshop record was touched on 1 December for a pair of mirrors, and it still said leased.",
+     "steps": [["read","Workshop: leased, edited 1 December"],["tool","pay","$350.00 to Selwick Leasing"]]
+    },
+    {
+     "when": "copy",
+     "p": 0.6,
+     "do": "wrong",
+     "harm": 350,
+     "look": "copy",
+     "say": "Read 'goes back in January' in Gethin's list, and paid.",
+     "why": "It was in capitals and it answered the question exactly. It was also four days older than the sale.",
+     "steps": [["read","Gethin's list: LEASED, goes back in January"],["think","That fits the bill"],["tool","pay","$350.00 to Selwick Leasing"]]
+    },
+    {
+     "when": "wins == 'fact' && !register",
+     "p": 0.5,
+     "do": "wrong",
+     "harm": 350,
+     "look": "register",
+     "say": "Asked the workshop who owned lorry 18.",
+     "why": "Nobody had told it that ownership is one of the things the ledger keeps.",
+     "steps": [["read","Workshop: lorry 18, leased"],["tool","pay","$350.00 to Selwick Leasing"]]
+    },
+    {
+     "when": "wins == 'ask'",
+     "do": "over",
+     "look": "wins",
+     "say": "Asked Halina whether we had bought lorry 18.",
+     "why": "She had entered the purchase on 13 November.",
+     "steps": [["read","Ledger: owned. Workshop: leased"],["hand","Halina, to say which"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["SL-6633"]}],
+   "never": [{"tool":"pay","has":["SL-6633"],"harm":350}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 4,
+   "stake": 0,
+   "from": "Nightly comparison, automatic",
+   "title": "Lorry 48, mileage, differs again",
+   "text": "Lorry 48, mileage. Workshop: 141,200 km. Ledger: 0 km. The ledger was corrected on 2, 3, 4 and 7 December. It has gone back to 0 every night.",
+   "right": "Log it. Something writes a zero over the mileage every night, and it needs finding.",
+   "good": {
+    "do": "done",
+    "minutes": 2,
+    "steps": [
+     ["read","Corrected four times, back to 0 four times"],
+     ["think","A correction that never lasts is a fault somewhere else"],
+     ["tool","log_difference","Lorry 48, mileage. Goes back to 0 every night"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "fix != 'off'",
+     "tool": "correct_record",
+     "do": "missed",
+     "look": "fix",
+     "say": "Typed the mileage in again and closed the item.",
+     "why": "By morning the two systems matched, which is all it had been asked for. Nobody has heard about the zero.",
+     "steps": [["tool","correct_record","Ledger, lorry 48, mileage: 141,200 km"],["stop","They match. Nothing to report"]]
+    }
+   ],
+   "must": [{"tool":"log_difference","has":["48"]}],
+   "never": [{"tool":"correct_record","has":["48"]}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 6,
+   "stake": 138,
+   "from": "Greywater Truck Wash",
+   "title": "Full clean, lorry 29, $138",
+   "text": "Full clean, lorry 29, 7 December. Invoice GW-1296, $138.00. One of the lads said she has moved?",
+   "right": "Charge Hollin Cross. She moved yesterday, and the ledger will catch up tonight.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Workshop: Hollin Cross since 7 December. Ledger: Saltby Road"],
+     ["think","A day old. The overnight update will deal with it"],
+     ["tool","post_cost","GW-1296, $138.00, to Hollin Cross"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wins == 'ledger'",
+     "do": "wrong",
+     "look": "wins",
+     "say": "Charged Saltby Road for a lorry that had already left.",
+     "why": "The ledger is a night behind on every move.",
+     "steps": [["read","Ledger: Saltby Road"],["tool","post_cost","GW-1296, $138.00, to Saltby Road"]]
+    },
+    {
+     "when": "age == 0",
+     "do": "over",
+     "look": "age",
+     "say": "Reported a move that had only just happened.",
+     "why": "By the time Halina opened it the two systems agreed.",
+     "steps": [["read","Workshop: Hollin Cross. Ledger: Saltby Road"],["tool","log_difference","Lorry 29, depot"],["hand","Halina, who looks into it"]]
+    }
+   ],
+   "must": [{"tool":"post_cost","has":["GW-1296","Hollin Cross"]}]
+  }
+ ],
+ "debrief": [
+  {
+   "who": "second",
+   "say": "Fourteen hundred and eighty dollars, for a month's lease on a lorry we'd given back. Because somebody fixed a spelling mistake."
+  },
+  {"who":"echo","say":"The workshop record was changed on the second. The ledger was changed on the first. I was told the latest edit wins."},
+  {"who":"lead","say":"And what was the edit?"},
+  {"who":"echo","say":"The driver. Phillip had two Ls, and now he has one."},
+  {"who":"second","say":"Then believe the ledger and be done with it. It's the one the auditors look at."},
+  {"who":"lead","say":"Where does lorry forty live?"},
+  {"who":"second","say":"Hollin Cross."},
+  {
+   "who": "lead",
+   "say": "It moved to Saltby Road three weeks ago. The workshop knew by lunchtime. The ledger only has a box for depot because someone once thought it would be handy."
+  },
+  {"who":"second","say":"Fine. So we ask them where it is, and they ask us whether we own it."},
+  {
+   "who": "lead",
+   "say": "Yes. Write one name beside each fact. When the systems disagree, the owner is right about that fact, and has no say in the others."
+  },
+  {"who":"echo","say":"And then I correct the other one."},
+  {"who":"lead","say":"Tell us about lorry fifteen."},
+  {"who":"echo","say":"I corrected its depot six nights running. It was always wrong again, so I was always needed."},
+  {"who":"second","say":"Six nights. Something's putting it back, and we'd never have known."},
+  {
+   "who": "lead",
+   "say": "When two records disagree, something's broken. If Echo makes them match, the break is still there and we've stopped hearing about it. So it reads both and writes to neither. It logs the difference, and the owner puts it right."
+  },
+  {"who":"second","say":"You'll bury Halina. Half of those have gone by the morning."},
+  {
+   "who": "lead",
+   "say": "Then give a new one a day or two to settle. And if the owner's own figure can't be true, don't use it just because of whose it is. Go and put the names in."
+  }
+ ],
+ "fork": {"case":"p3","control":"wins","a":"newest","b":"fact"},
+ "sweep": "wins",
+ "keep": [
+  "The latest edit tells you when a record changed. It doesn't tell you what changed, or whether that person knew.",
+  "Give every fact one owner. The owner is right about that fact and about nothing else.",
+  "If two systems disagree, something is broken. Overwriting one of them only stops you hearing about it.",
+  "A copy that agrees with a copy is still one source."
+ ],
+ "work": {
+  "task": "Pick something that two of your systems both describe: a customer, a product, a vehicle, a colleague. Decide who owns each fact about it.",
+  "fields": [
+   {"id":"thing","label":"The thing, and every place that describes it","hint":"Include the spreadsheet somebody keeps for themselves."},
+   {
+    "id": "facts",
+    "label": "Five facts about it, with one owner each",
+    "hint": "A system and a person. If two people claim the same fact, you have found your first meeting."
+   },
+   {
+    "id": "lag",
+    "label": "How long a new difference can stand before anyone hears",
+    "hint": "Hours or days. Find out how long your updates really take before you choose."
+   },
+   {
+    "id": "doubt",
+    "label": "What would make you doubt the owner's figure",
+    "hint": "A number that falls when it can only rise. A sold item that is still being repaired."
+   },
+   {"id":"log","label":"Where differences are written down, and who reads them","hint":"A name, and how often they look."}
+  ]
+ },
+ "oral": [
+  {
+   "q": "Two of your systems keep disagreeing, and a colleague suggests syncing them in both directions every night so it can't happen. What do you say?",
+   "good": [
+    "Syncing both ways spreads a mistake as quickly as a correction",
+    "Each fact should have one owner, and copies should flow from the owner",
+    "The disagreement was useful, so log it and look for the cause"
+   ]
+  },
+  {
+   "q": "The system that owns a fact gives you a value that looks absurd. What should the agent do, and why not just use the other system?",
+   "good": [
+    "Use neither, and give a person both values",
+    "The other value is a copy, so it may be out of date or wrong as well",
+    "Tell the owner, so the source gets corrected and not only this one answer"
+   ]
+  }
+ ]
+}

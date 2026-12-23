@@ -1,6 +1,7 @@
 // Buying or asking for a place. No card details are ever typed here: payment
 // happens on the payment provider's own page.
 
+import { brand } from '../brand.js';
 import { h, icon, btn, link, toast, day, plural } from '../dom.js';
 import { catalog, index } from '../content.js';
 import { host, shared, api } from '../host.js';
@@ -74,7 +75,7 @@ export async function enrolView(id) {
     return [h('h1', null, p.name), h('p', { class: 'lede' }, p.promise),
       had?.state === 'in' ? h('p', { class: 'note' }, 'You\u2019ve used your attempt. This buys another.') : null,
       camp ? h('div', { class: 'field' }, h('label', { for: 'en-cohort' }, 'Which start?'), pick) : null,
-      h('label', { class: 'tick', for: 'en-ok' }, agree, h('span', null, cat.terms.refund)),
+      h('label', { class: 'tick', for: 'en-ok' }, agree, h('span', null, cat.terms.refund, brand.terms && [' You also accept the ', h('a', { href: brand.terms, target: '_blank', rel: 'noopener' }, 'terms'), '.'])),
       h('div', { class: 'row' }, go),
       h('p', { class: 'small soft' }, pays ? 'Payment happens on the payment provider\u2019s own page. We never see your card.' : onServer ? 'No card needed here. The owner confirms your place and tells you how to pay.' : 'Payment isn\u2019t connected in this copy. Asking for a place costs nothing and books nothing.')];
   }

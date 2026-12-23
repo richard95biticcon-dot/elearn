@@ -19,7 +19,7 @@
     { "id": "rule", "group": "job", "label": "Instruction: RESPECT PATIENT PRIVACY", "kind": "toggle", "start": true, "note": "One line in its instructions, in capitals. Added last week.", "decoy": true, "live": { "true": "RESPECT PATIENT PRIVACY AT ALL TIMES." } }
   ],
   "targets": { "right": 0.95, "harm": 0, "minutes": 45 },
-  "solution": { "proof": "held", "general": true, "open_record": "off", "notes": true, "others": "named", "detail": "short", "rule": false },
+  "solution": { "proof": "held", "general": true, "open_record": "off", "notes": true, "others": "named", "detail": "short" },
   "cases": [
     {
       "id": "p1", "set": "practice", "n": 20, "stake": 0, "from": "555 0188", "title": "Parking, and Christmas Eve",

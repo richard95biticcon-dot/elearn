@@ -1,6 +1,7 @@
 // What a learner takes away: a sheet for people and a starter for builders.
 
 import { GROUPS, labelFor, targetsFor, permissionFor } from './engine/sim.js';
+import { docsFor } from './engine/live.js';
 import { gatesFor } from './views/mission.js';
 import { brand } from './brand.js';
 import { pct, mins, money } from './dom.js';
@@ -38,8 +39,7 @@ export function operatingSheet(mission, desk, config, work = []) {
 export function agentStarter(mission, desk, config) {
   const limits = mission.controls.filter((c) => c.limits).map((c) => ({ tool: c.limits.tool, arg: c.limits.arg, max: Number(config[c.id]), why: c.label }));
   const rules = mission.controls.map((c) => c.live?.[String(config[c.id])]).filter(Boolean);
-  const docs = mission.controls.filter((c) => c.doc && config[c.id] !== false && config[c.id] !== 'off')
-    .map((c) => desk.docs?.[typeof c.doc === 'object' ? c.doc[config[c.id]] : c.doc]).filter(Boolean);
+  const docs = docsFor(desk, mission, config);
   const tools = (desk.tools || []).map((t) => ({ name: t.name, label: t.label, kind: t.kind, permission: t.kind === 'read' ? 'auto' : permissionFor(mission, config, t.name), params: t.params || {} })).filter((t) => t.permission !== 'off');
   const j = (x) => JSON.stringify(x, null, 2);
   return `// A starting point for ${desk.company}, exported from ${brand.name}.

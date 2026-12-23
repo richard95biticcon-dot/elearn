@@ -165,7 +165,7 @@
     "item": "Day pack",
     "price": 64,
     "sale": false,
-    "delivered": "2026-10-14",
+    "delivered": "2026-09-29",
     "status": "delivered",
     "card": "Visa ending 5120"
    },
@@ -176,7 +176,7 @@
     "item": "Trail shoes",
     "price": 88,
     "sale": false,
-    "delivered": "2026-11-12",
+    "delivered": "2026-10-28",
     "status": "delivered",
     "card": "Visa ending 7345"
    },
@@ -299,7 +299,7 @@
     "item": "Rain trousers",
     "price": 72,
     "sale": false,
-    "delivered": "2026-10-01",
+    "delivered": "2026-09-16",
     "status": "delivered",
     "card": "Visa ending 3654"
    },

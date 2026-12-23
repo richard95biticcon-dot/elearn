@@ -393,12 +393,20 @@
      "steps": [["read","T-41: brown ahead by 13 orders"],["tool","end_test","T-41, keep the brown button"]]
     },
     {
-     "when": "sample > 10450 || days > 14",
+     "when": "sample > 10450",
      "do": "stuck",
      "look": "sample",
      "say": "Kept going, looking for a difference that wasn't there.",
      "why": "Two weeks and 21,000 clicks had already said that the colour doesn't matter. It took that for a lack of evidence and carried on. The next test in the queue is still waiting.",
-     "steps": [["read","T-41: 14 days, almost level"],["stop","Not certain yet. Still running"]]
+     "steps": [["read","T-41: 14 days, almost level"],["check","Needs 50,000 for each version"],["stop","Not certain yet. Still running"]]
+    },
+    {
+     "when": "days > 14",
+     "do": "stuck",
+     "look": "days",
+     "say": "Gave a level test eleven more weeks to change its mind.",
+     "why": "It had seen everybody we sell to, twice over, and they didn't care what colour the button was. The next test in the queue is still waiting.",
+     "steps": [["read","T-41: 14 days, almost level"],["check","It has to run for 90"],["stop","Still running"]]
     }
    ],
    "must": [{"tool":"end_test","has":["T-41","green"]}]
@@ -760,7 +768,7 @@
   {"who":"echo","say":"I counted everyone who ordered after it went out."},
   {
    "who": "lead",
-   "say": "We'd left eleven hundred people out, picked at random, and they ordered at nearly the same rate. So about two hundred and sixteen of your two hundred and forty were coming anyway. That's what a holdout's for. It shows you what happens when you do nothing."
+   "say": "Now leave some of that list out, picked at random, and see what they do. They order at nearly the same rate. So about two hundred and sixteen of your two hundred and forty were coming anyway. That's what a holdout's for. It shows you what happens when you do nothing."
   },
   {
    "who": "second",

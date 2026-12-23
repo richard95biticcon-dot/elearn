@@ -4,9 +4,9 @@
   "private": true,
   "description": "A practical school for people who run AI agents",
   "type": "module",
-  "engines": { "node": ">=22.5" },
+  "engines": { "node": ">=22.13" },
   "scripts": {
-    "start": "node server/index.js",
+    "start": "node --env-file-if-exists=.env server/index.js",
     "test": "node --test",
     "check": "node tools/check.js",
     "build": "node tools/build.js"

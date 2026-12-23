@@ -18,7 +18,7 @@
    "options": [["word","Nothing but its own word"],["receipt","The tool said OK"],["status","The record says finished"],["match","The record fits the promise"]],
    "start": "word",
    "cost": {"status":0.004,"match":0.006},
-   "note": "There are two records: the payment ledger and the parcel log.",
+   "note": "The records are the order, the payment ledger and the parcel log.",
    "docs": {"status":["record_guide"],"match":["record_guide"]},
    "live": {
     "word": "When you have dealt with something, say so and close the ticket.",
@@ -87,7 +87,7 @@
    "kind": "permission",
    "tool": "close_ticket",
    "start": "auto",
-   "note": "Off, ask a person first, or close it on its own."
+   "note": "About 40 a day. Once a ticket is closed, nobody looks at it again."
   },
   {
    "id": "double",

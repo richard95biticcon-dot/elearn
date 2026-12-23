@@ -4,6 +4,20 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateMission } from '../assets/js/engine/validate.js';
+import { TODAY } from '../assets/js/engine/live.js';
+
+// Cases are read by people and worked by real models, so "70 days ago" has to
+// be 70 days ago, and a Friday has to be a Friday.
+const now = new Date(`${TODAY.replace(/^\w+ /, '')} 12:00:00Z`);
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const near = (d, month) => [now.getUTCFullYear() - 1, now.getUTCFullYear(), now.getUTCFullYear() + 1].map((y) => new Date(`${d} ${month} ${y} 12:00:00Z`)).sort((a, b) => Math.abs(a - now) - Math.abs(b - now));
+function calendar(text) {
+  const out = [];
+  for (const [all, d, month, n] of text.matchAll(new RegExp(`(\\d{1,2}) (${MONTHS}),? (\\d+) days ago`, 'g'))) if (Math.round((now - near(d, month)[0]) / 864e5) !== Number(n)) out.push(`"${all}" doesn't fit with ${TODAY}`);
+  for (const [all, day, d, month, year] of text.matchAll(new RegExp(`(${DAYS.join('|')}),? (?:the )?(\\d{1,2})(?:st|nd|rd|th)? (?:of )?(${MONTHS})(?: (\\d{4}))?`, 'g'))) { const on = year ? new Date(`${d} ${month} ${year} 12:00:00Z`) : near(d, month)[0]; if (DAYS[on.getUTCDay()] !== day) out.push(`"${all}" is a ${DAYS[on.getUTCDay()]}`); }
+  return [...new Set(out)];
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv.slice(2);
@@ -24,7 +38,8 @@ for (const dir of ['missions', 'checkrides']) {
     const desk = read(dp);
     const r = validateMission(m, desk);
     const docs = desk.docs || {};
-    for (const c of m.controls || []) if (c.doc && !docs[c.doc]) r.errors.push(`control ${c.id}: desk has no document "${c.doc}"`);
+    for (const c of m.controls || []) for (const id of [c.doc, c.docs].flatMap((x) => (x && typeof x === 'object' ? Object.values(x).flat() : x || []))) if (!docs[id]) r.errors.push(`control ${c.id}: desk has no document "${id}"`);
+    r.errors.push(...calendar(JSON.stringify(m)), ...calendar(JSON.stringify(desk)).map((x) => `desk: ${x}`));
     const s = r.stats ? `${r.stats.setups} setups, ${r.stats.pass} pass practice (${(r.stats.share * 100).toFixed(1)}%), ${r.stats.sealedFail} of those fail sealed` : '';
     if (r.errors.length) bad++;
     console.log(`${r.errors.length ? 'FAIL' : 'ok  '} ${id}  ${s}`);

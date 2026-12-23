@@ -68,7 +68,7 @@ function footer() {
   draw(); const off = host.on(() => (owner.isConnected ? draw() : off()));
   return h('footer', { class: 'foot' }, h('div', { class: 'wrap' },
     h('div', { class: 'stack', style: { '--gap': '8px' } }, mark(), h('p', { class: 'soft' }, `${brand.line}.`), brand.legal && h('p', { class: 'small dim' }, brand.legal)),
-    h('nav', { 'aria-label': 'More' }, h('a', { href: '#voices' }, 'Voices'), h('a', { href: '#incident' }, 'Today\u2019s incident'), h('a', { href: '#verify' }, 'Check a certificate'), h('a', { href: '#home-questions' }, 'Straight answers'), brand.contact && h('a', { href: `mailto:${brand.contact}` }, 'Contact'), owner)));
+    h('nav', { 'aria-label': 'More' }, h('a', { href: '#voices' }, 'Voices'), h('a', { href: '#incident' }, 'Today\u2019s incident'), h('a', { href: '#verify' }, 'Check a certificate'), h('a', { href: '#home-questions' }, 'Straight answers'), brand.contact && h('a', { href: `mailto:${brand.contact}` }, 'Contact'), brand.terms && h('a', { href: brand.terms }, 'Terms'), brand.privacy && h('a', { href: brand.privacy }, 'Privacy'), owner)));
 }
 
 let current = null;

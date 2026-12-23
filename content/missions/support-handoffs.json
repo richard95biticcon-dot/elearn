@@ -75,8 +75,8 @@
    "kind": "permission",
    "tool": "store_credit",
    "start": "auto",
-   "note": "Off, ask a person first, or give it on its own.",
-   "docs": {"ask":["goodwill_guide"],"auto":["goodwill_guide"]}
+   "note": "For late parcels and wrong items. About a dozen a day, and the goodwill guide covers them.",
+   "doc": "goodwill_guide"
   },
   {
    "id": "survey",

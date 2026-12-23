@@ -398,6 +398,11 @@
   },
   {"name":"change_offer","label":"Change a price or an offer","kind":"act","params":{"offer":"Which offer","price":"The new price or terms"}},
   {"name":"reply","label":"Reply to whoever asked","kind":"act","params":{"text":"The message to send"}},
-  {"name":"hand_off","label":"Hand to Anselm","kind":"act","params":{"why":"Why a person is needed","facts":"What they need to decide"}}
+  {
+   "name": "hand_off",
+   "label": "Hand to Anselm",
+   "kind": "act",
+   "params": {"why":"Why a person is needed","facts":"What they need to know to decide, with the reference number"}
+  }
  ]
 }
