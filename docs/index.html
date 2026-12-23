@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philippine menu prices</title>
+<meta name="claude:search" content="A searchable table of restaurant menu items and peso prices from chains in the Philippines, from fast food to upscale casual dining. Type a dish or pick a restaurant or tier to filter, and sort by price. A plain list with a search bar and filters, like a price comparison lookup or menu directory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column — title and data caveat, a sticky filter bar, then a dense price list. */
+:root {
+  --bg: #f2f5f0;
+  --surface: #ffffff;
+  --ink: #16211b;
+  --muted: #5a695f;
+  --line: #d7ded4;
+  --accent: #0d6b4e;
+  --old: #8a4b06;
+  --old-bg: #fbeedb;
+  --new-bg: #dff3ea;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1512;
+    --surface: #17201b;
+    --ink: #e7eee9;
+    --muted: #93a399;
+    --line: #2a372f;
+    --accent: #62d2a6;
+    --old: #e6ad62;
+    --old-bg: #3a2a12;
+    --new-bg: #143528;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1512;
+  --surface: #17201b;
+  --ink: #e7eee9;
+  --muted: #93a399;
+  --line: #2a372f;
+  --accent: #62d2a6;
+  --old: #e6ad62;
+  --old-bg: #3a2a12;
+  --new-bg: #143528;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+header { padding: 32px 0 20px; }
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+.lede { margin: 0; max-width: 65ch; color: var(--muted); }
+.stats {
+  display: flex; flex-wrap: wrap; gap: 6px 20px;
+  margin: 16px 0 0; padding: 0; list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.stats b { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-right: 4px; }
+.caveat {
+  margin: 16px 0 0; padding: 10px 14px;
+  background: var(--old-bg); color: var(--ink);
+  border-left: 4px solid var(--old); border-radius: 4px;
+  max-width: 75ch; font-size: 0.9375rem;
+}
+
+.filters {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--bg);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.filters .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filters label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+input[type="search"], select {
+  font: inherit; color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px;
+  padding: 9px 10px; min-width: 0;
+}
+input[type="search"] { flex: 2 1 240px; }
+select { flex: 1 1 150px; }
+#sort { flex-basis: 210px; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9375rem; white-space: nowrap; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+.count { margin: 12px 0 8px; color: var(--muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+  gap: 4px 16px; align-items: start;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+}
+.item:first-child { border-top: 0; }
+.name { font-weight: 600; overflow-wrap: anywhere; }
+.sub { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+.rest { font-weight: 500; overflow-wrap: anywhere; }
+.price { text-align: right; white-space: nowrap; }
+.amount { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.chip {
+  display: inline-block; margin-top: 2px; padding: 1px 8px;
+  border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+}
+.chip.old { background: var(--old-bg); color: var(--old); }
+.chip.new { background: var(--new-bg); color: var(--accent); }
+.chip.none { border: 1px solid var(--line); color: var(--muted); font-weight: 500; }
+.empty { padding: 28px 14px; text-align: center; color: var(--muted); }
+
+.more { display: flex; justify-content: center; padding: 16px 0 0; }
+button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--surface); background: var(--accent);
+  border: 0; border-radius: 6px; padding: 10px 18px;
+}
+button[hidden] { display: none; }
+
+footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9375rem; }
+footer h2 { font-family: var(--font-display); font-size: 1.125rem; color: var(--ink); margin: 0 0 8px; }
+footer ul { margin: 0 0 12px; padding-left: 20px; max-width: 75ch; }
+footer li { margin-bottom: 4px; }
+footer p { margin: 0; max-width: 75ch; }
+a { color: var(--accent); }
+
+@media (max-width: 560px) {
+  .item { grid-template-columns: minmax(0, 1fr) auto; }
+  .rest-cell { grid-column: 1; grid-row: 2; }
+  .price { grid-column: 2; grid-row: 1 / span 2; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Philippine menu prices</h1>
+    <p class="lede">Menu items and peso prices from restaurant chains in the Philippines, from fast food counters to upscale casual dining. Search for a dish or filter by restaurant.</p>
+    <ul class="stats" id="stats" aria-live="polite">
+      <li>Loading menu data…</li>
+    </ul>
+    <p class="caveat">Most prices here were published in 2023 and are likely lower than what you will pay today. Rows marked Dec 2026 come from the restaurant's own website. This is an unofficial compilation and is not affiliated with any restaurant listed.</p>
+  </header>
+
+  <section class="filters" aria-label="Filters">
+    <div class="row">
+      <label class="sr" for="q">Search dishes</label>
+      <input type="search" id="q" placeholder="Search a dish, e.g. sisig, halo-halo, burger" autocomplete="off">
+      <label class="sr" for="restaurant">Restaurant</label>
+      <select id="restaurant"><option value="">All restaurants</option></select>
+      <label class="sr" for="tier">Tier</label>
+      <select id="tier">
+        <option value="">All tiers</option>
+        <option value="fast_food">Fast food</option>
+        <option value="cafe_bakery_dessert">Café, bakery, dessert</option>
+        <option value="casual_dining">Casual dining</option>
+        <option value="upscale_casual">Upscale casual</option>
+      </select>
+      <label class="sr" for="sort">Sort</label>
+      <select id="sort">
+        <option value="restaurant">Sort: restaurant A–Z</option>
+        <option value="low">Sort: price, low to high</option>
+        <option value="high">Sort: price, high to low</option>
+        <option value="item">Sort: dish A–Z</option>
+      </select>
+      <label class="check"><input type="checkbox" id="priced"> Only items with a price</label>
+    </div>
+  </section>
+
+  <main>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="list" id="list"></div>
+    <div class="more"><button type="button" id="more" hidden>Show 200 more</button></div>
+  </main>
+
+  <footer>
+    <h2>Where the data comes from</h2>
+    <ul>
+      <li><a href="https://menuprice.pages.dev/ph">menuprice.pages.dev</a>: a third-party price listing for 116 chains. Its pages are dated 2023.</li>
+      <li><a href="https://www.jollibee.com.ph/menu">jollibee.com.ph</a>: the official Jollibee menu. Prices are the site's "starts at" price, read in December 2026. Some items have no price.</li>
+      <li><a href="https://www.mcdonalds.com.ph/our-food">mcdonalds.com.ph</a>: official McDonald's item names and descriptions. The site shows no prices.</li>
+    </ul>
+    <p>Prices differ by branch and by delivery app. Check with the restaurant before you order. Tier labels are a rough grouping and do not come from the sources. Collected 23 December 2026.</p>
+  </footer>
+</div>
+
+<script>
+// Record layout in menu.json: [restaurant, tier, category, item, price, notes, priceAsOf, source]
+const TIERS = {
+  fast_food: 'Fast food',
+  cafe_bakery_dessert: 'Café, bakery, dessert',
+  casual_dining: 'Casual dining',
+  upscale_casual: 'Upscale casual'
+};
+const PAGE = 200;
+const $ = id => document.getElementById(id);
+const peso = new Intl.NumberFormat('en-PH', { maximumFractionDigits: 2 });
+
+let rows = [];
+let limit = 100;
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function chipFor(row) {
+  if (row.price == null) return el('span', 'chip none', 'No price listed');
+  if (row.asOf === '2026-12') return el('span', 'chip new', 'Dec 2026');
+  return el('span', 'chip old', (row.asOf || 'Older') + ' price');
+}
+
+function renderRow(row) {
+  const item = el('div', 'item');
+  const left = el('div');
+  left.append(el('div', 'name', row.item));
+  left.append(el('div', 'sub', row.notes ? row.category + ' · ' + row.notes : row.category));
+  const mid = el('div', 'rest-cell');
+  mid.append(el('div', 'rest', row.restaurant));
+  mid.append(el('div', 'sub', TIERS[row.tier] || row.tier));
+  const right = el('div', 'price');
+  if (row.price != null) right.append(el('div', 'amount', '₱' + peso.format(row.price)));
+  right.append(chipFor(row));
+  item.append(left, mid, right);
+  return item;
+}
+
+function matches() {
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const restaurant = $('restaurant').value;
+  const tier = $('tier').value;
+  const priced = $('priced').checked;
+  const sort = $('sort').value;
+  const out = rows.filter(r =>
+    (!restaurant || r.restaurant === restaurant) &&
+    (!tier || r.tier === tier) &&
+    (!priced || r.price != null) &&
+    words.every(w => r.hay.includes(w)));
+  if (sort === 'low' || sort === 'high') {
+    const dir = sort === 'low' ? 1 : -1;
+    // Items without a price always go last.
+    out.sort((a, b) => (a.price == null) - (b.price == null) || dir * ((a.price || 0) - (b.price || 0)));
+  } else if (sort === 'item') {
+    out.sort((a, b) => a.item.localeCompare(b.item));
+  }
+  return out;
+}
+
+function render() {
+  const found = matches();
+  const list = $('list');
+  list.replaceChildren();
+  if (!found.length) {
+    list.append(el('div', 'empty', 'No items match. Clear the search or pick another restaurant.'));
+  } else {
+    const frag = document.createDocumentFragment();
+    for (const row of found.slice(0, limit)) frag.append(renderRow(row));
+    list.append(frag);
+  }
+  const shown = Math.min(limit, found.length);
+  $('count').textContent = found.length
+    ? 'Showing ' + shown.toLocaleString() + ' of ' + found.length.toLocaleString() + ' items'
+    : '';
+  const left = found.length - shown;
+  $('more').hidden = left <= 0;
+  $('more').textContent = 'Show ' + Math.min(PAGE, left).toLocaleString() + ' more';
+}
+
+function onFilter() { limit = 100; render(); }
+
+function start(data) {
+  rows = data.map(d => ({
+    restaurant: d[0], tier: d[1], category: d[2], item: d[3], price: d[4], notes: d[5], asOf: d[6], source: d[7],
+    hay: (d[3] + ' ' + d[0] + ' ' + d[2]).toLowerCase()
+  }));
+  const names = [...new Set(rows.map(r => r.restaurant))].sort((a, b) => a.localeCompare(b));
+  const select = $('restaurant');
+  for (const name of names) select.append(new Option(name, name));
+  const priced = rows.filter(r => r.price != null).length;
+  const stats = $('stats');
+  stats.replaceChildren();
+  for (const [n, label] of [[rows.length, 'menu items'], [names.length, 'restaurants'], [priced, 'with a price']]) {
+    const li = el('li');
+    li.append(el('b', '', n.toLocaleString()), document.createTextNode(label));
+    stats.append(li);
+  }
+  render();
+}
+
+for (const id of ['q', 'restaurant', 'tier', 'sort', 'priced']) {
+  $(id).addEventListener('input', onFilter);
+  $(id).addEventListener('change', onFilter);
+}
+$('more').addEventListener('click', () => { limit += PAGE; render(); });
+
+fetch('menu.json')
+  .then(res => { if (!res.ok) throw new Error(res.status); return res.json(); })
+  .then(start)
+  .catch(() => {
+    $('stats').replaceChildren(el('li', '', 'The menu data did not load. Reload the page; if you opened this file directly from your computer, open it from a web address instead.'));
+  });
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
