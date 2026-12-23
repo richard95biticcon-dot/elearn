@@ -1,0 +1,119 @@
+restaurant,tier,items,items_with_price,min_price_php,max_price_php,sources
+A La Creme,cafe_bakery_dessert,35,35,72.0,424.0,menuprice.pages.dev
+Alberto's,casual_dining,131,131,20.0,250.0,menuprice.pages.dev
+Amber,casual_dining,69,69,15.0,1350.0,menuprice.pages.dev
+Amici,casual_dining,61,61,149.0,1518.0,menuprice.pages.dev
+Angel's Pizza,fast_food,33,33,35.0,1369.0,menuprice.pages.dev
+Army Navy,fast_food,66,66,30.0,570.0,menuprice.pages.dev
+Auntie Anne's,cafe_bakery_dessert,19,19,30.0,130.0,menuprice.pages.dev
+Bacolod Chicken Inasal,fast_food,117,117,25.0,395.0,menuprice.pages.dev
+Banapple,cafe_bakery_dessert,44,44,39.0,1225.0,menuprice.pages.dev
+Bistro,casual_dining,113,113,40.0,350.0,menuprice.pages.dev
+Bistro Rosario,casual_dining,7,7,144.0,877.0,menuprice.pages.dev
+Bob Marlin,casual_dining,53,53,35.0,2164.0,menuprice.pages.dev
+Boiling Crab,upscale_casual,54,54,55.0,1800.0,menuprice.pages.dev
+Bonchon,fast_food,61,61,1.0,743.0,menuprice.pages.dev
+Botejyu,casual_dining,127,127,38.0,2441.0,menuprice.pages.dev
+Buddy's,casual_dining,94,94,27.0,795.0,menuprice.pages.dev
+Burger Beast,fast_food,76,76,37.0,537.0,menuprice.pages.dev
+Burger King,fast_food,49,49,35.0,319.0,menuprice.pages.dev
+Cabalen,casual_dining,45,45,28.0,1348.0,menuprice.pages.dev
+California Pizza Kitchen,casual_dining,69,69,1.0,999.0,menuprice.pages.dev
+Chatime,cafe_bakery_dessert,52,52,115.0,930.0,menuprice.pages.dev
+Chicken Shack,fast_food,25,25,25.0,615.0,menuprice.pages.dev
+Chicking,fast_food,37,37,55.0,479.0,menuprice.pages.dev
+Chili's,casual_dining,134,134,25.0,2900.0,menuprice.pages.dev
+China House,casual_dining,105,105,50.0,687.0,menuprice.pages.dev
+Chooks-to-Go,fast_food,13,13,199.0,300.0,menuprice.pages.dev
+Chowking,fast_food,117,117,34.0,918.0,menuprice.pages.dev
+Cibo,upscale_casual,290,290,65.0,10885.0,menuprice.pages.dev
+Classic Savory,casual_dining,108,108,20.0,1645.0,menuprice.pages.dev
+Congo Grille,casual_dining,65,65,40.0,5495.0,menuprice.pages.dev
+Corner Cafe,cafe_bakery_dessert,106,106,70.0,5402.0,menuprice.pages.dev
+CYMA,upscale_casual,112,112,60.0,1750.0,menuprice.pages.dev
+Dairy Queen,cafe_bakery_dessert,74,74,69.0,799.0,menuprice.pages.dev
+Dencio's,casual_dining,25,25,39.0,1499.0,menuprice.pages.dev
+Denny's,casual_dining,76,76,30.0,1720.0,menuprice.pages.dev
+Dimsum Break,fast_food,44,44,43.0,230.0,menuprice.pages.dev
+Din Tai Fung,upscale_casual,104,104,15.0,500.0,menuprice.pages.dev
+Domino's Pizza,fast_food,30,30,20.0,979.0,menuprice.pages.dev
+Dunkin',cafe_bakery_dessert,25,25,66.0,720.0,menuprice.pages.dev
+Eggslut,fast_food,22,22,3.0,23.0,menuprice.pages.dev
+Five Guys,fast_food,22,22,49.0,219.0,menuprice.pages.dev
+Frankie's,fast_food,203,203,25.0,1380.0,menuprice.pages.dev
+Genki Sushi,casual_dining,147,147,70.0,2900.0,menuprice.pages.dev
+Gerry's Grill,casual_dining,50,50,45.0,645.0,menuprice.pages.dev
+Gino's,casual_dining,61,61,35.0,665.0,menuprice.pages.dev
+Goldilocks,cafe_bakery_dessert,76,76,22.0,825.0,menuprice.pages.dev
+Greenwich,fast_food,67,67,15.0,949.0,menuprice.pages.dev
+Gringo,casual_dining,70,70,60.0,2425.0,menuprice.pages.dev
+Gryn Wasabi,casual_dining,34,34,200.0,1200.0,menuprice.pages.dev
+Habaneros,casual_dining,50,50,35.0,620.0,menuprice.pages.dev
+Halal Guys,fast_food,53,53,15.0,499.0,menuprice.pages.dev
+Happy Lemon,cafe_bakery_dessert,45,45,32.0,167.0,menuprice.pages.dev
+Hawkers,casual_dining,52,52,25.0,1160.0,menuprice.pages.dev
+High Tea,cafe_bakery_dessert,37,37,70.0,110.0,menuprice.pages.dev
+IKEA Restaurant,fast_food,36,36,6.0,429.0,menuprice.pages.dev
+Ippudo,upscale_casual,41,41,65.0,2190.0,menuprice.pages.dev
+Jamba Juice,cafe_bakery_dessert,52,52,100.0,4025.0,menuprice.pages.dev
+Joey's,casual_dining,43,43,15.0,380.0,menuprice.pages.dev
+Jollibee,fast_food,424,250,33.0,1008.0,jollibee.com.ph (official); menuprice.pages.dev
+Kaya Korean Restaurant,casual_dining,46,46,35.0,720.0,menuprice.pages.dev
+Kenny Rogers Roasters,fast_food,92,92,14.0,1915.0,menuprice.pages.dev
+KFC,fast_food,110,110,12.0,1329.0,menuprice.pages.dev
+Koi,cafe_bakery_dessert,108,108,10.0,195.0,menuprice.pages.dev
+Krispy Kreme,cafe_bakery_dessert,61,61,105.0,1519.0,menuprice.pages.dev
+Kyochon,fast_food,42,42,40.0,799.0,menuprice.pages.dev
+La Fiesta,casual_dining,7,7,500.0,1038.0,menuprice.pages.dev
+Lemongrass,casual_dining,85,85,78.0,708.0,menuprice.pages.dev
+Lydia's Lechon,fast_food,54,54,20.0,3750.0,menuprice.pages.dev
+Macao Imperial Tea,cafe_bakery_dessert,49,49,67.0,195.0,menuprice.pages.dev
+Mang Inasal,fast_food,37,37,11.0,652.0,menuprice.pages.dev
+Mario's,casual_dining,61,61,150.0,2260.0,menuprice.pages.dev
+Mary Grace,cafe_bakery_dessert,81,81,53.0,628.0,menuprice.pages.dev
+Max's Restaurant,casual_dining,83,83,34.0,3363.0,menuprice.pages.dev
+McDonald's,fast_food,273,222,10.0,1480.0,"mcdonalds.com.ph (official, no prices shown); menuprice.pages.dev"
+Minute Burger,fast_food,19,19,19.0,481.0,menuprice.pages.dev
+Mos Burger,fast_food,25,25,39.0,439.0,menuprice.pages.dev
+My Thai,casual_dining,46,46,72.0,450.0,menuprice.pages.dev
+North Park,casual_dining,158,158,48.0,688.0,menuprice.pages.dev
+Oasis,casual_dining,25,25,350.0,970.0,menuprice.pages.dev
+Old Spaghetti House,casual_dining,105,105,1.0,985.0,menuprice.pages.dev
+Outback Steakhouse,upscale_casual,43,43,79.0,1749.0,menuprice.pages.dev
+Pancake House,casual_dining,104,104,42.0,1511.0,menuprice.pages.dev
+Papa John's,fast_food,42,42,22.0,768.0,menuprice.pages.dev
+PAUL,cafe_bakery_dessert,63,63,75.0,600.0,menuprice.pages.dev
+Pepper Lunch,fast_food,40,40,20.0,722.0,menuprice.pages.dev
+Peri-Peri Charcoal Chicken,fast_food,86,86,40.0,2900.0,menuprice.pages.dev
+Pho Hoa,casual_dining,106,106,42.0,516.0,menuprice.pages.dev
+Pizza Hut,fast_food,53,53,85.0,1649.0,menuprice.pages.dev
+Popeyes,fast_food,74,74,11.0,879.0,menuprice.pages.dev
+Pops,cafe_bakery_dessert,22,22,40.0,450.0,menuprice.pages.dev
+Putien,upscale_casual,47,47,35.0,2688.0,menuprice.pages.dev
+Quickly,cafe_bakery_dessert,95,95,65.0,110.0,menuprice.pages.dev
+Red Crab,upscale_casual,26,26,190.0,2068.0,menuprice.pages.dev
+Roberto's,casual_dining,30,30,50.0,889.0,menuprice.pages.dev
+S&R New York Style Pizza,fast_food,37,37,10.0,769.0,menuprice.pages.dev
+Sakura,casual_dining,70,70,95.0,465.0,menuprice.pages.dev
+Sbarro,fast_food,41,41,131.0,999.0,menuprice.pages.dev
+Shake Shack,fast_food,33,33,40.0,1500.0,menuprice.pages.dev
+Shakey's,fast_food,99,99,21.0,3874.0,menuprice.pages.dev
+Starbucks,cafe_bakery_dessert,78,78,70.0,2850.0,menuprice.pages.dev
+Subway,fast_food,80,80,40.0,366.0,menuprice.pages.dev
+Sushi House,casual_dining,23,23,100.0,1235.0,menuprice.pages.dev
+Tapa King,fast_food,87,87,25.0,825.0,menuprice.pages.dev
+TGI Fridays,casual_dining,58,58,143.0,2294.0,menuprice.pages.dev
+The Coffee Bean & Tea Leaf,cafe_bakery_dessert,61,61,55.0,265.0,menuprice.pages.dev
+The Sandwich Guy,fast_food,30,30,36.0,192.0,menuprice.pages.dev
+Tim Ho Wan,casual_dining,65,65,54.0,4950.0,menuprice.pages.dev
+Tim Hortons,cafe_bakery_dessert,62,62,13.0,780.0,menuprice.pages.dev
+Tokyo Tokyo,fast_food,88,88,40.0,1500.0,menuprice.pages.dev
+Umami,casual_dining,57,57,30.0,9980.0,menuprice.pages.dev
+Via Mare,casual_dining,87,87,40.0,1300.0,menuprice.pages.dev
+Wendy's,fast_food,81,81,27.0,770.0,menuprice.pages.dev
+Wildflour,upscale_casual,97,97,2.0,914.0,menuprice.pages.dev
+Wingers,fast_food,16,16,20.0,340.0,menuprice.pages.dev
+Yamato,casual_dining,95,95,20.0,1180.0,menuprice.pages.dev
+Yellow Cab,fast_food,45,45,80.0,3220.0,menuprice.pages.dev
+Yoshinoya,fast_food,48,48,35.0,595.0,menuprice.pages.dev
+Zark's Burgers,fast_food,55,55,49.0,599.0,menuprice.pages.dev
