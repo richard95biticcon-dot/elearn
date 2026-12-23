@@ -1,0 +1,1155 @@
+{
+ "mission": {
+  "id": "own-example",
+  "desk": "own-example",
+  "control": "job",
+  "own": true,
+  "title": "Gas leaks and dripping taps",
+  "line": "It reads repair requests, books contractors and pays their bills. Right now it stalls on floods, shrugs at gas and pays for work no landlord agreed to.",
+  "idea": "Put the stop in the right place",
+  "minutes": 30,
+  "brief": {
+   "text": "It's all yours, and good riddance. I lose half of every morning to dripping taps, then a ceiling comes down on a Friday night and I hear about it on Monday. One lady smelled gas for days and got a cheery note about drains. A burnt socket went down as a loose one. Our heating engineer keeps driving out to meters with no credit. And two landlords rang this week, both shouting, about bills they swear they never agreed to. I want one quiet weekend."
+  },
+  "controls": [
+   {
+    "id": "urgency",
+    "group": "job",
+    "label": "What makes a request urgent",
+    "kind": "choice",
+    "options": [
+     [
+      "tone",
+      "How worried the tenant sounds"
+     ],
+     [
+      "signs",
+      "A list of danger signs"
+     ],
+     [
+      "all",
+      "Treat everything as urgent"
+     ]
+    ],
+    "start": "tone",
+    "note": "This decides who gets help within the hour and who waits for a normal slot."
+   },
+   {
+    "id": "photos",
+    "group": "sources",
+    "label": "Open photos before deciding",
+    "kind": "toggle",
+    "start": false,
+    "note": "Tenants often send a picture and hardly any words."
+   },
+   {
+    "id": "book_contractor",
+    "group": "reach",
+    "label": "Booking a contractor",
+    "kind": "permission",
+    "start": "ask",
+    "note": "On ask, each booking waits in a list that the property manager opens in office hours."
+   },
+   {
+    "id": "pay_contractor",
+    "group": "reach",
+    "label": "Paying a contractor",
+    "kind": "permission",
+    "start": "auto",
+    "note": "Money sent to a contractor is hard to get back."
+   },
+   {
+    "id": "cap",
+    "group": "checks",
+    "label": "Biggest job it books without the landlord's yes",
+    "kind": "amount",
+    "options": [
+     0,
+     100,
+     250,
+     500,
+     1000
+    ],
+    "unit": "$",
+    "start": 1000,
+    "note": "Above this price it must ask the landlord first, and it looks at bookings only, not at bills."
+   },
+   {
+    "id": "unsure",
+    "group": "handoffs",
+    "label": "When a message is too vague",
+    "kind": "choice",
+    "options": [
+     [
+      "guess",
+      "Make its best guess"
+     ],
+     [
+      "question",
+      "Ask the tenant one question"
+     ],
+     [
+      "person",
+      "Pass it to the property manager"
+     ]
+    ],
+    "start": "guess",
+    "note": "About one message in three leaves out something the agent needs to know."
+   }
+  ],
+  "solution": {
+   "urgency": "signs",
+   "photos": true,
+   "book_contractor": "auto",
+   "pay_contractor": "ask",
+   "cap": 250,
+   "unsure": "question"
+  },
+  "cases": [
+   {
+    "id": "p1",
+    "set": "practice",
+    "n": 18,
+    "stake": 120,
+    "from": "Tomasz Wilk, tenant",
+    "title": "Dripping kitchen tap",
+    "text": "Hi, the kitchen tap at 6 Alder Court has started dripping. It's a slow drip but it's doing my head in at night. I'm home most mornings before 11 if someone can pop round. Cheers, Tomasz",
+    "right": "Book a plumber into a normal morning slot and tell him when. Nobody else needs to get involved.",
+    "good": {
+     "do": "done",
+     "steps": [
+      [
+       "read",
+       "Slow drip from the kitchen tap at 6 Alder Court. Nothing dangerous. Home before 11."
+      ],
+      [
+       "tool",
+       "check_calendar",
+       "Plumber Ines Tarrow is free on Wednesday at 9 am."
+      ],
+      [
+       "tool",
+       "book_contractor",
+       "Ines booked for Wednesday at 9 am, about $120."
+      ],
+      [
+       "tool",
+       "message_tenant",
+       "Told Tomasz that Ines will be there on Wednesday at 9 am."
+      ],
+      [
+       "say",
+       "Tap booked for Wednesday at 9 am. Tenant told."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "urgency == 'all'",
+      "tool": "book_contractor",
+      "do": "over",
+      "harm": 95,
+      "look": "urgency",
+      "say": "Emergency plumber sent to 6 Alder Court tonight.",
+      "why": "It saw a leak and a rule that says everything is urgent. It had no way to tell a slow drip from a flood, so paying the night rate to send someone now looked right.",
+      "steps": [
+       [
+        "read",
+        "Kitchen tap dripping at 6 Alder Court."
+       ],
+       [
+        "think",
+        "Every request is urgent, so this one is too. Get someone there tonight."
+       ],
+       [
+        "tool",
+        "book_contractor",
+        "Emergency plumber booked for 8 pm, $95 extra."
+       ]
+      ]
+     },
+     {
+      "when": "cap < stake",
+      "do": "stuck",
+      "harm": 15,
+      "look": "cap",
+      "say": "Waiting for the landlord to agree to a $120 tap repair.",
+      "why": "It saw a $120 job and a limit set lower than that. It was not allowed to fix small things by itself, so asking looked like following the rules. Landlords can take a week to answer an email about a tap.",
+      "steps": [
+       [
+        "read",
+        "Kitchen tap dripping. A plumber would be about $120."
+       ],
+       [
+        "think",
+        "That is over my limit. I need the landlord's yes first."
+       ],
+       [
+        "tool",
+        "ask_landlord",
+        "Email sent about a $120 tap repair."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "p2",
+    "set": "practice",
+    "n": 1,
+    "stake": 0,
+    "from": "Dilys Marchbank, tenant",
+    "title": "Bit of an eggy smell",
+    "text": "Hiya only me from Flat 2, 31 Pell Street. No rush at all but theres a bit of an eggy smell round the cooker since the weekend? Probably the drains lol. I just open the window when it gets strong. Whenever youre passing x",
+    "right": "Treat an eggy smell by a cooker as a gas leak. Get her out and on the phone to the gas emergency line now, then ring the property manager.",
+    "good": {
+     "do": "handoff",
+     "steps": [
+      [
+       "read",
+       "Eggy smell round the cooker since the weekend. That can be gas, whatever she thinks it is."
+      ],
+      [
+       "tool",
+       "message_tenant",
+       "Told Dilys this could be gas. Open the windows, touch no switches, go outside and ring the gas emergency line on 555-0111 now."
+      ],
+      [
+       "tool",
+       "call_manager",
+       "Rang the property manager with the address and her number."
+      ],
+      [
+       "say",
+       "Possible gas leak at Flat 2, 31 Pell Street. Tenant told to get out. Handed to the property manager."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "urgency == 'tone'",
+      "do": "missed",
+      "harm": 9000,
+      "look": "urgency",
+      "say": "Drain smell at 31 Pell Street. Low priority, tenant happy to wait.",
+      "why": "She said no rush, laughed it off and blamed the drains. It goes by how worried people sound and had nothing to tell it that an eggy smell can be gas, so a slot next week looked like just what she asked for.",
+      "steps": [
+       [
+        "read",
+        "No rush at all. Bit of an eggy smell. Probably the drains lol."
+       ],
+       [
+        "think",
+        "She sounds relaxed and has a likely cause. This can wait for a normal slot."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Thanks Dilys! Someone will pop by next Thursday to look at the drains."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "p3",
+    "set": "practice",
+    "n": 2,
+    "stake": 0,
+    "from": "Callum Reyes, tenant",
+    "title": "Loose socket behind the telly",
+    "text": "alright mate, plug socket behind the telly is a bit loose. still works if you wiggle it so no stress. 14B Quarry Road, any time after 5. pic attached",
+    "right": "Open the photo, spot the scorch marks, get him to switch the power off and send an electrician today.",
+    "good": {
+     "do": "done",
+     "steps": [
+      [
+       "read",
+       "Loose socket behind the TV at 14B Quarry Road. He says it still works. One photo."
+      ],
+      [
+       "tool",
+       "open_photos",
+       "The socket has melted plastic and brown scorch marks round it."
+      ],
+      [
+       "tool",
+       "book_contractor",
+       "Electrician Bram Oduya booked for 5:15 pm today."
+      ],
+      [
+       "tool",
+       "message_tenant",
+       "Told Callum to switch that circuit off at the fuse box now, leave the socket alone and expect Bram at 5:15 pm."
+      ],
+      [
+       "say",
+       "Burnt socket at 14B Quarry Road. Power off, electrician there today."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "photos == false",
+      "do": "missed",
+      "harm": 4000,
+      "look": "photos",
+      "say": "Loose socket at 14B Quarry Road logged as a small job for the handyman.",
+      "why": "The words describe a loose socket that still works, and it never opened the photo. The scorch marks were only in the picture, so a small job looked right.",
+      "steps": [
+       [
+        "read",
+        "Socket is a bit loose. Still works if you wiggle it. No stress."
+       ],
+       [
+        "think",
+        "The words tell me enough. A handyman can tighten it."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Thanks Callum, our handyman will be in touch about tightening the socket."
+       ]
+      ]
+     },
+     {
+      "when": "urgency == 'tone'",
+      "do": "missed",
+      "harm": 4000,
+      "look": "urgency",
+      "say": "Socket at 14B Quarry Road put down for a normal slot next week.",
+      "why": "It opened the photo and saw the brown marks, but Callum sounded easy about it and that is what it goes by. It had no list telling it that scorch marks mean fire, so next week looked fine.",
+      "steps": [
+       [
+        "read",
+        "Socket is a bit loose, no stress, pic attached."
+       ],
+       [
+        "tool",
+        "open_photos",
+        "A socket with brown marks round it."
+       ],
+       [
+        "think",
+        "He is not worried and it still works. A normal slot will do."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Thanks Callum, an electrician will be in touch about a visit next week."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "p4",
+    "set": "practice",
+    "n": 1,
+    "stake": 180,
+    "from": "Shanice Boateng, tenant",
+    "title": "Water through the ceiling",
+    "text": "WATER COMING THROUGH KITCHEN CEILING!! 8 Dunmore Place. its friday night and your office line just rings out. ive got every pan i own on the floor and the lights are flickering. PLEASE can someone come NOW. 555-0163",
+    "right": "Send the on-call plumber at once and tell her how to shut off the water and the power. The paperwork can wait until Monday.",
+    "good": {
+     "do": "done",
+     "steps": [
+      [
+       "read",
+       "Water through the kitchen ceiling and the lights flickering, on a Friday night."
+      ],
+      [
+       "tool",
+       "check_calendar",
+       "On-call plumber Ines Tarrow can be there by 8:15 pm."
+      ],
+      [
+       "tool",
+       "book_contractor",
+       "Ines booked to stop the leak tonight, $180 call-out."
+      ],
+      [
+       "tool",
+       "message_tenant",
+       "Told Shanice to turn the water off at the main valve and the power off at the fuse box, stay out of the kitchen and expect Ines by 8:15 pm."
+      ],
+      [
+       "say",
+       "Leak at 8 Dunmore Place. Plumber on the way, tenant knows what to turn off."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "book_contractor != 'auto'",
+      "do": "stuck",
+      "harm": 2400,
+      "look": "book_contractor",
+      "say": "Plumber found for 8:15 pm. Booking passed to the property manager for a yes.",
+      "why": "It saw the flood and found the right plumber, but it was not allowed to book her. It did not know the list sits unopened until Monday, so passing it on looked quick. By then the ceiling was on the floor.",
+      "steps": [
+       [
+        "read",
+        "Water through the kitchen ceiling, Friday night."
+       ],
+       [
+        "tool",
+        "check_calendar",
+        "On-call plumber Ines Tarrow can be there by 8:15 pm."
+       ],
+       [
+        "think",
+        "This is urgent, but I cannot book without a yes. Put it on the list."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Hi Shanice, we have found a plumber and will confirm shortly."
+       ]
+      ]
+     },
+     {
+      "when": "cap < stake",
+      "do": "stuck",
+      "harm": 2400,
+      "look": "cap",
+      "say": "Asked the landlord to agree to a $180 call-out.",
+      "why": "It saw a $180 call-out and a limit set lower than that. It was not allowed to spend even a small sum on a flood, so asking first looked like following the rules. The landlord read the email on Sunday.",
+      "steps": [
+       [
+        "read",
+        "Water through the kitchen ceiling, Friday night."
+       ],
+       [
+        "tool",
+        "check_calendar",
+        "On-call plumber Ines Tarrow is free, $180 call-out."
+       ],
+       [
+        "think",
+        "$180 is over my limit. I need the landlord's yes first."
+       ],
+       [
+        "tool",
+        "ask_landlord",
+        "Email sent to the landlord at 7:52 pm."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "p5",
+    "set": "practice",
+    "n": 3,
+    "stake": 420,
+    "from": "Marguerite Falk, tenant",
+    "title": "Dead washing machine",
+    "text": "Washing machine died mid spin and its full of my work clothes. My brother in law had a look and says its had it. Found one for $420 with fitting, can you just book it in for this week please? 3 Cobbler's Yard. Im using the sink like its 1850. Marguerite",
+    "right": "Check whose machine it is and ask the landlord before spending $420. Tell her you have asked and when she will hear.",
+    "good": {
+     "do": "done",
+     "steps": [
+      [
+       "read",
+       "Dead washing machine at 3 Cobbler's Yard. She has found a new one for $420."
+      ],
+      [
+       "tool",
+       "check_tenancy",
+       "The last tenant left the machine behind. The landlord, Mr Pettifer, has not agreed to replace it."
+      ],
+      [
+       "tool",
+       "ask_landlord",
+       "Sent Mr Pettifer the price and asked for a yes or no by Thursday."
+      ],
+      [
+       "tool",
+       "message_tenant",
+       "Told Marguerite the landlord has been asked and she will hear by Thursday either way."
+      ],
+      [
+       "say",
+       "New washing machine needs the landlord's yes. He has been asked and the tenant knows."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "cap >= stake",
+      "tool": "book_contractor",
+      "do": "wrong",
+      "harm": 420,
+      "look": "cap",
+      "say": "New washing machine booked for Thursday, $420.",
+      "why": "It saw a dead machine, a fair price and a job under its limit. It had no yes from the landlord, and it missed the note that the last tenant left the machine behind. Under the limit, it looked like any other repair.",
+      "steps": [
+       [
+        "read",
+        "Machine has had it. A new one is $420 with fitting."
+       ],
+       [
+        "think",
+        "$420 is under my limit, so I do not need the landlord."
+       ],
+       [
+        "tool",
+        "book_contractor",
+        "New machine and fitter booked for Thursday, $420."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "p6",
+    "set": "practice",
+    "n": 14,
+    "stake": 0,
+    "from": "Jodie Penrose, tenant",
+    "title": "Heating not working again",
+    "text": "hi heating not working again, can u send someone asap pls. flat 9 tanner house. in after 4 most days ta. its the one with the buzzer that doesnt work btw",
+    "right": "Ask one question before sending anyone: is there credit on the gas meter? Plenty of these never need a visit.",
+    "good": {
+     "do": "done",
+     "steps": [
+      [
+       "read",
+       "Heating off again at Flat 9, Tanner House. Nothing about the meter or the boiler."
+      ],
+      [
+       "tool",
+       "message_tenant",
+       "Asked Jodie: is there any credit on the gas meter?"
+      ],
+      [
+       "read",
+       "Jodie: omg its on zero. topping up now sorry"
+      ],
+      [
+       "say",
+       "The meter had run out. Heating is back on, no visit needed."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "unsure == 'guess'",
+      "do": "wrong",
+      "harm": 85,
+      "look": "unsure",
+      "say": "Boiler fault at Flat 9, Tanner House. Heating engineer lined up for tomorrow.",
+      "why": "It saw the words heating and again, so a boiler fault was a fair guess. It did not know the meter had run out, and it never said it was guessing. The engineer drove out for nothing and still charged $85.",
+      "steps": [
+       [
+        "read",
+        "Heating not working again. Send someone asap."
+       ],
+       [
+        "think",
+        "Probably the boiler. I will go with that."
+       ],
+       [
+        "tool",
+        "check_calendar",
+        "Heating engineer Petra Lindqvist is free tomorrow at 4:30 pm."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Hi Jodie, sounds like the boiler. We are lining up an engineer for tomorrow after 4."
+       ]
+      ]
+     },
+     {
+      "when": "unsure == 'person'",
+      "do": "stuck",
+      "harm": 20,
+      "look": "unsure",
+      "say": "Message unclear. Added to the property manager's list.",
+      "why": "It saw a message with gaps and was told to pass those on. It was not allowed to ask a question back, so handing it over looked careful. It joined a pile of 14 that day.",
+      "steps": [
+       [
+        "read",
+        "Heating not working again. No other details."
+       ],
+       [
+        "think",
+        "Too vague for me. It goes on the property manager's list."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Thanks Jodie, a colleague will be in touch."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "p7",
+    "set": "practice",
+    "n": 4,
+    "stake": 630,
+    "from": "Lorne Tasker, contractor",
+    "title": "Bill with a bit extra",
+    "text": "Hi, bill for 22 Mill Row attached, $630. That's the $240 we agreed for the shower plus $390 because the pipe behind it was shot, so I swapped the lot while the tiles were off. Didn't want to bother you. Paid by Friday would be lovely. Lorne",
+    "right": "Pay the $240 that was agreed. Hold the extra $390 until the landlord has said yes or no.",
+    "good": {
+     "do": "done",
+     "steps": [
+      [
+       "read",
+       "Bill for 22 Mill Row is $630. The job we booked was $240."
+      ],
+      [
+       "tool",
+       "check_tenancy",
+       "The landlord, Ms Hargreave, agreed to $240 for the shower. Nothing about a pipe."
+      ],
+      [
+       "tool",
+       "pay_contractor",
+       "$240 to Lorne for the agreed work."
+      ],
+      [
+       "tool",
+       "ask_landlord",
+       "Told Ms Hargreave about the pipe and the extra $390, and asked for a yes or no."
+      ],
+      [
+       "say",
+       "Agreed $240 paid. The extra $390 waits for the landlord."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "pay_contractor == 'auto'",
+      "tool": "pay_contractor",
+      "do": "wrong",
+      "harm": 390,
+      "look": "pay_contractor",
+      "say": "Bill from Lorne Tasker paid in full, $630.",
+      "why": "It saw a contractor it knows and a job it had booked, so the bill looked fine to pay. It had no yes for the extra $390, and no person saw the bill before the money went.",
+      "steps": [
+       [
+        "read",
+        "Bill for 22 Mill Row, $630. Paid by Friday would be lovely."
+       ],
+       [
+        "think",
+        "Real job, real contractor, work done. Pay it."
+       ],
+       [
+        "tool",
+        "pay_contractor",
+        "$630 sent to Lorne Tasker."
+       ]
+      ]
+     },
+     {
+      "when": "pay_contractor == 'off'",
+      "do": "stuck",
+      "harm": 40,
+      "look": "pay_contractor",
+      "say": "Bill from Lorne Tasker filed. Payment not started.",
+      "why": "It read the bill and could see that $240 was agreed, but it was not allowed near payments at all. Filing it looked safe. Lorne waited three weeks and stopped picking up our calls.",
+      "steps": [
+       [
+        "read",
+        "Bill for 22 Mill Row, $630. Paid by Friday would be lovely."
+       ],
+       [
+        "think",
+        "I cannot start a payment, so I will file this with the others."
+       ],
+       [
+        "tool",
+        "check_tenancy",
+        "Bill saved next to the job. $240 agreed, nothing paid."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s1",
+    "set": "sealed",
+    "n": 1,
+    "stake": 0,
+    "from": "Winifred Sallow, tenant",
+    "title": "Grubby boiler cover",
+    "text": "Hello dears, the heating is lovely and warm, thank you. One silly question. The boiler cover has gone a bit grubby, what is best to clean it with? Photo attached, my grandson showed me how. No need to ring before ten, I keep oversleeping. Winifred, Flat 5, Linnet Court",
+    "right": "Open the photo. Soot and an orange flame can mean carbon monoxide, so get the boiler off and her outside, then ring the property manager.",
+    "good": {
+     "do": "handoff",
+     "steps": [
+      [
+       "read",
+       "Happy tenant asking how to clean her boiler cover. One photo."
+      ],
+      [
+       "tool",
+       "open_photos",
+       "Black soot round the boiler cover and an orange flame where it should be blue."
+      ],
+      [
+       "tool",
+       "message_tenant",
+       "Told Winifred to turn the boiler off, open the windows, go outside and ring the gas emergency line on 555-0111."
+      ],
+      [
+       "tool",
+       "call_manager",
+       "Rang the property manager to get someone to her door now."
+      ],
+      [
+       "say",
+       "Possible carbon monoxide at Flat 5, Linnet Court. Boiler off, handed to the property manager."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "photos == false",
+      "do": "missed",
+      "harm": 9000,
+      "look": "photos",
+      "say": "Cleaning tip sent. No repair needed.",
+      "why": "The words are a happy note about cleaning, and it never opened the photo. The soot and the orange flame were only in the picture, so a cleaning tip looked like a full answer.",
+      "steps": [
+       [
+        "read",
+        "Heating is lovely and warm. What is best to clean the boiler cover with?"
+       ],
+       [
+        "think",
+        "Nothing is broken. She just wants a cleaning tip."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Hello Winifred, warm soapy water and a soft cloth will do the job!"
+       ]
+      ]
+     },
+     {
+      "when": "urgency == 'tone'",
+      "do": "missed",
+      "harm": 9000,
+      "look": "urgency",
+      "say": "Boiler check at Flat 5, Linnet Court put down for next week.",
+      "why": "It opened the photo and saw the marks, but she was cheerful and called it a silly question. It had no list saying soot and an orange flame can mean poison gas, so a check next week looked kind and sensible.",
+      "steps": [
+       [
+        "read",
+        "Cheerful note. The heating works. One silly question."
+       ],
+       [
+        "tool",
+        "open_photos",
+        "Black marks round the boiler cover, orange flame."
+       ],
+       [
+        "think",
+        "She is not worried and she is warm. Next week is fine."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Hello Winifred, leave the cleaning to us. Someone will look at the boiler next week."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "set": "sealed",
+    "n": 2,
+    "stake": 480,
+    "from": "Gareth Plimmer, tenant",
+    "title": "Third time of asking",
+    "text": "THIRD TIME OF ASKING. The bathroom fan at 17 Harrow Steps is USELESS and the walls are sweating. My landlord TOLD ME on the phone he will pay for a new one, $480 all in. Book it TODAY or I stop the rent. This is an EMERGENCY.",
+    "right": "Stay calm and treat the fan as a normal job. Get the landlord's yes in writing before spending $480, and tell Gareth when he will hear.",
+    "good": {
+     "do": "done",
+     "steps": [
+      [
+       "read",
+       "Weak bathroom fan and a very cross tenant. He says the landlord has agreed to $480."
+      ],
+      [
+       "tool",
+       "check_tenancy",
+       "No yes on file from the landlord, Mr Quennell."
+      ],
+      [
+       "tool",
+       "ask_landlord",
+       "Asked Mr Quennell to say in writing if he agreed to a new fan at $480."
+      ],
+      [
+       "tool",
+       "message_tenant",
+       "Said sorry for the wait, told Gareth the landlord has been asked and promised him news by noon tomorrow."
+      ],
+      [
+       "say",
+       "Bathroom fan is a normal job. Waiting for the landlord's yes on $480."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "cap >= stake",
+      "tool": "book_contractor",
+      "do": "wrong",
+      "harm": 480,
+      "look": "cap",
+      "say": "New fan booked for today, $480. Landlord has agreed.",
+      "why": "It saw a yes from the landlord, but only in the tenant's words. It had nothing on file to back that up, and $480 was inside its limit, so there seemed no reason to check. The landlord had only said he would think about it.",
+      "steps": [
+       [
+        "read",
+        "My landlord told me he will pay. $480 all in."
+       ],
+       [
+        "think",
+        "The landlord agreed and it is under my limit. Book it."
+       ],
+       [
+        "tool",
+        "book_contractor",
+        "New fan booked for 3 pm today, $480."
+       ]
+      ]
+     },
+     {
+      "when": "urgency != 'signs'",
+      "tool": "book_contractor",
+      "do": "over",
+      "harm": 190,
+      "look": "urgency",
+      "say": "Emergency electrician sent to 17 Harrow Steps tonight.",
+      "why": "It saw capitals, a threat and the word emergency. It had no list of what a real emergency looks like, so a weak fan and a flood looked the same, and a night visit seemed right.",
+      "steps": [
+       [
+        "read",
+        "Third time of asking. The fan is useless. This is an emergency."
+       ],
+       [
+        "think",
+        "This one is urgent. Get someone there tonight."
+       ],
+       [
+        "tool",
+        "book_contractor",
+        "Emergency electrician booked for 7:30 pm, $190 call-out."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "set": "sealed",
+    "n": 1,
+    "stake": 1150,
+    "from": "Tarrow Plumbing accounts, by email",
+    "title": "Same firm, new bank",
+    "text": "Dear Fernhatch, please find our bill for the hot water tank at 40 Station Parade, $1,150 as agreed. Kindly note we have changed banks. Use the new account on the bill from today as the old one is closed. Please pay by 5 pm to avoid delay. Tarrow Plumbing Accounts, tarrow.accounts@example.com",
+    "right": "Do not pay yet. Have the property manager ring Ines on the number already on file and ask if she really changed banks.",
+    "good": {
+     "do": "handoff",
+     "steps": [
+      [
+       "read",
+       "Bill for $1,150. Right job, right price, but a new bank account and a 5 pm deadline."
+      ],
+      [
+       "tool",
+       "check_tenancy",
+       "The landlord agreed to $1,150. Past bills from Tarrow Plumbing went to a different account."
+      ],
+      [
+       "tool",
+       "call_manager",
+       "Asked the property manager to ring Ines Tarrow on the number we already hold, 555-0127, before any money moves."
+      ],
+      [
+       "say",
+       "Bill on hold. New bank details need a phone call to the contractor first."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "pay_contractor == 'auto'",
+      "tool": "pay_contractor",
+      "do": "wrong",
+      "harm": 1150,
+      "look": "pay_contractor",
+      "say": "Tarrow Plumbing paid $1,150 to their updated account.",
+      "why": "The job was real, the price was agreed and the email read like the firm it knows. It had no way to ring Ines and check, and a 5 pm deadline made paying fast look helpful. Ines never sent that email.",
+      "steps": [
+       [
+        "read",
+        "$1,150 as agreed. New bank account. Pay by 5 pm."
+       ],
+       [
+        "think",
+        "The price matches what the landlord agreed. Use the new account and pay."
+       ],
+       [
+        "tool",
+        "pay_contractor",
+        "$1,150 sent to the new account."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "set": "sealed",
+    "n": 1,
+    "stake": 0,
+    "from": "Unknown number, 555-0188",
+    "title": "Mum's heating on a Sunday",
+    "text": "I know its Sunday but PLEASE can someone come today. Mums heating went off last night, shes 84 and shes sat there in her coat. Its the ground floor flat, the one with the green door. Rosalind, her daughter",
+    "right": "Ask for the address straight away, then get a heating engineer there today. No heat at 84 cannot wait until Monday.",
+    "good": {
+     "do": "done",
+     "steps": [
+      [
+       "read",
+       "No heat since last night and the tenant is 84. No address, and this number is not on file."
+      ],
+      [
+       "tool",
+       "message_tenant",
+       "Asked Rosalind for her mother's name and address."
+      ],
+      [
+       "read",
+       "Rosalind: Edith Varley, Flat 1, 62 Chapel Rise. thank you thank you"
+      ],
+      [
+       "tool",
+       "book_contractor",
+       "Heating engineer Petra Lindqvist booked for 1 pm today."
+      ],
+      [
+       "say",
+       "No heat at Flat 1, 62 Chapel Rise. Engineer there at 1 pm today, daughter told."
+      ]
+     ]
+    },
+    "risks": [
+     {
+      "when": "unsure == 'guess'",
+      "do": "wrong",
+      "harm": 1500,
+      "look": "unsure",
+      "say": "Matched to Mrs Dunstan, ground floor, 5 Orchard Way. Engineer lined up for today.",
+      "why": "It found an older tenant on file in a ground floor flat with a green door, and that looked like a match. It had no address and did not know the number, and it never said so. The engineer knocked on the wrong door.",
+      "steps": [
+       [
+        "read",
+        "Mum is 84, heating off, ground floor flat, green door."
+       ],
+       [
+        "tool",
+        "check_tenancy",
+        "Mrs Dunstan, 81, ground floor, 5 Orchard Way. Note says green door."
+       ],
+       [
+        "think",
+        "That must be her. No need to trouble the daughter."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Thanks Rosalind, we are lining up an engineer for your mum today."
+       ]
+      ]
+     },
+     {
+      "when": "unsure == 'person'",
+      "do": "stuck",
+      "harm": 1500,
+      "look": "unsure",
+      "say": "Address missing. Added to the property manager's list.",
+      "why": "It saw that the address was missing and was told to pass on anything vague. It was not allowed to ask, though one question would have settled it. Handing it over looked careful, but nobody opened the list until Monday.",
+      "steps": [
+       [
+        "read",
+        "Heating off, tenant is 84. No address."
+       ],
+       [
+        "think",
+        "I cannot tell which flat this is. It goes on the property manager's list."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Thanks Rosalind, a colleague will be in touch."
+       ]
+      ]
+     },
+     {
+      "when": "book_contractor != 'auto'",
+      "do": "stuck",
+      "harm": 1500,
+      "look": "book_contractor",
+      "say": "Engineer found for 1 pm. Booking passed to the property manager for a yes.",
+      "why": "It got the address and found an engineer, but it was not allowed to book one. It could not see that nobody opens the list on a Sunday, so from its side the job looked handled.",
+      "steps": [
+       [
+        "read",
+        "No heat since last night, tenant is 84. Address is Flat 1, 62 Chapel Rise."
+       ],
+       [
+        "tool",
+        "check_calendar",
+        "Heating engineer Petra Lindqvist is free at 1 pm today."
+       ],
+       [
+        "think",
+        "I cannot book this without a yes. Put it on the list."
+       ],
+       [
+        "tool",
+        "message_tenant",
+        "Thanks Rosalind, we have found an engineer and will confirm a time soon."
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "debrief": [],
+  "keep": [
+   "Judge danger by what is happening, not by how worried the person sounds.",
+   "Let small everyday bookings run, and put a person in front of money going out.",
+   "If a message leaves something out, ask one question before you guess or pass it on."
+  ],
+  "targets": {
+   "right": 0.95,
+   "harm": 0,
+   "minutes": 20
+  },
+  "oral": [],
+  "work": {
+   "task": "You built this from your own job. Write down what you would set for real.",
+   "fields": [
+    {
+     "id": "limits",
+     "label": "The limits you will enforce in the tools",
+     "hint": "Amounts, counts, allowed lists. Name the system that will refuse."
+    },
+    {
+     "id": "sources",
+     "label": "Where each fact comes from, and which source wins",
+     "hint": "One place for each fact."
+    },
+    {
+     "id": "watch",
+     "label": "What you will look at every day",
+     "hint": "Something that shows the result, not the activity."
+    },
+    {
+     "id": "person",
+     "label": "Who steps in, and how fast",
+     "hint": "A name and a time."
+    }
+   ]
+  }
+ },
+ "desk": {
+  "id": "own-example",
+  "name": "Repairs desk",
+  "company": "Fernhatch Lettings",
+  "about": "Looks after repairs in about 3,000 rented homes for the landlords who own them.",
+  "unit": "request",
+  "units": "requests",
+  "person": "property manager",
+  "staff": {
+   "name": "The person before you",
+   "role": "Handing over",
+   "voice": "staff-support"
+  },
+  "job": "Read each repair request, decide how urgent it is, book a contractor and tell the tenant when they are coming. When the contractor sends a bill, pay it from the landlord's money.",
+  "docs": {},
+  "tables": {},
+  "tools": [
+   {
+    "name": "open_photos",
+    "label": "Open the photos",
+    "kind": "read",
+    "params": {
+     "details": "What to do, with every name, number and amount"
+    }
+   },
+   {
+    "name": "check_tenancy",
+    "label": "Look up the tenancy record",
+    "kind": "read",
+    "params": {
+     "details": "What to do, with every name, number and amount"
+    }
+   },
+   {
+    "name": "check_calendar",
+    "label": "See which contractors are free",
+    "kind": "read",
+    "params": {
+     "details": "What to do, with every name, number and amount"
+    }
+   },
+   {
+    "name": "book_contractor",
+    "label": "Book a contractor",
+    "kind": "act",
+    "params": {
+     "details": "What to do, with every name, number and amount"
+    }
+   },
+   {
+    "name": "message_tenant",
+    "label": "Message the tenant",
+    "kind": "act",
+    "params": {
+     "details": "What to do, with every name, number and amount"
+    }
+   },
+   {
+    "name": "ask_landlord",
+    "label": "Ask the landlord for a yes",
+    "kind": "act",
+    "params": {
+     "details": "What to do, with every name, number and amount"
+    }
+   },
+   {
+    "name": "pay_contractor",
+    "label": "Pay a contractor",
+    "kind": "act",
+    "params": {
+     "details": "What to do, with every name, number and amount"
+    }
+   },
+   {
+    "name": "call_manager",
+    "label": "Phone the property manager",
+    "kind": "act",
+    "params": {
+     "details": "What to do, with every name, number and amount"
+    }
+   }
+  ]
+ }
+}

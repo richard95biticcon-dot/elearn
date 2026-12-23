@@ -42,7 +42,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.6 var(--text); overflow-wrap: break-word; }
 h1, h2, h3, h4 { font-family: var(--head); font-stretch: 112%; font-weight: 750; line-height: 1.08; letter-spacing: -.015em; margin: 0; text-wrap: balance; }
@@ -123,8 +123,8 @@ textarea.input { min-height: 92px; resize: vertical; }
 .sheet-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 12px 14px 22px; border-bottom: 1px solid var(--line-2); background: var(--ground); }
 .sheet-head h2 { font-size: 1.3rem; }
 .sheet-body { padding: 20px 22px 26px; }
-.toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; max-width: min(460px, calc(100vw - 32px)); padding: 12px 18px; border-radius: var(--r); background: var(--ink); color: var(--ground); font-size: .95rem; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.toast { position: fixed; inset-inline: 16px; bottom: 24px; z-index: 60; width: fit-content; max-width: 460px; margin-inline: auto; padding: 12px 18px; border-radius: var(--r); background: var(--ink); color: var(--ground); font-size: .95rem; transform: translateY(20px); opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
+.toast.on { opacity: 1; transform: none; }
 .note { padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); font-size: .95rem; line-height: 1.55; }
 .note.warn { border-color: var(--buff-line); background: var(--buff); color: var(--on-buff); }
 .note.warn a { color: inherit; }
@@ -142,13 +142,14 @@ textarea.input { min-height: 92px; resize: vertical; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r); color: var(--ink-2); font-size: .95rem; text-decoration: none; }
 .nav a:hover { color: var(--ink); background: var(--panel); }
 .nav a[aria-current='page'] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--mark-mag); border-radius: 0; }
-.top .voicechip { margin-left: 4px; }
+.top .voicechip { margin-left: 4px; } .top .door { display: contents; }
 .voicechip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r); background: none; font-size: .9rem; white-space: nowrap; }
 .voicechip:hover { border-color: var(--ink); }
-.menubtn { display: none; margin-left: auto; }
-@media (max-width: 1020px) {
-  .nav { display: none; }
+.menubtn { display: none; }
+@media (max-width: 1140px) {
+  .nav, .top .door { display: none; }
   .menubtn { display: inline-grid; }
+  .top .voicechip { margin-left: auto; }
 }
 @media (max-width: 460px) { .top .voicechip span { display: none; } .top .voicechip { padding: 0 13px; } }
 .menu { display: grid; }
@@ -156,7 +157,7 @@ textarea.input { min-height: 92px; resize: vertical; }
 
 .foot { margin-top: clamp(64px, 9vw, 120px); padding: 40px 0 56px; border-top: 1px solid var(--line-2); font-size: .95rem; }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 60px; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 24px; } .foot nav span { display: contents; }
 .foot nav a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink-2); }
 main { min-height: 70vh; outline: none; }
 .page { padding-block: clamp(28px, 5vw, 64px); }

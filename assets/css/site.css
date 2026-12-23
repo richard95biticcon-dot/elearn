@@ -9,7 +9,8 @@
 .split.lead { align-items: start; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
 .narrow { max-width: 820px; margin-inline: auto; padding-block: 34px 90px; }
 .wrap.narrow { max-width: calc(820px + 2 * var(--gut)); }
-@media (max-width: 820px) { .split, .split.lead { grid-template-columns: minmax(0, 1fr); } }
+.split.form { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 820px) { .split, .split.lead, .split.form { grid-template-columns: minmax(0, 1fr); } }
 
 /* Hero */
 .hero { padding-block: clamp(28px, 4.4vw, 56px) clamp(8px, 1.5vw, 20px); }
@@ -207,6 +208,16 @@
 /* Logbook, cohort and console */
 .ready { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 32px; } .ready li { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); } .ready small { display: block; font-size: .875rem; } .ready .pips { flex-wrap: nowrap; margin-top: 5px; }
 .codes li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 16px; padding: 6px 0; border-top: 1px solid var(--line-2); }
+@media (max-width: 700px) { .admin thead { display: none; } .admin tr { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 0 10px; padding: 12px 0; border-bottom: 1px solid var(--line-2); } .admin td, .admin td:first-child, .admin td:nth-child(2), .admin td:last-child { min-width: 0; width: auto; padding: 4px 0; border: 0; } .admin td:first-child { grid-column: 1 / -1; } .admin .input { width: 100%; min-width: 0; } }
 .admin { max-width: 980px; } .admin td:first-child { min-width: 200px; padding-top: 18px; } .admin td:nth-child(2) { width: 170px; min-width: 130px; } .admin td:last-child { min-width: 280px; }
 .cohort-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; padding: 16px 0; border-top: 1px solid var(--line); }
 .btn.pick { justify-content: flex-start; }
+
+/* The exam room */
+.desk.halves { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-top: 0; }
+.found { position: sticky; top: 84px; scroll-margin-top: 84px; }
+@media (max-width: 900px) { .desk.halves { grid-template-columns: minmax(0, 1fr); } .found { position: static; } }
+.answers { --gap: 22px; max-width: 820px; }
+.said { padding: 14px 18px; background: var(--panel); white-space: pre-line; max-width: 72ch; }
+.marking { padding-top: 24px; border-top: 1px solid var(--line); }
+ul.plain { padding-left: 1.1em; margin: 8px 0 0; }

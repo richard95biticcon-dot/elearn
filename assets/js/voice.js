@@ -144,7 +144,7 @@ export const voice = {
   },
   question(mission, i) {
     const q = marksFile[mission]?.x?.q?.[i];
-    return q ? { key: `q:${mission}:${i}`, file: `assets/audio/x/${mission}.mp3`, from: Math.max(0, q[0] - 0.05), to: q[1] + 0.1 } : null;
+    return q ? { key: `q:${mission}:${i}`, file: `assets/audio/x/${mission}${marksFile[mission].x.apart ? '-oral' : ''}.mp3`, from: Math.max(0, q[0] - 0.05), to: q[1] + 0.1 } : null;
   },
   sample(id) { return { key: `cast:${id}`, file: `assets/audio/cast/${id}.mp3` }; },
 

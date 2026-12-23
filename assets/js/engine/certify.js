@@ -1,7 +1,7 @@
 // Certificates that can be run again. The setup and the seeds are inside the
 // certificate, so anyone can replay the five days and see the same result.
 
-import { prove, settingsOf, solutionConfig, targetsFor } from './sim.js';
+import { GROUPS, labelFor, prove, settingsOf, solutionConfig, targetsFor } from './sim.js';
 import { plantFaults, gradeAudit } from './audit.js';
 
 export const PASS = {
@@ -46,6 +46,18 @@ export function replay(mission, cert) {
   };
   return { config, result, sound, need, audit, checks, ok: Object.values(checks).every(Boolean) };
 }
+
+// The same result with nothing in it that would spoil the exam for the next
+// person: no cases, no faults, no reasons.
+export const publicRuns = (result) => ({
+  ok: result.ok, target: result.target, total: { right: result.total.right, harm: result.total.harm, minutes: result.total.minutes },
+  runs: result.runs.map((r) => ({ right: r.right, harm: r.harm, minutes: r.minutes, results: r.results.map((x) => ({ do: x.do, harm: x.harm, n: x.n })) })),
+});
+export const publicReplay = (mission, v) => ({
+  ...publicRuns(v.result), ok: v.ok, checks: v.checks, sound: v.sound, need: v.need,
+  audit: v.audit ? { hit: v.audit.hit, of: v.audit.faults.length, score: v.audit.score } : null,
+  setup: mission.controls.map((c) => ({ group: GROUPS[c.group].name, label: c.label, value: labelFor(c, v.config[c.id]) })),
+});
 
 export function auditOf(mission, cert) {
   const { faults } = plantFaults(mission, cert.seed, 3);

@@ -4,6 +4,7 @@ import { h, icon, btn, link, plural, pct, mins, day, toast } from '../dom.js';
 import { index, catalog } from '../content.js';
 import { store } from '../store.js';
 import { host, saveFile, copyText } from '../host.js';
+import { myCertificates } from '../seat.js';
 import { routeChart } from '../ui/chart.js';
 import { GROUPS } from '../engine/sim.js';
 import { brand } from '../brand.js';
@@ -22,7 +23,7 @@ export async function logbookView() {
     const stale = proved.filter((m) => Date.now() - rec(m).proved.at > STALE);
     const runs = Object.values(st.missions).reduce((n, m) => n + (m.runs?.length || 0) + (m.tried || 0) * 5, 0);
     const next = begun.sort((a, b) => rec(b).at - rec(a).at)[0] || all.find((m) => !rec(m).proved);
-    const certs = Object.values(st.rides).filter((r) => r.cert);
+    const certs = myCertificates();
     const per = ix.controls.map((c) => ({ c, n: proved.filter((m) => m.control === c).length }));
 
     const evidence = proved.map((m) => { const p = rec(m).proved; return h('tr', null, h('td', null, h('a', { href: `#mission-${m.id}` }, m.title)), h('td', null, ix.desks[m.desk].company), h('td', null, GROUPS[m.control].name), h('td', null, pct(p.right)), h('td', null, mins(p.minutes)), h('td', null, p.tries === 1 ? 'First try' : `${p.tries} tries`, p.shown ? ', after seeing an answer' : ''), h('td', null, day(p.at))); });
@@ -35,7 +36,7 @@ export async function logbookView() {
       h('section', { class: 'stack' }, h('h2', null, 'Ready for a checkride?'), h('p', { class: 'soft' }, 'You can sit one whenever you like. This is where the evidence says you\u2019d struggle.'),
         h('ul', { class: 'ready' }, per.map(({ c, n }) => h('li', null, h('span', null, h('b', null, GROUPS[c].name), h('small', { class: 'soft' }, n === 0 ? 'Not proved anywhere yet' : `Proved on ${plural(n, 'desk')}`)), h('span', { class: 'pips', 'aria-hidden': 'true' }, ix.order.map((_, i) => h('i', { class: `pip ${i < n ? '' : 'idle'}` })))))),
         h('div', { class: 'row' }, cat.products.filter((p) => p.type === 'certification').map((p) => link(p.name, `#checkride-${p.id}`)))),
-      certs.length ? h('section', { class: 'stack' }, h('h2', null, 'Certificates'), h('ul', { class: 'rows' }, certs.map((r) => h('li', null, h('a', { href: `#certificate-${r.cert.id}` }, h('span', { class: 'rows-name' }, cat.products.find((p) => p.id === r.cert.cert)?.name), h('span', { class: 'rows-meta' }, `${r.cert.id}, ${day(r.cert.at)}`), h('span', { class: 'rows-price' }), icon('arrow')))))) : null,
+      certs.length ? h('section', { class: 'stack' }, h('h2', null, 'Certificates'), h('ul', { class: 'rows' }, certs.map((c) => h('li', null, h('a', { href: `#certificate-${c.id}` }, h('span', { class: 'rows-name' }, cat.products.find((p) => p.id === c.cert)?.name), h('span', { class: 'rows-meta' }, `${c.id}, ${day(c.at)}`), h('span', { class: 'rows-price' }), icon('arrow')))))) : null,
       evidence.length ? h('section', { class: 'stack' }, h('h2', null, 'Evidence'), h('div', { class: 'scroll' }, h('table', { class: 'tries' }, h('thead', null, h('tr', null, ['Desk', 'Company', 'Skill', 'Right', 'People\u2019s time', 'Sealed days', 'Date'].map((x) => h('th', null, x)))), h('tbody', null, evidence))),
         h('div', { class: 'row' }, btn('Save as a file', async () => { const t = asText(proved, rec, ix); if (await saveFile('logbook.md', t)) toast('Saved'); else if (await copyText(t)) toast('Copied'); }, { icon: 'save' }))) : null,
       h('p', { class: 'small soft' }, host.me ? 'Your logbook is saved to your account.' : 'Your logbook is saved in this browser only. Clearing your browsing data clears it.')));

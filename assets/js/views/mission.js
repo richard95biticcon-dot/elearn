@@ -1,6 +1,6 @@
 // A mission: break it, learn why, rebuild, prove, ship it.
 
-import { h, icon, btn, link, money, pct, mins, plural, toast, yes, day } from '../dom.js';
+import { h, icon, btn, link, money, pct, mins, plural, toast, yes, day, calm } from '../dom.js';
 import { runShift, startConfig, solutionConfig, targetsFor, meets, prove, labelFor, casesIn, GROUPS } from '../engine/sim.js';
 import { controlsPanel, setupList } from '../ui/controls.js';
 import { stripBoard, figures, pips, trace, letter, isRight } from '../ui/board.js';
@@ -122,13 +122,13 @@ export async function missionView(rest) {
       if (shift.results.length) after.dataset.ready = 'yes';
     }
 
-    return h('div', { class: 'desk' },
+    return h('div', { class: 'desk headed' }, head(mission.title, mission.line),
       h('aside', { class: 'side stack', style: { '--gap': '18px' } },
         mission.brief.text && h('div', { class: 'person' },
           h('header', null, h('div', null, h('b', null, desk.staff.name), h('small', null, desk.staff.role)), clipButton(() => voice.brief(id), `the note from ${desk.staff.name}`)),
           h('p', null, mission.brief.text)),
         h('div', null, h('h3', null, 'How it was left'), h('p', { class: 'small soft' }, 'You can\u2019t change anything yet.'), setupList(mission, startConfig(mission)))),
-      h('section', null, head(mission.title, mission.line), figs, h('div', { class: 'runbar' }, run, status), board.el, after));
+      h('section', null, figs, h('div', { class: 'runbar' }, run, status), board.el, after));
   }
 
   // ---- Learn why ----------------------------------------------------------
@@ -181,16 +181,18 @@ export async function missionView(rest) {
   function rebuild() {
     const start = startConfig(mission);
     let config = { ...start, ...(rec().config || {}) };
-    const figs = h('div');
+    const figs = h('div', { class: 'figbox' });
     const board = stripBoard(practice, { unit: desk.unit });
     const history_ = h('div');
     const status = h('p', { class: 'soft', 'aria-live': 'polite' }, 'Change what you like, then run the day.');
     const banner = h('div', { hidden: true });
-    let dirty = false;
+    const dock = h('p', { class: 'dockfigs', 'aria-hidden': 'true' });
+    const drawDock = (t) => dock.replaceChildren(...(t ? [h('b', null, `${pct(t.right)} right`), h('span', { class: 'soft' }, `${money(t.harm)}, ${mins(t.minutes)}`)] : [h('b', null, 'Not run yet'), h('span', { class: 'soft' }, 'Set the controls')]));
+    drawDock(null);
 
     const panel = controlsPanel(mission, config, {
       onchange: (next) => {
-        config = next; dirty = true;
+        config = next;
         store.edit(id, (m) => { m.config = next; m.ready = false; });
         panel.hint(null);
         banner.hidden = true;
@@ -220,8 +222,9 @@ export async function missionView(rest) {
       const seed = (rec().runs.at(-1)?.seed || 1) + 1;
       const shift = runShift(mission, config, { seed });
       const { ok } = meets(shift, target);
+      if (innerWidth <= 900) figs.scrollIntoView({ block: 'start', behavior: calm() ? 'auto' : 'smooth' });
       await board.show(shift.results);
-      dirty = false;
+      drawDock(shift);
       figs.replaceChildren(figures(shift, target));
       store.edit(id, (m) => {
         m.runs.push({ seed, at: Date.now(), config: { ...config }, right: shift.right, harm: shift.harm, minutes: shift.minutes, cost: shift.cost, ok });
@@ -254,16 +257,15 @@ export async function missionView(rest) {
     const last = rec().runs.at(-1);
     if (last && JSON.stringify(last.config) === JSON.stringify(config)) {
       const shift = runShift(mission, config, { seed: last.seed });
-      figs.replaceChildren(figures(shift, target));
+      figs.replaceChildren(figures(shift, target)); drawDock(shift);
       board.show(shift.results, { fast: true });
       status.textContent = `This is how day ${last.seed} went.`;
     } else figs.replaceChildren(figures(null, target));
     drawRuns();
 
-    return h('div', { class: 'desk' },
+    return h('div', { class: 'desk headed docked' }, head('Your desk now', own ? mission.line : 'Meet every target on the same day\u2019s work. There\u2019s more than one way to do it, and a few that only look right.'),
       h('aside', { class: 'side' }, panel.el),
-      h('section', null, head('Your desk now', own ? mission.line : 'Meet every target on the same day\u2019s work. There\u2019s more than one way to do it, and a few that only look right.'),
-        figs, h('div', { class: 'runbar' }, run, hint, status), banner, board.el,
+      h('section', null, figs, h('div', { class: 'runbar dock' }, dock, run), h('div', { class: 'row', style: { 'margin-bottom': '16px' } }, hint, status), banner, board.el,
         h('div', { class: 'stack', style: { 'margin-top': '26px' } }, history_,
           h('div', { class: 'row' }, answer, link('Try this setup with a real model', `#sandbox-${id}`, { kind: 'text' })))));
   }

@@ -51,11 +51,14 @@ function header(current) {
   };
   draw();
   const off = voice.on(() => (chip.isConnected ? draw() : off()));
+  const door = h('span', { class: 'door' });
+  const drawDoor = () => door.replaceChildren(...(host.kind === 'server' ? [h('a', { class: 'btn small', href: '#account' }, host.me ? 'Account' : 'Sign in')] : []));
+  drawDoor(); const offDoor = host.on(() => (door.isConnected ? drawDoor() : offDoor()));
   const links = () => NAV.map(([href, name]) => h('a', { href: `#${href}`, 'aria-current': current === href ? 'page' : undefined }, name));
   const menu = h('button', { type: 'button', class: 'iconbtn menubtn', 'aria-label': 'Menu', onclick: () => {
     const close = dialog('Menu', h('nav', { class: 'menu', onclick: (e) => { if (e.target.closest('a')) close(); } }, links(), h('a', { href: '#voices' }, 'Voices'), host.kind === 'server' && h('a', { href: '#account' }, host.me ? 'Account' : 'Sign in')));
   } }, icon('menu', 22));
-  return h('header', { class: 'top' }, h('div', { class: 'wrap' }, mark(), h('nav', { class: 'nav', 'aria-label': 'Main' }, links()), chip, menu));
+  return h('header', { class: 'top' }, h('div', { class: 'wrap' }, mark(), h('nav', { class: 'nav', 'aria-label': 'Main' }, links()), door, chip, menu));
 }
 
 function footer() {
@@ -83,8 +86,9 @@ async function render() {
     const mod = await loader();
     view = await mod[name](rest);
   } catch (e) {
-    console.error(e);
-    view = { title: 'Not found', el: h('div', { class: 'wrap page stack' }, h('h1', null, 'That isn\u2019t here'), h('p', { class: 'lede' }, e.message || 'The page didn\u2019t load.'), h('div', { class: 'row' }, link('Go to the start', '#home', { kind: 'main' }))) };
+    if (e.code === 'locked') view = await (await import('./views/locked.js')).lockedView(rest);
+    else console.error(e);
+    view ||= { title: 'Not found', el: h('div', { class: 'wrap page stack' }, h('h1', null, 'That isn\u2019t here'), h('p', { class: 'lede' }, e.message || 'The page didn\u2019t load.'), h('div', { class: 'row' }, link('Go to the start', '#home', { kind: 'main' }))) };
   }
   if (mine !== turn) { view.leave?.(); return; }
   current?.view.leave?.();

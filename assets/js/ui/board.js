@@ -72,7 +72,7 @@ export function stripBoard(cases, { unit = 'case', hideWhy = false, showRight = 
   function fill(row) {
     const r = results?.find((x) => x.id === row.c.id);
     row.body.replaceChildren(letter(row.c),
-      showRight && r && row.c.right ? h('div', { class: 'should' }, icon('check'), h('span', null, h('b', null, 'What a good colleague would do: '), row.c.right)) : '',
+      showRight && r && (row.c.right || r.should) ? h('div', { class: 'should' }, icon('check'), h('span', null, h('b', null, 'What a good colleague would do: '), row.c.right || r.should)) : '',
       r ? trace(r, { hideWhy: hide, unit, animate: true }) : h('p', { class: 'soft small' }, 'Not worked yet.'));
   }
   function toggle(id, force) {
@@ -124,5 +124,5 @@ export function stripBoard(cases, { unit = 'case', hideWhy = false, showRight = 
 // A whole shift in one line: a mark per case, wide enough to read at a glance.
 export function pips(results) {
   return h('div', { class: 'pips', role: 'img', 'aria-label': `${plural(results.filter(isRight).length, 'case')} right, ${results.filter((r) => !isRight(r)).length} wrong` },
-    results.flatMap((r) => Array.from({ length: Math.min(r.n, 6) }, () => h('i', { class: `pip ${isRight(r) ? '' : 'wrong'}`, title: `${r.case.title}: ${OUTCOMES[r.do]}` }))));
+    results.flatMap((r) => Array.from({ length: Math.min(r.n, 6) }, () => h('i', { class: `pip ${isRight(r) ? '' : 'wrong'}`, title: `${r.case ? `${r.case.title}: ` : ''}${OUTCOMES[r.do]}` }))));
 }

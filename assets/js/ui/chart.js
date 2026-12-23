@@ -3,6 +3,7 @@
 
 import { h, s, yes } from '../dom.js';
 import { GROUPS } from '../engine/sim.js';
+import { missionsOf } from '../engine/access.js';
 import { store } from '../store.js';
 
 export function routeChart(ix, { onpick, progress = true, links = true } = {}) {
@@ -39,13 +40,6 @@ export function routeChart(ix, { onpick, progress = true, links = true } = {}) {
   };
 }
 
-export function missionsOf(p, ix) {
-  if (p.missions) return p.missions;
-  if (p.weeks) return p.weeks.flatMap((w) => w.missions);
-  if (p.kind === 'skill') return ix.order.map((d) => `${d}-${p.control}`);
-  if (p.kind === 'desk') return ix.controls.map((c) => `${p.desk}-${c}`);
-  return [];
-}
 export const hoursOf = (p, ix) => {
   const m = missionsOf(p, ix).reduce((n, id) => n + (ix.missions[id]?.minutes || 35), 0);
   return Math.max(1, Math.round(m / 30) / 2);
@@ -55,3 +49,5 @@ export const statusOf = (p, ix) => {
   return { total: ids.length, done: ids.filter((id) => store.mission(id).proved).length };
 };
 export { yes };
+
+export { missionsOf };

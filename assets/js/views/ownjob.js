@@ -1,12 +1,11 @@
 // "Simulate your own job". Claude writes the desk, the engine checks that it's
 // a fair fight, and it opens like any other mission.
 
-import { h, icon, btn, link, day, toast, dialog } from '../dom.js';
-import { host } from '../host.js';
+import { h, icon, btn, day, toast, dialog } from '../dom.js';
+import { host, copyText } from '../host.js';
 import { store } from '../store.js';
-import { makeSimulator, buildOwn, explain } from '../ai.js';
+import { makeSimulator, explain } from '../ai.js';
 import { load } from '../content.js';
-import { copyText } from '../host.js';
 import { validateMission } from '../engine/validate.js';
 
 const EXAMPLES = [
@@ -45,7 +44,8 @@ export async function ownJobView() {
   const mine = h('div');
   const draw = () => {
     const own = store.get().own;
-    mine.replaceChildren(own.length ? h('section', { class: 'stack' }, h('h2', { class: 'h3' }, 'Your simulators'), h('ul', { class: 'rows' }, own.map((o) => h('li', { class: 'own-row' }, h('a', { href: `#mission-${o.id}` }, h('span', { class: 'rows-name' }, o.mission.title), h('span', { class: 'rows-meta' }, `${o.desk.company}. Made ${day(o.at)}`), h('span', { class: 'rows-price' }, store.mission(o.id).proved ? 'Proved' : ''), icon('arrow')),
+    mine.hidden = !own.length;
+    mine.replaceChildren(own.length ? h('section', { class: 'stack', style: { 'margin-bottom': '44px' } }, h('h2', { class: 'h3' }, 'Your simulators'), h('ul', { class: 'rows' }, own.map((o) => h('li', { class: 'own-row' }, h('a', { href: `#mission-${o.id}` }, h('span', { class: 'rows-name' }, o.mission.title), h('span', { class: 'rows-meta' }, `${o.desk.company}. Made ${day(o.at)}`), h('span', { class: 'rows-price' }, store.mission(o.id).proved ? 'Proved' : ''), icon('arrow')),
       h('div', { class: 'row', style: { '--gap': '4px' } }, btn('Share', async () => toast(await copyText(JSON.stringify({ mission: o.mission, desk: o.desk })) ? 'Copied. A colleague can paste it into \u201cOpen one you were sent\u201d.' : 'Copying isn\u2019t available here.'), { kind: 'text' }), btn('Remove', () => { store.change((st) => { st.own = st.own.filter((x) => x.id !== o.id); }); draw(); }, { kind: 'text' })))))) : '');
   };
   draw();
@@ -65,16 +65,16 @@ export async function ownJobView() {
 
   const el = h('div', { class: 'wrap page' },
     h('div', { class: 'section-head' }, h('h1', null, 'Simulate your own job'), h('p', { class: 'lede' }, 'Tell us what you\u2019d hand to an agent. You get a desk like the ones in the missions, about your work: messages your customers would send, mistakes your trade would recognise, and sealed cases to pass at the end.')),
-    h('div', { class: 'split lead', style: { 'grid-template-columns': undefined } },
-      h('div', { class: 'stack', style: { '--gap': '28px' } }, mine,
-        h('section', { class: 'stack' }, h('h2', { class: 'h3' }, 'Not sure what to write?'), h('div', { class: 'stack', style: { '--gap': '8px' } }, EXAMPLES.map(([name, v]) => btn(name, () => { fields.forEach((f) => { f.input.value = v[f.id]; }); fields[0].input.focus(); }, { kind: 'pick' })))),
-        example && h('section', { class: 'stack' }, h('h2', { class: 'h3' }, 'See a finished one'), h('p', { class: 'soft' }, `\u201c${example.mission.title}\u201d, built from the letting agent example.`), h('div', { class: 'row' }, btn('Open it', () => open(example), { end: 'arrow' }))),
+    mine,
+    h('div', { class: 'split form' },
+      h('div', { class: 'stack', style: { '--gap': '22px' } }, fields.map((f) => f.el), h('div', { class: 'row' }, go, stop), say,
+        h('p', { class: 'small soft' }, 'Leave out names, account numbers and anything confidential. Describe the kind of work, not a real case. What you write goes to Claude, and the simulator is kept in your own record here.')),
+      h('div', { class: 'stack', style: { '--gap': '32px' } },
+        example && h('section', { class: 'stack' }, h('h2', { class: 'h3' }, 'See a finished one'), h('p', { class: 'soft' }, `\u201c${example.mission.title}\u201d. Claude built it from the letting agent answers below, and nobody touched it up.`), h('div', { class: 'row' }, btn('Open it', () => open(example), { end: 'arrow' }))),
+        h('section', { class: 'stack' }, h('h2', { class: 'h3' }, 'Not sure what to write?'), h('p', { class: 'soft' }, 'Fill the form with one of these and change it.'), h('div', { class: 'stack', style: { '--gap': '8px' } }, EXAMPLES.map(([name, v]) => btn(name, () => { fields.forEach((f) => { f.input.value = v[f.id]; }); fields[0].input.focus(); }, { kind: 'pick' })))),
         h('section', { class: 'stack' }, h('h2', { class: 'h3' }, 'Been sent one?'), h('div', { class: 'row' }, btn('Open one you were sent', () => {
           const input = h('textarea', { class: 'input data', rows: 7, 'aria-label': 'The simulator you were sent' });
           dialog('Open a simulator', (close) => h('div', { class: 'stack' }, h('p', null, 'Paste what your colleague copied.'), input, btn('Open it', async () => { let v; try { v = JSON.parse(input.value); } catch { toast('That isn\u2019t a simulator we can open.'); return; } if (await open(v)) close(); }, { kind: 'main' })));
-        })))),
-      h('div', { class: 'stack', style: { '--gap': '22px' } }, fields.map((f) => f.el), h('div', { class: 'row' }, go, stop), say,
-        h('p', { class: 'small soft' }, 'Leave out names, account numbers and anything confidential. Describe the kind of work, not a real case. What you write goes to Claude, and the simulator is kept in your own record here.'))));
+        }))))));
   return { title: 'Your own job', el, leave() { run?.abort(); } };
 }
-export { buildOwn, link };

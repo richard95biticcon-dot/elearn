@@ -147,13 +147,14 @@ export function debriefPlayer(mission, { onturn = () => {}, onend = () => {} } =
     }
     draw();
   });
+  const script = h('details', { class: 'script', open: true }, h('summary', null, 'Read it instead'), list);
   const box = h('div', { class: 'talk' },
     h('div', { class: 'player ruled' }, h('div', { class: 'player-in' }, speakers, line.el, caption, seek,
-      h('div', { class: 'player-row' }, play, rateControl(), who), missing)),
-    h('details', { class: 'script', open: true }, h('summary', null, 'Read it instead'), list));
+      h('div', { class: 'player-row' }, play, who, rateControl()), missing)),
+    script);
   requestAnimationFrame(() => { box.seen = true; });
   resume = () => { if (box.isConnected) start(at); };
-  castReady.then(() => { missing.hidden = Boolean(voice.tape(mission.id)); draw(); });
+  castReady.then(() => { const tape = Boolean(voice.tape(mission.id)); missing.hidden = tape; if (tape && innerWidth <= 900) script.open = false; draw(); });
   draw();
   return { el: box, start };
 }

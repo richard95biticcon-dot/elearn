@@ -15,9 +15,12 @@ export const host = {
   kind: 'static',
   me: null,            // { id, name, owner }
   site: {},            // settings saved by the owner
+  pay: false,          // the server can take card payments
   has: { ai: false, tts: false, mic: false, save: false, share: false },
   on(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   ready: null,
+  // Asks the server again who this is and what they have.
+  async refresh() { if (host.kind !== 'server') return; const { user, site } = await api('me').catch(() => ({ user: host.me, site: host.site })); host.me = user; host.site = site || {}; changed(); },
 };
 const changed = () => listeners.forEach((fn) => { try { fn(host); } catch (e) { console.error(e); } });
 
@@ -63,6 +66,7 @@ host.ready = (async () => {
     if (info?.ok) {
       host.kind = 'server';
       host.has.ai = Boolean(info.ai);
+      host.pay = Boolean(info.pay);
       host.has.share = true;
       const { user, site } = await api('me').catch(() => ({}));
       host.me = user || null;

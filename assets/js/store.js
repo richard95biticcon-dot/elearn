@@ -8,9 +8,11 @@ const EMPTY = () => ({
   at: 0,
   voice: { lead: 'sierra', rate: 1, chosen: false },
   missions: {},
-  rides: {},       // checkride attempts by certification id
+  rides: {},       // the checkride in hand, by certification id
+  certs: {},       // certificates held, by number
   own: [],         // simulators of the learner's own work
   wants: {},       // programmes asked for: { id: { at, cohort, state } }
+  team: null,      // the team brief, once sent: { text, at }
   incidents: {},   // day -> { id, right }
 });
 
@@ -49,6 +51,7 @@ readRemote().then((remote) => {
     merged.missions[id] = !a ? b : !b ? a : a.at > b.at ? a : b;
   }
   merged.rides = { ...remote.rides, ...state.rides };
+  merged.certs = { ...remote.certs, ...state.certs };
   const own = new Map([...(remote.own || []), ...(state.own || [])].map((o) => [o.id, o]));
   merged.own = [...own.values()];
   store.replace(merged);

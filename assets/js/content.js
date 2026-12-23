@@ -4,7 +4,11 @@ import { store } from './store.js';
 const kept = new Map();
 export function load(path) {
   if (!kept.has(path)) {
-    kept.set(path, fetch(path).then((r) => { if (!r.ok) throw new Error(`Couldn\u2019t load ${path}`); return r.json(); }));
+    kept.set(path, fetch(path).then(async (r) => {
+      if (r.ok) return r.json();
+      const { error, code } = await r.json().catch(() => ({}));
+      throw Object.assign(new Error(error || `Couldn\u2019t load ${path}`), { code });
+    }));
     kept.get(path).catch(() => kept.delete(path));
   }
   return kept.get(path);

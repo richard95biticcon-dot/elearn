@@ -6,6 +6,7 @@ import { index, catalog } from '../content.js';
 import { host } from '../host.js';
 import { store } from '../store.js';
 import { routeChart, missionsOf, hoursOf, statusOf } from '../ui/chart.js';
+import { canOpen } from '../engine/access.js';
 import { GROUPS } from '../engine/sim.js';
 
 // The owner can change prices, dates and payment links without touching a file.
@@ -93,10 +94,13 @@ function programmePage(p, ix, cat) {
   const ids = missionsOf(p, ix);
   const st = statusOf(p, ix);
   const first = ids.find((id) => ix.missions[id] && !store.mission(id).proved) || ids[0];
-  const want = store.get().wants[p.id];
+  const want = host.kind === 'server' ? host.me?.places?.find((x) => x.product === p.id && x.state !== 'refunded') : store.get().wants[p.id]?.state;
+  const mine = p.free || (host.kind === 'server' && (host.me?.owner || host.me?.owns?.includes(p.id)));
+  const needsAttempt = host.kind === 'server' && !host.me?.owner && !host.me?.attempts?.[p.id];
+  const peek = first && (host.kind !== 'server' || host.me?.owner || canOpen(first, host.me?.owns || [], cat, ix));
   const buy = p.team ? link('Talk about your team', '#teams', { kind: 'main big', end: 'arrow' })
-    : p.type === 'certification' ? link('Go to the checkride', `#checkride-${p.id}`, { kind: 'main big', end: 'arrow' })
-      : p.free ? link('Start now', `#mission-${first}`, { kind: 'main big', end: 'arrow' })
+    : p.type === 'certification' ? (needsAttempt ? link('Buy an attempt', `#enrol-${p.id}`, { kind: 'main big', end: 'arrow' }) : link('Go to the checkride', `#checkride-${p.id}`, { kind: 'main big', end: 'arrow' }))
+      : mine ? link(st.done ? 'Carry on' : 'Start now', p.type === 'bootcamp' ? `#cohort-${p.id}` : `#mission-${first}`, { kind: 'main big', end: 'arrow' })
         : link(want ? 'See your place' : p.type === 'bootcamp' ? 'Ask for a place' : 'Buy this training', `#enrol-${p.id}`, { kind: 'main big', end: 'arrow' });
   const cert = p.cert && cat.products.find((x) => x.id === p.cert);
   const parent = { training: ['trainings', 'All trainings'], bootcamp: ['bootcamps', 'All bootcamps'], certification: ['certifications', 'All certifications'] }[p.type];
@@ -116,7 +120,7 @@ function programmePage(p, ix, cat) {
   return h('div', { class: 'wrap page' },
     h('a', { class: 'crumb', href: `#${parent[0]}` }, icon('back'), parent[1]),
     h('div', { class: 'prog' },
-      h('div', { class: 'stack', style: { '--gap': '18px' } }, h('h1', null, p.name), h('p', { class: 'lede' }, p.promise), h('p', { class: 'soft' }, h('b', null, `${names[p.type]} for `), lower(p.for)), h('div', { class: 'row' }, buy, !p.free && p.type === 'training' && first ? link('Look at the first mission', `#mission-${first}`, { kind: 'big' }) : null, p.type === 'bootcamp' && !p.team ? link('See the weekly plan', `#cohort-${p.id}`, { kind: 'big' }) : null)),
+      h('div', { class: 'stack', style: { '--gap': '18px' } }, h('h1', null, p.name), h('p', { class: 'lede' }, p.promise), h('p', { class: 'soft' }, h('b', null, `${names[p.type]} for `), lower(p.for)), h('div', { class: 'row' }, buy, !mine && p.type === 'training' && peek ? link('Look at the first mission', `#mission-${first}`, { kind: 'big' }) : null, p.type === 'bootcamp' && !p.team ? link('See the weekly plan', `#cohort-${p.id}`, { kind: 'big' }) : null)),
       h('dl', { class: 'facts ruled' }, h('div', { class: 'facts-in' }, facts.map(([k, v]) => h('div', null, h('dt', null, k), h('dd', null, v)))))),
     h('div', { class: 'prog-body' },
       h('section', { class: 'stack' }, h('h2', null, p.type === 'certification' ? 'What happens' : 'What you leave with'), h('ul', { class: 'keep big' }, (p.leave || p.format).map((x) => h('li', null, x))), p.pass && h('p', { class: 'note' }, h('b', null, 'To pass: '), lower(p.pass))),

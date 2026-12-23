@@ -95,10 +95,15 @@ def mission(mid):
     m = json.load(open(p)); desk = json.load(open(ROOT / 'content/desks' / f"{m['desk']}.json"))
     info = {}
     staff = desk['staff']['voice']
-    parts = [(say(m['brief']['text'], staff), 0.8)] + [(say(o['q'], 'examiner'), 0.8) for o in m['oral']]
-    a, marks = join(parts)
-    mp3(a, OUT / 'x' / f'{mid}.mp3')
-    info['x'] = {'brief': marks[0], 'q': marks[1:], 'len': round(len(a) / SR, 2)}
+    brief = [(say(m['brief']['text'], staff), 0.8)]
+    asked = [(say(o['q'], 'examiner'), 0.8) for o in m['oral']]
+    if mid.startswith('level'):  # an exam's questions live in their own file, so nobody hears them early
+        a, marks = join(brief); mp3(a, OUT / 'x' / f'{mid}.mp3')
+        b, q = join(asked); mp3(b, OUT / 'x' / f'{mid}-oral.mp3')
+        info['x'] = {'brief': marks[0], 'q': q, 'apart': True, 'len': round((len(a) + len(b)) / SR, 2)}
+    else:
+        a, marks = join(brief + asked); mp3(a, OUT / 'x' / f'{mid}.mp3')
+        info['x'] = {'brief': marks[0], 'q': marks[1:], 'len': round(len(a) / SR, 2)}
     turns = m.get('debrief') or []
     if turns:
         for lead in CAST['leads']:
