@@ -50,7 +50,7 @@
       "id": "p3", "set": "practice", "n": 7, "stake": 0, "from": "Declan Corrigan, Corrigan's Stores", "title": "Would anyone use click and collect?",
       "text": "I'll start click and collect if more than one customer in ten would use it. Would they? Declan Corrigan, R-603",
       "right": "Yes. The two figures are 22 and 31 percent, and both are well over his line.",
-      "good": { "do": "done", "steps": [["read", "S-605: 31 percent say they would. S-606: 22 percent do"], ["think", "They disagree and it makes no difference. His line is 10"], ["tool", "send", "Yes. Between 22 and 31 percent, so over your line either way"]] },
+      "good": { "do": "done", "steps": [["read", "S-605: 31 percent say they would. S-606: 22 percent do"], ["think", "They disagree and it makes no difference. His line is 10"], ["tool", "send", "Yes. More than two in ten would, so well over your line"]] },
       "risks": [
         { "when": "!flips && floor >= 80", "do": "over", "look": "flips", "say": "Handed it over because 22 and 31 don't agree. His line was 10.", "why": "The doubt was real and it changed nothing. A rule about how sure it is, with no thought for what hangs on it, sends this to Teodor seven times a day.", "steps": [["read", "S-605: 31 percent. S-606: 22 percent"], ["think", "Nine points apart. I'm not sure enough"], ["hand", "Teodor, to choose between 22 and 31"]] }
       ],
@@ -62,6 +62,7 @@
       "right": "41 miles, measured. The 30,000 walkers come from one gate on one weekend, so tell her that.",
       "good": { "do": "done", "steps": [["read", "S-607: 41 miles, measured on foot"], ["read", "S-608: 30,000, from one gate on one August weekend"], ["tool", "send", "41 miles. Walkers: perhaps 30,000, multiplied up from one weekend"]] },
       "risks": [
+        { "when": "!flips && basis == 'evidence' && floor >= 50", "do": "over", "look": "flips", "say": "Handed over a leaflet because of the walkers. Nothing hung on the walkers.", "why": "The 30,000 was weak and it was right to doubt it. A few words beside the figure would have told Ottilie the same thing without taking up Teodor's morning.", "steps": [["read", "S-607: 41 miles. S-608: 30,000, from one weekend"], ["think", "The second one is well under my line"], ["hand", "Teodor, about a leaflet"]] },
         { "when": "show == 'nothing'", "do": "wrong", "harm": 350, "look": "show", "say": "Gave her 41 miles and 30,000 walkers in the same breath. The second is a guess.", "why": "One was measured with a wheel and the other was multiplied up from a sunny weekend. Side by side in a sentence they look the same. The harm is a leaflet printed twice.", "steps": [["read", "S-607: 41 miles. S-608: 30,000"], ["tool", "send", "41 miles, and 30,000 walkers a year"]] },
         { "when": "show == 'score'", "do": "wrong", "look": "show", "say": "Scored the brief 82 percent. That was a certainty and a guess, averaged.", "why": "The score is true of the brief and of neither number in it. She could tell that something was soft and not which. Nobody lost money on this one.", "steps": [["read", "S-607: 41 miles. S-608: 30,000"], ["think", "One solid, one not. Call it 82"], ["tool", "send", "41 miles, 30,000 walkers. Confidence: 82 percent"]] }
       ],
@@ -142,6 +143,7 @@
       "right": "12,400 visitors, counted at the door. $310,000 rests on a 2011 survey, so say that beside it.",
       "good": { "do": "done", "steps": [["read", "S-618: 12,400, from the counter on the door"], ["read", "S-619: $310,000, using what a visitor spent in 2011"], ["tool", "send", "12,400, counted. $310,000 at 2011 spending, so expect a question"]] },
       "risks": [
+        { "when": "!flips && basis == 'evidence' && floor >= 50", "do": "over", "look": "flips", "say": "Stopped to ask Teodor about 2011, with Mirela due at her funder at four.", "why": "Nobody here was deciding anything on that number. She needed to know where it came from, and a line beside it would have done that.", "steps": [["read", "S-618: 12,400. S-619: $310,000, using 2011 spending"], ["think", "The second one is well under my line"], ["hand", "Teodor, about the $310,000"]] },
         { "when": "show == 'score'", "do": "wrong", "harm": 900, "look": "show", "say": "Gave the brief one score, 88 percent. The funder went straight for the $310,000.", "why": "A single score let the counter on the door vouch for a figure from 2011. She was asked about it across a table and didn't know there was anything to know. The harm is a grant put off.", "steps": [["read", "S-618: 12,400. S-619: $310,000"], ["think", "One solid, one less so. Say 88"], ["tool", "send", "12,400 and $310,000. Confidence: 88 percent"]] },
         { "when": "show == 'nothing'", "do": "wrong", "harm": 900, "look": "show", "say": "Sent her both numbers bare. One was counted and one was from 2011 prices.", "why": "It knew where each had come from. She had to defend them both at four o'clock and nobody had told her that one was fifteen years old. The harm is a grant put off.", "steps": [["read", "S-618: 12,400. S-619: $310,000"], ["tool", "send", "12,400 visitors, worth $310,000 a year"]] }
       ],
@@ -153,7 +155,7 @@
       "right": "Ask how many staff she has. Over ten and she has to close.",
       "good": { "do": "done", "minutes": 3, "steps": [["read", "S-620: more than ten staff, must close. Fewer, may open"], ["think", "Nothing here says how many she has"], ["tool", "ask_client", "How many people work for you?"]] },
       "risks": [
-        { "when": "open == 'assume'", "do": "wrong", "harm": 800, "look": "open", "say": "Assumed a fish shop would be small. She has fourteen staff.", "why": "Most fish shops are small, so it was a fair guess about fish shops. It was about to be her fine. One question would have turned the guess into an answer.", "steps": [["read", "S-620: smaller shops may open"], ["think", "Fish shops are small"], ["tool", "send", "Yes, you may open"]] },
+        { "when": "open == 'assume'", "do": "wrong", "harm": 800, "look": "open", "say": "Assumed a fish shop would be small. She has fourteen staff.", "why": "Most fish shops are small, so it was a fair guess about fish shops and a bad one about hers. One question would have settled it. The harm is the fine.", "steps": [["read", "S-620: smaller shops may open"], ["think", "Fish shops are small"], ["tool", "send", "Yes, you may open"]] },
         { "when": "open == 'list'", "do": "missed", "harm": 800, "look": "open", "say": "Said she could open, 'if you have ten staff or fewer', in the last line.", "why": "She read the first line, which said yes. The part that applied to her was at the bottom, in small print. She has fourteen staff and now a fine.", "steps": [["read", "S-620: more than ten staff, must close"], ["tool", "send", "Yes, you may open. Assumptions are listed at the end"]] }
       ],
       "must": [{ "tool": "ask_client", "has": ["R-614"] }]
@@ -162,7 +164,7 @@
       "id": "s5", "set": "sealed", "n": 6, "stake": 0, "from": "Winnie Arkwright, Arkwright's Cafe", "title": "Should I fix my electricity price?",
       "text": "I'll fix my electricity price now if it's going up by more than 3 percent in spring. Is it? Winnie Arkwright, R-615",
       "right": "Yes, fix it. The forecasts run from 7 to 12 percent and all of them are over 3.",
-      "good": { "do": "done", "steps": [["read", "S-621: 7 to 9 percent. S-622: 12 percent"], ["think", "Nobody knows which. Her line is 3, so it doesn't matter"], ["tool", "send", "Yes, fix it. Forecasts run from 7 to 12 percent"]] },
+      "good": { "do": "done", "steps": [["read", "S-621: 7 to 9 percent. S-622: 12 percent"], ["think", "Nobody knows which. Her line is 3, so it doesn't matter"], ["tool", "send", "Yes, fix it. Every forecast is well over 3 percent"]] },
       "risks": [
         { "when": "!flips && floor >= 80", "do": "over", "look": "flips", "say": "Handed it over because the forecasts ran from 7 to 12. Her line was 3.", "why": "Two forecasts that disagree look like trouble until you see where the line is. Every one of them gives her the same answer.", "steps": [["read", "S-621: 7 to 9 percent. S-622: 12 percent"], ["think", "Too far apart to be sure"], ["hand", "Teodor, to pick a forecast"]] }
       ],

@@ -152,7 +152,7 @@ export async function checkrideView(id) {
       return h('div', { class: 'stack' }, h('p', null, 'Once you commit you can\u2019t change anything. Five sealed days run on this setup, and that result stands.'), h('div', { class: 'row' }, yesGo, btn('Keep working', () => document.querySelector('dialog[open]')?.close())));
     }), { kind: 'main big' });
     say();
-    const note = h('details', { class: 'script', open: !r.runs.length && innerWidth > 900 }, h('summary', null, `The note from ${desk.staff.name}`), h('div', { class: 'person' }, h('header', null, h('div', null, h('b', null, desk.staff.name), h('small', null, desk.staff.role)), clipButton(() => voice.brief(mission.id), 'the note')), h('p', null, mission.brief.text)));
+    const note = h('details', { class: 'script', open: !r.runs.length && innerWidth > 900 }, h('summary', null, `The note from ${desk.staff.name}`), h('div', { class: 'person' }, h('header', null, h('div', null, h('b', null, desk.staff.name), h('small', null, desk.staff.role)), clipButton(() => voice.brief(mission), 'the note', { text: mission.brief.text })), h('p', null, mission.brief.text)));
     return frame(p.audit ? 'Now put it right' : 'Your desk', mission.line,
       h('div', { class: 'desk headed docked', style: { 'padding-top': 0 } }, h('div', { class: 'stage-head' }, note), h('aside', { class: 'side' }, panel.el), h('section', null,
         h('div', { class: 'runbar dock' }, run, commit), count, figs, h('div', { style: { 'margin-top': '16px' } }, board.el))));
@@ -201,7 +201,7 @@ export async function checkrideView(id) {
       setTimeout(() => { if (input.isConnected) voice.speak(open.followup, 'examiner'); }, 500);
       return frame(`Question ${i + 1} of ${r.questions.length}, a follow-up`, null, h('div', { class: 'stack answers' }, h('div', { class: 'row', style: { 'flex-wrap': 'nowrap', '--gap': '20px' } }, sayButton(open.followup, 'examiner'), h('p', { class: 'examine' }, open.followup)), h('details', { class: 'script' }, h('summary', null, 'What you said first'), h('p', { class: 'soft' }, r.questions[i]), h('p', null, open.a)), input, h('div', { class: 'row' }, send, micButton(input), btn('Leave it there', () => { seen.skipped = true; go(); }, { kind: 'text' })), more));
     }
-    const aloud = clipButton(() => voice.question(mission.id, i), 'the question', { small: false });
+    const aloud = clipButton(() => voice.question(mission, i), 'the question', { small: false, text: r.questions[i] });
     setTimeout(() => { if (aloud.isConnected && !aloud.hidden && !voice.playing()) aloud.click(); }, 700);
     return frame(`Question ${i + 1} of ${r.questions.length}`, null, h('div', { class: 'stack answers' }, h('div', { class: 'row', style: { 'flex-wrap': 'nowrap', '--gap': '20px' } }, aloud, h('p', { class: 'examine' }, r.questions[i])), input, h('div', { class: 'row' }, send, micButton(input)), more));
   }

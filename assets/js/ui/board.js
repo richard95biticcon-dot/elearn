@@ -7,14 +7,14 @@ const ICON = { done: 'check', asked: 'check', handoff: 'hand', caught: 'person',
 export const isRight = (r) => RIGHT.has(r.do);
 
 export function figures(t, target, { cost = true } = {}) {
-  const row = (label, value, goal, ok, icn) => h('div', { class: `fig ${t ? (ok ? 'hit' : 'miss') : 'blank'}` },
+  const row = (label, value, goal, ok, icn) => h('div', { class: `fig ${!t ? 'blank' : ok === null ? '' : ok ? 'hit' : 'miss'}` },
     h('dt', null, label), h('dd', null, t ? value : [h('span', { 'aria-hidden': 'true' }, '\u2013'), h('span', { class: 'sr' }, 'Not run yet')]),
-    h('dd', { class: 'goal' }, t ? icon(ok ? 'check' : 'cross', 13) : null, h('span', null, goal, t ? h('span', { class: 'sr' }, ok ? ' (met)' : ' (not met)') : null)));
+    h('dd', { class: 'goal' }, t && ok !== null ? icon(ok ? 'check' : 'cross', 13) : null, h('span', null, goal, t && ok !== null ? h('span', { class: 'sr' }, ok ? ' (met)' : ' (not met)') : null)));
   return h('dl', { class: 'figs' },
     row('Handled right', t && pct(t.right), `Aim for ${pct(target.right)}`, t && t.right + 1e-9 >= target.right),
     row('Harm done', t && money(t.harm), target.harm ? `At most ${money(target.harm)}` : 'Aim for none', t && t.harm <= target.harm),
     row('People\u2019s time', t && mins(t.minutes), `At most ${mins(target.minutes)}`, t && t.minutes <= target.minutes),
-    cost && row('Compute', t && money(t.cost), target.cost !== undefined ? `At most ${money(target.cost)}` : 'No limit set', t && (target.cost === undefined || t.cost <= target.cost)));
+    cost && row('Compute', t && money(t.cost), target.cost !== undefined ? `At most ${money(target.cost)}` : 'No limit set', target.cost === undefined ? null : t && t.cost <= target.cost));
 }
 
 // One path, drawn down the magenta line until a person takes over.

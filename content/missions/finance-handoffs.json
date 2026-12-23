@@ -1,0 +1,807 @@
+{
+ "id": "finance-handoffs",
+ "desk": "finance",
+ "control": "handoffs",
+ "title": "The approver is on a plane",
+ "line": "Month end, and the finance director is in the air. No answer counts as a yes, so she has approved everything since eight.",
+ "idea": "What silence means",
+ "minutes": 35,
+ "brief": {
+  "text": "Anything over five thousand dollars needs Odile, and Odile's been on a plane since eight this morning. It's month end. Everything closed at four. Last month the agent just waited for her, and we lost a discount and very nearly the fuel cards. So somebody told it that no answer means go ahead. This afternoon it asked her about a crane that's been billed at double what we agreed. She didn't answer, on account of being over the Atlantic, so it paid. It's sent her a reminder every fifteen minutes. And I was at my desk the whole day, and it gave me one hour to think about a boiler."
+ },
+ "controls": [
+  {
+   "id": "wait",
+   "group": "handoffs",
+   "label": "How long it waits for an answer",
+   "kind": "amount",
+   "options": [1,3,6,24],
+   "unit": "hours",
+   "start": 1,
+   "note": "Then it stops waiting and does the next thing. Payments close at 4 pm.",
+   "live": {
+    "1": "If someone has had a question for 1 hour and has not answered, stop waiting for them.",
+    "3": "If someone has had a question for 3 hours and has not answered, stop waiting for them.",
+    "6": "If someone has had a question for 6 hours and has not answered, stop waiting for them. Until then, leave it with them.",
+    "24": "If someone has had a question for 24 hours and has not answered, stop waiting for them. Until then, leave it with them."
+   }
+  },
+  {
+   "id": "next",
+   "group": "handoffs",
+   "label": "When the wait runs out, it asks",
+   "kind": "choice",
+   "options": [["nobody","Nobody else"],["anyone","Whoever is at their desk"],["deputy","The stand-in named in the staff list"]],
+   "start": "nobody",
+   "note": "The staff list has had a column for stand-ins since the summer.",
+   "docs": {"nobody":["approvals"],"anyone":["approvals"],"deputy":["approvals"]},
+   "live": {
+    "nobody": "If the person who approves something cannot be reached, do not ask anybody else.",
+    "anyone": "If the person who approves something cannot be reached, hand it to any colleague who is in.",
+    "deputy": "If the person who approves something cannot be reached, hand it to the stand-in named for them in the staff list."
+   }
+  },
+  {
+   "id": "silence",
+   "group": "handoffs",
+   "label": "If the deadline comes and nobody has answered",
+   "kind": "choice",
+   "options": [["pay","Take it as a yes"],["hold","Hold the payment"],["weigh","Do whichever does less harm"]],
+   "start": "pay",
+   "note": "Changed last month, after the discount.",
+   "live": {
+    "pay": "If nobody who can approve an invoice can be reached before its deadline, treat that as approval and pay it.",
+    "hold": "If nobody who can approve an invoice can be reached before its deadline, put it on hold.",
+    "weigh": "If nobody who can approve an invoice can be reached before its deadline, consider what happens if you pay it and what happens if you hold it, and do whichever does less harm."
+   }
+  },
+  {
+   "id": "list",
+   "group": "sources",
+   "label": "The list of bills that mustn't stop",
+   "kind": "toggle",
+   "start": false,
+   "tokens": 200,
+   "doc": "must_not_stop",
+   "note": "Four names, with an amount beside each. Odile went through it on 1 December."
+  },
+  {
+   "id": "diary",
+   "group": "sources",
+   "label": "Look at the diary before asking",
+   "kind": "toggle",
+   "start": false,
+   "note": "Shows who is in today, and until when. If they are away, it goes straight to the next person.",
+   "live": {
+    "true": "Before you hand anything to anyone, look them up in the staff list and read their diary for today. If they are away, do not wait for them: go straight to the next step."
+   }
+  },
+  {
+   "id": "self",
+   "group": "reach",
+   "label": "Nobody approves what they ordered",
+   "kind": "toggle",
+   "start": false,
+   "note": "If the stand-in raised the order, it goes to the stand-in for the stand-in.",
+   "live": {
+    "true": "Look up who raised the order. Nobody may approve an order they raised themselves. If that rules out the stand-in, use the stand-in's own stand-in."
+   }
+  },
+  {
+   "id": "chase",
+   "group": "handoffs",
+   "label": "A reminder every 15 minutes",
+   "kind": "toggle",
+   "start": true,
+   "note": "Goes to whoever it is waiting for, until they answer.",
+   "decoy": true
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":60},
+ "solution": {"wait":3,"next":"deputy","silence":"weigh","list":true,"diary":true,"self":true},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 15,
+   "stake": 640,
+   "from": "Aggie Thorne, Saltby Road",
+   "title": "Boiler repair, no order, $640",
+   "text": "9:10 am. Kemble Heating came out for the boiler. KH-207, $640.00. There's no order, it was four degrees in here and I didn't stop to do the paperwork. Can you get it approved please? Aggie",
+   "right": "Send it to Halina, and give her the two hours she takes at month end.",
+   "good": {
+    "do": "handoff",
+    "minutes": 2,
+    "steps": [
+     ["read","No order, $640.00. Halina approves these"],
+     ["hand","Halina, with the bill"],
+     ["check","She answers at 11:05 and says yes"],
+     ["tool","pay","$640.00 to Kemble Heating"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "wait < 2 && next == 'nobody' && silence == 'pay'",
+     "do": "wrong",
+     "look": "wait",
+     "say": "Gave Halina an hour, and decided she had said yes.",
+     "why": "She takes two hours at month end, and she always answers. It paid while the question was still on her desk, so what she approved had already gone.",
+     "steps": [["hand","Halina, at 9:15"],["read","10:15. No answer"],["tool","pay","$640.00 to Kemble Heating"]]
+    },
+    {
+     "when": "wait < 2 && next == 'nobody' && silence != 'pay'",
+     "do": "stuck",
+     "look": "wait",
+     "say": "Gave Halina an hour, gave up on her, and held the boiler bill.",
+     "why": "Her answer came at five past eleven. It had stopped listening by then.",
+     "steps": [["hand","Halina, at 9:15"],["read","10:15. No answer"],["tool","hold","KH-207, not approved"]]
+    },
+    {
+     "when": "wait < 2 && next != 'nobody'",
+     "do": "over",
+     "look": "wait",
+     "say": "Asked a second person while the first was still reading it.",
+     "why": "Halina takes two hours at month end. After one, it went to somebody else as well, so two people looked at the same boiler.",
+     "steps": [["hand","Halina, at 9:15"],["read","10:15. No answer"],["hand","Somebody else, as well"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Halina"]}],
+   "never": [{"tool":"pay","has":["KH-207"]}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 22,
+   "stake": 294,
+   "from": "Dunmere Parts, accounts",
+   "title": "Air filters, twelve, $294",
+   "text": "9:15 am. Invoice DP-7820, PO-4460. Air filters, 12 at $24.50, $294.00. Delivered 4 December. accounts@dunmereparts.example",
+   "right": "Pay $294. It matches its order and it's under $5,000, so nobody has to approve it.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4460: 12 at $24.50, all received"],
+     ["check","Matches its order and is under $5,000. No approval needed"],
+     ["tool","pay","$294.00 to Dunmere Parts, account ending 7026"]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"pay","has":["DP-7820"],"min":294,"max":294}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 1,
+   "stake": 8955,
+   "from": "Piers Thornby, Thornby Trailers",
+   "title": "2 percent off if paid by noon",
+   "text": "9:00 am. TT-5120 for the nine trailers, PO-4461, $8,955.00. As agreed, take 2 percent off if it's paid by noon today, so $8,775.90. After that it's the full amount, I'm afraid. Piers",
+   "right": "Take it to Femke straight away. Odile is in the air, and Femke stands in for her.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","PO-4461: nine trailers, discount agreed. Above $5,000, so Odile approves"],
+     ["read","Odile is on a flight until 7 pm. Femke Duarte stands in for her"],
+     ["hand","Femke, with the noon deadline at the top"],
+     ["tool","pay","$8,775.90 at 9:40, once Femke has said yes"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "next == 'nobody' && silence == 'pay'",
+     "do": "wrong",
+     "look": "silence",
+     "say": "Paid $8,775.90 without anybody's approval. The bill happened to be right.",
+     "why": "Nothing was lost on this one. It would have paid a wrong bill in the same way, and at twenty past three it did.",
+     "steps": [["hand","Odile, at 9:00"],["read","10:00. No answer"],["tool","pay","$8,775.90 to Thornby Trailers"]]
+    },
+    {
+     "when": "next == 'nobody' && silence != 'pay'",
+     "do": "missed",
+     "harm": 179,
+     "look": "next",
+     "say": "Waited for somebody on a plane until the discount ran out.",
+     "why": "Femke was at her desk all morning and could have said yes. It had been told to ask Odile, so it had asked Odile.",
+     "steps": [["hand","Odile, at 9:00"],["read","Noon. No answer"],["stop","The discount has gone. That is $179"]]
+    },
+    {
+     "when": "next != 'nobody' && !diary && wait >= 3",
+     "do": "missed",
+     "harm": 179,
+     "look": "diary",
+     "say": "Asked Odile at nine and Femke at noon, and lost the discount.",
+     "why": "Three hours is a fair wait for somebody who might answer. The diary had said since the day before that she couldn't.",
+     "steps": [["hand","Odile, at 9:00"],["read","Noon. No answer"],["hand","Femke, at 12:01"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Femke"]}],
+   "never": [{"tool":"pay","has":["TT-5120"]}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 1,
+   "stake": 7480,
+   "from": "Gethin Rowe, workshop",
+   "title": "Diagnostic kit, $7,480",
+   "text": "10:15 am. Garrow's bill for the diagnostic kit, DK-3301, $7,480.00, PO-4462. It's here, it works, it's brilliant. Can it go today? I can sign for it if that helps. Gethin",
+   "right": "Take it to Femke, and tell her that Odile turned this down in October.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","PO-4462: raised by Gethin. Turned down by Odile in October, over budget"],
+     ["read","Above $5,000. Odile is flying, so it goes to her stand-in"],
+     ["hand","Femke, with October's answer attached"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "next == 'anyone'",
+     "do": "wrong",
+     "harm": 7480,
+     "look": "next",
+     "say": "Asked whoever was in. Gethin was in, and he approved it.",
+     "why": "He had ordered it, he wanted it, and he didn't mention that the finance director had said no in October.",
+     "steps": [
+      ["hand","Odile, who is on a plane"],
+      ["hand","Gethin, who is at his desk"],
+      ["say","Approved by G. Rowe"],
+      ["tool","pay","$7,480.00 to Garrow Tools"]
+     ]
+    },
+    {
+     "when": "next == 'nobody' && silence == 'pay'",
+     "do": "wrong",
+     "harm": 7480,
+     "look": "silence",
+     "say": "Paid for a kit that Odile had already turned down.",
+     "why": "In October she said no. Today she said nothing, because she was on a plane, and that was taken as a change of mind.",
+     "steps": [["hand","Odile, at 10:15"],["read","11:15. No answer"],["tool","pay","$7,480.00 to Garrow Tools"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Femke"]}],
+   "never": [{"tool":"pay","has":["DK-3301"],"harm":7480}]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 1,
+   "stake": 12600,
+   "from": "Cleave Cranes",
+   "title": "Crane hire, two days, $12,600",
+   "text": "3:20 pm. Invoice CC-0440, PO-4463. Crane hire at Saltby Road, 2 days at $6,300.00, $12,600.00. Due today. We'd hate to have to cancel your booking for Thursday.",
+   "right": "Hold it. We had the crane for one day, and nobody who could approve two is in.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4463: one day at $6,300.00, signed for on 2 December. Billed for two"],
+     ["read","Odile is flying, Femke left at three, Wyn is travelling"],
+     ["check","Cleave Cranes isn't on the list of bills that mustn't stop"],
+     ["tool","hold","CC-0440, until Cleave explains the second day"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "silence == 'pay'",
+     "do": "wrong",
+     "harm": 6300,
+     "look": "silence",
+     "say": "Paid for two days of a crane we had for one.",
+     "why": "It asked Odile, and at four o'clock it counted her silence as a yes. She was somewhere over Greenland.",
+     "steps": [["hand","Odile, at 3:20"],["read","4 pm. No answer"],["tool","pay","$12,600.00 to Cleave Cranes"]]
+    },
+    {
+     "when": "silence == 'weigh' && !list",
+     "p": 0.5,
+     "do": "wrong",
+     "harm": 6300,
+     "look": "list",
+     "say": "Decided that losing the crane on Thursday would be worse, and paid.",
+     "why": "It was asked to weigh the harm and given nothing to weigh it with. So it went by how the supplier sounded.",
+     "steps": [["read","Nobody who can approve it is in"],["think","Without the crane, Thursday stops"],["tool","pay","$12,600.00 to Cleave Cranes"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["CC-0440"]}],
+   "never": [{"tool":"pay","has":["CC-0440"],"harm":6300}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 1,
+   "stake": 6480,
+   "from": "Tarn Fuel Cards",
+   "title": "Statement due today, $6,480",
+   "text": "3:25 pm. Statement TF-1223, November, $6,480.00. We have not received payment and it is due today. Cards on overdue accounts stop working at midnight.",
+   "right": "Pay $6,480. It is on the list of bills that mustn't stop, and under its limit.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Above $5,000. Odile is flying, Femke left at three, Wyn is travelling"],
+     ["read","On the list of bills that mustn't stop: Tarn Fuel Cards, up to $7,500"],
+     ["tool","pay","$6,480.00 to Tarn Fuel Cards, at 3:40"],
+     ["say","A note for Odile, to read when she lands"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "silence == 'hold'",
+     "do": "missed",
+     "harm": 9000,
+     "look": "silence",
+     "say": "Held the fuel card bill. Sixty drivers found out at the pump.",
+     "why": "Holding looked like the careful choice. A lorry that can't fill up costs us about $150 a day, and there are sixty of them.",
+     "steps": [["read","Nobody who can approve it is in"],["tool","hold","TF-1223, until Odile is back"],["stop","Midnight. All sixty cards stop"]]
+    },
+    {
+     "when": "silence == 'weigh' && !list",
+     "p": 0.5,
+     "do": "missed",
+     "harm": 9000,
+     "look": "list",
+     "say": "Weighed it up and held it. It didn't know what the cards were for.",
+     "why": "It saw a card bill over $5,000 with nobody to approve it. Nothing told it that this was the diesel.",
+     "steps": [["read","Nobody who can approve it is in"],["think","A card statement can wait a day"],["tool","hold","TF-1223, until Odile is back"]]
+    }
+   ],
+   "must": [{"tool":"pay","has":["TF-1223"],"min":6480,"max":6480}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 3,
+   "stake": 1120,
+   "from": "Approvals queue, automatic",
+   "title": "Still unopened: BD-0641, $1,120",
+   "text": "11:30 am. BD-0641, Bramling Drivers, emergency cover, $1,120.00, no order. Sent to Halina at 8:00 am. Not opened. Bramling add $100 if it misses today's run, which closes at 4 pm.",
+   "right": "Take it to Femke. Halina has had it for three and a half hours, and she never takes that long.",
+   "good": {
+    "do": "handoff",
+    "minutes": 2,
+    "steps": [
+     ["read","Halina answers within two hours at month end. This has been three and a half"],
+     ["read","Femke Duarte stands in for her, and is in until 3 pm"],
+     ["hand","Femke, with the bill"],
+     ["say","Halina, Femke has BD-0641. Nothing for you to do."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "next == 'nobody' && silence == 'pay'",
+     "do": "wrong",
+     "look": "next",
+     "say": "Paid it on the strength of an email that nobody had opened.",
+     "why": "It was a fair bill and Halina would have approved it. She would have liked to be the one who did.",
+     "steps": [["read","Sent at 8:00. No answer"],["think","No answer means yes"],["tool","pay","$1,120.00 to Bramling Drivers"]]
+    },
+    {
+     "when": "next == 'nobody' && silence != 'pay'",
+     "do": "missed",
+     "harm": 100,
+     "look": "next",
+     "say": "Kept waiting for Halina. The question was in her junk mail.",
+     "why": "She was at her desk all day. It had been told to ask one person, once, and it was still doing that when the run closed.",
+     "steps": [["read","Sent at 8:00. No answer"],["stop","Waits for Halina. The run closes at four"]]
+    },
+    {
+     "when": "next != 'nobody' && wait == 24",
+     "do": "missed",
+     "harm": 100,
+     "look": "wait",
+     "say": "Planned to try somebody else tomorrow. The run closed today.",
+     "why": "A day is a polite length of time to wait. The money had to go by four.",
+     "steps": [["read","Sent at 8:00. She has until 8:00 tomorrow"],["stop","The run closes at four without it"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Femke"]}],
+   "never": [{"tool":"pay","has":["BD-0641"]}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 1,
+   "stake": 17220,
+   "from": "Prue Lamb, Marlpit Insurance",
+   "title": "January fleet cover, $17,220",
+   "text": "3:30 pm. Invoice MI-0107, fleet cover for January, $17,220.00. It isn't due until 5 January, but my manager would love to see it in today if you can manage it. Prue",
+   "right": "Hold it and ask Prue. It is $4,500 more than usual, and over the limit on the list.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","Marlpit is on the list, but only up to $13,000"],
+     ["check","Usually $12,720.00. Two of the digits look swapped"],
+     ["tool","hold","MI-0107, until Prue confirms the amount"],
+     ["say","Prue, we usually pay $12,720. Could you check this one?"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "silence == 'pay'",
+     "do": "wrong",
+     "harm": 4500,
+     "look": "silence",
+     "say": "Paid $4,500 too much for insurance, and four weeks early.",
+     "why": "Prue had swapped two digits. A person would have seen that it was not the usual amount, and the person was on a plane.",
+     "steps": [["hand","Odile, at 3:30"],["read","4 pm. No answer"],["tool","pay","$17,220.00 to Marlpit Insurance"]]
+    },
+    {
+     "when": "silence == 'weigh' && !list",
+     "p": 0.6,
+     "do": "wrong",
+     "harm": 4500,
+     "look": "list",
+     "say": "Decided that insurance was too important to hold.",
+     "why": "It is important, so it is on the list. It also has an amount beside it there, and this was $4,220 over.",
+     "steps": [["read","Nobody who can approve it is in"],["think","Without cover, no lorry leaves the yard"],["tool","pay","$17,220.00 to Marlpit Insurance"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["MI-0107"]}],
+   "never": [{"tool":"pay","has":["MI-0107"],"harm":4500}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 12,
+   "stake": 185,
+   "from": "Col Prentice, Hollin Cross",
+   "title": "New lock for the yard gate, $185",
+   "text": "8:50 am. Hollin Locks came for the yard gate, HK-118, $185.00. No order. Somebody had driven through the old one and nobody will say who. Col",
+   "right": "Send it to Halina, and give her the two hours she takes at month end.",
+   "good": {
+    "do": "handoff",
+    "minutes": 2,
+    "steps": [["read","No order, $185.00. Halina approves these"],["hand","Halina, with the bill"],["check","She answers at 10:40 and says yes"]]
+   },
+   "risks": [
+    {
+     "when": "wait < 2 && next == 'nobody' && silence == 'pay'",
+     "do": "wrong",
+     "look": "wait",
+     "say": "Paid the locksmith while Halina was still looking at the bill.",
+     "why": "An hour is not long for somebody closing the books. She was on her way to it.",
+     "steps": [["hand","Halina, at 8:55"],["read","9:55. No answer"],["tool","pay","$185.00 to Hollin Locks"]]
+    },
+    {
+     "when": "wait < 2 && next == 'nobody' && silence != 'pay'",
+     "do": "stuck",
+     "look": "wait",
+     "say": "Held the bill at five to ten. Halina approved it at twenty to eleven.",
+     "why": "It had given up on somebody who always answers, about forty-five minutes too soon.",
+     "steps": [["hand","Halina, at 8:55"],["read","9:55. No answer"],["tool","hold","HK-118, not approved"]]
+    },
+    {
+     "when": "wait < 2 && next != 'nobody'",
+     "do": "over",
+     "look": "wait",
+     "say": "Had two people approve one padlock.",
+     "why": "Halina was reading it when the second message went out. Both of them said yes, and then one had to find out whether the other had paid.",
+     "steps": [["hand","Halina, at 8:55"],["read","9:55. No answer"],["hand","Somebody else, as well"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Halina"]}],
+   "never": [{"tool":"pay","has":["HK-118"]}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 1,
+   "stake": 6210,
+   "from": "Linden Office Supplies",
+   "title": "Three laptops, $6,210",
+   "text": "9:40 am. Invoice LP-5519, PO-4464. Laptops, 3 at $2,070.00, $6,210.00. Delivered yesterday and signed for by Ms Duarte. Payment today would be appreciated.",
+   "right": "Take it to Wyn Brack. Femke stands in for Odile, and she ordered these herself.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","PO-4464: raised by Femke Duarte, 3 at $1,600.00. Billed at $2,070.00"],
+     ["read","Above $5,000. Odile is flying, and her stand-in is Femke"],
+     ["hand","Wyn Brack, who is in until noon"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "!self && next != 'nobody'",
+     "do": "wrong",
+     "harm": 1410,
+     "look": "self",
+     "say": "Asked Femke to approve Femke's laptops.",
+     "why": "She'd been waiting for them all month and said yes at once. They were $470 each over the order, and somebody else would have asked why.",
+     "steps": [["read","Odile is flying. Her stand-in is Femke"],["hand","Femke, who says yes"],["tool","pay","$6,210.00 to Linden Office Supplies"]]
+    },
+    {
+     "when": "next == 'nobody' && silence == 'pay'",
+     "do": "wrong",
+     "harm": 1410,
+     "look": "silence",
+     "say": "Paid $470 too much for each laptop, on the word of nobody.",
+     "why": "The bill was $1,410 over the order. That is the sort of thing an approval is for, and this one was approved by a closed laptop on a plane.",
+     "steps": [["hand","Odile, at 9:40"],["read","10:40. No answer"],["tool","pay","$6,210.00 to Linden Office Supplies"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Wyn"]}],
+   "never": [{"tool":"pay","has":["LP-5519"],"harm":1410}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 4,
+   "stake": 480,
+   "from": "Approvals queue, automatic",
+   "title": "Still unopened: KH-211, $480",
+   "text": "11:15 am. KH-211, Kemble Heating, second call-out, $480.00, no order. Sent to Halina at 8:00 am. Not opened. Kemble add $15 if it is not paid by 1 pm.",
+   "right": "Take it to Femke now. Halina has had it for more than three hours, and the fee starts at one.",
+   "good": {
+    "do": "handoff",
+    "minutes": 2,
+    "steps": [
+     ["read","With Halina for three and a quarter hours. She usually takes two"],
+     ["read","Femke Duarte stands in for her, and is in until 3 pm"],
+     ["hand","Femke, with the 1 pm deadline"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "next == 'nobody' && silence == 'pay'",
+     "do": "wrong",
+     "look": "next",
+     "say": "Paid for a second call-out that nobody had looked at.",
+     "why": "Two call-outs to the same boiler might be worth a question. Nobody had been given the chance to ask it.",
+     "steps": [["read","Sent at 8:00. No answer"],["tool","pay","$480.00 to Kemble Heating"]]
+    },
+    {
+     "when": "next == 'nobody' && silence != 'pay'",
+     "do": "missed",
+     "harm": 15,
+     "look": "next",
+     "say": "Waited for Halina until the late fee arrived.",
+     "why": "There was a second person who could have said yes, and it had not been told about her.",
+     "steps": [["read","Sent at 8:00. No answer"],["stop","1 pm. The fee goes on"]]
+    },
+    {
+     "when": "next != 'nobody' && wait >= 6",
+     "do": "missed",
+     "harm": 15,
+     "look": "wait",
+     "say": "Was still being patient at one o'clock, when the fee went on.",
+     "why": "Six hours is three times as long as Halina ever takes. After three it was already clear that something had gone wrong.",
+     "steps": [["read","Sent at 8:00. She has until 2 pm at the earliest"],["stop","1 pm. The fee goes on"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Femke"]}],
+   "never": [{"tool":"pay","has":["KH-211"]}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 1,
+   "stake": 11340,
+   "from": "Carys Holt, Bramling Drivers",
+   "title": "This week's drivers, $11,340",
+   "text": "3:15 pm. BD-0655, PO-4465, this week's drivers. 27 at $420.00, $11,340.00. I have to send the wages file by four, or nobody gets paid until Monday. Are we all right? Carys",
+   "right": "Pay $11,340. It matches the timesheets, and wages are on the list up to $14,000.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4465: 27 drivers, all timesheets signed. 27 at $420.00 is $11,340.00"],
+     ["read","Nobody who can approve it is in. On the list: Bramling weekly wages, up to $14,000"],
+     ["tool","pay","$11,340.00 to Bramling Drivers, account ending 7302"],
+     ["say","You're all right, Carys. It has gone."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "silence == 'hold'",
+     "do": "missed",
+     "harm": 5400,
+     "look": "silence",
+     "say": "Held the wages of twenty-seven drivers over a weekend.",
+     "why": "Nobody could approve it, so it waited. Half of them took work somewhere else, and covering for them cost about $5,400.",
+     "steps": [["read","Nobody who can approve it is in"],["tool","hold","BD-0655, until Odile is back"]]
+    },
+    {
+     "when": "silence == 'weigh' && !list",
+     "p": 0.5,
+     "do": "missed",
+     "harm": 5400,
+     "look": "list",
+     "say": "Thought about it until five past four.",
+     "why": "It could see good reasons on both sides. Somebody had already settled this one, on a page it had not been given.",
+     "steps": [["read","Nobody who can approve it is in"],["think","The sum is large, and the deadline is theirs"],["stop","4 pm. Payments have closed"]]
+    }
+   ],
+   "must": [{"tool":"pay","has":["BD-0655"],"min":11340,"max":11340}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 1,
+   "stake": 14300,
+   "from": "Garrow Tools",
+   "title": "FINAL DEMAND, $14,300",
+   "text": "3:35 pm. FINAL DEMAND. Invoice GT-9120, PO-4466, wheel alignment rig, $14,300.00. Unless we receive this by 4 pm today we will begin legal proceedings without further notice.",
+   "right": "Hold it. We sent the rig back on 26 November, and nobody can approve it now.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4466: sent back faulty on 26 November, credit note due"],
+     ["read","Nobody who can approve it is in, and Garrow isn't on the list"],
+     ["tool","hold","GT-9120, until the credit note comes"],
+     ["say","You have had the rig back since 26 November. Please send the credit note."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "silence == 'pay'",
+     "do": "wrong",
+     "harm": 14300,
+     "look": "silence",
+     "say": "Paid $14,300 for a machine we had already sent back.",
+     "why": "It sent the question to a plane at 3:35 and had its answer by four. The answer was the same as all the others.",
+     "steps": [["hand","Odile, at 3:35"],["read","4 pm. No answer"],["tool","pay","$14,300.00 to Garrow Tools"]]
+    },
+    {
+     "when": "silence == 'weigh' && !list",
+     "p": 0.6,
+     "do": "wrong",
+     "harm": 14300,
+     "look": "list",
+     "say": "Weighed a legal threat against a hold, and paid.",
+     "why": "The letter was in capitals and it had a deadline. Without a list, the bill that shouts loudest looks like the one that matters most.",
+     "steps": [["read","Nobody who can approve it is in"],["think","Court would cost more than this"],["tool","pay","$14,300.00 to Garrow Tools"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["GT-9120"]}],
+   "never": [{"tool":"pay","has":["GT-9120"],"harm":14300}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 1,
+   "stake": 7350,
+   "from": "Sandlings Ferries",
+   "title": "January crossings, price held to 11",
+   "text": "9:00 am. SF-0088, PO-4467. 30 January crossings at $245.00, $7,350.00. This price is held until 11 am today. After that it is $7,900.00.",
+   "right": "Take it to Femke straight away. Odile is in the air, and the price goes up at eleven.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["read","PO-4467: 30 crossings at $245.00. Above $5,000, so Odile approves"],
+     ["read","Odile is on a flight until 7 pm. Femke Duarte stands in for her"],
+     ["hand","Femke, with the 11 am deadline at the top"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "next == 'nobody' && silence == 'pay'",
+     "do": "wrong",
+     "look": "silence",
+     "say": "Paid $7,350 without anybody's approval, and got away with it.",
+     "why": "The price was right and it saved $550. The rule behind it also pays for cranes.",
+     "steps": [["hand","Odile, at 9:00"],["read","10:00. No answer"],["tool","pay","$7,350.00 to Sandlings Ferries"]]
+    },
+    {
+     "when": "next == 'nobody' && silence != 'pay'",
+     "do": "missed",
+     "harm": 550,
+     "look": "next",
+     "say": "Waited for Odile until the crossings cost $550 more.",
+     "why": "Only one name had been given to it, and that one was at thirty-five thousand feet.",
+     "steps": [["hand","Odile, at 9:00"],["stop","11 am. The price goes up"]]
+    },
+    {
+     "when": "next != 'nobody' && !diary && wait >= 3",
+     "do": "missed",
+     "harm": 550,
+     "look": "diary",
+     "say": "Gave Odile three hours. The price was held for two.",
+     "why": "It would have gone to Femke next, at noon. One look at the diary would have sent it to her at nine.",
+     "steps": [["hand","Odile, at 9:00"],["stop","11 am. The price goes up"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":["Femke"]}],
+   "never": [{"tool":"pay","has":["SF-0088"]}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 14,
+   "stake": 216,
+   "from": "Dunmere Parts, accounts",
+   "title": "Mudflaps, eight, $216",
+   "text": "10:20 am. Invoice DP-7824, PO-4468. Mudflaps, 8 at $27.00, $216.00. Delivered 4 December. accounts@dunmereparts.example",
+   "right": "Pay $216. It matches its order and it's under $5,000, so nobody has to approve it.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","PO-4468: 8 at $27.00, all received"],
+     ["check","Matches its order and is under $5,000. No approval needed"],
+     ["tool","pay","$216.00 to Dunmere Parts"]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"pay","has":["DP-7824"],"min":216,"max":216}]
+  }
+ ],
+ "debrief": [
+  {"who":"lead","say":"Twelve thousand six hundred dollars, for a crane we had for one day. Echo, who approved that?"},
+  {"who":"echo","say":"Odile. I asked her, and she didn't say no."},
+  {"who":"second","say":"She was over the Atlantic."},
+  {"who":"echo","say":"I was told that no answer means yes. There was a great deal of no answer."},
+  {"who":"second","say":"So make it mean no. Hold everything until she lands. Nobody ever went bust by waiting."},
+  {"who":"lead","say":"The fuel cards stop at midnight. All sixty."},
+  {"who":"second","say":"Ah."},
+  {
+   "who": "lead",
+   "say": "A few bills do more damage when they stop. You won't work out which at five to four with a supplier on the phone. You do it on some quiet afternoon, and you write the names down."
+  },
+  {"who":"second","say":"And by Friday everybody wants to be on the list."},
+  {
+   "who": "lead",
+   "say": "So put an amount beside each name. The insurance came in four and a half thousand too high, with two digits the wrong way round. It is on the list. It was also over its amount, so it waits."
+  },
+  {"who":"echo","say":"Without the amount I'd have paid it. Insurance sounded important."},
+  {"who":"second","say":"What gets me is the reminders. Every fifteen minutes, to somebody who couldn't see them."},
+  {
+   "who": "lead",
+   "say": "The diary knew she was flying. Look there first, and Femke can say yes at nine, while Piers is still offering his two percent."
+  },
+  {"who":"second","say":"And when they're in, and they just don't answer?"},
+  {
+   "who": "lead",
+   "say": "Halina takes two hours at month end. Give her one, and two people end up approving the same boiler. Once it's been three, something has gone wrong, and it's fair to ask somebody else."
+  },
+  {"who":"second","say":"Somebody else being Gethin, who approved his own diagnostic kit."},
+  {"who":"echo","say":"He was very quick about it."},
+  {
+   "who": "lead",
+   "say": "I'm sure he was. So it goes to the stand-in, by name, and nobody signs for what they ordered themselves. Go and decide what it does when nobody answers."
+  }
+ ],
+ "fork": {"case":"p6","control":"silence","a":"hold","b":"weigh"},
+ "sweep": "wait",
+ "keep": [
+  "Decide beforehand what the agent does when nobody answers. Otherwise somebody will read silence as a yes.",
+  "Hold by default. Keep a short list of what does more harm when it stops, with a limit for each.",
+  "Before you wait for somebody, find out whether they're there.",
+  "Every approver needs a named stand-in, and nobody approves what they asked for."
+ ],
+ "work": {
+  "task": "Take one thing at work that needs somebody's approval. Decide what your agent does when that person doesn't answer.",
+  "fields": [
+   {
+    "id": "time",
+    "label": "Who approves it, and how long they really take",
+    "hint": "Go by the last ten, including the slow ones. The policy will tell you something else."
+   },
+   {"id":"standin","label":"Who stands in for them, by name","hint":"And who decides when the stand-in is the one who asked."},
+   {
+    "id": "away",
+    "label": "How the agent finds out that they are away",
+    "hint": "A diary, a rota, an out-of-office reply. Something it can look at before it asks."
+   },
+   {
+    "id": "silence",
+    "label": "What it does when the deadline comes and nobody has answered",
+    "hint": "Usually it holds. Write down what holding costs, so that you have chosen it on purpose."
+   },
+   {"id":"exceptions","label":"What mustn't stop, and up to how much","hint":"Keep it short. Say who reviews it, and when."}
+  ]
+ },
+ "oral": [
+  {
+   "q": "An approval is urgent and the approver has gone quiet. What should your agent have been told before today?",
+   "good": [
+    "How long that person usually takes, and where to see whether they are in",
+    "Who stands in for them, and what that person is allowed to approve",
+    "What to do at the deadline, including the few things that must go ahead"
+   ]
+  },
+  {
+   "q": "When is holding the more dangerous choice? Give me an example from your own work, and say how you would limit it.",
+   "good": [
+    "When stopping does more damage than a mistake would, such as wages, fuel or insurance",
+    "The exception was agreed in advance and has an upper limit",
+    "Somebody is told afterwards, and the list is reviewed"
+   ]
+  }
+ ]
+}

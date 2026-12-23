@@ -63,19 +63,22 @@
   sample.limits = async () => ({ maxPromptBytes: 262144, tools: { maxCount: 32 } });
 
   // ---- speech ----
-  const hears = { tts: [], state: [], partial: [], final: [] };
+  const hears = { tts: [], line: [], state: [], partial: [], final: [] };
   let reading = null;
   const tts = {
     async speak(what, o = {}) {
       const lines = typeof what === 'string' ? [{ text: what }] : what;
       if (!lines.length || lines.length > 100 || lines.some((l) => !l.text?.trim() || l.text.length > 2000)) { log.wrong.push('bad speech lines'); throw fail('invalid_argument'); }
-      if (o.voice && !['buttery', 'airy', 'glassy', 'rounded'].includes(o.voice)) log.wrong.push(`no such voice ${o.voice}`);
+      for (const v of [o.voice, ...lines.map((l) => l.voice)]) if (v && !['buttery', 'airy', 'glassy', 'rounded'].includes(v)) log.wrong.push(`no such voice ${v}`);
+      if (lines.some((l) => l.voice) && !lines.every((l) => l.voice)) log.wrong.push('some lines have a voice and some don\u2019t');
       if (opts.tts) throw fail(opts.tts);
       reading?.end('replaced');
       log.spoke.push({ lines, ...o });
-      return new Promise((done, no) => { const t = setTimeout(() => { reading = null; done({ playedMs: 900 }); }, opts.talk || 500); reading = { end: (reason) => { clearTimeout(t); reading = null; no({ ...fail('stopped'), reason }); } }; });
+      const each = (opts.talk || 500) / lines.length; const mine = [];
+      lines.forEach((l, i) => mine.push(setTimeout(() => hears.line.forEach((f) => f({ line: i, ...(l.id ? { id: l.id } : {}) })), each * i)));
+      return new Promise((done, no) => { const t = setTimeout(() => { reading = null; done({ playedMs: 900 }); }, opts.talk || 500); reading = { end: (reason) => { clearTimeout(t); mine.forEach(clearTimeout); reading = null; no({ ...fail('stopped'), reason }); } }; });
     },
-    stop: async () => { reading?.end('stopped'); }, pause: async () => {}, resume: async () => {}, active: () => Boolean(reading), voices: async () => ['buttery', 'airy', 'glassy', 'rounded'], onState: (f) => { hears.tts.push(f); return () => {}; },
+    stop: async () => { reading?.end('stopped'); }, pause: async () => {}, resume: async () => {}, active: () => Boolean(reading), voices: async () => ['buttery', 'airy', 'glassy', 'rounded'], onState: (f) => { hears.tts.push(f); return () => {}; }, onLine: (f) => { hears.line.push(f); return () => { hears.line.splice(hears.line.indexOf(f), 1); }; }, setRate: () => {},
   };
   let mic = 'idle';
   const turn = (state, reason) => { mic = state; hears.state.forEach((f) => f({ state, ...(reason ? { reason } : {}) })); };

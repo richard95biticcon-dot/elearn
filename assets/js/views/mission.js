@@ -12,6 +12,7 @@ import { host, give, copyText } from '../host.js';
 import { voice } from '../voice.js';
 import { handUp, reviewWork, mark, explain } from '../ai.js';
 import { mission as loadMission, index } from '../content.js';
+import { gatesFor } from '../engine/gates.js';
 import { operatingSheet, agentStarter } from '../exports.js';
 
 export const STAGES = [['break', 'Break it'], ['learn', 'Learn why'], ['rebuild', 'Rebuild'], ['prove', 'Prove it'], ['ship', 'Ship it']];
@@ -125,7 +126,7 @@ export async function missionView(rest) {
     return h('div', { class: 'desk headed' }, head(mission.title, mission.line),
       h('aside', { class: 'side stack', style: { '--gap': '18px' } },
         mission.brief.text && h('div', { class: 'person' },
-          h('header', null, h('div', null, h('b', null, desk.staff.name), h('small', null, desk.staff.role)), clipButton(() => voice.brief(id), `the note from ${desk.staff.name}`)),
+          h('header', null, h('div', null, h('b', null, desk.staff.name), h('small', null, desk.staff.role)), clipButton(() => voice.brief(mission), `the note from ${desk.staff.name}`, { text: mission.brief.text })),
           h('p', null, mission.brief.text)),
         h('div', null, h('h3', null, 'How it was left'), h('p', { class: 'small soft' }, 'You can\u2019t change anything yet.'), setupList(mission, startConfig(mission)))),
       h('section', null, figs, h('div', { class: 'runbar' }, run, status), board.el, after));
@@ -340,7 +341,7 @@ export async function missionView(rest) {
       send.disabled = false;
     }, { kind: 'main' });
     return h('section', { class: 'oral stack' }, h('h2', { class: 'h3' }, 'Now say why'),
-      h('div', { class: 'row', style: { 'flex-wrap': 'nowrap', 'align-items': 'flex-start' } }, clipButton(() => voice.question(id, i), 'the question'), h('p', { class: 'lede' }, q.q)),
+      h('div', { class: 'row', style: { 'flex-wrap': 'nowrap', 'align-items': 'flex-start' } }, clipButton(() => voice.question(mission, i), 'the question', { text: q.q }), h('p', { class: 'lede' }, q.q)),
       input, h('div', { class: 'row' }, send, micButton(input)), result);
   }
 
@@ -404,15 +405,4 @@ function nextMission(ix, m) {
   const all = ix.order.flatMap((d) => ix.controls.map((c) => ix.missions[`${d}-${c}`])).filter(Boolean);
   const open = all.filter((x) => x.id !== m.id && !store.mission(x.id).proved);
   return open.find((x) => x.desk === m.desk) || open.find((x) => x.control === m.control) || open[0] || null;
-}
-
-export function gatesFor(mission, desk) {
-  const t = targetsFor(mission);
-  const person = desk.person;
-  return [
-    { name: 'Shadow', what: 'It works beside you and touches nothing.', when: `it matches your ${person} on ${pct(t.right)} of at least 100 real ${desk.units}, and you can explain every miss.`, back: 'it makes the same kind of mistake twice.' },
-    { name: 'Supervised', what: 'It prepares the work. A person presses the button.', when: `two weeks pass with no harm and fewer than one in ten of its suggestions changed.`, back: 'people start approving without reading. Time a few and see.' },
-    { name: 'Limited', what: 'It acts alone inside tight limits.', when: 'a month passes inside the limits, and the daily check has caught at least one thing on purpose: plant one.', back: `anything gets through that costs more than the limit was meant to allow.` },
-    { name: 'On its own', what: 'It runs the ordinary work. People take the rest.', when: 'never quite. Keep the daily check, and re-test after any change to the model, the documents or the tools.', back: 'the check hasn\u2019t been looked at for a week.' },
-  ];
 }

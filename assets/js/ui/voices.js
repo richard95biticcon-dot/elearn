@@ -4,22 +4,23 @@ import { h, s, icon, btn, dialog, yes, calm } from '../dom.js';
 import { voice, cast, castReady, wave } from '../voice.js';
 import { host } from '../host.js';
 
-export function clipButton(clip, label, { small = true } = {}) {
+// Plays a recording. Where there isn't one, the words are said live if they can be.
+export function clipButton(clip, label, { small = true, text = '', who = 'examiner' } = {}) {
   const b = h('button', { type: 'button', class: `playbtn ${small ? 'small' : ''}` });
   const get = () => (typeof clip === 'function' ? clip() : clip);
   const draw = () => {
     const c = get();
-    b.hidden = !c;
-    if (!c) return;
-    const on = voice.playing(c.key);
+    b.hidden = !c && !(text && voice.canSpeak());
+    if (b.hidden) return;
+    const on = c ? voice.playing(c.key) : voice.saying() === text;
     b.replaceChildren(icon(on ? 'pause' : 'play', small ? 18 : 24));
     b.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${label}`);
   };
-  b.addEventListener('click', () => { const c = get(); if (c) voice.play(c); });
+  b.addEventListener('click', () => { const c = get(); if (c) voice.play(c); else if (voice.saying() === text) voice.stop(); else voice.speak(text, who); });
   const off = voice.on(() => { if (b.isConnected || !b.seen) draw(); else off(); });
   requestAnimationFrame(() => { b.seen = true; });
   castReady.then(draw);
-  draw();
+  host.watch(b, draw);
   return b;
 }
 
@@ -121,8 +122,12 @@ export function debriefPlayer(mission, { onturn = () => {}, onend = () => {} } =
   const who = h('button', { type: 'button', class: 'voicechip', onclick: () => openVoicePicker() });
 
   const start = (i = at) => {
-    const tape = voice.tape(mission.id);
-    if (!tape) { missing.hidden = false; at = i; draw(); return; }
+    const tape = voice.tape(mission);
+    if (!tape) {
+      at = i; missing.hidden = voice.canSpeak(); draw();
+      if (voice.canSpeak()) { voice.converse(turns, { key: key(), from: i, onmark: (m) => { at = m; draw(); onturn(m, turns[m]); }, onend: () => { at = 0; draw(true); onend(); }, onfail: () => { missing.hidden = false; draw(); } }); line.go(); }
+      return;
+    }
     if (voice.holding(key())) { voice.seek(Math.max(0, tape.marks[i][0] - 0.05)); if (!voice.playing()) voice.play({ key: key() }); return; }
     voice.play({
       key: key(), file: tape.file, marks: tape.marks, from: i ? Math.max(0, tape.marks[i][0] - 0.05) : 0,
@@ -170,7 +175,8 @@ export function debriefPlayer(mission, { onturn = () => {}, onend = () => {} } =
     script);
   requestAnimationFrame(() => { box.seen = true; });
   resume = () => { if (box.isConnected) start(at); };
-  castReady.then(() => { const tape = Boolean(voice.tape(mission.id)); missing.hidden = tape; if (tape && innerWidth <= 900) script.open = false; draw(); });
+  const ready = () => { const heard = Boolean(voice.tape(mission)) || voice.canSpeak(); missing.hidden = heard; if (heard && innerWidth <= 900) script.open = false; draw(); };
+  castReady.then(() => host.watch(box, ready));
   draw();
   return { el: box, start };
 }

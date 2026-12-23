@@ -89,6 +89,31 @@ describe('in a browser', { skip: !playwright && 'Playwright isn\u2019t installed
     await p.fine(); await p.done();
   });
 
+  // Somebody edits a mission after it was recorded.
+  const reword = (page) => page.route('**/content/missions/support-reach.json', async (route) => {
+    const m = JSON.parse(readFileSync(`${ROOT}/content/missions/support-reach.json`, 'utf8')); m.debrief[0].say = 'These words were never recorded.';
+    await route.fulfill({ json: m });
+  });
+  test('a reworded mission is said live, with a voice for each speaker, and never with the old recording', async () => {
+    const p = await person({ tools: { talk: 1500 } }); const heard = [];
+    p.page.on('request', (r) => { if (r.url().endsWith('.mp3')) heard.push(r.url()); });
+    await reword(p.page); await p.go('mission-support-reach-learn', at('learn'));
+    await p.button('Play the conversation').click(); await p.button('Pause the conversation').waitFor();
+    const { spoke } = await p.log(); const turns = spoke[0].lines;
+    assert.equal(turns[0].text, 'These words were never recorded.'); assert.equal(new Set(turns.map((x) => x.voice)).size, 3);
+    await p.page.locator('.lines li:nth-child(4)[aria-current=true]').waitFor();
+    await p.button('Pause the conversation').click(); await p.button('Play the conversation').waitFor();
+    assert.deepEqual(heard, []);
+    await p.fine(); await p.done();
+  });
+  test('without live speech a reworded mission says it isn\u2019t recorded, and the words are there to read', async () => {
+    const p = await person({ tools: null });
+    await reword(p.page); await p.go('mission-support-reach-learn', at('learn'));
+    await p.page.getByText('The recording for this one isn\u2019t here yet.').waitFor();
+    await p.page.locator('.lines').getByText('These words were never recorded.').waitFor();
+    await p.fine(); await p.done();
+  });
+
   test('a real agent on the desk: tools work, limits refuse, approvals wait for a person', async () => {
     const p = await person({ tools: { calls: [['find_order', { query: 'L-2041' }], ['refund', { order: 'L-2041', amount: '18' }], ['refund', { order: 'L-2041', amount: '9999' }]] } });
     await p.go('sandbox-support-reach', at('rebuild', { config: { ...solved(), refund: 'ask' } }));

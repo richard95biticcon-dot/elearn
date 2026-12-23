@@ -11,7 +11,7 @@ import { load, index, catalog } from '../content.js';
 import { voice } from '../voice.js';
 import { store } from '../store.js';
 import { sampleCertificate } from './certificate.js';
-import { gatesFor } from './mission.js';
+import { gatesFor } from '../engine/gates.js';
 
 export async function homeView() {
   const [hero, ix, cat, first, desk] = await Promise.all([load('content/hero.json'), index(), catalog(), load('content/missions/support-reach.json'), load('content/desks/support.json')]);

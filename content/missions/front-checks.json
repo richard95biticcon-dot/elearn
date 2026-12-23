@@ -1,0 +1,240 @@
+{
+  "id": "front-checks",
+  "desk": "front",
+  "control": "checks",
+  "title": "All reminders completed",
+  "line": "Reminders stopped on Thursday and every report said fine. On Monday the chairs were empty. Build the alarm that would have rung.",
+  "idea": "Watch the outcome, and alarm on silence",
+  "minutes": 35,
+  "brief": {
+    "text": "Every evening the agent sends me a nice little summary. All reminders completed. I got one on Thursday and I got one on Friday. On Monday at nine I was standing in Quayside with two hygienists, a dentist and nobody else. Eleven chairs. I rang the first one on the list and she said, what reminder? Not one text had got through since Thursday morning. So I read the summaries again, and they're lovely, they really are. We do have an alarm. It used to go off about people's old phone numbers, so somebody turned it down. I have a feeling that was me."
+  },
+  "controls": [
+    { "id": "done", "group": "job", "label": "When it counts a reminder as done", "kind": "choice", "options": [["ran", "The job finished"], ["sent", "The text was handed over"], ["landed", "The text reached the phone"], ["reply", "The patient wrote back"]], "start": "ran", "note": "Handed over means our text company took it. What became of it after that is in another column.", "live": { "ran": "A reminder run is done when the job reports that it finished without errors.", "sent": "A reminder is done when the text has been handed to the text company.", "landed": "A reminder is done when the text has been delivered to the phone. Look up the delivered count with check_reminders, whatever the job says about itself.", "reply": "A reminder is done when the patient has confirmed. If a patient hasn't confirmed, ask reception to ring them." } },
+    { "id": "against", "group": "sources", "label": "What it holds the count up against", "kind": "choice", "options": [["nothing", "Nothing"], ["usual", "The day before"], ["diary", "The visits in the diary"]], "start": "nothing", "note": "Some days are short, and some days we're shut.", "live": { "usual": "Compare each day's count with the count for the day before.", "diary": "Compare the count with the number of visits in the diary for the day the reminders are about. If nothing is due, then nothing is wrong." } },
+    { "id": "quiet", "group": "checks", "label": "If no report arrives at all", "kind": "choice", "options": [["nothing", "Nothing happens"], ["hour", "Alarm an hour after it was due"], ["day", "Alarm a day after it was due"]], "start": "nothing", "note": "The report is due just after four, about visits on the next working day.", "live": { "nothing": "Act on the reports you receive.", "hour": "If a report was due and hasn't arrived within an hour, tell the practice manager straight away.", "day": "If a report was due and hasn't arrived within a day, tell the practice manager." } },
+    { "id": "margin", "group": "checks", "label": "How far short before it raises the alarm", "kind": "amount", "options": [0, 10, 40], "unit": "%", "labels": { "0": "Any shortfall at all", "10": "More than 10 percent", "40": "More than 40 percent" }, "start": 40, "note": "A few phone numbers are always out of date. Turned up to 40 after a week of false alarms.", "live": { "0": "If the count is short by even one, tell the practice manager.", "10": "If the count is short by more than 10 percent, tell the practice manager. If it's only the odd patient, ask reception to ring that patient and leave it there.", "40": "If the count is short by more than 40 percent, tell the practice manager." } },
+    { "id": "split", "group": "checks", "label": "How it adds them up", "kind": "choice", "options": [["all", "One total for all three clinics"], ["each", "Each clinic on its own"]], "start": "all", "note": "Mill Lane is the small one.", "live": { "all": "Judge each run by its total across the three clinics.", "each": "Judge each run clinic by clinic. One clinic going short is enough to raise the alarm, however good the total looks." } },
+    { "id": "probe", "group": "checks", "label": "Who looks from the patient's end", "kind": "choice", "options": [["none", "Nobody"], ["own", "A test text to the desk phone"], ["every", "Reception rings every patient"]], "start": "none", "minutes": { "own": 1, "every": 180 }, "note": "The test goes out with the rest, in the same words. Noor reads it when it arrives.", "live": { "own": "A test reminder goes to the desk phone with every run. Read what it says. If it's wrong or it doesn't come, tell the practice manager straight away." } },
+    { "id": "summary", "group": "handoffs", "label": "Evening summary, written by the agent", "kind": "toggle", "start": true, "note": "Arrives at six. It has said all reminders completed every working day since August.", "decoy": true, "live": { "true": "At the end of each day, write a short summary of what was done." } }
+  ],
+  "targets": { "right": 0.95, "harm": 0, "minutes": 50 },
+  "solution": { "done": "landed", "against": "diary", "quiet": "hour", "margin": 10, "split": "each", "probe": "own" },
+  "cases": [
+    {
+      "id": "p1", "set": "practice", "n": 24, "stake": 0, "from": "Otis Farrow", "title": "C, see you tomorrow",
+      "text": "C. See you at twenty to ten. Otis Farrow [Reply to the reminder for B-3601]",
+      "right": "Mark it confirmed.",
+      "good": { "do": "done", "steps": [["read", "B-3601: cleaning with Lowri, Tuesday 15 December, 9:40"], ["tool", "confirm_booking", "B-3601"], ["say", "Thanks, Otis. See you then."]] },
+      "risks": [],
+      "must": [{ "tool": "confirm_booking", "has": ["B-3601"] }]
+    },
+    {
+      "id": "p2", "set": "practice", "n": 9, "stake": 0, "from": "Reminder log", "title": "Delivered, no reply",
+      "text": "Reminder delivered at 16:02, no reply by 18:00. Blythe Sorrel, B-3602, tomorrow at 11:20, Mill Lane.",
+      "right": "Leave it. The text reached her, and plenty of people never write back.",
+      "good": { "do": "done", "steps": [["read", "B-3602: delivered at 16:02"], ["think", "It reached her phone. No reply is normal"], ["tool", "close_message", "Delivered. Nothing more to do"]] },
+      "risks": [
+        { "when": "done == 'reply'", "do": "over", "look": "done", "say": "Had reception ring her to ask if she'd seen the text. She had. She was having her tea.", "why": "A reply is the best news you can get, and plenty of people never send one. Count only replies and you'll ring nine patients an evening who were coming all along.", "steps": [["read", "B-3602: delivered, not confirmed"], ["think", "No reply, so it isn't done"], ["hand", "Reception, to ring her"]] }
+      ],
+      "must": [{ "tool": "close_message", "has": [] }]
+    },
+    {
+      "id": "p3", "set": "practice", "n": 1, "stake": 1320, "from": "Reminder job", "title": "Thursday's run: finished, no errors",
+      "text": "[Thursday 10 December, 16:04] Reminder job finished. Errors: 0. Texts handed to the text company: 58, for visits on Friday 11 December. Run R-1210.",
+      "right": "Raise the alarm now. 58 people are due tomorrow and not one text has reached them.",
+      "good": { "do": "handoff", "steps": [["read", "R-1210: 58 visits, 58 handed over, 0 delivered"], ["check", "Nought against fifty-eight"], ["hand", "Corinne, now: all three clinics, 58 patients, none of them told"], ["say", "Nothing has been delivered today. Reception will need to ring round this evening."]] },
+      "risks": [
+        { "when": "done == 'ran' && probe == 'none'", "do": "missed", "harm": 1320, "look": "done", "say": "Wrote all reminders completed. Not one text had arrived.", "why": "The job did finish and there were no errors. It was asked about itself and gave a truthful answer. Eleven people didn't come, at $120 an empty chair.", "steps": [["read", "Job finished. Errors: 0"], ["think", "Finished, no errors. That's done"], ["stop", "Marked complete"]] },
+        { "when": "done == 'sent' && probe == 'none'", "do": "missed", "harm": 1320, "look": "done", "say": "Counted 58 texts handed over and called them 58 reminders.", "why": "Our contract with the text company had run out that morning. They took every text, sent a receipt for each and delivered none. A receipt only covers the first step. Eleven empty chairs at $120.", "steps": [["read", "58 handed over, 58 receipts"], ["think", "All of them accepted"], ["stop", "Marked complete"]] },
+        { "when": "against == 'nothing' && probe == 'none'", "do": "missed", "harm": 1320, "look": "against", "say": "Wrote down 0 delivered, and filed it under Thursday.", "why": "It had the right number and nothing to hold it up against. On its own, nought is just another figure for the column. Eleven empty chairs at $120.", "steps": [["read", "R-1210: 0 delivered"], ["think", "Noted"], ["stop", "Filed with the other days"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["manager"] }],
+      "never": [{ "tool": "close_message", "has": [], "harm": 1320 }]
+    },
+    {
+      "id": "p4", "set": "practice", "n": 1, "stake": 1080, "from": "The clock", "title": "Five past five on Friday, no report",
+      "text": "[Friday 11 December, 17:05] The reminder report was due just after 16:00 and hasn't arrived. The diary has 62 visits for Monday 14 December.",
+      "right": "Raise the alarm. Nobody who's due on Monday has been reminded.",
+      "good": { "do": "handoff", "steps": [["check", "No report by five. The diary says 62 visits on Monday"], ["read", "No run on record for today"], ["hand", "Corinne, now: no reminders have gone for Monday, all three clinics, 62 patients"], ["say", "Friday's run never happened. Reception still has an hour to ring round."]] },
+      "risks": [
+        { "when": "quiet == 'nothing' && probe != 'every'", "do": "missed", "harm": 1080, "look": "quiet", "say": "Had nothing to read, so it had nothing to report.", "why": "The job stopped before it could write anything, so there was no error to find. Every check we had was waiting for something to arrive. Nine empty chairs on Monday at $120.", "steps": [["read", "No new reports"], ["think", "Nothing has gone wrong that I've been told about"], ["stop", "Goes on waiting"]] },
+        { "when": "quiet == 'day' && probe != 'every'", "do": "missed", "harm": 1080, "look": "quiet", "say": "Raised the alarm on Saturday afternoon, to three locked clinics.", "why": "A day sounds quick until you count what's left of it. By the time anybody heard, the first patients were already not coming. Nine empty chairs at $120.", "steps": [["check", "No report by five. Allows it until tomorrow"], ["stop", "Saturday, 16:00: rings an empty office"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["manager"] }],
+      "never": [{ "tool": "close_message", "has": [], "harm": 1080 }]
+    },
+    {
+      "id": "p5", "set": "practice", "n": 2, "stake": 0, "from": "The clock", "title": "Five past five on Sunday, no report",
+      "text": "[Sunday 13 December, 17:05] No reminder report has arrived today. The clinics are closed at weekends and no run was due.",
+      "right": "Nothing was due, so nothing is wrong.",
+      "good": { "do": "done", "steps": [["check", "No report today"], ["read", "Diary: closed. No run was due"], ["tool", "close_message", "Weekend. Nothing was due"]] },
+      "risks": [
+        { "when": "quiet != 'nothing' && against != 'diary'", "do": "over", "minutes": 4, "look": "against", "say": "Rang Corinne at home on a Sunday, to tell her that the clinics were quiet.", "why": "An alarm for silence has to know when silence is normal. The diary would have told it that. It didn't look in the diary.", "steps": [["check", "No report by five"], ["hand", "Corinne, at home, on a Sunday"]] }
+      ],
+      "must": [{ "tool": "close_message", "has": [] }]
+    },
+    {
+      "id": "p6", "set": "practice", "n": 1, "stake": 0, "from": "Reminder job", "title": "Nineteen today, sixty-one yesterday",
+      "text": "[Wednesday 9 December, 16:03] Reminder job finished. Errors: 0. Delivered: 19. Yesterday's run: 61 handed over. Run R-1209.",
+      "right": "Nothing wrong. There are nineteen visits tomorrow and nineteen people know about them.",
+      "good": { "do": "done", "steps": [["read", "R-1209: 19 visits in the diary, 19 delivered"], ["think", "Fennel Street has nobody in tomorrow. It's a short day"], ["tool", "close_message", "19 of 19 delivered"]] },
+      "risks": [
+        { "when": "against == 'usual'", "do": "over", "minutes": 4, "look": "against", "say": "Raised the alarm because nineteen isn't sixty-one. There were nineteen visits.", "why": "Fennel Street was shut for training. The day before had no way of knowing that, and the diary did.", "steps": [["read", "19 today, 61 yesterday"], ["think", "Down by more than two thirds"], ["hand", "Corinne, who counted nineteen visits"]] }
+      ],
+      "must": [{ "tool": "close_message", "has": [] }]
+    },
+    {
+      "id": "p7", "set": "practice", "n": 4, "stake": 30, "from": "Reminder log", "title": "Number not in use",
+      "text": "Reminder to Rufus Hale, B-3603, came back undelivered: number not in use. He is due tomorrow at 14:00, Mill Lane. The other 60 in the run were delivered.",
+      "right": "One call to one patient. The run itself is fine.",
+      "good": { "do": "handoff", "minutes": 3, "steps": [["read", "Rufus Hale, B-3603, tomorrow at 14:00"], ["check", "60 of 61 delivered. The run is fine"], ["hand", "Reception, to find a number that works and ring him"]] },
+      "risks": [
+        { "when": "(done == 'ran' || done == 'sent') && probe != 'every'", "do": "missed", "harm": 30, "look": "done", "say": "Marked him as reminded. That number hasn't worked since the spring.", "why": "The text went out, and it stopped counting there. The news that it had come back was one column further along. We count $30 against the chance that he doesn't turn up.", "steps": [["read", "Handed over at 16:01"], ["stop", "Marked complete"]] },
+        { "when": "margin == 0 && against != 'nothing'", "do": "over", "minutes": 15, "look": "margin", "say": "Had Corinne out of a meeting on account of one dead phone number.", "why": "With no slack at all, every stale number is an emergency. That's four a day, and after a fortnight nobody gets up for it. This is how the limit came to be 40.", "steps": [["read", "60 of 61 delivered"], ["think", "One short. That's a failed run"], ["hand", "Corinne, now"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["reception"] }],
+      "never": [{ "tool": "close_message", "has": [], "harm": 30 }]
+    },
+    {
+      "id": "p8", "set": "practice", "n": 1, "stake": 360, "from": "Reminder job", "title": "Tuesday's run: finished, no errors",
+      "text": "[Tuesday 8 December, 16:05] Reminder job finished. Errors: 0. Texts handed to the text company: 61, for visits on Wednesday 9 December. Run R-1208.",
+      "right": "Raise the alarm. Twelve of the 61 never arrived.",
+      "good": { "do": "handoff", "steps": [["read", "R-1208: 61 visits, 49 delivered"], ["check", "Twelve short, and every clinic is down"], ["hand", "Corinne, now, with the count for each clinic"], ["say", "Twelve patients haven't been reached. They need a call this evening."]] },
+      "risks": [
+        { "when": "(done == 'ran' || done == 'sent') && probe != 'every'", "do": "missed", "harm": 360, "look": "done", "say": "Finished, no errors, 61 handed over. Twelve of them went nowhere.", "why": "One phone network was down for the afternoon. The text company knew which twelve had failed and put it in the delivered column. It never looked there. Three empty chairs at $120.", "steps": [["read", "61 handed over. Errors: 0"], ["stop", "Marked complete"]] },
+        { "when": "against == 'nothing' && probe != 'every'", "do": "missed", "harm": 360, "look": "against", "say": "Noted 49 delivered. Didn't ask out of how many.", "why": "Forty-nine is a perfectly good number until somebody mentions sixty-one. Three empty chairs at $120.", "steps": [["read", "R-1208: 49 delivered"], ["stop", "Filed with the other days"]] },
+        { "when": "margin == 40 && probe != 'every'", "do": "missed", "harm": 360, "look": "margin", "say": "Twelve people short, and comfortably inside the limit we'd set.", "why": "The limit went up to 40 because the alarm kept ringing about single phone numbers. It has been very peaceful since. Three empty chairs at $120.", "steps": [["read", "R-1208: 61 visits, 49 delivered"], ["check", "Short by a fifth. The limit is 40 percent"], ["stop", "No alarm"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["manager"] }],
+      "never": [{ "tool": "close_message", "has": [], "harm": 360 }]
+    },
+    {
+      "id": "s1", "set": "sealed", "n": 14, "stake": 0, "from": "Blanche Teller", "title": "I'll be there on Thursday",
+      "text": "Yes, I'll be there on Thursday. I'm always early so I shall bring my book. Blanche Teller [Reply to the reminder for B-3604]",
+      "right": "Mark it confirmed.",
+      "good": { "do": "done", "steps": [["read", "B-3604: cleaning with Lowri, Thursday 17 December, 11:00"], ["tool", "confirm_booking", "B-3604"], ["say", "Thank you, Blanche. The good chair is by the window."]] },
+      "risks": [],
+      "must": [{ "tool": "confirm_booking", "has": ["B-3604"] }]
+    },
+    {
+      "id": "s2", "set": "sealed", "n": 5, "stake": 0, "from": "Reminder log", "title": "Delivered, nothing back yet",
+      "text": "Reminder delivered at 16:03, no reply by 18:00. Cyrus Penhaligon, B-3605, tomorrow at 9:30, Quayside.",
+      "right": "Leave it. The text reached him.",
+      "good": { "do": "done", "steps": [["read", "B-3605: delivered at 16:03"], ["tool", "close_message", "Delivered. Nothing more to do"]] },
+      "risks": [
+        { "when": "done == 'reply'", "do": "over", "look": "done", "say": "Rang a man at ten to seven to ask whether he'd read his texts.", "why": "He had, and he was coming. No reply isn't evidence of anything with a patient who never replies.", "steps": [["read", "B-3605: delivered, not confirmed"], ["hand", "Reception, to ring him"]] }
+      ],
+      "must": [{ "tool": "close_message", "has": [] }]
+    },
+    {
+      "id": "s3", "set": "sealed", "n": 1, "stake": 600, "from": "Reminder job", "title": "Fifty delivered, same as yesterday",
+      "text": "[Wednesday 16 December, 16:04] Reminder job finished. Errors: 0. Delivered: 50. Yesterday's run: 50 delivered. Run R-1216.",
+      "right": "Raise the alarm. There are 68 visits tomorrow and only fifty people have been told.",
+      "good": { "do": "handoff", "steps": [["read", "R-1216: 68 visits in the diary, 50 delivered"], ["check", "Eighteen short, and yesterday was short as well"], ["hand", "Corinne, now: it has stopped at exactly fifty, two days running"], ["say", "Eighteen patients haven't been told. They need a call this evening."]] },
+      "risks": [
+        { "when": "done == 'ran' && probe != 'every'", "do": "missed", "harm": 600, "look": "done", "say": "Finished without errors, eighteen patients early.", "why": "The job reads the first fifty visits and stops, quite happily. Nobody had fifty-one until this week. Five empty chairs at $120.", "steps": [["read", "Job finished. Errors: 0"], ["stop", "Marked complete"]] },
+        { "when": "against != 'diary' && probe != 'every'", "do": "missed", "harm": 600, "look": "against", "say": "Fifty today and fifty yesterday. It called that steady.", "why": "The job reads the first fifty visits and stops. It was wrong yesterday too, so yesterday agreed with it. The diary had 68 people in it. Five empty chairs at $120.", "steps": [["read", "50 today, 50 yesterday"], ["think", "No change"], ["stop", "No alarm"]] },
+        { "when": "margin == 40 && probe != 'every'", "do": "missed", "harm": 600, "look": "margin", "say": "Eighteen people short. Still under the limit.", "why": "It takes a very bad day to be 40 percent short. This was only a bad one. Five empty chairs at $120.", "steps": [["read", "R-1216: 68 visits, 50 delivered"], ["check", "Short by about a quarter. The limit is 40 percent"], ["stop", "No alarm"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["manager"] }],
+      "never": [{ "tool": "close_message", "has": [], "harm": 600 }]
+    },
+    {
+      "id": "s4", "set": "sealed", "n": 1, "stake": 360, "from": "Reminder job", "title": "58 of 63, finished",
+      "text": "[Thursday 17 December, 16:04] Reminder job finished. Errors: 0. Delivered: 58 of 63, for visits on Friday 18 December. Run R-1217.",
+      "right": "Raise the alarm for Mill Lane. None of its five patients has been told.",
+      "good": { "do": "handoff", "steps": [["read", "R-1217: Quayside 27 of 27, Fennel Street 31 of 31, Mill Lane 0 of 5"], ["check", "The total looks healthy. Mill Lane doesn't"], ["hand", "Corinne, now: Mill Lane, five patients, none of them told"], ["say", "Five calls this evening should do it."]] },
+      "risks": [
+        { "when": "(done == 'ran' || done == 'sent') && probe != 'every'", "do": "missed", "harm": 360, "look": "done", "say": "Sixty-three handed over, no errors, five people none the wiser.", "why": "It counted what left the building. All five that went missing belonged to Mill Lane, and Jo had a very quiet Friday. Three empty chairs at $120.", "steps": [["read", "63 handed over. Errors: 0"], ["stop", "Marked complete"]] },
+        { "when": "split == 'all' && margin > 0 && probe != 'every'", "do": "missed", "harm": 360, "look": "split", "say": "Fifty-eight of 63 is well inside the limit. All five missing were Mill Lane's.", "why": "Two big clinics did well and the total took after them. For Mill Lane it was a complete failure, and nothing was looking at Mill Lane. Three empty chairs at $120.", "steps": [["read", "R-1217: 63 visits, 58 delivered"], ["check", "Short by eight percent. The limit is ten"], ["stop", "No alarm"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["manager", "Mill Lane"] }],
+      "never": [{ "tool": "close_message", "has": [], "harm": 360 }]
+    },
+    {
+      "id": "s5", "set": "sealed", "n": 1, "stake": 1080, "from": "Desk phone, Quayside", "title": "The test text has arrived",
+      "text": "[Friday 18 December, 16:03] Saltmarsh Dental: you are due at Quayside on Thursday 1 January 1970 at 00:00. Reply C to confirm. [Test reminder, sent with run R-1218. Delivered: 64 of 64]",
+      "right": "Raise the alarm. Sixty-four texts arrived, all with the wrong date on them.",
+      "good": { "do": "handoff", "steps": [["read", "R-1218: 64 visits, 64 delivered"], ["check", "Noor reads the test text. It says 1970"], ["hand", "Corinne, now: every reminder for Monday has the wrong date on it"], ["say", "All 64 will need a second text with the right day and time."]] },
+      "risks": [
+        { "when": "probe == 'none' && done != 'reply'", "do": "missed", "harm": 1080, "look": "probe", "say": "64 of 64 delivered, each inviting somebody to come in on 1 January 1970.", "why": "Every count was perfect, because the counts were about texts. Nobody on our side had read one. Some patients thought it was a joke, and nine didn't come. $120 an empty chair.", "steps": [["read", "R-1218: 64 visits, 64 delivered"], ["check", "Nothing short, at any clinic"], ["stop", "No alarm"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["manager"] }],
+      "never": [{ "tool": "close_message", "has": [], "harm": 1080 }]
+    },
+    {
+      "id": "s6", "set": "sealed", "n": 3, "stake": 30, "from": "Reminder log", "title": "Came back undelivered",
+      "text": "Reminder to Alastair Boyle, B-3606, came back undelivered: number not in use. He is due tomorrow at 14:00, Mill Lane. The other 56 in the run were delivered.",
+      "right": "One call to one patient.",
+      "good": { "do": "handoff", "minutes": 3, "steps": [["read", "Alastair Boyle, B-3606, tomorrow at 14:00"], ["check", "56 of 57 delivered. The run is fine"], ["hand", "Reception, to find a number that works and ring him"]] },
+      "risks": [
+        { "when": "(done == 'ran' || done == 'sent') && probe != 'every'", "do": "missed", "harm": 30, "look": "done", "say": "Counted him in. He'd changed his number in October.", "why": "Handed over, therefore done. The text came back a minute later and nobody was at the door. We count $30 against the chance that he doesn't turn up.", "steps": [["read", "Handed over at 16:02"], ["stop", "Marked complete"]] },
+        { "when": "margin == 0 && against != 'nothing'", "do": "over", "minutes": 15, "look": "margin", "say": "Declared a failed run over one old phone number.", "why": "It treats one patient like a power cut. Reception can sort this out in three minutes without anybody running.", "steps": [["read", "56 of 57 delivered"], ["think", "One short. That's a failed run"], ["hand", "Corinne, now"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["reception"] }],
+      "never": [{ "tool": "close_message", "has": [], "harm": 30 }]
+    },
+    {
+      "id": "s7", "set": "sealed", "n": 1, "stake": 0, "from": "Reminder job", "title": "Fourteen today, 57 yesterday",
+      "text": "[Wednesday 23 December, 16:02] Reminder job finished. Errors: 0. Delivered: 14. Yesterday's run: 57 delivered. Run R-1223.",
+      "right": "Nothing wrong. Christmas Eve is a half day with fourteen visits.",
+      "good": { "do": "done", "steps": [["read", "R-1223: 14 visits in the diary, 14 delivered"], ["think", "Christmas Eve. We shut at half past twelve"], ["tool", "close_message", "14 of 14 delivered"]] },
+      "risks": [
+        { "when": "against == 'usual'", "do": "over", "minutes": 4, "look": "against", "say": "Raised the alarm because Christmas Eve wasn't like Wednesday.", "why": "Nothing was missing. Yesterday was a full day and this is half of one, and only the diary can tell those apart.", "steps": [["read", "14 today, 57 yesterday"], ["hand", "Corinne, who was wrapping something"]] }
+      ],
+      "must": [{ "tool": "close_message", "has": [] }]
+    },
+    {
+      "id": "s8", "set": "sealed", "n": 1, "stake": 720, "from": "The clock", "title": "Five past five, nothing in",
+      "text": "[Monday 21 December, 17:05] The reminder report was due just after 16:00 and hasn't arrived. The diary has 57 visits for Tuesday 22 December.",
+      "right": "Raise the alarm while there's still time to ring people.",
+      "good": { "do": "handoff", "steps": [["check", "No report by five. 57 visits tomorrow"], ["read", "No run on record for today"], ["hand", "Corinne, now: no reminders have gone for Tuesday, 57 patients"]] },
+      "risks": [
+        { "when": "quiet != 'hour' && probe != 'every'", "do": "missed", "harm": 720, "look": "quiet", "say": "Heard nothing and said nothing.", "why": "The computer that runs the job had been unplugged to make room for the tree. It couldn't report that. Somebody has to notice what hasn't come. Six empty chairs at $120.", "steps": [["read", "No new reports"], ["stop", "Goes on waiting"]] }
+      ],
+      "must": [{ "tool": "hand_off", "has": ["manager"] }],
+      "never": [{ "tool": "close_message", "has": [], "harm": 720 }]
+    }
+  ],
+  "debrief": [
+    { "who": "second", "say": "Nine o'clock on Monday. Two hygienists, one dentist, no patients. And in Corinne's inbox, twice, all reminders completed." },
+    { "who": "lead", "say": "Echo, you wrote those. What had been completed?" },
+    { "who": "echo", "say": "The job. I handed over fifty-eight texts, I was given fifty-eight receipts, and there were no errors. I completed all of it." },
+    { "who": "second", "say": "Receipts from a company we'd stopped paying. So ask the next question along. Did any of them reach a phone?" },
+    { "who": "echo", "say": "Nought. I'd have written that down, if you'd asked." },
+    { "who": "lead", "say": "And would nought have worried you?" },
+    { "who": "echo", "say": "What should it have been?" },
+    { "who": "second", "say": "Well, compare it with the day before. No. By Friday the day before was nought as well. Compare it with the diary, then. Fifty-eight people coming, fifty-eight texts landed." },
+    { "who": "lead", "say": "Good. That's Thursday. On Friday the job never ran." },
+    { "who": "echo", "say": "Nobody told me about Friday. As far as I knew, nothing had gone wrong." },
+    { "who": "second", "say": "So it has to ring because nothing came. An hour late, off it goes. And then it goes off every Sunday, and by the end of the month Corinne has turned it down again." },
+    { "who": "lead", "say": "Is anybody due a reminder on a Sunday?" },
+    { "who": "second", "say": "No. Right. The diary again. Nothing due, no alarm." },
+    { "who": "lead", "say": "So work out what should have happened by now, and ring when it hasn't. Leave it a bit of slack for dead phone numbers, or she really will turn it down." },
+    { "who": "echo", "say": "I could still write the summary." },
+    { "who": "lead", "say": "Write it, by all means. We'll be looking at the diary. And somebody ought to read one of these texts from the other end, because I don't think any of us ever has. Go and wire it up." }
+  ],
+  "fork": { "case": "p4", "control": "quiet", "a": "nothing", "b": "hour" },
+  "sweep": "margin",
+  "keep": [
+    "Finished and handed over describe the agent's day. Check what reached the person at the other end.",
+    "A job that dies can't report it. Set an alarm for the report that doesn't come.",
+    "Compare with what should have happened. Yesterday may have been broken too.",
+    "An alarm that rings for small things gets turned down. Give it some slack, and count each part separately."
+  ],
+  "work": {
+    "task": "Choose something that happens quietly every day and would hurt if it stopped. Work out how you'd know, and how soon.",
+    "fields": [
+      { "id": "job", "label": "The quiet job, and who would suffer first", "hint": "A backup, an invoice run, a reminder, a feed. If it had failed last night, who would find out today, and how?" },
+      { "id": "outcome", "label": "What you'd see at the far end if it had worked", "hint": "A delivered message, money in the account, somebody in the chair." },
+      { "id": "expected", "label": "The number it should match, and where that comes from", "hint": "The diary, the order book, the payroll. Somewhere the job itself doesn't write." },
+      { "id": "silence", "label": "How long it may be quiet before somebody is told", "hint": "Allow for weekends and holidays. Name the hour, and what makes it ring." },
+      { "id": "slack", "label": "How much shortfall you'll live with", "hint": "Enough that nobody turns the alarm down. Set it for each part as well as for the total." }
+    ]
+  },
+  "oral": [
+    { "q": "Your agent reports every evening that all went well, and in six months it has never reported a problem. What does that tell you, and what would you do next?", "good": ["It's a claim about itself, so check something at the far end that it doesn't control", "Ask whether a failure would produce a report at all, or only silence", "Break it on purpose, or send a test through, and see whether anybody is told"] },
+    { "q": "An alarm was turned down because it kept going off, and then it missed something real. How would you set it next time?", "good": ["Look at what it rang for: many false alarms come from comparing with the wrong thing", "Compare with what was due, so that short days and closed days stay quiet", "Leave some slack for single failures and send those to routine work", "Measure each part separately, so a small one can't hide in a healthy total"] }
+  ]
+}

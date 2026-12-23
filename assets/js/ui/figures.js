@@ -18,7 +18,7 @@ export function forkFigure(mission) {
   return h('div', { class: 'figure' },
     h('h3', null, `The same message, with one control changed`),
     h('div', { class: 'fork' },
-      h('header', null, h('b', null, c.title), h('br'), `${c.from}: \u201c${c.text.length > 190 ? `${c.text.slice(0, c.text.lastIndexOf(' ', 185))}\u2026` : c.text}\u201d`),
+      h('header', null, h('b', null, c.title), h('br'), `${c.from}: \u201c${c.text.length > 420 ? `${c.text.slice(0, c.text.lastIndexOf(' ', 400))}\u2026` : c.text}\u201d`),
       [f.a, f.b].map((v) => h('div', { class: 'path' }, h('h4', null, `${control.label}: ${labelFor(control, v)}`), trace(run(v))))));
 }
 

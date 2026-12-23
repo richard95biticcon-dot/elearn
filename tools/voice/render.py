@@ -1,5 +1,6 @@
 """Renders the studio narration.
 
+    python tools/voice/render.py --all                      renders whatever is new or reworded
     python tools/voice/render.py support-reach growth-job   renders those missions
     python tools/voice/render.py --samples                  renders the cast samples
     python tools/voice/render.py --index                    rebuilds assets/audio/index.json
@@ -92,11 +93,33 @@ def pause_for(turn, nxt):
     return 0.26 if turn['say'].rstrip().endswith('?') else 0.34
 
 
+def fingerprint(text):
+    """The same sum as assets/js/engine/words.js, so the page can tell when a recording is out of date."""
+    n = 2166136261
+    for b in text.encode('utf-8'): n = ((n ^ b) * 16777619) & 0xFFFFFFFF
+    return f'{n:08x}'
+
+
+def words(m):
+    return {'said': fingerprint('\n'.join([m['brief']['text']] + [f"{t['who']}: {t['say']}" for t in m.get('debrief') or []])),
+            'asked': fingerprint('\n'.join(o['q'] for o in m['oral'])),
+            'cast': fingerprint(json.dumps(CAST, sort_keys=True))}
+
+
+def everything():
+    for f in sorted((ROOT / 'content/missions').glob('*.json')) + sorted((ROOT / 'content/checkrides').glob('*.json')):
+        old = OUT / 'marks' / f.name
+        was = json.load(open(old)) if old.exists() else {}
+        now = words(json.load(open(f)))
+        if any(was.get(k) != v for k, v in now.items()): mission(f.stem)
+    index()
+
+
 def mission(mid):
     p = ROOT / 'content/missions' / f'{mid}.json'
     if not p.exists(): p = ROOT / 'content/checkrides' / f'{mid}.json'
     m = json.load(open(p)); desk = json.load(open(ROOT / 'content/desks' / f"{m['desk']}.json"))
-    info = {}
+    info = words(m)
     staff = desk['staff']['voice']
     brief = [(say(m['brief']['text'], staff), 0.8)]
     asked = [(say(o['q'], 'examiner'), 0.8) for o in m['oral']]
@@ -119,7 +142,7 @@ def mission(mid):
             info[lead['id']] = {'t': marks, 'len': round(len(a) / SR, 2)}
     (OUT / 'marks').mkdir(parents=True, exist_ok=True)
     json.dump(info, open(OUT / 'marks' / f'{mid}.json', 'w'), separators=(',', ':'))
-    print(mid, {k: v['len'] for k, v in info.items()}, flush=True)
+    print(mid, {k: v['len'] for k, v in info.items() if isinstance(v, dict)}, flush=True)
 
 
 def samples():
@@ -138,6 +161,7 @@ def index():
 
 if __name__ == '__main__':
     for arg in sys.argv[1:]:
-        if arg == '--samples': samples()
+        if arg == '--all': everything()
+        elif arg == '--samples': samples()
         elif arg == '--index': index()
         else: mission(arg)

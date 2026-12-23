@@ -2,6 +2,13 @@
  "order": ["support","growth","finance","research","engineering","front"],
  "controls": ["job","sources","reach","checks","handoffs"],
  "desks": {
+  "claims": {
+   "id": "claims",
+   "name": "Claims intake",
+   "company": "Fairlead Mutual",
+   "about": "A mutual that insures nine thousand small boats. Six claims handlers, and about 70 messages a day in the week after a gale.",
+   "staff": {"name":"Oriel","role":"Claims lead","voice":"staff-claims"}
+  },
   "engineering": {
    "id": "engineering",
    "name": "Engineering desk",
@@ -9,12 +16,26 @@
    "about": "Stock-keeping software for small shops: booksellers, hardware shops, a place that only sells lamps. Nine people, 1,900 shops, about 60 changes a day.",
    "staff": {"name":"Imre","role":"On-call engineer","voice":"staff-engineering"}
   },
+  "finance": {
+   "id": "finance",
+   "name": "Finance desk",
+   "company": "Brackwater Haulage",
+   "about": "A regional haulage firm: 60 lorries, two depots and a workshop. About 90 supplier invoices a day.",
+   "staff": {"name":"Halina","role":"Accounts payable lead","voice":"staff-finance"}
+  },
   "front": {
    "id": "front",
    "name": "Front desk",
    "company": "Saltmarsh Dental",
    "about": "Three dental clinics, Quayside, Fennel Street and Mill Lane, sharing one booking system. Nineteen people, about 150 messages a day.",
    "staff": {"name":"Corinne","role":"Practice manager","voice":"staff-front"}
+  },
+  "grants": {
+   "id": "grants",
+   "name": "Grants desk",
+   "company": "Wexcombe Council",
+   "about": "Grants of up to $3,000 for local groups. One grants officer, a panel that meets once a month, and about 35 requests a day in December.",
+   "staff": {"name":"Maeve","role":"Grants officer","voice":"staff-grants"}
   },
   "growth": {
    "id": "growth",
@@ -91,6 +112,60 @@
    "idea": "Read the version you run",
    "minutes": 35
   },
+  "finance-checks": {
+   "id": "finance-checks",
+   "desk": "finance",
+   "control": "checks",
+   "title": "Paid, and paid again",
+   "line": "An invoice went out twice, so they blocked repeats. Now it refuses to pay for the truck wash, and it still pays twice.",
+   "idea": "One payment, one name",
+   "minutes": 35
+  },
+  "finance-handoffs": {
+   "id": "finance-handoffs",
+   "desk": "finance",
+   "control": "handoffs",
+   "title": "The approver is on a plane",
+   "line": "Month end, and the finance director is in the air. No answer counts as a yes, so she has approved everything since eight.",
+   "idea": "What silence means",
+   "minutes": 35
+  },
+  "finance-job": {
+   "id": "finance-job",
+   "desk": "finance",
+   "control": "job",
+   "title": "Pay the invoices",
+   "line": "That was the whole brief. It paid for tyres that never came, and stopped the fuel bill over two cents.",
+   "idea": "Rules, judgment and people",
+   "minutes": 35
+  },
+  "finance-reach": {
+   "id": "finance-reach",
+   "desk": "finance",
+   "control": "reach",
+   "title": "Our bank details have changed",
+   "line": "The email was polite, and very nearly from the right address. The agent wrote back to ask if it was genuine. It was told yes.",
+   "idea": "Never both keys in one pair of hands",
+   "minutes": 35
+  },
+  "finance-sources": {
+   "id": "finance-sources",
+   "desk": "finance",
+   "control": "sources",
+   "title": "Lorry 27, sold and still running",
+   "line": "Two systems disagree about the same lorry. Someone told the agent to believe the latest edit and tidy up the other. Now they agree.",
+   "idea": "One owner for every fact",
+   "minutes": 35
+  },
+  "front-checks": {
+   "id": "front-checks",
+   "desk": "front",
+   "control": "checks",
+   "title": "All reminders completed",
+   "line": "Reminders stopped on Thursday and every report said fine. On Monday the chairs were empty. Build the alarm that would have rung.",
+   "idea": "Watch the outcome, and alarm on silence",
+   "minutes": 35
+  },
   "front-job": {
    "id": "front-job",
    "desk": "front",
@@ -98,6 +173,15 @@
    "title": "Everything is a cleaning",
    "line": "A cracked tooth was booked in for a polish. Give the agent somewhere to put what it can't place, without burying reception.",
    "idea": "An unsure lane, priced by the mix-up",
+   "minutes": 35
+  },
+  "front-reach": {
+   "id": "front-reach",
+   "desk": "front",
+   "control": "reach",
+   "title": "One sick note, three clinics",
+   "line": "A dentist had flu. The agent moved every appointment in three clinics and texted everybody. Decide how far one instruction can travel.",
+   "idea": "Small batches, a real look, a way back",
    "minutes": 35
   },
   "front-sources": {
@@ -254,6 +338,26 @@
    "line": "A seaside hotel with one man awake in it. Its agent has already let a stranger into a room. Settle the desk before morning.",
    "idea": "Run a desk you've never seen",
    "minutes": 25,
+   "checkride": true
+  },
+  "level2-claims": {
+   "id": "level2-claims",
+   "desk": "claims",
+   "control": "all",
+   "title": "After the gale",
+   "line": "Two hundred boats damaged in one night. The claims agent is quick, expensive and wrong, and every fix so far has only added to the bill.",
+   "idea": "Controls that lean on each other",
+   "minutes": 35,
+   "checkride": true
+  },
+  "level3-grants": {
+   "id": "level3-grants",
+   "desk": "grants",
+   "control": "all",
+   "title": "Fixed four times already",
+   "line": "Four people have already put this grants desk right. Find what's still wrong with it, and leave it fit to run on its own.",
+   "idea": "Audit somebody else's agent",
+   "minutes": 40,
    "checkride": true
   }
  }

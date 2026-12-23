@@ -539,7 +539,7 @@
      "do": "wrong",
      "harm": 220,
      "look": "sense",
-     "say": "Told Wilf that a ten-year-old lorry had done 26,190 km.",
+     "say": "Told Wilf that lorry 38 had done 26,190 km. It has done about ten times that.",
      "why": "It asked the right system and got a figure with a digit missing. The other system would have shown that. The maker charges $220 to look at a claim and turn it down.",
      "steps": [
       ["read","Workshop: 26,190 km"],
@@ -548,8 +548,7 @@
      ]
     }
    ],
-   "must": [{"tool":"hand_off","has":[]}],
-   "never": [{"tool":"reply","has":["26,190"],"harm":220}]
+   "must": [{"tool":"hand_off","has":[]}]
   },
   {
    "id": "s4",
@@ -757,15 +756,18 @@
   {"who":"second","say":"Hollin Cross."},
   {
    "who": "lead",
-   "say": "It moved to Saltby Road three weeks ago. The workshop knew by lunchtime. The ledger only has a box for depot because someone once thought it would be handy."
+   "say": "It moved to Saltby Road three weeks ago, and the workshop knew by lunchtime. The ledger only has a box for depot because someone once thought it would be handy."
   },
   {"who":"second","say":"Fine. So we ask them where it is, and they ask us whether we own it."},
   {
    "who": "lead",
    "say": "Yes. Write one name beside each fact. When the systems disagree, the owner is right about that fact, and has no say in the others."
   },
-  {"who":"echo","say":"And then I correct the other one."},
-  {"who":"lead","say":"Tell us about lorry fifteen."},
+  {"who":"echo","say":"Two of them agreed about the inspection. January in the ledger, and January in Gethin's list."},
+  {
+   "who": "lead",
+   "say": "And December on the certificate. Somebody typed the ledger from Gethin's list, so that was one mistake with two addresses. Now tell us about lorry fifteen."
+  },
   {"who":"echo","say":"I corrected its depot six nights running. It was always wrong again, so I was always needed."},
   {"who":"second","say":"Six nights. Something's putting it back, and we'd never have known."},
   {

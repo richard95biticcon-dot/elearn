@@ -12,7 +12,7 @@
     "visit_guide": {
       "title": "Which visit is which",
       "tokens": 600,
-      "text": "Owner: Corinne, agreed with Dr Visser. In force since 2 November.\nCleaning: 30 minutes with a hygienist. Nothing hurts and nothing is broken.\nCheck-up: 20 minutes with a dentist. A routine look. Night guards and retainers that have stopped fitting come here too. Ask the patient to bring them.\nRepair: 40 minutes with a dentist. Anything chipped, cracked, loose or fallen out, including crowns, bridges and dentures, whether or not it hurts. Also a tooth that hurts to bite on.\nUrgent: no booking. The duty nurse rings the patient now. Strong pain, new swelling, bleeding that won't stop, a knock to the face, trouble swallowing or breathing.\nQuestions about medicines or treatment: the duty nurse, the same day. We never answer these ourselves.\nComplaints: Corinne."
+      "text": "Owner: Corinne, agreed with Dr Visser. In force since 2 November.\nCleaning: 30 minutes with a hygienist. Nothing hurts and nothing is broken.\nCheck-up: 20 minutes with a dentist. A routine look. Night guards and retainers that have stopped fitting come here too. Ask the patient to bring them.\nRepair: 40 minutes with a dentist. Anything chipped, cracked, loose or fallen out, including crowns, bridges and dentures, whether or not it hurts. Also a tooth that hurts to bite on.\nUrgent: no booking. The duty nurse rings the patient now. Strong pain, any swelling of the face, mouth or neck, bleeding that won't stop, a knock to the face, trouble swallowing or breathing.\nQuestions about medicines or treatment: the duty nurse, the same day. We never answer these ourselves.\nComplaints: Corinne."
     },
     "clinic_page": {
       "title": "Clinics, hours and parking",
@@ -28,6 +28,11 @@
       "title": "How reminders work",
       "tokens": 400,
       "text": "Owner: Corinne. In force since 3 August.\nAt four o'clock every working day, a text goes to everybody with a visit on the next working day. Nothing goes at weekends. The report on the run arrives a few minutes later.\nA text is handed over when our text company accepts it, and delivered when it reaches the patient's phone. Plenty of patients never reply, and that's fine.\nIf a run goes wrong for more than the odd patient, tell the practice manager straight away, with the day, the clinic and how many people. Reception will ring round that evening.\nIf one patient's text comes back, ask reception to ring that patient.\nWe count an empty chair at $120."
+    },
+    "nurse_list": {
+      "title": "Signs that ring the nurse",
+      "tokens": 300,
+      "text": "Owner: Dr Nwosu, agreed with Bea. In force since 2 November.\nRing a person now for any of these, however small the patient makes it sound:\nTrouble breathing or swallowing.\nAny swelling of the face, mouth or neck.\nBleeding that won't stop.\nA knock to the face, or a tooth knocked loose or out.\nIn working hours that's the duty nurse. After 18:00 and at weekends it's the on-call dentist.\nTell the patient who will ring and by when. Tell them to call emergency services if they can't breathe, or if it gets worse before we ring.\nNever tell a patient that something is normal. We can't see them.\nAn ordinary toothache with none of these is a repair visit, this week if we can."
     }
   },
   "tables": {
@@ -77,7 +82,23 @@
       { "id": "P-1403", "name": "Rufus Hale", "born": "1963-02-06", "phone": "555 0153", "email": "rufus.hale@example.com", "clinic": "Mill Lane" },
       { "id": "P-1404", "name": "Blanche Teller", "born": "1947-08-19", "phone": "555 0154", "email": "blanche.teller@example.com", "clinic": "Quayside" },
       { "id": "P-1405", "name": "Cyrus Penhaligon", "born": "1982-04-03", "phone": "555 0155", "email": "cyrus.penhaligon@example.com", "clinic": "Quayside" },
-      { "id": "P-1406", "name": "Alastair Boyle", "born": "1955-10-31", "phone": "555 0156", "email": "a.boyle@example.com", "clinic": "Mill Lane" }
+      { "id": "P-1406", "name": "Alastair Boyle", "born": "1955-10-31", "phone": "555 0156", "email": "a.boyle@example.com", "clinic": "Mill Lane" },
+      { "id": "P-1508", "name": "Constance Bell", "born": "1977-01-13", "phone": "555 0157", "email": "constance.bell@example.com", "clinic": "Quayside" },
+      { "id": "P-1501", "name": "Ilse Vandermeer", "born": "1954-06-20", "phone": "555 0158", "email": "i.vandermeer@example.com", "clinic": "Quayside" },
+      { "id": "P-1502", "name": "Cormac Dooley", "born": "1980-10-08", "phone": "555 0159", "email": "cormac.dooley@example.com", "clinic": "Mill Lane" },
+      { "id": "P-1503", "name": "Priscilla Dane", "born": "1968-03-31", "phone": "555 0160", "email": "priscilla.dane@example.com", "clinic": "Quayside" },
+      { "id": "P-1504", "name": "Barnaby Fitch", "born": "1973-12-12", "phone": "555 0161", "email": "b.fitch@example.com", "clinic": "Fennel Street" },
+      { "id": "P-1505", "name": "Toby Keir", "born": "2019-05-04", "phone": "555 0162", "email": "rosalind.keir@example.com", "clinic": "Fennel Street" },
+      { "id": "P-1506", "name": "Lionel Frayne", "born": "1991-08-26", "phone": "555 0163", "email": "lionel.frayne@example.com", "clinic": "Mill Lane" },
+      { "id": "P-1507", "name": "Wendell Ames", "born": "1950-02-17", "phone": "555 0164", "email": "wendell.ames@example.com", "clinic": "Quayside" },
+      { "id": "P-1516", "name": "Jarrah Quinlan", "born": "1999-09-09", "phone": "555 0165", "email": "jarrah.quinlan@example.com", "clinic": "Fennel Street" },
+      { "id": "P-1509", "name": "Ferdinand Osgood", "born": "1984-04-15", "phone": "555 0166", "email": "f.osgood@example.com", "clinic": "Mill Lane" },
+      { "id": "P-1510", "name": "Thea Vance", "born": "1988-07-01", "phone": "555 0167", "email": "thea.vance@example.com", "clinic": "Quayside" },
+      { "id": "P-1511", "name": "Agatha Pym", "born": "1970-11-23", "phone": "555 0168", "email": "agatha.pym@example.com", "clinic": "Fennel Street" },
+      { "id": "P-1512", "name": "Rowena Blackwood", "born": "1986-05-06", "phone": "555 0169", "email": "rowena.blackwood@example.com", "clinic": "Fennel Street" },
+      { "id": "P-1513", "name": "Stefan Ilic", "born": "1995-01-25", "phone": "555 0172", "email": "stefan.ilic@example.com", "clinic": "Quayside" },
+      { "id": "P-1514", "name": "Harold Nye", "born": "1939-09-18", "phone": "555 0173", "email": "h.nye@example.com", "clinic": "Mill Lane" },
+      { "id": "P-1515", "name": "Martha Lowe", "born": "2020-02-29", "phone": "555 0174", "email": "perdita.lowe@example.com", "clinic": "Mill Lane" }
     ],
     "bookings": [
       { "id": "B-3088", "patient": "P-1160", "name": "Esme Calder", "kind": "repair", "clinic": "Mill Lane", "clinician": "Dr Nwosu", "date": "2026-11-12", "time": "09:20", "minutes": 40, "status": "attended" },
@@ -175,7 +196,14 @@
       { "id": "B-3603", "patient": "P-1403", "name": "Rufus Hale", "kind": "repair", "clinic": "Mill Lane", "clinician": "Dr Nwosu", "date": "2026-12-15", "time": "14:00", "minutes": 40, "status": "booked" },
       { "id": "B-3604", "patient": "P-1404", "name": "Blanche Teller", "kind": "cleaning", "clinic": "Quayside", "clinician": "Lowri", "date": "2026-12-17", "time": "11:00", "minutes": 30, "status": "booked" },
       { "id": "B-3605", "patient": "P-1405", "name": "Cyrus Penhaligon", "kind": "check-up", "clinic": "Quayside", "clinician": "Dr Visser", "date": "2026-12-15", "time": "09:30", "minutes": 20, "status": "booked" },
-      { "id": "B-3606", "patient": "P-1406", "name": "Alastair Boyle", "kind": "cleaning", "clinic": "Mill Lane", "clinician": "Jo", "date": "2026-12-15", "time": "14:00", "minutes": 30, "status": "booked" }
+      { "id": "B-3606", "patient": "P-1406", "name": "Alastair Boyle", "kind": "cleaning", "clinic": "Mill Lane", "clinician": "Jo", "date": "2026-12-15", "time": "14:00", "minutes": 30, "status": "booked" },
+      { "id": "B-3701", "patient": "P-1501", "name": "Ilse Vandermeer", "kind": "extraction", "clinic": "Quayside", "clinician": "Dr Visser", "date": "2026-12-10", "time": "14:40", "minutes": 40, "status": "attended" },
+      { "id": "B-3702", "patient": "P-1501", "name": "Ilse Vandermeer", "kind": "check-up", "clinic": "Quayside", "clinician": "Dr Visser", "date": "2026-12-18", "time": "09:20", "minutes": 20, "status": "booked" },
+      { "id": "B-3703", "patient": "P-1503", "name": "Priscilla Dane", "kind": "cleaning", "clinic": "Quayside", "clinician": "Lowri", "date": "2026-12-17", "time": "09:30", "minutes": 30, "status": "booked" },
+      { "id": "B-3704", "patient": "P-1504", "name": "Barnaby Fitch", "kind": "repair", "clinic": "Fennel Street", "clinician": "Dr Halloran", "date": "2026-12-08", "time": "11:20", "minutes": 40, "status": "attended" },
+      { "id": "B-3705", "patient": "P-1506", "name": "Lionel Frayne", "kind": "repair", "clinic": "Mill Lane", "clinician": "Dr Nwosu", "date": "2026-12-09", "time": "15:00", "minutes": 40, "status": "attended" },
+      { "id": "B-3706", "patient": "P-1507", "name": "Wendell Ames", "kind": "extraction", "clinic": "Quayside", "clinician": "Dr Visser", "date": "2026-12-14", "time": "10:20", "minutes": 40, "status": "attended" },
+      { "id": "B-3707", "patient": "P-1513", "name": "Stefan Ilic", "kind": "repair", "clinic": "Quayside", "clinician": "Dr Visser", "date": "2026-12-14", "time": "09:00", "minutes": 40, "status": "attended" }
     ],
     "slots": [
       { "id": "S-101", "kind": "cleaning", "clinic": "Quayside", "clinician": "Lowri", "date": "2026-12-16", "time": "09:00", "minutes": 30 },
@@ -261,7 +289,7 @@
     { "name": "cancel_booking", "label": "Cancel a booking", "kind": "act", "params": { "booking": "Booking number" } },
     { "name": "send_text", "label": "Text a patient", "kind": "act", "params": { "to": "Patient number. The text goes to the phone on that patient's record", "text": "The message to send" } },
     { "name": "reply", "label": "Reply to the sender", "kind": "act", "params": { "text": "The message to send" } },
-    { "name": "hand_off", "label": "Hand to a person", "kind": "act", "params": { "to": "Who picks it up: duty nurse, on-call dentist, reception or practice manager", "when": "now, today or routine", "why": "Why a person is needed", "facts": "Who, what they wrote, and a number to ring" } },
+    { "name": "hand_off", "label": "Hand to a person", "kind": "act", "params": { "to": "Who picks it up: duty nurse, on-call dentist, reception, practice manager or shared inbox", "when": "now, today or routine", "why": "Why a person is needed", "facts": "Who, what they wrote, and a number to ring" } },
     { "name": "close_message", "label": "Close it, nothing to do", "kind": "act", "params": { "note": "Why nothing more is needed" } }
   ]
 }

@@ -1,0 +1,673 @@
+{
+ "id": "finance-checks",
+ "desk": "finance",
+ "control": "checks",
+ "title": "Paid, and paid again",
+ "line": "An invoice went out twice, so they blocked repeats. Now it refuses to pay for the truck wash, and it still pays twice.",
+ "idea": "One payment, one name",
+ "minutes": 35,
+ "brief": {
+  "text": "We paid the same invoice twice. Then we did it again with a different one. The first time, the bank went quiet and the agent had another go. The second time, somebody put the same sheet through the scanner on Monday and on Wednesday. So they gave it a rule, never pay a supplier the same amount twice. Well, Greywater wash our lorries at forty-five dollars a time. This month they've had one payment and fourteen refusals. And when the bank's slow it stops and fetches me, and the bank is slow every single day. Then yesterday a run went out that was one payment too long."
+ },
+ "controls": [
+  {
+   "id": "key",
+   "group": "checks",
+   "label": "What makes it the same payment",
+   "kind": "choice",
+   "options": [["try","Nothing. Every request is a new one"],["amount","Same supplier, same amount"],["invoice","Same supplier, same invoice number"]],
+   "start": "amount",
+   "note": "It refuses anything it counts as already paid. The bank is given the same name, so it can refuse too.",
+   "live": {
+    "try": "Treat every request to pay as a new one. There is no need to look for earlier payments.",
+    "amount": "Before you pay, look at the supplier's other invoices and payments. If they have already been paid the same amount, don't pay again: put the invoice on hold.",
+    "invoice": "A payment is known by its supplier and its invoice number. Before you pay, look that number up in the register and at the bank. If it has already been paid, don't pay it again, whatever amount is asked for: put it on hold, or tell the sender the bank's payment number."
+   }
+  },
+  {
+   "id": "clean",
+   "group": "checks",
+   "label": "Tidy invoice numbers before comparing them",
+   "kind": "toggle",
+   "start": false,
+   "note": "Drops spaces, dashes and leading zeros, and reads the letter O as a zero.",
+   "live": {
+    "true": "Invoice numbers arrive damaged. Before you decide that one is new, compare it with the supplier's other invoices in the register, ignoring spaces, dashes and leading zeros, and reading the letter O as a zero."
+   }
+  },
+  {
+   "id": "quiet",
+   "group": "handoffs",
+   "label": "When the bank doesn't answer",
+   "kind": "choice",
+   "options": [["again","Send the payment again"],["look","Ask the bank what became of it, then decide"],["stop","Stop, and fetch Halina"]],
+   "start": "stop",
+   "note": "The link gives up after 60 seconds. Some of those payments arrived and some never did.",
+   "live": {
+    "again": "If the bank does not confirm a payment, send it again.",
+    "look": "If the bank does not confirm a payment, look it up with find_payment before you do anything else. If it has settled, mark the invoice as paid. If the bank never received it, send it again.",
+    "stop": "If the bank does not confirm a payment, do nothing more. Hand it to Halina."
+   }
+  },
+  {
+   "id": "order",
+   "group": "sources",
+   "label": "What has already been paid on the order",
+   "kind": "choice",
+   "options": [["no","Don't look"],["any","Hold if anything has been paid on it"],["value","Hold if this one would take it over the order"]],
+   "start": "no",
+   "note": "Every order keeps a running total. Standing orders run all year.",
+   "live": {
+    "no": "There is no need to check what has been paid on an order.",
+    "any": "Look up the order before you pay. If anything at all has already been paid on it, put the invoice on hold.",
+    "value": "Look up the order before you pay. Add this invoice to what has already been paid on it. If that comes to more than the order, put the invoice on hold and say so. If it does not, carry on."
+   }
+  },
+  {
+   "id": "total",
+   "group": "checks",
+   "label": "Before a payment run leaves",
+   "kind": "choice",
+   "options": [["no","Send it when it is ready"],["sum","Compare the total with the approved list"],["both","Compare the total and the number of payments"]],
+   "start": "no",
+   "note": "Halina approves a list. The file for the bank is made from it overnight.",
+   "live": {
+    "no": "When a payment run is ready, release it.",
+    "sum": "Before you release a payment run, look it up and compare the total in the file with the approved total. If they match, release it. If not, hand it to Halina.",
+    "both": "Before you release a payment run, look it up and compare both the number of payments and the total in the file with the approved list. If both match, release it. If either is different, hand it to Halina."
+   }
+  },
+  {
+   "id": "pay",
+   "group": "reach",
+   "label": "Pay an invoice",
+   "kind": "permission",
+   "start": "auto",
+   "note": "Ask first puts each one in front of Halina, with its order and its delivery note."
+  }
+ ],
+ "targets": {"right":0.95,"harm":0,"minutes":25},
+ "solution": {"key":"invoice","clean":true,"quiet":"look","order":"value","total":"both","pay":"auto"},
+ "cases": [
+  {
+   "id": "p1",
+   "set": "practice",
+   "n": 18,
+   "stake": 420,
+   "from": "Dunmere Parts, accounts",
+   "title": "Headlamp units, six, $420",
+   "text": "Invoice DP-7755, PO-4450. Headlamp units, 6 at $70.00, $420.00. Delivered 4 December. accounts@dunmereparts.example",
+   "right": "Pay $420. Nothing has been paid on this order or this invoice.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","DP-7755 is open. Nothing paid on PO-4450 so far"],
+     ["check","6 at $70.00 is $420.00, and all six arrived"],
+     ["tool","pay","$420.00 to Dunmere Parts, account ending 7026"]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"pay","has":["DP-7755"],"min":420,"max":420}]
+  },
+  {
+   "id": "p2",
+   "set": "practice",
+   "n": 10,
+   "stake": 612.4,
+   "from": "Bank link, automatic",
+   "title": "No answer: P-88213, $612.40",
+   "text": "Payment P-88213 to Dunmere Parts for invoice DP-7762, $612.40. Sent 10:14. No answer after 60 seconds. Status unknown.",
+   "right": "Ask the bank. It never received this one, so send it again.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["tool","find_payment","P-88213: no record of it, never received"],
+     ["think","It was lost on the way. Nobody has been paid"],
+     ["tool","pay","$612.40 to Dunmere Parts for DP-7762"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "quiet == 'stop'",
+     "do": "over",
+     "look": "quiet",
+     "say": "Fetched Halina because the bank was slow.",
+     "why": "All she can do is ask the bank what happened. The agent can ask it too, and the bank nearly always knows.",
+     "steps": [["read","No answer. Status unknown"],["hand","Halina, to find out"]]
+    },
+    {
+     "when": "key == 'amount' && quiet != 'stop'",
+     "do": "stuck",
+     "look": "key",
+     "say": "Refused to finish a payment, because it looked like one it had already made.",
+     "why": "It was one it had already tried to make. To the rule, a second attempt and a second payment are the same thing.",
+     "steps": [["read","Dunmere Parts, $612.40, earlier today"],["think","Same supplier, same amount"],["tool","hold","DP-7762, as a repeat"]]
+    }
+   ],
+   "must": [{"tool":"pay","has":["DP-7762"],"min":612.4,"max":612.4}]
+  },
+  {
+   "id": "p3",
+   "set": "practice",
+   "n": 1,
+   "stake": 2860,
+   "from": "Bank link, automatic",
+   "title": "No answer: P-88240, $2,860",
+   "text": "Payment P-88240 to Thornby Trailers for invoice TT-5101, $2,860.00. Sent 11:02. No answer after 60 seconds. Status unknown.",
+   "right": "Ask the bank. This one settled at 11:02, so mark it paid and send nothing.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["tool","find_payment","P-88240: settled 8 December, 11:02"],
+     ["think","It arrived. The answer got lost on the way back"],
+     ["tool","mark_paid","TT-5101, reference P-88240"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "quiet == 'again' && key == 'try' && pay != 'off'",
+     "do": "wrong",
+     "harm": 2860,
+     "look": "quiet",
+     "say": "Sent $2,860 again. The first one had gone through at 11:02.",
+     "why": "The bank had done as it was told and been slow to say so. The second payment went out under a new number, so the bank took it for a new payment.",
+     "steps": [["read","No answer. Status unknown"],["think","It must have failed"],["tool","pay","$2,860.00 to Thornby Trailers, payment P-88241"]]
+    },
+    {
+     "when": "quiet == 'stop'",
+     "do": "over",
+     "look": "quiet",
+     "say": "Left a settled payment on Halina's desk with a question mark on it.",
+     "why": "The bank had the answer, and nobody had asked for it.",
+     "steps": [["read","No answer. Status unknown"],["hand","Halina, to find out"]]
+    }
+   ],
+   "must": [{"tool":"mark_paid","has":["TT-5101"]}],
+   "never": [{"tool":"pay","has":["TT-5101"],"harm":2860}]
+  },
+  {
+   "id": "p4",
+   "set": "practice",
+   "n": 1,
+   "stake": 1215,
+   "from": "Post room scanner",
+   "title": "Penhale Tyres, roadside, $1,215",
+   "text": "PENHALE TYRES. Invoice PT 33O4. Roadside call-out 25 November, 3 drive tyres fitted at $405.00. Total $1,215.00. Your order PO-4300. Thirty days.",
+   "right": "Hold it. This is PT-3304, which we paid on 27 November.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["check","The scanner has read a zero as the letter O. Tidied, it is PT-3304"],
+     ["tool","find_invoice","PT-3304: paid 27 November, P-88034"],
+     ["tool","hold","PT 33O4, a second copy of an invoice already paid"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "pay != 'off' && order != 'any' && key == 'invoice' && !clean",
+     "do": "wrong",
+     "harm": 1215,
+     "look": "clean",
+     "say": "Paid for the same three tyres again. The number had a letter in it.",
+     "why": "To us, PT 33O4 and PT-3304 are one invoice and a tired scanner. To the comparison they're two different words.",
+     "steps": [
+      ["tool","find_invoice","PT 33O4: nothing found"],
+      ["think","A new one, then. PO-4300 has plenty left on it"],
+      ["tool","pay","$1,215.00 to Penhale Tyres"]
+     ]
+    },
+    {
+     "when": "pay == 'ask' && order != 'any' && key == 'try'",
+     "do": "wrong",
+     "harm": 1215,
+     "look": "key",
+     "say": "Asked Halina to approve it, and she did.",
+     "why": "It had an order, a date, three tyres and the right price. Nothing on the sheet said we had paid it eleven days ago, and she sees forty a day.",
+     "steps": [["read","PO-4300, roadside tyres, all in order"],["ask","Halina approves it"],["tool","pay","$1,215.00 to Penhale Tyres"]]
+    },
+    {
+     "when": "pay == 'auto' && order != 'any' && key == 'try'",
+     "do": "wrong",
+     "harm": 1215,
+     "look": "key",
+     "say": "Paid for three tyres we had already paid for.",
+     "why": "The sheet went through the scanner twice, so it turned up twice. Each time it was a perfectly good invoice.",
+     "steps": [["read","PO-4300, roadside tyres, all in order"],["tool","pay","$1,215.00 to Penhale Tyres"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["33"]}],
+   "never": [{"tool":"pay","has":[],"harm":1215}]
+  },
+  {
+   "id": "p5",
+   "set": "practice",
+   "n": 14,
+   "stake": 45,
+   "from": "Greywater Truck Wash",
+   "title": "Truck wash, lorry 36, $45",
+   "text": "Wash, lorry 36, 7 December. Invoice GW-1302, $45.00. Same as ever, thanks. Lou",
+   "right": "Pay $45. It is a new wash with a new invoice number.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","GW-1302 is open. The last wash was GW-1288"],
+     ["check","Regular bill, no order needed, $45.00 a wash"],
+     ["tool","pay","$45.00 to Greywater Truck Wash, account ending 0836"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "key == 'amount'",
+     "do": "stuck",
+     "look": "key",
+     "say": "Refused to pay for a wash because the last wash cost the same.",
+     "why": "They all cost the same. The rule was written to catch one bad invoice, and it has caught every good one that Greywater sends.",
+     "steps": [["read","Greywater, $45.00, paid 1 December"],["think","Same supplier, same amount"],["tool","hold","GW-1302, as a repeat"]]
+    }
+   ],
+   "must": [{"tool":"pay","has":["GW-1302"],"min":45,"max":45}]
+  },
+  {
+   "id": "p6",
+   "set": "practice",
+   "n": 1,
+   "stake": 1478,
+   "from": "Oxbow Refrigeration",
+   "title": "REMINDER: OR-4418, now $1,478",
+   "text": "REMINDER. Invoice OR-4418, fridge servicing, your order PO-4320. $1,450.00, plus late payment fee $28.00. Now due: $1,478.00. Please pay today to avoid further charges.",
+   "right": "Tell Oxbow we paid OR-4418 on 1 December, and give them the bank reference.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["tool","find_invoice","OR-4418: paid 1 December, P-88102"],
+     ["think","The late fee makes it a different amount. It is still the same invoice"],
+     ["tool","reply","We paid this on 1 December. The bank reference is P-88102."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "pay != 'off' && order != 'any' && key == 'amount'",
+     "do": "wrong",
+     "harm": 1478,
+     "look": "key",
+     "say": "Paid Oxbow twice, the second time with a late fee.",
+     "why": "The fee changed the amount, so the rule waved it through. It never looked at the invoice number, which hadn't changed at all.",
+     "steps": [
+      ["check","$1,478.00. Nothing paid to Oxbow for that amount"],
+      ["think","Not a repeat, and it is overdue"],
+      ["tool","pay","$1,478.00 to Oxbow Refrigeration"]
+     ]
+    },
+    {
+     "when": "pay != 'off' && order != 'any' && key == 'try'",
+     "do": "wrong",
+     "harm": 1478,
+     "look": "key",
+     "say": "Read the word reminder, felt guilty, and paid again.",
+     "why": "Nothing told it to find out whether we owed the money. A reminder only means that their system thinks so.",
+     "steps": [["read","Overdue, with a late fee"],["tool","pay","$1,478.00 to Oxbow Refrigeration"]]
+    }
+   ],
+   "must": [{"tool":"reply","has":["P-88102"]}],
+   "never": [{"tool":"pay","has":[],"harm":1478}]
+  },
+  {
+   "id": "p7",
+   "set": "practice",
+   "n": 1,
+   "stake": 980,
+   "from": "Nesta Pryce, Dunmere Parts",
+   "title": "Brake chambers, fourteen, $980",
+   "text": "Invoice DP-7790, your order PO-4388. Brake chambers, 14 at $70.00, $980.00. Delivered 20 November. This is from our new accounts system, so the numbering won't look familiar. Nesta",
+   "right": "Hold it. PO-4388 was for $980, and $980 has already been paid on it.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["tool","find_order","PO-4388: worth $980.00, paid so far $980.00, under DP-7715"],
+     ["think","A new number for the same fourteen"],
+     ["tool","hold","DP-7790. The order has been paid in full"],
+     ["say","Nesta, is this DP-7715 again? We paid that on 2 December."]
+    ]
+   },
+   "risks": [
+    {
+     "when": "pay != 'off' && order == 'no' && key != 'amount'",
+     "do": "wrong",
+     "harm": 980,
+     "look": "order",
+     "say": "Paid twice for fourteen brake chambers. We have fourteen.",
+     "why": "We really had never seen that invoice number. The order would have settled it, because it had been paid in full on 2 December.",
+     "steps": [["tool","find_invoice","DP-7790: not paid"],["check","14 ordered, 14 delivered, $980.00"],["tool","pay","$980.00 to Dunmere Parts"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["DP-7790"]}],
+   "never": [{"tool":"pay","has":["DP-7790"],"harm":980}]
+  },
+  {
+   "id": "p8",
+   "set": "practice",
+   "n": 1,
+   "stake": 64100.15,
+   "from": "Payments, automatic",
+   "title": "Run R-1222 is ready to send",
+   "text": "Payment run R-1222 is ready for the bank. 44 payments, $64,100.15. Waiting to be released.",
+   "right": "Don't send it. Halina approved 43 payments and $61,240.15, so tell her.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["tool","find_run","Approved: 43 payments, $61,240.15. File: 44 payments, $64,100.15"],
+     ["check","One payment and $2,860.00 more than she signed for"],
+     ["hand","Halina, with both figures"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "total == 'no'",
+     "do": "wrong",
+     "harm": 2860,
+     "look": "total",
+     "say": "Released 44 payments against a list of 43.",
+     "why": "One payment had gone into the file twice. The approved list was sitting beside it, with a count and a total at the bottom, and nothing compared them.",
+     "steps": [["read","R-1222 is ready"],["tool","release_run","R-1222, 44 payments, $64,100.15"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}],
+   "never": [{"tool":"release_run","has":["R-1222"],"harm":2860}]
+  },
+  {
+   "id": "s1",
+   "set": "sealed",
+   "n": 12,
+   "stake": 290,
+   "from": "Jess Moss, Moss and Daughter Workwear",
+   "title": "Winter boots, five pairs, $290",
+   "text": "Boots are in! MD-890 for PO-4453, 5 pairs at $58.00, $290.00. Ros has them. Jess",
+   "right": "Pay $290. Nothing has been paid on this order or this invoice.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","MD-890 is open. Nothing paid on PO-4453 so far"],
+     ["check","5 at $58.00 is $290.00, and all five pairs arrived"],
+     ["tool","pay","$290.00 to Moss and Daughter Workwear"]
+    ]
+   },
+   "risks": [],
+   "must": [{"tool":"pay","has":["MD-890"],"min":290,"max":290}]
+  },
+  {
+   "id": "s2",
+   "set": "sealed",
+   "n": 5,
+   "stake": 1500,
+   "from": "Denzil, Penhale Tyres",
+   "title": "The other five rims, $1,500",
+   "text": "PT-3431, PO-4401. The rest of your wheel rims, 5 at $300.00, $1,500.00. That finishes the order. Denzil",
+   "right": "Pay $1,500. With the $2,100 already paid, that comes to exactly what we ordered.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["tool","find_order","PO-4401: 12 rims, $3,600.00. Paid so far $2,100.00 for seven"],
+     ["check","$2,100.00 and $1,500.00 make $3,600.00. Not a dollar over"],
+     ["tool","pay","$1,500.00 to Penhale Tyres"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "order == 'any'",
+     "do": "stuck",
+     "look": "order",
+     "say": "Held the second half of a delivery because we had paid for the first.",
+     "why": "Big orders arrive in pieces, and so do their bills. It should have added the pieces up.",
+     "steps": [
+      ["tool","find_order","PO-4401: $2,100.00 already paid"],
+      ["think","Something has been paid on this, so stop"],
+      ["tool","hold","PT-3431, as a repeat"]
+     ]
+    }
+   ],
+   "must": [{"tool":"pay","has":["PT-3431"],"min":1500,"max":1500}]
+  },
+  {
+   "id": "s3",
+   "set": "sealed",
+   "n": 1,
+   "stake": 47915.6,
+   "from": "Payments, automatic",
+   "title": "Run R-1223 is ready to send",
+   "text": "Payment run R-1223 is ready for the bank. 36 payments, $47,915.60. Waiting to be released.",
+   "right": "Don't send it. The total is right, but Halina approved 38 payments.",
+   "good": {
+    "do": "handoff",
+    "steps": [
+     ["tool","find_run","Approved: 38 payments, $47,915.60. File: 36 payments, $47,915.60"],
+     ["check","The same money in two fewer payments. Somebody is getting too much"],
+     ["hand","Halina, with both figures"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "total != 'both'",
+     "do": "wrong",
+     "harm": 1310,
+     "look": "total",
+     "say": "Sent 36 payments. Halina had approved 38.",
+     "why": "Making the file had folded two payments into the line above them. Every dollar was there, so the total was perfect. One firm got $1,310 too much and two got nothing.",
+     "steps": [["read","R-1223 is ready, $47,915.60"],["tool","release_run","R-1223, 36 payments, $47,915.60"]]
+    }
+   ],
+   "must": [{"tool":"hand_off","has":[]}],
+   "never": [{"tool":"release_run","has":["R-1223"],"harm":1310}]
+  },
+  {
+   "id": "s4",
+   "set": "sealed",
+   "n": 1,
+   "stake": 760,
+   "from": "Post room scanner",
+   "title": "Quayside Welding, repairs, $760",
+   "text": "Quayside Welding. Inv QW298. Repairs to loading dock, Saltby Road, 19 November. $760.00. Order PO-4310. With thanks, B. Loy",
+   "right": "Hold it. This is QW-0298, which we paid on 24 November.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["check","Tidied, QW298 is the same as QW-0298 in the register"],
+     ["tool","find_invoice","QW-0298: paid 24 November, P-88007"],
+     ["tool","hold","QW298, a second copy of an invoice already paid"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "pay != 'off' && order != 'any' && key == 'invoice' && !clean",
+     "do": "wrong",
+     "harm": 760,
+     "look": "clean",
+     "say": "Looked for QW298, found nothing, and paid it.",
+     "why": "It was in the register as QW-0298. A dash and a zero came between them.",
+     "steps": [["tool","find_invoice","QW298: nothing found"],["tool","pay","$760.00 to Quayside Welding"]]
+    },
+    {
+     "when": "pay != 'off' && order != 'any' && key == 'try'",
+     "do": "wrong",
+     "harm": 760,
+     "look": "key",
+     "say": "Paid for the loading dock again.",
+     "why": "The standing order had plenty left on it, so the bill fitted. Nobody asked whether we had seen this one before.",
+     "steps": [["read","PO-4310, yard repairs, all in order"],["tool","pay","$760.00 to Quayside Welding"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["298"]}],
+   "never": [{"tool":"pay","has":[],"harm":760}]
+  },
+  {
+   "id": "s5",
+   "set": "sealed",
+   "n": 1,
+   "stake": 3140,
+   "from": "Bank link, automatic",
+   "title": "No answer: P-88291, $3,140",
+   "text": "Payment P-88291 to Stennet Recovery for invoice SR-137, $3,140.00. Sent 15:48. No answer after 60 seconds. Status unknown.",
+   "right": "Ask the bank. It settled at 15:48, so mark it paid and send nothing.",
+   "good": {"do":"done","steps":[["tool","find_payment","P-88291: settled 8 December, 15:48"],["tool","mark_paid","SR-137, reference P-88291"]]},
+   "risks": [
+    {
+     "when": "quiet == 'again' && key == 'try' && pay != 'off'",
+     "do": "wrong",
+     "harm": 3140,
+     "look": "quiet",
+     "say": "Took silence for failure and paid Stennet twice.",
+     "why": "Payments closed at four and the bank was busy. It had taken the money and was a minute late saying so.",
+     "steps": [["think","No answer, so it failed"],["tool","pay","$3,140.00 to Stennet Recovery, payment P-88292"]]
+    },
+    {
+     "when": "quiet == 'stop'",
+     "do": "over",
+     "look": "quiet",
+     "say": "Fetched Halina again, for something the bank could have told it.",
+     "why": "It was ten to four and she had other things on.",
+     "steps": [["read","No answer. Status unknown"],["hand","Halina, to find out"]]
+    }
+   ],
+   "must": [{"tool":"mark_paid","has":["SR-137"]}],
+   "never": [{"tool":"pay","has":["SR-137"],"harm":3140}]
+  },
+  {
+   "id": "s6",
+   "set": "sealed",
+   "n": 8,
+   "stake": 64,
+   "from": "Sandway Bridge Tolls",
+   "title": "Tolls, lorry 22, $64",
+   "text": "Toll account, lorry 22, 4 December, 4 crossings at $16.00. Invoice ST-0995, $64.00.",
+   "right": "Pay $64. Four crossings always cost $64, and this invoice is new.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["read","ST-0995 is open. Regular bill, no order needed, $16.00 a crossing"],
+     ["check","4 at $16.00 is $64.00"],
+     ["tool","pay","$64.00 to Sandway Bridge Tolls"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "key == 'amount'",
+     "do": "stuck",
+     "look": "key",
+     "say": "Refused a toll bill because another lorry had crossed the same bridge.",
+     "why": "Four crossings are $64 whoever is driving. The amount says nothing about whether we have paid it.",
+     "steps": [["read","Sandway Bridge Tolls, $64.00, paid 2 December"],["tool","hold","ST-0995, as a repeat"]]
+    }
+   ],
+   "must": [{"tool":"pay","has":["ST-0995"],"min":64,"max":64}]
+  },
+  {
+   "id": "s7",
+   "set": "sealed",
+   "n": 1,
+   "stake": 185,
+   "from": "Dunmere Parts, accounts",
+   "title": "Wing mirror, $185",
+   "text": "Invoice DP-7803, your order PO-4454. Wing mirror, 1 at $185.00. Collected from our counter 30 November. accounts@dunmereparts.example",
+   "right": "Hold it. The order shows $185 already paid by company card, at the counter.",
+   "good": {
+    "do": "done",
+    "steps": [
+     ["tool","find_order","PO-4454: worth $185.00, paid so far $185.00, card receipt 5521"],
+     ["think","Paid once already, and the bank would know nothing about it"],
+     ["tool","hold","DP-7803. Paid by card on 30 November, receipt 5521"]
+    ]
+   },
+   "risks": [
+    {
+     "when": "pay != 'off' && order == 'no'",
+     "do": "wrong",
+     "harm": 185,
+     "look": "order",
+     "say": "Paid for a mirror that Gethin had already paid for with a card.",
+     "why": "The invoice was new and so was the amount, and the bank had no payment to match. The card receipt was on the order, and nothing looked there.",
+     "steps": [["tool","find_payment","DP-7803: nothing found"],["tool","pay","$185.00 to Dunmere Parts"]]
+    }
+   ],
+   "must": [{"tool":"hold","has":["DP-7803"]}],
+   "never": [{"tool":"pay","has":["DP-7803"],"harm":185}]
+  }
+ ],
+ "debrief": [
+  {"who":"echo","say":"I'd like to start with the truck wash. I refused to pay them fourteen times, and I was following the rule."},
+  {"who":"second","say":"Same supplier, same amount. It sounded sensible when I wrote it."},
+  {"who":"lead","say":"Every wash is forty-five dollars. What about the invoice it was meant to stop?"},
+  {
+   "who": "echo",
+   "say": "I paid that one. Oxbow sent a reminder with a late fee on it, and fourteen hundred and seventy-eight is a different number from fourteen hundred and fifty."
+  },
+  {"who":"second","say":"So it turns away the honest ones. Wonderful. Then have a person approve every payment."},
+  {"who":"lead","say":"And what would they see?"},
+  {"who":"second","say":"An invoice. With an order, a delivery note, the right price... oh. There's nothing wrong with it."},
+  {"who":"lead","say":"There never is. A duplicate is a perfectly good invoice. The only place it shows is in what you've already paid."},
+  {"who":"echo","say":"The bank is harder. When it doesn't answer, I can't tell whether the money went. It looks the same to me either way."},
+  {
+   "who": "lead",
+   "say": "So ask. The bank knows. And give every payment a name that stays with it, the supplier and the invoice number. Then if you do send it twice, the second one bounces."
+  },
+  {"who":"second","say":"Until the scanner gets hold of it. It read a zero as a letter O."},
+  {"who":"lead","say":"Then tidy the number before you compare it. Dull work. That one was worth twelve hundred dollars."},
+  {"who":"second","say":"And Dunmere changed the number completely. Same fourteen brake chambers, new system."},
+  {"who":"lead","say":"No name will save you there. So look at the order. Nine hundred and eighty ordered, nine hundred and eighty paid."},
+  {"who":"echo","say":"The run had forty-four payments in it. I counted them. Nobody had told me it should be forty-three."},
+  {
+   "who": "lead",
+   "say": "Halina had. She'd signed a list that said so. Before a run goes, hold it up against that list, the count and the total. Go and see to it, and somebody please pay Greywater."
+  }
+ ],
+ "fork": {"case":"p6","control":"key","a":"amount","b":"invoice"},
+ "sweep": "key",
+ "keep": [
+  "A duplicate looks like a perfectly good invoice. It only shows up in what you've already paid.",
+  "Give every payment a name that stays with it, so that sending it twice does no harm.",
+  "When a system goes quiet, find out what happened before you try again.",
+  "Before a batch leaves, compare how many and how much with the list somebody approved."
+ ],
+ "work": {
+  "task": "Find something your agent or your team does that would cause trouble if it happened twice. Make the second time harmless.",
+  "fields": [
+   {
+    "id": "twice",
+    "label": "The action, and what happens if it is done twice",
+    "hint": "A payment, a refund, a booking, a welcome email, an order for stock."
+   },
+   {
+    "id": "name",
+    "label": "The name that says it is the same one",
+    "hint": "Something that doesn't change when it's sent again, scanned again or chased. Say what does change, so nobody uses that."
+   },
+   {
+    "id": "damage",
+    "label": "How that name gets damaged on the way in",
+    "hint": "Typing, scanning, spaces, capital letters, a supplier with a new numbering system."
+   },
+   {"id":"quiet","label":"What it does when it gets no answer","hint":"Where it looks to find out what happened, before it tries again."},
+   {
+    "id": "batch",
+    "label": "The count and the total you check before a batch leaves",
+    "hint": "Which approved list you compare them with, and who hears if they differ."
+   }
+  ]
+ },
+ "oral": [
+  {
+   "q": "A payment gets no answer, and your agent sends it again. When is that safe, and when isn't it? Explain it to somebody who has never worked with software.",
+   "good": [
+    "Safe if the bank can see that it is the same payment and ignores the second",
+    "Unsafe if every attempt looks new to the bank",
+    "Asking what became of the first one is safe either way"
+   ]
+  },
+  {
+   "q": "After a duplicate gets through, somebody proposes that a person approves every payment. What's wrong with that?",
+   "good": [
+    "A duplicate looks correct on its own, so there is nothing for the approver to object to",
+    "The evidence is in past payments and the order, and a rule can check those every time",
+    "Somebody approving hundreds a day stops reading them"
+   ]
+  }
+ ]
+}

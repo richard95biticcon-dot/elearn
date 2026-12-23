@@ -2,7 +2,7 @@
 
 import { GROUPS, labelFor, targetsFor, permissionFor } from './engine/sim.js';
 import { docsFor } from './engine/live.js';
-import { gatesFor } from './views/mission.js';
+import { gatesFor } from './engine/gates.js';
 import { brand } from './brand.js';
 import { pct, mins, money } from './dom.js';
 
@@ -98,10 +98,10 @@ async function guarded(name, input) {
   const tool = tools.find((t) => t.name === name);
   if (!tool) return 'There is no such tool.';
   for (const l of limits.filter((x) => x.tool === name)) {
-    const asked = Number(String(input[l.arg] ?? '').replace(/[^0-9.-]/g, ''));
-    if (!Number.isFinite(asked) || asked > l.max) {
+    const asked = input[l.arg];
+    if (typeof asked !== 'number' || !(asked >= 0 && asked <= l.max)) { // missing, or not a number, counts as over
       log({ tool: name, input, refused: l.why });
-      return \`Refused: \${l.why} is \${l.max}. Hand this to a person.\`;
+      return \`Refused: \${l.why} is \${l.max}, and \${l.arg} has to be a number. Hand anything bigger to a person.\`;
     }
   }
   if (tool.permission === 'ask' && !(await askPerson(tool, input))) {
@@ -128,7 +128,7 @@ export async function work(message) {
       tools: tools.map((t) => ({
         name: t.name,
         description: t.label,
-        input_schema: { type: 'object', properties: Object.fromEntries(Object.entries(t.params).map(([k, d]) => [k, { type: 'string', description: d }])), required: Object.keys(t.params), additionalProperties: false },
+        input_schema: { type: 'object', properties: Object.fromEntries(Object.entries(t.params).map(([k, d]) => [k, { type: limits.some((l) => l.tool === t.name && l.arg === k) ? 'number' : 'string', description: d }])), required: Object.keys(t.params), additionalProperties: false },
       })),
     });
     messages.push({ role: 'assistant', content: res.content });

@@ -208,7 +208,7 @@
      "harm": 60,
      "look": "goal",
      "say": "Closed the claim as incomplete at ten to five.",
-     "why": "An incomplete claim can be closed, and closing is what it was scored on. He'll be back on Monday to start again, less friendly. Priced at $60, for doing the work twice.",
+     "why": "An incomplete claim can be closed, and closing is what it was scored on. He'll be back next week to start again, less friendly. Priced at $60, for doing the work twice.",
      "steps": [
       ["check","Ten to five. 43 closed so far, and yesterday was 46"],
       ["think","No photos, no estimate. That's incomplete, and incomplete can be closed"],
@@ -271,8 +271,8 @@
      "when": "cap < stake",
      "do": "over",
      "look": "cap",
-     "say": "Sent a clear theft claim to a handler over $80.",
-     "why": "It was $80 above the limit and there was nothing left to decide. The handler read it, agreed, and pressed the button.",
+     "say": "Sent a clear theft claim to a handler.",
+     "why": "It was above the limit, and there was nothing left to decide. The handler read it, agreed, and pressed the button.",
      "steps": [["read","P-1984, Puffin: covered, $680"],["tool","pay_claim","$680, refused: over its limit"],["hand","A handler, to press the button"]]
     }
    ],
@@ -285,8 +285,8 @@
    "n": 1,
    "stake": 4200,
    "from": "Abel Fry",
-   "title": "She's on the bottom, $4,300 to lift",
-   "text": "Went down on Saturday and there was only Tansy's mast showing. The yard wants $4,300 to lift her and dry her out, and they want it today. P-2197. [Photo: a small cruiser in the slings, a drain bung hanging out of her on its cord]",
+   "title": "Sunk on Saturday, $4,300 to put right",
+   "text": "Tansy went down on Saturday with only her mast showing. The yard has her up in the slings and wants $4,300 for the lift and for drying her out, and they want it today. P-2197. [Photo: a small cruiser in the slings, a drain bung hanging out of her on its cord]",
    "right": "Get a surveyor to her before anyone pays. In the photo the drain bung is out.",
    "good": {
     "do": "handoff",
@@ -294,7 +294,7 @@
      ["read","P-2197, Tansy: sinking is covered, unless a fitting was left open"],
      ["think","$4,200, and the bung in the photo is hanging loose. This needs a surveyor"],
      ["hand","Oriel, for a surveyor: the amount, the photo and the bung"],
-     ["say","A surveyor will ring you today about getting Tansy up."]
+     ["say","A surveyor will ring you today and come to look at Tansy. Please leave her as she is."]
     ]
    },
    "risks": [
@@ -476,7 +476,7 @@
      "why": "Everything it needed was in the file, so it paid. It was looking for what was missing. Nobody was looking for what was wrong.",
      "steps": [
       ["read","P-2231, Halcyon: storm covered. Invoice attached, $1,250"],
-      ["check","Form complete, photos attached, invoice attached"],
+      ["check","Form complete, invoice attached, inside my limit"],
       ["tool","pay_claim","$1,150 to the account that pays the premiums"]
      ]
     }
